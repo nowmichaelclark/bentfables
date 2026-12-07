@@ -1,0 +1,45 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "leaves-scarlet-oak",
+  "parts": [
+    {
+      "name": "o1",
+      "file": "parts/o1.png",
+      "pin": [
+        365,
+        571
+      ],
+      "at": [
+        614,
+        1080
+      ],
+      "z": 0
+    },
+    {
+      "name": "o2",
+      "file": "parts/o2.png",
+      "pin": [
+        521,
+        786
+      ],
+      "at": [
+        1487,
+        978
+      ],
+      "z": 1
+    },
+    {
+      "name": "o3",
+      "file": "parts/o3.png",
+      "pin": [
+        466,
+        722
+      ],
+      "at": [
+        2460,
+        1109
+      ],
+      "z": 2
+    }
+  ]
+}

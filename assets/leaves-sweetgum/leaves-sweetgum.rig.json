@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "leaves-sweetgum",
+  "parts": [
+    {
+      "name": "g1",
+      "file": "parts/g1.png",
+      "pin": [
+        1493,
+        1189
+      ],
+      "at": [
+        1593,
+        1322
+      ],
+      "z": 0
+    }
+  ]
+}

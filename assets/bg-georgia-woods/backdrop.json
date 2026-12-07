@@ -1,0 +1,12 @@
+{
+  "name": "bg-georgia-woods",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pexels-14067412-georgia-waterfall.jpg",
+    "url": "https://images.pexels.com/photos/14067412/pexels-photo-14067412.jpeg?w=4000",
+    "page": "https://www.pexels.com/photo/14067412/",
+    "sha256": "99ccf88a708836e00c491a03d4803b56d9c6942a73eefbdb7501a54ab10a1387"
+  },
+  "crop": [222, 0, 3778, 2667],
+  "size": [2880, 2160],
+  "how": "Crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'). No other change."
+}

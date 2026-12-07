@@ -1,0 +1,14 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "o2",
+  "parts": [
+    {
+      "name": "leaf",
+      "file": "../parts/o2.png",
+      "pin": [
+        521,
+        786
+      ]
+    }
+  ]
+}

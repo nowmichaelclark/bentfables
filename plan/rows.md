@@ -38,35 +38,12 @@ does the first four. B-009 to B-012 hold the rest.
 - He did not name a frame rate yet. Ask him again with the new video.
 - "This is a good base to start from."
 
-## B-009 The lookbook: Georgia fall woods
-
-Mikey, 2026-12-08: the skunk scene "takes place in the state of Georgia in
-the fall, in the woods likely near some water falls". He wants a lookbook,
-a reference for a place, because later videos may look like other places.
-He said not to be too exact: "just something to pay a bit of attention
-to".
-
-- Research which trees grow in north Georgia woods near waterfalls, and
-  what their fall leaves look like. Put the research in the wiki
-  (`nowmichaelclark/hub`, `wiki/Bent Fables/`), as the hub's `CLAUDE.md`
-  says.
-- Make `lookbook/`: a `README.md` that says how a scene names its place,
-  and `lookbook/georgia-fall-woods.md` with the trees, leaf shapes,
-  ground, light, and the chosen pictures with their sources.
-- Find a wooded fall background (a waterfall far back is a plus) and leaf
-  photos of two to four of those trees (D5, D6, licences in
-  `THIRD-PARTY-NOTICES.md`). Cut the leaves with `tools/cut.py`.
-- Say whether the leaves of B-006 (birch, maple) fit Georgia.
-- Do not change the skunk scene: B-010 does that.
-- Done when: the lookbook page, the background and the leaf parts are on
-  `main`.
-
 ## B-010 The skunk in the Georgia woods
 
-Put the B-009 background and leaves into the skunk scene, after the tune
-of B-007. Keep the leaves in a pile that overlaps (Mikey's note). Keep the
-background quiet, so that the skunk stays the subject. Render both frame
-rates again, or only the one Mikey chose. Send the video to Mikey and
+Put the Georgia background and leaves (`lookbook/georgia-fall-woods.md`,
+from B-009) into the skunk scene, after the tune of B-007. Keep the
+leaves in a pile that overlaps (Mikey's note). Keep the background
+quiet, so that the skunk stays the subject. Render both frame rates again, or only the one Mikey chose. Send the video to Mikey and
 mark B-007 **ready** again. Done when: the new video is sent.
 
 ## B-011 Puppet mode

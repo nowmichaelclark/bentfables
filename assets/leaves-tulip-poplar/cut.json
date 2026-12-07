@@ -1,0 +1,43 @@
+{
+  "figure": "leaves-tulip-poplar",
+  "source": {
+    "path": "~/.cache/bentfables/sources/commons-tulip-tree-leaf-stiller-beobachter.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Tulip_tree_leaf_-_Flickr_-_Stiller_Beobachter.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tulip_tree_leaf_-_Flickr_-_Stiller_Beobachter.jpg",
+    "sha256": "6b0eff39c86e211f0fe350e0842a248151559845b5e9adcd30364bb2b5815665"
+  },
+  "options": {
+    "pad": 0.0,
+    "smooth": 2.0,
+    "rim": 0,
+    "levels": [
+      1,
+      99
+    ]
+  },
+  "parts": [
+    {
+      "name": "t1",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          150,
+          150
+        ],
+        [
+          2800,
+          150
+        ],
+        [
+          2800,
+          3400
+        ],
+        [
+          150,
+          3400
+        ]
+      ]
+    }
+  ]
+}

@@ -8,6 +8,15 @@ and licence. Each one must allow commercial use (D1).
 | Picture: "Common skunk - Mephitis mephitica", L. Prang & Co., 1874, colour lithograph (Library of Congress, LCCN 2017660725) | https://commons.wikimedia.org/wiki/File:Common_skunk_-_Mephitis_mephitica_-_E.K._LCCN2017660725.jpg | Public domain (PD-old-100-expired) | `assets/skunk/` |
 | Picture: birch leaves on a white background, photo 8236225 by Julia Filirovska (the 3200 px download, cropped) | https://www.pexels.com/photo/8236225/ | Pexels licence | `assets/leaves-birch/` |
 | Picture: two dry maple leaves on a white background, photo 5533464 by Oscar Helgstrand (the 2800 px download) | https://www.pexels.com/photo/5533464/ | Pexels licence | `assets/leaves-maple/` |
+| Picture: a waterfall in fall woods near Cleveland, Georgia, photo 14067412 by Cole Kitchen (the 4000 px download, cropped to 4:3 and made grey) | https://www.pexels.com/photo/14067412/ | Pexels licence | `assets/bg-georgia-woods/` |
+| Picture: a red sweetgum leaf on wood, photo 41141143 by A G (the 4000 px download) | https://www.pexels.com/photo/41141143/ | Pexels licence | `assets/leaves-sweetgum/` |
+| Picture: "Tulip tree leaf", by Stiller Beobachter from Ansbach, Germany (Flickr, 2018), cut out and made grey | https://commons.wikimedia.org/wiki/File:Tulip_tree_leaf_-_Flickr_-_Stiller_Beobachter.jpg | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) | `assets/leaves-tulip-poplar/` |
+| Picture: "Quercus coccinea-Leaf R 148 m1", by Bruce Kirchoff from Greensboro, NC, USA (Flickr, 2015), cut out into three leaves and made grey | https://commons.wikimedia.org/wiki/File:Quercus_coccinea-Leaf_R_148_m1_(23910793320).jpg | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) | `assets/leaves-scarlet-oak/` |
 | Model: BiRefNet-lite weights and code (ZhengPeng7/BiRefNet_lite, commit aa62cd8), not stored in the repo | https://huggingface.co/ZhengPeng7/BiRefNet_lite | MIT | `tools/cut.py`, `tools/export_birefnet.py` |
 | Model: BiRefNet-lite ONNX, 1024 px (rembg release file, same bytes as onnx-community/BiRefNet_lite-ONNX), not stored in the repo | https://github.com/danielgatis/rembg/releases/tag/v0.0.0 | MIT | `tools/cut.py --size 1024` |
 
+## Credits for CC BY pictures
+
+A video that shows a CC BY picture must credit it, for example in the
+YouTube description: the title, the author, the source link and the
+licence, and that we changed it (cut out and made grey).

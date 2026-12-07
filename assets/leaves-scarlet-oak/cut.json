@@ -1,0 +1,89 @@
+{
+  "figure": "leaves-scarlet-oak",
+  "source": {
+    "path": "~/.cache/bentfables/sources/commons-quercus-coccinea-leaf-r148-m1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Quercus_coccinea-Leaf_R_148_m1_%2823910793320%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Quercus_coccinea-Leaf_R_148_m1_(23910793320).jpg",
+    "sha256": "55e5ed0a0d9e5130545c58441d0523b2a37b3a58762feb99077398381515c50e"
+  },
+  "options": {
+    "pad": 0.0,
+    "smooth": 2.0,
+    "rim": 0,
+    "levels": [
+      1,
+      99
+    ]
+  },
+  "parts": [
+    {
+      "name": "o1",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          250,
+          150
+        ],
+        [
+          972,
+          150
+        ],
+        [
+          972,
+          1850
+        ],
+        [
+          250,
+          1850
+        ]
+      ]
+    },
+    {
+      "name": "o2",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          972,
+          100
+        ],
+        [
+          2000,
+          100
+        ],
+        [
+          2000,
+          1900
+        ],
+        [
+          972,
+          1900
+        ]
+      ]
+    },
+    {
+      "name": "o3",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          2000,
+          100
+        ],
+        [
+          2950,
+          100
+        ],
+        [
+          2950,
+          1900
+        ],
+        [
+          2000,
+          1900
+        ]
+      ]
+    }
+  ]
+}

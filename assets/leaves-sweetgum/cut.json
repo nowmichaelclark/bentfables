@@ -1,0 +1,43 @@
+{
+  "figure": "leaves-sweetgum",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pexels-41141143-sweetgum-leaf.jpg",
+    "url": "https://images.pexels.com/photos/41141143/pexels-photo-41141143.jpeg?w=4000",
+    "page": "https://www.pexels.com/photo/41141143/",
+    "sha256": "0c5cad560f95cf44c25aaad807564ac0b4f3020e3e19de9628902e1b2249ed50"
+  },
+  "options": {
+    "pad": 0.0,
+    "smooth": 2.0,
+    "rim": 0,
+    "levels": [
+      1,
+      99
+    ]
+  },
+  "parts": [
+    {
+      "name": "g1",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          50,
+          50
+        ],
+        [
+          3200,
+          50
+        ],
+        [
+          3200,
+          2600
+        ],
+        [
+          50,
+          2600
+        ]
+      ]
+    }
+  ]
+}
