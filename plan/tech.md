@@ -11,12 +11,33 @@ for YouTube first.
 
 | Step | Tool | Where it runs |
 |---|---|---|
-| Cut | Python, BiRefNet-lite (D1) through rembg or onnxruntime [unverified] | Processor, once for each picture |
+| Cut | Python, BiRefNet-lite (D1) on onnxruntime, without rembg (`tools/cut.py`) | Processor, once for each picture |
 | Parts and pins | Claude looks at one small preview and writes the cut lines and the pins. Add SAM 2.1 Tiny (click prompts) only if this is too weak. | Processor |
 | Write | A scene file (text), written by Claude | – |
 | Render | Rust: `bent` draws with `tiny-skia` 0.11 on the processor, then `ffmpeg` makes the MP4 (B-001) | Processor, no window |
 | Music (later, D7) | The Ballad Falls core as a Rust crate (`../balladfalls/core`), from a seed and a request (D2). Its `dlrender` example shows how to host it. | Processor |
 | Check | A contact sheet of frames for Claude; the MP4 for Mikey | – |
+
+## The cut (B-003)
+
+- **onnxruntime, not rembg.** rembg adds SciPy, scikit-image and OpenCV.
+  The tool needs only onnxruntime, NumPy and Pillow (148 MB venv).
+- **512 px model.** The published BiRefNet-lite ONNX file has a fixed
+  1024 px input. onnxruntime needed 3.3 to 3.5 GB of RAM for it on the
+  processor (measured 2026-12-07). Other session settings and the fp16
+  file did not help (4.2 to 4.7 GB). On the GPU (4 GB), fp32 ran out of
+  memory and fp16 gave NaN. So `tools/export_birefnet.py` exports the
+  model again at 512 px (the default). The mask step then needs 1.21 GB
+  and 8.5 s. `--size 1024` still uses the big file.
+- **The export** runs once, in its own venv with PyTorch (1.1 GB). Its
+  peak RAM was 1.56 GB. torchvision's `deform_conv2d` has no ONNX rule, so
+  the script uses the same maths in plain PyTorch (`grid_sample` and
+  `einsum`). It matches torchvision to 4e-05.
+- **512 or 1024.** On the skunk, the two masks agree (IoU 0.93). The
+  512 px mask keeps the pale tail tip that the 1024 px mask lost. The
+  1024 px mask keeps a few more thin fur strands.
+- **The figure's space is the source picture.** The root's `at` is its
+  pin in picture pixels. A scene scales the figure to the stage.
 
 ## Why this setup
 

@@ -15,25 +15,6 @@ and add the upload preset with Mikey's exact settings (`tech.md`,
 repo: if the core needs a change, write it in Ballad Falls' inbox and say
 so. Done when: the test scene has music, and the arm waves on the beat.
 
-## B-003 The cutting tool
-
-Make `tools/cut.py`. It takes one picture and removes the background with
-BiRefNet-lite (D1). Try rembg with its BiRefNet-lite model first, because it
-uses onnxruntime and not PyTorch [unverified]. Put the virtual environment in
-`~/.cache/bentfables/venv`, outside the repo, so that each worktree uses
-the same one. Say the size of each download before it starts.
-Then Claude looks at a small preview and writes the cut lines and the pins
-in a rig file. The tool cuts the parts at the photo's full size, with a crisp
-paper edge. It adds a pad at each joint (about 1% of the part's length
-[guess]), makes them black and white and saves them. Measure the RAM that the
-tool uses (it must stay under about 1.5 GB). Test it on one public-domain
-engraving from Wikimedia Commons (D5, D6), and write its source in
-`THIRD-PARTY-NOTICES.md`. Save the parts in `assets/<figure>/`. Write
-the rig file in the format of `plan/format.md` (B-001 pushes it early).
-If it is not on `main` yet, write a simple JSON file (part, file, parent,
-pin) and add a note for B-006. Done when: one figure has its parts, its
-pins and a rig file.
-
 ## B-006 The skunk video
 
 The first video (D8), 20 to 30 seconds, with no music (D7). A striped skunk
@@ -50,6 +31,12 @@ best, and keep them few.
   Commons, Pexels, Unsplash or Openverse (D5). Pick a side view with the
   legs and the head clear, so that they cut well. The skunk must be at
   least about 2000 px across, for 4K (D9). No AI pictures (D6).
+- **A skunk that is already cut.** B-003 cut a public-domain skunk: L.
+  Prang & Co., 1874, a standing side view (`assets/skunk/`, with
+  `skunk.rig.json`). It has a tail, a body, a hind leg, a front leg and a
+  head, but no jaw yet. Use it if a resting photo is not found, or if it
+  looks better. Cut a new picture with `tools/cut.py` (`mask`, then write
+  `cut.json`, then `parts` and `sheet`).
 - **The leaves.** Cut single fallen leaves from one or two photos of the
   same sources. Put some in front of the skunk and some behind it. One or
   two can move a little.

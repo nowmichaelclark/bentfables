@@ -1,0 +1,75 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skunk",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        572,
+        2037
+      ],
+      "at": [
+        2669,
+        1437
+      ],
+      "z": 0
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        2275,
+        1491
+      ],
+      "at": [
+        3256,
+        2404
+      ],
+      "z": 1
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        545,
+        255
+      ],
+      "at": [
+        2669,
+        2037
+      ],
+      "z": 2
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        447,
+        235
+      ],
+      "at": [
+        469,
+        2037
+      ],
+      "z": 3
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        1042,
+        524
+      ],
+      "at": [
+        369,
+        1337
+      ],
+      "z": 4
+    }
+  ]
+}
