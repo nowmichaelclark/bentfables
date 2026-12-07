@@ -1,0 +1,7 @@
+/target/
+/out/
+/.venv/
+/models/
+__pycache__/
+*.mp4
+*.wav

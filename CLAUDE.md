@@ -1,0 +1,68 @@
+# For Claude Code sessions
+
+This repo is **Bent Fables**. It makes short black and white cutout
+animations for YouTube (`README.md`). Later, Broken Friends uses the same
+files for its cutscenes. We started it on 2026-12-07.
+
+## Start of every session
+
+1. Read `plan/QUEUE.md`. "Run B-NNN" means that row. The full text of the
+   row is in `plan/rows.md`.
+2. Read `plan/tech.md`.
+3. Do not edit `plan/MIKEY.md` if it exists. It is Mikey's file.
+
+## The most important rules
+
+- **Safe licences only.** Each picture, model, font and sound must allow
+  commercial use. Mikey may sell or monetise the work later. Write each
+  source in `THIRD-PARTY-NOTICES.md` before you commit it. Use BiRefNet
+  (MIT), not BRIA RMBG (D1).
+- **Light on the laptop.** Mikey's laptop has 7.6 GB of RAM (about 1.5 GB
+  free while Claude runs), a GTX 1650 with 4 GB and Fedora 45. Do not run a
+  model or a tool that needs more than about 1.5 GB of RAM. Do not start a
+  web browser to render. Say the size of each download before it starts.
+- **Look at little.** Do not load full pictures or video into your context.
+  Read the rig and scene files. To check a render, make one small contact
+  sheet of frames and look at that.
+- **Same input, same video.** The same files and seeds must always make the
+  same frames and the same sound.
+- **The game reads the same files.** Keep the rig and scene formats simple
+  and written down in `plan/format.md`, so that Broken Friends can play them
+  later. Its rules are Rust first and 60 fps on integrated graphics.
+- **Music by mood, not by file.** A scene names its music as a Ballad Falls
+  seed and request. Do not commit rendered audio as the source of a scene
+  (D2).
+- **Mikey decides.** If the plans do not answer a design question, build
+  the simplest version and ask Mikey. When he agrees to a decision, write it
+  in `plan/decisions.md` with his name and the date.
+- **One job per row.** Write ideas for later in `plan/inbox.md`, one line
+  for each idea.
+- **Mark guesses.** If you did not check a statement about a tool, a model,
+  a licence or speed, add `[unverified]` after it.
+- **Make tools and skills** when you do a check or a procedure for the
+  second time. The other repos have the shared skills (`cycle`, `build`,
+  `fix`, `finish`, `plain-style`, `verify`). Copy one here when this repo
+  needs it, with the same name.
+- **Research goes in the wiki**: `nowmichaelclark/hub`, folder
+  `wiki/Bent Fables/`. Follow the hub's `CLAUDE.md`.
+- **Ask before you delete or move a file.**
+- **Land changes on `main`.** Run the checks, then push to `main`, as Broken
+  Friends does.
+
+## How Claude talks to Mikey
+
+These rules are the same in Broken Friends and Ballad Falls.
+
+- **Ask Mikey only about feel and taste.** Do not ask him technical
+  questions. He watches the videos and says what he feels.
+- **Report facts that you checked.** Say what you ran, read or measured,
+  and what it showed. If you did not check a statement, mark it
+  `[unverified]`.
+- **If you cannot tell if a result is intended, say so.** Name the row or
+  the decision that does not answer it.
+
+## Writing style
+
+Write prose about 80% of the way to Simplified Technical English (ASD-STE100).
+Use short sentences (25 words at most, 20 in a step), the active voice and
+simple words.

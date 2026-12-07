@@ -1,0 +1,15 @@
+# Decisions
+
+Only Mikey makes decisions. Each row has his name and the date.
+
+| # | Decision | Who, when |
+|---|---|---|
+| D1 | Background removal uses BiRefNet (MIT licence), not BRIA RMBG-2.0 (non-commercial licence). Mikey may sell the work later, so every part must be safe for commercial use. | Mikey, 2026-12-07 |
+| D2 | The music comes from the Ballad Falls core. In Broken Friends the music will change with the place: a deep cave gets a new song that fits it (Ballad Falls roadmap item 18). | Mikey, 2026-12-07 |
+| D3 | The animation work has its own repo, Bent Fables, and not a folder in Broken Friends. YouTube videos come first. Broken Friends cutscenes come later, from the same files. | Mikey, 2026-12-07 |
+| D4 | The look: black and white paper cutouts on pins, like the early Monty Python animations ("Sit Up", series 1, episode 1). Splashes of colour may come later. | Mikey, 2026-12-07 |
+
+## Decided against
+
+None yet. The technical choices that are not Mikey's decisions are in
+`tech.md`.
