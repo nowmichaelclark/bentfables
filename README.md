@@ -11,14 +11,17 @@ the same files for its cutscenes.
 
 ## How a video is made (planned)
 
-1. **Cut.** A Python tool removes the background of each picture with
+1. **Cut.** The pictures are real photos and engravings from Pexels,
+   Unsplash, Wikimedia Commons and Openverse. No AI-generated pictures.
+   A Python tool removes the background of each picture with
    BiRefNet and saves the parts as PNG files. It runs once for each picture,
    on the laptop's processor.
 2. **Write.** Claude writes a short scene file: which parts move, on which
    beats, what swaps in, and the mood of the music.
 3. **Render.** A Rust tool draws each frame at 12 frames per second, adds
-   paper grain, makes the music with the Ballad Falls core, and joins them
-   into an MP4 with ffmpeg.
+   paper grain and writes an MP4 with ffmpeg. Later, it also makes the
+   music with the Ballad Falls core. Until then, Mikey adds music when he
+   uploads a video.
 4. **Check.** Claude looks at a strip of still frames. Mikey watches the MP4
    and says how it feels.
 

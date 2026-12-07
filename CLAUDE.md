@@ -8,7 +8,9 @@ files for its cutscenes. We started it on 2026-12-07.
 
 1. Read `plan/QUEUE.md`. "Run B-NNN" means that row. The full text of the
    row is in `plan/rows.md`.
-2. Read `plan/tech.md`.
+2. Read `plan/tech.md` and `.claude/skills/cycle/SKILL.md` (the rules of
+   every session). Mikey starts a session type with `/<type>`, or several
+   sessions with `/cycle start`.
 3. Do not edit `plan/MIKEY.md` if it exists. It is Mikey's file.
 
 ## The most important rules
@@ -17,6 +19,15 @@ files for its cutscenes. We started it on 2026-12-07.
   commercial use. Mikey may sell or monetise the work later. Write each
   source in `THIRD-PARTY-NOTICES.md` before you commit it. Use BiRefNet
   (MIT), not BRIA RMBG (D1).
+- **Pictures** come only from Pexels, Unsplash (free photos, not
+  Unsplash+), Wikimedia Commons, Openverse, or Mikey (D5). Use a picture
+  only if its licence allows changes and commercial use: public domain,
+  CC0, CC BY, the Pexels licence or the Unsplash licence. Do not use NC or
+  ND licences. Ask Mikey before you use CC BY-SA.
+- **No AI-generated pictures** (D6). Skip a picture that is AI-made or
+  tagged as AI. Do not make or fill in pixels with an AI model (no image
+  generation, no inpainting). Tools that only cut out or measure a picture,
+  such as BiRefNet, are allowed.
 - **Light on the laptop.** Mikey's laptop has 7.6 GB of RAM (about 1.5 GB
   free while Claude runs), a GTX 1650 with 4 GB and Fedora 45. Do not run a
   model or a tool that needs more than about 1.5 GB of RAM. Do not start a
@@ -40,9 +51,9 @@ files for its cutscenes. We started it on 2026-12-07.
 - **Mark guesses.** If you did not check a statement about a tool, a model,
   a licence or speed, add `[unverified]` after it.
 - **Make tools and skills** when you do a check or a procedure for the
-  second time. The other repos have the shared skills (`cycle`, `build`,
-  `fix`, `finish`, `plain-style`, `verify`). Copy one here when this repo
-  needs it, with the same name.
+  second time. This repo has `cycle`, `build` and `finish`. The other repos
+  have more shared skills (`fix`, `hygiene`, `research`, `plain-style`,
+  `verify`). Copy one here when this repo needs it, with the same name.
 - **Research goes in the wiki**: `nowmichaelclark/hub`, folder
   `wiki/Bent Fables/`. Follow the hub's `CLAUDE.md`.
 - **Ask before you delete or move a file.**

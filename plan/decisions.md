@@ -8,6 +8,9 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D2 | The music comes from the Ballad Falls core. In Broken Friends the music will change with the place: a deep cave gets a new song that fits it (Ballad Falls roadmap item 18). | Mikey, 2026-12-07 |
 | D3 | The animation work has its own repo, Bent Fables, and not a folder in Broken Friends. YouTube videos come first. Broken Friends cutscenes come later, from the same files. | Mikey, 2026-12-07 |
 | D4 | The look: black and white paper cutouts on pins, like the early Monty Python animations ("Sit Up", series 1, episode 1). Splashes of colour may come later. | Mikey, 2026-12-07 |
+| D5 | Pictures come from Pexels, Unsplash (the free photos only, not Unsplash+), Wikimedia Commons and Openverse, or from Mikey. | Mikey, 2026-12-07 |
+| D6 | No AI-generated pictures. | Mikey, 2026-12-07 |
+| D7 | The first videos need no music. Mikey can add music himself when he uploads them to YouTube. The Ballad Falls music (B-002) comes later. | Mikey, 2026-12-07 |
 
 ## Decided against
 

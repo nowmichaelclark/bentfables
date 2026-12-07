@@ -15,7 +15,7 @@ for YouTube first.
 | Parts and pins | Claude looks at one small preview and writes the cut lines and the pins. Add SAM 2.1 Tiny (click prompts) only if this is too weak. | Processor |
 | Write | A scene file (text), written by Claude | – |
 | Render | Rust: a 2D drawing crate on the processor (for example `tiny-skia` [unverified]), then `ffmpeg` (installed) for the MP4 | Processor, no window |
-| Music | The Ballad Falls core as a Rust crate (`../balladfalls/core`), from a seed and a request (D2). Its `dlrender` example shows how to host it. | Processor |
+| Music (later, D7) | The Ballad Falls core as a Rust crate (`../balladfalls/core`), from a seed and a request (D2). Its `dlrender` example shows how to host it. | Processor |
 | Check | A contact sheet of frames for Claude; the MP4 for Mikey | – |
 
 ## Why this setup
