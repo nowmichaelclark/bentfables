@@ -10,8 +10,8 @@ a rig file and a scene file and writes an MP4.
 - **Rig file:** the parts of one figure: the PNG file, the parent part, the
   pin (the point that the part turns on) and the draw order. Swap groups,
   for example `jaw_open` and `jaw_closed`.
-- **Scene file:** the length, the drawn frame rate (12 by default, set by
-  each scene), the figures and props on the stage, and keys for each part:
+- **Scene file:** the length, the drawn frame rate (15 by default; 30, 15
+  or 10, set by each scene), the figures and props on the stage, and keys for each part:
   turn, move, scale (x and y apart, so that a belly can breathe), show and
   hide. Hold each key until the next one (stepped), unless a key asks for
   an eased move. Each video has its own feel (D8): the first one is gentle,
@@ -19,6 +19,8 @@ a rig file and a scene file and writes an MP4.
 - **Render:** draw each frame on the processor, add paper grain from a
   seed, and send the frames to `ffmpeg` as raw pictures through a pipe.
   Keep RAM low: do not keep all frames in memory.
+- **Output:** the draft and the 4K master of `plan/tech.md`, "Output"
+  (D9). Run a 4K render alone.
 - **Check:** a `--sheet` option writes one small contact sheet (for example
   12 frames, 1280 px wide) for Claude to look at.
 - **Test scene:** a figure made of plain grey shapes (no pictures yet) that
@@ -37,7 +39,9 @@ Not before the first videos (D7). Link the Ballad Falls core
 Its `examples/dlrender` shows how to host it, with `--seed`, `--request`
 and `--vibes`. A scene names its music as a seed and a request. The tool
 renders the audio, gets the tempo, and lets keys use beats and bars as
-well as seconds. Add the audio to the MP4. Do not change the Ballad Falls
+well as seconds. Add the audio to the MP4 (48 kHz, stereo),
+and add the upload preset with Mikey's exact settings (`tech.md`,
+"Output"). Do not change the Ballad Falls
 repo: if the core needs a change, write it in Ballad Falls' inbox and say
 so. Done when: the test scene has music, and the arm waves on the beat.
 
@@ -49,8 +53,9 @@ uses onnxruntime and not PyTorch [unverified]. Put the virtual environment in
 `~/.cache/bentfables/venv`, outside the repo, so that each worktree uses
 the same one. Say the size of each download before it starts.
 Then Claude looks at a small preview and writes the cut lines and the pins
-in a rig file. The tool cuts the parts, adds a pad of about 10 px at each
-joint, makes them black and white and saves them. Measure the RAM that the
+in a rig file. The tool cuts the parts at the photo's full size, with a crisp
+paper edge. It adds a pad at each joint (about 1% of the part's length
+[guess]), makes them black and white and saves them. Measure the RAM that the
 tool uses (it must stay under about 1.5 GB). Test it on one public-domain
 engraving from Wikimedia Commons (D5, D6), and write its source in
 `THIRD-PARTY-NOTICES.md`. Save the parts in `assets/<figure>/`. Write
@@ -73,7 +78,8 @@ best, and keep them few.
   commercial use (CLAUDE.md). It is probably the site's own photo with no
   such licence [unverified]. If so, find a resting skunk on Wikimedia
   Commons, Pexels, Unsplash or Openverse (D5). Pick a side view with the
-  legs and the head clear, so that they cut well. No AI pictures (D6).
+  legs and the head clear, so that they cut well. The skunk must be at
+  least about 2000 px across, for 4K (D9). No AI pictures (D6).
 - **The leaves.** Cut single fallen leaves from one or two photos of the
   same sources. Put some in front of the skunk and some behind it. One or
   two can move a little.
@@ -82,8 +88,9 @@ best, and keep them few.
 - **Gaps.** Keep the moves small, so that the pads hide the joints. If a
   gap shows, fill it by hand from the same photo (no AI), or with a plain
   paper shape.
-- **Two versions for Mikey.** Render the video with 12 and with 24 drawn
-  frames per second. Mikey says which one feels right (B-007).
+- **Two versions for Mikey.** Render the 4K master twice: with 15 drawn
+  frames per second (on twos) and with 30 (on ones). Mikey says which one
+  feels right (B-007).
 - Done when: both MP4 files are sent to Mikey, and B-007 is **ready**.
 
 ## B-007 Mikey: watch the skunk video

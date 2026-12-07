@@ -18,8 +18,8 @@ the same files for its cutscenes.
    on the laptop's processor.
 2. **Write.** Claude writes a short scene file: which parts move, on which
    beats, what swaps in, and the mood of the music.
-3. **Render.** A Rust tool draws each frame at 12 frames per second, adds
-   paper grain and writes an MP4 with ffmpeg. Later, it also makes the
+3. **Render.** A Rust tool draws the frames (usually 15 drawings a second),
+   adds paper grain and writes a 4:3 4K MP4 at 30 fps with ffmpeg. Later, it also makes the
    music with the Ballad Falls core. Until then, Mikey adds music when he
    uploads a video.
 4. **Check.** Claude looks at a strip of still frames. Mikey watches the MP4

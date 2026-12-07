@@ -1,7 +1,7 @@
 # The queue
 
-Updated: 2026-12-07 (the first video is the skunk, D8; the skills tune,
-verify and plain-style are in). Write this file again each time. One line
+Updated: 2026-12-07 (4:3 4K at 30 fps, D9; the first video is the skunk,
+D8). Write this file again each time. One line
 for each row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -21,7 +21,7 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 | # | Row | Status |
 |---|---|---|
-| B-007 | Watch the skunk video (12 and 24 drawn fps) and say how it feels | waiting on B-006 |
+| B-007 | Watch the skunk video (15 and 30 drawn fps, 4:3 4K) and say how it feels | waiting on B-006 |
 
 ## Build
 

@@ -33,11 +33,51 @@ for YouTube first.
   then link the Ballad Falls core directly, and keyframes can be in beats.
 - **Python only for the cut**, because BiRefNet is a Python model.
 
+## Output (D9)
+
+Mikey's export settings (2026-12-07). They look like the settings of an
+MLT editor such as Shotcut [unverified]:
+
+```text
+ab=384k acodec=aac ar=48000 bf=2 channels=2 color_primaries=bt709
+color_range=tv color_trc=bt709 colorspace=bt709 crf=15
+display_aspect_den=3 display_aspect_num=4 f=mp4 frame_rate_den=1
+frame_rate_num=30 g=15 movflags=+faststart pix_fmt=yuv420p preset=slow
+progressive=1 real_time=-1 sample_aspect_den=1 sample_aspect_num=1
+scale=2 threads=0 vcodec=libx264
+```
+
+What the renderer makes from them:
+
+- **Size and rate.** 2880 × 2160 (4:3 with square pixels, 2160 lines),
+  30 fps, progressive. YouTube shows 2160 lines as 4K [unverified].
+- **Master.** Until B-002 adds music, Mikey adds music in his editor and
+  exports again (D7). So the final file is a master: H.264 (libx264),
+  `yuv420p`, BT.709 tags, TV range, `preset slow`, GOP 15, 2 B-frames,
+  `+faststart`, but CRF 10 instead of 15. Then his export at CRF 15 loses
+  very little.
+- **Upload preset (with B-002).** When the core makes the music, add a
+  preset with his exact settings: CRF 15, AAC at 384 kb/s, 48 kHz, stereo.
+- **Draft.** 960 × 720, a fast preset, for checks and `/tune` rounds. The
+  grain and the pads scale with the frame, so a draft looks like the
+  master.
+- **Colour.** Convert RGB to YUV with the BT.709 matrix, and tag it. For
+  grey pixels the matrix makes no difference, but colour splashes later
+  need it. ffmpeg uses BT.601 for RGB input unless told [unverified].
+- **RAM.** A 4K render with `preset slow` may use about 1 GB [unverified].
+  Run a 4K render alone, not beside a second session's build or model.
+- **Pictures for 4K.** A part on the screen needs about as many pixels as
+  it fills in the frame. Pick photos where the main subject is at least
+  about 2000 px across. BiRefNet-lite works at about 1024 px [unverified]:
+  scale its mask to the full photo, then cut a crisp paper edge.
+
 ## The style in numbers (first guesses)
 
-- 12 drawn frames per second by default, held in a 24 or 30 fps video.
-  Each scene can set its own rate, because each video has its own feel
-  (D8). A gentle video may need more.
+- 15 drawn frames per second by default: each drawing holds for two frames
+  of the 30 fps video ("on twos", as Gilliam's 12 on twos at 24). Use only
+  rates that divide 30: 30, 15 or 10. Other rates (12, 24) make uneven
+  holds that judder. Each scene sets its own rate, because each video has
+  its own feel (D8).
 - Parts swap (an open jaw, a closed jaw) instead of morphing.
 - Each part has a pad of about 10 px at each joint, so no gap shows when
   it turns.
