@@ -35,7 +35,9 @@ for YouTube first.
 
 ## The style in numbers (first guesses)
 
-- 12 drawn frames per second, held in a 24 or 30 fps video.
+- 12 drawn frames per second by default, held in a 24 or 30 fps video.
+  Each scene can set its own rate, because each video has its own feel
+  (D8). A gentle video may need more.
 - Parts swap (an open jaw, a closed jaw) instead of morphing.
 - Each part has a pad of about 10 px at each joint, so no gap shows when
   it turns.

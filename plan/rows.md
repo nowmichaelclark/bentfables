@@ -10,10 +10,12 @@ a rig file and a scene file and writes an MP4.
 - **Rig file:** the parts of one figure: the PNG file, the parent part, the
   pin (the point that the part turns on) and the draw order. Swap groups,
   for example `jaw_open` and `jaw_closed`.
-- **Scene file:** the length, the drawn frame rate (12), the figures and
-  props on the stage, and keys for each part: turn, move, scale, show and
-  hide. Hold each key until the next one (stepped, no smooth curves),
-  unless a key asks for a slow move.
+- **Scene file:** the length, the drawn frame rate (12 by default, set by
+  each scene), the figures and props on the stage, and keys for each part:
+  turn, move, scale (x and y apart, so that a belly can breathe), show and
+  hide. Hold each key until the next one (stepped), unless a key asks for
+  an eased move. Each video has its own feel (D8): the first one is gentle,
+  so eased moves matter as much as stepped ones.
 - **Render:** draw each frame on the processor, add paper grain from a
   seed, and send the frames to `ffmpeg` as raw pictures through a pipe.
   Keep RAM low: do not keep all frames in memory.
@@ -57,19 +59,41 @@ If it is not on `main` yet, write a simple JSON file (part, file, parent,
 pin) and add a note for B-006. Done when: one figure has its parts, its
 pins and a rig file.
 
-## B-004 Mikey: the first video
+## B-006 The skunk video
 
-Ask Mikey what the first video is about. Its pictures come from the
-sources of D5, with no AI pictures (D6). Ask him if he has pictures of his
-own, or wants the game's 3D models drawn in black and white.
+The first video (D8), 20 to 30 seconds, with no music (D7). A striped skunk
+lies among fallen leaves. It moves in a gentle, somewhat natural way: it
+breathes (the belly part stretches a little), it opens its mouth (maybe a
+yawn), and it moves a paw or a leg a little. Choose the moves that look
+best, and keep them few.
 
-## B-005 Mikey: the feel
+- **The skunk picture.** Mikey found
+  <https://www.welcomewildlife.com/wp-content/uploads/2015/08/Striped-skunk-resting.jpg>.
+  Use it only if its page gives a licence that allows changes and
+  commercial use (CLAUDE.md). It is probably the site's own photo with no
+  such licence [unverified]. If so, find a resting skunk on Wikimedia
+  Commons, Pexels, Unsplash or Openverse (D5). Pick a side view with the
+  legs and the head clear, so that they cut well. No AI pictures (D6).
+- **The leaves.** Cut single fallen leaves from one or two photos of the
+  same sources. Put some in front of the skunk and some behind it. One or
+  two can move a little.
+- **The mouth.** The inside of the open mouth is a plain black paper shape
+  behind the jaw. Do not make the inside with AI (D6).
+- **Gaps.** Keep the moves small, so that the pads hide the joints. If a
+  gap shows, fill it by hand from the same photo (no AI), or with a plain
+  paper shape.
+- **Two versions for Mikey.** Render the video with 12 and with 24 drawn
+  frames per second. Mikey says which one feels right (B-007).
+- Done when: both MP4 files are sent to Mikey, and B-007 is **ready**.
 
-Gilliam's pieces are frantic and loud. Ballad Falls makes gentle, nostalgic
-loops. Ask Mikey which feel he wants, or a mix.
+## B-007 Mikey: watch the skunk video
 
-## B-006 The first test video
+Mikey watches both versions of the skunk video. He says how it feels, and
+which frame rate he likes. A `/tune` session turns his words into changes.
 
-A video of 20 to 30 seconds with no music (D7): one cutout figure and one
-prop, from Mikey's answers to B-004 and B-005. Find the pictures (D5, D6)
-and cut them with B-003. Mikey watches it and says how it feels.
+## B-008 The checks
+
+Make `tools/check.sh`. It runs the checks of `/finish` (cargo fmt, clippy,
+test, and the Python compile). Add `tools/check-plan.py`, a small copy of
+the Broken Friends tool: each row is in both `QUEUE.md` and `rows.md`, and
+no row waits on a row that is gone. Add a `tools/README.md` with both.

@@ -11,6 +11,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D5 | Pictures come from Pexels, Unsplash (the free photos only, not Unsplash+), Wikimedia Commons and Openverse, or from Mikey. | Mikey, 2026-12-07 |
 | D6 | No AI-generated pictures. | Mikey, 2026-12-07 |
 | D7 | The first videos need no music. Mikey can add music himself when he uploads them to YouTube. The Ballad Falls music (B-002) comes later. | Mikey, 2026-12-07 |
+| D8 | Each video has its own feel. The first video is gentle and looks somewhat natural: a skunk lies among fallen leaves, opens its mouth and moves its paws, legs or belly a little. | Mikey, 2026-12-07 |
 
 ## Decided against
 

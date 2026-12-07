@@ -27,5 +27,4 @@ description: Use at the end of every agenda row, before the final summary. Runs 
 If a session does more than one row, do all of these steps at the end of
 each row, before you start the next row.
 
-Write the summary in plain words, about 80% of the way to Simplified
-Technical English: short sentences, the active voice and simple words.
+Write the summary in the plain style (`/plain-style`).

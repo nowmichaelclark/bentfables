@@ -26,7 +26,7 @@ files for its cutscenes. We started it on 2026-12-07.
   ND licences. Ask Mikey before you use CC BY-SA.
 - **No AI-generated pictures** (D6). Skip a picture that is AI-made or
   tagged as AI. Do not make or fill in pixels with an AI model (no image
-  generation, no inpainting). Tools that only cut out or measure a picture,
+  generation, no AI inpainting). Tools that only cut out or measure a picture,
   such as BiRefNet, are allowed.
 - **Light on the laptop.** Mikey's laptop has 7.6 GB of RAM (about 1.5 GB
   free while Claude runs), a GTX 1650 with 4 GB and Fedora 45. Do not run a
@@ -51,9 +51,9 @@ files for its cutscenes. We started it on 2026-12-07.
 - **Mark guesses.** If you did not check a statement about a tool, a model,
   a licence or speed, add `[unverified]` after it.
 - **Make tools and skills** when you do a check or a procedure for the
-  second time. This repo has `cycle`, `build` and `finish`. The other repos
-  have more shared skills (`fix`, `hygiene`, `research`, `plain-style`,
-  `verify`). Copy one here when this repo needs it, with the same name.
+  second time. This repo has `cycle`, `build`, `tune`, `finish`,
+  `verify` and `plain-style`. The other repos have more shared skills
+  (`fix`, `hygiene`, `research`, `birdseye`). Copy one here when this repo needs it, with the same name.
 - **Research goes in the wiki**: `nowmichaelclark/hub`, folder
   `wiki/Bent Fables/`. Follow the hub's `CLAUDE.md`.
 - **Ask before you delete or move a file.**
@@ -76,4 +76,4 @@ These rules are the same in Broken Friends and Ballad Falls.
 
 Write prose about 80% of the way to Simplified Technical English (ASD-STE100).
 Use short sentences (25 words at most, 20 in a step), the active voice and
-simple words.
+simple words. The rules and a scanner are in the `/plain-style` skill.

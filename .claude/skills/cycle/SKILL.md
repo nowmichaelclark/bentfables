@@ -29,9 +29,19 @@ the queue" or "keep going", follow `.claude/skills/cycle/start.md`.
 | Type | Job | Model, effort | QUEUE.md table |
 |---|---|---|---|
 | `/build` | Builds rows of the Build table | Opus 5.5, medium, or the model of the row | Build |
+| `/tune` | Turns Mikey's notes on a video into new values | Sonnet 5.5, medium | Waits on Mikey (watch rows) |
 
-Add a type (for example `fix`, `hygiene` or `research`) when the queue
-needs it. Copy it from Broken Friends with the same name.
+`/verify` checks `[unverified]` claims, and it needs web access.
+`/plain-style` has the writing rules and a scanner. Add a type (for
+example `fix`, `hygiene` or `research`) when the queue needs it. Copy it
+from Broken Friends with the same name.
+
+## Watch rows
+
+Each video for Mikey has a watch row in "Waits on Mikey". When the video is
+sent, the row is **ready**. Mikey watches the ready videos and says how each
+one feels. Then a `/tune` session runs. A watch row is like a play row in
+Broken Friends, but this repo has no play gate.
 
 ## Rules of every session
 
