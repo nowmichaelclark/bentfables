@@ -2,36 +2,6 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-001 The renderer
-
-Make a Rust command-line tool (a Cargo project at the repo root) that reads
-a rig file and a scene file and writes an MP4.
-
-- **Rig file:** the parts of one figure: the PNG file, the parent part, the
-  pin (the point that the part turns on) and the draw order. Swap groups,
-  for example `jaw_open` and `jaw_closed`.
-- **Scene file:** the length, the drawn frame rate (15 by default; 30, 15
-  or 10, set by each scene), the figures and props on the stage, and keys for each part:
-  turn, move, scale (x and y apart, so that a belly can breathe), show and
-  hide. Hold each key until the next one (stepped), unless a key asks for
-  an eased move. Each video has its own feel (D8): the first one is gentle,
-  so eased moves matter as much as stepped ones.
-- **Render:** draw each frame on the processor, add paper grain from a
-  seed, and send the frames to `ffmpeg` as raw pictures through a pipe.
-  Keep RAM low: do not keep all frames in memory.
-- **Output:** the draft and the 4K master of `plan/tech.md`, "Output"
-  (D9). Run a 4K render alone.
-- **Check:** a `--sheet` option writes one small contact sheet (for example
-  12 frames, 1280 px wide) for Claude to look at.
-- **Test scene:** a figure made of plain grey shapes (no pictures yet) that
-  waves an arm and opens a jaw, 5 seconds.
-- Write both formats in `plan/format.md` first, and push it early in its
-  own commit: B-003 writes rig files in this format. Keep them simple, so
-  that the Broken Friends player can read them later.
-- Put the code in `Cargo.toml` and `src/`, and the test scene in `scenes/`.
-- Done when: the test scene renders to an MP4 twice with the same bytes for
-  the frames, and the sheet shows the wave.
-
 ## B-002 The music
 
 Not before the first videos (D7). Link the Ballad Falls core

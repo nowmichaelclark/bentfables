@@ -7,3 +7,5 @@ Ideas for later, one line each.
 - Music that changes in the middle of a scene, the way the game music will change in a cave (Ballad Falls roadmap item 18; `dlrender --changes --moment beat|bar|phrase`).
 - Vertical 9:16 renders for YouTube Shorts.
 - Cutouts made from the game's own 3D models, drawn in black and white, so the cutscene characters match the game.
+- A thin dark paper edge or a soft drop shadow under each cutout, if the parts look flat on the paper.
+- A scene option for grain that "boils" (changes with each drawing), like old film.

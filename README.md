@@ -27,6 +27,20 @@ the same files for its cutscenes.
 
 The plan is in `plan/QUEUE.md`. The decisions are in `plan/decisions.md`.
 
+## Render a scene
+
+The renderer is a Rust tool, `bent`. It needs `ffmpeg`. The rig and scene
+formats are in `plan/format.md`.
+
+```bash
+cargo build --release
+./target/release/bent scenes/shapes.scene.json --out out/shapes.mp4 --sheet out/sheet.png
+```
+
+Without `--master`, it writes the draft (960 × 720). With `--master`, it
+writes the 4:3 4K master (2880 × 2160, 30 fps). `--sheet` writes 12 frames
+in one small picture.
+
 ## Licence
 
 The code is under the MIT licence (`LICENSE`). Each picture, model and sound

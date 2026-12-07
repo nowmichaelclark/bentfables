@@ -1,0 +1,8 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ground",
+  "parts": [
+    { "name": "ground", "shape": { "kind": "rect", "size": [2880, 60] },
+      "grey": 0.25, "pin": [0, 0] }
+  ]
+}

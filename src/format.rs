@@ -1,0 +1,201 @@
+//! The rig and scene files (`plan/format.md`), read with serde.
+
+use serde::Deserialize;
+use std::path::{Path, PathBuf};
+
+pub const RIG_FORMAT: &str = "bentfables-rig 1";
+pub const SCENE_FORMAT: &str = "bentfables-scene 1";
+
+/// The stage is the 4K master frame, 2880 × 2160.
+pub const STAGE_W: f32 = 2880.0;
+/// The video always has 30 frames each second.
+pub const VIDEO_FPS: u32 = 30;
+
+/// One number for x and y, or `[x, y]`.
+#[derive(Deserialize, Clone, Copy, Debug)]
+#[serde(untagged)]
+pub enum Pair {
+    One(f32),
+    Two([f32; 2]),
+}
+
+impl Pair {
+    pub fn xy(self) -> [f32; 2] {
+        match self {
+            Pair::One(v) => [v, v],
+            Pair::Two(v) => v,
+        }
+    }
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Rig {
+    pub format: String,
+    /// The figure's name. The renderer does not need it.
+    #[allow(dead_code)]
+    pub name: String,
+    pub parts: Vec<Part>,
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Part {
+    pub name: String,
+    pub file: Option<String>,
+    pub shape: Option<Shape>,
+    pub grey: Option<f32>,
+    pub parent: Option<String>,
+    pub pin: [f32; 2],
+    #[serde(default)]
+    pub at: [f32; 2],
+    #[serde(default)]
+    pub z: i32,
+    pub swap: Option<String>,
+    #[serde(default)]
+    pub hidden: bool,
+}
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(deny_unknown_fields, tag = "kind", rename_all = "lowercase")]
+pub enum Shape {
+    Rect { size: [f32; 2] },
+    Ellipse { size: [f32; 2] },
+    Polygon { points: Vec<[f32; 2]> },
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Scene {
+    pub format: String,
+    pub length: f32,
+    #[serde(default = "default_drawn_fps")]
+    pub drawn_fps: u32,
+    #[serde(default)]
+    pub seed: u64,
+    #[serde(default)]
+    pub paper: Paper,
+    pub cast: Vec<Member>,
+    #[serde(default)]
+    pub keys: Vec<Key>,
+}
+
+fn default_drawn_fps() -> u32 {
+    15
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Paper {
+    #[serde(default = "default_paper_grey")]
+    pub grey: f32,
+    #[serde(default = "default_grain")]
+    pub grain: f32,
+}
+
+fn default_paper_grey() -> f32 {
+    0.92
+}
+fn default_grain() -> f32 {
+    0.05
+}
+
+impl Default for Paper {
+    fn default() -> Self {
+        Paper {
+            grey: default_paper_grey(),
+            grain: default_grain(),
+        }
+    }
+}
+
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Member {
+    pub name: String,
+    pub rig: String,
+    #[serde(default)]
+    pub at: [f32; 2],
+    #[serde(default)]
+    pub turn: f32,
+    pub scale: Option<Pair>,
+    #[serde(default)]
+    pub z: i32,
+}
+
+#[derive(Deserialize, Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum Ease {
+    #[default]
+    Step,
+    Linear,
+    Inout,
+}
+
+#[derive(Deserialize, Debug, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct Key {
+    pub t: f32,
+    pub who: String,
+    pub part: Option<String>,
+    pub turn: Option<f32>,
+    #[serde(rename = "move")]
+    pub move_: Option<[f32; 2]>,
+    pub scale: Option<Pair>,
+    pub show: Option<bool>,
+    #[serde(default)]
+    pub ease: Ease,
+}
+
+fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {
+    let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+pub fn load_rig(path: &Path) -> Result<Rig, String> {
+    let rig: Rig = read_json(path)?;
+    if rig.format != RIG_FORMAT {
+        return Err(format!(
+            "{}: format is {:?}, expected {RIG_FORMAT:?}",
+            path.display(),
+            rig.format
+        ));
+    }
+    for p in &rig.parts {
+        if p.file.is_some() == p.shape.is_some() {
+            return Err(format!(
+                "{}: part {:?} needs exactly one of `file` and `shape`",
+                path.display(),
+                p.name
+            ));
+        }
+    }
+    Ok(rig)
+}
+
+pub fn load_scene(path: &Path) -> Result<Scene, String> {
+    let scene: Scene = read_json(path)?;
+    if scene.format != SCENE_FORMAT {
+        return Err(format!(
+            "{}: format is {:?}, expected {SCENE_FORMAT:?}",
+            path.display(),
+            scene.format
+        ));
+    }
+    if ![30, 15, 10].contains(&scene.drawn_fps) {
+        return Err(format!(
+            "{}: drawn_fps must be 30, 15 or 10, not {}",
+            path.display(),
+            scene.drawn_fps
+        ));
+    }
+    if scene.length.is_nan() || scene.length <= 0.0 {
+        return Err(format!("{}: length must be above 0", path.display()));
+    }
+    Ok(scene)
+}
+
+/// A path in a file, relative to the folder of that file.
+pub fn beside(file: &Path, rel: &str) -> PathBuf {
+    file.parent().unwrap_or(Path::new(".")).join(rel)
+}

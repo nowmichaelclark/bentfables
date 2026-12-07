@@ -106,11 +106,16 @@ The top fields:
 | `cast` | yes | The figures and props on the stage. A prop is a rig with one part. |
 | `keys` | no | The keys, in any order. |
 
-A cast member: `name` (unique), `rig` (relative to the scene file), `at`
-(stage pixels, where the figure's space starts, default `[0, 0]`), `turn`
-(default 0), `scale` (one number or `[x, y]`, default 1) and `z` (default
-0). A higher `z` draws on top of a lower one. Inside a figure, the parts
-use the rig's `z`.
+The fields of a cast member:
+
+| Field | Need | Meaning |
+|---|---|---|
+| `name` | yes | A name that is unique in the cast. Keys use it. |
+| `rig` | yes | The rig file, relative to the scene file. |
+| `at` | no | Where the figure's space starts, in stage pixels. Default `[0, 0]`. |
+| `turn` | no | Degrees. Default 0. |
+| `scale` | no | One number or `[x, y]`. Default 1. |
+| `z` | no | A higher `z` draws on top of a lower one. Default 0. Inside a figure, the parts use the rig's `z`. |
 
 ### Keys
 
@@ -131,8 +136,8 @@ the key moves the whole cast member.
 - `inout`: a smooth change that starts slow and ends slow.
 
 `show` is always a step. Before the first key of a channel, the channel
-has its start value (the first key can use `ease` to move from the start
-value from time 0). After the last key, the value holds.
+has its start value. The first key can use `ease` to move from the start
+value at time 0. After the last key, the value holds.
 
 ### Time and frames
 
@@ -143,5 +148,5 @@ sampled only at drawn times, and each drawing holds for its frames.
 ## Same input, same video
 
 The renderer uses no clock and no random state other than `seed`. The
-grain is the same in each drawing, so the paper does not "boil" (a first
-guess; a scene option can add a boil later).
+grain is the same in each drawing, so the paper does not "boil". This is
+a first guess. A scene option can add a boil later.

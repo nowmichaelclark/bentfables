@@ -14,7 +14,7 @@ for YouTube first.
 | Cut | Python, BiRefNet-lite (D1) through rembg or onnxruntime [unverified] | Processor, once for each picture |
 | Parts and pins | Claude looks at one small preview and writes the cut lines and the pins. Add SAM 2.1 Tiny (click prompts) only if this is too weak. | Processor |
 | Write | A scene file (text), written by Claude | – |
-| Render | Rust: a 2D drawing crate on the processor (for example `tiny-skia` [unverified]), then `ffmpeg` (installed) for the MP4 | Processor, no window |
+| Render | Rust: `bent` draws with `tiny-skia` 0.11 on the processor, then `ffmpeg` makes the MP4 (B-001) | Processor, no window |
 | Music (later, D7) | The Ballad Falls core as a Rust crate (`../balladfalls/core`), from a seed and a request (D2). Its `dlrender` example shows how to host it. | Processor |
 | Check | A contact sheet of frames for Claude; the MP4 for Mikey | – |
 
@@ -64,8 +64,16 @@ What the renderer makes from them:
 - **Colour.** Convert RGB to YUV with the BT.709 matrix, and tag it. For
   grey pixels the matrix makes no difference, but colour splashes later
   need it. ffmpeg uses BT.601 for RGB input unless told [unverified].
-- **RAM.** A 4K render with `preset slow` may use about 1 GB [unverified].
-  Run a 4K render alone, not beside a second session's build or model.
+- **RAM.** Measured on the 5 second test scene (B-001, ffmpeg 9.0.2):
+  with all threads, x264 at 4K with `preset slow` peaked at 1.79 GB. With
+  `-threads 4` it peaks at 1.38 GB and takes the same time (28 s). So
+  `bent` uses 4 threads. The draft peaks at 0.22 GB. Run a 4K render
+  alone, not beside a second session's build or model.
+- **Tags.** In ffmpeg 9.0.2 the output options `-color_trc` and
+  `-color_primaries` did not reach the file (ffprobe showed "unknown").
+  The `setparams` filter writes them. `bent` uses it.
+- **Same bytes.** `bent` gives ffmpeg `+bitexact`. Two renders of the test
+  scene gave the same MP4 bytes, for the draft and for the master.
 - **Pictures for 4K.** A part on the screen needs about as many pixels as
   it fills in the frame. Pick photos where the main subject is at least
   about 2000 px across. BiRefNet-lite works at about 1024 px [unverified]:

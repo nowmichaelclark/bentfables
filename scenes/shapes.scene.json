@@ -1,0 +1,43 @@
+{
+  "format": "bentfables-scene 1",
+  "length": 5.0,
+  "drawn_fps": 15,
+  "seed": 7,
+  "paper": { "grey": 0.92, "grain": 0.06 },
+  "cast": [
+    { "name": "ground", "rig": "ground.rig.json", "at": [0, 1870], "z": 0 },
+    { "name": "man", "rig": "shapes.rig.json", "at": [1300, 1290], "z": 1 }
+  ],
+  "keys": [
+    { "t": 1.0, "who": "man", "part": "arm_r", "turn": -150, "ease": "inout" },
+    { "t": 3.6, "who": "man", "part": "arm_r", "turn": -150 },
+    { "t": 4.6, "who": "man", "part": "arm_r", "turn": 0, "ease": "inout" },
+
+    { "t": 1.0, "who": "man", "part": "forearm_r", "turn": 0 },
+    { "t": 1.4, "who": "man", "part": "forearm_r", "turn": -40, "ease": "inout" },
+    { "t": 1.8, "who": "man", "part": "forearm_r", "turn": 30, "ease": "inout" },
+    { "t": 2.2, "who": "man", "part": "forearm_r", "turn": -40, "ease": "inout" },
+    { "t": 2.6, "who": "man", "part": "forearm_r", "turn": 30, "ease": "inout" },
+    { "t": 3.0, "who": "man", "part": "forearm_r", "turn": -40, "ease": "inout" },
+    { "t": 3.4, "who": "man", "part": "forearm_r", "turn": 0, "ease": "inout" },
+
+    { "t": 2.0, "who": "man", "part": "jaw_open", "show": true },
+    { "t": 2.0, "who": "man", "part": "mouth", "show": true },
+    { "t": 2.8, "who": "man", "part": "jaw_closed", "show": true },
+    { "t": 2.8, "who": "man", "part": "mouth", "show": false },
+    { "t": 3.2, "who": "man", "part": "jaw_open", "show": true },
+    { "t": 3.2, "who": "man", "part": "mouth", "show": true },
+    { "t": 3.8, "who": "man", "part": "jaw_closed", "show": true },
+    { "t": 3.8, "who": "man", "part": "mouth", "show": false },
+
+    { "t": 1.25, "who": "man", "part": "torso", "scale": [1.04, 1.0], "ease": "inout" },
+    { "t": 2.5, "who": "man", "part": "torso", "scale": 1.0, "ease": "inout" },
+    { "t": 3.75, "who": "man", "part": "torso", "scale": [1.04, 1.0], "ease": "inout" },
+    { "t": 5.0, "who": "man", "part": "torso", "scale": 1.0, "ease": "inout" },
+
+    { "t": 2.0, "who": "man", "part": "head", "turn": 6, "ease": "inout" },
+    { "t": 4.0, "who": "man", "part": "head", "turn": 0, "ease": "inout" },
+
+    { "t": 5.0, "who": "man", "move": [40, 0], "ease": "linear" }
+  ]
+}

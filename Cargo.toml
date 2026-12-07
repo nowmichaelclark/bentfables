@@ -1,0 +1,18 @@
+[package]
+name = "bentfables"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Renders black and white cutout animations from rig and scene files"
+
+[[bin]]
+name = "bent"
+path = "src/main.rs"
+
+[dependencies]
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd", "png-format"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+debug = false
