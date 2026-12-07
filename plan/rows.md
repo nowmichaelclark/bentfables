@@ -67,10 +67,3 @@ best, and keep them few.
 
 Mikey watches both versions of the skunk video. He says how it feels, and
 which frame rate he likes. A `/tune` session turns his words into changes.
-
-## B-008 The checks
-
-Make `tools/check.sh`. It runs the checks of `/finish` (cargo fmt, clippy,
-test, and the Python compile). Add `tools/check-plan.py`, a small copy of
-the Broken Friends tool: each row is in both `QUEUE.md` and `rows.md`, and
-no row waits on a row that is gone. Add a `tools/README.md` with both.

@@ -11,7 +11,7 @@ music (D7), gentle and somewhat natural (D8).
 
 ## Next session
 
-- **Next session: `/build B-008`** (the checks), when B-003 is on `main`.
+- **Next session: `/build B-006`** (the skunk), when B-003 is on `main`.
   B-006 (the skunk) starts when B-003 is done. The renderer (B-001) is
   done.
 
@@ -29,5 +29,4 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 |---|---|---|---|
 | B-003 | The cutting tool: a picture to parts and a rig file, with BiRefNet-lite on the processor | Sonnet 5.5, medium | **ready** |
 | B-006 | The skunk video: find the pictures, cut, animate, render two versions | Opus 5.5, medium | waiting on B-003 |
-| B-008 | The checks: `tools/check.sh` and `tools/check-plan.py` | Sonnet 5.5, low | **ready** |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-006 |
