@@ -111,3 +111,7 @@ What the renderer makes from them:
 - Each part has a pad of about 10 px at each joint, so no gap shows when
   it turns.
 - Paper grain on the whole frame.
+- Turn a part only a little. A big turn shows the straight cut lines of
+  the part below it. On the Prang skunk, a tail turn of 58° and leg turns
+  of 30° to 40° showed hard edges and gaps (B-006, seen on a draft frame).
+  Hide a joint behind a prop when a part must turn far.

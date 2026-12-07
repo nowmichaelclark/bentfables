@@ -1,0 +1,22 @@
+# Assumed
+
+Design questions that the plans did not answer. The session built the
+simplest version and asks Mikey. When Mikey answers, move the answer to
+`decisions.md` and delete the line here.
+
+## The skunk video (B-006), 2026-12-07
+
+- **The picture.** No resting skunk photo with a safe licence was found.
+  Wikimedia Commons and Pexels had only standing or walking skunks (or
+  CC BY-SA). So the video uses the Prang skunk (1874, public domain),
+  sunk into a deep bed of leaves. Its legs are hidden, so it reads as
+  lying down. Ask Mikey: does it feel like a skunk at rest?
+- **The moves.** It breathes (one breath each 4 s), yawns once (8 to 14 s),
+  and its tail sways very slowly. One leaf in front stirs twice, and one
+  leaf behind slides a little. There is no paw move: the legs are under
+  the leaves. Ask Mikey: too still, or right?
+- **The leaves.** About 40 leaves from two photos (birch and maple), in a
+  thick pile. Ask Mikey: too many or too busy?
+- **The length** is 24 s.
+- **The framing.** The skunk fills the lower half. The top half is empty
+  paper. Ask Mikey: closer, or is the space good?

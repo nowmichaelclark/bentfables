@@ -1,0 +1,32 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "leaves-maple",
+  "parts": [
+    {
+      "name": "m1",
+      "file": "parts/m1.png",
+      "pin": [
+        515,
+        623
+      ],
+      "at": [
+        656,
+        1049
+      ],
+      "z": 0
+    },
+    {
+      "name": "m2",
+      "file": "parts/m2.png",
+      "pin": [
+        554,
+        672
+      ],
+      "at": [
+        2148,
+        893
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,1183 @@
+{
+ "format": "bentfables-scene 1",
+ "length": 24.0,
+ "drawn_fps": 30,
+ "seed": 11,
+ "paper": {
+  "grey": 0.92,
+  "grain": 0.05
+ },
+ "cast": [
+  {
+   "name": "skunk",
+   "rig": "../assets/skunk/skunk.rig.json",
+   "at": [
+    60,
+    110
+   ],
+   "scale": 0.5,
+   "z": 1
+  },
+  {
+   "name": "back0",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    3,
+    1464
+   ],
+   "turn": 159,
+   "scale": 1.135,
+   "z": 0
+  },
+  {
+   "name": "back1",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    364,
+    1402
+   ],
+   "turn": -12,
+   "scale": 1.181,
+   "z": 0
+  },
+  {
+   "name": "back2",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    753,
+    1472
+   ],
+   "turn": -139,
+   "scale": 0.412,
+   "z": 0
+  },
+  {
+   "name": "back3",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    1079,
+    1444
+   ],
+   "turn": 27,
+   "scale": 1.012,
+   "z": 0
+  },
+  {
+   "name": "back4",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    1345,
+    1422
+   ],
+   "turn": 150,
+   "scale": 1.004,
+   "z": 0
+  },
+  {
+   "name": "back5",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    1710,
+    1464
+   ],
+   "turn": -130,
+   "scale": 0.99,
+   "z": 0
+  },
+  {
+   "name": "back6",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    2055,
+    1400
+   ],
+   "turn": 134,
+   "scale": 0.982,
+   "z": 0
+  },
+  {
+   "name": "back7",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    2347,
+    1479
+   ],
+   "turn": 134,
+   "scale": 0.377,
+   "z": 0
+  },
+  {
+   "name": "back8",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    2649,
+    1443
+   ],
+   "turn": 64,
+   "scale": 1.19,
+   "z": 0
+  },
+  {
+   "name": "back9",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    2940,
+    1455
+   ],
+   "turn": 168,
+   "scale": 1.185,
+   "z": 0
+  },
+  {
+   "name": "back10",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    -55,
+    1553
+   ],
+   "turn": -128,
+   "scale": 1.04,
+   "z": 0
+  },
+  {
+   "name": "back11",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    193,
+    1588
+   ],
+   "turn": -179,
+   "scale": 1.025,
+   "z": 0
+  },
+  {
+   "name": "back12",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    514,
+    1565
+   ],
+   "turn": 115,
+   "scale": 0.387,
+   "z": 0
+  },
+  {
+   "name": "back13",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    812,
+    1578
+   ],
+   "turn": 74,
+   "scale": 1.029,
+   "z": 0
+  },
+  {
+   "name": "back14",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1059,
+    1542
+   ],
+   "turn": 90,
+   "scale": 1.194,
+   "z": 0
+  },
+  {
+   "name": "back15",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    1400,
+    1603
+   ],
+   "turn": -48,
+   "scale": 0.955,
+   "z": 0
+  },
+  {
+   "name": "back16",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    1709,
+    1544
+   ],
+   "turn": -115,
+   "scale": 0.952,
+   "z": 0
+  },
+  {
+   "name": "back17",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    2064,
+    1600
+   ],
+   "turn": 155,
+   "scale": 0.376,
+   "z": 0
+  },
+  {
+   "name": "back18",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    2417,
+    1568
+   ],
+   "turn": 9,
+   "scale": 1.036,
+   "z": 0
+  },
+  {
+   "name": "back19",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    2750,
+    1600
+   ],
+   "turn": 107,
+   "scale": 0.977,
+   "z": 0
+  },
+  {
+   "name": "front0",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    -55,
+    1507
+   ],
+   "turn": -57,
+   "scale": 1.186,
+   "z": 2
+  },
+  {
+   "name": "front1",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    259,
+    1527
+   ],
+   "turn": 153,
+   "scale": 1.18,
+   "z": 2
+  },
+  {
+   "name": "front2",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    564,
+    1525
+   ],
+   "turn": -116,
+   "scale": 0.385,
+   "z": 2
+  },
+  {
+   "name": "front3",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    814,
+    1555
+   ],
+   "turn": 179,
+   "scale": 0.987,
+   "z": 2
+  },
+  {
+   "name": "front4",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    1073,
+    1579
+   ],
+   "turn": 12,
+   "scale": 0.962,
+   "z": 2
+  },
+  {
+   "name": "front5",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    1362,
+    1548
+   ],
+   "turn": 117,
+   "scale": 1.009,
+   "z": 2
+  },
+  {
+   "name": "front6",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    1656,
+    1504
+   ],
+   "turn": 150,
+   "scale": 1.055,
+   "z": 2
+  },
+  {
+   "name": "front7",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    1900,
+    1567
+   ],
+   "turn": -133,
+   "scale": 0.399,
+   "z": 2
+  },
+  {
+   "name": "front8",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    2228,
+    1550
+   ],
+   "turn": 104,
+   "scale": 1.187,
+   "z": 2
+  },
+  {
+   "name": "front9",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    2481,
+    1512
+   ],
+   "turn": 124,
+   "scale": 1.059,
+   "z": 2
+  },
+  {
+   "name": "front10",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    2756,
+    1580
+   ],
+   "turn": 127,
+   "scale": 1.063,
+   "z": 2
+  },
+  {
+   "name": "front11",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    -57,
+    1708
+   ],
+   "turn": -8,
+   "scale": 1.072,
+   "z": 2
+  },
+  {
+   "name": "front12",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    200,
+    1662
+   ],
+   "turn": -44,
+   "scale": 0.392,
+   "z": 2
+  },
+  {
+   "name": "front13",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    535,
+    1700
+   ],
+   "turn": 0,
+   "scale": 1.19,
+   "z": 2
+  },
+  {
+   "name": "front14",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    797,
+    1672
+   ],
+   "turn": 102,
+   "scale": 0.972,
+   "z": 2
+  },
+  {
+   "name": "front15",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    1118,
+    1713
+   ],
+   "turn": 99,
+   "scale": 1.04,
+   "z": 2
+  },
+  {
+   "name": "front16",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    1420,
+    1711
+   ],
+   "turn": -49,
+   "scale": 1.116,
+   "z": 2
+  },
+  {
+   "name": "front17",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    1723,
+    1689
+   ],
+   "turn": 97,
+   "scale": 0.382,
+   "z": 2
+  },
+  {
+   "name": "front18",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    2024,
+    1726
+   ],
+   "turn": 54,
+   "scale": 1.023,
+   "z": 2
+  },
+  {
+   "name": "front19",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    2313,
+    1694
+   ],
+   "turn": -90,
+   "scale": 0.953,
+   "z": 2
+  },
+  {
+   "name": "front20",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    2612,
+    1715
+   ],
+   "turn": 53,
+   "scale": 1.066,
+   "z": 2
+  },
+  {
+   "name": "front21",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    2926,
+    1702
+   ],
+   "turn": 86,
+   "scale": 1.037,
+   "z": 2
+  },
+  {
+   "name": "front22",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    -13,
+    1870
+   ],
+   "turn": 68,
+   "scale": 0.427,
+   "z": 2
+  },
+  {
+   "name": "front23",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    309,
+    1841
+   ],
+   "turn": 11,
+   "scale": 1.189,
+   "z": 2
+  },
+  {
+   "name": "front24",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    543,
+    1875
+   ],
+   "turn": -8,
+   "scale": 1.159,
+   "z": 2
+  },
+  {
+   "name": "front25",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    833,
+    1858
+   ],
+   "turn": -118,
+   "scale": 1.13,
+   "z": 2
+  },
+  {
+   "name": "front26",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    1134,
+    1853
+   ],
+   "turn": -29,
+   "scale": 1.095,
+   "z": 2
+  },
+  {
+   "name": "front27",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    1417,
+    1851
+   ],
+   "turn": 79,
+   "scale": 0.422,
+   "z": 2
+  },
+  {
+   "name": "front28",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1636,
+    1835
+   ],
+   "turn": 54,
+   "scale": 0.99,
+   "z": 2
+  },
+  {
+   "name": "front29",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    1876,
+    1850
+   ],
+   "turn": -165,
+   "scale": 1.121,
+   "z": 2
+  },
+  {
+   "name": "front30",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    2143,
+    1804
+   ],
+   "turn": -132,
+   "scale": 1.007,
+   "z": 2
+  },
+  {
+   "name": "front31",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    2393,
+    1815
+   ],
+   "turn": -167,
+   "scale": 0.995,
+   "z": 2
+  },
+  {
+   "name": "front32",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    2659,
+    1849
+   ],
+   "turn": 32,
+   "scale": 0.39,
+   "z": 2
+  },
+  {
+   "name": "front33",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    2901,
+    1800
+   ],
+   "turn": -34,
+   "scale": 1.176,
+   "z": 2
+  },
+  {
+   "name": "front34",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    -67,
+    2017
+   ],
+   "turn": -45,
+   "scale": 0.979,
+   "z": 2
+  },
+  {
+   "name": "front35",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    145,
+    1958
+   ],
+   "turn": 16,
+   "scale": 1.103,
+   "z": 2
+  },
+  {
+   "name": "front36",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    388,
+    2027
+   ],
+   "turn": 115,
+   "scale": 1.095,
+   "z": 2
+  },
+  {
+   "name": "front37",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    640,
+    2001
+   ],
+   "turn": -47,
+   "scale": 0.425,
+   "z": 2
+  },
+  {
+   "name": "front38",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    863,
+    1995
+   ],
+   "turn": 165,
+   "scale": 1.099,
+   "z": 2
+  },
+  {
+   "name": "front39",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    1171,
+    1978
+   ],
+   "turn": 142,
+   "scale": 1.102,
+   "z": 2
+  },
+  {
+   "name": "front40",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    1379,
+    1995
+   ],
+   "turn": 41,
+   "scale": 0.977,
+   "z": 2
+  },
+  {
+   "name": "front41",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    1602,
+    2021
+   ],
+   "turn": -45,
+   "scale": 1.107,
+   "z": 2
+  },
+  {
+   "name": "front42",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    1855,
+    1973
+   ],
+   "turn": 170,
+   "scale": 0.378,
+   "z": 2
+  },
+  {
+   "name": "front43",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    2103,
+    2023
+   ],
+   "turn": 34,
+   "scale": 1.19,
+   "z": 2
+  },
+  {
+   "name": "front44",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    2338,
+    1990
+   ],
+   "turn": -30,
+   "scale": 1.195,
+   "z": 2
+  },
+  {
+   "name": "front45",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    2579,
+    1989
+   ],
+   "turn": -77,
+   "scale": 1.196,
+   "z": 2
+  },
+  {
+   "name": "front46",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    2836,
+    2000
+   ],
+   "turn": -20,
+   "scale": 0.98,
+   "z": 2
+  },
+  {
+   "name": "front47",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    49,
+    2091
+   ],
+   "turn": 12,
+   "scale": 0.426,
+   "z": 2
+  },
+  {
+   "name": "front48",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    304,
+    2153
+   ],
+   "turn": -92,
+   "scale": 1.184,
+   "z": 2
+  },
+  {
+   "name": "front49",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    558,
+    2169
+   ],
+   "turn": -74,
+   "scale": 0.989,
+   "z": 2
+  },
+  {
+   "name": "front50",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    850,
+    2142
+   ],
+   "turn": 37,
+   "scale": 1.069,
+   "z": 2
+  },
+  {
+   "name": "front51",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    1157,
+    2151
+   ],
+   "turn": -72,
+   "scale": 0.98,
+   "z": 2
+  },
+  {
+   "name": "front52",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    1441,
+    2114
+   ],
+   "turn": 11,
+   "scale": 0.387,
+   "z": 2
+  },
+  {
+   "name": "front53",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    1717,
+    2150
+   ],
+   "turn": 33,
+   "scale": 1.04,
+   "z": 2
+  },
+  {
+   "name": "front54",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    1945,
+    2126
+   ],
+   "turn": 150,
+   "scale": 1.013,
+   "z": 2
+  },
+  {
+   "name": "front55",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    2269,
+    2091
+   ],
+   "turn": 100,
+   "scale": 1.086,
+   "z": 2
+  },
+  {
+   "name": "front56",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    2541,
+    2147
+   ],
+   "turn": 48,
+   "scale": 1.094,
+   "z": 2
+  },
+  {
+   "name": "front57",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    2819,
+    2121
+   ],
+   "turn": -39,
+   "scale": 0.433,
+   "z": 2
+  },
+  {
+   "name": "top0",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    300,
+    1440
+   ],
+   "turn": 70,
+   "scale": 1.1,
+   "z": 3
+  },
+  {
+   "name": "top1",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    820,
+    1480
+   ],
+   "turn": -30,
+   "scale": 0.42,
+   "z": 3
+  },
+  {
+   "name": "top2",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    1880,
+    1470
+   ],
+   "turn": 120,
+   "scale": 1.1,
+   "z": 3
+  },
+  {
+   "name": "top3",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    2160,
+    1480
+   ],
+   "turn": -60,
+   "scale": 1.05,
+   "z": 3
+  }
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "who": "skunk",
+   "part": "head",
+   "turn": -3
+  },
+  {
+   "t": 1.8,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.02
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.0,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.8,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.02
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.0,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.8,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.02
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.02
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 16.0,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 17.8,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.02
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 20.0,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 21.8,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.02
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 24.0,
+   "who": "skunk",
+   "part": "body",
+   "scale": [
+    1.0,
+    1.0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.6,
+   "who": "skunk",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 8.8,
+   "who": "skunk",
+   "part": "head",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.9,
+   "who": "skunk",
+   "part": "jaw",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 10.0,
+   "who": "skunk",
+   "part": "jaw",
+   "turn": -22,
+   "ease": "inout"
+  },
+  {
+   "t": 11.2,
+   "who": "skunk",
+   "part": "jaw",
+   "turn": -22,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "skunk",
+   "part": "jaw",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 12.2,
+   "who": "skunk",
+   "part": "head",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "skunk",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "skunk",
+   "part": "tail",
+   "turn": 2.0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.0,
+   "who": "skunk",
+   "part": "tail",
+   "turn": -1.5,
+   "ease": "inout"
+  },
+  {
+   "t": 22.0,
+   "who": "skunk",
+   "part": "tail",
+   "turn": 1.0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.0,
+   "who": "top2",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "top2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.2,
+   "who": "top2",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 18.5,
+   "who": "top2",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 19.0,
+   "who": "top2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 19.7,
+   "who": "top2",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "back3",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.5,
+   "who": "back3",
+   "move": [
+    -18,
+    4
+   ],
+   "ease": "inout"
+  }
+ ]
+}

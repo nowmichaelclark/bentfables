@@ -1,0 +1,186 @@
+{
+  "figure": "leaves-birch",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pexels-8236225-birch-crop.png",
+    "url": "https://images.pexels.com/photos/8236225/pexels-photo-8236225.jpeg?w=3200",
+    "page": "https://www.pexels.com/photo/8236225/",
+    "crop": "pixels (1350, 850) to (2750, 2269) of the 3200 px download (sha256 0bb7d369c1e078f37d7d0275473f7985ccde942c430f94ba156c3cd4feea28a6), saved as PNG with Pillow",
+    "sha256": "8e0d8cc373a4a7cfad71627539debac33a87e8893871468dc69b42471b03b27e"
+  },
+  "options": {
+    "pad": 0.0,
+    "smooth": 2.0,
+    "rim": 0,
+    "levels": [
+      1,
+      99
+    ]
+  },
+  "parts": [
+    {
+      "name": "b1",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          230,
+          120
+        ],
+        [
+          470,
+          120
+        ],
+        [
+          470,
+          545
+        ],
+        [
+          230,
+          545
+        ]
+      ]
+    },
+    {
+      "name": "b2",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          760,
+          110
+        ],
+        [
+          990,
+          110
+        ],
+        [
+          990,
+          505
+        ],
+        [
+          690,
+          505
+        ],
+        [
+          690,
+          180
+        ]
+      ]
+    },
+    {
+      "name": "b3",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          55,
+          620
+        ],
+        [
+          335,
+          620
+        ],
+        [
+          335,
+          1010
+        ],
+        [
+          55,
+          1010
+        ]
+      ]
+    },
+    {
+      "name": "b4",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          465,
+          620
+        ],
+        [
+          775,
+          620
+        ],
+        [
+          775,
+          895
+        ],
+        [
+          465,
+          895
+        ]
+      ]
+    },
+    {
+      "name": "b5",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          915,
+          470
+        ],
+        [
+          1145,
+          470
+        ],
+        [
+          1145,
+          805
+        ],
+        [
+          915,
+          805
+        ]
+      ]
+    },
+    {
+      "name": "b6",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          870,
+          950
+        ],
+        [
+          1145,
+          950
+        ],
+        [
+          1145,
+          1400
+        ],
+        [
+          870,
+          1400
+        ]
+      ]
+    },
+    {
+      "name": "b7",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          245,
+          1150
+        ],
+        [
+          670,
+          1150
+        ],
+        [
+          670,
+          1395
+        ],
+        [
+          245,
+          1395
+        ]
+      ]
+    }
+  ]
+}

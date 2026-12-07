@@ -9,7 +9,9 @@ The steps, for a figure folder assets/<figure>/:
            mask.png (full size) and preview.png (small, with a grid in
            picture pixels, for Claude to read).
 2. Claude  writes cut.json: the source picture, and each part as a polygon
-           in picture pixels, with its parent and its pin.
+           in picture pixels, with its parent and its pin. A part with
+           "shape" instead of "polygon" is a plain paper shape (an open
+           mouth): a polygon in picture pixels and a "grey".
 3. parts   Cuts each part at full size with a crisp paper edge and a pad at
            the joints, makes it black and white, and writes parts/*.png and
            <figure>.rig.json (plan/format.md).
@@ -192,25 +194,28 @@ def cmd_parts(args):
     del img
 
     names = [p["name"] for p in cut["parts"]]
+    # Shape parts are plain paper, not cut from the picture.
+    shapes = [p for p in cut["parts"] if "shape" in p]
+    cut_parts = [p for p in cut["parts"] if "shape" not in p]
     parts_dir = figure_dir / "parts"
     parts_dir.mkdir(exist_ok=True)
     rig_parts = []
     # The polygons without pads. One part may say "polygon": "rest": it
     # gets all of the figure that no other polygon has (often the body).
     plain = {}
-    for part in cut["parts"]:
+    for part in cut_parts:
         if part["polygon"] != "rest":
             plain[part["name"]] = np.asarray(polygon_mask(mask.size, part["polygon"], 0))
     union = np.zeros(mask.size[::-1], np.uint8)
     for m_ in plain.values():
         union = np.maximum(union, m_)
-    for part in cut["parts"]:
+    for part in cut_parts:
         if part["polygon"] == "rest":
             plain[part["name"]] = 255 - union
     zs = {p["name"]: p.get("z", i) for i, p in enumerate(cut["parts"])}
     fig_box = fig_alpha.getbbox()
 
-    for part in cut["parts"]:
+    for part in cut_parts:
         z = zs[part["name"]]
         if part["polygon"] == "rest":
             length = max(fig_box[2] - fig_box[0], fig_box[3] - fig_box[1])
@@ -225,7 +230,7 @@ def cmd_parts(args):
         own = Image.fromarray(plain[part["name"]])
         grown = np.asarray(grow(own, pad))
         below = np.zeros_like(grown)
-        for other in cut["parts"]:
+        for other in cut_parts:
             if zs[other["name"]] < z:
                 below = np.maximum(below, plain[other["name"]])
         region = np.where(below > 0, plain[part["name"]], grown)
@@ -298,6 +303,18 @@ def cmd_parts(args):
             [p["offset"][0] + pin[0], p["offset"][1] + pin[1]]
         q["z"] = p["z"]
         out_parts.append(q)
+    # A shape uses its parent's picture pixels: pin and at are (0, 0).
+    for s_ in shapes:
+        par = by_name.get(s_.get("parent"))
+        if par is None:
+            sys.exit(f"shape {s_['name']}: it needs a parent part")
+        ox, oy = par["offset"]
+        pts = [[x - ox, y - oy] for x, y in s_["shape"]]
+        out_parts.append({"name": s_["name"],
+                          "shape": {"kind": "polygon", "points": pts},
+                          "grey": s_.get("grey", 0.0), "parent": par["name"],
+                          "pin": [0, 0], "at": [0, 0], "z": zs[s_["name"]]})
+    out_parts.sort(key=lambda q: q["z"])
     rig = {"format": "bentfables-rig 1", "name": cut["figure"], "parts": out_parts}
     rig_path = figure_dir / f"{cut['figure']}.rig.json"
     rig_path.write_text(json.dumps(rig, indent=2) + "\n")
@@ -332,7 +349,8 @@ def cmd_sheet(args):
     rig_path, = figure_dir.glob("*.rig.json")
     rig = json.loads(rig_path.read_text())
     pos = place(rig)
-    ims = {p["name"]: Image.open(figure_dir / p["file"]) for p in rig["parts"]}
+    ims = {p["name"]: Image.open(figure_dir / p["file"])
+           for p in rig["parts"] if "file" in p}
     W = max(pos[n][0] + im.width for n, im in ims.items())
     H = max(pos[n][1] + im.height for n, im in ims.items())
     k = PREVIEW_W / W
@@ -340,6 +358,8 @@ def cmd_sheet(args):
     whole = Image.new("RGB", size, (150, 150, 150))
     thumbs = []
     for p in sorted(rig["parts"], key=lambda p: p.get("z", 0)):
+        if p["name"] not in ims:
+            continue
         im = ims[p["name"]]
         sw = max(1, round(im.width * k)); sh = max(1, round(im.height * k))
         small = im.convert("LA").resize((sw, sh), Image.Resampling.LANCZOS)

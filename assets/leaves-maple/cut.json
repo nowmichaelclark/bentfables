@@ -1,0 +1,66 @@
+{
+  "figure": "leaves-maple",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pexels-5533464-maple-leaves.jpg",
+    "url": "https://images.pexels.com/photos/5533464/pexels-photo-5533464.jpeg?w=2800",
+    "page": "https://www.pexels.com/photo/5533464/",
+    "sha256": "9048123b669fa18b32a9ccb992c0769d760da1c3a579b9ffc9d5173468504b27"
+  },
+  "options": {
+    "pad": 0.0,
+    "smooth": 2.0,
+    "rim": 0,
+    "levels": [
+      1,
+      99
+    ]
+  },
+  "parts": [
+    {
+      "name": "m1",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          140,
+          420
+        ],
+        [
+          1180,
+          420
+        ],
+        [
+          1180,
+          1680
+        ],
+        [
+          140,
+          1680
+        ]
+      ]
+    },
+    {
+      "name": "m2",
+      "parent": null,
+      "pin": null,
+      "polygon": [
+        [
+          1580,
+          215
+        ],
+        [
+          2720,
+          215
+        ],
+        [
+          2720,
+          1580
+        ],
+        [
+          1580,
+          1580
+        ]
+      ]
+    }
+  ]
+}

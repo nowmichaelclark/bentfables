@@ -1,0 +1,97 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "leaves-birch",
+  "parts": [
+    {
+      "name": "b1",
+      "file": "parts/b1.png",
+      "pin": [
+        112,
+        203
+      ],
+      "at": [
+        357,
+        334
+      ],
+      "z": 0
+    },
+    {
+      "name": "b2",
+      "file": "parts/b2.png",
+      "pin": [
+        150,
+        195
+      ],
+      "at": [
+        840,
+        311
+      ],
+      "z": 1
+    },
+    {
+      "name": "b3",
+      "file": "parts/b3.png",
+      "pin": [
+        139,
+        191
+      ],
+      "at": [
+        199,
+        817
+      ],
+      "z": 2
+    },
+    {
+      "name": "b4",
+      "file": "parts/b4.png",
+      "pin": [
+        153,
+        139
+      ],
+      "at": [
+        617,
+        757
+      ],
+      "z": 3
+    },
+    {
+      "name": "b5",
+      "file": "parts/b5.png",
+      "pin": [
+        114,
+        166
+      ],
+      "at": [
+        1032,
+        640
+      ],
+      "z": 4
+    },
+    {
+      "name": "b6",
+      "file": "parts/b6.png",
+      "pin": [
+        138,
+        225
+      ],
+      "at": [
+        1009,
+        1176
+      ],
+      "z": 5
+    },
+    {
+      "name": "b7",
+      "file": "parts/b7.png",
+      "pin": [
+        213,
+        124
+      ],
+      "at": [
+        459,
+        1267
+      ],
+      "z": 6
+    }
+  ]
+}
