@@ -13,6 +13,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D7 | The first videos need no music. Mikey can add music himself when he uploads them to YouTube. The Ballad Falls music (B-002) comes later. | Mikey, 2026-12-07 |
 | D8 | Each video has its own feel. The first video is gentle and looks somewhat natural: a skunk lies among fallen leaves, opens its mouth and moves its paws, legs or belly a little. | Mikey, 2026-12-07 |
 | D9 | The YouTube videos are 4:3 at 4K, 30 fps, in high quality. Mikey's export settings show the target (`tech.md`, "Output"). The settings can change. | Mikey, 2026-12-07 |
+| D10 | Tools are written in Rust where a good Rust option exists, to keep them fast and light on the laptop. Python stays only where Rust has no good option (for example the one-time PyTorch export of a model). | Mikey, 2026-12-08 |
 
 ## Decided against
 
