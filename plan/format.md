@@ -1,0 +1,147 @@
+# The rig and scene formats
+
+Version 1. The renderer (`src/`) reads these files. The cutting tool
+(`tools/cut.py`) writes rig files. Later, the Broken Friends player reads
+both. So keep them small and plain.
+
+Both files are JSON. Each file starts with a `format` field. A reader must
+refuse a file with a format that it does not know. Unknown fields are
+errors too, so that a typing mistake does not pass in silence.
+
+## Units
+
+- **Picture pixels.** A part's own picture uses its own pixels. (0, 0) is
+  the top left corner. x goes right and y goes down.
+- **Stage pixels.** The stage is the 4K master frame: 2880 × 2160, 4:3.
+  (0, 0) is the top left corner. The draft (960 × 720) and the contact sheet
+  scale the whole stage down. So a scene looks the same at each size.
+- **Angles** are in degrees. A positive angle turns clockwise on the screen
+  (because y goes down).
+- **Times** are in seconds from the start of the scene.
+
+## The rig file (`<figure>.rig.json`)
+
+One figure: a tree of parts that turn on pins.
+
+```json
+{
+  "format": "bentfables-rig 1",
+  "name": "skunk",
+  "parts": [
+    { "name": "body", "file": "body.png", "pin": [820, 400], "z": 0 },
+    { "name": "head", "file": "head.png", "parent": "body",
+      "pin": [600, 300], "at": [1500, 250], "z": 2 },
+    { "name": "jaw_closed", "file": "jaw_closed.png", "parent": "head",
+      "pin": [80, 40], "at": [420, 380], "z": 1, "swap": "jaw" },
+    { "name": "jaw_open", "file": "jaw_open.png", "parent": "head",
+      "pin": [80, 40], "at": [420, 380], "z": 1, "swap": "jaw" },
+    { "name": "mouth", "shape": { "kind": "ellipse", "size": [200, 90] },
+      "grey": 0.0, "parent": "head", "pin": [100, 45], "at": [460, 400],
+      "z": 0 }
+  ]
+}
+```
+
+The fields of a part:
+
+| Field | Need | Meaning |
+|---|---|---|
+| `name` | yes | A name that is unique in the rig. Scene keys use it. |
+| `file` | `file` or `shape` | A PNG with alpha, relative to the rig file. The renderer makes it grey. |
+| `shape` | `file` or `shape` | A plain paper shape instead of a picture. See below. |
+| `grey` | no | The grey of a shape, 0 (black) to 1 (white). Default 0.5. |
+| `parent` | no | The part that this part hangs on. No parent: the part is a root. |
+| `pin` | yes | The point in this part's own picture that the part turns on. |
+| `at` | no | Where the pin sits, in the parent's picture pixels. For a root, in the figure's own space (see the scene's `at`). Default `[0, 0]`. |
+| `z` | no | The draw order in the whole figure. A higher `z` draws on top. Default 0. Same `z`: the order in the file. |
+| `swap` | no | A swap group. Only one part of a group shows at a time. The first part of the group in the file shows at the start. |
+| `hidden` | no | `true`: the part does not show at the start. Default `false`. |
+
+A child moves, turns and scales with its parent. A hidden part hides its
+children too. `z` does not follow the tree: a child can draw behind its
+parent.
+
+### Shapes
+
+| `kind` | Fields | Picture pixels |
+|---|---|---|
+| `rect` | `size: [w, h]` | (0, 0) to (w, h) |
+| `ellipse` | `size: [w, h]` | the ellipse in the box (0, 0) to (w, h) |
+| `polygon` | `points: [[x, y], ...]` | the points as given |
+
+The pads at the joints are part of the PNG. The cutting tool adds them.
+
+## The scene file (`<scene>.scene.json`)
+
+```json
+{
+  "format": "bentfables-scene 1",
+  "length": 5.0,
+  "drawn_fps": 15,
+  "seed": 7,
+  "paper": { "grey": 0.92, "grain": 0.05 },
+  "cast": [
+    { "name": "man", "rig": "man.rig.json", "at": [1440, 1500],
+      "scale": 1.0, "z": 1 },
+    { "name": "leaf1", "rig": "../assets/leaves/leaf1.rig.json",
+      "at": [600, 1900], "turn": 20, "scale": 0.5, "z": 2 }
+  ],
+  "keys": [
+    { "t": 0.0, "who": "man", "part": "arm_r", "turn": 0 },
+    { "t": 1.0, "who": "man", "part": "arm_r", "turn": -60, "ease": "inout" },
+    { "t": 2.0, "who": "man", "part": "jaw_open", "show": true },
+    { "t": 2.0, "who": "leaf1", "move": [10, 0], "ease": "linear" }
+  ]
+}
+```
+
+The top fields:
+
+| Field | Need | Meaning |
+|---|---|---|
+| `length` | yes | The length of the video, in seconds. |
+| `drawn_fps` | no | The drawings for each second: 30, 15 or 10. The video is always 30 fps, so each drawing holds for 1, 2 or 3 frames. Default 15. |
+| `seed` | no | The seed of the paper grain. Default 0. |
+| `paper` | no | The paper behind the cast: `grey` (default 0.92) and `grain`, the strength of the grain (default 0.05). The grain covers the whole frame. |
+| `cast` | yes | The figures and props on the stage. A prop is a rig with one part. |
+| `keys` | no | The keys, in any order. |
+
+A cast member: `name` (unique), `rig` (relative to the scene file), `at`
+(stage pixels, where the figure's space starts, default `[0, 0]`), `turn`
+(default 0), `scale` (one number or `[x, y]`, default 1) and `z` (default
+0). A higher `z` draws on top of a lower one. Inside a figure, the parts
+use the rig's `z`.
+
+### Keys
+
+A key sets one or more channels of one part at time `t`. Without `part`,
+the key moves the whole cast member.
+
+| Channel | Value | Meaning | Start value |
+|---|---|---|---|
+| `turn` | degrees | Turns the part on its pin. Added to the rig. | 0 |
+| `move` | `[dx, dy]` | Moves the pin, in the parent's picture pixels (stage pixels for a whole member). | `[0, 0]` |
+| `scale` | number or `[x, y]` | Scales the part around its pin. x and y apart, so that a belly can breathe. | `[1, 1]` |
+| `show` | `true`/`false` | Shows or hides the part. If the part is in a swap group, `true` hides the other parts of the group. | from the rig |
+
+`ease` says how a channel gets to this key from the key before it:
+
+- `step` (default): the value holds until `t`, then jumps.
+- `linear`: an even change from the key before.
+- `inout`: a smooth change that starts slow and ends slow.
+
+`show` is always a step. Before the first key of a channel, the channel
+has its start value (the first key can use `ease` to move from the start
+value from time 0). After the last key, the value holds.
+
+### Time and frames
+
+The video has 30 frames each second. Frame `n` shows drawing
+`d = floor(n × drawn_fps / 30)`, at time `d / drawn_fps`. So the keys are
+sampled only at drawn times, and each drawing holds for its frames.
+
+## Same input, same video
+
+The renderer uses no clock and no random state other than `seed`. The
+grain is the same in each drawing, so the paper does not "boil" (a first
+guess; a scene option can add a boil later).
