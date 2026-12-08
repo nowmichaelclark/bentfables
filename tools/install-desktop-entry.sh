@@ -18,7 +18,7 @@ Exec=bash "$repo/tools/bent-app.sh"
 Path=$repo
 Icon=applications-graphics
 Terminal=false
-Categories=Graphics;AudioVideo;
+Categories=Graphics;
 StartupWMClass=bentfables
 ENTRY
 command -v update-desktop-database >/dev/null && update-desktop-database "$dir" 2>/dev/null || true
