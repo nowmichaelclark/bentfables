@@ -22,12 +22,12 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 | # | Row | Status |
 |---|---|---|
 | B-007 | Watch the tuned skunk video (v2, 30 fps) and say how it feels | **ready** |
+| B-011 | Try puppet mode on the skunk: move the jaw and tail, save, and say which controls feel right | **ready** |
 
 ## Build
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-011 | Puppet mode: drive the jaw or tail while the scene plays, save the take | Opus 5.5, medium | waiting on the B-007 tune |
 | B-010 | The skunk in the Georgia woods: the new background and leaves in the scene | Sonnet 5.5, medium | waiting on the B-007 tune |
 | B-012 | The cutting tool in Rust (D10) | Opus 5.5, medium | waiting on B-011 (`Cargo.toml`) |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |

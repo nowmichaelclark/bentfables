@@ -9,6 +9,10 @@ pub struct Track {
 }
 
 impl Track {
+    pub fn is_empty(&self) -> bool {
+        self.keys.is_empty()
+    }
+
     pub fn push(&mut self, t: f32, ease: Ease, v: [f32; 2]) {
         self.keys.push((t, ease, v));
     }
@@ -56,6 +60,10 @@ pub struct Channels {
 }
 
 impl Channels {
+    pub fn is_empty(&self) -> bool {
+        self.turn.is_empty() && self.mov.is_empty() && self.scale.is_empty() && self.show.is_empty()
+    }
+
     pub fn add(&mut self, k: &Key) {
         if let Some(v) = k.turn {
             self.turn.push(k.t, k.ease, [v, 0.0]);

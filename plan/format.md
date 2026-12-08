@@ -139,6 +139,37 @@ the key moves the whole cast member.
 has its start value. The first key can use `ease` to move from the start
 value at time 0. After the last key, the value holds.
 
+A key can also have `take`, a label such as `"jaw-2"`. The puppet window
+writes it (see below). A reader that only plays the scene ignores it.
+
+### Puppet takes
+
+`bent puppet <scene>` plays the scene in a window. Mikey moves one joint
+while it plays. A joint is a part with a parent, in a figure with more
+than one part. A take is the time from when he presses the mouse button
+(or an arrow key) to when he lets go. A take also ends at the end of the
+loop.
+
+The window samples the joint's `turn` at each drawn time of the take. A
+save writes the take into the scene file as plain keys:
+
+- The `turn` channel of that part loses its keys from the first to the
+  last sample of the take. A key with other channels keeps them.
+- The samples are thinned to few keys (Ramer-Douglas-Peucker, 0.5°). Each
+  key is a `turn` key with `"ease": "linear"` and the label of the take.
+  The label is the part's name and a number: `jaw-1`, `jaw-2` and on.
+
+```json
+{ "t": 2.0, "who": "skunk", "part": "jaw", "turn": 0.0, "ease": "linear", "take": "jaw-1" }
+```
+
+So a take is ordinary keys. The render and the game need nothing new, and
+the same file still makes the same video. A script that writes a scene
+again must keep the keys that have a `take`, or the takes are lost.
+
+A save changes only `keys`, and writes the file with one space of
+indent, as the scene scripts do.
+
 ### Time and frames
 
 The video has 30 frames each second. Frame `n` shows drawing

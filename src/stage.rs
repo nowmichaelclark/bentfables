@@ -1,7 +1,7 @@
 //! A scene with its rigs and pictures loaded, ready to draw.
 
 use crate::anim::Channels;
-use crate::format::{self, Pair, Scene, Shape};
+use crate::format::{self, Key, Pair, Scene, Shape};
 use std::collections::HashMap;
 use std::path::Path;
 use tiny_skia::{
@@ -13,6 +13,23 @@ use tiny_skia::{
 /// not shimmer.
 pub struct Picture {
     levels: Vec<Pixmap>,
+    /// The number of big levels that `keep_small_levels` dropped.
+    dropped: usize,
+}
+
+impl Picture {
+    /// The level to draw with transform `tr` (counted from full size).
+    fn level_for(&self, tr: Transform) -> usize {
+        // How much the picture shrinks on the screen.
+        let det = (tr.sx * tr.sy - tr.kx * tr.ky).abs();
+        let mut s = det.sqrt();
+        let mut level = 0;
+        while s < 0.5 && level + 1 < self.levels.len() + self.dropped {
+            s *= 2.0;
+            level += 1;
+        }
+        level
+    }
 }
 
 pub enum Look {
@@ -33,6 +50,7 @@ pub struct StagePart {
 }
 
 pub struct StageMember {
+    pub name: String,
     pub at: [f32; 2],
     pub turn: f32,
     pub scale: [f32; 2],
@@ -52,6 +70,12 @@ pub struct Stage {
     pub grain: f32,
     /// In draw order.
     pub cast: Vec<StageMember>,
+    /// The puppet window's live value: (member, part, turn). It replaces
+    /// the `turn` channel of that part while Mikey moves it.
+    pub live: Option<(usize, usize, f32)>,
+    /// The filter for pictures: bicubic for the video, bilinear for the
+    /// puppet window, which must be fast.
+    pub quality: FilterQuality,
 }
 
 impl Stage {
@@ -66,44 +90,94 @@ impl Stage {
             let rig_path = format::beside(scene_path, &m.rig);
             cast.push(load_member(m, &rig_path)?);
         }
-        for k in &scene.keys {
-            let &mi = names
-                .get(&k.who)
-                .ok_or_else(|| format!("a key at t={} names {:?}, not in the cast", k.t, k.who))?;
-            let member = &mut cast[mi];
-            match &k.part {
-                None => member.ch.add(k),
-                Some(p) => {
-                    let pi = member
-                        .parts
-                        .iter()
-                        .position(|x| &x.name == p)
-                        .ok_or_else(|| {
-                            format!(
-                                "a key at t={} names part {:?} of {:?}, not in its rig",
-                                k.t, p, k.who
-                            )
-                        })?;
-                    member.parts[pi].ch.add(k);
-                }
-            }
-        }
-        for m in &mut cast {
-            m.ch.finish();
-            for p in &mut m.parts {
-                p.ch.finish();
-            }
-        }
         // A stable sort: same z, the order of the file.
         cast.sort_by_key(|m| m.z);
-        Ok(Stage {
+        let mut stage = Stage {
             length: scene.length,
             drawn_fps: scene.drawn_fps,
             seed: scene.seed,
             paper_grey: scene.paper.grey,
             grain: scene.paper.grain,
             cast,
-        })
+            live: None,
+            quality: FilterQuality::Bicubic,
+        };
+        stage.set_keys(&scene.keys)?;
+        Ok(stage)
+    }
+
+    /// Replaces all the keys. The pictures stay loaded.
+    pub fn set_keys(&mut self, keys: &[Key]) -> Result<(), String> {
+        for m in &mut self.cast {
+            m.ch = Channels::default();
+            for p in &mut m.parts {
+                p.ch = Channels::default();
+            }
+        }
+        for k in keys {
+            let mi = self
+                .member(&k.who)
+                .ok_or_else(|| format!("a key at t={} names {:?}, not in the cast", k.t, k.who))?;
+            let member = &mut self.cast[mi];
+            match &k.part {
+                None => member.ch.add(k),
+                Some(p) => {
+                    let pi = member.part(p).ok_or_else(|| {
+                        format!(
+                            "a key at t={} names part {:?} of {:?}, not in its rig",
+                            k.t, p, k.who
+                        )
+                    })?;
+                    member.parts[pi].ch.add(k);
+                }
+            }
+        }
+        for m in &mut self.cast {
+            m.ch.finish();
+            for p in &mut m.parts {
+                p.ch.finish();
+            }
+        }
+        Ok(())
+    }
+
+    /// The index of a cast member in `cast`.
+    pub fn member(&self, name: &str) -> Option<usize> {
+        self.cast.iter().position(|m| m.name == name)
+    }
+
+    /// Drops the picture levels that are bigger than a picture of width
+    /// `out_w` needs at time 0, so that a small window uses less RAM. One
+    /// bigger level stays, for keys that scale a part up.
+    pub fn keep_small_levels(&mut self, out_w: u32) {
+        let view = view_of(out_w);
+        for m in &mut self.cast {
+            let (world, _) = pose_member(m, 0.0, view, None);
+            for (p, tr) in m.parts.iter_mut().zip(world) {
+                if let Look::Picture(pic) = &mut p.look {
+                    let level = pic.level_for(tr);
+                    pic.levels.drain(..level.saturating_sub(1));
+                    pic.dropped += level.saturating_sub(1);
+                }
+            }
+        }
+    }
+
+    /// Where the pin of a part is in a picture of width `out_w` at time `t`.
+    pub fn pin_at(&self, member: usize, part: usize, t: f32, out_w: u32) -> (f32, f32) {
+        let m = &self.cast[member];
+        let (world, _) = pose_member(m, t, view_of(out_w), self.live_for(member));
+        let pin = m.parts[part].pin;
+        let mut pt = [tiny_skia::Point::from_xy(pin[0], pin[1])];
+        world[part].map_points(&mut pt);
+        (pt[0].x, pt[0].y)
+    }
+
+    fn live_for(&self, member: usize) -> Option<(usize, f32)> {
+        match self.live {
+            Some((mi, pi, v)) if mi == member => Some((pi, v)),
+            _ => None,
+        }
     }
 
     /// The number of video frames.
@@ -114,44 +188,83 @@ impl Stage {
     /// Draws the stage at time `t` into `pix`, which can be any size with
     /// the 4:3 shape of the stage. The paper grain is added later.
     pub fn draw(&self, t: f32, pix: &mut Pixmap) {
-        let g = grey_byte(self.paper_grey);
-        pix.fill(tiny_skia::Color::from_rgba8(g, g, g, 255));
-        let out_scale = pix.width() as f32 / format::STAGE_W;
-        let view = Transform::from_scale(out_scale, out_scale);
-        for m in &self.cast {
-            self.draw_member(m, t, view, pix);
+        self.fill_paper(pix);
+        for mi in 0..self.cast.len() {
+            self.draw_member(mi, t, pix);
         }
     }
 
-    fn draw_member(&self, m: &StageMember, t: f32, view: Transform, pix: &mut Pixmap) {
-        let (turn, mv, sc) = m.ch.pose(t);
-        let base = view
-            .pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
-            .pre_concat(Transform::from_rotate(m.turn + turn))
-            .pre_scale(m.scale[0] * sc[0], m.scale[1] * sc[1]);
+    /// Fills `pix` with the paper, without grain.
+    pub fn fill_paper(&self, pix: &mut Pixmap) {
+        let g = grey_byte(self.paper_grey);
+        pix.fill(tiny_skia::Color::from_rgba8(g, g, g, 255));
+    }
 
-        let shown = shown_parts(m, t);
-        let mut world = vec![Transform::identity(); m.parts.len()];
-        let mut visible = vec![false; m.parts.len()];
-        for (i, p) in m.parts.iter().enumerate() {
-            let (turn, mv, sc) = p.ch.pose(t);
-            let local = Transform::from_translate(p.at[0] + mv[0], p.at[1] + mv[1])
-                .pre_concat(Transform::from_rotate(turn))
-                .pre_scale(sc[0], sc[1])
-                .pre_translate(-p.pin[0], -p.pin[1]);
-            let (parent_world, parent_visible) = match p.parent {
-                Some(pi) => (world[pi], visible[pi]),
-                None => (base, true),
-            };
-            world[i] = parent_world.pre_concat(local);
-            visible[i] = parent_visible && shown[i];
-        }
+    /// Draws one cast member at time `t` on top of `pix`.
+    pub fn draw_member(&self, mi: usize, t: f32, pix: &mut Pixmap) {
+        let m = &self.cast[mi];
+        let (world, visible) = pose_member(m, t, view_of(pix.width()), self.live_for(mi));
         for &i in &m.draw_order {
             if visible[i] {
-                draw_look(&m.parts[i].look, world[i], pix);
+                draw_look(&m.parts[i].look, world[i], self.quality, pix);
             }
         }
     }
+}
+
+impl StageMember {
+    /// A member with no keys and one part looks the same at each time.
+    pub fn is_still(&self) -> bool {
+        self.parts.len() == 1 && self.ch.is_empty() && self.parts.iter().all(|p| p.ch.is_empty())
+    }
+
+    pub fn part(&self, name: &str) -> Option<usize> {
+        self.parts.iter().position(|p| p.name == name)
+    }
+}
+
+/// The stage to a picture of width `out_w`.
+fn view_of(out_w: u32) -> Transform {
+    let s = out_w as f32 / format::STAGE_W;
+    Transform::from_scale(s, s)
+}
+
+/// The transform of each part of a member at time `t`, and whether it
+/// shows. `live` replaces the turn of one part.
+fn pose_member(
+    m: &StageMember,
+    t: f32,
+    view: Transform,
+    live: Option<(usize, f32)>,
+) -> (Vec<Transform>, Vec<bool>) {
+    let (turn, mv, sc) = m.ch.pose(t);
+    let base = view
+        .pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
+        .pre_concat(Transform::from_rotate(m.turn + turn))
+        .pre_scale(m.scale[0] * sc[0], m.scale[1] * sc[1]);
+
+    let shown = shown_parts(m, t);
+    let mut world = vec![Transform::identity(); m.parts.len()];
+    let mut visible = vec![false; m.parts.len()];
+    for (i, p) in m.parts.iter().enumerate() {
+        let (mut turn, mv, sc) = p.ch.pose(t);
+        if let Some((li, v)) = live
+            && li == i
+        {
+            turn = v;
+        }
+        let local = Transform::from_translate(p.at[0] + mv[0], p.at[1] + mv[1])
+            .pre_concat(Transform::from_rotate(turn))
+            .pre_scale(sc[0], sc[1])
+            .pre_translate(-p.pin[0], -p.pin[1]);
+        let (parent_world, parent_visible) = match p.parent {
+            Some(pi) => (world[pi], visible[pi]),
+            None => (base, true),
+        };
+        world[i] = parent_world.pre_concat(local);
+        visible[i] = parent_visible && shown[i];
+    }
+    (world, visible)
 }
 
 fn grey_byte(v: f32) -> u8 {
@@ -184,7 +297,7 @@ fn shown_parts(m: &StageMember, t: f32) -> Vec<bool> {
     shown
 }
 
-fn draw_look(look: &Look, tr: Transform, pix: &mut Pixmap) {
+fn draw_look(look: &Look, tr: Transform, quality: FilterQuality, pix: &mut Pixmap) {
     match look {
         Look::Shape(path, grey) => {
             let mut paint = Paint::default();
@@ -194,24 +307,16 @@ fn draw_look(look: &Look, tr: Transform, pix: &mut Pixmap) {
             pix.fill_path(path, &paint, FillRule::Winding, tr, None);
         }
         Look::Picture(pic) => {
-            // How much the picture shrinks on the screen.
-            let det = (tr.sx * tr.sy - tr.kx * tr.ky).abs();
-            let shrink = det.sqrt();
-            let mut level = 0;
-            let mut s = shrink;
-            while s < 0.5 && level + 1 < pic.levels.len() {
-                s *= 2.0;
-                level += 1;
-            }
+            let level = pic.level_for(tr).max(pic.dropped);
             let f = (1u32 << level) as f32;
             let paint = PixmapPaint {
-                quality: FilterQuality::Bicubic,
+                quality,
                 ..PixmapPaint::default()
             };
             pix.draw_pixmap(
                 0,
                 0,
-                pic.levels[level].as_ref(),
+                pic.levels[level - pic.dropped].as_ref(),
                 &paint,
                 tr.pre_scale(f, f),
                 None,
@@ -304,6 +409,7 @@ fn load_member(m: &format::Member, rig_path: &Path) -> Result<StageMember, Strin
     draw_order.sort_by_key(|&i| (parts[i].z, order[i]));
 
     Ok(StageMember {
+        name: m.name.clone(),
         at: m.at,
         turn: m.turn,
         scale: m.scale.unwrap_or(Pair::One(1.0)).xy(),
@@ -353,7 +459,7 @@ fn load_picture(path: &Path) -> Result<Picture, String> {
         }
         levels.push(half(last));
     }
-    Ok(Picture { levels })
+    Ok(Picture { levels, dropped: 0 })
 }
 
 /// A picture at half the size: each pixel is the mean of a 2 × 2 block.

@@ -53,27 +53,25 @@ leaves in a pile that overlaps (Mikey's note). Keep the background
 quiet, so that the skunk stays the subject. Render both frame rates again, or only the one Mikey chose. Send the video to Mikey and
 mark B-007 **ready** again. Done when: the new video is sent.
 
-## B-011 Puppet mode
+## B-011 Try puppet mode
 
-Mikey, 2026-12-08: "controls to be able to [...] control these characters
-like they are puppets [...] while the clip was playing I could control the
-movement of the mouth or the tail then and that could be saved as part of
-the animation."
+Built 2026-12-08. Mikey tries it and says how the controls feel. Run it
+on a copy of a scene first, because a save writes into the scene file:
 
-- `bent puppet <scene>` opens a native window (no web browser, D10: Rust).
-  It plays the scene in a loop at draft size, in real time.
-- Mikey picks a joint (for example the jaw or the tail) and moves it with
-  the mouse or keys while the scene plays. A take records his moves.
-- A take is saved as keys in the scene file, thinned to few keys. So the
-  render stays "same input, same video", and the game can read it.
-  Write the format in `plan/format.md`.
-- He can undo a take, and try a joint again over the old take.
-- Start with the mouse and the keyboard. Ask Mikey which controls feel
-  right (mouse, keys, a game pad) as a taste question.
-- Light on the laptop: under about 1.5 GB of RAM. Use small mip levels of
-  the parts for the window. Measure the frame rate in the window.
-- Done when: Mikey can open the skunk scene, move the jaw and the tail
-  while it plays, save, and the render shows his moves.
+```bash
+cargo run --release -- puppet scenes/skunk-30.scene.json
+```
+
+- Tab picks the joint (the jaw first). Space plays or pauses.
+- Hold the left mouse button and drag up or down, or hold Up or Down: a
+  take. Z undoes the last take. S saves. Esc quits.
+- Then `bent <scene> --out take.mp4` shows the takes in the video.
+
+Ask Mikey: do the mouse and the keys feel right, or does he want a game
+pad, or the joint to point at the mouse? Is the turn too fast or too slow
+(0.5° for each pixel, 90° each second)? Note: `scenes/skunk_scene.py`
+writes the skunk scenes again and deletes takes, until it keeps the keys
+that have a `take` (`plan/format.md`, "Puppet takes").
 
 ## B-012 The cutting tool in Rust
 

@@ -145,6 +145,9 @@ pub struct Key {
     pub show: Option<bool>,
     #[serde(default)]
     pub ease: Ease,
+    /// The puppet take that wrote this key. The renderer ignores it.
+    #[allow(dead_code)]
+    pub take: Option<String>,
 }
 
 fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {

@@ -4,6 +4,7 @@
 mod anim;
 mod format;
 mod grain;
+mod puppet;
 mod stage;
 
 use std::io::Write;
@@ -13,11 +14,17 @@ use tiny_skia::Pixmap;
 
 const USAGE: &str = "\
 usage: bent <scene.scene.json> [--out FILE.mp4] [--master] [--sheet FILE.png]
+       bent puppet <scene.scene.json> [--width PIXELS] [--bench]
 
   --out FILE     write the MP4 (the draft, 960 x 720, unless --master)
   --master       write the 4K master (2880 x 2160, CRF 10, preset slow)
   --sheet FILE   write a contact sheet: 12 frames, 1280 x 720
-At least one of --out and --sheet.";
+At least one of --out and --sheet.
+
+  puppet         play the scene in a window and move a joint like a puppet;
+                 S saves the takes into the scene file as keys
+  --width N      the width of the window (default 640)
+  --bench        draw 3 seconds without a window and print the speed";
 
 struct Args {
     scene: PathBuf,
@@ -56,7 +63,51 @@ fn parse_args() -> Result<Args, String> {
     })
 }
 
+fn puppet_args(mut it: impl Iterator<Item = String>) -> Result<puppet::Opts, String> {
+    let (mut scene, mut width, mut bench) = (None, 640, false);
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--width" => {
+                width = it
+                    .next()
+                    .and_then(|v| v.parse().ok())
+                    .ok_or("--width needs a number")?
+            }
+            "--bench" => bench = true,
+            "-h" | "--help" => return Err(String::new()),
+            s if s.starts_with('-') => return Err(format!("unknown option {s}")),
+            s => {
+                if scene.replace(PathBuf::from(s)).is_some() {
+                    return Err("give one scene".into());
+                }
+            }
+        }
+    }
+    Ok(puppet::Opts {
+        scene: scene.ok_or("give a scene file")?,
+        width,
+        bench,
+    })
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("puppet") {
+        let opts = match puppet_args(std::env::args().skip(2)) {
+            Ok(o) => o,
+            Err(e) => {
+                if !e.is_empty() {
+                    eprintln!("bent: {e}");
+                }
+                eprintln!("{USAGE}\n\n{}", puppet::HELP);
+                std::process::exit(2);
+            }
+        };
+        if let Err(e) = puppet::run(&opts) {
+            eprintln!("bent: {e}");
+            std::process::exit(1);
+        }
+        return;
+    }
     let args = match parse_args() {
         Ok(a) => a,
         Err(e) => {
