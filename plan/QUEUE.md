@@ -29,5 +29,6 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 |---|---|---|---|
 | B-010 | The skunk in the Georgia woods: the new background and leaves in the scene | Sonnet 5.5, medium | **running** |
 | B-012 | The cutting tool in Rust (D10) | Opus 5.5, medium | **running** |
-| B-013 | Puppet mode, second pass: light the picked part, and keyframes (Mikey's notes) | Opus 5.5, medium | waiting on B-012 (`src/`) |
+| B-013 | Puppet mode, second pass: light the picked part, and pose-by-pose keyframes (D12) | Opus 5.5, medium | waiting on B-012 (`src/`) |
+| B-014 | Joint limits: a range of motion for each joint, set by Claude, changed or unlocked by Mikey (D13) | Opus 5.5, medium | waiting on B-013 (`src/puppet.rs`) |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |

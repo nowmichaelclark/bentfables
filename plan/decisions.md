@@ -15,6 +15,8 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D9 | The YouTube videos are 4:3 at 4K, 30 fps, in high quality. Mikey's export settings show the target (`tech.md`, "Output"). The settings can change. | Mikey, 2026-12-07 |
 | D10 | Tools are written in Rust where a good Rust option exists, to keep them fast and light on the laptop. Python stays only where Rust has no good option (for example the one-time PyTorch export of a model). | Mikey, 2026-12-08 |
 | D11 | The skunk video uses 30 drawn fps ("Let's stick with 30fps for now"). | Mikey, 2026-12-08 |
+| D12 | Puppet keyframes are pose by pose: Mikey pauses the scene, sets the pose of a part, and sets a key at that time. | Mikey, 2026-12-08 |
+| D13 | Each joint can have a range of motion (a limit). Claude sets a first limit for each joint of a puppet. Mikey can change a limit, lock it or unlock it in puppet mode. Claude and the tools learn his preferences for limits from his changes over time. | Mikey, 2026-12-08 |
 
 ## Decided against
 

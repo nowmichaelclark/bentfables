@@ -61,15 +61,40 @@ His notes, in his words:
 - "I can't see where a piece starts or ends without it being lightly
   highlighted in some way." Light the picked part in the window only, for
   example a soft tint or a thin outline. The video does not change.
-- "the biggest thing missing is keyframes". The simplest version
-  [assumed]: a strip at the bottom of the window shows the keys of the
-  picked part as marks. When the scene is paused, Up and Down turn the
-  part, and a key (for example K) sets a key at that time. Ask Mikey if
-  this is what he means, as a question of feel.
+- "the biggest thing missing is keyframes". Mikey chose pose by pose
+  (D12): when the scene is paused, Up and Down (or a drag) turn the picked
+  part, and a key (for example K) sets a `turn` key at that time. A strip
+  at the bottom of the window shows the keys of the picked part as marks.
+  The key and the strip are a first guess: ask Mikey how they feel.
 
 Done when: the picked part shows clearly, Mikey can see and set keys, a
 save still writes plain keys (`plan/format.md`, "Puppet takes"), and the
 checks pass.
+
+## B-014 Joint limits
+
+D13. Mikey's words: "a part of the tail only has a 60 degree range of
+motion and doesn't go outside of that range unless the limiter is
+unlocked."
+
+- The rig gets an optional limit for each joint: the lowest and the
+  highest `turn`, in degrees. Write it in `plan/format.md`. The renderer
+  and the game may ignore it: it is a help for the puppet, not a rule of
+  the video.
+- Claude sets a first limit for each joint of the skunk (jaw, tail
+  segments). Record each first value and why, so a later change by
+  Mikey can be compared with it.
+- In puppet mode, a take and a pose stop at the limit. Mikey can unlock
+  a limit, move the part past it, and set a new limit or lock it again.
+  A save writes his limits into the rig.
+- Learning his taste: keep a small log of each change Mikey makes to a
+  limit (joint, Claude's value, his value, date), for example
+  `plan/limits-log.md`. Later sessions read it before they set limits
+  for a new puppet. No model is trained [assumed]: ask Mikey if that is
+  enough for now.
+
+Done when: the skunk has limits, Mikey can change, unlock and lock them
+in the window, a save keeps them, and the checks pass.
 
 ## B-012 The cutting tool in Rust
 
