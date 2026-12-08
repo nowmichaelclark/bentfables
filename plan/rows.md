@@ -19,6 +19,54 @@ the fine hairs. Compare before and after on dark and light backgrounds.
 Done when: no white fringe shows on the Georgia woods background, the
 hairs stay, the skunk video is rendered again, and the checks pass.
 
+## B-016 The app window
+
+D15. Mikey, 2026-12-08: "I want this as an actual app on my computer that
+I can play with and create new scenes with ... and claude should be able
+to easily play with it too." Puppet mode (`bent puppet`) is the start.
+
+Make one app (for example `bent app`, or `bent` with no arguments) that
+opens a window with a menu: open a scene, play, pause, save, and puppet
+mode inside. Mikey must not need the terminal for these. Pick the Rust
+GUI crate with the laptop in mind (7.6 GB RAM, X11 or XWayland, no web
+browser) and write the choice in `plan/tech.md`. Claude uses the same
+scene and rig files and the `bent` commands, so each thing the app does
+is also a file change or a command. Ask Mikey about feel only.
+
+Done when: Mikey can start the app from the desktop menu or one command,
+open the skunk scene, play it, puppet it and save, and the checks pass.
+
+## B-017 Joint limits by hand
+
+D16. Claude sets the first limits, and Mikey changes them easily. In the
+app, he drags each edge of a limit with the mouse. The lock is saved in
+the rig. Each change still goes into `plan/limits-log.md`.
+
+## B-018 Background from a picture
+
+In the app: pick a picture file, crop it to 4:3 with the mouse, and the
+app makes it grey and softer (as B-009 and B-010 did by hand). The
+picture rules of `CLAUDE.md` still hold: the app asks for the source and
+the licence and writes them to `THIRD-PARTY-NOTICES.md`.
+
+## B-019 Several puppets in a scene
+
+In the app: add a puppet (a rig) to a scene, move it, scale it, and put
+it in front of or behind another. The scene format already lists a cast;
+check `plan/format.md` and keep it simple for the game.
+
+## B-020 Cut out a puppet in the app, part 1
+
+In the app: load a photo, run `bent cut mask` to find the figure, and
+show the mask over the photo. Mikey fixes the edge with a brush (add and
+remove). Uses the B-015 edge fix. No AI fill (D6).
+
+## B-021 Cut out a puppet in the app, part 2
+
+In the app: draw the parts on the cut figure, place the pin of each
+joint, and let Claude set first limits (D16). The app writes `cut.json`
+and runs `bent cut parts`.
+
 ## B-002 The music
 
 Not before the first videos (D7). Link the Ballad Falls core
