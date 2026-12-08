@@ -2,23 +2,6 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-015 The white edge on fine hairs
-
-Mikey, 2026-12-08: "the skunk's fine hairs especially at the edges bleed
-white onto the background ... we don't want to see that white while also
-being able to preserve things like hairs."
-
-The cut keeps the photo's own colours in the half-clear edge pixels, and
-the photo's light background shows in them [unverified: measure it
-first]. Find the cause on a close-up contact sheet of the tail and the
-back. Then fix it in `bent cut`, for example: estimate the colour of the
-figure itself in the edge pixels from the solid pixels near them (a
-foreground colour estimate, not AI fill, D6), or darken the edge. Keep
-the fine hairs. Compare before and after on dark and light backgrounds.
-
-Done when: no white fringe shows on the Georgia woods background, the
-hairs stay, the skunk video is rendered again, and the checks pass.
-
 ## B-018 Background from a picture
 
 In the app: pick a picture file, crop it to 4:3 with the mouse, and the
@@ -64,6 +47,8 @@ which frame rate he likes. A `/tune` session turns his words into changes.
 
 - The files: `~/Videos/bentfables/skunk-15fps-master.mp4` and
   `skunk-30fps-master.mp4` (4:3 4K, 24 s, no sound).
+- The newest: `skunk-30fps-master-v4.mp4` and `skunk-30fps-draft-v4.mp4`
+  (B-015: the white paper is out of the fine hairs at the edge).
 - The scene: change `scenes/skunk_scene.py`, then run it. It writes
   `scenes/skunk.scene.json` and `skunk-30.scene.json`.
 - The taste questions of B-006 are in `plan/assumed.md`.

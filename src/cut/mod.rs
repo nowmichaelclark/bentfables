@@ -11,7 +11,10 @@
 //!    polygon has. A part with `shape` instead of `polygon` is a plain paper
 //!    shape (an open mouth): a polygon in picture pixels and a `grey`. An
 //!    optional `trim` list holds polygons that are cut away from the figure.
-//!    `options`: `pad`, `smooth`, `rim`, `levels`; a part may set `pad_px`.
+//!    `options`: `pad`, `smooth`, `rim`, `levels`, `fringe`; a part may set
+//!    `pad_px`. `fringe` (B-015, on for every figure) takes the photo's
+//!    background out of the fine hairs at the figure's edge (`fringe.rs`):
+//!    `{"band": PX, "chroma": N}` changes it, `false` turns it off.
 //! 3. `parts`  Cuts each part at full size with a crisp paper edge and a pad
 //!    at the joints, makes it black and white, and writes parts/*.png and
 //!    `<figure>.rig.json`.
@@ -22,6 +25,7 @@
 //! the old `cut.py` gave the same parts from the same mask and picture.
 
 mod font;
+mod fringe;
 mod pil;
 
 use pil::{Filter, Img, Window};
@@ -40,6 +44,12 @@ usage: bent cut mask <figure> [--grid PX] [--size 512|1024]
   <figure> is the figure folder, for example assets/skunk
   --grid PX   the grid step of preview.png in picture pixels (default 250)
   --size N    the model input: 512 (light, default) or 1024 (about 3.5 GB of RAM)
+
+parts also takes the photo's background out of fine hairs and fur at the
+figure's edge (the fringe step, B-015), so no light rim shows on a dark
+scene. It is on for every figure. In cut.json, options.fringe can set
+{\"band\": PX, \"chroma\": N} (default: 0.52% of the picture's long side,
+and 15), or false to turn it off.
 
 The model runs on the onnxruntime library of the Python venv
 (~/.cache/bentfables/venv), or on the file in ORT_DYLIB_PATH.";
@@ -606,12 +616,16 @@ fn pin_of(v: &Value) -> Result<Option<[Value; 2]>, String> {
 
 fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
     let cut = read_json(&figure_dir.join("cut.json"))?;
-    let img = load_source(&cut, figure_dir)?;
+    let mut img = load_source(&cut, figure_dir)?;
     let (w, h) = (img.w, img.h);
     let mut mask = read_png_file(&figure_dir.join("mask.png"))?;
     if (mask.w, mask.h, mask.ch) != (w, h, 1) {
         return Err("mask.png does not fit the picture: run mask".into());
     }
+    // The model's own mask, before the trims: the fringe step finds the
+    // paper colour in it.
+    let fringe_opt = fringe::Fringe::from_json(&cut["options"]["fringe"], w.max(h));
+    let model_mask = fringe_opt.is_some().then(|| mask.clone());
     // "trim": polygons in picture pixels that are cut away from the figure,
     // as with scissors (for example to round a sharp lip). No new pixels.
     if let Some(trims) = cut["trim"].as_array() {
@@ -635,6 +649,22 @@ fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
         Some([a, b]) => (a.as_f64().unwrap_or(1.0), b.as_f64().unwrap_or(99.0)),
         _ => (1.0, 99.0),
     };
+
+    // The fringe step (B-015): take the paper out of the fine hairs at the
+    // figure's edge. On for every figure; `"fringe": false` turns it off.
+    let edge = match (&model_mask, &fringe_opt) {
+        (Some(soft), Some(opt)) => {
+            let mut hard = mask.clone();
+            if smooth > 0.0 {
+                pil::gaussian_blur(&mut hard, smooth);
+            }
+            hard.threshold(128);
+            println!("fringe: band {} px, chroma {}", opt.band, opt.chroma);
+            Some(fringe::apply(&mut img, soft, &hard, opt))
+        }
+        _ => None,
+    };
+    drop(model_mask);
 
     // Black and white for the whole figure at once, so parts match.
     let mut fig_alpha = mask.clone();
@@ -764,6 +794,12 @@ fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
         );
         let mut a = alpha.crop(bx.0 - win.0, bx.1 - win.1, bx.2 - win.0, bx.3 - win.1);
         let mut g = grey.crop(bx.0, bx.1, bx.2, bx.3);
+        if let Some(e) = &edge {
+            let e = e.crop(bx.0, bx.1, bx.2, bx.3);
+            for (v, &k) in a.data.iter_mut().zip(&e.data) {
+                *v = ((*v as u32 * k as u32 + 127) / 255) as u8;
+            }
+        }
         if rim > 0 {
             // Paper rim: white paper shows around the ink.
             let mut outer = a.clone();

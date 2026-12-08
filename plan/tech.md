@@ -182,3 +182,26 @@ What the renderer makes from them:
   the part below it. On the Prang skunk, a tail turn of 58° and leg turns
   of 30° to 40° showed hard edges and gaps (B-006, seen on a draft frame).
   Hide a joint behind a prop when a part must turn far.
+
+## Cut-outs: the fringe step (B-015)
+
+The lesson of the skunk's hair, for every cut-out:
+
+- The model's mask is soft and blurred at fine hair and fur. The hard
+  paper cut keeps the photo's background between the hairs. After the
+  black and white stretch, a light background turns near white. It shows
+  as a white rim on a dark scene.
+- `bent cut parts` takes it out by itself, for every figure
+  (`src/cut/fringe.rs`). In a band at the edge, it finds the background
+  colour from the pixels just outside the mask. A pixel near that colour
+  becomes clear, a dark hair stays, and a colour off the paper-to-ink
+  line (tan fur) stays solid. The colour of a half-clear pixel is unmixed
+  from the background. This is a foreground colour estimate, not AI fill
+  (D6).
+- The band is 0.52% of the picture's long side (30 px on the 5792 px
+  skunk), and the colour distance is 15. They were tuned on the skunk
+  only [unverified for other photos]. Change them in cut.json
+  `options.fringe` (`{"band": PX, "chroma": N}`, or `false`).
+- It works best on a plain, light background (an old print, a studio
+  photo). On a busy photo background, check a close-up of the edge on a
+  dark and a light ground.
