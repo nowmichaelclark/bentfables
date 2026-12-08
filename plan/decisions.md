@@ -17,6 +17,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D11 | The skunk video uses 30 drawn fps ("Let's stick with 30fps for now"). | Mikey, 2026-12-08 |
 | D12 | Puppet keyframes are pose by pose: Mikey pauses the scene, sets the pose of a part, and sets a key at that time. | Mikey, 2026-12-08 |
 | D13 | Each joint can have a range of motion (a limit). Claude sets a first limit for each joint of a puppet. Mikey can change a limit, lock it or unlock it in puppet mode. Claude and the tools learn his preferences for limits from his changes over time. | Mikey, 2026-12-08 |
+| D14 | Delete the Python cutting tool `tools/cut.py`: `bent cut` (B-012) makes the same files ("Can delete it"). | Mikey, 2026-12-08 |
 
 ## Decided against
 

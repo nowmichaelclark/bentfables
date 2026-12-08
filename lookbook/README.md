@@ -33,7 +33,7 @@ page lists. It can mix in other parts, but the page is the guide.
    links to it.
 3. Find the pictures with the rules of `CLAUDE.md` (D5, D6). Write each
    source in `THIRD-PARTY-NOTICES.md`.
-4. Cut leaves and props with `tools/cut.py` into `assets/leaves-<tree>/`
+4. Cut leaves and props with `bent cut` into `assets/leaves-<tree>/`
    or `assets/<prop>/`. Put the background in `assets/bg-<place>/`.
 5. Add the place to the table above.
 

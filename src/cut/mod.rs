@@ -1,11 +1,17 @@
 //! `bent cut`: cuts one picture into paper parts and writes a rig file.
-//! It is the Rust copy of `tools/cut.py` (B-012, D10), with the same steps
-//! and the same output files. For a figure folder `assets/<figure>/`:
+//! It replaced the Python tool `tools/cut.py` (B-012, D10) with the same
+//! steps and the same output files; Mikey agreed to delete the Python tool. For a figure folder `assets/<figure>/`:
 //!
 //! 1. `mask`   The model (BiRefNet-lite, MIT, D1) finds the figure. Writes
 //!    mask.png (full size) and preview.png (small, with a grid in picture
 //!    pixels, for Claude to read).
-//! 2. Claude writes cut.json (see `tools/cut.py` and `plan/format.md`).
+//! 2. Claude writes cut.json: the source picture (`path`, `sha256`), and
+//!    each part as a polygon in picture pixels, with its parent and its pin.
+//!    One part may have `"polygon": "rest"`: all of the figure that no other
+//!    polygon has. A part with `shape` instead of `polygon` is a plain paper
+//!    shape (an open mouth): a polygon in picture pixels and a `grey`. An
+//!    optional `trim` list holds polygons that are cut away from the figure.
+//!    `options`: `pad`, `smooth`, `rim`, `levels`; a part may set `pad_px`.
 //! 3. `parts`  Cuts each part at full size with a crisp paper edge and a pad
 //!    at the joints, makes it black and white, and writes parts/*.png and
 //!    `<figure>.rig.json`.
@@ -13,7 +19,7 @@
 //!    marked, to check the cut.
 //!
 //! The pixel steps copy Pillow's maths (`pil.rs`), so `bent cut` and
-//! `cut.py` give the same parts from the same mask and picture.
+//! the old `cut.py` gave the same parts from the same mask and picture.
 
 mod font;
 mod pil;
@@ -49,7 +55,7 @@ struct Model {
     how: &'static str,
 }
 
-/// The same two files as `tools/cut.py` (`MODEL_FILES`).
+/// The two model files. The 512 px one comes from `tools/export_birefnet.py`.
 fn model_spec(size: usize) -> Option<Model> {
     match size {
         512 => Some(Model {

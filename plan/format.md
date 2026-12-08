@@ -1,7 +1,7 @@
 # The rig and scene formats
 
 Version 1. The renderer (`src/`) reads these files. The cutting tool
-(`tools/cut.py`) writes rig files. Later, the Broken Friends player reads
+(`bent cut`) writes rig files. Later, the Broken Friends player reads
 both. So keep them small and plain.
 
 Both files are JSON. Each file starts with a `format` field. A reader must

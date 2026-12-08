@@ -11,7 +11,7 @@ for YouTube first.
 
 | Step | Tool | Where it runs |
 |---|---|---|
-| Cut | Rust: `bent cut` (B-012, D10) runs BiRefNet-lite (D1) on onnxruntime through the `ort` crate. `tools/cut.py` (Python) makes the same files. | Processor, once for each picture |
+| Cut | Rust: `bent cut` (B-012, D10) runs BiRefNet-lite (D1) on onnxruntime through the `ort` crate. | Processor, once for each picture |
 | Parts and pins | Claude looks at one small preview and writes the cut lines and the pins. Add SAM 2.1 Tiny (click prompts) only if this is too weak. | Processor |
 | Write | A scene file (text), written by Claude | – |
 | Render | Rust: `bent` draws with `tiny-skia` 0.11 on the processor, then `ffmpeg` makes the MP4 (B-001) | Processor, no window |
@@ -41,9 +41,10 @@ for YouTube first.
 
 ## The cut in Rust (B-012)
 
-`bent cut mask|parts|sheet <figure>` has the same steps and writes the
-same files as `tools/cut.py`. `tools/cut-compare.py` compares two cuts of
-a figure pixel by pixel.
+`bent cut mask|parts|sheet <figure>` has the same steps and wrote the
+same files as the Python tool `tools/cut.py`. Mikey agreed to delete
+`cut.py` after B-012 (D14); git history keeps it.
+`tools/cut-compare.py` compares two cuts of a figure pixel by pixel.
 
 - **Same pixels.** `src/cut/pil.rs` copies the C code of Pillow 13.0: the
   resize (fixed-point weights and the order of the two passes), the box

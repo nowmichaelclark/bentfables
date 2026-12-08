@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Compare the outputs of two cuts of the same figure, pixel by pixel.
 
-Use it to check that `bent cut` (Rust) makes the same files as
-`tools/cut.py` (B-012). Run it with the shared venv:
+Use it to check that a change to `bent cut` keeps the same files, or to
+compare a new cut with an old one (B-012 used it against `tools/cut.py`).
+Run it with the shared venv:
 
     ~/.cache/bentfables/venv/bin/python -I tools/cut-compare.py A B
 

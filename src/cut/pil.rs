@@ -1,5 +1,6 @@
 //! Image steps that give the same pixels as Pillow 13.0, so that `bent cut`
-//! makes the same parts as `tools/cut.py`. Each function follows the C code
+//! makes the same parts as the old Python tool `tools/cut.py` (B-012).
+//! Each function follows the C code
 //! of Pillow (`src/libImaging`: Resample.c, BoxBlur.c, Draw.c), including its
 //! fixed-point maths and its float types. Pillow is under the MIT-CMU licence
 //! (THIRD-PARTY-NOTICES.md).
