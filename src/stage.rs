@@ -173,6 +173,15 @@ impl Stage {
         (pt[0].x, pt[0].y)
     }
 
+    /// True if the part shows mirrored at time `t` (a negative scale).
+    /// Then a positive turn goes counterclockwise on the screen.
+    pub fn is_mirrored(&self, member: usize, part: usize, t: f32) -> bool {
+        let m = &self.cast[member];
+        let (world, _) = pose_member(m, t, view_of(1000), self.live_for(member));
+        let w = world[part];
+        w.sx * w.sy - w.kx * w.ky < 0.0
+    }
+
     fn live_for(&self, member: usize) -> Option<(usize, f32)> {
         match self.live {
             Some((mi, pi, v)) if mi == member => Some((pi, v)),

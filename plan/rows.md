@@ -44,28 +44,3 @@ The lip and the chin are round (a `trim` in `cut.json`). The mouth opens
 with the jaw. The leaf pile is denser, and a tail of four parts curls. The taste
 questions are in `plan/assumed.md`. Mikey watches again and says how it
 feels.
-
-## B-014 Joint limits
-
-D13. Mikey's words: "a part of the tail only has a 60 degree range of
-motion and doesn't go outside of that range unless the limiter is
-unlocked."
-
-- The rig gets an optional limit for each joint: the lowest and the
-  highest `turn`, in degrees. Write it in `plan/format.md`. The renderer
-  and the game may ignore it: it is a help for the puppet, not a rule of
-  the video.
-- Claude sets a first limit for each joint of the skunk (jaw, tail
-  segments). Record each first value and why, so a later change by
-  Mikey can be compared with it.
-- In puppet mode, a take and a pose stop at the limit. Mikey can unlock
-  a limit, move the part past it, and set a new limit or lock it again.
-  A save writes his limits into the rig.
-- Learning his taste: keep a small log of each change Mikey makes to a
-  limit (joint, Claude's value, his value, date), for example
-  `plan/limits-log.md`. Later sessions read it before they set limits
-  for a new puppet. No model is trained [assumed]: ask Mikey if that is
-  enough for now.
-
-Done when: the skunk has limits, Mikey can change, unlock and lock them
-in the window, a save keeps them, and the checks pass.

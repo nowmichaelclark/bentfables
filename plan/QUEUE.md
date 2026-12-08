@@ -12,8 +12,9 @@ from". A `/tune` session answers his notes (B-007). The Georgia woods
 
 ## Next session
 
-- **Next session: `/build B-014`** (joint limits). B-013 is done: Mikey
-  can try the light and the pose keys in `bent puppet` and say how they feel.
+- **Next session: Mikey tries `bent puppet scenes/skunk.scene.json`**: the
+  light, the pose keys (B-013) and the joint limits (B-014: L unlocks or
+  locks, N sets an edge). He says how they feel. Then `/tune B-007`.
 
 ## Waits on Mikey
 
@@ -27,5 +28,4 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-014 | Joint limits: a range of motion for each joint, set by Claude, changed or unlocked by Mikey (D13) | Opus 5.5, medium | **ready** |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |

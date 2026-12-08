@@ -47,3 +47,18 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
 - **The strip.** A dark strip above the time bar. Pose keys are tall
   marks, take keys are short. The key at the drawing on the screen is
   white. Ask Mikey: can he read it?
+
+## Joint limits (B-014), 2026-12-08
+
+- **The first limits** of the skunk are in `plan/limits-log.md`, each with
+  its reason. Ask Mikey: do the jaw, head, tail and legs stop at the right
+  places?
+- **The lock is not saved.** Each limit is locked when the window opens.
+  Ask Mikey: should an unlocked limit stay unlocked after a save?
+- **N moves the nearer edge** of the limit to the part's turn. Ask Mikey:
+  is one key easy, or does he want one key for each edge?
+- **No undo for limits.** Z undoes key changes only. N again fixes a
+  limit.
+- **The log is the learning.** No model is trained. A later session reads
+  `plan/limits-log.md` before it sets limits for a new puppet. Ask Mikey:
+  is that enough for now?

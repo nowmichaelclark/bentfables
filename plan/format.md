@@ -56,6 +56,7 @@ The fields of a part:
 | `z` | no | The draw order in the whole figure. A higher `z` draws on top. Default 0. Same `z`: the order in the file. |
 | `swap` | no | A swap group. Only one part of a group shows at a time. The first part of the group in the file shows at the start. |
 | `hidden` | no | `true`: the part does not show at the start. Default `false`. |
+| `limit` | no | The range of motion of a joint: `[lowest, highest]` `turn`, in degrees, with lowest ≤ highest. See below. |
 
 A child moves, turns and scales with its parent. A hidden part hides its
 children too. `z` does not follow the tree: a child can draw behind its
@@ -70,6 +71,20 @@ parent.
 | `polygon` | `points: [[x, y], ...]` | the points as given |
 
 The pads at the joints are part of the PNG. The cutting tool adds them.
+
+### Limits
+
+A limit (D13, B-014) is a help for the puppet window, not a rule of the
+video. The renderer and the game may ignore it. A key can still turn a
+part past its limit.
+
+```json
+{ "name": "tail", "file": "parts/tail.png", "parent": "body",
+  "pin": [506, 806], "at": [2669, 647], "z": 0, "limit": [-30, 30] }
+```
+
+`bent cut parts` keeps the `limit` of each part when it writes the rig
+again. `plan/limits-log.md` has Claude's first limits and Mikey's changes.
 
 ## The scene file (`<scene>.scene.json`)
 
@@ -173,11 +188,22 @@ that time. Its ease is `inout` and its label is the part's name and
 { "t": 1.0, "who": "skunk", "part": "jaw", "turn": 20.0, "ease": "inout", "take": "jaw-pose" }
 ```
 
+**Limits** (B-014). When a joint has a limit, a take and a pose stop at
+it. All limits are locked when the window opens. L unlocks the limit of
+the joint, so the part can move past it, and L locks it again. N moves
+the edge of the limit that is nearer to the turn on the screen to that
+turn, and locks the limit. Without a limit, N makes one from 0 to the
+turn. Two yellow lines at the pin show the limit: solid when locked, broken
+when unlocked. A save writes each changed limit into its rig file, with
+the same layout as `bent cut`. It also adds a row to
+`plan/limits-log.md` (found in the folder of the scene or above it). The
+lock itself is not saved.
+
 So a take is ordinary keys. The render and the game need nothing new, and
 the same file still makes the same video. A script that writes a scene
 again must keep the keys that have a `take`, or the takes are lost.
 
-A save changes only `keys`, and writes the file with one space of
+A save changes only `keys` of the scene, and writes the file with one space of
 indent, as the scene scripts do.
 
 ### Time and frames

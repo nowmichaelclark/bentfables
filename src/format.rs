@@ -54,6 +54,9 @@ pub struct Part {
     pub swap: Option<String>,
     #[serde(default)]
     pub hidden: bool,
+    /// The range of motion of a joint: the lowest and the highest `turn`,
+    /// in degrees (B-014, D13). Only the puppet window uses it.
+    pub limit: Option<[f32; 2]>,
 }
 
 #[derive(Deserialize, Debug, Clone)]
@@ -172,6 +175,15 @@ pub fn load_rig(path: &Path) -> Result<Rig, String> {
                 p.name
             ));
         }
+        if let Some([lo, hi]) = p.limit
+            && !(lo.is_finite() && hi.is_finite() && lo <= hi)
+        {
+            return Err(format!(
+                "{}: part {:?} needs a limit [lowest, highest], not [{lo}, {hi}]",
+                path.display(),
+                p.name
+            ));
+        }
     }
     Ok(rig)
 }
@@ -201,4 +213,27 @@ pub fn load_scene(path: &Path) -> Result<Scene, String> {
 /// A path in a file, relative to the folder of that file.
 pub fn beside(file: &Path, rel: &str) -> PathBuf {
     file.parent().unwrap_or(Path::new(".")).join(rel)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_limit_must_go_from_low_to_high() {
+        let path = std::env::temp_dir().join(format!("bent-limit-{}.rig.json", std::process::id()));
+        let rig = |limit: &str| {
+            format!(
+                r#"{{"format": "{RIG_FORMAT}", "name": "x", "parts": [
+                {{"name": "a", "shape": {{"kind": "rect", "size": [1, 1]}}, "pin": [0, 0]}},
+                {{"name": "b", "shape": {{"kind": "rect", "size": [1, 1]}}, "parent": "a",
+                  "pin": [0, 0], "limit": {limit}}}]}}"#
+            )
+        };
+        std::fs::write(&path, rig("[-30, 30]")).unwrap();
+        assert_eq!(load_rig(&path).unwrap().parts[1].limit, Some([-30.0, 30.0]));
+        std::fs::write(&path, rig("[30, -30]")).unwrap();
+        assert!(load_rig(&path).is_err());
+        std::fs::remove_file(&path).unwrap();
+    }
 }

@@ -909,6 +909,8 @@ fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
         "parts": out_parts.into_iter().map(|p| p.1).collect::<Vec<_>>(),
     });
     let rig_path = figure_dir.join(format!("{figure}.rig.json"));
+    let mut rig = rig;
+    keep_limits(&rig_path, &mut rig);
     let text = serde_json::to_string_pretty(&rig).map_err(|e| e.to_string())? + "\n";
     std::fs::write(&rig_path, text).map_err(|e| format!("{}: {e}", rig_path.display()))?;
     println!("wrote {}", rig_path.display());
@@ -1096,9 +1098,53 @@ fn cmd_sheet(figure_dir: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// A new cut must not lose the limits that Claude or Mikey set (B-014).
+/// The `limit` of each part in the old rig goes into the part of the same
+/// name in the new rig.
+fn keep_limits(old_path: &Path, rig: &mut Value) {
+    let Ok(text) = std::fs::read_to_string(old_path) else {
+        return;
+    };
+    let Ok(old) = serde_json::from_str::<Value>(&text) else {
+        return;
+    };
+    let Some(old_parts) = old["parts"].as_array() else {
+        return;
+    };
+    let Some(parts) = rig["parts"].as_array_mut() else {
+        return;
+    };
+    for part in parts {
+        let found = old_parts
+            .iter()
+            .find(|o| o["name"] == part["name"])
+            .and_then(|o| o.get("limit"));
+        if let (Some(limit), Some(obj)) = (found, part.as_object_mut()) {
+            obj.insert("limit".into(), limit.clone());
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_new_cut_keeps_the_limits() {
+        let old = std::env::temp_dir().join(format!("bent-cut-limits-{}.json", std::process::id()));
+        std::fs::write(
+            &old,
+            r#"{"parts": [{"name": "tail", "limit": [-30, 30]}, {"name": "body"}]}"#,
+        )
+        .unwrap();
+        let mut rig = json!({"parts": [{"name": "body", "z": 0}, {"name": "tail", "z": 1}]});
+        keep_limits(&old, &mut rig);
+        std::fs::remove_file(&old).unwrap();
+        assert_eq!(
+            rig,
+            json!({"parts": [{"name": "body", "z": 0}, {"name": "tail", "z": 1, "limit": [-30, 30]}]})
+        );
+    }
 
     #[test]
     fn percentile_is_numpy_linear() {

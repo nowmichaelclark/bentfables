@@ -18,3 +18,4 @@ Ideas for later, one line each.
 - `bent`: load each picture once and share it between cast members with the same file. B-010 measured 2.9 GB for the skunk sheet with full-size Georgia leaves (one copy per member), so the pile uses small copies (`assets/leaves-*/pile/`).
 - `bent cut`: write grey 0 under alpha 0, so that no hidden photo shows in a viewer that ignores alpha. B-010 cleared it by hand in the tulip leaf `t1.png` (the word "Tulpenbaum").
 - Let `bent cut` find onnxruntime without the Python venv (the `ort` crate's own download, or a system package), so the venv can go one day.
+- `bent puppet`: a key to remove the limit of a joint, and Z for limit changes (B-014 has neither).

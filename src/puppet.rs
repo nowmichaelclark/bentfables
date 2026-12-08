@@ -1,14 +1,15 @@
 //! `bent puppet`: plays a scene in a window, in a loop, in real time.
 //! Mikey moves one joint like a puppet while it plays. A take is saved as
 //! plain `turn` keys in the scene file (`plan/format.md`, "Puppet takes").
+//! A joint can have a limit, a range of motion (B-014, D13).
 
-use crate::format::{Key, STAGE_W};
+use crate::format::{self, Key, STAGE_W};
 use crate::grain::Grain;
 use crate::stage::Stage;
 use minifb::{Key as K, KeyRepeat, MouseButton, MouseMode, Window, WindowOptions};
 use serde_json::{Map, Value, json};
 use std::path::{Path, PathBuf};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tiny_skia::Pixmap;
 
 /// Degrees of turn for each window pixel that the mouse moves up or down.
@@ -26,10 +27,13 @@ Drag up or down with the left mouse button, or hold Up or Down:
 K  set a key of the pose     X  delete the key at this drawing (paused)
 [ ]  the last or the next key of the joint (paused)    H  light on or off
 Left, Right  one drawing back or on (when paused)      Home  the start
-Z  undo the last change      S  save the changes into the scene file
+L  lock or unlock the limit of the joint
+N  move the near edge of the limit to this turn, and lock it
+Z  undo the last key change  S  save the keys into the scene, the limits into the rig
 Esc  quit (press it two times if a change is not saved)
 The strip at the bottom shows the keys of the joint: tall marks are pose
-keys, short marks are keys of takes.";
+keys, short marks are keys of takes. The two yellow lines at the pin show the
+limit: solid when it is locked, broken when it is unlocked.";
 
 /// The `ease` of a pose key: smooth from the key before it.
 const POSE_EASE: &str = "inout";
@@ -275,6 +279,160 @@ pub fn turn_keys(keys: &[Value], who: &str, part: &str) -> Vec<(f32, bool)> {
     out
 }
 
+/// The range of motion of one joint in the window (B-014, D13).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Limit {
+    pub lo: f32,
+    pub hi: f32,
+    /// Locked: a take and a pose stop at the limit. Unlocked: the part
+    /// can move past it. The lock is in the window only, not in the rig.
+    pub locked: bool,
+}
+
+impl Limit {
+    pub fn clamp(&self, v: f32) -> f32 {
+        if self.locked {
+            v.clamp(self.lo, self.hi)
+        } else {
+            v
+        }
+    }
+
+    /// The limit after N: the edge nearer to `v` moves to `v`, and the
+    /// limit locks. Without a limit, the new limit goes from the rest
+    /// turn (0) to `v`. Values are rounded to 0.1 degree.
+    pub fn set_near(old: Option<Limit>, v: f32) -> Limit {
+        let v = (v * 10.0).round() / 10.0;
+        let (lo, hi) = match old {
+            None => (v.min(0.0), v.max(0.0)),
+            Some(l) if v <= l.lo => (v, l.hi),
+            Some(l) if v >= l.hi => (l.lo, v),
+            Some(l) if v - l.lo < l.hi - v => (v, l.hi),
+            Some(l) => (l.lo, v),
+        };
+        Limit {
+            lo,
+            hi,
+            locked: true,
+        }
+    }
+}
+
+/// A number for a JSON file: a whole number has no ".0".
+fn num(v: f32) -> Value {
+    let v = (v as f64 * 10.0).round() / 10.0;
+    if v.fract() == 0.0 {
+        json!(v as i64)
+    } else {
+        json!(v)
+    }
+}
+
+/// Sets the `limit` of named parts in a rig file's JSON. Other fields stay.
+pub fn set_rig_limits(rig: &mut Value, changes: &[(String, [f32; 2])]) {
+    let Some(parts) = rig.get_mut("parts").and_then(Value::as_array_mut) else {
+        return;
+    };
+    for part in parts.iter_mut().filter_map(Value::as_object_mut) {
+        let name = part.get("name").and_then(Value::as_str).unwrap_or("");
+        if let Some((_, [lo, hi])) = changes.iter().find(|c| c.0 == name) {
+            part.insert("limit".into(), json!([num(*lo), num(*hi)]));
+        }
+    }
+}
+
+/// Writes the new limits into a rig file, in the layout of `bent cut`.
+fn save_rig_limits(path: &Path, changes: &[(String, [f32; 2])]) -> Result<(), String> {
+    let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut rig: Value =
+        serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    set_rig_limits(&mut rig, changes);
+    let out = serde_json::to_string_pretty(&rig).map_err(|e| e.to_string())? + "\n";
+    let tmp = path.with_extension("json.tmp");
+    std::fs::write(&tmp, out).map_err(|e| format!("{}: {e}", tmp.display()))?;
+    std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// The date (year, month, day) of a day count from 1970-01-01, in the
+/// proleptic Gregorian calendar (Howard Hinnant's `civil_from_days`).
+pub fn civil(days: i64) -> (i64, u32, u32) {
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+    (yoe + era * 400 + i64::from(m <= 2), m, d)
+}
+
+/// Today's date (UTC), as 2026-12-08.
+fn today() -> String {
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs());
+    let (y, m, d) = civil((secs / 86_400) as i64);
+    format!("{y}-{m:02}-{d:02}")
+}
+
+fn range(l: Option<[f32; 2]>) -> String {
+    match l {
+        Some([lo, hi]) => format!("{} to {}", num(lo), num(hi)),
+        None => "none".into(),
+    }
+}
+
+/// One row of the table "Mikey's changes" in `plan/limits-log.md`.
+pub fn log_row(
+    date: &str,
+    rig: &str,
+    joint: &str,
+    before: Option<[f32; 2]>,
+    after: [f32; 2],
+) -> String {
+    format!(
+        "| {date} | {rig} | {joint} | {} | {} |\n",
+        range(before),
+        range(Some(after))
+    )
+}
+
+/// `plan/limits-log.md` in the folder of the scene or a folder above it.
+fn find_log(scene: &Path) -> Option<PathBuf> {
+    let dir = std::fs::canonicalize(scene).ok()?;
+    dir.ancestors()
+        .map(|a| a.join("plan/limits-log.md"))
+        .find(|p| p.is_file())
+}
+
+/// The rig file of a joint and its limit in that file.
+type RigLimit = (PathBuf, Option<[f32; 2]>);
+/// The new limits of the parts of one rig file.
+type RigChanges = (PathBuf, Vec<(String, [f32; 2])>);
+
+/// The limits of the joints, as the rig files give them.
+fn rig_limits(scene: &Path, stage: &Stage, joints: &[Joint]) -> Result<Vec<RigLimit>, String> {
+    let sc = format::load_scene(scene)?;
+    let mut out = Vec::new();
+    for j in joints {
+        let m = sc
+            .cast
+            .iter()
+            .find(|m| m.name == stage.cast[j.member].name)
+            .ok_or(format!("no cast member {:?}", j.who))?;
+        let path = format::beside(scene, &m.rig);
+        let rig = format::load_rig(&path)?;
+        let limit = rig
+            .parts
+            .iter()
+            .find(|p| p.name == j.name)
+            .and_then(|p| p.limit);
+        out.push((path, limit));
+    }
+    Ok(out)
+}
+
 /// The window draws the members that never move once, into layers.
 enum Layer {
     /// Still members, drawn on a clear picture (or on the paper, when it
@@ -360,6 +518,19 @@ pub fn run(opts: &Opts) -> Result<(), String> {
         return Err("the scene has no joints to move".into());
     }
     let mut ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);
+    // The rig file and the saved limit of each joint, and the limit in
+    // the window. All limits are locked at the start.
+    let mut saved = rig_limits(&opts.scene, &stage, &joints)?;
+    let mut limits: Vec<Option<Limit>> = saved
+        .iter()
+        .map(|(_, l)| {
+            l.map(|[lo, hi]| Limit {
+                lo,
+                hi,
+                locked: true,
+            })
+        })
+        .collect();
 
     let mut window = Window::new(
         "bent puppet",
@@ -472,8 +643,12 @@ pub fn run(opts: &Opts) -> Result<(), String> {
         }
         if take.is_none() && window.is_key_pressed(K::S, KeyRepeat::No) {
             doc.save(&opts.scene)?;
+            let n = save_limits(&opts.scene, &joints, &mut saved, &limits)?;
             takes_unsaved = 0;
             note = format!("saved {}", opts.scene.display());
+            if n > 0 {
+                note += &format!(" and {n} limits");
+            }
             eprintln!("bent: {note}");
         }
         if window.is_key_pressed(K::Escape, KeyRepeat::No) {
@@ -539,7 +714,16 @@ pub fn run(opts: &Opts) -> Result<(), String> {
                 tk.keyed += KEY_SPEED * dt;
             }
             // Up turns counterclockwise (a negative angle).
-            tk.value = tk.base - (tk.press_y - mouse_y) * MOUSE_GAIN + tk.keyed;
+            let raw = tk.base - (tk.press_y - mouse_y) * MOUSE_GAIN + tk.keyed;
+            let v = limits[ji].map_or(raw, |l| l.clamp(raw));
+            if v != raw {
+                // At the limit: the part stops, and a move back turns it
+                // back at once.
+                tk.base = v;
+                tk.press_y = mouse_y;
+                tk.keyed = 0.0;
+            }
+            tk.value = v;
             if tk.samples.last().is_none_or(|s| s.0 != t) {
                 tk.samples.push((t, tk.value));
             }
@@ -563,6 +747,13 @@ pub fn run(opts: &Opts) -> Result<(), String> {
             }
             if down {
                 v += KEY_SPEED * dt;
+            }
+            if v != now_value {
+                let c = limits[ji].map_or(v, |l| l.clamp(v));
+                if c != v && mouse_down {
+                    pose_drag = Some((mouse_y, c));
+                }
+                v = c;
             }
             if v != now_value {
                 pose = Some(v);
@@ -601,19 +792,71 @@ pub fn run(opts: &Opts) -> Result<(), String> {
             note = "pause first (Space): K sets a key at a drawing".into();
         }
 
+        // The limit of the joint (B-014).
+        let cur = match stage.live {
+            Some((m, p, v)) if (m, p) == (j.member, j.part) => v,
+            _ => stage.cast[j.member].parts[j.part].ch.turn.at(t, [0.0, 0.0])[0],
+        };
+        let lock = window.is_key_pressed(K::L, KeyRepeat::No);
+        let near = take.is_none() && window.is_key_pressed(K::N, KeyRepeat::No);
+        if lock || near {
+            let new = match limits[ji] {
+                Some(mut l) if lock => {
+                    l.locked = !l.locked;
+                    Some(l)
+                }
+                None if lock => {
+                    note = format!("{} has no limit: N sets one", j.name);
+                    None
+                }
+                old => Some(Limit::set_near(old, cur)),
+            };
+            if let Some(l) = new {
+                // The same part of the same rig in another cast member
+                // gets the same limit.
+                for (k, other) in joints.iter().enumerate() {
+                    if other.name == j.name && saved[k].0 == saved[ji].0 {
+                        limits[k] = Some(l);
+                    }
+                }
+                let state = if l.locked { "locked" } else { "unlocked" };
+                note = format!(
+                    "limit of {}: {} to {} degrees, {state}",
+                    j.name,
+                    num(l.lo),
+                    num(l.hi)
+                );
+                if near {
+                    takes_unsaved += 1;
+                    quit_warned = false;
+                }
+                keys_version += 1;
+            }
+        }
+
         // Draw only when the picture changes.
         let state = (d, stage.live, ji, keys_version, light);
         if drawn != Some(state) {
             draw_layers(&stage, &layers, t, &mut pix);
             grain.apply(&mut pix);
             to_buffer(&pix, &mut buf);
-            if light {
+            let (px, py) = stage.pin_at(j.member, j.part, t, w);
+            if light || limits[ji].is_some() {
                 mask.fill(tiny_skia::Color::TRANSPARENT);
                 if stage.draw_part(j.member, j.part, t, &mut mask) {
-                    highlight(&mut buf, w, h, &mask);
+                    if light {
+                        highlight(&mut buf, w, h, &mask);
+                    }
+                    if let (Some(l), Some(c)) = (limits[ji], centre(&mask)) {
+                        let sign = if stage.is_mirrored(j.member, j.part, t) {
+                            -1.0
+                        } else {
+                            1.0
+                        };
+                        limit_lines(&mut buf, w, h, (px, py), c, cur, l, sign);
+                    }
                 }
             }
-            let (px, py) = stage.pin_at(j.member, j.part, t, w);
             mark(&mut buf, w, h, px, py, take.is_some());
             let keys = turn_keys(&doc.keys_json(), &j.who, &j.name);
             key_strip(&mut buf, w, h, &keys, stage.length, fps, d);
@@ -644,11 +887,17 @@ pub fn run(opts: &Opts) -> Result<(), String> {
                 (None, false, Some(_)) => "paused, pose not keyed",
             };
             let unsaved = if takes_unsaved > 0 { ", not saved" } else { "" };
+            let lim = match limits[ji] {
+                Some(l) if l.locked => format!("limit {} to {}", num(l.lo), num(l.hi)),
+                Some(l) => format!("limit {} to {} UNLOCKED", num(l.lo), num(l.hi)),
+                None => "no limit".into(),
+            };
             window.set_title(&format!(
-                "bent puppet: {} ({}/{}) | {state} {:.2}/{:.1} s | {rate:.0} fps | {} changes{unsaved} | {note}",
+                "bent puppet: {} ({}/{}) {:.1} deg, {lim} | {state} {:.2}/{:.1} s | {rate:.0} fps | {} changes{unsaved} | {note}",
                 j.name,
                 ji + 1,
                 joints.len(),
+                cur,
                 t,
                 stage.length,
                 undo.len(),
@@ -659,6 +908,121 @@ pub fn run(opts: &Opts) -> Result<(), String> {
         eprintln!("bent: quit without saving the last changes");
     }
     Ok(())
+}
+
+/// Writes each limit that changed into its rig file and adds a row to
+/// `plan/limits-log.md` for it. Returns the number of changed limits.
+fn save_limits(
+    scene: &Path,
+    joints: &[Joint],
+    saved: &mut [RigLimit],
+    limits: &[Option<Limit>],
+) -> Result<usize, String> {
+    let mut by_rig: Vec<RigChanges> = Vec::new();
+    let mut rows = String::new();
+    let date = today();
+    for (k, j) in joints.iter().enumerate() {
+        let Some(l) = limits[k] else { continue };
+        let now = [l.lo, l.hi];
+        let (path, before) = &saved[k];
+        if *before == Some(now)
+            || by_rig
+                .iter()
+                .any(|(p, c)| p == path && c.iter().any(|c| c.0 == j.name))
+        {
+            continue;
+        }
+        let rig = path.file_name().map_or(String::new(), |f| {
+            f.to_string_lossy()
+                .trim_end_matches(".rig.json")
+                .to_string()
+        });
+        rows += &log_row(&date, &rig, &j.name, *before, now);
+        match by_rig.iter_mut().find(|(p, _)| p == path) {
+            Some((_, c)) => c.push((j.name.clone(), now)),
+            None => by_rig.push((path.clone(), vec![(j.name.clone(), now)])),
+        }
+    }
+    let n = by_rig.iter().map(|(_, c)| c.len()).sum();
+    for (path, changes) in &by_rig {
+        save_rig_limits(path, changes)?;
+        for (k, j) in joints.iter().enumerate() {
+            if &saved[k].0 == path
+                && let Some((_, now)) = changes.iter().find(|c| c.0 == j.name)
+            {
+                saved[k].1 = Some(*now);
+            }
+        }
+    }
+    if !rows.is_empty() {
+        match find_log(scene) {
+            Some(log) => {
+                use std::io::Write;
+                let mut f = std::fs::OpenOptions::new()
+                    .append(true)
+                    .open(&log)
+                    .map_err(|e| format!("{}: {e}", log.display()))?;
+                f.write_all(rows.as_bytes())
+                    .map_err(|e| format!("{}: {e}", log.display()))?;
+            }
+            None => eprint!("bent: no plan/limits-log.md; the changes:\n{rows}"),
+        }
+    }
+    Ok(n)
+}
+
+/// The centre of the part in the mask (the mean of its pixels), or None
+/// if the part has no pixels.
+fn centre(mask: &Pixmap) -> Option<(f32, f32)> {
+    let w = mask.width();
+    let (mut sx, mut sy, mut n) = (0.0f64, 0.0f64, 0.0f64);
+    for (i, p) in mask.pixels().iter().enumerate() {
+        let a = p.alpha() as f64;
+        if a > 0.0 {
+            sx += a * (i as u32 % w) as f64;
+            sy += a * (i as u32 / w) as f64;
+            n += a;
+        }
+    }
+    (n > 0.0).then(|| ((sx / n) as f32, (sy / n) as f32))
+}
+
+/// Two yellow lines from the pin: where the part points at the lowest and
+/// the highest turn of the limit. The part points from its pin to its
+/// centre now, at the turn `cur`. Solid lines: locked. Broken: unlocked.
+/// `sign` is -1 for a mirrored part.
+#[allow(clippy::too_many_arguments)]
+fn limit_lines(
+    buf: &mut [u32],
+    w: u32,
+    h: u32,
+    pin: (f32, f32),
+    c: (f32, f32),
+    cur: f32,
+    l: Limit,
+    sign: f32,
+) {
+    let (dx, dy) = (c.0 - pin.0, c.1 - pin.1);
+    let len = (dx * dx + dy * dy).sqrt().max(60.0) * 1.2;
+    let now = dy.atan2(dx);
+    for edge in [l.lo, l.hi] {
+        // y goes down, so a larger angle turns clockwise on the screen.
+        let a = now + sign * (edge - cur).to_radians();
+        let steps = len as i32;
+        for s in 6..steps {
+            if !l.locked && (s / 6) % 2 == 1 {
+                continue;
+            }
+            let x = pin.0 + a.cos() * s as f32;
+            let y = pin.1 + a.sin() * s as f32;
+            for (ox, oy) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
+                let (px, py) = (x as i32 + ox, y as i32 + oy);
+                if px >= 0 && py >= 0 && px < w as i32 && py < h as i32 {
+                    buf[(py as u32 * w + px as u32) as usize] = LIMIT;
+                }
+            }
+        }
+    }
 }
 
 /// Draws 3 seconds of drawings without a window and prints the speed.
@@ -724,6 +1088,8 @@ fn mark(buf: &mut [u32], w: u32, h: u32, x: f32, y: f32, filled: bool) {
 }
 
 const OUTLINE: u32 = 0xFF_6A50;
+/// The colour of the limit lines: yellow, so that it shows on the red light.
+const LIMIT: u32 = 0xFF_D400;
 
 /// Lights the picked part: a soft tint inside it and a thin line on its
 /// edge. `mask` holds only that part, on a clear picture. The window only:
@@ -895,6 +1261,89 @@ mod tests {
         stage.draw(0.5, &mut b);
         assert_eq!(a.data(), b.data());
         assert!(buf.contains(&OUTLINE));
+    }
+
+    #[test]
+    fn a_locked_limit_stops_the_turn() {
+        let mut l = Limit {
+            lo: -30.0,
+            hi: 30.0,
+            locked: true,
+        };
+        assert_eq!(l.clamp(45.0), 30.0);
+        assert_eq!(l.clamp(-50.0), -30.0);
+        assert_eq!(l.clamp(10.0), 10.0);
+        l.locked = false;
+        assert_eq!(l.clamp(45.0), 45.0);
+    }
+
+    #[test]
+    fn n_moves_the_near_edge_and_locks() {
+        let l = Limit {
+            lo: -30.0,
+            hi: 30.0,
+            locked: false,
+        };
+        let n = Limit::set_near(Some(l), 41.26);
+        assert_eq!((n.lo, n.hi, n.locked), (-30.0, 41.3, true));
+        // Inside: the nearer edge moves in.
+        assert_eq!(Limit::set_near(Some(l), -10.0).lo, -10.0);
+        assert_eq!(Limit::set_near(Some(l), 12.0).hi, 12.0);
+        // No limit: from the rest turn to the value.
+        let n = Limit::set_near(None, -15.0);
+        assert_eq!((n.lo, n.hi), (-15.0, 0.0));
+    }
+
+    #[test]
+    fn the_skunk_has_limits_and_its_keys_are_inside() {
+        let path = repo("scenes/skunk.scene.json");
+        let stage = Stage::load(&path).unwrap();
+        let js = joints(&stage);
+        let lims = rig_limits(&path, &stage, &js).unwrap();
+        for (j, (_, l)) in js.iter().zip(&lims) {
+            let [lo, hi] = l.unwrap_or_else(|| panic!("{} has no limit", j.name));
+            let ch = &stage.cast[j.member].parts[j.part].ch.turn;
+            for d in 0..(stage.length * 15.0) as u32 {
+                let v = ch.at(d as f32 / 15.0, [0.0, 0.0])[0];
+                assert!(lo - 1e-3 <= v && v <= hi + 1e-3, "{} turns to {v}", j.name);
+            }
+        }
+    }
+
+    #[test]
+    fn a_save_writes_limits_and_keeps_the_rest_of_the_rig() {
+        let path = repo("assets/skunk/skunk.rig.json");
+        let text = std::fs::read_to_string(&path).unwrap();
+        let mut rig: Value = serde_json::from_str(&text).unwrap();
+        // The same limits again: the same bytes as the file.
+        set_rig_limits(&mut rig, &[("tail".into(), [-30.0, 30.0])]);
+        assert_eq!(serde_json::to_string_pretty(&rig).unwrap() + "\n", text);
+        set_rig_limits(&mut rig, &[("tail".into(), [-40.0, 25.5])]);
+        let tail = rig["parts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|p| p["name"] == "tail")
+            .unwrap();
+        assert_eq!(tail["limit"], json!([-40, 25.5]));
+        assert_eq!(tail["pin"], json!([506, 806]));
+        assert_eq!(
+            log_row(
+                "2026-12-08",
+                "skunk",
+                "tail",
+                Some([-30.0, 30.0]),
+                [-40.0, 25.5]
+            ),
+            "| 2026-12-08 | skunk | tail | -30 to 30 | -40 to 25.5 |\n"
+        );
+    }
+
+    #[test]
+    fn civil_gives_the_date() {
+        assert_eq!(civil(0), (1970, 1, 1));
+        assert_eq!(civil(11_017), (2000, 3, 1));
+        assert_eq!(civil(11_016), (2000, 2, 29));
     }
 
     #[test]
