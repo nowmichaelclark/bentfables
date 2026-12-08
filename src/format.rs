@@ -57,6 +57,10 @@ pub struct Part {
     /// The range of motion of a joint: the lowest and the highest `turn`,
     /// in degrees (B-014, D13). Only the puppet window uses it.
     pub limit: Option<[f32; 2]>,
+    /// True: the limit is unlocked, so a take and a pose can pass it
+    /// (B-017, D16). Written only when true.
+    #[serde(default)]
+    pub limit_unlocked: bool,
 }
 
 #[derive(Deserialize, Debug, Clone)]

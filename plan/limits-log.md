@@ -26,8 +26,10 @@ head 7).
 
 ## Mikey's changes
 
-`bent puppet` adds one row each time a save writes a changed limit. The
-"before" value is the limit in the rig before the save. The first change of
+The app and `bent puppet` add one row each time a save writes a changed
+limit: new edges (a drag of a yellow line, or N) or a new lock (L). An
+unlocked limit shows ", unlocked". The "before" value is the limit in the
+rig before the save. The first change of
 a joint shows Claude's value. The date is UTC.
 
 | Date | Rig | Joint | Before | After |

@@ -29,11 +29,13 @@ K  set a key of the pose     X  delete the key at this drawing (paused)
 Left, Right  one drawing back or on (when paused)      Home  the start
 L  lock or unlock the limit of the joint
 N  move the near edge of the limit to this turn, and lock it
+Drag a yellow limit line, or the dot at its end, to move that edge.
 Z  undo the last key change  S  save the keys into the scene, the limits into the rig
 Esc  quit (press it two times if a change is not saved)
 The strip at the bottom shows the keys of the joint: tall marks are pose
 keys, short marks are keys of takes. The two yellow lines at the pin show the
-limit: solid when it is locked, broken when it is unlocked.";
+limit: solid when it is locked, broken when it is unlocked. S saves the
+edges and the lock into the rig.";
 
 /// The `ease` of a pose key: smooth from the key before it.
 const POSE_EASE: &str = "inout";
@@ -285,7 +287,7 @@ pub struct Limit {
     pub lo: f32,
     pub hi: f32,
     /// Locked: a take and a pose stop at the limit. Unlocked: the part
-    /// can move past it. The lock is in the window only, not in the rig.
+    /// can move past it. A save writes the lock into the rig (B-017).
     pub locked: bool,
 }
 
@@ -328,21 +330,28 @@ fn num(v: f32) -> Value {
     }
 }
 
-/// Sets the `limit` of named parts in a rig file's JSON. Other fields stay.
-pub fn set_rig_limits(rig: &mut Value, changes: &[(String, [f32; 2])]) {
+/// Sets the `limit` and the lock of named parts in a rig file's JSON.
+/// `limit_unlocked` is written only when the limit is unlocked. Other
+/// fields stay.
+pub fn set_rig_limits(rig: &mut Value, changes: &[(String, Limit)]) {
     let Some(parts) = rig.get_mut("parts").and_then(Value::as_array_mut) else {
         return;
     };
     for part in parts.iter_mut().filter_map(Value::as_object_mut) {
         let name = part.get("name").and_then(Value::as_str).unwrap_or("");
-        if let Some((_, [lo, hi])) = changes.iter().find(|c| c.0 == name) {
-            part.insert("limit".into(), json!([num(*lo), num(*hi)]));
+        if let Some((_, l)) = changes.iter().find(|c| c.0 == name) {
+            part.insert("limit".into(), json!([num(l.lo), num(l.hi)]));
+            if l.locked {
+                part.remove("limit_unlocked");
+            } else {
+                part.insert("limit_unlocked".into(), json!(true));
+            }
         }
     }
 }
 
 /// Writes the new limits into a rig file, in the layout of `bent cut`.
-fn save_rig_limits(path: &Path, changes: &[(String, [f32; 2])]) -> Result<(), String> {
+fn save_rig_limits(path: &Path, changes: &[(String, Limit)]) -> Result<(), String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let mut rig: Value =
         serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -376,21 +385,16 @@ fn today() -> String {
     format!("{y}-{m:02}-{d:02}")
 }
 
-fn range(l: Option<[f32; 2]>) -> String {
+fn range(l: Option<Limit>) -> String {
     match l {
-        Some([lo, hi]) => format!("{} to {}", num(lo), num(hi)),
+        Some(l) if l.locked => format!("{} to {}", num(l.lo), num(l.hi)),
+        Some(l) => format!("{} to {}, unlocked", num(l.lo), num(l.hi)),
         None => "none".into(),
     }
 }
 
 /// One row of the table "Mikey's changes" in `plan/limits-log.md`.
-pub fn log_row(
-    date: &str,
-    rig: &str,
-    joint: &str,
-    before: Option<[f32; 2]>,
-    after: [f32; 2],
-) -> String {
+pub fn log_row(date: &str, rig: &str, joint: &str, before: Option<Limit>, after: Limit) -> String {
     format!(
         "| {date} | {rig} | {joint} | {} | {} |\n",
         range(before),
@@ -407,9 +411,9 @@ fn find_log(scene: &Path) -> Option<PathBuf> {
 }
 
 /// The rig file of a joint and its limit in that file.
-type RigLimit = (PathBuf, Option<[f32; 2]>);
+type RigLimit = (PathBuf, Option<Limit>);
 /// The new limits of the parts of one rig file.
-type RigChanges = (PathBuf, Vec<(String, [f32; 2])>);
+type RigChanges = (PathBuf, Vec<(String, Limit)>);
 
 /// The limits of the joints, as the rig files give them.
 fn rig_limits(scene: &Path, stage: &Stage, joints: &[Joint]) -> Result<Vec<RigLimit>, String> {
@@ -423,11 +427,13 @@ fn rig_limits(scene: &Path, stage: &Stage, joints: &[Joint]) -> Result<Vec<RigLi
             .ok_or(format!("no cast member {:?}", j.who))?;
         let path = format::beside(scene, &m.rig);
         let rig = format::load_rig(&path)?;
-        let limit = rig
-            .parts
-            .iter()
-            .find(|p| p.name == j.name)
-            .and_then(|p| p.limit);
+        let limit = rig.parts.iter().find(|p| p.name == j.name).and_then(|p| {
+            p.limit.map(|[lo, hi]| Limit {
+                lo,
+                hi,
+                locked: !p.limit_unlocked,
+            })
+        });
         out.push((path, limit));
     }
     Ok(out)
@@ -531,7 +537,8 @@ pub struct Input {
     pub up: bool,
     pub down: bool,
     pub mouse_down: bool,
-    /// The mouse height in picture pixels.
+    /// The mouse position in picture pixels.
+    pub mouse_x: f32,
     pub mouse_y: f32,
 }
 
@@ -568,8 +575,14 @@ pub struct Session {
     ji: usize,
     /// The rig file and the saved limit of each joint.
     saved: Vec<RigLimit>,
-    /// The limit of each joint in the window. All are locked at the start.
+    /// The limit of each joint in the window, at first as the rig saves it.
     limits: Vec<Option<Limit>>,
+    /// Where the limit lines are on the picture, from the last drawing.
+    edges: Option<Edges>,
+    /// A drag of a limit edge: the edge, and the limit when it started.
+    edge_drag: Option<(Edge, Limit)>,
+    /// The mouse button was down in the last step.
+    was_down: bool,
     pub w: u32,
     pub h: u32,
     /// The picture as 0RGB pixels.
@@ -617,16 +630,7 @@ impl Session {
         let layers = layers(&stage, w, h);
         let ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);
         let saved = rig_limits(scene, &stage, &joints)?;
-        let limits = saved
-            .iter()
-            .map(|(_, l)| {
-                l.map(|[lo, hi]| Limit {
-                    lo,
-                    hi,
-                    locked: true,
-                })
-            })
-            .collect();
+        let limits = saved.iter().map(|(_, l)| *l).collect();
         let fps = stage.drawn_fps as f32;
         Ok(Session {
             scene: scene.to_path_buf(),
@@ -640,6 +644,9 @@ impl Session {
             ji,
             saved,
             limits,
+            edges: None,
+            edge_drag: None,
+            was_down: false,
             w,
             h,
             buf: vec![0u32; (w * h) as usize],
@@ -859,7 +866,37 @@ impl Session {
             self.note = "the pose was not keyed (K sets a key)".into();
         }
         let mouse_y = input.mouse_y;
-        let (up, down, mouse_down) = (input.up, input.down, input.mouse_down);
+        // A press on a limit line drags that edge of the limit (B-017).
+        // While it drags, the mouse does not turn the part.
+        let press = input.mouse_down && !self.was_down;
+        self.was_down = input.mouse_down;
+        if press
+            && self.take.is_none()
+            && let (Some(l), Some(e)) = (self.limits[ji], self.edge_at(input.mouse_x, mouse_y))
+        {
+            self.edge_drag = Some((e, l));
+        }
+        if let Some((edge, before)) = self.edge_drag {
+            if input.mouse_down {
+                let geo = self.edges.expect("a drag starts on the lines");
+                if let Some(v) = geo.turn_at(input.mouse_x, mouse_y)
+                    && let Some(l) = self.limits[ji]
+                {
+                    let l = l.with_edge(edge, v);
+                    if Some(l) != self.limits[ji] {
+                        self.set_limit(ji, l);
+                    }
+                }
+            } else {
+                self.edge_drag = None;
+                if self.limits[ji] != Some(before) {
+                    self.unsaved += 1;
+                    self.quit_warned = false;
+                }
+            }
+        }
+        let mouse_down = input.mouse_down && self.edge_drag.is_none();
+        let (up, down) = (input.up, input.down);
         let held = mouse_down || up || down;
         if let Some(tk) = &mut self.take
             && (wrapped || !held || !self.playing)
@@ -1006,31 +1043,49 @@ impl Session {
                 old => Some(Limit::set_near(old, cur)),
             };
             if let Some(l) = new {
-                // The same part of the same rig in another cast member
-                // gets the same limit.
-                for (k, other) in self.joints.iter().enumerate() {
-                    if other.name == j.name && self.saved[k].0 == self.saved[ji].0 {
-                        self.limits[k] = Some(l);
-                    }
-                }
-                let state = if l.locked { "locked" } else { "unlocked" };
-                self.note = format!(
-                    "limit of {}: {} to {} degrees, {state}",
-                    j.name,
-                    num(l.lo),
-                    num(l.hi)
-                );
-                if near {
-                    self.unsaved += 1;
-                    self.quit_warned = false;
-                }
-                self.keys_version += 1;
+                self.set_limit(ji, l);
+                // A save writes the edges and the lock (B-017).
+                self.unsaved += 1;
+                self.quit_warned = false;
             }
         }
 
         out.redrawn = self.draw(d);
         self.count_rate(out.redrawn);
         Ok(out)
+    }
+
+    /// Sets the limit of joint `ji` in the window. The same part of the
+    /// same rig in another cast member gets the same limit.
+    fn set_limit(&mut self, ji: usize, l: Limit) {
+        let name = self.joints[ji].name.clone();
+        for (k, other) in self.joints.iter().enumerate() {
+            if other.name == name && self.saved[k].0 == self.saved[ji].0 {
+                self.limits[k] = Some(l);
+            }
+        }
+        let state = if l.locked { "locked" } else { "unlocked" };
+        self.note = format!(
+            "limit of {name}: {} to {} degrees, {state}",
+            num(l.lo),
+            num(l.hi)
+        );
+        self.keys_version += 1;
+    }
+
+    /// The edge of the limit of the picked joint near the picture point
+    /// (x, y), if the limit lines show and the point is on one of them.
+    /// The app uses it to show a hand over a line.
+    pub fn edge_at(&self, x: f32, y: f32) -> Option<Edge> {
+        if !self.tools || self.limits.get(self.ji).copied().flatten().is_none() {
+            return None;
+        }
+        self.edges?.hit(x, y)
+    }
+
+    /// True while Mikey drags an edge of a limit.
+    pub fn dragging_edge(&self) -> bool {
+        self.edge_drag.is_some()
     }
 
     fn count_rate(&mut self, redrawn: bool) {
@@ -1062,6 +1117,7 @@ impl Session {
         draw_layers(&self.stage, &self.layers, t, &mut self.pix);
         self.grain.apply(&mut self.pix);
         to_buffer(&self.pix, &mut self.buf);
+        self.edges = None;
         if let Some(j) = self.joints.get(self.ji).filter(|_| self.tools) {
             let (px, py) = self.stage.pin_at(j.member, j.part, t, w);
             let limit = self.limits[self.ji];
@@ -1077,7 +1133,9 @@ impl Session {
                         } else {
                             1.0
                         };
-                        limit_lines(&mut self.buf, w, h, (px, py), c, self.cur, l, sign);
+                        let e = Edges::new((px, py), c, self.cur, l, sign);
+                        limit_lines(&mut self.buf, w, h, &e, l.locked);
+                        self.edges = Some(e);
                     }
                 }
             }
@@ -1125,6 +1183,9 @@ fn keys_of_window(window: &Window) -> Input {
         up: window.is_key_down(K::Up),
         down: window.is_key_down(K::Down),
         mouse_down: window.get_mouse_down(MouseButton::Left),
+        mouse_x: window
+            .get_mouse_pos(MouseMode::Clamp)
+            .map_or(0.0, |(x, _)| x),
         mouse_y: window
             .get_mouse_pos(MouseMode::Clamp)
             .map_or(0.0, |(_, y)| y),
@@ -1188,8 +1249,7 @@ fn save_limits(
     let mut rows = String::new();
     let date = today();
     for (k, j) in joints.iter().enumerate() {
-        let Some(l) = limits[k] else { continue };
-        let now = [l.lo, l.hi];
+        let Some(now) = limits[k] else { continue };
         let (path, before) = &saved[k];
         if *before == Some(now)
             || by_rig
@@ -1253,38 +1313,128 @@ fn centre(mask: &Pixmap) -> Option<(f32, f32)> {
     (n > 0.0).then(|| ((sx / n) as f32, (sy / n) as f32))
 }
 
-/// Two yellow lines from the pin: where the part points at the lowest and
-/// the highest turn of the limit. The part points from its pin to its
-/// centre now, at the turn `cur`. Solid lines: locked. Broken: unlocked.
-/// `sign` is -1 for a mirrored part.
-#[allow(clippy::too_many_arguments)]
-fn limit_lines(
-    buf: &mut [u32],
-    w: u32,
-    h: u32,
+/// One edge of a limit: the lowest or the highest turn.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Edge {
+    Lo,
+    Hi,
+}
+
+impl Limit {
+    /// The limit with `edge` moved to the turn `v`, rounded to a whole
+    /// degree. An edge cannot pass the other edge. The lock stays.
+    pub fn with_edge(self, edge: Edge, v: f32) -> Limit {
+        let v = v.round();
+        match edge {
+            Edge::Lo => Limit {
+                lo: v.min(self.hi),
+                ..self
+            },
+            Edge::Hi => Limit {
+                hi: v.max(self.lo),
+                ..self
+            },
+        }
+    }
+}
+
+/// The places of the two limit lines on the picture. The part points
+/// from its pin to its centre at the turn `cur`, at the angle `now`.
+#[derive(Debug, Clone, Copy)]
+pub struct Edges {
     pin: (f32, f32),
-    c: (f32, f32),
+    now: f32,
     cur: f32,
-    l: Limit,
+    /// -1 for a mirrored part.
     sign: f32,
-) {
-    let (dx, dy) = (c.0 - pin.0, c.1 - pin.1);
-    let len = (dx * dx + dy * dy).sqrt().max(60.0) * 1.2;
-    let now = dy.atan2(dx);
-    for edge in [l.lo, l.hi] {
-        // y goes down, so a larger angle turns clockwise on the screen.
-        let a = now + sign * (edge - cur).to_radians();
-        let steps = len as i32;
-        for s in 6..steps {
-            if !l.locked && (s / 6) % 2 == 1 {
+    len: f32,
+    lo: f32,
+    hi: f32,
+}
+
+/// A press this near a limit line (in picture pixels) takes the line.
+const EDGE_REACH: f32 = 8.0;
+/// The lines start this far from the pin, so the pin ring stays clear.
+const EDGE_GAP: f32 = 6.0;
+
+impl Edges {
+    fn new(pin: (f32, f32), c: (f32, f32), cur: f32, l: Limit, sign: f32) -> Edges {
+        let (dx, dy) = (c.0 - pin.0, c.1 - pin.1);
+        Edges {
+            pin,
+            now: dy.atan2(dx),
+            cur,
+            sign,
+            len: (dx * dx + dy * dy).sqrt().max(60.0) * 1.2,
+            lo: l.lo,
+            hi: l.hi,
+        }
+    }
+
+    /// The screen angle of the line at the turn `v`. y goes down, so a
+    /// larger angle turns clockwise on the screen.
+    fn angle(&self, v: f32) -> f32 {
+        self.now + self.sign * (v - self.cur).to_radians()
+    }
+
+    /// The turn at which the part points at (x, y), or None at the pin.
+    fn turn_at(&self, x: f32, y: f32) -> Option<f32> {
+        let (dx, dy) = (x - self.pin.0, y - self.pin.1);
+        if dx * dx + dy * dy < EDGE_GAP * EDGE_GAP {
+            return None;
+        }
+        let mut d = dy.atan2(dx) - self.now;
+        d = (d + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
+        Some(self.cur + self.sign * d.to_degrees())
+    }
+
+    /// The edge whose line (or the dot at its end) is near (x, y).
+    fn hit(&self, x: f32, y: f32) -> Option<Edge> {
+        let dist = |v: f32| {
+            let a = self.angle(v);
+            let (ux, uy) = (a.cos(), a.sin());
+            let (dx, dy) = (x - self.pin.0, y - self.pin.1);
+            let along = (dx * ux + dy * uy).clamp(EDGE_GAP, self.len);
+            let (ex, ey) = (dx - along * ux, dy - along * uy);
+            (ex * ex + ey * ey).sqrt()
+        };
+        let (dlo, dhi) = (dist(self.lo), dist(self.hi));
+        let (e, d) = if dlo <= dhi {
+            (Edge::Lo, dlo)
+        } else {
+            (Edge::Hi, dhi)
+        };
+        (d <= EDGE_REACH).then_some(e)
+    }
+}
+
+/// Two yellow lines from the pin: where the part points at the lowest and
+/// the highest turn of the limit, with a dot at the end to drag. Solid
+/// lines: locked. Broken: unlocked.
+fn limit_lines(buf: &mut [u32], w: u32, h: u32, e: &Edges, locked: bool) {
+    let mut put = |x: i32, y: i32| {
+        if x >= 0 && y >= 0 && x < w as i32 && y < h as i32 {
+            buf[(y as u32 * w + x as u32) as usize] = LIMIT;
+        }
+    };
+    for edge in [e.lo, e.hi] {
+        let a = e.angle(edge);
+        let steps = e.len as i32;
+        for s in EDGE_GAP as i32..steps {
+            if !locked && (s / 6) % 2 == 1 {
                 continue;
             }
-            let x = pin.0 + a.cos() * s as f32;
-            let y = pin.1 + a.sin() * s as f32;
+            let x = e.pin.0 + a.cos() * s as f32;
+            let y = e.pin.1 + a.sin() * s as f32;
             for (ox, oy) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
-                let (px, py) = (x as i32 + ox, y as i32 + oy);
-                if px >= 0 && py >= 0 && px < w as i32 && py < h as i32 {
-                    buf[(py as u32 * w + px as u32) as usize] = LIMIT;
+                put(x as i32 + ox, y as i32 + oy);
+            }
+        }
+        let (x, y) = (e.pin.0 + a.cos() * e.len, e.pin.1 + a.sin() * e.len);
+        for oy in -4..=4 {
+            for ox in -4..=4 {
+                if ox * ox + oy * oy <= 16 {
+                    put(x as i32 + ox, y as i32 + oy);
                 }
             }
         }
@@ -1567,7 +1717,8 @@ mod tests {
         let js = joints(&stage);
         let lims = rig_limits(&path, &stage, &js).unwrap();
         for (j, (_, l)) in js.iter().zip(&lims) {
-            let [lo, hi] = l.unwrap_or_else(|| panic!("{} has no limit", j.name));
+            let l = l.unwrap_or_else(|| panic!("{} has no limit", j.name));
+            let (lo, hi) = (l.lo, l.hi);
             let ch = &stage.cast[j.member].parts[j.part].ch.turn;
             for d in 0..(stage.length * 15.0) as u32 {
                 let v = ch.at(d as f32 / 15.0, [0.0, 0.0])[0];
@@ -1581,10 +1732,11 @@ mod tests {
         let path = repo("assets/skunk/skunk.rig.json");
         let text = std::fs::read_to_string(&path).unwrap();
         let mut rig: Value = serde_json::from_str(&text).unwrap();
+        let lim = |lo, hi, locked| Limit { lo, hi, locked };
         // The same limits again: the same bytes as the file.
-        set_rig_limits(&mut rig, &[("tail".into(), [-30.0, 30.0])]);
+        set_rig_limits(&mut rig, &[("tail".into(), lim(-30.0, 30.0, true))]);
         assert_eq!(serde_json::to_string_pretty(&rig).unwrap() + "\n", text);
-        set_rig_limits(&mut rig, &[("tail".into(), [-40.0, 25.5])]);
+        set_rig_limits(&mut rig, &[("tail".into(), lim(-40.0, 25.5, false))]);
         let tail = rig["parts"]
             .as_array()
             .unwrap()
@@ -1592,16 +1744,28 @@ mod tests {
             .find(|p| p["name"] == "tail")
             .unwrap();
         assert_eq!(tail["limit"], json!([-40, 25.5]));
+        assert_eq!(tail["limit_unlocked"], json!(true));
         assert_eq!(tail["pin"], json!([506, 806]));
+        // The rig reads again, with the lock.
+        let tmp = std::env::temp_dir().join(format!("bent-lock-{}.rig.json", std::process::id()));
+        std::fs::write(&tmp, serde_json::to_string_pretty(&rig).unwrap()).unwrap();
+        let back = format::load_rig(&tmp);
+        std::fs::remove_file(&tmp).unwrap();
+        let back = back.unwrap();
+        let p = back.parts.iter().find(|p| p.name == "tail").unwrap();
+        assert!(p.limit_unlocked);
+        // A lock again takes the field away.
+        set_rig_limits(&mut rig, &[("tail".into(), lim(-30.0, 30.0, true))]);
+        assert_eq!(serde_json::to_string_pretty(&rig).unwrap() + "\n", text);
         assert_eq!(
             log_row(
                 "2026-12-08",
                 "skunk",
                 "tail",
-                Some([-30.0, 30.0]),
-                [-40.0, 25.5]
+                Some(lim(-30.0, 30.0, true)),
+                lim(-40.0, 25.5, false)
             ),
-            "| 2026-12-08 | skunk | tail | -30 to 30 | -40 to 25.5 |\n"
+            "| 2026-12-08 | skunk | tail | -30 to 30 | -40 to 25.5, unlocked |\n"
         );
     }
 
@@ -1646,6 +1810,88 @@ mod tests {
                 .any(|k| (k.0 - t).abs() < 1e-3 && k.1),
             "no pose key of {name} at {t} (turn {turn})"
         );
+    }
+
+    #[test]
+    fn an_edge_moves_to_a_whole_degree_and_not_past_the_other() {
+        let l = Limit {
+            lo: -30.0,
+            hi: 30.0,
+            locked: false,
+        };
+        assert_eq!(l.with_edge(Edge::Hi, 41.6).hi, 42.0);
+        assert_eq!(l.with_edge(Edge::Lo, -12.2).lo, -12.0);
+        assert_eq!(l.with_edge(Edge::Lo, 50.0).lo, 30.0);
+        assert_eq!(l.with_edge(Edge::Hi, -50.0).hi, -30.0);
+        assert!(!l.with_edge(Edge::Hi, 10.0).locked);
+    }
+
+    #[test]
+    fn the_lines_point_where_the_turn_says() {
+        // The part points right (angle 0) at turn 10. Mirrored: -1.
+        for sign in [1.0, -1.0] {
+            let l = Limit {
+                lo: -20.0,
+                hi: 40.0,
+                locked: true,
+            };
+            let e = Edges::new((100.0, 100.0), (200.0, 100.0), 10.0, l, sign);
+            for v in [l.lo, l.hi] {
+                let a = e.angle(v);
+                let (x, y) = (100.0 + a.cos() * 80.0, 100.0 + a.sin() * 80.0);
+                assert!((e.turn_at(x, y).unwrap() - v).abs() < 1e-3);
+            }
+            let a = e.angle(l.hi);
+            let (x, y) = (100.0 + a.cos() * 80.0, 100.0 + a.sin() * 80.0);
+            assert_eq!(e.hit(x + 3.0, y), Some(Edge::Hi));
+            let a = e.angle(l.lo);
+            assert_eq!(
+                e.hit(100.0 + a.cos() * 50.0, 100.0 + a.sin() * 50.0),
+                Some(Edge::Lo)
+            );
+            // Far from both lines, and at the pin.
+            assert_eq!(e.hit(100.0, 20.0 + 160.0 * (sign + 1.0) / 2.0), None);
+            assert_eq!(e.turn_at(101.0, 100.0), None);
+        }
+    }
+
+    #[test]
+    fn a_drag_on_a_limit_line_moves_the_edge_not_the_part() {
+        let path = repo("scenes/skunk.scene.json");
+        let mut s = Session::open(&path, 320).unwrap();
+        let input = |acts: &[Act], down: bool, (x, y): (f32, f32)| Input {
+            acts: acts.to_vec(),
+            mouse_down: down,
+            mouse_x: x,
+            mouse_y: y,
+            ..Default::default()
+        };
+        s.step(0.02, &input(&[Act::PlayPause], false, (0.0, 0.0)))
+            .unwrap();
+        let ji = s.ji;
+        let before = s.limits[ji].unwrap();
+        let turn = s.turn();
+        let e = s.edges.expect("the jaw shows its limit lines");
+        let dot = |v: f32| {
+            let a = e.angle(v);
+            (e.pin.0 + a.cos() * e.len, e.pin.1 + a.sin() * e.len)
+        };
+        let (from, to) = (dot(before.hi), dot(before.hi - 10.0));
+        assert_eq!(s.edge_at(from.0, from.1), Some(Edge::Hi));
+        s.step(0.02, &input(&[], true, from)).unwrap();
+        s.step(0.02, &input(&[], true, to)).unwrap();
+        assert!(s.dragging_edge());
+        s.step(0.02, &input(&[], false, to)).unwrap();
+        let after = s.limits[ji].unwrap();
+        assert_eq!(after.hi, (before.hi - 10.0).round());
+        assert_eq!(after.lo, before.lo);
+        assert_eq!(s.unsaved(), 1);
+        assert_eq!(s.turn(), turn, "the part must not turn");
+        assert!(s.pose.is_none());
+        // L unlocks: a change to save too.
+        s.step(0.02, &input(&[Act::Lock], false, to)).unwrap();
+        assert!(!s.limits[ji].unwrap().locked);
+        assert_eq!(s.unsaved(), 2);
     }
 
     #[test]

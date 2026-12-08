@@ -21,3 +21,4 @@ Ideas for later, one line each.
 - `bent puppet`: a key to remove the limit of a joint, and Z for limit changes (B-014 has neither).
 - The app: a file dialog to open a scene outside `scenes/` (B-016 lists only `scenes/*.scene.json`).
 - The app: a test that drives the real window (egui_kittest, a new crate set), so the mouse and key path is checked without Mikey.
+- `bent cut parts`: keep `limit_unlocked` with the `limit` in `keep_limits` (B-017 saves the lock; `src/cut/` was B-015's during B-017).

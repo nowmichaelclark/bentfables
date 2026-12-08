@@ -12,7 +12,7 @@ hair edge (B-015) and the app window (B-016), then the app steps in order.
 
 ## Next session
 
-- **Next session: `/cycle start`**: B-015 (hair edges) and B-017 (limits by hand in the app), then B-018 to B-021. The app (B-016) is on `main`: `bent`, or "Bent Fables" in the desktop menu.
+- **Next session: `/cycle start`**: B-015 (hair edges), then B-018 to B-021. Limits by hand (B-017) are in the app: drag a yellow limit line. The app (B-016) is on `main`: `bent`, or "Bent Fables" in the desktop menu.
 
 ## Waits on Mikey
 
@@ -27,7 +27,6 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 | # | Row | Model, effort | Status |
 |---|---|---|---|
 | B-015 | The white edge on the skunk's fine hairs: remove the white fringe and keep the hairs | Opus 5.5, medium | **ready** |
-| B-017 | Joint limits by hand: drag the edges of a limit with the mouse; the lock is saved (D16) | Opus 5.5, medium | **ready** |
 | B-018 | Background from a picture: pick, crop to 4:3, grey and soften it in the app | Opus 5.5, medium | **ready** |
 | B-019 | Several puppets in a scene: add, move, scale, front and back | Opus 5.5, medium | **ready** |
 | B-020 | Cut out a puppet in the app, part 1: load a photo, find the figure, fix the edge with a brush | Opus 5.5, medium | waiting on B-015 |

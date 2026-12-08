@@ -116,8 +116,17 @@ impl View {
         if puppet {
             input.mouse_down = response.is_pointer_button_down_on();
             if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
-                // The mouse height in picture pixels, held to the picture.
+                // The mouse position in picture pixels, held to the picture.
+                input.mouse_x = ((p.x - rect.left()) / scale).clamp(0.0, s.w as f32 - 1.0);
                 input.mouse_y = ((p.y - rect.top()) / scale).clamp(0.0, s.h as f32 - 1.0);
+                // A hand over a limit line: it can be dragged (B-017).
+                let on_edge =
+                    response.hovered() && s.edge_at(input.mouse_x, input.mouse_y).is_some();
+                if s.dragging_edge() {
+                    ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+                } else if on_edge {
+                    ui.ctx().set_cursor_icon(egui::CursorIcon::Grab);
+                }
             }
         }
         input

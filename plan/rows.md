@@ -19,12 +19,6 @@ the fine hairs. Compare before and after on dark and light backgrounds.
 Done when: no white fringe shows on the Georgia woods background, the
 hairs stay, the skunk video is rendered again, and the checks pass.
 
-## B-017 Joint limits by hand
-
-D16. Claude sets the first limits, and Mikey changes them easily. In the
-app, he drags each edge of a limit with the mouse. The lock is saved in
-the rig. Each change still goes into `plan/limits-log.md`.
-
 ## B-018 Background from a picture
 
 In the app: pick a picture file, crop it to 4:3 with the mouse, and the
