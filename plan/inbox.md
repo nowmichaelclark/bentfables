@@ -15,3 +15,5 @@ Ideas for later, one line each.
 - A `backdrop` step in the Rust tools (D10, with B-012) that makes `assets/bg-<place>/parts/bg.png` from `backdrop.json`. B-009 used a short inline Pillow script.
 - A sourwood leaf for the Georgia lookbook: the Commons photos found in B-009 are CC BY-SA (ask Mikey), and Pexels had none.
 - Make 30 drawn fps the default of `drawn_fps` in `plan/format.md` and `src/` if Mikey wants it for every video (D11 names only the skunk video).
+- `bent`: load each picture once and share it between cast members with the same file. B-010 measured 2.9 GB for the skunk sheet with full-size Georgia leaves (one copy per member), so the pile uses small copies (`assets/leaves-*/pile/`).
+- `tools/cut.py` (and the Rust cut, B-012): write grey 0 under alpha 0, so that no hidden photo shows in a viewer that ignores alpha. B-010 cleared it by hand in the tulip leaf `t1.png` (the word "Tulpenbaum").

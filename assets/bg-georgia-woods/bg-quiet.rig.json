@@ -1,0 +1,14 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bg-quiet",
+  "parts": [
+    {
+      "name": "bg",
+      "file": "parts/bg-quiet.png",
+      "pin": [
+        0,
+        0
+      ]
+    }
+  ]
+}

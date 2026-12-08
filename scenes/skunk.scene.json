@@ -9,6 +9,15 @@
  },
  "cast": [
   {
+   "name": "woods",
+   "rig": "../assets/bg-georgia-woods/bg-quiet.rig.json",
+   "at": [
+    0,
+    0
+   ],
+   "z": -1
+  },
+  {
    "name": "skunk",
    "rig": "../assets/skunk/skunk.rig.json",
    "at": [
@@ -20,101 +29,101 @@
   },
   {
    "name": "back0",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     -38,
     1454
    ],
    "turn": 159,
-   "scale": 1.135,
+   "scale": 0.908,
    "z": 0
   },
   {
    "name": "back1",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     181,
     1392
    ],
    "turn": -12,
-   "scale": 1.181,
+   "scale": 0.903,
    "z": 0
   },
   {
    "name": "back2",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     417,
     1462
    ],
    "turn": -139,
-   "scale": 0.412,
+   "scale": 0.824,
    "z": 0
   },
   {
    "name": "back3",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     614,
     1434
    ],
    "turn": 27,
-   "scale": 1.012,
+   "scale": 0.808,
    "z": 0
   },
   {
    "name": "back4",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     776,
     1412
    ],
    "turn": 150,
-   "scale": 1.004,
+   "scale": 0.786,
    "z": 0
   },
   {
    "name": "back5",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     997,
     1454
    ],
    "turn": -130,
-   "scale": 0.99,
+   "scale": 0.78,
    "z": 0
   },
   {
    "name": "back6",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1206,
     1390
    ],
    "turn": 134,
-   "scale": 0.982,
+   "scale": 0.784,
    "z": 0
   },
   {
    "name": "back7",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     1383,
     1469
    ],
    "turn": 134,
-   "scale": 0.377,
+   "scale": 0.786,
    "z": 0
   },
   {
    "name": "back8",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1566,
     1433
    ],
    "turn": 64,
-   "scale": 1.19,
+   "scale": 0.874,
    "z": 0
   },
   {
@@ -130,101 +139,101 @@
   },
   {
    "name": "back10",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1974,
     1419
    ],
    "turn": -120,
-   "scale": 1.025,
+   "scale": 0.82,
    "z": 0
   },
   {
    "name": "back11",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     2146,
     1414
    ],
    "turn": 37,
-   "scale": 0.966,
+   "scale": 0.761,
    "z": 0
   },
   {
    "name": "back12",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2306,
     1417
    ],
    "turn": -68,
-   "scale": 0.414,
+   "scale": 0.828,
    "z": 0
   },
   {
    "name": "back13",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2531,
     1415
    ],
    "turn": -7,
-   "scale": 1.07,
+   "scale": 0.856,
    "z": 0
   },
   {
    "name": "back14",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     2748,
     1468
    ],
    "turn": -172,
-   "scale": 0.964,
+   "scale": 0.758,
    "z": 0
   },
   {
    "name": "back15",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     2968,
     1391
    ],
    "turn": 104,
-   "scale": 1.161,
+   "scale": 0.92,
    "z": 0
   },
   {
    "name": "back16",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     -45,
     1474
    ],
    "turn": -115,
-   "scale": 0.952,
+   "scale": 0.76,
    "z": 0
   },
   {
    "name": "back17",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     180,
     1530
    ],
    "turn": 155,
-   "scale": 0.376,
+   "scale": 0.783,
    "z": 0
   },
   {
    "name": "back18",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     403,
     1498
    ],
    "turn": 9,
-   "scale": 1.036,
+   "scale": 0.776,
    "z": 0
   },
   {
@@ -240,101 +249,101 @@
   },
   {
    "name": "back20",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     831,
     1546
    ],
    "turn": -147,
-   "scale": 0.959,
+   "scale": 0.768,
    "z": 0
   },
   {
    "name": "back21",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     1009,
     1543
    ],
    "turn": -58,
-   "scale": 1.103,
+   "scale": 0.853,
    "z": 0
   },
   {
    "name": "back22",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1232,
     1495
    ],
    "turn": -66,
-   "scale": 0.404,
+   "scale": 0.808,
    "z": 0
   },
   {
    "name": "back23",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1397,
     1482
    ],
    "turn": 68,
-   "scale": 0.97,
+   "scale": 0.776,
    "z": 0
   },
   {
    "name": "back24",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     1625,
     1474
    ],
    "turn": 175,
-   "scale": 0.99,
+   "scale": 0.778,
    "z": 0
   },
   {
    "name": "back25",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     1817,
     1489
    ],
    "turn": 34,
-   "scale": 1.051,
+   "scale": 0.83,
    "z": 0
   },
   {
    "name": "back26",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2032,
     1504
    ],
    "turn": -160,
-   "scale": 1.064,
+   "scale": 0.852,
    "z": 0
   },
   {
    "name": "back27",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     2254,
     1509
    ],
    "turn": 122,
-   "scale": 0.363,
+   "scale": 0.756,
    "z": 0
   },
   {
    "name": "back28",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2416,
     1546
    ],
    "turn": 47,
-   "scale": 1.133,
+   "scale": 0.838,
    "z": 0
   },
   {
@@ -350,101 +359,101 @@
   },
   {
    "name": "back30",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2844,
     1506
    ],
    "turn": 180,
-   "scale": 1.024,
+   "scale": 0.82,
    "z": 0
   },
   {
    "name": "back31",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     -12,
     1589
    ],
    "turn": 83,
-   "scale": 1.063,
+   "scale": 0.825,
    "z": 0
   },
   {
    "name": "back32",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     166,
     1582
    ],
    "turn": -127,
-   "scale": 0.383,
+   "scale": 0.766,
    "z": 0
   },
   {
    "name": "back33",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     337,
     1627
    ],
    "turn": 46,
-   "scale": 1.197,
+   "scale": 0.956,
    "z": 0
   },
   {
    "name": "back34",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     517,
     1557
    ],
    "turn": -82,
-   "scale": 1.035,
+   "scale": 0.806,
    "z": 0
   },
   {
    "name": "back35",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     718,
     1579
    ],
    "turn": 103,
-   "scale": 1.167,
+   "scale": 0.925,
    "z": 0
   },
   {
    "name": "back36",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     918,
     1603
    ],
    "turn": 93,
-   "scale": 1.124,
+   "scale": 0.9,
    "z": 0
   },
   {
    "name": "back37",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     1088,
     1572
    ],
    "turn": -5,
-   "scale": 0.416,
+   "scale": 0.867,
    "z": 0
   },
   {
    "name": "back38",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1287,
     1574
    ],
    "turn": 160,
-   "scale": 1.123,
+   "scale": 0.83,
    "z": 0
   },
   {
@@ -460,178 +469,178 @@
   },
   {
    "name": "back40",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1640,
     1587
    ],
    "turn": 114,
-   "scale": 1.118,
+   "scale": 0.896,
    "z": 0
   },
   {
    "name": "back41",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     1831,
     1578
    ],
    "turn": 52,
-   "scale": 1.149,
+   "scale": 0.883,
    "z": 0
   },
   {
    "name": "back42",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2028,
     1578
    ],
    "turn": 123,
-   "scale": 0.426,
+   "scale": 0.852,
    "z": 0
   },
   {
    "name": "back43",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2234,
     1628
    ],
    "turn": 164,
-   "scale": 1.122,
+   "scale": 0.896,
    "z": 0
   },
   {
    "name": "back44",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     2416,
     1563
    ],
    "turn": 121,
-   "scale": 1.082,
+   "scale": 0.839,
    "z": 0
   },
   {
    "name": "back45",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     2627,
     1605
    ],
    "turn": 79,
-   "scale": 1.069,
+   "scale": 0.845,
    "z": 0
   },
   {
    "name": "back46",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2824,
     1612
    ],
    "turn": 29,
-   "scale": 0.993,
+   "scale": 0.796,
    "z": 0
   },
   {
    "name": "front0",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     -22,
     1562
    ],
    "turn": 49,
-   "scale": 1.106,
+   "scale": 0.884,
    "z": 2
   },
   {
    "name": "front1",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     174,
     1513
    ],
    "turn": -21,
-   "scale": 0.957,
+   "scale": 0.756,
    "z": 2
   },
   {
    "name": "front2",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     365,
     1555
    ],
    "turn": 47,
-   "scale": 0.378,
+   "scale": 0.756,
    "z": 2
   },
   {
    "name": "front3",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     512,
     1518
    ],
    "turn": -161,
-   "scale": 1.068,
+   "scale": 0.856,
    "z": 2
   },
   {
    "name": "front4",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     665,
     1515
    ],
    "turn": -110,
-   "scale": 1.029,
+   "scale": 0.803,
    "z": 2
   },
   {
    "name": "front5",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     812,
     1530
    ],
    "turn": 40,
-   "scale": 1.066,
+   "scale": 0.845,
    "z": 2
   },
   {
    "name": "front6",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     998,
     1572
    ],
    "turn": -180,
-   "scale": 1.009,
+   "scale": 0.808,
    "z": 2
   },
   {
    "name": "front7",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     1171,
     1533
    ],
    "turn": -139,
-   "scale": 0.382,
+   "scale": 0.797,
    "z": 2
   },
   {
    "name": "front8",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1375,
     1503
    ],
    "turn": 41,
-   "scale": 1.043,
+   "scale": 0.78,
    "z": 2
   },
   {
@@ -647,101 +656,101 @@
   },
   {
    "name": "front10",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1739,
     1534
    ],
    "turn": 113,
-   "scale": 1.155,
+   "scale": 0.924,
    "z": 2
   },
   {
    "name": "front11",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     1929,
     1511
    ],
    "turn": 35,
-   "scale": 1.042,
+   "scale": 0.811,
    "z": 2
   },
   {
    "name": "front12",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2114,
     1577
    ],
    "turn": 39,
-   "scale": 0.437,
+   "scale": 0.874,
    "z": 2
   },
   {
    "name": "front13",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2283,
     1500
    ],
    "turn": -141,
-   "scale": 1.173,
+   "scale": 0.94,
    "z": 2
   },
   {
    "name": "front14",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     2468,
     1511
    ],
    "turn": 47,
-   "scale": 1.104,
+   "scale": 0.853,
    "z": 2
   },
   {
    "name": "front15",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     2676,
     1535
    ],
    "turn": -99,
-   "scale": 1.044,
+   "scale": 0.825,
    "z": 2
   },
   {
    "name": "front16",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2841,
     1530
    ],
    "turn": 166,
-   "scale": 1.193,
+   "scale": 0.956,
    "z": 2
   },
   {
    "name": "front17",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     -69,
     1668
    ],
    "turn": -1,
-   "scale": 0.381,
+   "scale": 0.794,
    "z": 2
   },
   {
    "name": "front18",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     95,
     1669
    ],
    "turn": -3,
-   "scale": 1.03,
+   "scale": 0.772,
    "z": 2
   },
   {
@@ -757,101 +766,101 @@
   },
   {
    "name": "front20",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     417,
     1653
    ],
    "turn": 118,
-   "scale": 1.023,
+   "scale": 0.82,
    "z": 2
   },
   {
    "name": "front21",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     553,
     1612
    ],
    "turn": 157,
-   "scale": 1.083,
+   "scale": 0.839,
    "z": 2
   },
   {
    "name": "front22",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     743,
     1611
    ],
    "turn": -124,
-   "scale": 0.38,
+   "scale": 0.76,
    "z": 2
   },
   {
    "name": "front23",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     946,
     1639
    ],
    "turn": -9,
-   "scale": 1.023,
+   "scale": 0.82,
    "z": 2
   },
   {
    "name": "front24",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     1126,
     1649
    ],
    "turn": -137,
-   "scale": 1.101,
+   "scale": 0.85,
    "z": 2
   },
   {
    "name": "front25",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     1313,
     1633
    ],
    "turn": -59,
-   "scale": 1.025,
+   "scale": 0.81,
    "z": 2
   },
   {
    "name": "front26",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1470,
     1627
    ],
    "turn": -50,
-   "scale": 1.082,
+   "scale": 0.864,
    "z": 2
   },
   {
    "name": "front27",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     1656,
     1593
    ],
    "turn": -89,
-   "scale": 0.407,
+   "scale": 0.847,
    "z": 2
   },
   {
    "name": "front28",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1823,
     1661
    ],
    "turn": 16,
-   "scale": 1.179,
+   "scale": 0.866,
    "z": 2
   },
   {
@@ -867,101 +876,101 @@
   },
   {
    "name": "front30",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2144,
     1629
    ],
    "turn": 148,
-   "scale": 1.108,
+   "scale": 0.888,
    "z": 2
   },
   {
    "name": "front31",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     2307,
     1658
    ],
    "turn": -109,
-   "scale": 1.048,
+   "scale": 0.817,
    "z": 2
   },
   {
    "name": "front32",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2463,
     1595
    ],
    "turn": 121,
-   "scale": 0.426,
+   "scale": 0.852,
    "z": 2
   },
   {
    "name": "front33",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2646,
     1613
    ],
    "turn": 101,
-   "scale": 1.058,
+   "scale": 0.848,
    "z": 2
   },
   {
    "name": "front34",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     2844,
     1628
    ],
    "turn": 18,
-   "scale": 0.986,
+   "scale": 0.775,
    "z": 2
   },
   {
    "name": "front35",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     -33,
     1727
    ],
    "turn": 112,
-   "scale": 0.988,
+   "scale": 0.78,
    "z": 2
   },
   {
    "name": "front36",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     104,
     1746
    ],
    "turn": 105,
-   "scale": 1.008,
+   "scale": 0.808,
    "z": 2
   },
   {
    "name": "front37",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     280,
     1738
    ],
    "turn": 172,
-   "scale": 0.362,
+   "scale": 0.756,
    "z": 2
   },
   {
    "name": "front38",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     477,
     1684
    ],
    "turn": 123,
-   "scale": 1.125,
+   "scale": 0.832,
    "z": 2
   },
   {
@@ -977,101 +986,101 @@
   },
   {
    "name": "front40",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     765,
     1753
    ],
    "turn": -126,
-   "scale": 1.023,
+   "scale": 0.82,
    "z": 2
   },
   {
    "name": "front41",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     937,
     1693
    ],
    "turn": 44,
-   "scale": 1.053,
+   "scale": 0.819,
    "z": 2
   },
   {
    "name": "front42",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1072,
     1710
    ],
    "turn": -154,
-   "scale": 0.369,
+   "scale": 0.738,
    "z": 2
   },
   {
    "name": "front43",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1208,
     1739
    ],
    "turn": 136,
-   "scale": 1.094,
+   "scale": 0.876,
    "z": 2
   },
   {
    "name": "front44",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     1349,
     1705
    ],
    "turn": 36,
-   "scale": 1.058,
+   "scale": 0.822,
    "z": 2
   },
   {
    "name": "front45",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     1513,
     1710
    ],
    "turn": -160,
-   "scale": 1.185,
+   "scale": 0.94,
    "z": 2
   },
   {
    "name": "front46",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1691,
     1731
    ],
    "turn": 2,
-   "scale": 0.988,
+   "scale": 0.792,
    "z": 2
   },
   {
    "name": "front47",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     1883,
     1730
    ],
    "turn": -85,
-   "scale": 0.404,
+   "scale": 0.842,
    "z": 2
   },
   {
    "name": "front48",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2052,
     1740
    ],
    "turn": 6,
-   "scale": 1.014,
+   "scale": 0.76,
    "z": 2
   },
   {
@@ -1087,101 +1096,101 @@
   },
   {
    "name": "front50",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2336,
     1732
    ],
    "turn": -149,
-   "scale": 1.128,
+   "scale": 0.904,
    "z": 2
   },
   {
    "name": "front51",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     2512,
     1690
    ],
    "turn": 34,
-   "scale": 0.973,
+   "scale": 0.764,
    "z": 2
   },
   {
    "name": "front52",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2660,
     1718
    ],
    "turn": -64,
-   "scale": 0.43,
+   "scale": 0.86,
    "z": 2
   },
   {
    "name": "front53",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2845,
     1738
    ],
    "turn": -161,
-   "scale": 0.957,
+   "scale": 0.764,
    "z": 2
   },
   {
    "name": "front54",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     -44,
     1788
    ],
    "turn": -138,
-   "scale": 1.12,
+   "scale": 0.864,
    "z": 2
   },
   {
    "name": "front55",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     146,
     1836
    ],
    "turn": -130,
-   "scale": 1.116,
+   "scale": 0.885,
    "z": 2
   },
   {
    "name": "front56",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     314,
     1789
    ],
    "turn": -60,
-   "scale": 1.039,
+   "scale": 0.832,
    "z": 2
   },
   {
    "name": "front57",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     482,
     1801
    ],
    "turn": -131,
-   "scale": 0.388,
+   "scale": 0.808,
    "z": 2
   },
   {
    "name": "front58",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     663,
     1834
    ],
    "turn": -24,
-   "scale": 1.112,
+   "scale": 0.824,
    "z": 2
   },
   {
@@ -1197,101 +1206,101 @@
   },
   {
    "name": "front60",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1021,
     1778
    ],
    "turn": -168,
-   "scale": 1.049,
+   "scale": 0.84,
    "z": 2
   },
   {
    "name": "front61",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     1162,
     1841
    ],
    "turn": -7,
-   "scale": 0.96,
+   "scale": 0.756,
    "z": 2
   },
   {
    "name": "front62",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1338,
     1808
    ],
    "turn": 140,
-   "scale": 0.36,
+   "scale": 0.72,
    "z": 2
   },
   {
    "name": "front63",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1506,
     1807
    ],
    "turn": -144,
-   "scale": 1.057,
+   "scale": 0.844,
    "z": 2
   },
   {
    "name": "front64",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     1644,
     1800
    ],
    "turn": -41,
-   "scale": 0.99,
+   "scale": 0.778,
    "z": 2
   },
   {
    "name": "front65",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     1828,
     1790
    ],
    "turn": -80,
-   "scale": 0.988,
+   "scale": 0.78,
    "z": 2
   },
   {
    "name": "front66",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1967,
     1789
    ],
    "turn": -6,
-   "scale": 1.022,
+   "scale": 0.816,
    "z": 2
   },
   {
    "name": "front67",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     2097,
     1800
    ],
    "turn": 158,
-   "scale": 0.434,
+   "scale": 0.903,
    "z": 2
   },
   {
    "name": "front68",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2269,
     1808
    ],
    "turn": 160,
-   "scale": 1.118,
+   "scale": 0.828,
    "z": 2
   },
   {
@@ -1307,101 +1316,101 @@
   },
   {
    "name": "front70",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2579,
     1786
    ],
    "turn": -171,
-   "scale": 0.991,
+   "scale": 0.792,
    "z": 2
   },
   {
    "name": "front71",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     2722,
     1802
    ],
    "turn": 170,
-   "scale": 0.97,
+   "scale": 0.764,
    "z": 2
   },
   {
    "name": "front72",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2873,
     1807
    ],
    "turn": -78,
-   "scale": 0.385,
+   "scale": 0.77,
    "z": 2
   },
   {
    "name": "front73",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     -3,
     1879
    ],
    "turn": 62,
-   "scale": 0.991,
+   "scale": 0.792,
    "z": 2
   },
   {
    "name": "front74",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     186,
     1894
    ],
    "turn": 171,
-   "scale": 1.111,
+   "scale": 0.858,
    "z": 2
   },
   {
    "name": "front75",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     314,
     1922
    ],
    "turn": -32,
-   "scale": 0.965,
+   "scale": 0.76,
    "z": 2
   },
   {
    "name": "front76",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     445,
     1939
    ],
    "turn": 7,
-   "scale": 1.087,
+   "scale": 0.868,
    "z": 2
   },
   {
    "name": "front77",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     595,
     1866
    ],
    "turn": 144,
-   "scale": 0.368,
+   "scale": 0.767,
    "z": 2
   },
   {
    "name": "front78",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     755,
     1864
    ],
    "turn": -92,
-   "scale": 1.184,
+   "scale": 0.87,
    "z": 2
   },
   {
@@ -1417,101 +1426,101 @@
   },
   {
    "name": "front80",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1040,
     1864
    ],
    "turn": -166,
-   "scale": 1.026,
+   "scale": 0.82,
    "z": 2
   },
   {
    "name": "front81",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     1230,
     1901
    ],
    "turn": -35,
-   "scale": 0.995,
+   "scale": 0.781,
    "z": 2
   },
   {
    "name": "front82",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1392,
     1885
    ],
    "turn": -141,
-   "scale": 0.367,
+   "scale": 0.734,
    "z": 2
   },
   {
    "name": "front83",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1555,
     1908
    ],
    "turn": 128,
-   "scale": 1.18,
+   "scale": 0.944,
    "z": 2
   },
   {
    "name": "front84",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     1697,
     1903
    ],
    "turn": -5,
-   "scale": 0.954,
+   "scale": 0.753,
    "z": 2
   },
   {
    "name": "front85",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     1861,
     1910
    ],
    "turn": 81,
-   "scale": 1.044,
+   "scale": 0.825,
    "z": 2
   },
   {
    "name": "front86",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2048,
     1896
    ],
    "turn": 118,
-   "scale": 1.027,
+   "scale": 0.82,
    "z": 2
   },
   {
    "name": "front87",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     2190,
     1885
    ],
    "turn": -148,
-   "scale": 0.369,
+   "scale": 0.769,
    "z": 2
   },
   {
    "name": "front88",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2367,
     1885
    ],
    "turn": -133,
-   "scale": 1.155,
+   "scale": 0.852,
    "z": 2
   },
   {
@@ -1527,101 +1536,101 @@
   },
   {
    "name": "front90",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2666,
     1865
    ],
    "turn": 72,
-   "scale": 1.011,
+   "scale": 0.808,
    "z": 2
   },
   {
    "name": "front91",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     2797,
     1883
    ],
    "turn": -45,
-   "scale": 1.0,
+   "scale": 0.783,
    "z": 2
   },
   {
    "name": "front92",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2931,
     1885
    ],
    "turn": 91,
-   "scale": 0.394,
+   "scale": 0.788,
    "z": 2
   },
   {
    "name": "front93",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     -51,
     2011
    ],
    "turn": 27,
-   "scale": 1.114,
+   "scale": 0.892,
    "z": 2
   },
   {
    "name": "front94",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     101,
     2002
    ],
    "turn": 164,
-   "scale": 1.154,
+   "scale": 0.886,
    "z": 2
   },
   {
    "name": "front95",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     270,
     1971
    ],
    "turn": 112,
-   "scale": 1.125,
+   "scale": 0.89,
    "z": 2
   },
   {
    "name": "front96",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     418,
     1955
    ],
    "turn": -119,
-   "scale": 0.983,
+   "scale": 0.788,
    "z": 2
   },
   {
    "name": "front97",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     558,
     1973
    ],
    "turn": -157,
-   "scale": 0.414,
+   "scale": 0.864,
    "z": 2
   },
   {
    "name": "front98",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     729,
     1952
    ],
    "turn": -162,
-   "scale": 1.089,
+   "scale": 0.81,
    "z": 2
   },
   {
@@ -1637,101 +1646,101 @@
   },
   {
    "name": "front100",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1023,
     1984
    ],
    "turn": -50,
-   "scale": 1.008,
+   "scale": 0.808,
    "z": 2
   },
   {
    "name": "front101",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     1168,
     1997
    ],
    "turn": 118,
-   "scale": 0.953,
+   "scale": 0.753,
    "z": 2
   },
   {
    "name": "front102",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1337,
     1992
    ],
    "turn": -118,
-   "scale": 0.368,
+   "scale": 0.736,
    "z": 2
   },
   {
    "name": "front103",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1505,
     2025
    ],
    "turn": 106,
-   "scale": 1.062,
+   "scale": 0.848,
    "z": 2
   },
   {
    "name": "front104",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     1636,
     2023
    ],
    "turn": -14,
-   "scale": 1.029,
+   "scale": 0.803,
    "z": 2
   },
   {
    "name": "front105",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     1787,
     2011
    ],
    "turn": 157,
-   "scale": 1.06,
+   "scale": 0.84,
    "z": 2
   },
   {
    "name": "front106",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1944,
     1998
    ],
    "turn": -143,
-   "scale": 1.192,
+   "scale": 0.952,
    "z": 2
   },
   {
    "name": "front107",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     2119,
     1954
    ],
    "turn": 172,
-   "scale": 0.394,
+   "scale": 0.819,
    "z": 2
   },
   {
    "name": "front108",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2245,
     1989
    ],
    "turn": 137,
-   "scale": 1.094,
+   "scale": 0.812,
    "z": 2
   },
   {
@@ -1747,101 +1756,101 @@
   },
   {
    "name": "front110",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2552,
     2010
    ],
    "turn": -93,
-   "scale": 1.039,
+   "scale": 0.832,
    "z": 2
   },
   {
    "name": "front111",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     2698,
     2029
    ],
    "turn": 122,
-   "scale": 1.012,
+   "scale": 0.792,
    "z": 2
   },
   {
    "name": "front112",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2874,
     1982
    ],
    "turn": -129,
-   "scale": 0.409,
+   "scale": 0.818,
    "z": 2
   },
   {
    "name": "front113",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     -20,
     2054
    ],
    "turn": -144,
-   "scale": 0.959,
+   "scale": 0.768,
    "z": 2
   },
   {
    "name": "front114",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     160,
     2056
    ],
    "turn": 107,
-   "scale": 1.175,
+   "scale": 0.9,
    "z": 2
   },
   {
    "name": "front115",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     313,
     2109
    ],
    "turn": 44,
-   "scale": 1.121,
+   "scale": 0.885,
    "z": 2
   },
   {
    "name": "front116",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     498,
     2041
    ],
    "turn": 4,
-   "scale": 1.044,
+   "scale": 0.836,
    "z": 2
   },
   {
    "name": "front117",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     669,
     2071
    ],
    "turn": -66,
-   "scale": 0.375,
+   "scale": 0.781,
    "z": 2
   },
   {
    "name": "front118",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     803,
     2071
    ],
    "turn": -9,
-   "scale": 1.028,
+   "scale": 0.77,
    "z": 2
   },
   {
@@ -1857,101 +1866,101 @@
   },
   {
    "name": "front120",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1174,
     2094
    ],
    "turn": 13,
-   "scale": 1.123,
+   "scale": 0.9,
    "z": 2
   },
   {
    "name": "front121",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     1359,
     2087
    ],
    "turn": 65,
-   "scale": 1.041,
+   "scale": 0.811,
    "z": 2
   },
   {
    "name": "front122",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1525,
     2046
    ],
    "turn": -149,
-   "scale": 0.383,
+   "scale": 0.766,
    "z": 2
   },
   {
    "name": "front123",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1681,
     2101
    ],
    "turn": 77,
-   "scale": 1.095,
+   "scale": 0.876,
    "z": 2
   },
   {
    "name": "front124",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     1833,
     2062
    ],
    "turn": 78,
-   "scale": 1.182,
+   "scale": 0.906,
    "z": 2
   },
   {
    "name": "front125",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     1970,
     2094
    ],
    "turn": 164,
-   "scale": 1.138,
+   "scale": 0.9,
    "z": 2
   },
   {
    "name": "front126",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2161,
     2107
    ],
    "turn": 86,
-   "scale": 1.122,
+   "scale": 0.896,
    "z": 2
   },
   {
    "name": "front127",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
    "at": [
     2333,
     2081
    ],
    "turn": 143,
-   "scale": 0.377,
+   "scale": 0.786,
    "z": 2
   },
   {
    "name": "front128",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2481,
     2084
    ],
    "turn": -38,
-   "scale": 1.194,
+   "scale": 0.876,
    "z": 2
   },
   {
@@ -1967,101 +1976,101 @@
   },
   {
    "name": "front130",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2804,
     2089
    ],
    "turn": -41,
-   "scale": 1.178,
+   "scale": 0.944,
    "z": 2
   },
   {
    "name": "front131",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     2944,
     2084
    ],
    "turn": 77,
-   "scale": 1.122,
+   "scale": 0.864,
    "z": 2
   },
   {
    "name": "front132",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     -42,
     2154
    ],
    "turn": -84,
-   "scale": 0.377,
+   "scale": 0.754,
    "z": 2
   },
   {
    "name": "front133",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     141,
     2143
    ],
    "turn": 48,
-   "scale": 1.174,
+   "scale": 0.94,
    "z": 2
   },
   {
    "name": "front134",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     335,
     2135
    ],
    "turn": 24,
-   "scale": 1.006,
+   "scale": 0.786,
    "z": 2
   },
   {
    "name": "front135",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     533,
     2188
    ],
    "turn": -30,
-   "scale": 1.17,
+   "scale": 0.925,
    "z": 2
   },
   {
    "name": "front136",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     703,
     2202
    ],
    "turn": -71,
-   "scale": 1.082,
+   "scale": 0.864,
    "z": 2
   },
   {
    "name": "front137",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     862,
     2207
    ],
    "turn": -113,
-   "scale": 0.408,
+   "scale": 0.85,
    "z": 2
   },
   {
    "name": "front138",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1004,
     2175
    ],
    "turn": 37,
-   "scale": 0.979,
+   "scale": 0.738,
    "z": 2
   },
   {
@@ -2077,101 +2086,101 @@
   },
   {
    "name": "front140",
-   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1346,
     2135
    ],
    "turn": -6,
-   "scale": 1.132,
+   "scale": 0.904,
    "z": 2
   },
   {
    "name": "front141",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     1544,
     2155
    ],
    "turn": 126,
-   "scale": 1.189,
+   "scale": 0.908,
    "z": 2
   },
   {
    "name": "front142",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     1729,
     2148
    ],
    "turn": 71,
-   "scale": 0.434,
+   "scale": 0.868,
    "z": 2
   },
   {
    "name": "front143",
-   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     1928,
     2138
    ],
    "turn": -110,
-   "scale": 1.069,
+   "scale": 0.856,
    "z": 2
   },
   {
    "name": "front144",
-   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     2079,
     2142
    ],
    "turn": 42,
-   "scale": 0.973,
+   "scale": 0.767,
    "z": 2
   },
   {
    "name": "front145",
-   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
    "at": [
     2226,
     2189
    ],
    "turn": 114,
-   "scale": 1.14,
+   "scale": 0.9,
    "z": 2
   },
   {
    "name": "front146",
-   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     2423,
     2204
    ],
    "turn": 164,
-   "scale": 1.128,
+   "scale": 0.904,
    "z": 2
   },
   {
    "name": "front147",
-   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     2606,
     2138
    ],
    "turn": -143,
-   "scale": 0.437,
+   "scale": 0.911,
    "z": 2
   },
   {
    "name": "front148",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
    "at": [
     2751,
     2160
    ],
    "turn": -15,
-   "scale": 1.002,
+   "scale": 0.754,
    "z": 2
   },
   {
@@ -2187,24 +2196,24 @@
   },
   {
    "name": "top0",
-   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
    "at": [
     300,
     1440
    ],
    "turn": 70,
-   "scale": 1.1,
+   "scale": 0.833,
    "z": 3
   },
   {
    "name": "top1",
-   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
    "at": [
     820,
     1480
    ],
    "turn": -30,
-   "scale": 0.42,
+   "scale": 0.84,
    "z": 3
   },
   {
@@ -2220,13 +2229,13 @@
   },
   {
    "name": "top3",
-   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
    "at": [
     2160,
     1480
    ],
    "turn": -60,
-   "scale": 1.05,
+   "scale": 0.806,
    "z": 3
   }
  ],

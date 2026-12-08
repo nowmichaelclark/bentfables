@@ -45,14 +45,6 @@ with the jaw. The leaf pile is denser, and a tail of four parts curls. The taste
 questions are in `plan/assumed.md`. Mikey watches again and says how it
 feels.
 
-## B-010 The skunk in the Georgia woods
-
-Put the Georgia background and leaves (`lookbook/georgia-fall-woods.md`,
-from B-009) into the skunk scene, after the tune of B-007. Keep the
-leaves in a pile that overlaps (Mikey's note). Keep the background
-quiet, so that the skunk stays the subject. Render both frame rates again, or only the one Mikey chose. Send the video to Mikey and
-mark B-007 **ready** again. Done when: the new video is sent.
-
 ## B-013 Puppet mode, second pass
 
 Mikey tried `bent puppet` on 2026-12-08: "it works pretty well mostly".
