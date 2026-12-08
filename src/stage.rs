@@ -200,6 +200,18 @@ impl Stage {
         pix.fill(tiny_skia::Color::from_rgba8(g, g, g, 255));
     }
 
+    /// Draws only one part of a member at time `t` on top of `pix`. The
+    /// puppet window uses it on a clear picture to light the picked part.
+    /// Returns false if the part does not show at `t`.
+    pub fn draw_part(&self, mi: usize, pi: usize, t: f32, pix: &mut Pixmap) -> bool {
+        let m = &self.cast[mi];
+        let (world, visible) = pose_member(m, t, view_of(pix.width()), self.live_for(mi));
+        if visible[pi] {
+            draw_look(&m.parts[pi].look, world[pi], self.quality, pix);
+        }
+        visible[pi]
+    }
+
     /// Draws one cast member at time `t` on top of `pix`.
     pub fn draw_member(&self, mi: usize, t: f32, pix: &mut Pixmap) {
         let m = &self.cast[mi];

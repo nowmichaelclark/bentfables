@@ -32,3 +32,18 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
 - **The tail curl.** The upper tail is three parts. A slow wave (6 s) runs
   from the base to the tip. The tip turns 4 degrees and the others less.
   Ask Mikey: too small, right, or too much?
+
+## Puppet mode, second pass (B-013), 2026-12-08
+
+- **The light.** The picked part gets a soft red tint (22%) and a thin
+  1 px red-orange line on its edge, in the window only. H turns it off.
+  Ask Mikey: clear enough, or too strong?
+- **Pose keys.** Pause with Space. A drag or Up and Down turns the part.
+  K sets a key, X deletes it, `[` and `]` jump to the last or next key.
+  A pose that is not keyed goes away when the drawing changes. Ask
+  Mikey: do the keys feel right?
+- **The ease of a pose key** is `inout` (smooth). Ask Mikey: smooth, or
+  should the part move at an even speed?
+- **The strip.** A dark strip above the time bar. Pose keys are tall
+  marks, take keys are short. The key at the drawing on the screen is
+  white. Ask Mikey: can he read it?

@@ -163,6 +163,16 @@ save writes the take into the scene file as plain keys:
 { "t": 2.0, "who": "skunk", "part": "jaw", "turn": 0.0, "ease": "linear", "take": "jaw-1" }
 ```
 
+**Pose keys** (D12). When the scene is paused, Mikey turns the part to a
+pose (a drag, or Up and Down) and presses K. That sets one `turn` key at
+the drawn time on the screen. It replaces a `turn` of the same part at
+that time. Its ease is `inout` and its label is the part's name and
+`-pose`. X deletes the `turn` key at that time.
+
+```json
+{ "t": 1.0, "who": "skunk", "part": "jaw", "turn": 20.0, "ease": "inout", "take": "jaw-pose" }
+```
+
 So a take is ordinary keys. The render and the game need nothing new, and
 the same file still makes the same video. A script that writes a scene
 again must keep the keys that have a `take`, or the takes are lost.

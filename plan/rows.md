@@ -45,24 +45,6 @@ with the jaw. The leaf pile is denser, and a tail of four parts curls. The taste
 questions are in `plan/assumed.md`. Mikey watches again and says how it
 feels.
 
-## B-013 Puppet mode, second pass
-
-Mikey tried `bent puppet` on 2026-12-08: "it works pretty well mostly".
-His notes, in his words:
-
-- "I can't see where a piece starts or ends without it being lightly
-  highlighted in some way." Light the picked part in the window only, for
-  example a soft tint or a thin outline. The video does not change.
-- "the biggest thing missing is keyframes". Mikey chose pose by pose
-  (D12): when the scene is paused, Up and Down (or a drag) turn the picked
-  part, and a key (for example K) sets a `turn` key at that time. A strip
-  at the bottom of the window shows the keys of the picked part as marks.
-  The key and the strip are a first guess: ask Mikey how they feel.
-
-Done when: the picked part shows clearly, Mikey can see and set keys, a
-save still writes plain keys (`plan/format.md`, "Puppet takes"), and the
-checks pass.
-
 ## B-014 Joint limits
 
 D13. Mikey's words: "a part of the tail only has a 60 degree range of

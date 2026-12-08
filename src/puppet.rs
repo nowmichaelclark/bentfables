@@ -20,11 +20,22 @@ const THIN_TOLERANCE: f32 = 0.5;
 
 pub const HELP: &str = "\
 Space  play or pause         Tab, Shift+Tab  the next or the last joint
-Drag up or down with the left mouse button, or hold Up or Down: a take.
-  The take records while the scene plays and the button or key is held.
-Z  undo the last take        S  save the takes into the scene file
+Drag up or down with the left mouse button, or hold Up or Down:
+  while the scene plays, a take records while the button or key is held;
+  while it is paused, the part turns to a pose, and K sets a key there.
+K  set a key of the pose     X  delete the key at this drawing (paused)
+[ ]  the last or the next key of the joint (paused)    H  light on or off
 Left, Right  one drawing back or on (when paused)      Home  the start
-Esc  quit (press it two times if a take is not saved)";
+Z  undo the last change      S  save the changes into the scene file
+Esc  quit (press it two times if a change is not saved)
+The strip at the bottom shows the keys of the joint: tall marks are pose
+keys, short marks are keys of takes.";
+
+/// The `ease` of a pose key: smooth from the key before it.
+const POSE_EASE: &str = "inout";
+/// The tint of the picked part, as a part of 1, and its colour.
+const TINT: f32 = 0.22;
+const TINT_RGB: [f32; 3] = [255.0, 90.0, 60.0];
 
 pub struct Opts {
     pub scene: PathBuf,
@@ -206,6 +217,64 @@ pub fn apply_take(keys: &mut Vec<Value>, who: &str, part: &str, samples: &[(f32,
     }
 }
 
+fn same_part(k: &Map<String, Value>, who: &str, part: &str) -> bool {
+    k.get("who").and_then(Value::as_str) == Some(who)
+        && k.get("part").and_then(Value::as_str) == Some(part)
+}
+
+/// Takes the `turn` of `part` away from the keys at time `t`. A key that
+/// still sets another channel stays. Returns true if a turn went away.
+pub fn remove_turn_at(keys: &mut Vec<Value>, who: &str, part: &str, t: f32) -> bool {
+    let t = round3(t);
+    let mut removed = false;
+    keys.retain_mut(|k| {
+        let Some(obj) = k.as_object_mut() else {
+            return true;
+        };
+        let kt = obj.get("t").and_then(Value::as_f64).unwrap_or(f64::NAN);
+        if !same_part(obj, who, part) || (kt - t).abs() > 1e-6 || !obj.contains_key("turn") {
+            return true;
+        }
+        obj.remove("turn");
+        removed = true;
+        ["move", "scale", "show"]
+            .iter()
+            .any(|c| obj.contains_key(*c))
+    });
+    removed
+}
+
+/// Sets a pose key: a `turn` key of `part` at time `t`, with a smooth
+/// ease and the label `<part>-pose`. It replaces a turn at the same time.
+pub fn set_pose_key(keys: &mut Vec<Value>, who: &str, part: &str, t: f32, turn: f32) {
+    remove_turn_at(keys, who, part, t);
+    let mut k = Map::new();
+    k.insert("t".into(), json!(round3(t)));
+    k.insert("who".into(), json!(who));
+    k.insert("part".into(), json!(part));
+    k.insert("turn".into(), json!((turn as f64 * 100.0).round() / 100.0));
+    k.insert("ease".into(), json!(POSE_EASE));
+    k.insert("take".into(), json!(format!("{part}-pose")));
+    keys.push(Value::Object(k));
+}
+
+/// The times of the `turn` keys of `part`, sorted, and for each one
+/// whether it is a pose key.
+pub fn turn_keys(keys: &[Value], who: &str, part: &str) -> Vec<(f32, bool)> {
+    let pose = format!("{part}-pose");
+    let mut out: Vec<(f32, bool)> = keys
+        .iter()
+        .filter_map(Value::as_object)
+        .filter(|k| same_part(k, who, part) && k.contains_key("turn"))
+        .filter_map(|k| {
+            let t = k.get("t")?.as_f64()? as f32;
+            Some((t, k.get("take").and_then(Value::as_str) == Some(&pose)))
+        })
+        .collect();
+    out.sort_by(|a, b| a.0.total_cmp(&b.0));
+    out
+}
+
 /// The window draws the members that never move once, into layers.
 enum Layer {
     /// Still members, drawn on a clear picture (or on the paper, when it
@@ -310,12 +379,21 @@ pub fn run(opts: &Opts) -> Result<(), String> {
     let mut take: Option<Take> = None;
     let mut undo: Vec<Vec<Value>> = Vec::new();
     let mut takes_unsaved = 0;
+    // A pose while paused, before K sets it as a key: the turn, and the
+    // joint and the drawing that it belongs to.
+    let mut pose: Option<f32> = None;
+    let mut pose_at = (usize::MAX, u32::MAX);
+    // A drag while paused: (mouse height, turn) when it started.
+    let mut pose_drag: Option<(f32, f32)> = None;
+    let mut light = true;
+    let mut mask = Pixmap::new(w, h).expect("non-zero size");
     // Goes up each time the keys change, so that the window draws again.
     let mut keys_version = 0usize;
     let mut quit_warned = false;
     let mut note = String::new();
-    // What the window shows: (drawing, live value, joint, keys version).
-    type Shown = (u32, Option<(usize, usize, f32)>, usize, usize);
+    // What the window shows: (drawing, live value, joint, keys version,
+    // light).
+    type Shown = (u32, Option<(usize, usize, f32)>, usize, usize, bool);
     let mut drawn: Option<Shown> = None;
     let mut redraws = 0u32;
     let mut rate = 0.0f32;
@@ -360,6 +438,27 @@ pub fn run(opts: &Opts) -> Result<(), String> {
                 (ji + 1) % joints.len()
             };
         }
+        if window.is_key_pressed(K::H, KeyRepeat::No) {
+            light = !light;
+        }
+        let j = &joints[ji];
+        let back = window.is_key_pressed(K::LeftBracket, KeyRepeat::Yes);
+        let on = window.is_key_pressed(K::RightBracket, KeyRepeat::Yes);
+        if !playing && (back || on) {
+            let now_d = (playhead * fps + 1e-3).floor();
+            let ds = turn_keys(&doc.keys_json(), &j.who, &j.name)
+                .into_iter()
+                .map(|k| (k.0 * fps).round());
+            let to = if on {
+                ds.into_iter().find(|&kd| kd > now_d)
+            } else {
+                ds.rev().find(|&kd| kd < now_d)
+            };
+            match to {
+                Some(kd) => playhead = kd / fps,
+                None => note = format!("no more keys of {}", j.name),
+            }
+        }
         if take.is_none() && window.is_key_pressed(K::Z, KeyRepeat::No) {
             if let Some(keys) = undo.pop() {
                 doc.set_keys_json(keys);
@@ -386,15 +485,23 @@ pub fn run(opts: &Opts) -> Result<(), String> {
         }
 
         // The take.
-        let j = &joints[ji];
-        let d = ((playhead * fps).floor() as u32).min((stage.length * fps) as u32 - 1);
+        let d = ((playhead * fps + 1e-3).floor() as u32).min((stage.length * fps) as u32 - 1);
         let t = d as f32 / fps;
+        // A pose that is not a key goes away when the scene plays, or
+        // when the drawing or the joint changes.
+        if pose.is_some() && (playing || pose_at != (ji, d)) {
+            pose = None;
+            pose_drag = None;
+            stage.live = None;
+            note = "the pose was not keyed (K sets a key)".into();
+        }
         let mouse_y = window
             .get_mouse_pos(MouseMode::Clamp)
             .map_or(0.0, |(_, y)| y);
         let up = window.is_key_down(K::Up);
         let down = window.is_key_down(K::Down);
-        let held = window.get_mouse_down(MouseButton::Left) || up || down;
+        let mouse_down = window.get_mouse_down(MouseButton::Left);
+        let held = mouse_down || up || down;
         if let Some(tk) = &mut take
             && (wrapped || !held || !playing)
         {
@@ -439,14 +546,77 @@ pub fn run(opts: &Opts) -> Result<(), String> {
             stage.live = Some((j.member, j.part, tk.value));
         }
 
+        // Pose by pose, while paused (D12).
+        if !playing && take.is_none() {
+            let now_value = pose
+                .unwrap_or_else(|| stage.cast[j.member].parts[j.part].ch.turn.at(t, [0.0, 0.0])[0]);
+            let mut v = now_value;
+            if mouse_down {
+                let (py, base) = *pose_drag.get_or_insert((mouse_y, now_value));
+                // Up turns counterclockwise (a negative angle).
+                v = base - (py - mouse_y) * MOUSE_GAIN;
+            } else {
+                pose_drag = None;
+            }
+            if up {
+                v -= KEY_SPEED * dt;
+            }
+            if down {
+                v += KEY_SPEED * dt;
+            }
+            if v != now_value {
+                pose = Some(v);
+                pose_at = (ji, d);
+            }
+            let set = window.is_key_pressed(K::K, KeyRepeat::No);
+            let del = window.is_key_pressed(K::X, KeyRepeat::No)
+                || window.is_key_pressed(K::Delete, KeyRepeat::No);
+            if set || del {
+                let mut keys = doc.keys_json();
+                let before = keys.clone();
+                let changed = if set {
+                    set_pose_key(&mut keys, &j.who, &j.name, t, v);
+                    note = format!("key of {} at {t:.2} s: {v:.1} degrees", j.name);
+                    true
+                } else if remove_turn_at(&mut keys, &j.who, &j.name, t) {
+                    note = format!("deleted the key of {} at {t:.2} s", j.name);
+                    true
+                } else {
+                    note = format!("no key of {} at {t:.2} s", j.name);
+                    false
+                };
+                if changed {
+                    undo.push(before);
+                    doc.set_keys_json(keys);
+                    stage.set_keys(&doc.keys()?)?;
+                    keys_version += 1;
+                    takes_unsaved += 1;
+                    quit_warned = false;
+                    pose = None;
+                    pose_drag = None;
+                }
+            }
+            stage.live = pose.map(|v| (j.member, j.part, v));
+        } else if playing && window.is_key_pressed(K::K, KeyRepeat::No) {
+            note = "pause first (Space): K sets a key at a drawing".into();
+        }
+
         // Draw only when the picture changes.
-        let state = (d, stage.live, ji, keys_version);
+        let state = (d, stage.live, ji, keys_version, light);
         if drawn != Some(state) {
             draw_layers(&stage, &layers, t, &mut pix);
             grain.apply(&mut pix);
             to_buffer(&pix, &mut buf);
+            if light {
+                mask.fill(tiny_skia::Color::TRANSPARENT);
+                if stage.draw_part(j.member, j.part, t, &mut mask) {
+                    highlight(&mut buf, w, h, &mask);
+                }
+            }
             let (px, py) = stage.pin_at(j.member, j.part, t, w);
             mark(&mut buf, w, h, px, py, take.is_some());
+            let keys = turn_keys(&doc.keys_json(), &j.who, &j.name);
+            key_strip(&mut buf, w, h, &keys, stage.length, fps, d);
             time_bar(&mut buf, w, h, t / stage.length);
             drawn = Some(state);
             redraws += 1;
@@ -467,14 +637,15 @@ pub fn run(opts: &Opts) -> Result<(), String> {
         }
         if title_at.elapsed() >= Duration::from_millis(250) {
             title_at = Instant::now();
-            let state = match (&take, playing) {
-                (Some(_), _) => "RECORDING",
-                (None, true) => "playing",
-                (None, false) => "paused",
+            let state = match (&take, playing, pose) {
+                (Some(_), _, _) => "RECORDING",
+                (None, true, _) => "playing",
+                (None, false, None) => "paused",
+                (None, false, Some(_)) => "paused, pose not keyed",
             };
             let unsaved = if takes_unsaved > 0 { ", not saved" } else { "" };
             window.set_title(&format!(
-                "bent puppet: {} ({}/{}) | {state} {:.2}/{:.1} s | {rate:.0} fps | {} takes{unsaved} | {note}",
+                "bent puppet: {} ({}/{}) | {state} {:.2}/{:.1} s | {rate:.0} fps | {} changes{unsaved} | {note}",
                 j.name,
                 ji + 1,
                 joints.len(),
@@ -485,7 +656,7 @@ pub fn run(opts: &Opts) -> Result<(), String> {
         }
     }
     if takes_unsaved > 0 {
-        eprintln!("bent: quit without saving the last takes");
+        eprintln!("bent: quit without saving the last changes");
     }
     Ok(())
 }
@@ -552,6 +723,78 @@ fn mark(buf: &mut [u32], w: u32, h: u32, x: f32, y: f32, filled: bool) {
     }
 }
 
+const OUTLINE: u32 = 0xFF_6A50;
+
+/// Lights the picked part: a soft tint inside it and a thin line on its
+/// edge. `mask` holds only that part, on a clear picture. The window only:
+/// the video does not change.
+fn highlight(buf: &mut [u32], w: u32, h: u32, mask: &Pixmap) {
+    let a: Vec<u8> = mask.pixels().iter().map(|p| p.alpha()).collect();
+    let inside = |x: i32, y: i32| {
+        x >= 0
+            && y >= 0
+            && x < w as i32
+            && y < h as i32
+            && a[(y as u32 * w + x as u32) as usize] >= 128
+    };
+    for y in 0..h as i32 {
+        for x in 0..w as i32 {
+            let i = (y as u32 * w + x as u32) as usize;
+            if a[i] == 0 {
+                continue;
+            }
+            if inside(x, y)
+                && !(inside(x - 1, y) && inside(x + 1, y) && inside(x, y - 1) && inside(x, y + 1))
+            {
+                buf[i] = OUTLINE;
+                continue;
+            }
+            let k = TINT * a[i] as f32 / 255.0;
+            let p = buf[i];
+            let ch = |shift: u32, c: f32| {
+                let v = ((p >> shift) & 0xFF) as f32;
+                ((v + (c - v) * k).round() as u32) << shift
+            };
+            buf[i] = ch(16, TINT_RGB[0]) | ch(8, TINT_RGB[1]) | ch(0, TINT_RGB[2]);
+        }
+    }
+}
+
+/// The height of the key strip, in pixels.
+const STRIP: u32 = 14;
+
+/// A dark strip above the time bar with a mark for each turn key of the
+/// picked part. Pose keys are tall marks, keys of takes are short. The
+/// key at the drawing on the screen is white.
+fn key_strip(buf: &mut [u32], w: u32, h: u32, keys: &[(f32, bool)], length: f32, fps: f32, d: u32) {
+    let bottom = h.saturating_sub(4);
+    let top = bottom.saturating_sub(STRIP);
+    for y in top..bottom {
+        for x in 0..w {
+            let p = &mut buf[(y * w + x) as usize];
+            *p = (*p >> 1) & 0x7F_7F7F;
+        }
+    }
+    for &(kt, pose) in keys {
+        let x = ((kt / length).clamp(0.0, 1.0) * (w - 1) as f32) as u32;
+        let colour = if (kt * fps).round() as u32 == d {
+            0xFF_FFFF
+        } else {
+            RED
+        };
+        let (y0, width) = if pose {
+            (top + 1, 3)
+        } else {
+            (top + STRIP / 2, 1)
+        };
+        for y in y0..bottom.saturating_sub(1) {
+            for xx in x.saturating_sub(width / 2)..(x + width / 2 + 1).min(w) {
+                buf[(y * w + xx) as usize] = colour;
+            }
+        }
+    }
+}
+
 /// A thin bar on the bottom edge: how far the scene has played.
 fn time_bar(buf: &mut [u32], w: u32, h: u32, p: f32) {
     let end = (p.clamp(0.0, 1.0) * w as f32) as u32;
@@ -603,6 +846,55 @@ mod tests {
         doc.set_keys_json(keys);
         stage.set_keys(&doc.keys().unwrap()).unwrap();
         assert_ne!(before, draw(&stage));
+    }
+
+    #[test]
+    fn a_pose_key_replaces_the_turn_at_its_time() {
+        let mut keys = vec![
+            json!({"t": 1.0, "who": "s", "part": "jaw", "turn": 5, "scale": 1.1}),
+            json!({"t": 2.0, "who": "s", "part": "jaw", "turn": 9, "take": "jaw-1"}),
+            json!({"t": 1.0, "who": "s", "part": "tail", "turn": 3}),
+        ];
+        set_pose_key(&mut keys, "s", "jaw", 1.0, 12.345);
+        assert_eq!(
+            keys[0],
+            json!({"t": 1.0, "who": "s", "part": "jaw", "scale": 1.1})
+        );
+        assert_eq!(
+            keys.last().unwrap(),
+            &json!({"t": 1.0, "who": "s", "part": "jaw", "turn": 12.35,
+                    "ease": "inout", "take": "jaw-pose"})
+        );
+        // The new key parses as a plain key.
+        let _: Key = serde_json::from_value(keys.last().unwrap().clone()).unwrap();
+        assert_eq!(
+            turn_keys(&keys, "s", "jaw"),
+            vec![(1.0, true), (2.0, false)]
+        );
+        assert!(remove_turn_at(&mut keys, "s", "jaw", 2.0));
+        assert!(!remove_turn_at(&mut keys, "s", "jaw", 2.0));
+        assert_eq!(turn_keys(&keys, "s", "jaw"), vec![(1.0, true)]);
+        assert_eq!(turn_keys(&keys, "s", "tail"), vec![(1.0, false)]);
+    }
+
+    #[test]
+    fn the_light_draws_only_the_picked_part() {
+        let path = repo("scenes/shapes.scene.json");
+        let stage = Stage::load(&path).unwrap();
+        let j = joints(&stage).into_iter().next().expect("a joint");
+        let mut mask = Pixmap::new(160, 120).unwrap();
+        assert!(stage.draw_part(j.member, j.part, 0.5, &mut mask));
+        let lit = mask.pixels().iter().filter(|p| p.alpha() > 0).count();
+        assert!(lit > 0 && lit < 160 * 120 / 2, "{lit} pixels");
+        // The light is in the window only: the stage draws as before.
+        let mut a = Pixmap::new(160, 120).unwrap();
+        let mut b = Pixmap::new(160, 120).unwrap();
+        stage.draw(0.5, &mut a);
+        let mut buf = vec![0x80_8080u32; 160 * 120];
+        highlight(&mut buf, 160, 120, &mask);
+        stage.draw(0.5, &mut b);
+        assert_eq!(a.data(), b.data());
+        assert!(buf.contains(&OUTLINE));
     }
 
     #[test]
