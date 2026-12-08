@@ -28,4 +28,5 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
+| B-015 | The white edge on the skunk's fine hairs: remove the white fringe and keep the hairs | Opus 5.5, medium | **ready** |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |

@@ -2,6 +2,23 @@
 
 The full text of each row in `QUEUE.md`.
 
+## B-015 The white edge on fine hairs
+
+Mikey, 2026-12-08: "the skunk's fine hairs especially at the edges bleed
+white onto the background ... we don't want to see that white while also
+being able to preserve things like hairs."
+
+The cut keeps the photo's own colours in the half-clear edge pixels, and
+the photo's light background shows in them [unverified: measure it
+first]. Find the cause on a close-up contact sheet of the tail and the
+back. Then fix it in `bent cut`, for example: estimate the colour of the
+figure itself in the edge pixels from the solid pixels near them (a
+foreground colour estimate, not AI fill, D6), or darken the edge. Keep
+the fine hairs. Compare before and after on dark and light backgrounds.
+
+Done when: no white fringe shows on the Georgia woods background, the
+hairs stay, the skunk video is rendered again, and the checks pass.
+
 ## B-002 The music
 
 Not before the first videos (D7). Link the Ballad Falls core
