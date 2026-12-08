@@ -219,6 +219,23 @@ The video has 30 frames each second. Frame `n` shows drawing
 `d = floor(n × drawn_fps / 30)`, at time `d / drawn_fps`. So the keys are
 sampled only at drawn times, and each drawing holds for its frames.
 
+## A background (`assets/bg-<name>/`)
+
+A background is a rig with one part, `bg`, pinned at `[0, 0]`, the size of
+the stage (2880 × 2160). A scene puts it in its cast with `z` below the
+other members. `bent backdrop` (B-018, and the app's Background menu)
+writes the folder:
+
+- `parts/bg.png`: the crop of the picture, scaled with Lanczos and grey.
+- `parts/bg-quiet.png`: a lighter, softer copy:
+  `round(255 - (255 - v) × lift)`, then a Gaussian blur of radius `soft`.
+- `bg-<name>.rig.json` and `bg-quiet.rig.json`: one rig for each picture.
+- `backdrop.json`: the source (path, page, author, licence, sha256), the
+  crop box `[x0, y0, x1, y1]` in source pixels, `lift` and `soft`. The
+  same source and numbers make the same pixels.
+
+The game reads only the rigs and the PNG files.
+
 ## Same input, same video
 
 The renderer uses no clock and no random state other than `seed`. The

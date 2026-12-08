@@ -2,13 +2,6 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-018 Background from a picture
-
-In the app: pick a picture file, crop it to 4:3 with the mouse, and the
-app makes it grey and softer (as B-009 and B-010 did by hand). The
-picture rules of `CLAUDE.md` still hold: the app asks for the source and
-the licence and writes them to `THIRD-PARTY-NOTICES.md`.
-
 ## B-019 Several puppets in a scene
 
 In the app: add a puppet (a rig) to a scene, move it, scale it, and put

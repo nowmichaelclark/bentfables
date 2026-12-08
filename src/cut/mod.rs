@@ -26,7 +26,7 @@
 
 mod font;
 mod fringe;
-mod pil;
+pub(crate) mod pil;
 
 use pil::{Filter, Img, Window};
 use serde_json::{Value, json};
@@ -135,7 +135,7 @@ fn read_json(path: &Path) -> Result<Value, String> {
     serde_json::from_str(&s).map_err(|e| format!("{}: {e}", path.display()))
 }
 
-fn sha256(bytes: &[u8]) -> String {
+pub(crate) fn sha256(bytes: &[u8]) -> String {
     Sha256::digest(bytes)
         .iter()
         .map(|b| format!("{b:02x}"))
@@ -173,7 +173,7 @@ fn load_source(cut: &Value, figure_dir: &Path) -> Result<Img, String> {
 }
 
 /// Decodes a JPEG or a PNG to RGB.
-fn decode(bytes: &[u8]) -> Result<Img, String> {
+pub(crate) fn decode(bytes: &[u8]) -> Result<Img, String> {
     if bytes.starts_with(&[0xFF, 0xD8]) {
         // libjpeg's defaults, as Pillow: the slow exact DCT, fancy
         // upsampling. mozjpeg's errors unwind, so catch them here.
@@ -239,7 +239,7 @@ fn read_png_file(path: &Path) -> Result<Img, String> {
 
 /// Writes an 8-bit PNG with no time stamp, so that the same pixels make the
 /// same file.
-fn write_png(path: &Path, img: &Img) -> Result<(), String> {
+pub(crate) fn write_png(path: &Path, img: &Img) -> Result<(), String> {
     let f = std::fs::File::create(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let mut enc = png::Encoder::new(std::io::BufWriter::new(f), img.w as u32, img.h as u32);
     enc.set_color(match img.ch {

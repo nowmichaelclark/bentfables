@@ -14,7 +14,7 @@ and licence. Each one must allow commercial use (D1).
 | Picture: "Quercus coccinea-Leaf R 148 m1", by Bruce Kirchoff from Greensboro, NC, USA (Flickr, 2015), cut out into three leaves and made grey | https://commons.wikimedia.org/wiki/File:Quercus_coccinea-Leaf_R_148_m1_(23910793320).jpg | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) | `assets/leaves-scarlet-oak/` |
 | Model: BiRefNet-lite weights and code (ZhengPeng7/BiRefNet_lite, commit aa62cd8), not stored in the repo | https://huggingface.co/ZhengPeng7/BiRefNet_lite | MIT | `bent cut`, `tools/export_birefnet.py` |
 | Model: BiRefNet-lite ONNX, 1024 px (rembg release file, same bytes as onnx-community/BiRefNet_lite-ONNX), not stored in the repo | https://github.com/danielgatis/rembg/releases/tag/v0.0.0 | MIT | `bent cut mask --size 1024` |
-| Code: the resize, blur, max filter and polygon fill of Pillow 13.0 (`src/libImaging`), written again in Rust | https://github.com/python-pillow/Pillow | MIT-CMU (HPND) | `src/cut/pil.rs` |
+| Code: the resize, blur, max filter and polygon fill of Pillow 13.0 (`src/libImaging`), written again in Rust | https://github.com/python-pillow/Pillow | MIT-CMU (HPND) | `src/cut/pil.rs` (`bent cut`, `bent backdrop`) |
 | Code: mozjpeg (a fork of libjpeg-turbo), built into `bent` by the `mozjpeg` crate. This software is based in part on the work of the Independent JPEG Group. | https://github.com/mozilla/mozjpeg | IJG, BSD-3-Clause, zlib | `bent cut` |
 | Library: ONNX Runtime 1.32.0, loaded at run time from the Python venv, not stored in the repo | https://github.com/microsoft/onnxruntime | MIT | `bent cut mask` |
 

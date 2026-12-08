@@ -12,7 +12,6 @@ Ideas for later, one line each.
 - Compare the BiRefNet-lite masks at 512 px and 1024 px (`bent cut mask --size`) for look, peak RAM and workflow, on two or three pictures (Mikey's idea, 2026-12-07).
 - A `props` step in `bent cut` that writes one rig for each part (B-006 wrote the leaf prop rigs with a short inline script).
 - A lying skunk: cut a resting photo if one with a safe licence appears, or redraw the Prang skunk's legs folded by hand from its own pixels (no AI), so that the paws can move.
-- A `backdrop` step in the Rust tools (D10, with B-012) that makes `assets/bg-<place>/parts/bg.png` from `backdrop.json`. B-009 used a short inline Pillow script.
 - A sourwood leaf for the Georgia lookbook: the Commons photos found in B-009 are CC BY-SA (ask Mikey), and Pexels had none.
 - Make 30 drawn fps the default of `drawn_fps` in `plan/format.md` and `src/` if Mikey wants it for every video (D11 names only the skunk video).
 - `bent`: load each picture once and share it between cast members with the same file. B-010 measured 2.9 GB for the skunk sheet with full-size Georgia leaves (one copy per member), so the pile uses small copies (`assets/leaves-*/pile/`).
@@ -22,3 +21,5 @@ Ideas for later, one line each.
 - The app: a file dialog to open a scene outside `scenes/` (B-016 lists only `scenes/*.scene.json`).
 - The app: a test that drives the real window (egui_kittest, a new crate set), so the mouse and key path is checked without Mikey.
 - `bent cut parts`: keep `limit_unlocked` with the `limit` in `keep_limits` (B-017 saves the lock; `src/cut/` was B-015's during B-017).
+- The app: put a new background into the open scene from the Background panel (B-018 only makes `assets/bg-<name>/`; B-019 adds cast members).
+- The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).

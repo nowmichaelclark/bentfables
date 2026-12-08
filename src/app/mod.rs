@@ -5,9 +5,11 @@
 //!
 //! The app grows one file for each mode or panel: `view.rs` draws the
 //! scene and reads the keys and the mouse, `scenes.rs` finds the scenes,
-//! `video.rs` makes a draft video. Puppet work itself is
+//! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
+//! picture (B-018). Puppet work itself is
 //! `puppet::Session`, which `bent puppet` drives too.
 
+mod backdrop;
 mod scenes;
 mod video;
 mod view;
@@ -46,6 +48,9 @@ struct App {
     error: Option<String>,
     show_keys: bool,
     video: video::Video,
+    /// The file dialog for a background picture, and the crop editor.
+    picker: backdrop::Picker,
+    backdrop: Option<backdrop::Editor>,
     last: Instant,
 }
 
@@ -74,6 +79,8 @@ pub fn run(scene: Option<PathBuf>) -> Result<(), String> {
                 error: None,
                 show_keys: false,
                 video: video::Video::default(),
+                picker: backdrop::Picker::default(),
+                backdrop: None,
                 last: Instant::now(),
             };
             if let Some(s) = scene {
@@ -167,6 +174,16 @@ impl App {
                 ui.separator();
                 if ui.button("Quit").clicked() {
                     ui.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            });
+            ui.menu_button("Background", |ui| {
+                let b = egui::Button::new("New from a picture ...");
+                if ui
+                    .add_enabled(!self.picker.busy() && self.backdrop.is_none(), b)
+                    .clicked()
+                    && let Err(e) = self.picker.start()
+                {
+                    self.error = Some(e);
                 }
             });
             ui.menu_button("Play", |ui| {
@@ -335,6 +352,35 @@ impl eframe::App for App {
 
         egui::Panel::top("menu").show(ui, |ui| self.menu(ui));
         egui::Panel::bottom("status").show(ui, |ui| self.status(ui));
+        if let Some(path) = self.picker.poll(&ctx) {
+            match backdrop::Editor::open(&path) {
+                Ok(e) => self.backdrop = Some(e),
+                Err(e) => self.error = Some(e),
+            }
+        }
+        // The crop editor takes the place of the scene while it is open.
+        if let Some(ed) = &mut self.backdrop {
+            ed.poll(&ctx, &self.root);
+            let done = egui::Panel::right("backdrop")
+                .resizable(true)
+                .default_size(330.0)
+                .show(ui, |ui| {
+                    egui::ScrollArea::vertical()
+                        .show(ui, |ui| ed.form(ui, &self.root))
+                        .inner
+                })
+                .inner;
+            egui::CentralPanel::default().show(ui, |ui| ed.view(ui));
+            if ed.busy() {
+                ctx.request_repaint();
+            }
+            if matches!(done, backdrop::Done::Close) {
+                self.backdrop = None;
+            }
+            self.video.poll(&ctx);
+            self.ask(&ctx);
+            return;
+        }
         egui::CentralPanel::default().show(ui, |ui| {
             let Some(s) = &mut self.session else {
                 ui.centered_and_justified(|ui| {
