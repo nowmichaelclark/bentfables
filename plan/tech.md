@@ -71,6 +71,39 @@ same files as the Python tool `tools/cut.py`. Mikey agreed to delete
   use a small 5 × 7 pixel font, not DejaVu Sans, so these two files differ
   from `cut.py`'s.
 
+## The app (B-016, D15)
+
+`bent` alone, or `bent app [scene]`, opens the app window. The desktop
+menu entry "Bent Fables" runs `tools/bent-app.sh`, which builds `bent`
+when the sources changed and then opens the app.
+`tools/install-desktop-entry.sh` writes the entry (no sudo).
+
+- **egui with eframe 0.38**, glow (OpenGL) and X11 only. egui gives
+  menus, buttons, dialogs and mouse input with little code. So the next
+  app rows (limits, crop, brush, cast) stay small. It draws with the graphics card
+  and needs no web browser. On Wayland it runs in XWayland, as the
+  puppet window does. Not wgpu: more crates and a longer build for no
+  gain here. Not Slint, iced or GTK: egui is the smallest step from the
+  minifb puppet window, and it is pure Rust.
+- **Cost.** 195 new crates, 40.9 MB of downloads (cargo also fetches the
+  Windows and Mac crates, but it does not build them). The first release
+  build of the new crates took 3 min 37 s with 2 jobs and a peak of
+  0.87 GB.
+- **One puppet engine.** `puppet::Session` holds the scene, the keys,
+  the limits and the picture. It takes plain input (`Act`, the held keys,
+  the mouse height). `bent puppet` (minifb) and the app both drive it,
+  so the keys and the files are the same in both.
+- **The picture** is drawn by `tiny-skia` on the processor, as in the
+  renderer, and shown as one texture. Its width follows the window, in
+  steps of 160 px, from 480 to 960 px. At 960 × 720 the skunk scene draws
+  31.8 pictures each second (`bent puppet --bench --width 960`). At
+  640 × 480 it draws 73.6. The scenes play at 15.
+- **One file for each part of the app** in `src/app/`. `mod.rs` has the
+  window, the menu and the modes. `view.rs` shows the picture and reads
+  the keys and the mouse. `scenes.rs` finds the scenes. `video.rs` makes a
+  draft video with the same `bent` command that Claude runs. A new mode
+  or panel is a new file and one `Mode` value.
+
 ## Why this setup
 
 - **No browser.** Remotion runs a browser to render. That is too heavy for

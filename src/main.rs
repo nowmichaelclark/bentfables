@@ -1,7 +1,9 @@
 //! `bent`: renders a Bent Fables scene to an MP4 and a contact sheet.
+//! `bent` alone opens the app (B-016).
 //! The formats are in `plan/format.md`, the output in `plan/tech.md`.
 
 mod anim;
+mod app;
 mod cut;
 mod format;
 mod grain;
@@ -14,7 +16,9 @@ use std::process::{Command, Stdio};
 use tiny_skia::Pixmap;
 
 const USAGE: &str = "\
-usage: bent <scene.scene.json> [--out FILE.mp4] [--master] [--sheet FILE.png]
+usage: bent                          open the app (the same as bent app)
+       bent app [scene.scene.json]
+       bent <scene.scene.json> [--out FILE.mp4] [--master] [--sheet FILE.png]
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
        bent cut mask|parts|sheet <figure>   (bent cut --help)
 
@@ -93,7 +97,20 @@ fn puppet_args(mut it: impl Iterator<Item = String>) -> Result<puppet::Opts, Str
 }
 
 fn main() {
-    if std::env::args().nth(1).as_deref() == Some("cut") {
+    let first = std::env::args().nth(1);
+    if first.is_none() || first.as_deref() == Some("app") {
+        let rest: Vec<String> = std::env::args().skip(2).collect();
+        if rest.len() > 1 || rest.first().is_some_and(|a| a.starts_with('-')) {
+            eprintln!("{USAGE}");
+            std::process::exit(2);
+        }
+        if let Err(e) = app::run(rest.first().map(PathBuf::from)) {
+            eprintln!("bent: {e}");
+            std::process::exit(1);
+        }
+        return;
+    }
+    if first.as_deref() == Some("cut") {
         if let Err(e) = cut::main(std::env::args().skip(2).collect()) {
             if !e.is_empty() {
                 eprintln!("bent cut: {e}");

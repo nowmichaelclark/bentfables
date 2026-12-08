@@ -19,23 +19,6 @@ the fine hairs. Compare before and after on dark and light backgrounds.
 Done when: no white fringe shows on the Georgia woods background, the
 hairs stay, the skunk video is rendered again, and the checks pass.
 
-## B-016 The app window
-
-D15. Mikey, 2026-12-08: "I want this as an actual app on my computer that
-I can play with and create new scenes with ... and claude should be able
-to easily play with it too." Puppet mode (`bent puppet`) is the start.
-
-Make one app (for example `bent app`, or `bent` with no arguments) that
-opens a window with a menu: open a scene, play, pause, save, and puppet
-mode inside. Mikey must not need the terminal for these. Pick the Rust
-GUI crate with the laptop in mind (7.6 GB RAM, X11 or XWayland, no web
-browser) and write the choice in `plan/tech.md`. Claude uses the same
-scene and rig files and the `bent` commands, so each thing the app does
-is also a file change or a command. Ask Mikey about feel only.
-
-Done when: Mikey can start the app from the desktop menu or one command,
-open the skunk scene, play it, puppet it and save, and the checks pass.
-
 ## B-017 Joint limits by hand
 
 D16. Claude sets the first limits, and Mikey changes them easily. In the

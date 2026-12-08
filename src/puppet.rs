@@ -500,124 +500,317 @@ struct Take {
     samples: Vec<(f32, f32)>,
 }
 
-pub fn run(opts: &Opts) -> Result<(), String> {
-    let w = opts.width.clamp(160, 2880);
-    let h = w * 3 / 4;
-    let mut doc = SceneDoc::load(&opts.scene)?;
-    let mut stage = Stage::load(&opts.scene)?;
-    stage.keep_small_levels(w);
-    stage.quality = tiny_skia::FilterQuality::Bilinear;
-    let grain = Grain::new(stage.seed, stage.grain, w, h);
-    let mut pix = Pixmap::new(w, h).expect("non-zero size");
-    let joints = joints(&stage);
-    let layers = layers(&stage, w, h);
-    if opts.bench {
-        return bench(&stage, &layers, &grain, &mut pix);
+/// One thing that Mikey asks for, by a key or a menu. The window or the
+/// app turns its keys into these (`bent puppet`: `keys_of_window`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Act {
+    PlayPause,
+    Start,
+    /// One drawing back or on, when paused.
+    Back,
+    On,
+    NextJoint,
+    LastJoint,
+    Light,
+    /// The last or the next key of the joint, when paused.
+    LastKey,
+    NextKey,
+    Undo,
+    Save,
+    Quit,
+    SetKey,
+    DeleteKey,
+    Lock,
+    Near,
+}
+
+/// The input of one step: the acts, and what is held down now.
+#[derive(Debug, Default, Clone)]
+pub struct Input {
+    pub acts: Vec<Act>,
+    pub up: bool,
+    pub down: bool,
+    pub mouse_down: bool,
+    /// The mouse height in picture pixels.
+    pub mouse_y: f32,
+}
+
+impl Input {
+    fn has(&self, a: Act) -> bool {
+        self.acts.contains(&a)
     }
-    if joints.is_empty() {
-        return Err("the scene has no joints to move".into());
-    }
-    let mut ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);
-    // The rig file and the saved limit of each joint, and the limit in
-    // the window. All limits are locked at the start.
-    let mut saved = rig_limits(&opts.scene, &stage, &joints)?;
-    let mut limits: Vec<Option<Limit>> = saved
-        .iter()
-        .map(|(_, l)| {
-            l.map(|[lo, hi]| Limit {
-                lo,
-                hi,
-                locked: true,
+}
+
+/// What a step did.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct Step {
+    /// Quit was asked for, and nothing is unsaved (or Quit came twice).
+    pub quit: bool,
+    /// The picture in `buf` changed.
+    pub redrawn: bool,
+}
+
+/// What the picture shows: (drawing, live value, joint, keys version,
+/// light, tools).
+type Shown = (u32, Option<(usize, usize, f32)>, usize, usize, bool, bool);
+
+/// A scene open for play and puppet work: the scene, the keys, the limits
+/// and the picture. `bent puppet` and `bent app` both drive it.
+pub struct Session {
+    pub scene: PathBuf,
+    doc: SceneDoc,
+    stage: Stage,
+    grain: Grain,
+    pix: Pixmap,
+    mask: Pixmap,
+    layers: Vec<Layer>,
+    joints: Vec<Joint>,
+    ji: usize,
+    /// The rig file and the saved limit of each joint.
+    saved: Vec<RigLimit>,
+    /// The limit of each joint in the window. All are locked at the start.
+    limits: Vec<Option<Limit>>,
+    pub w: u32,
+    pub h: u32,
+    /// The picture as 0RGB pixels.
+    pub buf: Vec<u32>,
+    fps: f32,
+    playing: bool,
+    playhead: f32,
+    take: Option<Take>,
+    undo: Vec<Vec<Value>>,
+    unsaved: usize,
+    /// A pose while paused, before K sets it as a key: the turn, and the
+    /// joint and the drawing that it belongs to.
+    pose: Option<f32>,
+    pose_at: (usize, u32),
+    /// A drag while paused: (mouse height, turn) when it started.
+    pose_drag: Option<(f32, f32)>,
+    light: bool,
+    /// Show the puppet tools on the picture: the ring on the pin, the
+    /// limit lines and the key strip. Off, the picture is the scene.
+    tools: bool,
+    /// Goes up each time the keys change, so that the picture draws again.
+    keys_version: usize,
+    quit_warned: bool,
+    note: String,
+    drawn: Option<Shown>,
+    redraws: u32,
+    rate: f32,
+    rate_since: Instant,
+    /// The turn of the joint on the picture now.
+    cur: f32,
+    t: f32,
+}
+
+impl Session {
+    /// Opens `scene` with a picture `width` pixels wide (4:3).
+    pub fn open(scene: &Path, width: u32) -> Result<Session, String> {
+        let w = width.clamp(160, 2880);
+        let h = w * 3 / 4;
+        let doc = SceneDoc::load(scene)?;
+        let mut stage = Stage::load(scene)?;
+        stage.keep_small_levels(w);
+        stage.quality = tiny_skia::FilterQuality::Bilinear;
+        let grain = Grain::new(stage.seed, stage.grain, w, h);
+        let joints = joints(&stage);
+        let layers = layers(&stage, w, h);
+        let ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);
+        let saved = rig_limits(scene, &stage, &joints)?;
+        let limits = saved
+            .iter()
+            .map(|(_, l)| {
+                l.map(|[lo, hi]| Limit {
+                    lo,
+                    hi,
+                    locked: true,
+                })
             })
+            .collect();
+        let fps = stage.drawn_fps as f32;
+        Ok(Session {
+            scene: scene.to_path_buf(),
+            doc,
+            stage,
+            grain,
+            pix: Pixmap::new(w, h).expect("non-zero size"),
+            mask: Pixmap::new(w, h).expect("non-zero size"),
+            layers,
+            joints,
+            ji,
+            saved,
+            limits,
+            w,
+            h,
+            buf: vec![0u32; (w * h) as usize],
+            fps,
+            playing: true,
+            playhead: 0.0,
+            take: None,
+            undo: Vec::new(),
+            unsaved: 0,
+            pose: None,
+            pose_at: (usize::MAX, u32::MAX),
+            pose_drag: None,
+            light: true,
+            tools: true,
+            keys_version: 0,
+            quit_warned: false,
+            note: String::new(),
+            drawn: None,
+            redraws: 0,
+            rate: 0.0,
+            rate_since: Instant::now(),
+            cur: 0.0,
+            t: 0.0,
         })
-        .collect();
+    }
 
-    let mut window = Window::new(
-        "bent puppet",
-        w as usize,
-        h as usize,
-        WindowOptions::default(),
-    )
-    .map_err(|e| format!("cannot open the window: {e}"))?;
-    window.set_target_fps(120);
-    let mut buf = vec![0u32; (w * h) as usize];
-    eprintln!("{HELP}");
+    pub fn has_joints(&self) -> bool {
+        !self.joints.is_empty()
+    }
+    pub fn playing(&self) -> bool {
+        self.playing
+    }
+    pub fn recording(&self) -> bool {
+        self.take.is_some()
+    }
+    /// The number of changes that are not saved.
+    pub fn unsaved(&self) -> usize {
+        self.unsaved
+    }
+    pub fn set_tools(&mut self, on: bool) {
+        self.tools = on;
+    }
+    /// The time of the drawing on the picture, and the length of the scene.
+    pub fn time(&self) -> (f32, f32) {
+        (self.t, self.stage.length)
+    }
+    /// Pictures drawn each second.
+    pub fn rate(&self) -> f32 {
+        self.rate
+    }
+    pub fn note(&self) -> &str {
+        &self.note
+    }
+    /// The name of the picked joint, its number and the number of joints.
+    pub fn joint(&self) -> (String, usize, usize) {
+        match self.joints.get(self.ji) {
+            Some(j) => (j.name.clone(), self.ji + 1, self.joints.len()),
+            None => (String::new(), 0, 0),
+        }
+    }
+    /// The limit of the picked joint, as text.
+    pub fn limit_text(&self) -> String {
+        match self.limits.get(self.ji).copied().flatten() {
+            Some(l) if l.locked => format!("limit {} to {}", num(l.lo), num(l.hi)),
+            Some(l) => format!("limit {} to {} UNLOCKED", num(l.lo), num(l.hi)),
+            None => "no limit".into(),
+        }
+    }
+    /// The turn of the picked joint on the picture, in degrees.
+    pub fn turn(&self) -> f32 {
+        self.cur
+    }
+    pub fn state_text(&self) -> &'static str {
+        match (&self.take, self.playing, self.pose) {
+            (Some(_), _, _) => "RECORDING",
+            (None, true, _) => "playing",
+            (None, false, None) => "paused",
+            (None, false, Some(_)) => "paused, pose not keyed",
+        }
+    }
 
-    let fps = stage.drawn_fps as f32;
-    let mut playing = true;
-    let mut playhead = 0.0f32;
-    let mut last = Instant::now();
-    let mut take: Option<Take> = None;
-    let mut undo: Vec<Vec<Value>> = Vec::new();
-    let mut takes_unsaved = 0;
-    // A pose while paused, before K sets it as a key: the turn, and the
-    // joint and the drawing that it belongs to.
-    let mut pose: Option<f32> = None;
-    let mut pose_at = (usize::MAX, u32::MAX);
-    // A drag while paused: (mouse height, turn) when it started.
-    let mut pose_drag: Option<(f32, f32)> = None;
-    let mut light = true;
-    let mut mask = Pixmap::new(w, h).expect("non-zero size");
-    // Goes up each time the keys change, so that the window draws again.
-    let mut keys_version = 0usize;
-    let mut quit_warned = false;
-    let mut note = String::new();
-    // What the window shows: (drawing, live value, joint, keys version,
-    // light).
-    type Shown = (u32, Option<(usize, usize, f32)>, usize, usize, bool);
-    let mut drawn: Option<Shown> = None;
-    let mut redraws = 0u32;
-    let mut rate = 0.0f32;
-    let mut rate_since = Instant::now();
-    let mut log_at = Instant::now();
-    let mut title_at = Instant::now() - Duration::from_secs(1);
+    /// One line of state, for the title of the `bent puppet` window.
+    pub fn status(&self) -> String {
+        let (name, n, of) = self.joint();
+        let (t, length) = self.time();
+        let unsaved = if self.unsaved > 0 { ", not saved" } else { "" };
+        format!(
+            "bent puppet: {name} ({n}/{of}) {:.1} deg, {} | {} {t:.2}/{length:.1} s | {:.0} fps | {} changes{unsaved} | {}",
+            self.cur,
+            self.limit_text(),
+            self.state_text(),
+            self.rate,
+            self.undo.len(),
+            self.note,
+        )
+    }
 
-    while window.is_open() {
-        let now = Instant::now();
-        let dt = (now - last).as_secs_f32();
-        last = now;
+    /// Saves the keys into the scene and the changed limits into the
+    /// rigs. Returns what it did, as a note.
+    pub fn save(&mut self) -> Result<String, String> {
+        self.doc.save(&self.scene)?;
+        let n = save_limits(&self.scene, &self.joints, &mut self.saved, &self.limits)?;
+        self.unsaved = 0;
+        let mut note = format!("saved {}", self.scene.display());
+        if n > 0 {
+            note += &format!(" and {n} limits");
+        }
+        eprintln!("bent: {note}");
+        self.note = note.clone();
+        Ok(note)
+    }
+
+    /// Moves the scene on by `dt` seconds and acts on `input`. Draws the
+    /// picture into `buf` again if it changed.
+    pub fn step(&mut self, dt: f32, input: &Input) -> Result<Step, String> {
+        let mut out = Step::default();
+        let fps = self.fps;
+        let length = self.stage.length;
         let mut wrapped = false;
-        if playing {
-            playhead += dt;
-            if playhead >= stage.length {
-                playhead %= stage.length;
+        if self.playing {
+            self.playhead += dt;
+            if self.playhead >= length {
+                self.playhead %= length;
                 wrapped = true;
             }
         }
 
-        // Keys that act once.
-        if window.is_key_pressed(K::Space, KeyRepeat::No) {
-            playing = !playing;
+        // Acts that act once.
+        if input.has(Act::PlayPause) {
+            self.playing = !self.playing;
         }
-        if window.is_key_pressed(K::Home, KeyRepeat::No) {
-            playhead = 0.0;
+        if input.has(Act::Start) {
+            self.playhead = 0.0;
             wrapped = true;
         }
-        if !playing {
-            if window.is_key_pressed(K::Left, KeyRepeat::Yes) {
-                playhead = ((playhead * fps).round() - 1.0).max(0.0) / fps;
+        if !self.playing {
+            if input.has(Act::Back) {
+                self.playhead = ((self.playhead * fps).round() - 1.0).max(0.0) / fps;
             }
-            if window.is_key_pressed(K::Right, KeyRepeat::Yes) {
-                playhead = ((playhead * fps).round() + 1.0).min(stage.length * fps - 1.0) / fps;
+            if input.has(Act::On) {
+                self.playhead = ((self.playhead * fps).round() + 1.0).min(length * fps - 1.0) / fps;
             }
         }
-        if take.is_none() && window.is_key_pressed(K::Tab, KeyRepeat::No) {
-            let back = window.is_key_down(K::LeftShift) || window.is_key_down(K::RightShift);
-            ji = if back {
-                (ji + joints.len() - 1) % joints.len()
-            } else {
-                (ji + 1) % joints.len()
-            };
+        if input.has(Act::Light) {
+            self.light = !self.light;
         }
-        if window.is_key_pressed(K::H, KeyRepeat::No) {
-            light = !light;
+        if self.joints.is_empty() {
+            // A scene without joints only plays.
+            if input.has(Act::Quit) {
+                out.quit = true;
+            }
+            let d = ((self.playhead * fps + 1e-3).floor() as u32).min((length * fps) as u32 - 1);
+            self.t = d as f32 / fps;
+            out.redrawn = self.draw(d);
+            self.count_rate(out.redrawn);
+            return Ok(out);
         }
-        let j = &joints[ji];
-        let back = window.is_key_pressed(K::LeftBracket, KeyRepeat::Yes);
-        let on = window.is_key_pressed(K::RightBracket, KeyRepeat::Yes);
-        if !playing && (back || on) {
-            let now_d = (playhead * fps + 1e-3).floor();
-            let ds = turn_keys(&doc.keys_json(), &j.who, &j.name)
+        let n = self.joints.len();
+        if self.take.is_none() && input.has(Act::NextJoint) {
+            self.ji = (self.ji + 1) % n;
+        }
+        if self.take.is_none() && input.has(Act::LastJoint) {
+            self.ji = (self.ji + n - 1) % n;
+        }
+        let ji = self.ji;
+        let j = self.joints[ji].clone();
+        let back = input.has(Act::LastKey);
+        let on = input.has(Act::NextKey);
+        if !self.playing && (back || on) {
+            let now_d = (self.playhead * fps + 1e-3).floor();
+            let ds = turn_keys(&self.doc.keys_json(), &j.who, &j.name)
                 .into_iter()
                 .map(|k| (k.0 * fps).round());
             let to = if on {
@@ -626,79 +819,73 @@ pub fn run(opts: &Opts) -> Result<(), String> {
                 ds.rev().find(|&kd| kd < now_d)
             };
             match to {
-                Some(kd) => playhead = kd / fps,
-                None => note = format!("no more keys of {}", j.name),
+                Some(kd) => self.playhead = kd / fps,
+                None => self.note = format!("no more keys of {}", j.name),
             }
         }
-        if take.is_none() && window.is_key_pressed(K::Z, KeyRepeat::No) {
-            if let Some(keys) = undo.pop() {
-                doc.set_keys_json(keys);
-                stage.set_keys(&doc.keys()?)?;
-                keys_version += 1;
-                takes_unsaved += 1;
-                note = "undone".into();
+        if self.take.is_none() && input.has(Act::Undo) {
+            if let Some(keys) = self.undo.pop() {
+                self.doc.set_keys_json(keys);
+                self.stage.set_keys(&self.doc.keys()?)?;
+                self.keys_version += 1;
+                self.unsaved += 1;
+                self.note = "undone".into();
             } else {
-                note = "nothing to undo".into();
+                self.note = "nothing to undo".into();
             }
         }
-        if take.is_none() && window.is_key_pressed(K::S, KeyRepeat::No) {
-            doc.save(&opts.scene)?;
-            let n = save_limits(&opts.scene, &joints, &mut saved, &limits)?;
-            takes_unsaved = 0;
-            note = format!("saved {}", opts.scene.display());
-            if n > 0 {
-                note += &format!(" and {n} limits");
-            }
-            eprintln!("bent: {note}");
+        if self.take.is_none() && input.has(Act::Save) {
+            self.save()?;
         }
-        if window.is_key_pressed(K::Escape, KeyRepeat::No) {
-            if takes_unsaved == 0 || quit_warned {
-                break;
+        if input.has(Act::Quit) {
+            if self.unsaved == 0 || self.quit_warned {
+                out.quit = true;
+                return Ok(out);
             }
-            quit_warned = true;
-            note = "not saved: S saves, Esc again quits".into();
+            self.quit_warned = true;
+            self.note = "not saved: S saves, Esc again quits".into();
         }
 
         // The take.
-        let d = ((playhead * fps + 1e-3).floor() as u32).min((stage.length * fps) as u32 - 1);
+        let d = ((self.playhead * fps + 1e-3).floor() as u32).min((length * fps) as u32 - 1);
         let t = d as f32 / fps;
+        self.t = t;
         // A pose that is not a key goes away when the scene plays, or
         // when the drawing or the joint changes.
-        if pose.is_some() && (playing || pose_at != (ji, d)) {
-            pose = None;
-            pose_drag = None;
-            stage.live = None;
-            note = "the pose was not keyed (K sets a key)".into();
+        if self.pose.is_some() && (self.playing || self.pose_at != (ji, d)) {
+            self.pose = None;
+            self.pose_drag = None;
+            self.stage.live = None;
+            self.note = "the pose was not keyed (K sets a key)".into();
         }
-        let mouse_y = window
-            .get_mouse_pos(MouseMode::Clamp)
-            .map_or(0.0, |(_, y)| y);
-        let up = window.is_key_down(K::Up);
-        let down = window.is_key_down(K::Down);
-        let mouse_down = window.get_mouse_down(MouseButton::Left);
+        let mouse_y = input.mouse_y;
+        let (up, down, mouse_down) = (input.up, input.down, input.mouse_down);
         let held = mouse_down || up || down;
-        if let Some(tk) = &mut take
-            && (wrapped || !held || !playing)
+        if let Some(tk) = &mut self.take
+            && (wrapped || !held || !self.playing)
         {
             // The take ends at the end of the loop too, so that it does
             // not run on over the start.
             let samples = std::mem::take(&mut tk.samples);
-            take = None;
-            stage.live = None;
+            self.take = None;
+            self.stage.live = None;
             if !samples.is_empty() {
-                let mut keys = doc.keys_json();
-                undo.push(keys.clone());
+                let mut keys = self.doc.keys_json();
+                self.undo.push(keys.clone());
                 apply_take(&mut keys, &j.who, &j.name, &samples);
-                doc.set_keys_json(keys);
-                stage.set_keys(&doc.keys()?)?;
-                keys_version += 1;
-                takes_unsaved += 1;
-                quit_warned = false;
-                note = format!("take of {}: {:.2} s to {:.2} s", j.name, samples[0].0, t);
+                self.doc.set_keys_json(keys);
+                self.stage.set_keys(&self.doc.keys()?)?;
+                self.keys_version += 1;
+                self.unsaved += 1;
+                self.quit_warned = false;
+                self.note = format!("take of {}: {:.2} s to {:.2} s", j.name, samples[0].0, t);
             }
-        } else if take.is_none() && held && playing && !wrapped {
-            let base = stage.cast[j.member].parts[j.part].ch.turn.at(t, [0.0, 0.0])[0];
-            take = Some(Take {
+        } else if self.take.is_none() && held && self.playing && !wrapped {
+            let base = self.stage.cast[j.member].parts[j.part]
+                .ch
+                .turn
+                .at(t, [0.0, 0.0])[0];
+            self.take = Some(Take {
                 base,
                 press_y: mouse_y,
                 keyed: 0.0,
@@ -706,7 +893,7 @@ pub fn run(opts: &Opts) -> Result<(), String> {
                 samples: Vec::new(),
             });
         }
-        if let Some(tk) = &mut take {
+        if let Some(tk) = &mut self.take {
             if up {
                 tk.keyed -= KEY_SPEED * dt;
             }
@@ -715,7 +902,7 @@ pub fn run(opts: &Opts) -> Result<(), String> {
             }
             // Up turns counterclockwise (a negative angle).
             let raw = tk.base - (tk.press_y - mouse_y) * MOUSE_GAIN + tk.keyed;
-            let v = limits[ji].map_or(raw, |l| l.clamp(raw));
+            let v = self.limits[ji].map_or(raw, |l| l.clamp(raw));
             if v != raw {
                 // At the limit: the part stops, and a move back turns it
                 // back at once.
@@ -727,20 +914,24 @@ pub fn run(opts: &Opts) -> Result<(), String> {
             if tk.samples.last().is_none_or(|s| s.0 != t) {
                 tk.samples.push((t, tk.value));
             }
-            stage.live = Some((j.member, j.part, tk.value));
+            self.stage.live = Some((j.member, j.part, tk.value));
         }
 
         // Pose by pose, while paused (D12).
-        if !playing && take.is_none() {
-            let now_value = pose
-                .unwrap_or_else(|| stage.cast[j.member].parts[j.part].ch.turn.at(t, [0.0, 0.0])[0]);
+        if !self.playing && self.take.is_none() {
+            let now_value = self.pose.unwrap_or_else(|| {
+                self.stage.cast[j.member].parts[j.part]
+                    .ch
+                    .turn
+                    .at(t, [0.0, 0.0])[0]
+            });
             let mut v = now_value;
             if mouse_down {
-                let (py, base) = *pose_drag.get_or_insert((mouse_y, now_value));
+                let (py, base) = *self.pose_drag.get_or_insert((mouse_y, now_value));
                 // Up turns counterclockwise (a negative angle).
                 v = base - (py - mouse_y) * MOUSE_GAIN;
             } else {
-                pose_drag = None;
+                self.pose_drag = None;
             }
             if up {
                 v -= KEY_SPEED * dt;
@@ -749,64 +940,67 @@ pub fn run(opts: &Opts) -> Result<(), String> {
                 v += KEY_SPEED * dt;
             }
             if v != now_value {
-                let c = limits[ji].map_or(v, |l| l.clamp(v));
+                let c = self.limits[ji].map_or(v, |l| l.clamp(v));
                 if c != v && mouse_down {
-                    pose_drag = Some((mouse_y, c));
+                    self.pose_drag = Some((mouse_y, c));
                 }
                 v = c;
             }
             if v != now_value {
-                pose = Some(v);
-                pose_at = (ji, d);
+                self.pose = Some(v);
+                self.pose_at = (ji, d);
             }
-            let set = window.is_key_pressed(K::K, KeyRepeat::No);
-            let del = window.is_key_pressed(K::X, KeyRepeat::No)
-                || window.is_key_pressed(K::Delete, KeyRepeat::No);
+            let set = input.has(Act::SetKey);
+            let del = input.has(Act::DeleteKey);
             if set || del {
-                let mut keys = doc.keys_json();
+                let mut keys = self.doc.keys_json();
                 let before = keys.clone();
                 let changed = if set {
                     set_pose_key(&mut keys, &j.who, &j.name, t, v);
-                    note = format!("key of {} at {t:.2} s: {v:.1} degrees", j.name);
+                    self.note = format!("key of {} at {t:.2} s: {v:.1} degrees", j.name);
                     true
                 } else if remove_turn_at(&mut keys, &j.who, &j.name, t) {
-                    note = format!("deleted the key of {} at {t:.2} s", j.name);
+                    self.note = format!("deleted the key of {} at {t:.2} s", j.name);
                     true
                 } else {
-                    note = format!("no key of {} at {t:.2} s", j.name);
+                    self.note = format!("no key of {} at {t:.2} s", j.name);
                     false
                 };
                 if changed {
-                    undo.push(before);
-                    doc.set_keys_json(keys);
-                    stage.set_keys(&doc.keys()?)?;
-                    keys_version += 1;
-                    takes_unsaved += 1;
-                    quit_warned = false;
-                    pose = None;
-                    pose_drag = None;
+                    self.undo.push(before);
+                    self.doc.set_keys_json(keys);
+                    self.stage.set_keys(&self.doc.keys()?)?;
+                    self.keys_version += 1;
+                    self.unsaved += 1;
+                    self.quit_warned = false;
+                    self.pose = None;
+                    self.pose_drag = None;
                 }
             }
-            stage.live = pose.map(|v| (j.member, j.part, v));
-        } else if playing && window.is_key_pressed(K::K, KeyRepeat::No) {
-            note = "pause first (Space): K sets a key at a drawing".into();
+            self.stage.live = self.pose.map(|v| (j.member, j.part, v));
+        } else if self.playing && input.has(Act::SetKey) {
+            self.note = "pause first (Space): K sets a key at a drawing".into();
         }
 
         // The limit of the joint (B-014).
-        let cur = match stage.live {
+        self.cur = match self.stage.live {
             Some((m, p, v)) if (m, p) == (j.member, j.part) => v,
-            _ => stage.cast[j.member].parts[j.part].ch.turn.at(t, [0.0, 0.0])[0],
+            _ => self.stage.cast[j.member].parts[j.part]
+                .ch
+                .turn
+                .at(t, [0.0, 0.0])[0],
         };
-        let lock = window.is_key_pressed(K::L, KeyRepeat::No);
-        let near = take.is_none() && window.is_key_pressed(K::N, KeyRepeat::No);
+        let cur = self.cur;
+        let lock = input.has(Act::Lock);
+        let near = self.take.is_none() && input.has(Act::Near);
         if lock || near {
-            let new = match limits[ji] {
+            let new = match self.limits[ji] {
                 Some(mut l) if lock => {
                     l.locked = !l.locked;
                     Some(l)
                 }
                 None if lock => {
-                    note = format!("{} has no limit: N sets one", j.name);
+                    self.note = format!("{} has no limit: N sets one", j.name);
                     None
                 }
                 old => Some(Limit::set_near(old, cur)),
@@ -814,97 +1008,169 @@ pub fn run(opts: &Opts) -> Result<(), String> {
             if let Some(l) = new {
                 // The same part of the same rig in another cast member
                 // gets the same limit.
-                for (k, other) in joints.iter().enumerate() {
-                    if other.name == j.name && saved[k].0 == saved[ji].0 {
-                        limits[k] = Some(l);
+                for (k, other) in self.joints.iter().enumerate() {
+                    if other.name == j.name && self.saved[k].0 == self.saved[ji].0 {
+                        self.limits[k] = Some(l);
                     }
                 }
                 let state = if l.locked { "locked" } else { "unlocked" };
-                note = format!(
+                self.note = format!(
                     "limit of {}: {} to {} degrees, {state}",
                     j.name,
                     num(l.lo),
                     num(l.hi)
                 );
                 if near {
-                    takes_unsaved += 1;
-                    quit_warned = false;
+                    self.unsaved += 1;
+                    self.quit_warned = false;
                 }
-                keys_version += 1;
+                self.keys_version += 1;
             }
         }
 
-        // Draw only when the picture changes.
-        let state = (d, stage.live, ji, keys_version, light);
-        if drawn != Some(state) {
-            draw_layers(&stage, &layers, t, &mut pix);
-            grain.apply(&mut pix);
-            to_buffer(&pix, &mut buf);
-            let (px, py) = stage.pin_at(j.member, j.part, t, w);
-            if light || limits[ji].is_some() {
-                mask.fill(tiny_skia::Color::TRANSPARENT);
-                if stage.draw_part(j.member, j.part, t, &mut mask) {
-                    if light {
-                        highlight(&mut buf, w, h, &mask);
+        out.redrawn = self.draw(d);
+        self.count_rate(out.redrawn);
+        Ok(out)
+    }
+
+    fn count_rate(&mut self, redrawn: bool) {
+        if redrawn {
+            self.redraws += 1;
+        }
+        let since = self.rate_since.elapsed().as_secs_f32();
+        if since >= 1.0 {
+            self.rate = self.redraws as f32 / since;
+            self.redraws = 0;
+            self.rate_since = Instant::now();
+        }
+    }
+
+    /// Draws drawing `d` into `buf`, only if the picture changes.
+    fn draw(&mut self, d: u32) -> bool {
+        let state = (
+            d,
+            self.stage.live,
+            self.ji,
+            self.keys_version,
+            self.light,
+            self.tools,
+        );
+        if self.drawn == Some(state) {
+            return false;
+        }
+        let (w, h, t) = (self.w, self.h, self.t);
+        draw_layers(&self.stage, &self.layers, t, &mut self.pix);
+        self.grain.apply(&mut self.pix);
+        to_buffer(&self.pix, &mut self.buf);
+        if let Some(j) = self.joints.get(self.ji).filter(|_| self.tools) {
+            let (px, py) = self.stage.pin_at(j.member, j.part, t, w);
+            let limit = self.limits[self.ji];
+            if self.light || limit.is_some() {
+                self.mask.fill(tiny_skia::Color::TRANSPARENT);
+                if self.stage.draw_part(j.member, j.part, t, &mut self.mask) {
+                    if self.light {
+                        highlight(&mut self.buf, w, h, &self.mask);
                     }
-                    if let (Some(l), Some(c)) = (limits[ji], centre(&mask)) {
-                        let sign = if stage.is_mirrored(j.member, j.part, t) {
+                    if let (Some(l), Some(c)) = (limit, centre(&self.mask)) {
+                        let sign = if self.stage.is_mirrored(j.member, j.part, t) {
                             -1.0
                         } else {
                             1.0
                         };
-                        limit_lines(&mut buf, w, h, (px, py), c, cur, l, sign);
+                        limit_lines(&mut self.buf, w, h, (px, py), c, self.cur, l, sign);
                     }
                 }
             }
-            mark(&mut buf, w, h, px, py, take.is_some());
-            let keys = turn_keys(&doc.keys_json(), &j.who, &j.name);
-            key_strip(&mut buf, w, h, &keys, stage.length, fps, d);
-            time_bar(&mut buf, w, h, t / stage.length);
-            drawn = Some(state);
-            redraws += 1;
+            mark(&mut self.buf, w, h, px, py, self.take.is_some());
+            let keys = turn_keys(&self.doc.keys_json(), &j.who, &j.name);
+            key_strip(&mut self.buf, w, h, &keys, self.stage.length, self.fps, d);
+        }
+        time_bar(&mut self.buf, w, h, t / self.stage.length);
+        self.drawn = Some(state);
+        true
+    }
+}
+
+/// The acts of the keys pressed in a minifb window, the same keys as in
+/// `HELP`.
+fn keys_of_window(window: &Window) -> Input {
+    let mut acts = Vec::new();
+    let once = |k| window.is_key_pressed(k, KeyRepeat::No);
+    let again = |k| window.is_key_pressed(k, KeyRepeat::Yes);
+    let shift = window.is_key_down(K::LeftShift) || window.is_key_down(K::RightShift);
+    for (pressed, act) in [
+        (once(K::Space), Act::PlayPause),
+        (once(K::Home), Act::Start),
+        (again(K::Left), Act::Back),
+        (again(K::Right), Act::On),
+        (once(K::Tab) && !shift, Act::NextJoint),
+        (once(K::Tab) && shift, Act::LastJoint),
+        (once(K::H), Act::Light),
+        (again(K::LeftBracket), Act::LastKey),
+        (again(K::RightBracket), Act::NextKey),
+        (once(K::Z), Act::Undo),
+        (once(K::S), Act::Save),
+        (once(K::Escape), Act::Quit),
+        (once(K::K), Act::SetKey),
+        (once(K::X) || once(K::Delete), Act::DeleteKey),
+        (once(K::L), Act::Lock),
+        (once(K::N), Act::Near),
+    ] {
+        if pressed {
+            acts.push(act);
+        }
+    }
+    Input {
+        acts,
+        up: window.is_key_down(K::Up),
+        down: window.is_key_down(K::Down),
+        mouse_down: window.get_mouse_down(MouseButton::Left),
+        mouse_y: window
+            .get_mouse_pos(MouseMode::Clamp)
+            .map_or(0.0, |(_, y)| y),
+    }
+}
+
+pub fn run(opts: &Opts) -> Result<(), String> {
+    let mut s = Session::open(&opts.scene, opts.width)?;
+    if opts.bench {
+        return bench(&s.stage, &s.layers, &s.grain, &mut s.pix);
+    }
+    if !s.has_joints() {
+        return Err("the scene has no joints to move".into());
+    }
+    let (w, h) = (s.w as usize, s.h as usize);
+    let mut window = Window::new("bent puppet", w, h, WindowOptions::default())
+        .map_err(|e| format!("cannot open the window: {e}"))?;
+    window.set_target_fps(120);
+    eprintln!("{HELP}");
+    let mut last = Instant::now();
+    let mut log_at = Instant::now();
+    let mut title_at = Instant::now() - Duration::from_secs(1);
+    while window.is_open() {
+        let now = Instant::now();
+        let dt = (now - last).as_secs_f32();
+        last = now;
+        let input = keys_of_window(&window);
+        if s.step(dt, &input)?.quit {
+            break;
         }
         window
-            .update_with_buffer(&buf, w as usize, h as usize)
+            .update_with_buffer(&s.buf, w, h)
             .map_err(|e| e.to_string())?;
-
-        let since = rate_since.elapsed().as_secs_f32();
-        if since >= 1.0 {
-            rate = redraws as f32 / since;
-            redraws = 0;
-            rate_since = Instant::now();
-        }
         if log_at.elapsed() >= Duration::from_secs(10) {
             log_at = Instant::now();
-            eprintln!("bent: the window draws {rate:.0} pictures each second");
+            eprintln!(
+                "bent: the window draws {:.0} pictures each second",
+                s.rate()
+            );
         }
         if title_at.elapsed() >= Duration::from_millis(250) {
             title_at = Instant::now();
-            let state = match (&take, playing, pose) {
-                (Some(_), _, _) => "RECORDING",
-                (None, true, _) => "playing",
-                (None, false, None) => "paused",
-                (None, false, Some(_)) => "paused, pose not keyed",
-            };
-            let unsaved = if takes_unsaved > 0 { ", not saved" } else { "" };
-            let lim = match limits[ji] {
-                Some(l) if l.locked => format!("limit {} to {}", num(l.lo), num(l.hi)),
-                Some(l) => format!("limit {} to {} UNLOCKED", num(l.lo), num(l.hi)),
-                None => "no limit".into(),
-            };
-            window.set_title(&format!(
-                "bent puppet: {} ({}/{}) {:.1} deg, {lim} | {state} {:.2}/{:.1} s | {rate:.0} fps | {} changes{unsaved} | {note}",
-                j.name,
-                ji + 1,
-                joints.len(),
-                cur,
-                t,
-                stage.length,
-                undo.len(),
-            ));
+            window.set_title(&s.status());
         }
     }
-    if takes_unsaved > 0 {
+    if s.unsaved() > 0 {
         eprintln!("bent: quit without saving the last changes");
     }
     Ok(())
@@ -1336,6 +1602,49 @@ mod tests {
                 [-40.0, 25.5]
             ),
             "| 2026-12-08 | skunk | tail | -30 to 30 | -40 to 25.5 |\n"
+        );
+    }
+
+    #[test]
+    fn a_session_keys_a_pose_and_saves_it() {
+        // What the app does: pause, drag the joint up, set a key, save.
+        let path = repo(&format!(
+            "scenes/test-session-{}.scene.json",
+            std::process::id()
+        ));
+        std::fs::copy(repo("scenes/shapes.scene.json"), &path).unwrap();
+        let mut s = Session::open(&path, 320).unwrap();
+        let mut step = |acts: &[Act], mouse_down: bool, mouse_y: f32| {
+            let input = Input {
+                acts: acts.to_vec(),
+                mouse_down,
+                mouse_y,
+                ..Default::default()
+            };
+            s.step(0.02, &input).unwrap();
+        };
+        step(&[Act::PlayPause], false, 100.0);
+        step(&[], true, 100.0);
+        step(&[], true, 90.0);
+        step(&[Act::SetKey], false, 90.0);
+        let (unsaved, playing, turn) = (s.unsaved(), s.playing(), s.turn());
+        s.save().unwrap();
+        let saved = std::fs::read_to_string(&path).unwrap();
+        let src = std::fs::read_to_string(repo("scenes/shapes.scene.json")).unwrap();
+        let keys = SceneDoc::load(&path).unwrap().keys_json();
+        std::fs::remove_file(&path).unwrap();
+        assert!(!playing);
+        assert_eq!(unsaved, 1);
+        assert_eq!(s.unsaved(), 0);
+        assert_ne!(saved, src);
+        let (name, _, _) = s.joint();
+        let who = &s.joints[s.ji].who;
+        let t = s.time().0;
+        assert!(
+            turn_keys(&keys, who, &name)
+                .iter()
+                .any(|k| (k.0 - t).abs() < 1e-3 && k.1),
+            "no pose key of {name} at {t} (turn {turn})"
         );
     }
 

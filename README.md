@@ -41,6 +41,17 @@ Without `--master`, it writes the draft (960 × 720). With `--master`, it
 writes the 4:3 4K master (2880 × 2160, 30 fps). `--sheet` writes 12 frames
 in one small picture.
 
+## The app
+
+`bent` alone (or `bent app scenes/skunk.scene.json`) opens the app: open
+a scene, play it, move its joints like a puppet, and save. The Help menu
+lists the keys. To put "Bent Fables" in the desktop menu, run this one
+time:
+
+```bash
+bash tools/install-desktop-entry.sh
+```
+
 ## Licence
 
 The code is under the MIT licence (`LICENSE`). Each picture, model and sound

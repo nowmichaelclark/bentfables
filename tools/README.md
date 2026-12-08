@@ -8,3 +8,8 @@
 - `cut-compare.py`: compares two cuts of one figure (the rig files byte for
   byte, mask.png and the parts pixel by pixel). Run it with the shared
   venv: `~/.cache/bentfables/venv/bin/python -I tools/cut-compare.py A B`.
+- `bent-app.sh`: opens the app (B-016). It builds `bent` first if the
+  sources changed (2 jobs). The desktop menu entry runs it.
+- `install-desktop-entry.sh`: writes the desktop menu entry "Bent Fables"
+  in `~/.local/share/applications/` (no sudo). It changes a file outside
+  the repo. Run it from the main checkout.

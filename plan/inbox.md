@@ -19,3 +19,5 @@ Ideas for later, one line each.
 - `bent cut`: write grey 0 under alpha 0, so that no hidden photo shows in a viewer that ignores alpha. B-010 cleared it by hand in the tulip leaf `t1.png` (the word "Tulpenbaum").
 - Let `bent cut` find onnxruntime without the Python venv (the `ort` crate's own download, or a system package), so the venv can go one day.
 - `bent puppet`: a key to remove the limit of a joint, and Z for limit changes (B-014 has neither).
+- The app: a file dialog to open a scene outside `scenes/` (B-016 lists only `scenes/*.scene.json`).
+- The app: a test that drives the real window (egui_kittest, a new crate set), so the mouse and key path is checked without Mikey.

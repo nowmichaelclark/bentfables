@@ -1,0 +1,369 @@
+//! `bent app` (or `bent` alone): the Bent Fables app (B-016, D15). One
+//! window with a menu: open a scene, play it, pause it, puppet it and
+//! save it. Each thing the app does is also a file change (the scene and
+//! rig files) or a `bent` command, so Claude can do the same work.
+//!
+//! The app grows one file for each mode or panel: `view.rs` draws the
+//! scene and reads the keys and the mouse, `scenes.rs` finds the scenes,
+//! `video.rs` makes a draft video. Puppet work itself is
+//! `puppet::Session`, which `bent puppet` drives too.
+
+mod scenes;
+mod video;
+mod view;
+
+use crate::puppet::{self, Act, Session};
+use eframe::egui;
+use std::path::{Path, PathBuf};
+use std::time::Instant;
+
+/// What the app does with the scene.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mode {
+    /// Watch the scene. The mouse does nothing.
+    Play,
+    /// Move the joints (`bent puppet`).
+    Puppet,
+}
+
+/// An action that waits for an answer, because changes are not saved.
+enum Pending {
+    Open(PathBuf),
+    Quit,
+}
+
+struct App {
+    /// The folder of the repo, which holds `scenes/` and `out/`.
+    root: PathBuf,
+    session: Option<Session>,
+    mode: Mode,
+    view: view::View,
+    /// Acts from the menu, for the next step of the session.
+    acts: Vec<Act>,
+    pending: Option<Pending>,
+    /// The answer to a quit is given: close for real.
+    closing: bool,
+    error: Option<String>,
+    show_keys: bool,
+    video: video::Video,
+    last: Instant,
+}
+
+pub fn run(scene: Option<PathBuf>) -> Result<(), String> {
+    let root = scenes::root();
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_title("Bent Fables")
+            .with_app_id("bentfables")
+            .with_inner_size([1000.0, 820.0])
+            .with_min_inner_size([520.0, 460.0]),
+        ..Default::default()
+    };
+    eframe::run_native(
+        "Bent Fables",
+        options,
+        Box::new(move |_cc| {
+            let mut app = App {
+                root,
+                session: None,
+                mode: Mode::Puppet,
+                view: view::View::default(),
+                acts: Vec::new(),
+                pending: None,
+                closing: false,
+                error: None,
+                show_keys: false,
+                video: video::Video::default(),
+                last: Instant::now(),
+            };
+            if let Some(s) = scene {
+                app.open(&s);
+            }
+            Ok(Box::new(app))
+        }),
+    )
+    .map_err(|e| format!("cannot open the app window: {e}"))
+}
+
+impl App {
+    /// Opens a scene now. Unsaved changes of the old scene are lost, so
+    /// call `ask_open` from the menu.
+    fn open(&mut self, path: &Path) {
+        let width = self.view.picture_width();
+        match Session::open(path, width) {
+            Ok(mut s) => {
+                if !s.has_joints() {
+                    self.mode = Mode::Play;
+                }
+                apply_mode(&mut s, self.mode);
+                eprintln!("bent: opened {}", path.display());
+                self.session = Some(s);
+                self.view.forget();
+                self.error = None;
+            }
+            Err(e) => self.error = Some(e),
+        }
+    }
+
+    fn unsaved(&self) -> usize {
+        self.session.as_ref().map_or(0, Session::unsaved)
+    }
+
+    fn ask_open(&mut self, path: PathBuf) {
+        if self.unsaved() > 0 {
+            self.pending = Some(Pending::Open(path));
+        } else {
+            self.open(&path);
+        }
+    }
+
+    fn set_mode(&mut self, mode: Mode) {
+        self.mode = mode;
+        if let Some(s) = &mut self.session {
+            apply_mode(s, mode);
+        }
+    }
+
+    fn save(&mut self) {
+        if let Some(s) = &mut self.session
+            && let Err(e) = s.save()
+        {
+            self.error = Some(format!("not saved: {e}"));
+        }
+    }
+
+    fn menu(&mut self, ui: &mut egui::Ui) {
+        let has_scene = self.session.is_some();
+        let puppet = self.mode == Mode::Puppet && has_scene;
+        egui::MenuBar::new().ui(ui, |ui| {
+            ui.menu_button("Scene", |ui| {
+                ui.menu_button("Open", |ui| {
+                    let list = scenes::list(&self.root);
+                    if list.is_empty() {
+                        ui.label(format!(
+                            "no scenes in {}",
+                            self.root.join("scenes").display()
+                        ));
+                    }
+                    for path in list {
+                        let name = scenes::name(&path);
+                        if ui.button(name).clicked() {
+                            self.ask_open(path);
+                        }
+                    }
+                });
+                let save = egui::Button::new("Save").shortcut_text("S");
+                if ui.add_enabled(has_scene, save).clicked() {
+                    self.acts.push(Act::Save);
+                }
+                ui.separator();
+                let busy = self.video.busy();
+                let make = egui::Button::new("Make a draft video (the saved scene)");
+                if ui.add_enabled(has_scene && !busy, make).clicked()
+                    && let Some(s) = &self.session
+                {
+                    self.video.start(&self.root, &s.scene);
+                }
+                ui.separator();
+                if ui.button("Quit").clicked() {
+                    ui.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            });
+            ui.menu_button("Play", |ui| {
+                for (label, key, act) in [
+                    ("Play or pause", "Space", Act::PlayPause),
+                    ("Back to the start", "Home", Act::Start),
+                    ("One drawing back (paused)", "Left", Act::Back),
+                    ("One drawing on (paused)", "Right", Act::On),
+                ] {
+                    let b = egui::Button::new(label).shortcut_text(key);
+                    if ui.add_enabled(has_scene, b).clicked() {
+                        self.acts.push(act);
+                    }
+                }
+            });
+            ui.menu_button("Mode", |ui| {
+                let mut mode = self.mode;
+                ui.radio_value(&mut mode, Mode::Play, "Play: watch the scene");
+                let can = self.session.as_ref().is_none_or(Session::has_joints);
+                ui.add_enabled_ui(can, |ui| {
+                    ui.radio_value(&mut mode, Mode::Puppet, "Puppet: move the joints");
+                });
+                if mode != self.mode {
+                    self.set_mode(mode);
+                }
+            });
+            ui.menu_button("Puppet", |ui| {
+                for (label, key, act) in [
+                    ("Next joint", "Tab", Act::NextJoint),
+                    ("Last joint", "Shift+Tab", Act::LastJoint),
+                    ("Light on the joint, on or off", "H", Act::Light),
+                    ("Set a key of the pose (paused)", "K", Act::SetKey),
+                    ("Delete the key here (paused)", "X", Act::DeleteKey),
+                    ("Last key of the joint (paused)", "[", Act::LastKey),
+                    ("Next key of the joint (paused)", "]", Act::NextKey),
+                    ("Undo the last key change", "Z", Act::Undo),
+                    ("Lock or unlock the limit", "L", Act::Lock),
+                    ("Move the near edge of the limit here", "N", Act::Near),
+                ] {
+                    let b = egui::Button::new(label).shortcut_text(key);
+                    if ui.add_enabled(puppet, b).clicked() {
+                        self.acts.push(act);
+                    }
+                }
+            });
+            ui.menu_button("Help", |ui| {
+                if ui.button("Keys and mouse").clicked() {
+                    self.show_keys = true;
+                }
+            });
+        });
+    }
+
+    fn status(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_wrapped(|ui| {
+            let Some(s) = &self.session else {
+                ui.label("Scene > Open to start.");
+                return;
+            };
+            let (t, length) = s.time();
+            let state = s.state_text();
+            if s.recording() {
+                ui.colored_label(egui::Color32::from_rgb(230, 40, 40), state);
+            } else {
+                ui.label(state);
+            }
+            ui.label(format!("{t:.2} / {length:.1} s"));
+            if self.mode == Mode::Puppet {
+                let (name, n, of) = s.joint();
+                ui.separator();
+                ui.label(format!(
+                    "{name} ({n}/{of}) {:.1}°, {}",
+                    s.turn(),
+                    s.limit_text()
+                ));
+            }
+            ui.separator();
+            match s.unsaved() {
+                0 => ui.label("saved"),
+                n => ui.colored_label(
+                    egui::Color32::from_rgb(230, 120, 40),
+                    format!("{n} changes not saved"),
+                ),
+            };
+            if !s.note().is_empty() {
+                ui.separator();
+                ui.label(s.note());
+            }
+        });
+        if let Some(line) = self.video.line() {
+            ui.horizontal(|ui| {
+                ui.label(line);
+                if let Some(out) = self.video.done_file()
+                    && ui.button("Watch it").clicked()
+                {
+                    video::watch(&out);
+                }
+            });
+        }
+        if let Some(e) = &self.error {
+            ui.colored_label(egui::Color32::from_rgb(230, 40, 40), e);
+        }
+    }
+
+    /// The question when changes are not saved.
+    fn ask(&mut self, ctx: &egui::Context) {
+        let Some(pending) = &self.pending else { return };
+        let what = match pending {
+            Pending::Open(p) => format!("open {}", scenes::name(p)),
+            Pending::Quit => "quit".into(),
+        };
+        let n = self.unsaved();
+        let mut answer = None;
+        egui::Modal::new(egui::Id::unique("unsaved")).show(ctx, |ui| {
+            ui.label(format!(
+                "{n} changes are not saved. Save them before you {what}?"
+            ));
+            ui.horizontal(|ui| {
+                if ui.button("Save").clicked() {
+                    answer = Some(true);
+                }
+                if ui.button("Do not save").clicked() {
+                    answer = Some(false);
+                }
+                if ui.button("Cancel").clicked() {
+                    self.pending = None;
+                }
+            });
+        });
+        let Some(save) = answer else { return };
+        if save {
+            self.save();
+            if self.unsaved() > 0 {
+                // The save failed: keep the changes and the question.
+                return;
+            }
+        }
+        match self.pending.take() {
+            Some(Pending::Open(p)) => self.open(&p),
+            Some(Pending::Quit) => {
+                self.closing = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
+            None => {}
+        }
+    }
+}
+
+fn apply_mode(s: &mut Session, mode: Mode) {
+    s.set_tools(mode == Mode::Puppet);
+}
+
+impl eframe::App for App {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        let ctx = ui.ctx().clone();
+        // A quit with unsaved changes waits for an answer.
+        if ctx.input(|i| i.viewport().close_requested()) && !self.closing && self.unsaved() > 0 {
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            self.pending = Some(Pending::Quit);
+        }
+        let now = Instant::now();
+        // A long pause between pictures (the window was idle) must not
+        // make the scene jump.
+        let dt = (now - self.last).as_secs_f32().min(0.1);
+        self.last = now;
+
+        egui::Panel::top("menu").show(ui, |ui| self.menu(ui));
+        egui::Panel::bottom("status").show(ui, |ui| self.status(ui));
+        egui::CentralPanel::default().show(ui, |ui| {
+            let Some(s) = &mut self.session else {
+                ui.centered_and_justified(|ui| {
+                    ui.heading("Scene > Open");
+                });
+                return;
+            };
+            let mut input = self.view.show(ui, s, self.mode, self.pending.is_none());
+            input.acts.append(&mut self.acts);
+            match s.step(dt, &input) {
+                Ok(step) => {
+                    if step.redrawn {
+                        self.view.update(&ctx, s);
+                    }
+                }
+                Err(e) => self.error = Some(e),
+            }
+            if s.playing() || s.recording() || self.view.busy(&ctx) {
+                ctx.request_repaint();
+            }
+        });
+        self.video.poll(&ctx);
+        self.ask(&ctx);
+        if self.show_keys {
+            egui::Window::new("Keys and mouse")
+                .open(&mut self.show_keys)
+                .show(&ctx, |ui| {
+                    ui.monospace(puppet::HELP);
+                });
+        }
+    }
+}
