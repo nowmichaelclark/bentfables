@@ -53,25 +53,23 @@ leaves in a pile that overlaps (Mikey's note). Keep the background
 quiet, so that the skunk stays the subject. Render both frame rates again, or only the one Mikey chose. Send the video to Mikey and
 mark B-007 **ready** again. Done when: the new video is sent.
 
-## B-011 Try puppet mode
+## B-013 Puppet mode, second pass
 
-Built 2026-12-08. Mikey tries it and says how the controls feel. Run it
-on a copy of a scene first, because a save writes into the scene file:
+Mikey tried `bent puppet` on 2026-12-08: "it works pretty well mostly".
+His notes, in his words:
 
-```bash
-cargo run --release -- puppet scenes/skunk-30.scene.json
-```
+- "I can't see where a piece starts or ends without it being lightly
+  highlighted in some way." Light the picked part in the window only, for
+  example a soft tint or a thin outline. The video does not change.
+- "the biggest thing missing is keyframes". The simplest version
+  [assumed]: a strip at the bottom of the window shows the keys of the
+  picked part as marks. When the scene is paused, Up and Down turn the
+  part, and a key (for example K) sets a key at that time. Ask Mikey if
+  this is what he means, as a question of feel.
 
-- Tab picks the joint (the jaw first). Space plays or pauses.
-- Hold the left mouse button and drag up or down, or hold Up or Down: a
-  take. Z undoes the last take. S saves. Esc quits.
-- Then `bent <scene> --out take.mp4` shows the takes in the video.
-
-Ask Mikey: do the mouse and the keys feel right, or does he want a game
-pad, or the joint to point at the mouse? Is the turn too fast or too slow
-(0.5° for each pixel, 90° each second)? Note: `scenes/skunk_scene.py`
-writes the skunk scenes again and deletes takes, until it keeps the keys
-that have a `take` (`plan/format.md`, "Puppet takes").
+Done when: the picked part shows clearly, Mikey can see and set keys, a
+save still writes plain keys (`plan/format.md`, "Puppet takes"), and the
+checks pass.
 
 ## B-012 The cutting tool in Rust
 
