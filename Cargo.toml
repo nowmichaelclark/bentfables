@@ -16,6 +16,14 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 # The puppet window (B-011). X11 only: it loads libX11 at run time (XWayland on Wayland).
 minifb = { version = "0.29", default-features = false, features = ["x11"] }
+# `bent cut` (B-012). ort loads libonnxruntime.so at run time (no download):
+# by default the one in the Python venv, so both tools run the same build.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic"] }
+# JPEG: libjpeg-turbo maths (the mozjpeg fork, built from C, no SIMD), so the
+# pixels match Pillow, which uses libjpeg-turbo too.
+mozjpeg = "0.10"
+png = "0.17"
+sha2 = "0.10"
 
 [profile.release]
 debug = false

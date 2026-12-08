@@ -87,14 +87,3 @@ unlocked."
 
 Done when: the skunk has limits, Mikey can change, unlock and lock them
 in the window, a save keeps them, and the checks pass.
-
-## B-012 The cutting tool in Rust
-
-D10. Write `tools/cut.py` again in Rust (for example as `bent cut`), with
-the same steps and the same output files. Run the 512 px BiRefNet-lite
-ONNX file with a Rust onnxruntime crate (`ort`) [unverified]. Say the
-size of each download first. The Python export
-(`tools/export_birefnet.py`) stays: it runs once. Check that the Rust
-tool makes the same parts as `cut.py` for the skunk. Ask Mikey before you
-delete `cut.py`. Done when: the Rust tool cuts the skunk and a leaf photo,
-and the checks pass.

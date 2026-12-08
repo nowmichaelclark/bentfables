@@ -11,7 +11,7 @@ for YouTube first.
 
 | Step | Tool | Where it runs |
 |---|---|---|
-| Cut | Python, BiRefNet-lite (D1) on onnxruntime, without rembg (`tools/cut.py`) | Processor, once for each picture |
+| Cut | Rust: `bent cut` (B-012, D10) runs BiRefNet-lite (D1) on onnxruntime through the `ort` crate. `tools/cut.py` (Python) makes the same files. | Processor, once for each picture |
 | Parts and pins | Claude looks at one small preview and writes the cut lines and the pins. Add SAM 2.1 Tiny (click prompts) only if this is too weak. | Processor |
 | Write | A scene file (text), written by Claude | – |
 | Render | Rust: `bent` draws with `tiny-skia` 0.11 on the processor, then `ffmpeg` makes the MP4 (B-001) | Processor, no window |
@@ -39,6 +39,37 @@ for YouTube first.
 - **The figure's space is the source picture.** The root's `at` is its
   pin in picture pixels. A scene scales the figure to the stage.
 
+## The cut in Rust (B-012)
+
+`bent cut mask|parts|sheet <figure>` has the same steps and writes the
+same files as `tools/cut.py`. `tools/cut-compare.py` compares two cuts of
+a figure pixel by pixel.
+
+- **Same pixels.** `src/cut/pil.rs` copies the C code of Pillow 13.0: the
+  resize (fixed-point weights and the order of the two passes), the box
+  and Gaussian blurs, the max filter and the polygon fill. `to_grey` uses
+  NumPy's float types and its linear percentile. On 2026-12-08 the Rust
+  `parts` step gave the same rig files (byte for byte) and the same part
+  pixels as `cut.py` for the skunk and the maple, birch, scarlet oak,
+  sweetgum and tulip poplar leaves.
+- **JPEG.** Pillow decodes JPEG with libjpeg-turbo. `zune-jpeg` (pure
+  Rust) differed by up to 3 grey levels on 22% of the maple's pixels. The
+  `mozjpeg` crate builds the libjpeg-turbo decoder from C (no SIMD, no
+  cmake) and gives the same pixels as Pillow.
+- **onnxruntime.** The `ort` crate (2.0.0-rc.15, `load-dynamic`) loads
+  `libonnxruntime.so` at run time: by default the one in the Python venv
+  (1.32.0), or the file in `ORT_DYLIB_PATH`. So nothing is downloaded,
+  and both tools run the same model code with the same settings (4 threads,
+  no memory arena, all graph optimisations).
+- **Speed and RAM** (measured, skunk, 5792 × 4576 px): `parts` takes
+  13.5 s with a peak of 206 MB. `mask` (512 px
+  model) takes 9.6 s with a peak of 1.15 GB, and its mask.png is the same
+  as `cut.py`'s. On the maple (2800 × 1869 px), `mask` took 11.0 s and
+  1.08 GB, and the whole cut (mask, parts) gave the same files as `cut.py`.
+- **preview.png and sheet.png** are only for Claude's eyes. Their labels
+  use a small 5 × 7 pixel font, not DejaVu Sans, so these two files differ
+  from `cut.py`'s.
+
 ## Why this setup
 
 - **No browser.** Remotion runs a browser to render. That is too heavy for
@@ -52,7 +83,9 @@ for YouTube first.
   old engravings [unverified]. Cutout figures have only 3 to 6 parts.
 - **Rust for the renderer**, like the other two projects. The renderer can
   then link the Ballad Falls core directly, and keyframes can be in beats.
-- **Python only for the cut**, because BiRefNet is a Python model.
+- **Rust for the cut too** (D10, B-012). The model runs in onnxruntime,
+  which is C++. Only the one-time export of the model needs Python and
+  PyTorch.
 
 ## Output (D9)
 

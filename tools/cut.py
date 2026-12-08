@@ -3,6 +3,10 @@
 
 Run it with the shared venv: ~/.cache/bentfables/venv/bin/python tools/cut.py
 
+`bent cut mask|parts|sheet <figure>` (src/cut/, B-012) is the Rust copy of
+this tool. It makes the same files. Change both, or only the Rust one when
+this file is gone.
+
 The steps, for a figure folder assets/<figure>/:
 
 1. mask    The model (BiRefNet-lite, MIT, D1) finds the figure. Writes

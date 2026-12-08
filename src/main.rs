@@ -2,6 +2,7 @@
 //! The formats are in `plan/format.md`, the output in `plan/tech.md`.
 
 mod anim;
+mod cut;
 mod format;
 mod grain;
 mod puppet;
@@ -15,6 +16,7 @@ use tiny_skia::Pixmap;
 const USAGE: &str = "\
 usage: bent <scene.scene.json> [--out FILE.mp4] [--master] [--sheet FILE.png]
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
+       bent cut mask|parts|sheet <figure>   (bent cut --help)
 
   --out FILE     write the MP4 (the draft, 960 x 720, unless --master)
   --master       write the 4K master (2880 x 2160, CRF 10, preset slow)
@@ -91,6 +93,16 @@ fn puppet_args(mut it: impl Iterator<Item = String>) -> Result<puppet::Opts, Str
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("cut") {
+        if let Err(e) = cut::main(std::env::args().skip(2).collect()) {
+            if !e.is_empty() {
+                eprintln!("bent cut: {e}");
+            }
+            eprintln!("{}", cut::USAGE);
+            std::process::exit(if e.is_empty() { 2 } else { 1 });
+        }
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("puppet") {
         let opts = match puppet_args(std::env::args().skip(2)) {
             Ok(o) => o,
