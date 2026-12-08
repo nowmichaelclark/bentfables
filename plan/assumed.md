@@ -20,3 +20,15 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
 - **The length** is 24 s.
 - **The framing.** The skunk fills the lower half. The top half is empty
   paper. Ask Mikey: closer, or is the space good?
+
+## The skunk tune (B-007), 2026-12-08
+
+- **The lip and the chin.** The front of the jaw is cut round (a 20 px
+  radius in picture pixels), and the chin is a long smooth curve (400 px).
+  The black inside of the mouth now opens with the jaw and has a round
+  front. Ask Mikey: round enough, or too soft?
+- **The leaves.** The leaves sit about 40% closer, in 11 rows instead of 7
+  (197 leaves, before 78). Ask Mikey: a pile now, or too busy?
+- **The tail curl.** The upper tail is three parts. A slow wave (6 s) runs
+  from the base to the tip. The tip turns 4 degrees and the others less.
+  Ask Mikey: too small, right, or too much?

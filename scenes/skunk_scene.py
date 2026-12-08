@@ -7,7 +7,6 @@ leaf bed uses a fixed seed, so the same script writes the same files.
 """
 import json
 from pathlib import Path
-from pathlib import Path
 
 L = 24.0
 K = 0.50                      # skunk scale
@@ -37,9 +36,13 @@ def bed(rows, z, prefix):
             x += step * rnd.uniform(0.8, 1.2)
             i += 1
 # Leaves behind the skunk (z 0) and a deep bed in front of it (z 2).
-bed([(1440, -100, 3000, 330), (1580, -100, 3000, 300)], 0, "back")
-bed([(1540, -60, 2950, 300), (1690, -120, 3000, 280), (1840, -60, 2950, 270),
-     (1990, -120, 3000, 260), (2130, -60, 2950, 280)], 2, "front")
+# B-007 tune: the leaves sit about 40% closer, in more rows, so that they
+# overlap like a real pile (Mikey, 2026-12-08). Before: steps 260 to 330.
+bed([(1430, -100, 3000, 200), (1510, -100, 3000, 190), (1590, -100, 3000, 180)],
+    0, "back")
+bed([(1540, -60, 2950, 180), (1630, -120, 3000, 170), (1720, -60, 2950, 165),
+     (1810, -120, 3000, 160), (1900, -60, 2950, 160), (1990, -120, 3000, 155),
+     (2080, -60, 2950, 165), (2170, -120, 3000, 175)], 2, "front")
 # A few leaves high on the bed, in front of the chest and the hind leg.
 for j, (rig, at, turn, s) in enumerate([("b3", [300, 1440], 70, 1.1),
         ("m2", [820, 1480], -30, 0.42), ("b6", [1880, 1470], 120, 1.1),
@@ -80,6 +83,18 @@ key(13.8, "head", turn=-3)
 key(6.0, "tail", turn=2.0)
 key(14.0, "tail", turn=-1.5)
 key(22.0, "tail", turn=1.0)
+# B-007 tune: the tail curls (Mikey, 2026-12-08). The upper tail is a chain
+# of three parts. A slow wave runs from the base to the tip: each part
+# curls in (positive turn, clockwise) and relaxes, a little later than its
+# parent, and the tip turns most.
+CURL = 6.0                    # seconds for one curl and relax
+for part, amp, lag in (("tail_2", 1.5, 0.0), ("tail_3", 2.5, 0.45),
+                       ("tail_tip", 4.0, 0.9)):
+    t = 1.0 + lag
+    while t + CURL / 2 <= L:
+        key(t, part, turn=amp)
+        key(t + CURL / 2, part, turn=-0.4 * amp)
+        t += CURL
 # One leaf in front stirs twice, one behind slides a little.
 for t0 in (5.0, 18.5):
     key(t0, None, who="top2", turn=0)

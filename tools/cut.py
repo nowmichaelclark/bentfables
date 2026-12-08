@@ -11,7 +11,8 @@ The steps, for a figure folder assets/<figure>/:
 2. Claude  writes cut.json: the source picture, and each part as a polygon
            in picture pixels, with its parent and its pin. A part with
            "shape" instead of "polygon" is a plain paper shape (an open
-           mouth): a polygon in picture pixels and a "grey".
+           mouth): a polygon in picture pixels and a "grey". An optional
+           "trim" list holds polygons that are cut away from the figure.
 3. parts   Cuts each part at full size with a crisp paper edge and a pad at
            the joints, makes it black and white, and writes parts/*.png and
            <figure>.rig.json (plan/format.md).
@@ -182,6 +183,12 @@ def cmd_parts(args):
     img = load_source(cut, figure_dir)
     mask = Image.open(figure_dir / "mask.png").convert("L")
     assert mask.size == img.size, "mask.png does not fit the picture: run mask"
+    # "trim": polygons in picture pixels that are cut away from the figure,
+    # as with scissors (for example to round a sharp lip). No new pixels.
+    if cut.get("trim"):
+        d = ImageDraw.Draw(mask)
+        for pts in cut["trim"]:
+            d.polygon([tuple(p) for p in pts], fill=0)
     opt = cut.get("options", {})
     pad_frac = opt.get("pad", 0.01)          # pad at each joint, part length
     smooth = opt.get("smooth", 2.0)          # px of blur before threshold

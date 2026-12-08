@@ -38,6 +38,13 @@ does the first four. B-009 to B-012 hold the rest.
 - He did not name a frame rate yet. Ask him again with the new video.
 - "This is a good base to start from."
 
+**Tune 1, 2026-12-08.** Mikey chose 30 drawn fps (D11). The new master is
+`skunk-30fps-master-v2.mp4` (the first ones stay for comparison).
+The lip and the chin are round (a `trim` in `cut.json`). The mouth opens
+with the jaw. The leaf pile is denser, and a tail of four parts curls. The taste
+questions are in `plan/assumed.md`. Mikey watches again and says how it
+feels.
+
 ## B-010 The skunk in the Georgia woods
 
 Put the Georgia background and leaves (`lookbook/georgia-fall-woods.md`,

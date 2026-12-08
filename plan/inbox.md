@@ -14,3 +14,4 @@ Ideas for later, one line each.
 - A lying skunk: cut a resting photo if one with a safe licence appears, or redraw the Prang skunk's legs folded by hand from its own pixels (no AI), so that the paws can move.
 - A `backdrop` step in the Rust tools (D10, with B-012) that makes `assets/bg-<place>/parts/bg.png` from `backdrop.json`. B-009 used a short inline Pillow script.
 - A sourwood leaf for the Georgia lookbook: the Commons photos found in B-009 are CC BY-SA (ask Mikey), and Pexels had none.
+- Make 30 drawn fps the default of `drawn_fps` in `plan/format.md` and `src/` if Mikey wants it for every video (D11 names only the skunk video).

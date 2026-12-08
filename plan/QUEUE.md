@@ -21,7 +21,7 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 | # | Row | Status |
 |---|---|---|
-| B-007 | Watch the skunk video and say how it feels (notes of 2026-12-08 in `rows.md`) | **tune ready** |
+| B-007 | Watch the tuned skunk video (v2, 30 fps) and say how it feels | **ready** |
 
 ## Build
 
