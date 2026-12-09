@@ -2,12 +2,6 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-021 Cut out a puppet in the app, part 2
-
-In the app: draw the parts on the cut figure, place the pin of each
-joint, and let Claude set first limits (D16). The app writes `cut.json`
-and runs `bent cut parts`.
-
 ## B-022 Mikey: try Cut out in the app
 
 Mikey opens the app (`bent`, or "Bent Fables" in the menu) and picks
@@ -17,6 +11,15 @@ the figure. He fixes the edge with the brush (left button adds, right
 button takes away, the wheel zooms), and looks at "Cut-out on dark". He
 says how the brush and the views feel. A `/tune` or `/build` session
 changes them.
+
+## B-023 Mikey: try the parts step in the app
+
+Mikey opens a figure (Cut out > Fix the edge of a figure, then "2. The
+parts"). He draws the outline of each part that moves (O), places each
+pin (P), and presses Cut the parts. Then he presses Add the puppet to the
+scene, and moves the joints in Puppet mode. He says how drawing the
+parts feels, and if Claude's first limits stop at the right places
+(`plan/assumed.md`, B-021). A `/tune` or `/build` session changes them.
 
 ## B-002 The music
 

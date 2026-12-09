@@ -5,12 +5,18 @@
 //! to the figure, the right button takes away. Save writes the strokes to
 //! `brush.json` and runs `bent cut preview`. The second view shows the
 //! cut-out on a dark ground with the fringe step of `bent cut parts`
-//! (B-015), so a white rim shows before the parts are cut (B-021).
+//! (B-015), so a white rim shows before the parts are cut.
+//!
+//! The second step, The parts (B-021, `parts.rs`): Mikey draws the outline
+//! of each part and places the pin of its joint. Cut the parts writes the
+//! `parts` of `cut.json` and runs `bent cut parts`, then `bent cut limits`:
+//! Claude's first limits (D16). Mikey changes them later in Puppet mode.
 //!
 //! The view works on a small copy of the photo (at most `VIEW_MAX` px on
 //! the long side). The strokes are kept in picture pixels.
 
-use crate::backdrop::{LICENCES, Source, good_name};
+use super::parts::Parts;
+use crate::backdrop::{LICENCES, Source, good_name, write_json};
 use crate::cut::brush::{self, Stroke};
 use crate::cut::fringe::{self, Fringe};
 use crate::cut::pil::{self, Filter, Img};
@@ -32,6 +38,16 @@ const ZOOM_MAX: f32 = 8.0;
 pub enum Done {
     Stay,
     Close,
+    /// Close, and add the rig to the open scene.
+    AddPuppet(PathBuf),
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Step {
+    /// The edge: the mask and the brush (B-020).
+    Edge,
+    /// The parts and the pins (B-021).
+    Parts,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -47,6 +63,8 @@ enum Kind {
     New,
     Mask,
     Preview,
+    Parts,
+    Limits,
 }
 
 struct Job {
@@ -94,6 +112,9 @@ pub struct Editor {
     error: Option<String>,
     /// A Close with unsaved strokes asks once.
     asked_close: bool,
+    step: Step,
+    /// The parts of cut.json, once the figure folder is made.
+    parts: Option<Parts>,
 }
 
 impl Editor {
@@ -138,6 +159,8 @@ impl Editor {
             line: None,
             error: None,
             asked_close: false,
+            step: Step::Edge,
+            parts: None,
         }
     }
 
@@ -189,6 +212,8 @@ impl Editor {
             .map_or(String::new(), |n| n.to_string_lossy().into_owned());
         ed.strokes = brush::read(dir)?;
         ed.saved = ed.strokes.len();
+        ed.parts = Some(Parts::from_cut(&cut));
+        ed.read_limits(root);
         if dir.join("mask.png").exists() {
             ed.load_mask(root)?;
         } else {
@@ -227,12 +252,89 @@ impl Editor {
     }
 
     /// True if the strokes changed after the last save.
-    pub fn unsaved(&self) -> bool {
+    fn strokes_unsaved(&self) -> bool {
         self.dirty || self.strokes.len() != self.saved
     }
 
+    /// True if the strokes or the parts changed after the last save.
+    pub fn unsaved(&self) -> bool {
+        self.strokes_unsaved() || self.parts.as_ref().is_some_and(Parts::unsaved)
+    }
+
     pub fn busy(&self) -> bool {
-        self.job.is_some() || self.current.is_some() || self.pan.is_some()
+        self.job.is_some()
+            || self.current.is_some()
+            || self.pan.is_some()
+            || self.parts.as_ref().is_some_and(Parts::busy)
+    }
+
+    /// The rig file of the figure, if `bent cut parts` wrote it.
+    fn rig(&self, root: &Path) -> Option<PathBuf> {
+        let dir = self.dir(root)?;
+        let figure = read_json(&dir.join("cut.json")).ok()?["figure"]
+            .as_str()?
+            .to_string();
+        Some(dir.join(format!("{figure}.rig.json"))).filter(|p| p.exists())
+    }
+
+    /// The limits in the rig, to show them next to the parts.
+    fn read_limits(&mut self, root: &Path) {
+        let rig = self.rig(root).and_then(|r| read_json(&r).ok());
+        let Some(parts) = &mut self.parts else { return };
+        parts.limits = rig
+            .as_ref()
+            .and_then(|r| r["parts"].as_array())
+            .into_iter()
+            .flatten()
+            .filter_map(|p| {
+                let l = p["limit"].as_array()?;
+                let n = |v: &serde_json::Value| v.as_f64().map_or("?".into(), |f| format!("{f}"));
+                let open = if p["limit_unlocked"] == true {
+                    ", unlocked"
+                } else {
+                    ""
+                };
+                Some((
+                    p["name"].as_str()?.to_string(),
+                    format!("{} to {}{open}", n(&l[0]), n(&l[1])),
+                ))
+            })
+            .collect();
+    }
+
+    /// Writes the parts into cut.json. The other fields stay.
+    fn write_parts(&mut self, root: &Path) -> Result<(), String> {
+        let dir = self.dir(root).ok_or("no figure folder")?;
+        let Some(parts) = &mut self.parts else {
+            return Ok(());
+        };
+        let path = dir.join("cut.json");
+        let mut cut = read_json(&path)?;
+        cut["parts"] = parts.to_json();
+        write_json(&path, &cut)?;
+        parts.mark_saved();
+        Ok(())
+    }
+
+    /// Cut the parts: save the strokes and the parts, then run
+    /// `bent cut parts` and `bent cut limits`.
+    fn cut_parts(&mut self, root: &Path) {
+        let Some(dir) = self.dir(root) else { return };
+        self.error = None;
+        if self.strokes_unsaved() {
+            if let Err(e) = brush::write(&dir, &self.strokes) {
+                self.error = Some(format!("not saved: {e}"));
+                return;
+            }
+            self.saved = self.strokes.len();
+            self.dirty = false;
+        }
+        if let Err(e) = self.write_parts(root) {
+            self.error = Some(format!("not saved: {e}"));
+            return;
+        }
+        let rel = self.rel.clone().unwrap_or_default();
+        self.run(root, Kind::Parts, vec!["parts".into(), rel]);
     }
 
     // ------------------------------------------------------------ jobs
@@ -256,6 +358,8 @@ impl Editor {
                         Kind::New => "making the figure folder ...",
                         Kind::Mask => "finding the figure (about 10 s) ...",
                         Kind::Preview => "writing preview.png ...",
+                        Kind::Parts => "cutting the parts (about 10 s) ...",
+                        Kind::Limits => "setting the first limits ...",
                     }
                     .into(),
                 );
@@ -296,6 +400,18 @@ impl Editor {
     pub fn save(&mut self, root: &Path) {
         let Some(dir) = self.dir(root) else { return };
         self.error = None;
+        if self.parts.as_ref().is_some_and(Parts::unsaved) {
+            match self.write_parts(root) {
+                Ok(()) => self.line = Some("saved the parts in cut.json".into()),
+                Err(e) => {
+                    self.error = Some(format!("not saved: {e}"));
+                    return;
+                }
+            }
+        }
+        if !self.strokes_unsaved() {
+            return;
+        }
         match brush::write(&dir, &self.strokes) {
             Ok(()) => {
                 self.saved = self.strokes.len();
@@ -353,6 +469,11 @@ impl Editor {
                         }
                         Err(e) => self.error = Some(e),
                     }
+                    match read_json(&dir.join("cut.json")) {
+                        Ok(cut) => self.parts = Some(Parts::from_cut(&cut)),
+                        Err(e) => self.error = Some(e),
+                    }
+                    self.read_limits(root);
                 }
                 self.find(root);
             }
@@ -372,6 +493,19 @@ impl Editor {
                     self.rel.as_deref().unwrap_or("")
                 ))
             }
+            Kind::Parts => {
+                let rel = self.rel.clone().unwrap_or_default();
+                self.run(root, Kind::Limits, vec!["limits".into(), rel]);
+            }
+            Kind::Limits => {
+                self.read_limits(root);
+                let n = self.parts.as_ref().map_or(0, |p| p.list.len());
+                self.line = Some(format!(
+                    "Cut {n} parts into {}/. Each joint has a limit: Claude's first \
+                     guess (D16). Change it in Puppet mode: drag a yellow line.",
+                    self.rel.as_deref().unwrap_or("")
+                ));
+            }
         }
     }
 
@@ -385,7 +519,23 @@ impl Editor {
         if self.rel.is_none() {
             self.source_form(ui, root);
         } else {
-            self.brush_form(ui, root);
+            ui.horizontal(|ui| {
+                let mut step = self.step;
+                ui.selectable_value(&mut step, Step::Edge, "1. The edge");
+                ui.selectable_value(&mut step, Step::Parts, "2. The parts");
+                if step != self.step && self.current.is_none() {
+                    self.step = step;
+                }
+            });
+            ui.separator();
+            match self.step {
+                Step::Edge => self.brush_form(ui, root),
+                Step::Parts => {
+                    if let Some(rig) = self.parts_form(ui, root) {
+                        done = Done::AddPuppet(rig);
+                    }
+                }
+            }
         }
         ui.separator();
         ui.horizontal(|ui| {
@@ -401,7 +551,7 @@ impl Editor {
         if self.asked_close && self.unsaved() {
             ui.colored_label(
                 egui::Color32::from_rgb(230, 120, 40),
-                "The strokes are not saved. Save, or press Close again to drop them.",
+                "Not saved. Save, or press Close again to drop the changes.",
             );
         }
         if let Some(l) = &self.line {
@@ -537,7 +687,46 @@ impl Editor {
         {
             self.find(root);
         }
-        ui.small("Next (B-021): draw the parts and place the pins.");
+        ui.small("Next: 2. The parts.");
+    }
+
+    /// The side panel of the parts step. Returns the rig to add to the
+    /// scene, if Mikey asks for that.
+    fn parts_form(&mut self, ui: &mut egui::Ui, root: &Path) -> Option<PathBuf> {
+        let idle = self.job.is_none();
+        let Some(parts) = &mut self.parts else {
+            ui.label("No cut.json.");
+            return None;
+        };
+        parts.form(ui, idle);
+        let ok = parts.problems().is_empty();
+        let unsaved = parts.unsaved();
+        ui.separator();
+        ui.horizontal(|ui| {
+            if ui
+                .add_enabled(idle && unsaved, egui::Button::new("Save"))
+                .on_hover_text("write the parts into cut.json")
+                .clicked()
+            {
+                self.save(root);
+            }
+            let cut = egui::Button::new("Cut the parts");
+            if ui
+                .add_enabled(idle && ok && self.model.is_some(), cut)
+                .on_hover_text(
+                    "save, run bent cut parts, and let Claude's rules set the first limits",
+                )
+                .clicked()
+            {
+                self.cut_parts(root);
+            }
+        });
+        let rig = self.rig(root)?;
+        let add = egui::Button::new("Add the puppet to the scene");
+        if ui.add_enabled(idle, add).clicked() {
+            return Some(rig);
+        }
+        None
     }
 
     fn undo(&mut self) {
@@ -683,7 +872,11 @@ impl Editor {
                     self.centre = egui::pos2(sw / 2.0, sh / 2.0);
                 }
             });
-            if ui.input(|i| i.key_pressed(egui::Key::Z)) && self.current.is_none() {
+            if self.step == Step::Parts {
+                if let Some(parts) = &mut self.parts {
+                    parts.keys(ui);
+                }
+            } else if ui.input(|i| i.key_pressed(egui::Key::Z)) && self.current.is_none() {
                 self.undo();
             }
         }
@@ -707,13 +900,30 @@ impl Editor {
         self.centre.x = self.centre.x.clamp(0.0, sw);
         self.centre.y = self.centre.y.clamp(0.0, sh);
 
-        // The brush paints only on a mask, and not while a job runs.
-        let can = self.mask.is_some() && self.job.is_none();
         let k = self.k;
         let to_picture = |s: egui::Pos2| {
             let q = to_small(s);
             ((q.x as f64 / k).round(), (q.y as f64 / k).round())
         };
+        if self.step == Step::Parts {
+            let pic_to_screen =
+                |q: (f64, f64)| to_screen(egui::pos2((q.0 * k) as f32, (q.1 * k) as f32));
+            let idle = self.job.is_none();
+            if let Some(parts) = &mut self.parts {
+                if !middle {
+                    parts.mouse(ui, on, idle, &pic_to_screen, &to_picture);
+                }
+                parts.paint(&p, &pic_to_screen);
+            }
+            if self.pan.is_some() {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+            } else if response.hovered() {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::Crosshair);
+            }
+            return;
+        }
+        // The brush paints only on a mask, and not while a job runs.
+        let can = self.mask.is_some() && self.job.is_none();
         if can && on && (primary || secondary) && !middle && self.current.is_none() {
             let start = ui.input(|i| i.pointer.press_origin()).or(mouse);
             if let Some(s) = start {
@@ -834,6 +1044,87 @@ mod tests {
         assert_eq!(alpha.data[31 * w + 41], 0, "the corner the brush took away");
         let img = ed.image();
         assert_eq!(img.resolution(), [w, h]);
+    }
+
+    #[test]
+    fn the_parts_step_writes_cut_json_and_the_cut_sets_first_limits() {
+        use super::super::parts::Outline;
+        // A made-up figure: a dark body with a leg below it.
+        let root = std::env::temp_dir().join(format!("bent-parts-{}", std::process::id()));
+        let dir = root.join("assets/fox");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::create_dir_all(root.join("plan")).unwrap();
+        std::fs::write(
+            root.join("plan/limits-log.md"),
+            "# Log\n\n## Claude's first limits\n\n## Mikey's changes\n\n| a |\n",
+        )
+        .unwrap();
+        let (w, h) = (300, 240);
+        let mut rgb = Img::filled(w, h, 3, 235);
+        let mut mask = Img::new(w, h, 1);
+        for y in 0..h {
+            for x in 0..w {
+                let body = (60..240).contains(&x) && (60..140).contains(&y);
+                let leg = (80..110).contains(&x) && (140..210).contains(&y);
+                if body || leg {
+                    rgb.data[(y * w + x) * 3..(y * w + x) * 3 + 3].copy_from_slice(&[40, 30, 20]);
+                    mask.data[y * w + x] = 255;
+                }
+            }
+        }
+        crate::cut::write_png(&dir.join("photo.png"), &rgb).unwrap();
+        crate::cut::write_png(&dir.join("mask.png"), &mask).unwrap();
+        std::fs::write(
+            dir.join("cut.json"),
+            r#"{"figure": "fox", "source": {"path": "photo.png"}, "options": {}, "parts": []}"#,
+        )
+        .unwrap();
+
+        let mut ed = Editor::open(&root, &dir).unwrap();
+        let parts = ed.parts.as_mut().unwrap();
+        assert_eq!(parts.list[0].outline, Outline::Rest, "the body is the rest");
+        parts.list.push(super::super::parts::Part {
+            name: "front_leg".into(),
+            parent: Some("body".into()),
+            pin: Some((95.0, 140.0)),
+            outline: Outline::Points(vec![
+                (70.0, 135.0),
+                (120.0, 135.0),
+                (120.0, 220.0),
+                (70.0, 220.0),
+            ]),
+            z: 1.0,
+            kept: serde_json::Map::new(),
+        });
+        assert!(ed.unsaved());
+        ed.write_parts(&root).unwrap();
+        assert!(!ed.unsaved());
+        let cut = read_json(&dir.join("cut.json")).unwrap();
+        assert_eq!(cut["parts"][1]["pin"], serde_json::json!([95, 140]));
+        assert_eq!(cut["source"]["path"], "photo.png", "the other fields stay");
+
+        let d = dir.display().to_string();
+        crate::cut::main(vec!["parts".into(), d.clone()]).unwrap();
+        crate::cut::main(vec!["limits".into(), d.clone()]).unwrap();
+        ed.read_limits(&root);
+        let rig = read_json(&dir.join("fox.rig.json")).unwrap();
+        assert_eq!(rig["parts"][1]["name"], "front_leg");
+        assert_eq!(rig["parts"][1]["limit"], serde_json::json!([-25, 25]));
+        assert!(rig["parts"][0].get("limit").is_none());
+        let shown = &ed.parts.as_ref().unwrap().limits;
+        assert_eq!(
+            shown,
+            &vec![("front_leg".to_string(), "-25 to 25".to_string())]
+        );
+        let log = std::fs::read_to_string(root.join("plan/limits-log.md")).unwrap();
+        assert!(log.contains("| front_leg | -25 to 25 |"), "{log}");
+        // A second run keeps the limit, and the log does not grow.
+        crate::cut::main(vec!["limits".into(), d]).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(root.join("plan/limits-log.md")).unwrap(),
+            log
+        );
+        std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

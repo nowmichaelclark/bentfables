@@ -26,7 +26,9 @@
 //! 3. `parts`  Cuts each part at full size with a crisp paper edge and a pad
 //!    at the joints, makes it black and white, and writes parts/*.png and
 //!    `<figure>.rig.json`.
-//! 4. `sheet`  Writes sheet.png: the parts put back together, with the pins
+//! 4. `limits` (B-021, D16) Claude's first limits: a limit for each joint
+//!    that has none, from its name (`limits.rs`).
+//! 5. `sheet`  Writes sheet.png: the parts put back together, with the pins
 //!    marked, to check the cut.
 //!
 //! The pixel steps copy Pillow's maths (`pil.rs`), so `bent cut` and
@@ -35,6 +37,7 @@
 pub(crate) mod brush;
 mod font;
 pub(crate) mod fringe;
+pub(crate) mod limits;
 pub(crate) mod pil;
 
 use pil::{Filter, Img, Window};
@@ -48,6 +51,7 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
        bent cut mask <figure> [--grid PX] [--size 512|1024]
        bent cut preview <figure> [--grid PX]
        bent cut parts <figure>
+       bent cut limits <figure>
        bent cut sheet <figure>
 
   new     make the figure folder from a picture: cut.json (the source,
@@ -56,6 +60,8 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
   mask    find the figure: write mask.png and preview.png
   preview write preview.png again, with the strokes of brush.json
   parts   cut the parts of cut.json: write parts/*.png and <figure>.rig.json
+  limits  Claude's first limits (D16): a limit for each joint that has
+          none, from its name, in the rig and in plan/limits-log.md
   sheet   write sheet.png to check the cut
   <figure> is the figure folder, for example assets/skunk
   --grid PX   the grid step of preview.png in picture pixels (default 250)
@@ -111,7 +117,9 @@ fn home() -> PathBuf {
 /// Runs `bent cut ...` with the arguments after `cut`.
 pub fn main(args: Vec<String>) -> Result<(), String> {
     let mut it = args.into_iter();
-    let cmd = it.next().ok_or("give new, mask, preview, parts or sheet")?;
+    let cmd = it
+        .next()
+        .ok_or("give new, mask, preview, parts, limits or sheet")?;
     let (mut figure, mut grid, mut size) = (None, 250usize, 512usize);
     let mut picture = None;
     let mut source = crate::backdrop::Source::default();
@@ -151,6 +159,7 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         "mask" => cmd_mask(&figure, grid, size),
         "preview" => cmd_preview(&figure, grid),
         "parts" => cmd_parts(&figure),
+        "limits" => limits::cmd_limits(&figure),
         "sheet" => cmd_sheet(&figure),
         "-h" | "--help" => Err(String::new()),
         c => Err(format!("unknown cut step {c}")),

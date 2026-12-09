@@ -6,6 +6,10 @@ set the limits of a new puppet. Mikey's changes show his taste.
 
 ## Claude's first limits
 
+For a new puppet, `bent cut limits` (B-021, the app's Cut the parts)
+sets the first limits by these rules and adds a table here. Change the
+rules in `src/cut/limits.rs` when Mikey's changes show a pattern.
+
 The skunk (`assets/skunk/skunk.rig.json`), 2026-12-08. A positive turn
 goes clockwise on the screen. The skunk faces left.
 

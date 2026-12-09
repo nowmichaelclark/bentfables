@@ -401,7 +401,7 @@ pub fn civil(days: i64) -> (i64, u32, u32) {
 }
 
 /// Today's date (UTC), as 2026-12-08.
-fn today() -> String {
+pub(crate) fn today() -> String {
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(0, |d| d.as_secs());

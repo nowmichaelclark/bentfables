@@ -206,6 +206,35 @@ Cut out > Fix the edge of a figure opens a figure that has a cut.json.
   brush takes away counts as background, so the step finds the paper
   colour there too.
 
+## Cut out a puppet in the app, part 2: the parts (B-021)
+
+The cut-out editor has two steps: "1. The edge" (B-020) and "2. The
+parts". The parts step edits the `parts` list of `cut.json`
+(`src/app/parts.rs`).
+
+- **A new figure** starts with one part, `body`, that is "the rest of
+  the figure". So Mikey draws only the parts that move.
+- **The outline tool (O).** The left button adds a point or drags a
+  point. A press on a line puts a new point in that line. The right
+  button deletes a point. Each part has its own colour.
+- **The pin tool (P).** The left button puts the pin of the joint.
+- **The panel** lists the parts front to back, with each limit. It sets
+  the name, the parent and "the rest of the figure", and moves a part
+  to the front or the back (it changes `z` with the next part). Tab
+  picks the next part, Z undoes. A rename changes the children's
+  parent too.
+- **Cut the parts** saves the strokes and `cut.json`, then runs
+  `bent cut parts` and `bent cut limits`. It waits until the list has
+  no problem (a name, a parent, a pin, 3 points).
+- **The first limits (D16)** come from `bent cut limits`: rules from
+  Claude's skunk limits, by the joint's name (`src/cut/limits.rs`). A
+  limit that is there stays, so Mikey's changes stay. On the skunk
+  with no limits, the rules gave all ten limits back as they were.
+- **Add the puppet to the scene** closes the editor and adds the rig to
+  the open scene, as Cast > Add a puppet does.
+- The app does not edit a paper `shape` or `trim`: they stay as they
+  are in `cut.json`.
+
 ## Cut-outs: the fringe step (B-015)
 
 The lesson of the skunk's hair, for every cut-out:

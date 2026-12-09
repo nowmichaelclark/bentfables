@@ -7,12 +7,13 @@
 //! scene and reads the keys and the mouse, `scenes.rs` finds the scenes,
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
 //! picture (B-018), `cutout.rs` cuts out a new puppet from a photo
-//! (B-020). The Cast menu adds a puppet and Cast mode moves and
+//! (B-020) and `parts.rs` draws its parts and pins (B-021). The Cast menu adds a puppet and Cast mode moves and
 //! scales the puppets (B-019, `puppet::cast`). Puppet work itself is
 //! `puppet::Session`, which `bent puppet` drives too.
 
 mod backdrop;
 mod cutout;
+mod parts;
 mod scenes;
 mod video;
 mod view;
@@ -508,8 +509,17 @@ impl eframe::App for App {
             if ed.busy() {
                 ctx.request_repaint();
             }
-            if matches!(done, cutout::Done::Close) {
-                self.cutout = None;
+            match done {
+                cutout::Done::Stay => {}
+                cutout::Done::Close => self.cutout = None,
+                cutout::Done::AddPuppet(rig) => {
+                    if self.session.is_some() {
+                        self.cutout = None;
+                        self.add_puppet(&rig);
+                    } else {
+                        self.error = Some("open a scene first (Scene > Open)".into());
+                    }
+                }
             }
             self.video.poll(&ctx);
             self.ask(&ctx);

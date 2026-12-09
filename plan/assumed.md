@@ -62,3 +62,16 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
 - **The log is the learning.** No model is trained. A later session reads
   `plan/limits-log.md` before it sets limits for a new puppet. Ask Mikey:
   is that enough for now?
+
+## The parts in the app (B-021), 2026-12-09
+
+- **Claude's first limits are rules, not a live Claude.** The app cannot
+  ask Claude. `bent cut limits` uses rules by the joint's name, made from
+  Claude's skunk limits. A name with no rule gets -20 to 20. Ask Mikey:
+  is that enough, or should a Claude session look at each new puppet?
+- **The body is the rest.** A new figure starts with `body` as "the rest
+  of the figure". Ask Mikey: is it easy to draw only the moving parts?
+- **The outline is points, not a free line.** Each click adds a point.
+  Ask Mikey: are points easy, or does he want to draw a free line?
+- **The pin is one click** with the pin tool (P). Ask Mikey: should the
+  app place a first pin by itself, where the part meets its parent?

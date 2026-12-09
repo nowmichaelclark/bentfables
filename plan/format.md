@@ -87,7 +87,8 @@ part past its limit.
 Mikey locks and unlocks a limit in the app (D16, B-017). An unlocked
 limit has `"limit_unlocked": true`. A locked limit has no such field.
 
-`bent cut parts` keeps the `limit` of each part when it writes the rig
+`bent cut limits` (B-021) sets the first limit of each joint that has
+none (see "A figure from a photo"). `bent cut parts` keeps the `limit` of each part when it writes the rig
 again. It does not keep `limit_unlocked` yet (`plan/inbox.md`). `plan/limits-log.md` has Claude's first limits and Mikey's changes.
 
 ## The scene file (`<scene>.scene.json`)
@@ -289,6 +290,17 @@ Each pixel whose centre is within `r` of the line goes to 255 (add) or 0
 `mask.png` in order. `bent cut parts`, `preview` and `mask` (for
 `preview.png`) use the mask with the strokes. A new `mask` run does not
 change `brush.json`. The game does not read these files.
+
+The app's parts step (B-021) writes the `parts` of `cut.json`: `name`,
+`parent`, `pin` and `polygon` (whole picture pixels, or `"rest"`), and
+`z`. It keeps the other fields of a part (`pad_px`, `shape`, a `null`).
+Then it runs `bent cut parts` and `bent cut limits`.
+
+`bent cut limits` (D16) gives each part with a parent and no `limit` a
+first limit from its name, and writes the rig with the same layout. A
+jaw gets -30 to 0 if it points left of its pin, 0 to 30 if it points
+right. It adds the new limits, each with its reason, to "Claude's first
+limits" in `plan/limits-log.md`. A second run changes nothing.
 
 ## Same input, same video
 
