@@ -2,17 +2,21 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-020 Cut out a puppet in the app, part 1
-
-In the app: load a photo, run `bent cut mask` to find the figure, and
-show the mask over the photo. Mikey fixes the edge with a brush (add and
-remove). Uses the B-015 edge fix. No AI fill (D6).
-
 ## B-021 Cut out a puppet in the app, part 2
 
 In the app: draw the parts on the cut figure, place the pin of each
 joint, and let Claude set first limits (D16). The app writes `cut.json`
 and runs `bent cut parts`.
+
+## B-022 Mikey: try Cut out in the app
+
+Mikey opens the app (`bent`, or "Bent Fables" in the menu) and picks
+Cut out > New puppet from a photo, with a photo that he has the licence
+for. Or he picks Cut out > Fix the edge of a figure > skunk. The app finds
+the figure. He fixes the edge with the brush (left button adds, right
+button takes away, the wheel zooms), and looks at "Cut-out on dark". He
+says how the brush and the views feel. A `/tune` or `/build` session
+changes them.
 
 ## B-002 The music
 

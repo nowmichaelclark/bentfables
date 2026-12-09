@@ -260,6 +260,36 @@ writes the folder:
 
 The game reads only the rigs and the PNG files.
 
+## A figure from a photo (`assets/<figure>/`)
+
+`bent cut new` (B-020, and the app's Cut out menu) starts a figure folder
+from a photo. It writes `cut.json` with the `source` (path, page, author,
+licence, `not_ai`, sha256), empty `options` and no `parts`, and a row in
+`THIRD-PARTY-NOTICES.md`. `bent cut mask` then writes `mask.png`, the
+model's mask, at the photo's size.
+
+`brush.json` holds Mikey's fixes to that mask, as brush strokes:
+
+```json
+{
+ "how": "...",
+ "strokes": [
+  {"add":true,"r":24.0,"points":[[1210.0,880.0],[1230.0,884.0]]},
+  {"add":false,"r":8.0,"points":[[2002.0,1500.0]]}
+ ]
+}
+```
+
+- `add`: true adds to the figure, false takes away.
+- `r`: the radius of the round brush, in photo pixels.
+- `points`: the centre line, in photo pixels. One point makes a dot.
+
+Each pixel whose centre is within `r` of the line goes to 255 (add) or 0
+(take away), with a one-pixel soft step at the edge. The strokes go on
+`mask.png` in order. `bent cut parts`, `preview` and `mask` (for
+`preview.png`) use the mask with the strokes. A new `mask` run does not
+change `brush.json`. The game does not read these files.
+
 ## Same input, same video
 
 The renderer uses no clock and no random state other than `seed`. The

@@ -31,7 +31,8 @@ impl Picker {
         self.job.is_some()
     }
 
-    pub fn start(&mut self) -> Result<(), String> {
+    /// Opens the dialog; `title` is its window title.
+    pub fn start(&mut self, title: &str) -> Result<(), String> {
         let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
         let filter = "*.jpg *.jpeg *.JPG *.JPEG *.png *.PNG";
         let tries: [(&str, Vec<String>); 2] = [
@@ -39,7 +40,7 @@ impl Picker {
                 "kdialog",
                 vec![
                     "--title".into(),
-                    "A picture for the background".into(),
+                    title.into(),
                     "--getopenfilename".into(),
                     home,
                     format!("{filter}|Pictures"),
@@ -49,7 +50,7 @@ impl Picker {
                 "zenity",
                 vec![
                     "--file-selection".into(),
-                    "--title=A picture for the background".into(),
+                    format!("--title={title}"),
                     format!("--file-filter=Pictures | {filter}"),
                 ],
             ),

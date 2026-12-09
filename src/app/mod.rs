@@ -6,11 +6,13 @@
 //! The app grows one file for each mode or panel: `view.rs` draws the
 //! scene and reads the keys and the mouse, `scenes.rs` finds the scenes,
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
-//! picture (B-018). The Cast menu adds a puppet and Cast mode moves and
+//! picture (B-018), `cutout.rs` cuts out a new puppet from a photo
+//! (B-020). The Cast menu adds a puppet and Cast mode moves and
 //! scales the puppets (B-019, `puppet::cast`). Puppet work itself is
 //! `puppet::Session`, which `bent puppet` drives too.
 
 mod backdrop;
+mod cutout;
 mod scenes;
 mod video;
 mod view;
@@ -54,6 +56,9 @@ struct App {
     /// The file dialog for a background picture, and the crop editor.
     picker: backdrop::Picker,
     backdrop: Option<backdrop::Editor>,
+    /// The file dialog for a photo to cut out, and the cut-out editor.
+    cut_picker: backdrop::Picker,
+    cutout: Option<cutout::Editor>,
     last: Instant,
 }
 
@@ -84,6 +89,8 @@ pub fn run(scene: Option<PathBuf>) -> Result<(), String> {
                 video: video::Video::default(),
                 picker: backdrop::Picker::default(),
                 backdrop: None,
+                cut_picker: backdrop::Picker::default(),
+                cutout: None,
                 last: Instant::now(),
             };
             if let Some(s) = scene {
@@ -115,8 +122,11 @@ impl App {
         }
     }
 
+    /// The changes that are not saved: the scene's, and 1 for the brush
+    /// strokes of the cut-out editor.
     fn unsaved(&self) -> usize {
         self.session.as_ref().map_or(0, Session::unsaved)
+            + self.cutout.as_ref().map_or(0, |c| c.unsaved() as usize)
     }
 
     fn ask_open(&mut self, path: PathBuf) {
@@ -135,6 +145,11 @@ impl App {
     }
 
     fn save(&mut self) {
+        if let Some(c) = &mut self.cutout
+            && c.unsaved()
+        {
+            c.save(&self.root);
+        }
         if let Some(s) = &mut self.session
             && let Err(e) = s.save()
         {
@@ -235,12 +250,43 @@ impl App {
                     }
                 }
             });
+            ui.menu_button("Cut out", |ui| {
+                let free = self.backdrop.is_none() && self.cutout.is_none();
+                let b = egui::Button::new("New puppet from a photo ...");
+                if ui.add_enabled(free && !self.cut_picker.busy(), b).clicked()
+                    && let Err(e) = self.cut_picker.start("A photo to cut out")
+                {
+                    self.error = Some(e);
+                }
+                ui.add_enabled_ui(free, |ui| {
+                    ui.menu_button("Fix the edge of a figure", |ui| {
+                        let list = figures(&self.root);
+                        if list.is_empty() {
+                            ui.label("no cut.json in assets/");
+                        }
+                        for dir in list {
+                            let name = dir
+                                .file_name()
+                                .map_or(String::new(), |n| n.to_string_lossy().into_owned());
+                            if ui.button(name).clicked() {
+                                match cutout::Editor::open(&self.root, &dir) {
+                                    Ok(e) => self.cutout = Some(e),
+                                    Err(e) => self.error = Some(e),
+                                }
+                            }
+                        }
+                    });
+                });
+            });
             ui.menu_button("Background", |ui| {
                 let b = egui::Button::new("New from a picture ...");
                 if ui
-                    .add_enabled(!self.picker.busy() && self.backdrop.is_none(), b)
+                    .add_enabled(
+                        !self.picker.busy() && self.backdrop.is_none() && self.cutout.is_none(),
+                        b,
+                    )
                     .clicked()
-                    && let Err(e) = self.picker.start()
+                    && let Err(e) = self.picker.start("A picture for the background")
                 {
                     self.error = Some(e);
                 }
@@ -400,6 +446,19 @@ impl App {
     }
 }
 
+/// The figure folders of `assets/` that have a cut.json, by name.
+fn figures(root: &Path) -> Vec<PathBuf> {
+    let mut v: Vec<PathBuf> = std::fs::read_dir(root.join("assets"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.join("cut.json").exists())
+        .collect();
+    v.sort();
+    v
+}
+
 fn apply_mode(s: &mut Session, mode: Mode) {
     s.set_tools(mode == Mode::Puppet);
     s.set_place(mode == Mode::Cast);
@@ -426,6 +485,35 @@ impl eframe::App for App {
                 Ok(e) => self.backdrop = Some(e),
                 Err(e) => self.error = Some(e),
             }
+        }
+        if let Some(path) = self.cut_picker.poll(&ctx) {
+            match cutout::Editor::new_from(&path) {
+                Ok(e) => self.cutout = Some(e),
+                Err(e) => self.error = Some(e),
+            }
+        }
+        // The cut-out editor takes the place of the scene while it is open.
+        if let Some(ed) = &mut self.cutout {
+            ed.poll(&ctx, &self.root);
+            let done = egui::Panel::right("cutout")
+                .resizable(true)
+                .default_size(340.0)
+                .show(ui, |ui| {
+                    egui::ScrollArea::vertical()
+                        .show(ui, |ui| ed.form(ui, &self.root))
+                        .inner
+                })
+                .inner;
+            egui::CentralPanel::default().show(ui, |ui| ed.view(ui));
+            if ed.busy() {
+                ctx.request_repaint();
+            }
+            if matches!(done, cutout::Done::Close) {
+                self.cutout = None;
+            }
+            self.video.poll(&ctx);
+            self.ask(&ctx);
+            return;
         }
         // The crop editor takes the place of the scene while it is open.
         if let Some(ed) = &mut self.backdrop {

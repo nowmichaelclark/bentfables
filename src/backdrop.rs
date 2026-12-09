@@ -98,6 +98,16 @@ impl Spec {
         a
     }
 
+    pub fn source(&self) -> Source {
+        Source {
+            licence: self.licence.clone(),
+            page: self.page.clone(),
+            author: self.author.clone(),
+            what: self.what.clone(),
+            not_ai: self.not_ai,
+        }
+    }
+
     /// Finds the first thing that is wrong, before any work starts.
     pub fn check(&self, w: usize, h: usize) -> Result<(), String> {
         if !good_name(&self.name) {
@@ -116,6 +126,27 @@ impl Spec {
                 y1 - y0
             ));
         }
+        self.source().check()?;
+        if !(0.0..=1.0).contains(&self.lift) || !(0.0..=50.0).contains(&self.soft) {
+            return Err("lift is from 0 to 1, soft from 0 to 50".into());
+        }
+        Ok(())
+    }
+}
+
+/// The source of a picture: what the licence rules check (CLAUDE.md, D5,
+/// D6). `bent backdrop` and `bent cut new` (B-020) use the same rules.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Source {
+    pub licence: String,
+    pub page: String,
+    pub author: String,
+    pub what: String,
+    pub not_ai: bool,
+}
+
+impl Source {
+    pub fn check(&self) -> Result<(), String> {
         if !LICENCES.contains(&self.licence.as_str()) {
             return Err(format!(
                 "the licence \"{}\" is not one that allows changes and commercial use \
@@ -133,10 +164,82 @@ impl Spec {
         if !self.not_ai {
             return Err("check that the picture is not AI-made (D6), then say so".into());
         }
-        if !(0.0..=1.0).contains(&self.lift) || !(0.0..=50.0).contains(&self.soft) {
-            return Err("lift is from 0 to 1, soft from 0 to 50".into());
-        }
         Ok(())
+    }
+
+    /// The source flags of a command line: `--licence`, `--page`,
+    /// `--author`, `--what` and `--not-ai`.
+    pub fn args(&self) -> Vec<String> {
+        let mut a = vec![
+            "--licence".into(),
+            self.licence.clone(),
+            "--page".into(),
+            self.page.clone(),
+            "--author".into(),
+            self.author.clone(),
+            "--what".into(),
+            self.what.clone(),
+        ];
+        if self.not_ai {
+            a.push("--not-ai".into());
+        }
+        a
+    }
+
+    /// Reads one source flag. Returns false if `flag` is not one.
+    pub fn take(
+        &mut self,
+        flag: &str,
+        it: &mut impl Iterator<Item = String>,
+    ) -> Result<bool, String> {
+        let mut val = |what: &str| it.next().ok_or(format!("{flag} needs {what}"));
+        match flag {
+            "--licence" | "--license" => self.licence = val("a licence")?,
+            "--page" => self.page = val("a web address")?,
+            "--author" => self.author = val("a name")?,
+            "--what" => self.what = val("a few words")?,
+            "--not-ai" => self.not_ai = true,
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+
+    /// The row of `THIRD-PARTY-NOTICES.md` for the folder `key`
+    /// (`assets/<name>/`). `how` says what the tool did with the picture.
+    pub fn row(&self, size: &str, how: &str, key: &str) -> String {
+        let clean = |s: &str| s.replace('|', "/").replace('\n', " ").trim().to_string();
+        let size = if size.is_empty() {
+            String::new()
+        } else {
+            format!(", {size}")
+        };
+        let source = if self.page.is_empty() {
+            "Mikey".to_string()
+        } else {
+            clean(&self.page)
+        };
+        let licence = match self.licence.as_str() {
+            "CC BY 2.0" => "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)".into(),
+            "CC BY 3.0" => "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)".into(),
+            "CC BY 4.0" => "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)".into(),
+            l => l.to_string(),
+        };
+        format!(
+            "| Picture: {} by {}{size}; {how}. Checked: not AI-made | {source} | {licence} | {key} |",
+            clean(&self.what),
+            clean(&self.author),
+        )
+    }
+
+    /// Puts the row in `root/THIRD-PARTY-NOTICES.md`, in place of a row
+    /// for the same folder.
+    pub fn note(&self, root: &Path, size: &str, how: &str, key: &str) -> Result<(), String> {
+        let path = root.join("THIRD-PARTY-NOTICES.md");
+        let text =
+            std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let row = self.row(size, how, key);
+        std::fs::write(&path, put_row(&text, &row, key))
+            .map_err(|e| format!("{}: {e}", path.display()))
     }
 }
 
@@ -330,14 +433,14 @@ fn rig(name: &str, file: &str) -> Value {
     })
 }
 
-fn write_json(path: &Path, v: &Value) -> Result<(), String> {
+pub(crate) fn write_json(path: &Path, v: &Value) -> Result<(), String> {
     let text = serde_json::to_string_pretty(v).map_err(|e| e.to_string())? + "\n";
     std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))
 }
 
 /// Copies the source to `~/.cache/bentfables/sources/` if no file there has
 /// the same bytes, and returns its path with `~/`.
-fn keep_source(picture: &Path, bytes: &[u8], sum: &str) -> Result<String, String> {
+pub(crate) fn keep_source(picture: &Path, bytes: &[u8], sum: &str) -> Result<String, String> {
     let dir = home().join(".cache/bentfables/sources");
     std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     let file = picture
@@ -357,41 +460,15 @@ fn keep_source(picture: &Path, bytes: &[u8], sum: &str) -> Result<String, String
     Ok(format!("~/{}", rel.display()))
 }
 
+/// The `how` of a background's notice row.
+const HOW: &str = "`bent backdrop` (B-018) cropped it to 4:3, made it grey, and made a \
+                   lighter, softer copy (`bg-quiet.png`)";
+
 /// The row of the background in `THIRD-PARTY-NOTICES.md`. A row for the
 /// same folder is replaced, so a second run does not add a second row.
 fn note(root: &Path, spec: &Spec, name: &str, size: &str) -> Result<(), String> {
-    let path = root.join("THIRD-PARTY-NOTICES.md");
-    let text = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let row = notice_row(spec, name, size);
-    std::fs::write(&path, put_row(&text, &row, &format!("`assets/{name}/`")))
-        .map_err(|e| format!("{}: {e}", path.display()))
-}
-
-pub fn notice_row(spec: &Spec, name: &str, size: &str) -> String {
-    let clean = |s: &str| s.replace('|', "/").replace('\n', " ").trim().to_string();
-    let size = if size.is_empty() {
-        String::new()
-    } else {
-        format!(", {size}")
-    };
-    let source = if spec.page.is_empty() {
-        "Mikey".to_string()
-    } else {
-        clean(&spec.page)
-    };
-    let licence = match spec.licence.as_str() {
-        "CC BY 2.0" => "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)".into(),
-        "CC BY 3.0" => "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)".into(),
-        "CC BY 4.0" => "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)".into(),
-        l => l.to_string(),
-    };
-    format!(
-        "| Picture: {} by {}{size}; `bent backdrop` (B-018) cropped it to 4:3, made it grey, \
-         and made a lighter, softer copy (`bg-quiet.png`). Checked: not AI-made | {source} | \
-         {licence} | `assets/{name}/` |",
-        clean(&spec.what),
-        clean(&spec.author),
-    )
+    spec.source()
+        .note(root, size, HOW, &format!("`assets/{name}/`"))
 }
 
 /// Puts `row` in the first table of `text`: in place of the row that ends
@@ -477,6 +554,24 @@ mod tests {
         assert_eq!(b, [222, 0, 3778, 2667]);
         let b = largest_box(3000, 4000);
         assert_eq!(b, [0, 875, 3000, 3125]);
+    }
+
+    #[test]
+    fn the_row_reads_as_before_b020() {
+        let s = Source {
+            licence: "CC BY 2.0".into(),
+            page: "https://example.org/p".into(),
+            author: "A | B".into(),
+            what: "a tree".into(),
+            not_ai: true,
+        };
+        assert_eq!(
+            s.row("10 x 20 px", HOW, "`assets/bg-t/`"),
+            "| Picture: a tree by A / B, 10 x 20 px; `bent backdrop` (B-018) cropped it to 4:3, \
+             made it grey, and made a lighter, softer copy (`bg-quiet.png`). Checked: not \
+             AI-made | https://example.org/p | CC BY 2.0 \
+             (https://creativecommons.org/licenses/by/2.0/) | `assets/bg-t/` |"
+        );
     }
 
     #[test]

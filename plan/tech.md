@@ -183,6 +183,29 @@ What the renderer makes from them:
   of 30° to 40° showed hard edges and gaps (B-006, seen on a draft frame).
   Hide a joint behind a prop when a part must turn far.
 
+## Cut out a puppet in the app (B-020)
+
+Cut out > New puppet from a photo. Mikey picks a photo and fills in its
+source and licence, with the same checks as a background. The app runs
+`bent cut new` and `bent cut mask`, the commands that Claude runs.
+Cut out > Fix the edge of a figure opens a figure that has a cut.json.
+
+- **The view** shows a small copy of the photo (2048 px on the long
+  side at most), with the background in red. The second view shows the
+  cut-out on a dark ground, with the smoothed edge and the fringe step
+  at the view's scale. So a white rim shows before the parts are cut.
+- **The brush.** The left button adds, the right button takes away, the
+  wheel zooms, the middle button moves the view, `[` and `]` size the
+  brush, Z undoes a stroke. Save writes `brush.json` and runs
+  `bent cut preview`.
+- **Strokes, not pixels.** The strokes are kept apart from `mask.png`
+  (`plan/format.md`). So a new model run keeps them, Claude can read
+  them, and the same files make the same parts. The brush only says
+  which pixels are figure (D6).
+- **The fringe step** uses the mask with the strokes. A gap that the
+  brush takes away counts as background, so the step finds the paper
+  colour there too.
+
 ## Cut-outs: the fringe step (B-015)
 
 The lesson of the skunk's hair, for every cut-out:

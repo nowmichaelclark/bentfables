@@ -2,6 +2,9 @@
 //! It replaced the Python tool `tools/cut.py` (B-012, D10) with the same
 //! steps and the same output files; Mikey agreed to delete the Python tool. For a figure folder `assets/<figure>/`:
 //!
+//! 0. `new`    (B-020) Makes the figure folder from a picture: keeps the
+//!    source in `~/.cache/bentfables/sources/`, writes cut.json with the
+//!    source and no parts, and puts the licence in THIRD-PARTY-NOTICES.md.
 //! 1. `mask`   The model (BiRefNet-lite, MIT, D1) finds the figure. Writes
 //!    mask.png (full size) and preview.png (small, with a grid in picture
 //!    pixels, for Claude to read).
@@ -15,6 +18,11 @@
 //!    `pad_px`. `fringe` (B-015, on for every figure) takes the photo's
 //!    background out of the fine hairs at the figure's edge (`fringe.rs`):
 //!    `{"band": PX, "chroma": N}` changes it, `false` turns it off.
+//!
+//!    `brush.json` (B-020, `brush.rs`) holds Mikey's brush strokes that fix
+//!    the mask (add or remove). `parts` and `preview` put them on mask.png;
+//!    a new `mask` run keeps them. `preview` writes preview.png again with
+//!    the strokes.
 //! 3. `parts`  Cuts each part at full size with a crisp paper edge and a pad
 //!    at the joints, makes it black and white, and writes parts/*.png and
 //!    `<figure>.rig.json`.
@@ -24,8 +32,9 @@
 //! The pixel steps copy Pillow's maths (`pil.rs`), so `bent cut` and
 //! the old `cut.py` gave the same parts from the same mask and picture.
 
+pub(crate) mod brush;
 mod font;
-mod fringe;
+pub(crate) mod fringe;
 pub(crate) mod pil;
 
 use pil::{Filter, Img, Window};
@@ -34,16 +43,26 @@ use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
 
 pub const USAGE: &str = "\
-usage: bent cut mask <figure> [--grid PX] [--size 512|1024]
+usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
+                   --author TEXT --what TEXT --not-ai
+       bent cut mask <figure> [--grid PX] [--size 512|1024]
+       bent cut preview <figure> [--grid PX]
        bent cut parts <figure>
        bent cut sheet <figure>
 
+  new     make the figure folder from a picture: cut.json (the source,
+          no parts yet) and a row in THIRD-PARTY-NOTICES.md. The licence
+          flags are the same as for bent backdrop.
   mask    find the figure: write mask.png and preview.png
+  preview write preview.png again, with the strokes of brush.json
   parts   cut the parts of cut.json: write parts/*.png and <figure>.rig.json
   sheet   write sheet.png to check the cut
   <figure> is the figure folder, for example assets/skunk
   --grid PX   the grid step of preview.png in picture pixels (default 250)
   --size N    the model input: 512 (light, default) or 1024 (about 3.5 GB of RAM)
+
+mask.png is the model's mask. brush.json holds the brush strokes that fix
+it (the app writes them); parts and preview put them on the mask.
 
 parts also takes the photo's background out of fine hairs and fur at the
 figure's edge (the fringe step, B-015), so no light rim shows on a dark
@@ -92,10 +111,18 @@ fn home() -> PathBuf {
 /// Runs `bent cut ...` with the arguments after `cut`.
 pub fn main(args: Vec<String>) -> Result<(), String> {
     let mut it = args.into_iter();
-    let cmd = it.next().ok_or("give mask, parts or sheet")?;
+    let cmd = it.next().ok_or("give new, mask, preview, parts or sheet")?;
     let (mut figure, mut grid, mut size) = (None, 250usize, 512usize);
+    let mut picture = None;
+    let mut source = crate::backdrop::Source::default();
     while let Some(a) = it.next() {
+        if source.take(&a, &mut it)? {
+            continue;
+        }
         match a.as_str() {
+            "--picture" => {
+                picture = Some(PathBuf::from(it.next().ok_or("--picture needs a file")?))
+            }
             "--grid" => {
                 grid = it
                     .next()
@@ -120,7 +147,9 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
     }
     let figure = figure.ok_or("give a figure folder")?;
     match cmd.as_str() {
+        "new" => cmd_new(&figure, &picture.ok_or("give --picture FILE")?, &source),
         "mask" => cmd_mask(&figure, grid, size),
+        "preview" => cmd_preview(&figure, grid),
         "parts" => cmd_parts(&figure),
         "sheet" => cmd_sheet(&figure),
         "-h" | "--help" => Err(String::new()),
@@ -130,7 +159,7 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
 
 // --------------------------------------------------------------- files
 
-fn read_json(path: &Path) -> Result<Value, String> {
+pub(crate) fn read_json(path: &Path) -> Result<Value, String> {
     let s = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     serde_json::from_str(&s).map_err(|e| format!("{}: {e}", path.display()))
 }
@@ -148,7 +177,7 @@ fn sha256_file(path: &Path) -> Result<String, String> {
 }
 
 /// The source picture of cut.json, as RGB (`Image.open(...).convert("RGB")`).
-fn load_source(cut: &Value, figure_dir: &Path) -> Result<Img, String> {
+pub(crate) fn load_source(cut: &Value, figure_dir: &Path) -> Result<Img, String> {
     let raw = cut["source"]["path"]
         .as_str()
         .ok_or("cut.json: no source.path")?;
@@ -232,7 +261,7 @@ fn read_png(bytes: &[u8]) -> Result<Img, String> {
     })
 }
 
-fn read_png_file(path: &Path) -> Result<Img, String> {
+pub(crate) fn read_png_file(path: &Path) -> Result<Img, String> {
     let bytes = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
     read_png(&bytes).map_err(|e| format!("{}: {e}", path.display()))
 }
@@ -364,14 +393,101 @@ fn cmd_mask(figure_dir: &Path, grid: usize, size: usize) -> Result<(), String> {
     let m = run_model(&model, &spec, &small, size)?;
     let m = pil::resize(&m, img.w, img.h, Filter::Bicubic);
     write_png(&figure_dir.join("mask.png"), &m)?;
-    write_preview(&img, &m, &figure_dir.join("preview.png"), grid)?;
+    let strokes = brush::read(figure_dir)?;
+    let mut fixed = m;
+    brush::apply(&mut fixed, &strokes);
+    write_preview(&img, &fixed, &figure_dir.join("preview.png"), grid)?;
     println!(
         "wrote {} ({}, {}) and preview.png",
         figure_dir.join("mask.png").display(),
         img.w,
         img.h
     );
+    if !strokes.is_empty() {
+        println!(
+            "preview.png has the {} strokes of brush.json",
+            strokes.len()
+        );
+    }
     Ok(())
+}
+
+/// The `how` of a figure's notice row.
+const HOW_CUT: &str = "`bent cut` (B-020) cut the figure out of it, cut it into parts and \
+                       made them black and white";
+
+/// `bent cut new`: the figure folder from a picture (B-020).
+fn cmd_new(
+    figure_dir: &Path,
+    picture: &Path,
+    source: &crate::backdrop::Source,
+) -> Result<(), String> {
+    let name = figure_dir
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    if !crate::backdrop::good_name(&name) {
+        return Err(format!(
+            "the figure name \"{name}\": use only a to z, 0 to 9 and '-'"
+        ));
+    }
+    source.check()?;
+    let bytes = std::fs::read(picture).map_err(|e| format!("{}: {e}", picture.display()))?;
+    let img = decode(&bytes).map_err(|e| format!("{}: {e}", picture.display()))?;
+    let sum = sha256(&bytes);
+    let path = figure_dir.join("cut.json");
+    let mut cut = if path.exists() {
+        let old = read_json(&path)?;
+        let old_sum = old["source"]["sha256"].as_str().unwrap_or("");
+        if !old_sum.is_empty() && old_sum != sum {
+            return Err(format!(
+                "{} has another picture: give the figure another name",
+                figure_dir.display()
+            ));
+        }
+        old
+    } else {
+        json!({"figure": name, "source": {}, "options": {}, "parts": []})
+    };
+    let kept = crate::backdrop::keep_source(picture, &bytes, &sum)?;
+    cut["source"] = json!({
+        "path": kept,
+        "page": source.page,
+        "author": source.author,
+        "licence": source.licence,
+        "not_ai": source.not_ai,
+        "sha256": sum,
+    });
+    std::fs::create_dir_all(figure_dir).map_err(|e| format!("{}: {e}", figure_dir.display()))?;
+    crate::backdrop::write_json(&path, &cut)?;
+    let key = format!(
+        "`{}/`",
+        figure_dir.display().to_string().trim_end_matches('/')
+    );
+    let size = format!("{} x {} px", img.w, img.h);
+    source.note(Path::new("."), &size, HOW_CUT, &key)?;
+    println!("wrote {} ({size}); next: bent cut mask", path.display());
+    Ok(())
+}
+
+/// `bent cut preview`: preview.png again, from mask.png and brush.json.
+fn cmd_preview(figure_dir: &Path, grid: usize) -> Result<(), String> {
+    let cut = read_json(&figure_dir.join("cut.json"))?;
+    let img = load_source(&cut, figure_dir)?;
+    let mask = fixed_mask(figure_dir, img.w, img.h)?;
+    write_preview(&img, &mask, &figure_dir.join("preview.png"), grid)?;
+    println!("wrote {}", figure_dir.join("preview.png").display());
+    Ok(())
+}
+
+/// mask.png with the strokes of brush.json on it.
+pub(crate) fn fixed_mask(figure_dir: &Path, w: usize, h: usize) -> Result<Img, String> {
+    let mut mask = read_png_file(&figure_dir.join("mask.png"))?;
+    if (mask.w, mask.h, mask.ch) != (w, h, 1) {
+        return Err("mask.png does not fit the picture: run mask".into());
+    }
+    brush::apply(&mut mask, &brush::read(figure_dir)?);
+    Ok(mask)
 }
 
 /// Draws a 1 px line in an RGB picture, from `(x0, y0)` to `(x1, y1)`; only
@@ -618,11 +734,10 @@ fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
     let cut = read_json(&figure_dir.join("cut.json"))?;
     let mut img = load_source(&cut, figure_dir)?;
     let (w, h) = (img.w, img.h);
-    let mut mask = read_png_file(&figure_dir.join("mask.png"))?;
-    if (mask.w, mask.h, mask.ch) != (w, h, 1) {
-        return Err("mask.png does not fit the picture: run mask".into());
-    }
-    // The model's own mask, before the trims: the fringe step finds the
+    // The brush strokes (B-020) fix the model's mask: the fringe step
+    // uses the fixed mask too, so a removed gap counts as background.
+    let mut mask = fixed_mask(figure_dir, w, h)?;
+    // The model's own mask (with the brush), before the trims: the fringe step finds the
     // paper colour in it.
     let fringe_opt = fringe::Fringe::from_json(&cut["options"]["fringe"], w.max(h));
     let model_mask = fringe_opt.is_some().then(|| mask.clone());
