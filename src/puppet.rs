@@ -87,6 +87,11 @@ impl SceneDoc {
         Ok(SceneDoc { root })
     }
 
+    /// A scene that is not in a file yet (Scene > New, B-027).
+    pub fn from_value(root: Value) -> SceneDoc {
+        SceneDoc { root }
+    }
+
     pub fn keys_json(&self) -> Vec<Value> {
         match self.root.get("keys") {
             Some(Value::Array(a)) => a.clone(),

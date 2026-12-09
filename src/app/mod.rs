@@ -4,7 +4,7 @@
 //! rig files) or a `bent` command, so Claude can do the same work.
 //!
 //! The app grows one file for each mode or panel: `view.rs` draws the
-//! scene and reads the keys and the mouse, `scenes.rs` finds the scenes,
+//! scene and reads the keys and the mouse, `scenes.rs` finds the scenes, `new_scene.rs` makes a new one (B-027),
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
 //! picture (B-018), `cutout.rs` cuts out a new puppet from a photo
 //! (B-020) and `parts.rs` draws its parts and pins (B-021). The Cast menu adds a puppet and Cast mode moves and
@@ -14,6 +14,7 @@
 mod backdrop;
 mod cutout;
 mod joint;
+mod new_scene;
 mod parts;
 mod scenes;
 mod video;
@@ -63,6 +64,8 @@ struct App {
     /// The file dialog for a photo to cut out, and the cut-out editor.
     cut_picker: backdrop::Picker,
     cutout: Option<cutout::Editor>,
+    /// The form of Scene > New (B-027).
+    new_scene: Option<new_scene::Form>,
     last: Instant,
 }
 
@@ -96,6 +99,7 @@ pub fn run(scene: Option<PathBuf>) -> Result<(), String> {
                 backdrop: None,
                 cut_picker: backdrop::Picker::default(),
                 cutout: None,
+                new_scene: None,
                 last: Instant::now(),
             };
             if let Some(s) = scene {
@@ -181,6 +185,9 @@ impl App {
         let cast = self.mode == Mode::Cast && has_scene;
         egui::MenuBar::new().ui(ui, |ui| {
             ui.menu_button("Scene", |ui| {
+                if ui.button("New ...").clicked() {
+                    self.new_scene = Some(new_scene::Form::new(&self.root));
+                }
                 ui.menu_button("Open", |ui| {
                     let list = scenes::list(&self.root);
                     if list.is_empty() {
@@ -367,7 +374,7 @@ impl App {
     fn status(&mut self, ui: &mut egui::Ui) {
         ui.horizontal_wrapped(|ui| {
             let Some(s) = &self.session else {
-                ui.label("Scene > Open to start.");
+                ui.label("Scene > New or Scene > Open to start.");
                 return;
             };
             let (t, length) = s.time();
@@ -512,6 +519,16 @@ impl eframe::App for App {
 
         egui::Panel::top("menu").show(ui, |ui| self.menu(ui));
         egui::Panel::bottom("status").show(ui, |ui| self.status(ui));
+        if let Some(form) = &mut self.new_scene {
+            match form.show(&ctx, &self.root) {
+                new_scene::Done::Stay => {}
+                new_scene::Done::Cancel => self.new_scene = None,
+                new_scene::Done::Made(path) => {
+                    self.new_scene = None;
+                    self.ask_open(path);
+                }
+            }
+        }
         if let Some(path) = self.picker.poll(&ctx) {
             match backdrop::Editor::open(&path) {
                 Ok(e) => self.backdrop = Some(e),
@@ -595,7 +612,7 @@ impl eframe::App for App {
         egui::CentralPanel::default().show(ui, |ui| {
             let Some(s) = &mut self.session else {
                 ui.centered_and_justified(|ui| {
-                    ui.heading("Scene > Open");
+                    ui.heading("Scene > New or Scene > Open");
                 });
                 return;
             };

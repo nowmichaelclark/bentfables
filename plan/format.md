@@ -93,6 +93,10 @@ again. It does not keep `limit_unlocked` yet (`plan/inbox.md`). `plan/limits-log
 
 ## The scene file (`<scene>.scene.json`)
 
+The app's Scene > New (B-027) writes a new scene in `scenes/`: the
+length Mikey gives, 30 drawn fps (D11), seed 1, the default paper, no
+keys, and in its cast only the background he picks (`z` -1), or none.
+
 ```json
 {
   "format": "bentfables-scene 1",

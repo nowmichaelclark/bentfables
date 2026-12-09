@@ -2,14 +2,14 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-027 A new scene in the app
+## B-028 Mikey: try the app with the kurd-man
 
-Mikey, 2026-12-09: "it's strange that I couldn't make a new scene." Add
-Scene > New: a name, a length, a background (from the B-018 list), and
-no puppets yet. It writes `scenes/<name>.scene.json`.
-
-Done when: Mikey makes a new scene, adds the kurd-man (Cast > Add a
-puppet), and saves it, and the checks pass.
+Mikey opens the app (the desktop menu, or `bash tools/bent-app.sh`).
+He makes a scene with Scene > New, adds the kurd-man with Cast > Add a
+puppet, and saves it. Then he puppets him in the joint view (B-024),
+with squash, stretch and move keys (B-025), and looks at the paper
+patches under the cut parts (B-026). He says how it feels. A `/tune`
+or a `/build` session turns his words into rows.
 
 ## B-002 The music
 
