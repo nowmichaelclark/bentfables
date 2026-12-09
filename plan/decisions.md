@@ -21,6 +21,8 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D15 | Bent Fables becomes an app on Mikey's computer, made in Rust, only for cut-out animation. Mikey uses it himself (cut out a puppet, pick a background from a picture, add several puppets to a scene, change joint limits), and Claude and the local tools use it too, through the same files and commands. Puppet mode is the starting point. | Mikey, 2026-12-08 |
 | D16 | Claude sets the first joint limits of a puppet, and Mikey can change them easily in the app. | Mikey, 2026-12-08 |
 | D17 | The white hair edge in the skunk v4 video (B-015) is good enough for now. Some white still shows on the fine hairs. Make it better later ("I would love for it to be even better at some point"). | Mikey, 2026-12-09 |
+| D18 | A hole under a cut part (for example an arm cut out of the chest) gets a paper patch. The app picks a first colour from the pixels around the cut, and Mikey can change it with a colour picker. A part can also keep its hole ("allowing a hole as well might make sense in some instances"). | Mikey, 2026-12-09 |
+| D19 | The app has a joint viewport: a panel beside the 4:3 stage that shows the picked joint's part up close, apart from the scene that plays. | Mikey, 2026-12-09 |
 
 ## Decided against
 

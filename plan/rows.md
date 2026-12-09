@@ -2,24 +2,66 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-022 Mikey: try Cut out in the app
+## B-024 The joint viewport, zoom and a limit dial
 
-Mikey opens the app (`bent`, or "Bent Fables" in the menu) and picks
-Cut out > New puppet from a photo, with a photo that he has the licence
-for. Or he picks Cut out > Fix the edge of a figure > skunk. The app finds
-the figure. He fixes the edge with the brush (left button adds, right
-button takes away, the wheel zooms), and looks at "Cut-out on dark". He
-says how the brush and the views feel. A `/tune` or `/build` session
-changes them.
+D19. Mikey tried the kurd-man puppet on 2026-12-09: "I feel like I need a
+viewport for each time I click on a joint so I can see it up close and
+seperate from everything else in the scene." The stage is 4:3, so the
+window has room beside it.
 
-## B-023 Mikey: try the parts step in the app
+- A panel beside the stage shows the picked part (and its children)
+  alone and large, at the current pose.
+- Zoom and pan on the stage (mouse wheel and drag, and a key to reset).
+- A limit dial at the joint: the allowed arc, the current angle, and
+  which side of the two limit lines the pose is on. Mikey: "some sort of
+  radial showing whether I am looking at the limit of motion from one
+  side of the two lines or the other."
+- Show it clearly when a pose stops at the limit.
 
-Mikey opens a figure (Cut out > Fix the edge of a figure, then "2. The
-parts"). He draws the outline of each part that moves (O), places each
-pin (P), and presses Cut the parts. Then he presses Add the puppet to the
-scene, and moves the joints in Puppet mode. He says how drawing the
-parts feels, and if Claude's first limits stop at the right places
-(`plan/assumed.md`, B-021). A `/tune` or `/build` session changes them.
+Also check Mikey's note on keys: "I set two key frames with that joint
+and it seems like it's treating them like they are on a loop so the
+second key frame behaves as the first keyframe." The key code has no
+loop (`src/anim.rs`). A likely cause: the larm limit is -25 to 25, so
+two poses past it are clamped to the same angle [unverified]. Find the
+real cause with his scene, and fix it if it is a bug.
+
+Done when: Mikey can pick a joint, see it up close, zoom the stage, and
+read the limit dial, and the checks pass.
+
+## B-025 Squash, stretch and move keys in the app
+
+Mikey, 2026-12-09: "I see I think some sort of squashing and stretching
+with the skunk? ... why can't I do that? What all is the skunk doing
+that I don't have control over yet?" Puppet mode sets only `turn` keys.
+The skunk's script (`scenes/skunk_scene.py`) also sets `scale` keys (the
+body breathes: y 1.0 to 1.02 each 4 s) and `move` keys (a leaf drifts).
+`show` keys exist in the format too.
+
+Add `scale` (squash and stretch, x and y) and `move` keys for a part and
+for a whole puppet in the app, with the same pose-key steps as `turn`.
+
+Done when: Mikey can make the skunk breathe in the app, and the checks
+pass.
+
+## B-026 A paper patch under a cut part
+
+D18. When `bent cut parts` cuts a part out of the middle of the figure
+(the kurd-man's larm over his chest), the body has a hole. Fill it with
+a flat paper patch. Pick the first colour (grey) from the pixels around
+the cut, and let Mikey change it with a colour picker in the app. A part
+can say that its hole stays open. No AI fill (D6).
+
+Done when: the kurd-man's body has no hole under the larm, Mikey can
+change the patch colour, and the checks pass.
+
+## B-027 A new scene in the app
+
+Mikey, 2026-12-09: "it's strange that I couldn't make a new scene." Add
+Scene > New: a name, a length, a background (from the B-018 list), and
+no puppets yet. It writes `scenes/<name>.scene.json`.
+
+Done when: Mikey makes a new scene, adds the kurd-man (Cast > Add a
+puppet), and saves it, and the checks pass.
 
 ## B-002 The music
 
