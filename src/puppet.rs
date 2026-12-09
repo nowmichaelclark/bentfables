@@ -3,6 +3,11 @@
 //! plain `turn` keys in the scene file (`plan/format.md`, "Puppet takes").
 //! A joint can have a limit, a range of motion (B-014, D13).
 
+mod cast;
+
+use cast::Snap;
+pub use cast::{CAST_HELP, rig_files};
+
 use crate::format::{self, Key, STAGE_W};
 use crate::grain::Grain;
 use crate::stage::Stage;
@@ -76,6 +81,25 @@ impl SceneDoc {
 
     pub fn set_keys_json(&mut self, keys: Vec<Value>) {
         self.root["keys"] = Value::Array(keys);
+    }
+
+    pub fn cast_json(&self) -> Vec<Value> {
+        match self.root.get("cast") {
+            Some(Value::Array(a)) => a.clone(),
+            _ => Vec::new(),
+        }
+    }
+
+    pub fn set_cast_json(&mut self, cast: Vec<Value>) {
+        self.root["cast"] = Value::Array(cast);
+    }
+
+    /// The cast members, read as the renderer reads them.
+    pub fn cast(&self) -> Result<Vec<format::Member>, String> {
+        self.cast_json()
+            .into_iter()
+            .map(|v| serde_json::from_value(v).map_err(|e| format!("a cast member: {e}")))
+            .collect()
     }
 
     pub fn keys(&self) -> Result<Vec<Key>, String> {
@@ -416,12 +440,15 @@ type RigLimit = (PathBuf, Option<Limit>);
 type RigChanges = (PathBuf, Vec<(String, Limit)>);
 
 /// The limits of the joints, as the rig files give them.
-fn rig_limits(scene: &Path, stage: &Stage, joints: &[Joint]) -> Result<Vec<RigLimit>, String> {
-    let sc = format::load_scene(scene)?;
+fn rig_limits(
+    scene: &Path,
+    cast: &[format::Member],
+    stage: &Stage,
+    joints: &[Joint],
+) -> Result<Vec<RigLimit>, String> {
     let mut out = Vec::new();
     for j in joints {
-        let m = sc
-            .cast
+        let m = cast
             .iter()
             .find(|m| m.name == stage.cast[j.member].name)
             .ok_or(format!("no cast member {:?}", j.who))?;
@@ -528,6 +555,12 @@ pub enum Act {
     DeleteKey,
     Lock,
     Near,
+    /// Cast work (B-019): one step to the front or to the back, a bit
+    /// bigger or smaller.
+    Front,
+    Behind,
+    Bigger,
+    Smaller,
 }
 
 /// The input of one step: the acts, and what is held down now.
@@ -591,7 +624,8 @@ pub struct Session {
     playing: bool,
     playhead: f32,
     take: Option<Take>,
-    undo: Vec<Vec<Value>>,
+    /// The keys and the cast before each change, for Z.
+    undo: Vec<Snap>,
     unsaved: usize,
     /// A pose while paused, before K sets it as a key: the turn, and the
     /// joint and the drawing that it belongs to.
@@ -607,6 +641,15 @@ pub struct Session {
     keys_version: usize,
     quit_warned: bool,
     note: String,
+    /// Cast work (B-019): on, the mouse picks, moves and scales the cast
+    /// members, and the picture lights the picked one.
+    place: bool,
+    /// The picked cast member, by name.
+    picked: Option<String>,
+    place_drag: Option<cast::Drag>,
+    /// The member that the last change scaled, so that many small steps
+    /// of one scale are one change for Z.
+    scaling: Option<String>,
     drawn: Option<Shown>,
     redraws: u32,
     rate: f32,
@@ -629,7 +672,7 @@ impl Session {
         let joints = joints(&stage);
         let layers = layers(&stage, w, h);
         let ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);
-        let saved = rig_limits(scene, &stage, &joints)?;
+        let saved = rig_limits(scene, &doc.cast()?, &stage, &joints)?;
         let limits = saved.iter().map(|(_, l)| *l).collect();
         let fps = stage.drawn_fps as f32;
         Ok(Session {
@@ -664,6 +707,10 @@ impl Session {
             keys_version: 0,
             quit_warned: false,
             note: String::new(),
+            place: false,
+            picked: None,
+            place_drag: None,
+            scaling: None,
             drawn: None,
             redraws: 0,
             rate: 0.0,
@@ -793,6 +840,9 @@ impl Session {
         if input.has(Act::Light) {
             self.light = !self.light;
         }
+        if self.place {
+            return self.step_place(input);
+        }
         if self.joints.is_empty() {
             // A scene without joints only plays.
             if input.has(Act::Quit) {
@@ -831,15 +881,7 @@ impl Session {
             }
         }
         if self.take.is_none() && input.has(Act::Undo) {
-            if let Some(keys) = self.undo.pop() {
-                self.doc.set_keys_json(keys);
-                self.stage.set_keys(&self.doc.keys()?)?;
-                self.keys_version += 1;
-                self.unsaved += 1;
-                self.note = "undone".into();
-            } else {
-                self.note = "nothing to undo".into();
-            }
+            self.undo_once()?;
         }
         if self.take.is_none() && input.has(Act::Save) {
             self.save()?;
@@ -908,7 +950,7 @@ impl Session {
             self.stage.live = None;
             if !samples.is_empty() {
                 let mut keys = self.doc.keys_json();
-                self.undo.push(keys.clone());
+                self.undo.push(self.snap());
                 apply_take(&mut keys, &j.who, &j.name, &samples);
                 self.doc.set_keys_json(keys);
                 self.stage.set_keys(&self.doc.keys()?)?;
@@ -1004,7 +1046,10 @@ impl Session {
                     false
                 };
                 if changed {
-                    self.undo.push(before);
+                    self.undo.push(Snap {
+                        keys: before,
+                        cast: self.doc.cast_json(),
+                    });
                     self.doc.set_keys_json(keys);
                     self.stage.set_keys(&self.doc.keys()?)?;
                     self.keys_version += 1;
@@ -1118,7 +1163,14 @@ impl Session {
         self.grain.apply(&mut self.pix);
         to_buffer(&self.pix, &mut self.buf);
         self.edges = None;
-        if let Some(j) = self.joints.get(self.ji).filter(|_| self.tools) {
+        if self.place {
+            self.light_member(t);
+        }
+        if let Some(j) = self
+            .joints
+            .get(self.ji)
+            .filter(|_| self.tools && !self.place)
+        {
             let (px, py) = self.stage.pin_at(j.member, j.part, t, w);
             let limit = self.limits[self.ji];
             if self.light || limit.is_some() {
@@ -1715,7 +1767,8 @@ mod tests {
         let path = repo("scenes/skunk.scene.json");
         let stage = Stage::load(&path).unwrap();
         let js = joints(&stage);
-        let lims = rig_limits(&path, &stage, &js).unwrap();
+        let cast = format::load_scene(&path).unwrap().cast;
+        let lims = rig_limits(&path, &cast, &stage, &js).unwrap();
         for (j, (_, l)) in js.iter().zip(&lims) {
             let l = l.unwrap_or_else(|| panic!("{} has no limit", j.name));
             let (lo, hi) = (l.lo, l.hi);

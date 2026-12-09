@@ -2,12 +2,6 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-019 Several puppets in a scene
-
-In the app: add a puppet (a rig) to a scene, move it, scale it, and put
-it in front of or behind another. The scene format already lists a cast;
-check `plan/format.md` and keep it simple for the game.
-
 ## B-020 Cut out a puppet in the app, part 1
 
 In the app: load a photo, run `bent cut mask` to find the figure, and

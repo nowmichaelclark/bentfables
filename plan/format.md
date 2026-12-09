@@ -134,7 +134,7 @@ The fields of a cast member:
 | `at` | no | Where the figure's space starts, in stage pixels. Default `[0, 0]`. |
 | `turn` | no | Degrees. Default 0. |
 | `scale` | no | One number or `[x, y]`. Default 1. |
-| `z` | no | A higher `z` draws on top of a lower one. Default 0. Inside a figure, the parts use the rig's `z`. |
+| `z` | no | A higher `z` draws on top of a lower one. Default 0. Same `z`: the order in the cast list. Inside a figure, the parts use the rig's `z`. |
 
 ### Keys
 
@@ -210,8 +210,32 @@ So a take is ordinary keys. The render and the game need nothing new, and
 the same file still makes the same video. A script that writes a scene
 again must keep the keys that have a `take`, or the takes are lost.
 
-A save changes only `keys` of the scene, and writes the file with one space of
-indent, as the scene scripts do.
+A save changes only `keys` and `cast` of the scene, and writes the file with
+one space of indent, as the scene scripts do.
+
+### Cast work in the app
+
+Cast mode of the app (B-019) puts several puppets in a scene. Each change
+is a change of the `cast` list. The keys do not change.
+
+- **Add a puppet** (Cast > Add a puppet) adds a member at the end of the
+  list. Its `name` is the rig's `name`, with `-2`, `-3` and on if that
+  name is in the cast. Its `rig` is relative to the scene file. Its `z` is
+  one more than the highest `z`, so it draws on top. A rig that is in the
+  cast already gets the same `scale`. Another rig gets a `scale` that fits
+  it in half the stage, at most 1. Its `at` puts it in the middle of the
+  stage.
+- **Move** (a drag) changes `at`, in whole stage pixels.
+- **Scale** (+ and -, or the mouse wheel) multiplies `scale` by 1.05 or
+  divides it by 1.05, rounded to 0.001. A `[x, y]` scale keeps its sign,
+  so a mirrored puppet stays mirrored.
+- **One step to the front or to the back** (Page Up, Page Down) changes
+  places with the next member in the draw order. The member takes the `z`
+  of that member, and goes just after it (or just before it) in the list.
+  No other member changes.
+
+A cast member has no rule for its rig: the same rig can be in the cast
+two times, as two members.
 
 ### Time and frames
 

@@ -23,3 +23,5 @@ Ideas for later, one line each.
 - `bent cut parts`: keep `limit_unlocked` with the `limit` in `keep_limits` (B-017 saves the lock; `src/cut/` was B-015's during B-017).
 - The app: put a new background into the open scene from the Background panel (B-018 only makes `assets/bg-<name>/`; B-019 adds cast members).
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
+- The app: remove a puppet from the cast, with its keys (B-019 adds, moves, scales and stacks, but Z is the only way to take one out).
+- The app: a click on an empty part of the stage picks the background in Cast mode, so a drag can move it. Maybe lock the background member.

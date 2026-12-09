@@ -6,7 +6,8 @@
 //! The app grows one file for each mode or panel: `view.rs` draws the
 //! scene and reads the keys and the mouse, `scenes.rs` finds the scenes,
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
-//! picture (B-018). Puppet work itself is
+//! picture (B-018). The Cast menu adds a puppet and Cast mode moves and
+//! scales the puppets (B-019, `puppet::cast`). Puppet work itself is
 //! `puppet::Session`, which `bent puppet` drives too.
 
 mod backdrop;
@@ -26,6 +27,8 @@ pub enum Mode {
     Play,
     /// Move the joints (`bent puppet`).
     Puppet,
+    /// Add, move and scale the cast members (B-019).
+    Cast,
 }
 
 /// An action that waits for an answer, because changes are not saved.
@@ -99,7 +102,7 @@ impl App {
         let width = self.view.picture_width();
         match Session::open(path, width) {
             Ok(mut s) => {
-                if !s.has_joints() {
+                if !s.has_joints() && self.mode == Mode::Puppet {
                     self.mode = Mode::Play;
                 }
                 apply_mode(&mut s, self.mode);
@@ -139,9 +142,22 @@ impl App {
         }
     }
 
+    /// Adds the rig at `rig` to the scene, and goes to Cast mode.
+    fn add_puppet(&mut self, rig: &Path) {
+        let Some(s) = &mut self.session else { return };
+        match s.add_member(rig) {
+            Ok(_) => {
+                self.error = None;
+                self.set_mode(Mode::Cast);
+            }
+            Err(e) => self.error = Some(format!("not added: {e}")),
+        }
+    }
+
     fn menu(&mut self, ui: &mut egui::Ui) {
         let has_scene = self.session.is_some();
         let puppet = self.mode == Mode::Puppet && has_scene;
+        let cast = self.mode == Mode::Cast && has_scene;
         egui::MenuBar::new().ui(ui, |ui| {
             ui.menu_button("Scene", |ui| {
                 ui.menu_button("Open", |ui| {
@@ -176,6 +192,49 @@ impl App {
                     ui.send_viewport_cmd(egui::ViewportCommand::Close);
                 }
             });
+            ui.menu_button("Cast", |ui| {
+                ui.add_enabled_ui(has_scene, |ui| {
+                    ui.menu_button("Add a puppet", |ui| {
+                        let groups = puppet::rig_files(&self.root);
+                        if groups.is_empty() {
+                            ui.label("no rig files in assets/ or scenes/");
+                        }
+                        let mut add = None;
+                        for (group, files) in groups {
+                            ui.menu_button(group, |ui| {
+                                for f in files {
+                                    let name = f.file_name().map_or(String::new(), |n| {
+                                        n.to_string_lossy()
+                                            .trim_end_matches(".rig.json")
+                                            .to_string()
+                                    });
+                                    if ui.button(name).clicked() {
+                                        add = Some(f);
+                                    }
+                                }
+                            });
+                        }
+                        if let Some(f) = add {
+                            self.add_puppet(&f);
+                        }
+                    });
+                });
+                ui.separator();
+                for (label, key, act) in [
+                    ("Next puppet", "Tab", Act::NextJoint),
+                    ("Last puppet", "Shift+Tab", Act::LastJoint),
+                    ("One step to the front", "Page Up", Act::Front),
+                    ("One step to the back", "Page Down", Act::Behind),
+                    ("A bit bigger", "+", Act::Bigger),
+                    ("A bit smaller", "-", Act::Smaller),
+                    ("Undo", "Z", Act::Undo),
+                ] {
+                    let b = egui::Button::new(label).shortcut_text(key);
+                    if ui.add_enabled(cast, b).clicked() {
+                        self.acts.push(act);
+                    }
+                }
+            });
             ui.menu_button("Background", |ui| {
                 let b = egui::Button::new("New from a picture ...");
                 if ui
@@ -206,6 +265,11 @@ impl App {
                 ui.add_enabled_ui(can, |ui| {
                     ui.radio_value(&mut mode, Mode::Puppet, "Puppet: move the joints");
                 });
+                ui.radio_value(
+                    &mut mode,
+                    Mode::Cast,
+                    "Cast: move, scale and stack the puppets",
+                );
                 if mode != self.mode {
                     self.set_mode(mode);
                 }
@@ -251,6 +315,10 @@ impl App {
                 ui.label(state);
             }
             ui.label(format!("{t:.2} / {length:.1} s"));
+            if self.mode == Mode::Cast {
+                ui.separator();
+                ui.label(s.picked_text());
+            }
             if self.mode == Mode::Puppet {
                 let (name, n, of) = s.joint();
                 ui.separator();
@@ -334,6 +402,7 @@ impl App {
 
 fn apply_mode(s: &mut Session, mode: Mode) {
     s.set_tools(mode == Mode::Puppet);
+    s.set_place(mode == Mode::Cast);
 }
 
 impl eframe::App for App {
@@ -409,6 +478,8 @@ impl eframe::App for App {
                 .open(&mut self.show_keys)
                 .show(&ctx, |ui| {
                     ui.monospace(puppet::HELP);
+                    ui.separator();
+                    ui.monospace(puppet::CAST_HELP);
                 });
         }
     }

@@ -1,7 +1,7 @@
 # The queue
 
 Updated: 2026-12-08 (Bent Fables becomes a cut-out animation app, D15,
-D16; B-015 to B-017 done). Write this file again each time. One line for
+D16; B-015 to B-019 done). Write this file again each time. One line for
 each row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -12,7 +12,7 @@ for cut-out animation, used by him and by Claude (D15). The hair edge
 
 ## Next session
 
-- **Next session: `/cycle start`**: B-020 (cut-out in the app; it uses the B-015 fringe step), then B-019 and B-021. A background from a picture (B-018) is in the app: Background > New from a picture. Limits by hand (B-017) are in the app: drag a yellow limit line. The app (B-016) is on `main`: `bent`, or "Bent Fables" in the desktop menu.
+- **Next session: `/cycle start`**: B-020 (cut-out in the app; it uses the B-015 fringe step), then B-021. Several puppets (B-019) are in the app: Cast > Add a puppet, and Mode > Cast to move, scale and stack them. A background from a picture (B-018) is in the app: Background > New from a picture. Limits by hand (B-017) are in the app: drag a yellow limit line. The app (B-016) is on `main`: `bent`, or "Bent Fables" in the desktop menu.
 
 ## Waits on Mikey
 
@@ -26,7 +26,6 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-019 | Several puppets in a scene: add, move, scale, front and back | Opus 5.5, medium | **ready** |
 | B-020 | Cut out a puppet in the app, part 1: load a photo, find the figure, fix the edge with a brush | Opus 5.5, medium | **ready** |
 | B-021 | Cut out a puppet in the app, part 2: cut the parts and place the joint pins | Opus 5.5, medium | waiting on B-020 |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |

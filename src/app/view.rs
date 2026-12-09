@@ -92,6 +92,7 @@ impl View {
             return input;
         }
         let puppet = mode == Mode::Puppet;
+        let cast = mode == Mode::Cast;
         ui.input(|i| {
             for e in &i.events {
                 let egui::Event::Key {
@@ -104,8 +105,21 @@ impl View {
                 else {
                     continue;
                 };
-                if let Some(act) = act_of(*key, modifiers.shift, *repeat, puppet) {
+                if let Some(act) = act_of(*key, modifiers.shift, *repeat, mode) {
                     input.acts.push(act);
+                }
+            }
+            // The mouse wheel scales the picked puppet (B-019).
+            // One step for each wheel event, so one notch is one step.
+            if cast && response.hovered() {
+                for e in &i.events {
+                    if let egui::Event::MouseWheel { delta, .. } = e {
+                        if delta.y > 0.0 {
+                            input.acts.push(Act::Bigger);
+                        } else if delta.y < 0.0 {
+                            input.acts.push(Act::Smaller);
+                        }
+                    }
                 }
             }
             if puppet {
@@ -113,6 +127,16 @@ impl View {
                 input.down = i.key_down(egui::Key::ArrowDown);
             }
         });
+        if cast {
+            input.mouse_down = response.is_pointer_button_down_on();
+            if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
+                input.mouse_x = ((p.x - rect.left()) / scale).clamp(0.0, s.w as f32 - 1.0);
+                input.mouse_y = ((p.y - rect.top()) / scale).clamp(0.0, s.h as f32 - 1.0);
+            }
+            if input.mouse_down {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+            }
+        }
         if puppet {
             input.mouse_down = response.is_pointer_button_down_on();
             if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
@@ -134,9 +158,14 @@ impl View {
 }
 
 /// The act of a key. A held key repeats only the acts that step.
-fn act_of(key: egui::Key, shift: bool, repeat: bool, puppet: bool) -> Option<Act> {
+fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> {
     use egui::Key as K;
+    let cast = mode == Mode::Cast;
     let act = match key {
+        K::PageUp if cast => Act::Front,
+        K::PageDown if cast => Act::Behind,
+        K::Plus | K::Equals if cast => Act::Bigger,
+        K::Minus if cast => Act::Smaller,
         K::Space => Act::PlayPause,
         K::Home => Act::Start,
         K::ArrowLeft => Act::Back,
@@ -154,12 +183,32 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, puppet: bool) -> Option<Act
         K::N => Act::Near,
         _ => return None,
     };
-    let steps = matches!(act, Act::Back | Act::On | Act::LastKey | Act::NextKey);
+    let steps = matches!(
+        act,
+        Act::Back | Act::On | Act::LastKey | Act::NextKey | Act::Bigger | Act::Smaller
+    );
     if repeat && !steps {
         return None;
     }
     let play = matches!(act, Act::PlayPause | Act::Start | Act::Back | Act::On);
-    (puppet || play).then_some(act)
+    let cast_act = matches!(
+        act,
+        Act::NextJoint
+            | Act::LastJoint
+            | Act::Front
+            | Act::Behind
+            | Act::Bigger
+            | Act::Smaller
+            | Act::Undo
+            | Act::Save
+            | Act::Light
+    );
+    let ok = match mode {
+        Mode::Play => play,
+        Mode::Puppet => true,
+        Mode::Cast => play || cast_act,
+    };
+    ok.then_some(act)
 }
 
 #[cfg(test)]
@@ -169,23 +218,39 @@ mod tests {
     #[test]
     fn play_mode_has_only_the_play_keys() {
         assert_eq!(
-            act_of(egui::Key::Space, false, false, false),
+            act_of(egui::Key::Space, false, false, Mode::Play),
             Some(Act::PlayPause)
         );
-        assert_eq!(act_of(egui::Key::K, false, false, false), None);
-        assert_eq!(act_of(egui::Key::K, false, false, true), Some(Act::SetKey));
+        assert_eq!(act_of(egui::Key::K, false, false, Mode::Play), None);
+        assert_eq!(
+            act_of(egui::Key::K, false, false, Mode::Puppet),
+            Some(Act::SetKey)
+        );
     }
 
     #[test]
     fn a_held_key_repeats_only_the_steps() {
         assert_eq!(
-            act_of(egui::Key::ArrowRight, false, true, true),
+            act_of(egui::Key::ArrowRight, false, true, Mode::Puppet),
             Some(Act::On)
         );
-        assert_eq!(act_of(egui::Key::Space, false, true, true), None);
+        assert_eq!(act_of(egui::Key::Space, false, true, Mode::Puppet), None);
         assert_eq!(
-            act_of(egui::Key::Tab, true, false, true),
+            act_of(egui::Key::Tab, true, false, Mode::Puppet),
             Some(Act::LastJoint)
         );
+    }
+
+    #[test]
+    fn cast_mode_has_its_own_keys() {
+        let c = Mode::Cast;
+        assert_eq!(act_of(egui::Key::PageUp, false, false, c), Some(Act::Front));
+        assert_eq!(act_of(egui::Key::Minus, false, true, c), Some(Act::Smaller));
+        assert_eq!(
+            act_of(egui::Key::Tab, false, false, c),
+            Some(Act::NextJoint)
+        );
+        assert_eq!(act_of(egui::Key::K, false, false, c), None);
+        assert_eq!(act_of(egui::Key::PageUp, false, false, Mode::Puppet), None);
     }
 }

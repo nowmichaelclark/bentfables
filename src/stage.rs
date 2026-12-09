@@ -150,17 +150,15 @@ impl Stage {
     /// `out_w` needs at time 0, so that a small window uses less RAM. One
     /// bigger level stays, for keys that scale a part up.
     pub fn keep_small_levels(&mut self, out_w: u32) {
-        let view = view_of(out_w);
         for m in &mut self.cast {
-            let (world, _) = pose_member(m, 0.0, view, None);
-            for (p, tr) in m.parts.iter_mut().zip(world) {
-                if let Look::Picture(pic) = &mut p.look {
-                    let level = pic.level_for(tr);
-                    pic.levels.drain(..level.saturating_sub(1));
-                    pic.dropped += level.saturating_sub(1);
-                }
-            }
+            m.keep_small_levels(out_w);
         }
+    }
+
+    /// Loads one cast member of the scene at `scene_path` (the app adds
+    /// a puppet with it, B-019). Its keys come from `set_keys`.
+    pub fn load_member(scene_path: &Path, m: &format::Member) -> Result<StageMember, String> {
+        load_member(m, &format::beside(scene_path, &m.rig))
     }
 
     /// Where the pin of a part is in a picture of width `out_w` at time `t`.
@@ -234,6 +232,58 @@ impl Stage {
 }
 
 impl StageMember {
+    /// The box around the member at time `t`, in stage pixels:
+    /// `[x0, y0, x1, y1]`. None if no part shows.
+    pub fn bounds(&self, t: f32) -> Option<[f32; 4]> {
+        let m = self;
+        let (world, visible) = pose_member(m, t, Transform::identity(), None);
+        let mut b: Option<[f32; 4]> = None;
+        for (i, p) in m.parts.iter().enumerate() {
+            if !visible[i] {
+                continue;
+            }
+            let r = match &p.look {
+                Look::Shape(path, _) => path.bounds(),
+                Look::Picture(pic) => {
+                    let f = (1u32 << pic.dropped) as f32;
+                    let l = &pic.levels[0];
+                    match Rect::from_xywh(0.0, 0.0, l.width() as f32 * f, l.height() as f32 * f) {
+                        Some(r) => r,
+                        None => continue,
+                    }
+                }
+            };
+            let mut pts = [
+                tiny_skia::Point::from_xy(r.left(), r.top()),
+                tiny_skia::Point::from_xy(r.right(), r.top()),
+                tiny_skia::Point::from_xy(r.left(), r.bottom()),
+                tiny_skia::Point::from_xy(r.right(), r.bottom()),
+            ];
+            world[i].map_points(&mut pts);
+            for pt in pts {
+                let v = b.get_or_insert([pt.x, pt.y, pt.x, pt.y]);
+                v[0] = v[0].min(pt.x);
+                v[1] = v[1].min(pt.y);
+                v[2] = v[2].max(pt.x);
+                v[3] = v[3].max(pt.y);
+            }
+        }
+        b
+    }
+
+    /// Drops the picture levels that are bigger than a picture of width
+    /// `out_w` needs at time 0. Call it one time for each member.
+    pub fn keep_small_levels(&mut self, out_w: u32) {
+        let (world, _) = pose_member(self, 0.0, view_of(out_w), None);
+        for (p, tr) in self.parts.iter_mut().zip(world) {
+            if let Look::Picture(pic) = &mut p.look {
+                let level = pic.level_for(tr);
+                pic.levels.drain(..level.saturating_sub(1));
+                pic.dropped += level.saturating_sub(1);
+            }
+        }
+    }
+
     /// A member with no keys and one part looks the same at each time.
     pub fn is_still(&self) -> bool {
         self.parts.len() == 1 && self.ch.is_empty() && self.parts.iter().all(|p| p.ch.is_empty())
