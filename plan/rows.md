@@ -11,6 +11,20 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
+## B-029 Move a cut-out to a bigger copy of the same picture
+
+Mikey asked for it on 2026-12-09. In the app, a cut-out can move to a
+bigger copy of its source picture. The app scales the mask, the brush
+strokes, the part outlines and the pins to the new size. Then it cuts
+the parts again, with the same patches (B-026). The limits do not
+change. First use: the kurd-man, from Mikey's 500 x 819 copy to the
+538 x 881 Commons original (`File:Kurd_Man.png`, public domain). Say
+the download size first. Update the picture's row in
+`THIRD-PARTY-NOTICES.md` and the source in `cut.json`. Done when: the
+kurd-man comes from the original, his pins sit at the same places on
+his body, and his saved keys still pose him the same way. See also the
+inbox idea to find the largest copy from the page link.
+
 ## B-002 The music
 
 Not before the first videos (D7). Link the Ballad Falls core
