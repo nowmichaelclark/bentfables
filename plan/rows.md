@@ -2,32 +2,6 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-024 The joint viewport, zoom and a limit dial
-
-D19. Mikey tried the kurd-man puppet on 2026-12-09: "I feel like I need a
-viewport for each time I click on a joint so I can see it up close and
-seperate from everything else in the scene." The stage is 4:3, so the
-window has room beside it.
-
-- A panel beside the stage shows the picked part (and its children)
-  alone and large, at the current pose.
-- Zoom and pan on the stage (mouse wheel and drag, and a key to reset).
-- A limit dial at the joint: the allowed arc, the current angle, and
-  which side of the two limit lines the pose is on. Mikey: "some sort of
-  radial showing whether I am looking at the limit of motion from one
-  side of the two lines or the other."
-- Show it clearly when a pose stops at the limit.
-
-Also check Mikey's note on keys: "I set two key frames with that joint
-and it seems like it's treating them like they are on a loop so the
-second key frame behaves as the first keyframe." The key code has no
-loop (`src/anim.rs`). A likely cause: the larm limit is -25 to 25, so
-two poses past it are clamped to the same angle [unverified]. Find the
-real cause with his scene, and fix it if it is a bug.
-
-Done when: Mikey can pick a joint, see it up close, zoom the stage, and
-read the limit dial, and the checks pass.
-
 ## B-025 Squash, stretch and move keys in the app
 
 Mikey, 2026-12-09: "I see I think some sort of squashing and stretching

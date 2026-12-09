@@ -13,6 +13,7 @@
 
 mod backdrop;
 mod cutout;
+mod joint;
 mod parts;
 mod scenes;
 mod video;
@@ -46,6 +47,8 @@ struct App {
     session: Option<Session>,
     mode: Mode,
     view: view::View,
+    /// The joint view beside the stage in Puppet mode (B-024).
+    joint: joint::JointView,
     /// Acts from the menu, for the next step of the session.
     acts: Vec<Act>,
     pending: Option<Pending>,
@@ -69,7 +72,7 @@ pub fn run(scene: Option<PathBuf>) -> Result<(), String> {
         viewport: egui::ViewportBuilder::default()
             .with_title("Bent Fables")
             .with_app_id("bentfables")
-            .with_inner_size([1000.0, 820.0])
+            .with_inner_size([1320.0, 820.0])
             .with_min_inner_size([520.0, 460.0]),
         ..Default::default()
     };
@@ -82,6 +85,7 @@ pub fn run(scene: Option<PathBuf>) -> Result<(), String> {
                 session: None,
                 mode: Mode::Puppet,
                 view: view::View::default(),
+                joint: joint::JointView::default(),
                 acts: Vec::new(),
                 pending: None,
                 closing: false,
@@ -117,6 +121,7 @@ impl App {
                 eprintln!("bent: opened {}", path.display());
                 self.session = Some(s);
                 self.view.forget();
+                self.joint.forget();
                 self.error = None;
             }
             Err(e) => self.error = Some(e),
@@ -339,6 +344,11 @@ impl App {
                         self.acts.push(act);
                     }
                 }
+                ui.separator();
+                let b = egui::Button::new("Show all the stage (no zoom)").shortcut_text("0");
+                if ui.add_enabled(has_scene, b).clicked() {
+                    self.view.reset_zoom();
+                }
             });
             ui.menu_button("Help", |ui| {
                 if ui.button("Keys and mouse").clicked() {
@@ -374,6 +384,11 @@ impl App {
                     s.turn(),
                     s.limit_text()
                 ));
+            }
+            let zoom = self.view.zoom_text();
+            if !zoom.is_empty() {
+                ui.separator();
+                ui.label(zoom);
             }
             ui.separator();
             match s.unsaved() {
@@ -547,6 +562,19 @@ impl eframe::App for App {
             self.video.poll(&ctx);
             self.ask(&ctx);
             return;
+        }
+        // The joint view beside the stage (B-024, D19). It shows the
+        // picture of the last step.
+        if self.mode == Mode::Puppet
+            && let Some(s) = &mut self.session
+            && s.has_joints()
+        {
+            egui::Panel::right("joint")
+                .resizable(true)
+                .default_size(300.0)
+                .show(ui, |ui| {
+                    egui::ScrollArea::vertical().show(ui, |ui| self.joint.show(ui, s));
+                });
         }
         egui::CentralPanel::default().show(ui, |ui| {
             let Some(s) = &mut self.session else {

@@ -229,6 +229,75 @@ impl Stage {
             }
         }
     }
+
+    /// Draws part `pi` of member `mi` and its children at time `t` on top
+    /// of `pix`. `view` takes stage pixels to picture pixels. The joint
+    /// view of the app uses it (B-024).
+    pub fn draw_branch(&self, mi: usize, pi: usize, t: f32, view: Transform, pix: &mut Pixmap) {
+        let m = &self.cast[mi];
+        let (world, visible) = pose_member(m, t, view, self.live_for(mi));
+        let keep = m.branch(pi);
+        for &i in &m.draw_order {
+            if visible[i] && keep[i] {
+                draw_look(&m.parts[i].look, world[i], self.quality, pix);
+            }
+        }
+    }
+
+    /// The pin of part `pi`, and how far the corners of the part and its
+    /// children reach from the pin, at time `t`, in stage pixels. The
+    /// reach does not change when the part turns. Also the centre of the
+    /// part, to find the direction that it points in.
+    pub fn branch_reach(&self, mi: usize, pi: usize, t: f32) -> ([f32; 2], f32, [f32; 2]) {
+        let m = &self.cast[mi];
+        let (world, visible) = pose_member(m, t, Transform::identity(), self.live_for(mi));
+        let map = |i: usize, x: f32, y: f32| {
+            let mut p = [tiny_skia::Point::from_xy(x, y)];
+            world[i].map_points(&mut p);
+            [p[0].x, p[0].y]
+        };
+        let pin = map(pi, m.parts[pi].pin[0], m.parts[pi].pin[1]);
+        let mut centre = pin;
+        let mut reach: f32 = 1.0;
+        let keep = m.branch(pi);
+        for (i, p) in m.parts.iter().enumerate() {
+            if !keep[i] || !visible[i] {
+                continue;
+            }
+            let Some(r) = look_rect(&p.look) else {
+                continue;
+            };
+            if i == pi {
+                centre = map(
+                    i,
+                    (r.left() + r.right()) / 2.0,
+                    (r.top() + r.bottom()) / 2.0,
+                );
+            }
+            for (x, y) in [
+                (r.left(), r.top()),
+                (r.right(), r.top()),
+                (r.left(), r.bottom()),
+                (r.right(), r.bottom()),
+            ] {
+                let c = map(i, x, y);
+                reach = reach.max(((c[0] - pin[0]).powi(2) + (c[1] - pin[1]).powi(2)).sqrt());
+            }
+        }
+        (pin, reach, centre)
+    }
+}
+
+/// The box of a look in its own pixels.
+fn look_rect(look: &Look) -> Option<Rect> {
+    match look {
+        Look::Shape(path, _) => Some(path.bounds()),
+        Look::Picture(pic) => {
+            let f = (1u32 << pic.dropped) as f32;
+            let l = &pic.levels[0];
+            Rect::from_xywh(0.0, 0.0, l.width() as f32 * f, l.height() as f32 * f)
+        }
+    }
 }
 
 impl StageMember {
@@ -287,6 +356,18 @@ impl StageMember {
     /// A member with no keys and one part looks the same at each time.
     pub fn is_still(&self) -> bool {
         self.parts.len() == 1 && self.ch.is_empty() && self.parts.iter().all(|p| p.ch.is_empty())
+    }
+
+    /// True for part `pi` and each part under it (its children, their
+    /// children and on).
+    pub fn branch(&self, pi: usize) -> Vec<bool> {
+        let mut keep = vec![false; self.parts.len()];
+        // A parent comes before its children in the parts (pose_member
+        // needs that too).
+        for (i, p) in self.parts.iter().enumerate() {
+            keep[i] = i == pi || p.parent.is_some_and(|q| keep[q]);
+        }
+        keep
     }
 
     pub fn part(&self, name: &str) -> Option<usize> {
@@ -597,5 +678,28 @@ mod tests {
             pix.data().to_vec()
         };
         assert_eq!(draw(), draw());
+    }
+
+    #[test]
+    fn a_branch_is_a_part_and_the_parts_under_it() {
+        let stage = test_scene();
+        let man = stage.cast.iter().find(|m| m.parts.len() > 1).unwrap();
+        let leaf = man
+            .parts
+            .iter()
+            .enumerate()
+            .find(|(i, _)| !man.parts.iter().any(|q| q.parent == Some(*i)))
+            .unwrap()
+            .0;
+        let only = man.branch(leaf);
+        assert_eq!(only.iter().filter(|&&b| b).count(), 1);
+        assert!(only[leaf]);
+        // The reach does not change when the part turns.
+        let mi = stage.cast.iter().position(|m| m.parts.len() > 1).unwrap();
+        let mut stage = stage;
+        let (_, r0, _) = stage.branch_reach(mi, leaf, 0.0);
+        stage.live = Some((mi, leaf, 40.0));
+        let (_, r1, _) = stage.branch_reach(mi, leaf, 0.0);
+        assert!((r0 - r1).abs() < 0.01, "{r0} {r1}");
     }
 }

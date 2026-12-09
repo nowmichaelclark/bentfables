@@ -315,7 +315,47 @@ pub struct Limit {
     pub locked: bool,
 }
 
+/// `v` plus or minus whole turns, so that it is at most half a turn from
+/// `near`. A turn of -381.8 near 0 is -21.8: the part looks the same, but
+/// it does not spin a whole turn on the way from the rest turn (B-024).
+pub fn wrap_near(v: f32, near: f32) -> f32 {
+    v - ((v - near) / 360.0).round() * 360.0
+}
+
 impl Limit {
+    /// The middle of the limit.
+    pub fn mid(&self) -> f32 {
+        (self.lo + self.hi) / 2.0
+    }
+
+    /// The same limit moved by whole turns, so that its middle is at most
+    /// half a turn from the rest turn (0).
+    pub fn normal(self) -> Limit {
+        let shift = wrap_near(self.mid(), 0.0) - self.mid();
+        Limit {
+            lo: self.lo + shift,
+            hi: self.hi + shift,
+            ..self
+        }
+    }
+
+    /// The turn that a pose near `v` is held to: `v` moved by whole turns
+    /// to near the middle of the limit.
+    pub fn near_turn(l: Option<Limit>, v: f32) -> f32 {
+        wrap_near(v, l.map_or(0.0, |l| l.mid()))
+    }
+
+    /// The edge that `v` is past, if it is outside the limit.
+    pub fn past(&self, v: f32) -> Option<Edge> {
+        if v < self.lo {
+            Some(Edge::Lo)
+        } else if v > self.hi {
+            Some(Edge::Hi)
+        } else {
+            None
+        }
+    }
+
     pub fn clamp(&self, v: f32) -> f32 {
         if self.locked {
             v.clamp(self.lo, self.hi)
@@ -455,10 +495,13 @@ fn rig_limits(
         let path = format::beside(scene, &m.rig);
         let rig = format::load_rig(&path)?;
         let limit = rig.parts.iter().find(|p| p.name == j.name).and_then(|p| {
-            p.limit.map(|[lo, hi]| Limit {
-                lo,
-                hi,
-                locked: !p.limit_unlocked,
+            p.limit.map(|[lo, hi]| {
+                Limit {
+                    lo,
+                    hi,
+                    locked: !p.limit_unlocked,
+                }
+                .normal()
             })
         });
         out.push((path, limit));
@@ -657,6 +700,46 @@ pub struct Session {
     /// The turn of the joint on the picture now.
     cur: f32,
     t: f32,
+    /// The edge of the limit that stopped the pose or the take, while it
+    /// holds the part there (B-024).
+    stopped: Option<Edge>,
+    /// The joint view (B-024): the picture of the picked part up close,
+    /// and what it showed.
+    closeup: Option<(Shown, Closeup)>,
+}
+
+/// The picked part and its children alone and large, at the pose on the
+/// stage (B-024, D19). The joint view of the app shows it.
+pub struct Closeup {
+    pub w: u32,
+    pub h: u32,
+    /// The picture as 0RGB pixels.
+    pub buf: Vec<u32>,
+    /// The pin on the picture.
+    pub pin: (f32, f32),
+    /// The radius of a circle around the pin that the parts fit in.
+    pub radius: f32,
+    /// The screen angle (radians, clockwise from the right) in which the
+    /// part points at the turn `Dial::cur`.
+    pub now: f32,
+    /// -1 for a mirrored part: a larger turn goes counterclockwise.
+    pub sign: f32,
+    /// Goes up by one for each new picture.
+    pub serial: u64,
+}
+
+/// What the limit dial of the joint view shows.
+pub struct Dial {
+    pub cur: f32,
+    pub limit: Option<Limit>,
+    pub stopped: Option<Edge>,
+}
+
+impl Closeup {
+    /// The screen angle of the part at the turn `v`.
+    pub fn angle(&self, v: f32, cur: f32) -> f32 {
+        self.now + self.sign * (v - cur).to_radians()
+    }
 }
 
 impl Session {
@@ -717,6 +800,8 @@ impl Session {
             rate_since: Instant::now(),
             cur: 0.0,
             t: 0.0,
+            stopped: None,
+            closeup: None,
         })
     }
 
@@ -754,12 +839,70 @@ impl Session {
             None => (String::new(), 0, 0),
         }
     }
+    /// The limit dial of the picked joint (B-024).
+    pub fn dial(&self) -> Dial {
+        Dial {
+            cur: self.cur,
+            limit: self.limits.get(self.ji).copied().flatten(),
+            stopped: self.stopped,
+        }
+    }
+
+    /// The picked part and its children up close, in a picture of at most
+    /// `w` by `h` pixels (B-024). It draws again only when the picture
+    /// of the stage changed, or the size.
+    pub fn closeup(&mut self, w: u32, h: u32) -> Option<&Closeup> {
+        let j = self.joints.get(self.ji)?;
+        let state = self.drawn?;
+        let (w, h) = (w.clamp(16, 1600), h.clamp(16, 1600));
+        let fresh = matches!(&self.closeup, Some((s, c)) if *s == state && c.w == w && c.h == h);
+        if !fresh {
+            let t = self.t;
+            let (pin, reach, centre) = self.stage.branch_reach(j.member, j.part, t);
+            let mut pix = Pixmap::new(w, h)?;
+            self.stage.fill_paper(&mut pix);
+            let radius = w.min(h) as f32 / 2.0 * 0.92;
+            let k = radius / reach;
+            let (cx, cy) = (w as f32 / 2.0, h as f32 / 2.0);
+            let view = tiny_skia::Transform::from_translate(cx, cy)
+                .pre_scale(k, k)
+                .pre_translate(-pin[0], -pin[1]);
+            self.stage.draw_branch(j.member, j.part, t, view, &mut pix);
+            let mut buf = vec![0u32; (w * h) as usize];
+            to_buffer(&pix, &mut buf);
+            let sign = if self.stage.is_mirrored(j.member, j.part, t) {
+                -1.0
+            } else {
+                1.0
+            };
+            let now = (centre[1] - pin[1]).atan2(centre[0] - pin[0]);
+            let serial = self.closeup.as_ref().map_or(0, |(_, c)| c.serial + 1);
+            let c = Closeup {
+                serial,
+                w,
+                h,
+                buf,
+                pin: (cx, cy),
+                radius,
+                now,
+                sign,
+            };
+            self.closeup = Some((state, c));
+        }
+        self.closeup.as_ref().map(|(_, c)| c)
+    }
+
     /// The limit of the picked joint, as text.
     pub fn limit_text(&self) -> String {
-        match self.limits.get(self.ji).copied().flatten() {
+        let text = match self.limits.get(self.ji).copied().flatten() {
             Some(l) if l.locked => format!("limit {} to {}", num(l.lo), num(l.hi)),
             Some(l) => format!("limit {} to {} UNLOCKED", num(l.lo), num(l.hi)),
             None => "no limit".into(),
+        };
+        if self.stopped.is_some() {
+            text + ", STOPPED at the limit"
+        } else {
+            text
         }
     }
     /// The turn of the picked joint on the picture, in degrees.
@@ -907,6 +1050,9 @@ impl Session {
             self.stage.live = None;
             self.note = "the pose was not keyed (K sets a key)".into();
         }
+        if self.stopped.is_some() && self.pose.is_none() && self.take.is_none() {
+            self.stopped = None;
+        }
         let mouse_y = input.mouse_y;
         // A press on a limit line drags that edge of the limit (B-017).
         // While it drags, the mouse does not turn the part.
@@ -924,7 +1070,13 @@ impl Session {
                 if let Some(v) = geo.turn_at(input.mouse_x, mouse_y)
                     && let Some(l) = self.limits[ji]
                 {
-                    let l = l.with_edge(edge, v);
+                    // The edge moves by the short way from where it is,
+                    // not a whole turn away (B-024).
+                    let old = match edge {
+                        Edge::Lo => l.lo,
+                        Edge::Hi => l.hi,
+                    };
+                    let l = l.with_edge(edge, wrap_near(v, old)).normal();
                     if Some(l) != self.limits[ji] {
                         self.set_limit(ji, l);
                     }
@@ -964,6 +1116,7 @@ impl Session {
                 .ch
                 .turn
                 .at(t, [0.0, 0.0])[0];
+            let base = Limit::near_turn(self.limits[ji], base);
             self.take = Some(Take {
                 base,
                 press_y: mouse_y,
@@ -982,6 +1135,9 @@ impl Session {
             // Up turns counterclockwise (a negative angle).
             let raw = tk.base - (tk.press_y - mouse_y) * MOUSE_GAIN + tk.keyed;
             let v = self.limits[ji].map_or(raw, |l| l.clamp(raw));
+            self.stopped = self.limits[ji]
+                .filter(|_| v != raw)
+                .and_then(|l| l.past(raw));
             if v != raw {
                 // At the limit: the part stops, and a move back turns it
                 // back at once.
@@ -1004,9 +1160,13 @@ impl Session {
                     .turn
                     .at(t, [0.0, 0.0])[0]
             });
-            let mut v = now_value;
+            // The pose starts within half a turn of the limit, so that a
+            // turn a whole turn off (Mikey's larm, B-024) comes back.
+            let limit = self.limits[ji];
+            let start = Limit::near_turn(limit, now_value);
+            let mut v = start;
             if mouse_down {
-                let (py, base) = *self.pose_drag.get_or_insert((mouse_y, now_value));
+                let (py, base) = *self.pose_drag.get_or_insert((mouse_y, start));
                 // Up turns counterclockwise (a negative angle).
                 v = base - (py - mouse_y) * MOUSE_GAIN;
             } else {
@@ -1018,14 +1178,19 @@ impl Session {
             if down {
                 v += KEY_SPEED * dt;
             }
-            if v != now_value {
-                let c = self.limits[ji].map_or(v, |l| l.clamp(v));
+            if v != start {
+                let c = limit.map_or(v, |l| l.clamp(v));
                 if c != v && mouse_down {
                     self.pose_drag = Some((mouse_y, c));
                 }
+                self.stopped = if c != v {
+                    limit.and_then(|l| l.past(v))
+                } else {
+                    None
+                };
                 v = c;
             }
-            if v != now_value {
+            if v != start {
                 self.pose = Some(v);
                 self.pose_at = (ji, d);
             }
@@ -1035,8 +1200,14 @@ impl Session {
                 let mut keys = self.doc.keys_json();
                 let before = keys.clone();
                 let changed = if set {
+                    let fresh = self.pose.is_some();
                     set_pose_key(&mut keys, &j.who, &j.name, t, v);
                     self.note = format!("key of {} at {t:.2} s: {v:.1} degrees", j.name);
+                    if !fresh {
+                        // Mikey's note (B-024): a key without a new pose
+                        // keeps the turn that was already here.
+                        self.note += " (no new pose here: the key keeps the turn that was here)";
+                    }
                     true
                 } else if remove_turn_at(&mut keys, &j.who, &j.name, t) {
                     self.note = format!("deleted the key of {} at {t:.2} s", j.name);
@@ -1085,7 +1256,7 @@ impl Session {
                     self.note = format!("{} has no limit: N sets one", j.name);
                     None
                 }
-                old => Some(Limit::set_near(old, cur)),
+                old => Some(Limit::set_near(old, Limit::near_turn(old, cur)).normal()),
             };
             if let Some(l) = new {
                 self.set_limit(ji, l);
@@ -1762,6 +1933,35 @@ mod tests {
         assert_eq!((n.lo, n.hi), (-15.0, 0.0));
     }
 
+    /// Mikey's kurd-man try (B-024): his larm limit was -392 to -304 and
+    /// his two keys -381.78. That is a whole turn from the rest turn, so
+    /// the arm spun once around before the first key.
+    #[test]
+    fn turns_stay_within_half_a_turn() {
+        assert!((wrap_near(-381.78, 0.0) - -21.78).abs() < 1e-3);
+        assert_eq!(wrap_near(170.0, 0.0), 170.0);
+        assert_eq!(wrap_near(-190.0, 0.0), 170.0);
+        assert_eq!(wrap_near(200.0, 150.0), 200.0);
+        let l = Limit {
+            lo: -392.0,
+            hi: -304.0,
+            locked: true,
+        }
+        .normal();
+        assert_eq!((l.lo, l.hi, l.locked), (-32.0, 56.0, true));
+        // A limit near the rest turn stays.
+        let k = Limit {
+            lo: -25.0,
+            hi: 25.0,
+            locked: true,
+        };
+        assert_eq!(k.normal(), k);
+        assert!((Limit::near_turn(Some(l), -381.78) - -21.78).abs() < 1e-3);
+        assert_eq!(l.past(-40.0), Some(Edge::Lo));
+        assert_eq!(l.past(60.0), Some(Edge::Hi));
+        assert_eq!(l.past(0.0), None);
+    }
+
     #[test]
     fn the_skunk_has_limits_and_its_keys_are_inside() {
         let path = repo("scenes/skunk.scene.json");
@@ -1945,6 +2145,66 @@ mod tests {
         s.step(0.02, &input(&[Act::Lock], false, to)).unwrap();
         assert!(!s.limits[ji].unwrap().locked);
         assert_eq!(s.unsaved(), 2);
+    }
+
+    /// Mikey's kurd-man try (B-024): a key a whole turn off. A small drag
+    /// and K put it back near the limit; a long drag stops at the limit and
+    /// says so; the joint view draws.
+    #[test]
+    fn a_pose_a_whole_turn_off_comes_back_and_stops_at_the_limit() {
+        let path = repo("scenes/skunk.scene.json");
+        let mut s = Session::open(&path, 320).unwrap();
+        let input = |acts: &[Act], down: bool, y: f32| Input {
+            acts: acts.to_vec(),
+            mouse_down: down,
+            mouse_x: 5.0,
+            mouse_y: y,
+            ..Default::default()
+        };
+        s.step(0.02, &input(&[Act::PlayPause], false, 100.0))
+            .unwrap();
+        let ji = s.ji;
+        let l = s.limits[ji].unwrap();
+        assert!(l.locked);
+        let j = &s.joints[ji];
+        let (who, name) = (j.who.clone(), j.name.clone());
+        // Only one key of the joint, a whole turn below the middle.
+        let mut keys: Vec<Value> = s
+            .doc
+            .keys_json()
+            .into_iter()
+            .filter(|k| {
+                !(same_part(k.as_object().unwrap(), &who, &name) && k.get("turn").is_some())
+            })
+            .collect();
+        set_pose_key(&mut keys, &who, &name, 0.0, l.mid() - 360.0);
+        s.doc.set_keys_json(keys);
+        s.stage.set_keys(&s.doc.keys().unwrap()).unwrap();
+        s.keys_version += 1;
+        // A small drag: the pose comes back near the limit.
+        s.step(0.02, &input(&[], true, 100.0)).unwrap();
+        s.step(0.02, &input(&[], true, 98.0)).unwrap();
+        let v = s.pose.expect("the drag poses");
+        assert!((v - (l.mid() - 1.0)).abs() < 0.01, "{v}");
+        assert!(s.dial().stopped.is_none());
+        // A long drag up stops at the low edge.
+        s.step(0.02, &input(&[], true, -2000.0)).unwrap();
+        assert_eq!(s.pose, Some(l.lo));
+        assert_eq!(s.dial().stopped, Some(Edge::Lo));
+        s.step(0.02, &input(&[Act::SetKey], false, -2000.0))
+            .unwrap();
+        let t = s.t;
+        assert_eq!(
+            s.stage.cast[s.joints[ji].member].parts[s.joints[ji].part]
+                .ch
+                .turn
+                .at(t, [0.0; 2])[0],
+            l.lo
+        );
+        // The joint view draws the part on the paper.
+        let c = s.closeup(120, 120).expect("a joint view");
+        assert_eq!((c.w, c.h, c.buf.len()), (120, 120, 14_400));
+        assert!(c.buf.iter().any(|&p| p != c.buf[0]), "the part shows");
     }
 
     #[test]

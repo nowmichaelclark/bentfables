@@ -12,7 +12,7 @@ kurd-man and tried it. His notes are B-024 to B-027.
 
 ## Next session
 
-- **Next session: `/cycle start`**: B-024 (joint viewport), then B-025, B-026 and B-027, one at a time (they share the app code).
+- **Next session: `/cycle start`**: B-025 (squash, stretch, move keys), then B-026 and B-027, one at a time (they share the app code). B-024 is done.
 
 ## Waits on Mikey
 
@@ -26,8 +26,7 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-024 | The joint viewport, zoom and a limit dial; check the two-key note (D19) | Opus 5.5, medium | **ready** |
-| B-025 | Squash, stretch and move keys in the app | Opus 5.5, medium | waiting on B-024 (same app code) |
+| B-025 | Squash, stretch and move keys in the app | Opus 5.5, medium | **ready** |
 | B-026 | A paper patch under a cut part, with a colour picker (D18) | Opus 5.5, medium | waiting on B-025 (same app code) |
 | B-027 | A new scene in the app | Opus 5.5, medium | waiting on B-026 (same app code) |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |

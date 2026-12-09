@@ -11,7 +11,17 @@ pub struct View {
     texture: Option<egui::TextureHandle>,
     /// The size of the free space for the picture, from the last frame.
     room: Option<egui::Vec2>,
+    /// The zoom of the stage (B-024): 1 shows all of it. 0 means 1.
+    zoom: f32,
+    /// The point of the picture in the middle of the view, from 0 to 1.
+    /// None is the middle of the picture.
+    centre: Option<egui::Pos2>,
 }
+
+/// The largest zoom of the stage.
+const MAX_ZOOM: f32 = 8.0;
+/// The zoom changes by this factor for each notch of the mouse wheel.
+const ZOOM_STEP: f32 = 1.25;
 
 /// The smallest and the largest picture width. A wider picture is sharper
 /// but slower to draw.
@@ -30,6 +40,49 @@ impl View {
     /// Forgets the picture of the last session.
     pub fn forget(&mut self) {
         self.texture = None;
+        self.reset_zoom();
+    }
+
+    /// Shows all of the stage again.
+    pub fn reset_zoom(&mut self) {
+        self.zoom = 1.0;
+        self.centre = None;
+    }
+
+    /// The zoom, as text for the status line. Empty at no zoom.
+    pub fn zoom_text(&self) -> String {
+        let z = self.zoom.max(1.0);
+        if z > 1.0 {
+            format!("zoom {z:.1}x (0 shows all)")
+        } else {
+            String::new()
+        }
+    }
+
+    /// The part of the picture that shows, as texture coordinates.
+    fn shown_uv(&self) -> egui::Rect {
+        let z = self.zoom.max(1.0);
+        let half = 0.5 / z;
+        let c = self.centre.unwrap_or(egui::pos2(0.5, 0.5));
+        let c = egui::pos2(c.x.clamp(half, 1.0 - half), c.y.clamp(half, 1.0 - half));
+        egui::Rect::from_center_size(c, egui::vec2(2.0 * half, 2.0 * half))
+    }
+
+    /// Zooms by `factor` and keeps the picture point `at` (0 to 1) under
+    /// the mouse.
+    fn zoom_by(&mut self, factor: f32, at: egui::Pos2) {
+        let uv = self.shown_uv();
+        let z = (self.zoom.max(1.0) * factor).clamp(1.0, MAX_ZOOM);
+        let size = 1.0 / z;
+        // Where `at` is in the view, from 0 to 1, stays the same.
+        let fx = (at.x - uv.left()) / uv.width();
+        let fy = (at.y - uv.top()) / uv.height();
+        let left = at.x - fx * size;
+        let top = at.y - fy * size;
+        self.zoom = z;
+        self.centre = Some(egui::pos2(left + size / 2.0, top + size / 2.0));
+        // Hold the centre in the picture.
+        self.centre = Some(self.shown_uv().center());
     }
 
     /// Puts the new picture of the session on the screen.
@@ -67,10 +120,67 @@ impl View {
         let size = egui::vec2(s.w as f32 * scale, s.h as f32 * scale);
         let (rect, response) = ui.allocate_exact_size(room, egui::Sense::click_and_drag());
         let rect = egui::Rect::from_center_size(rect.center(), size);
+        // Zoom and pan (B-024): the wheel zooms in Play and Puppet mode
+        // (in Cast mode it scales the puppet), a drag with the right or
+        // the middle button moves the view, and 0 shows all.
+        if keys && response.hovered() {
+            let at = ui.input(|i| i.pointer.latest_pos()).map(|p| {
+                let uv = self.shown_uv();
+                egui::pos2(
+                    uv.left() + (p.x - rect.left()) / rect.width() * uv.width(),
+                    uv.top() + (p.y - rect.top()) / rect.height() * uv.height(),
+                )
+            });
+            let wheel: Vec<f32> = ui.input(|i| {
+                i.events
+                    .iter()
+                    .filter_map(|e| match e {
+                        egui::Event::MouseWheel { delta, .. } => Some(delta.y),
+                        _ => None,
+                    })
+                    .collect()
+            });
+            if mode != Mode::Cast
+                && let Some(at) = at
+            {
+                for d in wheel {
+                    if d > 0.0 {
+                        self.zoom_by(ZOOM_STEP, at);
+                    } else if d < 0.0 {
+                        self.zoom_by(1.0 / ZOOM_STEP, at);
+                    }
+                }
+            }
+        }
+        if response.dragged_by(egui::PointerButton::Secondary)
+            || response.dragged_by(egui::PointerButton::Middle)
+        {
+            let uv = self.shown_uv();
+            let d = response.drag_delta();
+            let c = uv.center();
+            self.centre = Some(egui::pos2(
+                c.x - d.x / rect.width() * uv.width(),
+                c.y - d.y / rect.height() * uv.height(),
+            ));
+            self.centre = Some(self.shown_uv().center());
+            ui.ctx().set_cursor_icon(egui::CursorIcon::AllScroll);
+        }
+        if keys && ui.input(|i| i.key_pressed(egui::Key::Num0)) {
+            self.reset_zoom();
+        }
+        let uv = self.shown_uv();
         if let Some(t) = &self.texture {
-            let uv = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
             ui.painter().image(t.id(), rect, uv, egui::Color32::WHITE);
         }
+        // The mouse position in picture pixels, through the zoom.
+        let to_picture = |p: egui::Pos2| {
+            let x = (uv.left() + (p.x - rect.left()) / rect.width() * uv.width()) * s.w as f32;
+            let y = (uv.top() + (p.y - rect.top()) / rect.height() * uv.height()) * s.h as f32;
+            (
+                x.clamp(0.0, s.w as f32 - 1.0),
+                y.clamp(0.0, s.h as f32 - 1.0),
+            )
+        };
         // The view keeps the keys: Tab and the arrows do not move the
         // focus to the menu.
         if keys {
@@ -127,22 +237,23 @@ impl View {
                 input.down = i.key_down(egui::Key::ArrowDown);
             }
         });
+        // Only the left button poses and moves: the others pan.
+        let left_down = response.is_pointer_button_down_on()
+            && ui.input(|i| i.pointer.button_down(egui::PointerButton::Primary));
         if cast {
-            input.mouse_down = response.is_pointer_button_down_on();
+            input.mouse_down = left_down;
             if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
-                input.mouse_x = ((p.x - rect.left()) / scale).clamp(0.0, s.w as f32 - 1.0);
-                input.mouse_y = ((p.y - rect.top()) / scale).clamp(0.0, s.h as f32 - 1.0);
+                (input.mouse_x, input.mouse_y) = to_picture(p);
             }
             if input.mouse_down {
                 ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
             }
         }
         if puppet {
-            input.mouse_down = response.is_pointer_button_down_on();
+            input.mouse_down = left_down;
             if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
                 // The mouse position in picture pixels, held to the picture.
-                input.mouse_x = ((p.x - rect.left()) / scale).clamp(0.0, s.w as f32 - 1.0);
-                input.mouse_y = ((p.y - rect.top()) / scale).clamp(0.0, s.h as f32 - 1.0);
+                (input.mouse_x, input.mouse_y) = to_picture(p);
                 // A hand over a limit line: it can be dragged (B-017).
                 let on_edge =
                     response.hovered() && s.edge_at(input.mouse_x, input.mouse_y).is_some();
