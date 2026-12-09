@@ -28,6 +28,14 @@ goes clockwise on the screen. The skunk faces left.
 The scene's keys stay inside these limits (the largest are jaw -22 and
 head 7).
 
+The kurd-man (`assets/kurd-man/kurd-man.rig.json`), 2026-12-09. `bent cut limits` set these from the joint names (B-021).
+
+| Joint | Limit | Why |
+|---|---|---|
+| larm | -25 to 25 | A step or a reach. Past 25 the pad at the joint can show. |
+| rfoot | -25 to 25 | A step or a reach. Past 25 the pad at the joint can show. |
+| leyebrow | -20 to 20 | No rule for this name: a small range to start. |
+
 ## Mikey's changes
 
 The app and `bent puppet` add one row each time a save writes a changed
@@ -38,3 +46,5 @@ a joint shows Claude's value. The date is UTC.
 
 | Date | Rig | Joint | Before | After |
 |---|---|---|---|---|
+| 2026-12-09 | kurd-man | larm | -25 to 25 | -392 to -304 |
+| 2026-12-09 | kurd-man | leyebrow | -20 to 20 | -20 to 13 |
