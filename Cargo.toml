@@ -24,7 +24,7 @@ ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "
 mozjpeg = "0.10"
 png = "0.17"
 sha2 = "0.10"
-eframe = { version = "0.38.0", default-features = false, features = ["glow", "x11", "default_fonts"] }
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "x11", "default_fonts", "clipboard"] }
 
 [profile.release]
 debug = false

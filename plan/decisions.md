@@ -20,6 +20,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D14 | Delete the Python cutting tool `tools/cut.py`: `bent cut` (B-012) makes the same files ("Can delete it"). | Mikey, 2026-12-08 |
 | D15 | Bent Fables becomes an app on Mikey's computer, made in Rust, only for cut-out animation. Mikey uses it himself (cut out a puppet, pick a background from a picture, add several puppets to a scene, change joint limits), and Claude and the local tools use it too, through the same files and commands. Puppet mode is the starting point. | Mikey, 2026-12-08 |
 | D16 | Claude sets the first joint limits of a puppet, and Mikey can change them easily in the app. | Mikey, 2026-12-08 |
+| D17 | The white hair edge in the skunk v4 video (B-015) is good enough for now. Some white still shows on the fine hairs. Make it better later ("I would love for it to be even better at some point"). | Mikey, 2026-12-09 |
 
 ## Decided against
 

@@ -25,3 +25,5 @@ Ideas for later, one line each.
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
 - The app: remove a puppet from the cast, with its keys (B-019 adds, moves, scales and stacks, but Z is the only way to take one out).
 - The app: a click on an empty part of the stage picks the background in Cast mode, so a drag can move it. Maybe lock the background member.
+- `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.
+- The app's source form: fill in the author, the licence and the title from the page link (for example with the Wikimedia Commons API). Also find and download the largest version of the picture. Mikey asked for both on 2026-12-09.

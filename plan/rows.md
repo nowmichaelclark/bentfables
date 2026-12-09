@@ -65,3 +65,8 @@ The lip and the chin are round (a `trim` in `cut.json`). The mouth opens
 with the jaw. The leaf pile is denser, and a tail of four parts curls. The taste
 questions are in `plan/assumed.md`. Mikey watches again and says how it
 feels.
+
+**Mikey's note on v4, 2026-12-09.** "I'm still seeing some white where
+there shouldn't be with the hairs, but this is much better and we can say
+good enough for the time being" (D17). The inbox holds the later fix. He
+did not say yet how the rest of v4 feels.
