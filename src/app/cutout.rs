@@ -347,7 +347,8 @@ impl Editor {
             .args(&args)
             .current_dir(root)
             .stdin(Stdio::null())
-            .stdout(Stdio::null())
+            // Only `parts` prints much: a few lines, far below a pipe's size.
+            .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .spawn()
         {
@@ -445,6 +446,10 @@ impl Editor {
         if let Some(mut s) = job.child.stderr.take() {
             let _ = s.read_to_string(&mut err);
         }
+        let mut out = String::new();
+        if let Some(mut s) = job.child.stdout.take() {
+            let _ = s.read_to_string(&mut out);
+        }
         let kind = job.kind;
         self.job = None;
         self.line = None;
@@ -494,15 +499,23 @@ impl Editor {
                 ))
             }
             Kind::Parts => {
+                if let Some(parts) = &mut self.parts {
+                    parts.patches = patch_lines(&out);
+                }
                 let rel = self.rel.clone().unwrap_or_default();
                 self.run(root, Kind::Limits, vec!["limits".into(), rel]);
             }
             Kind::Limits => {
                 self.read_limits(root);
                 let n = self.parts.as_ref().map_or(0, |p| p.list.len());
+                let patches = match self.parts.as_ref().map_or(0, |p| p.patches.len()) {
+                    0 => String::new(),
+                    1 => " One hole has a paper patch.".into(),
+                    k => format!(" {k} holes have a paper patch."),
+                };
                 self.line = Some(format!(
                     "Cut {n} parts into {}/. Each joint has a limit: Claude's first \
-                     guess (D16). Change it in Puppet mode: drag a yellow line.",
+                     guess (D16). Change it in Puppet mode: drag a yellow line.{patches}",
                     self.rel.as_deref().unwrap_or("")
                 ));
             }
@@ -999,6 +1012,18 @@ impl Editor {
     }
 }
 
+/// The patches that `bent cut parts` printed (B-026): lines
+/// `patch under <part>: grey <g> (...)`.
+fn patch_lines(out: &str) -> Vec<(String, f64)> {
+    out.lines()
+        .filter_map(|l| {
+            let (name, rest) = l.strip_prefix("patch under ")?.split_once(": grey ")?;
+            let g = rest.split_whitespace().next()?.parse().ok()?;
+            Some((name.to_string(), g))
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1094,6 +1119,7 @@ mod tests {
                 (70.0, 220.0),
             ]),
             z: 1.0,
+            patch: Default::default(),
             kept: serde_json::Map::new(),
         });
         assert!(ed.unsaved());
@@ -1125,6 +1151,14 @@ mod tests {
             log
         );
         std::fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn the_patch_lines_of_a_cut_give_the_grey_of_each_patch() {
+        let out = "parts/body.png: 304x762, pad 8 px\n\
+                   patch under larm: grey 0.31 (picked from around the hole), 9000 px\n\
+                   no patch under rfoot: its hole stays open\n";
+        assert_eq!(patch_lines(out), vec![("larm".to_string(), 0.31)]);
     }
 
     #[test]

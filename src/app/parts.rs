@@ -34,6 +34,36 @@ pub enum Outline {
     Shape,
 }
 
+/// What fills the hole that a part leaves in the part below it (B-026,
+/// D18). cut.json: no `patch`, a grey, or `false`.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum Patch {
+    /// A paper patch, its grey picked from around the hole.
+    #[default]
+    Picked,
+    /// A paper patch of this grey (0 black, 1 white).
+    Grey(f64),
+    /// No patch: the hole stays open.
+    Open,
+}
+
+impl Patch {
+    fn from_json(v: &Value) -> Patch {
+        match v {
+            Value::Bool(false) => Patch::Open,
+            v => v.as_f64().map_or(Patch::Picked, Patch::Grey),
+        }
+    }
+
+    fn to_json(self) -> Option<Value> {
+        match self {
+            Patch::Picked => None,
+            Patch::Grey(g) => Some(json!((g.clamp(0.0, 1.0) * 100.0).round() / 100.0)),
+            Patch::Open => Some(json!(false)),
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Part {
     pub name: String,
@@ -42,6 +72,8 @@ pub struct Part {
     pub outline: Outline,
     /// The draw order: a higher `z` draws on top.
     pub z: f64,
+    /// The patch under the part, if it was cut out of the part below.
+    pub patch: Patch,
     /// The part as cut.json has it, for the fields the app does not edit.
     pub kept: Map<String, Value>,
 }
@@ -63,6 +95,8 @@ pub struct Parts {
     drag: Option<Option<usize>>,
     /// The limits that the rig has, by part name, to show them.
     pub limits: Vec<(String, String)>,
+    /// The patches of the last cut: the part above the hole, and the grey.
+    pub patches: Vec<(String, f64)>,
 }
 
 fn num_pair(v: &Value) -> Option<(f64, f64)> {
@@ -107,6 +141,7 @@ impl Parts {
                 pin: num_pair(&p["pin"]),
                 outline,
                 z: p["z"].as_f64().unwrap_or(i as f64),
+                patch: Patch::from_json(&p["patch"]),
                 kept: obj.clone(),
             });
         }
@@ -117,6 +152,7 @@ impl Parts {
                 pin: None,
                 outline: Outline::Rest,
                 z: 0.0,
+                patch: Patch::Picked,
                 kept: Map::new(),
             });
         }
@@ -128,6 +164,7 @@ impl Parts {
             undo: Vec::new(),
             drag: None,
             limits: Vec::new(),
+            patches: Vec::new(),
         }
     }
 
@@ -203,6 +240,9 @@ impl Parts {
             };
             if p.kept.get("z").and_then(Value::as_f64) != Some(p.z) {
                 set("z", Some(z));
+            }
+            if matches!(p.outline, Outline::Points(_)) {
+                set("patch", p.patch.to_json());
             }
             out.push(Value::Object(o));
         }
@@ -302,6 +342,7 @@ impl Parts {
             pin: None,
             outline: Outline::Points(Vec::new()),
             z: z.floor(),
+            patch: Patch::Picked,
             kept: Map::new(),
         });
         self.sel = self.list.len() - 1;
@@ -459,6 +500,9 @@ impl Parts {
                     None => ui.label("none"),
                 };
                 ui.end_row();
+                if matches!(self.list[i].outline, Outline::Points(_)) {
+                    self.patch_rows(ui, i);
+                }
             });
             ui.horizontal(|ui| {
                 if ui.button("To the front").clicked() {
@@ -476,6 +520,84 @@ impl Parts {
                 ui.colored_label(egui::Color32::from_rgb(230, 120, 40), p);
             }
         }
+    }
+
+    /// The hole under part `i` (B-026, D18): a paper patch with a picked
+    /// grey, a patch with Mikey's grey, or no patch.
+    fn patch_rows(&mut self, ui: &mut egui::Ui, i: usize) {
+        let picked = self
+            .patches
+            .iter()
+            .find(|p| p.0 == self.list[i].name)
+            .map(|p| p.1);
+        let mut patch = self.list[i].patch;
+        ui.label("Hole under it")
+            .on_hover_text("a part cut out of the middle of the rest leaves a hole there");
+        let is_grey = matches!(patch, Patch::Grey(_));
+        egui::ComboBox::from_id_salt("part-patch")
+            .selected_text(match patch {
+                Patch::Picked => "paper patch, grey from around it",
+                Patch::Grey(_) => "paper patch, my grey",
+                Patch::Open => "stays open",
+            })
+            .show_ui(ui, |ui| {
+                ui.selectable_value(
+                    &mut patch,
+                    Patch::Picked,
+                    "paper patch, grey from around it",
+                );
+                let mine = if is_grey {
+                    patch
+                } else {
+                    Patch::Grey(picked.unwrap_or(0.5))
+                };
+                ui.selectable_value(&mut patch, mine, "paper patch, my grey");
+                ui.selectable_value(&mut patch, Patch::Open, "stays open");
+            });
+        ui.end_row();
+        if patch != self.list[i].patch {
+            self.keep();
+            self.list[i].patch = patch;
+        }
+        let shown = match patch {
+            Patch::Grey(g) => Some(g),
+            Patch::Picked => picked,
+            Patch::Open => None,
+        };
+        ui.label("Patch grey");
+        ui.horizontal(|ui| {
+            if let Some(g) = shown {
+                let b = (g.clamp(0.0, 1.0) * 255.0).round() as u8;
+                let (r, _) = ui.allocate_exact_size(egui::vec2(28.0, 18.0), egui::Sense::hover());
+                ui.painter()
+                    .rect_filled(r, 2.0, egui::Color32::from_gray(b));
+                ui.painter().rect_stroke(
+                    r,
+                    2.0,
+                    egui::Stroke::new(1.0, egui::Color32::GRAY),
+                    egui::StrokeKind::Inside,
+                );
+            }
+            match patch {
+                Patch::Grey(mut g) => {
+                    let r = ui.add(egui::Slider::new(&mut g, 0.0..=1.0).step_by(0.01));
+                    if r.drag_started() || (r.changed() && !r.dragged()) {
+                        self.keep();
+                    }
+                    self.list[i].patch = Patch::Grey(g);
+                }
+                Patch::Picked => {
+                    ui.label(match picked {
+                        Some(g) => format!("{g:.2}, picked at the last cut"),
+                        None => "picked when you cut the parts".into(),
+                    });
+                }
+                Patch::Open => {
+                    ui.label("none: the part below shows its hole");
+                }
+            }
+        });
+        ui.end_row();
     }
 
     // --------------------------------------------------------- view
@@ -684,6 +806,21 @@ mod tests {
         assert!(parts.list.len() > 5);
         assert!(parts.problems().is_empty(), "{:?}", parts.problems());
         assert_eq!(parts.to_json(), cut["parts"]);
+    }
+
+    #[test]
+    fn a_patch_grey_and_an_open_hole_come_back_the_same() {
+        let parts = json!([
+            {"name": "body", "polygon": "rest", "z": 0},
+            {"name": "larm", "parent": "body", "polygon": [[0, 0], [9, 0], [9, 9]], "z": 1, "patch": 0.3},
+            {"name": "rfoot", "parent": "body", "polygon": [[0, 0], [9, 0], [9, 9]], "z": 2, "patch": false}
+        ]);
+        let mut p = Parts::from_cut(&json!({ "parts": parts }));
+        assert_eq!(p.list[1].patch, Patch::Grey(0.3));
+        assert_eq!(p.list[2].patch, Patch::Open);
+        assert_eq!(p.to_json(), parts);
+        p.list[1].patch = Patch::Picked;
+        assert!(p.to_json()[1].get("patch").is_none(), "picked: no field");
     }
 
     #[test]

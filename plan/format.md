@@ -322,6 +322,24 @@ The app's parts step (B-021) writes the `parts` of `cut.json`: `name`,
 `z`. It keeps the other fields of a part (`pad_px`, `shape`, a `null`).
 Then it runs `bent cut parts` and `bent cut limits`.
 
+**The paper patch** (B-026, D18). A part cut out of the middle of the
+`"rest"` part (an arm over the chest) leaves a hole in it. `bent cut
+parts` fills the hole with one flat grey in the rest part's PNG, so the
+rig and the game need nothing new. A hole is where the upper part
+was cut out and the rest part has no paper. The rest part must close it
+in on all 8 sides. So an arm that hangs beside the body gets
+no patch. A part can set `patch` in `cut.json`:
+
+- no `patch`: the grey is the median of the rest part's own pixels in a
+  3 px ring around the hole.
+- a number from 0 (black) to 1 (white): that grey.
+- `false`: the hole stays open.
+
+`bent cut parts` prints one line for each patch, for example `patch
+under larm: grey 0.14 (picked from around the hole), 8984 px`. The app
+reads these lines and shows the grey. A patch has no detail and no AI
+fill (D6).
+
 `bent cut limits` (D16) gives each part with a parent and no `limit` a
 first limit from its name, and writes the rig with the same layout. A
 jaw gets -30 to 0 if it points left of its pin, 0 to 30 if it points

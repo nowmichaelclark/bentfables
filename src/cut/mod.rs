@@ -15,7 +15,9 @@
 //!    shape (an open mouth): a polygon in picture pixels and a `grey`. An
 //!    optional `trim` list holds polygons that are cut away from the figure.
 //!    `options`: `pad`, `smooth`, `rim`, `levels`, `fringe`; a part may set
-//!    `pad_px`. `fringe` (B-015, on for every figure) takes the photo's
+//!    `pad_px`, and `patch` (B-026, `patch.rs`): the grey of the paper
+//!    patch in the hole that the part leaves in the rest part, or `false`.
+//!    `fringe` (B-015, on for every figure) takes the photo's
 //!    background out of the fine hairs at the figure's edge (`fringe.rs`):
 //!    `{"band": PX, "chroma": N}` changes it, `false` turns it off.
 //!
@@ -38,6 +40,7 @@ pub(crate) mod brush;
 mod font;
 pub(crate) mod fringe;
 pub(crate) mod limits;
+pub(crate) mod patch;
 pub(crate) mod pil;
 
 use pil::{Filter, Img, Window};
@@ -902,6 +905,61 @@ fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
         }
         drop((own, grown, below));
         crisp(&mut alpha, smooth);
+        // The paper patch (B-026, D18): only the rest part has holes, where
+        // a part above it was cut out of its middle.
+        let patch = if is_rest(i) {
+            let ww = win.2 - win.0;
+            let in_win = |img: &Img| -> Vec<u8> {
+                let mut v = Vec::with_capacity(ww * (win.3 - win.1));
+                for y in win.1..win.3 {
+                    v.extend_from_slice(&img.data[y * img.w + win.0..y * img.w + win.2]);
+                }
+                v
+            };
+            let mut ups: Vec<usize> = cut_idx
+                .iter()
+                .copied()
+                .filter(|&j| j != i && !is_rest(j))
+                .collect();
+            // The top part claims a pixel first.
+            ups.sort_by(|&a, &b| zf(b).total_cmp(&zf(a)));
+            let mut over = Vec::new();
+            for j in ups {
+                match &all[j]["patch"] {
+                    Value::Bool(false) => {
+                        println!("no patch under {}: its hole stays open", names[j]);
+                        continue;
+                    }
+                    v => over.push(patch::Over {
+                        name: names[j].into(),
+                        grey: v.as_f64(),
+                        region: plain(j, win).data,
+                    }),
+                }
+            }
+            let (cover, lines) = patch::find(
+                ww,
+                win.3 - win.1,
+                &alpha.data,
+                &in_win(&mask),
+                &in_win(&grey),
+                &over,
+            );
+            for l in &lines {
+                let how = if l.picked {
+                    "picked from around the hole"
+                } else {
+                    "set in cut.json"
+                };
+                println!(
+                    "patch under {}: grey {:.2} ({how}), {} px",
+                    l.name, l.grey, l.px
+                );
+            }
+            (!lines.is_empty()).then_some(cover)
+        } else {
+            None
+        };
         let b = alpha
             .bbox()
             .ok_or(format!("part {name}: nothing inside the mask"))?;
@@ -922,6 +980,21 @@ fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
             let e = e.crop(bx.0, bx.1, bx.2, bx.3);
             for (v, &k) in a.data.iter_mut().zip(&e.data) {
                 *v = ((*v as u32 * k as u32 + 127) / 255) as u8;
+            }
+        }
+        if let Some(cover) = &patch {
+            let ww = win.2 - win.0;
+            for y in 0..a.h {
+                for x in 0..a.w {
+                    let k = (bx.1 - win.1 + y) * ww + bx.0 - win.0 + x;
+                    if let Some(p) = cover[k] {
+                        let o = y * a.w + x;
+                        let al = a.data[o] as u32;
+                        g.data[o] =
+                            ((g.data[o] as u32 * al + p as u32 * (255 - al) + 127) / 255) as u8;
+                        a.data[o] = 255;
+                    }
+                }
             }
         }
         if rim > 0 {

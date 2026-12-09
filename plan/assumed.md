@@ -63,6 +63,20 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
   `plan/limits-log.md` before it sets limits for a new puppet. Ask Mikey:
   is that enough for now?
 
+## The paper patch (B-026), 2026-12-09
+
+- **A grey slider, not a colour wheel.** The work is black and white, so
+  the "colour picker" of D18 is a grey slider with a swatch. Ask Mikey:
+  is that enough?
+- **The first grey is the median around the hole.** For the kurd-man it
+  is 0.14 (dark, like the coat). Ask Mikey: does the patch look right when
+  the arm turns, or should it be lighter?
+- **A new grey shows after "Cut the parts".** The cut takes less than a
+  second for the kurd-man. Ask Mikey: should the stage show the grey at
+  once, while he drags the slider?
+- **Only the rest part gets a patch.** Other parts are whole polygons and
+  have no holes.
+
 ## The parts in the app (B-021), 2026-12-09
 
 - **Claude's first limits are rules, not a live Claude.** The app cannot

@@ -2,17 +2,6 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-026 A paper patch under a cut part
-
-D18. When `bent cut parts` cuts a part out of the middle of the figure
-(the kurd-man's larm over his chest), the body has a hole. Fill it with
-a flat paper patch. Pick the first colour (grey) from the pixels around
-the cut, and let Mikey change it with a colour picker in the app. A part
-can say that its hole stays open. No AI fill (D6).
-
-Done when: the kurd-man's body has no hole under the larm, Mikey can
-change the patch colour, and the checks pass.
-
 ## B-027 A new scene in the app
 
 Mikey, 2026-12-09: "it's strange that I couldn't make a new scene." Add
