@@ -193,6 +193,32 @@ that time. Its ease is `inout` and its label is the part's name and
 { "t": 1.0, "who": "skunk", "part": "jaw", "turn": 20.0, "ease": "inout", "take": "jaw-pose" }
 ```
 
+**Scale and move pose keys** (B-025). A pose key can also set `scale`
+or `move`, with the same steps. C picks the channel (turn, squash and
+stretch, move), and W picks the whole puppet of the part or the part
+alone. A key of the whole puppet has no `part`, and its label is the
+member's name and `-pose`. Each part of a figure with more than one part
+can be picked, so a body without a parent can breathe. A pose key sets
+only its own channel, and X deletes only that channel at that time. A
+key that still sets another channel stays.
+
+- **Squash and stretch**: a drag to the right makes the part wider (x),
+  a drag up makes it taller (y), 0.002 for each window pixel. Up and Down
+  change y by 0.1 each second. The value is to 0.001.
+- **Move**: the part follows the drag on the picture. The key holds the
+  move in its frame: the parent's picture pixels, or stage pixels for a
+  whole member. Up and Down move it by 40 of those pixels each second.
+  The value is to 0.01.
+- The app's joint view has fields for the value, so Mikey can type it.
+
+A take (while the scene plays) and a limit are only for the `turn` of a
+part.
+
+```json
+{ "t": 1.8, "who": "skunk", "part": "body", "scale": [1.0, 1.02], "ease": "inout", "take": "body-pose" },
+{ "t": 2.0, "who": "skunk", "move": [-18.0, 4.0], "ease": "inout", "take": "skunk-pose" }
+```
+
 **Limits** (B-014, B-017). When a joint has a limit, a take and a pose
 stop at it, unless the limit is unlocked. Each limit opens locked or
 unlocked, as the rig saves it. L unlocks the limit of

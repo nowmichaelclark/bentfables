@@ -29,3 +29,4 @@ Ideas for later, one line each.
 - The app's source form: fill in the author, the licence and the title from the page link (for example with the Wikimedia Commons API). Also find and download the largest version of the picture. Mikey asked for both on 2026-12-09.
 - The app: move a cut-out to a bigger copy of the same picture. Scale the mask, the brush, the part outlines and the pins to the new size, and cut the parts again (first use: the kurd-man, 500 x 819 to the 538 x 881 Commons original). Mikey asked for it on 2026-12-09.
 - The app: draw the stage again at the zoom, so that a zoom past 2x is sharp. Now the zoom enlarges the picture of at most 960 pixels (B-024).
+- The app: Puppet mode picks only figures with more than one part, so a one-part prop (a leaf) cannot get a move key in the app yet. Let W (the whole puppet) pick a prop too (B-025).

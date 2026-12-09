@@ -1,6 +1,8 @@
 //! `bent puppet`: plays a scene in a window, in a loop, in real time.
 //! Mikey moves one joint like a puppet while it plays. A take is saved as
 //! plain `turn` keys in the scene file (`plan/format.md`, "Puppet takes").
+//! When paused, a pose key sets the turn, the scale or the move of a part
+//! or of the whole puppet (B-025).
 //! A joint can have a limit, a range of motion (B-014, D13).
 
 mod cast;
@@ -8,9 +10,10 @@ mod cast;
 use cast::Snap;
 pub use cast::{CAST_HELP, rig_files};
 
+pub use crate::anim::Channel;
 use crate::format::{self, Key, STAGE_W};
 use crate::grain::Grain;
-use crate::stage::Stage;
+use crate::stage::{Live, Stage};
 use minifb::{Key as K, KeyRepeat, MouseButton, MouseMode, Window, WindowOptions};
 use serde_json::{Map, Value, json};
 use std::path::{Path, PathBuf};
@@ -21,6 +24,14 @@ use tiny_skia::Pixmap;
 const MOUSE_GAIN: f32 = 0.5;
 /// Degrees of turn each second while an arrow key is held.
 const KEY_SPEED: f32 = 90.0;
+/// Scale for each window pixel of a drag (B-025): right is wider, up is
+/// taller.
+const SCALE_GAIN: f32 = 0.002;
+/// Scale each second while Up or Down is held.
+const SCALE_KEY_SPEED: f32 = 0.1;
+/// A move each second while Up or Down is held, in the pixels of its
+/// frame.
+const MOVE_KEY_SPEED: f32 = 40.0;
 /// A thinned take stays within this many degrees of what Mikey did.
 const THIN_TOLERANCE: f32 = 0.5;
 
@@ -32,6 +43,10 @@ Drag up or down with the left mouse button, or hold Up or Down:
 K  set a key of the pose     X  delete the key at this drawing (paused)
 [ ]  the last or the next key of the joint (paused)    H  light on or off
 Left, Right  one drawing back or on (when paused)      Home  the start
+C  the channel that a pose sets: turn, squash and stretch, move
+   (squash and stretch: drag right for wider, up for taller;
+    move: the part follows the drag; Up and Down work too)
+W  the whole puppet of the joint, or the joint alone
 L  lock or unlock the limit of the joint
 N  move the near edge of the limit to this turn, and lock it
 Drag a yellow limit line, or the dot at its end, to move that edge.
@@ -134,6 +149,7 @@ pub struct Joint {
     pub name: String,
 }
 
+#[cfg(test)]
 pub fn joints(stage: &Stage) -> Vec<Joint> {
     let mut out = Vec::new();
     for (mi, m) in stage.cast.iter().enumerate() {
@@ -149,6 +165,28 @@ pub fn joints(stage: &Stage) -> Vec<Joint> {
                     name: p.name.clone(),
                 });
             }
+        }
+    }
+    out
+}
+
+/// The parts that the puppet tools pick (B-025): each part of a figure
+/// with more than one part, in rig order. A joint is one of them. A part
+/// without a parent (a body) can turn, scale and move too, but it has no
+/// limit.
+pub fn movable(stage: &Stage) -> Vec<Joint> {
+    let mut out = Vec::new();
+    for (mi, m) in stage.cast.iter().enumerate() {
+        if m.parts.len() < 2 {
+            continue;
+        }
+        for (pi, p) in m.parts.iter().enumerate() {
+            out.push(Joint {
+                member: mi,
+                part: pi,
+                who: m.name.clone(),
+                name: p.name.clone(),
+            });
         }
     }
     out
@@ -247,14 +285,38 @@ pub fn apply_take(keys: &mut Vec<Value>, who: &str, part: &str, samples: &[(f32,
     }
 }
 
+#[cfg(test)]
 fn same_part(k: &Map<String, Value>, who: &str, part: &str) -> bool {
-    k.get("who").and_then(Value::as_str) == Some(who)
-        && k.get("part").and_then(Value::as_str) == Some(part)
+    same_target(k, who, Some(part))
 }
 
+/// True if the key is of `who` and of `part`. With no part: a key of the
+/// whole cast member.
+fn same_target(k: &Map<String, Value>, who: &str, part: Option<&str>) -> bool {
+    k.get("who").and_then(Value::as_str) == Some(who)
+        && k.get("part").and_then(Value::as_str) == part
+}
+
+/// The channels a key can set.
+const CHANNELS: [&str; 4] = ["turn", "move", "scale", "show"];
+
+#[cfg(test)]
 /// Takes the `turn` of `part` away from the keys at time `t`. A key that
 /// still sets another channel stays. Returns true if a turn went away.
 pub fn remove_turn_at(keys: &mut Vec<Value>, who: &str, part: &str, t: f32) -> bool {
+    remove_channel_at(keys, who, Some(part), Channel::Turn, t)
+}
+
+/// Takes channel `ch` of `part` (no part: of the whole member) away from
+/// the keys at time `t`. A key that still sets another channel stays.
+/// Returns true if a value went away.
+pub fn remove_channel_at(
+    keys: &mut Vec<Value>,
+    who: &str,
+    part: Option<&str>,
+    ch: Channel,
+    t: f32,
+) -> bool {
     let t = round3(t);
     let mut removed = false;
     keys.retain_mut(|k| {
@@ -262,40 +324,82 @@ pub fn remove_turn_at(keys: &mut Vec<Value>, who: &str, part: &str, t: f32) -> b
             return true;
         };
         let kt = obj.get("t").and_then(Value::as_f64).unwrap_or(f64::NAN);
-        if !same_part(obj, who, part) || (kt - t).abs() > 1e-6 || !obj.contains_key("turn") {
+        if !same_target(obj, who, part) || (kt - t).abs() > 1e-6 || !obj.contains_key(ch.key()) {
             return true;
         }
-        obj.remove("turn");
+        obj.remove(ch.key());
         removed = true;
-        ["move", "scale", "show"]
-            .iter()
-            .any(|c| obj.contains_key(*c))
+        CHANNELS.iter().any(|c| obj.contains_key(*c))
     });
     removed
 }
 
+#[cfg(test)]
 /// Sets a pose key: a `turn` key of `part` at time `t`, with a smooth
 /// ease and the label `<part>-pose`. It replaces a turn at the same time.
 pub fn set_pose_key(keys: &mut Vec<Value>, who: &str, part: &str, t: f32, turn: f32) {
-    remove_turn_at(keys, who, part, t);
+    set_channel_key(keys, who, Some(part), Channel::Turn, t, [turn, 0.0]);
+}
+
+/// The value of channel `ch` as JSON: a turn to 0.01 degree, a move to
+/// 0.01 pixel, a scale to 0.001.
+fn channel_json(ch: Channel, v: [f32; 2]) -> Value {
+    let r = |v: f32, k: f64| json!((v as f64 * k).round() / k);
+    match ch {
+        Channel::Turn => r(v[0], 100.0),
+        Channel::Move => json!([r(v[0], 100.0), r(v[1], 100.0)]),
+        Channel::Scale => json!([r(v[0], 1000.0), r(v[1], 1000.0)]),
+    }
+}
+
+/// Sets a pose key of channel `ch` of `part` (no part: of the whole
+/// member) at time `t` (B-025). Its ease is smooth and its label is
+/// `<part>-pose` (`<who>-pose` for a whole member). It replaces a value
+/// of the same channel at the same time.
+pub fn set_channel_key(
+    keys: &mut Vec<Value>,
+    who: &str,
+    part: Option<&str>,
+    ch: Channel,
+    t: f32,
+    v: [f32; 2],
+) {
+    remove_channel_at(keys, who, part, ch, t);
     let mut k = Map::new();
     k.insert("t".into(), json!(round3(t)));
     k.insert("who".into(), json!(who));
-    k.insert("part".into(), json!(part));
-    k.insert("turn".into(), json!((turn as f64 * 100.0).round() / 100.0));
+    if let Some(p) = part {
+        k.insert("part".into(), json!(p));
+    }
+    k.insert(ch.key().into(), channel_json(ch, v));
     k.insert("ease".into(), json!(POSE_EASE));
-    k.insert("take".into(), json!(format!("{part}-pose")));
+    k.insert(
+        "take".into(),
+        json!(format!("{}-pose", part.unwrap_or(who))),
+    );
     keys.push(Value::Object(k));
 }
 
+#[cfg(test)]
 /// The times of the `turn` keys of `part`, sorted, and for each one
 /// whether it is a pose key.
 pub fn turn_keys(keys: &[Value], who: &str, part: &str) -> Vec<(f32, bool)> {
-    let pose = format!("{part}-pose");
+    channel_keys(keys, who, Some(part), Channel::Turn)
+}
+
+/// The times of the keys of channel `ch` of `part` (no part: of the
+/// whole member), sorted, and for each one whether it is a pose key.
+pub fn channel_keys(
+    keys: &[Value],
+    who: &str,
+    part: Option<&str>,
+    ch: Channel,
+) -> Vec<(f32, bool)> {
+    let pose = format!("{}-pose", part.unwrap_or(who));
     let mut out: Vec<(f32, bool)> = keys
         .iter()
         .filter_map(Value::as_object)
-        .filter(|k| same_part(k, who, part) && k.contains_key("turn"))
+        .filter(|k| same_target(k, who, part) && k.contains_key(ch.key()))
         .filter_map(|k| {
             let t = k.get("t")?.as_f64()? as f32;
             Some((t, k.get("take").and_then(Value::as_str) == Some(&pose)))
@@ -598,6 +702,10 @@ pub enum Act {
     DeleteKey,
     Lock,
     Near,
+    /// The next channel that a pose sets: turn, scale, move (B-025).
+    NextChannel,
+    /// The whole puppet, or the picked part alone (B-025).
+    Whole,
     /// Cast work (B-019): one step to the front or to the back, a bit
     /// bigger or smaller.
     Front,
@@ -634,8 +742,17 @@ pub struct Step {
 }
 
 /// What the picture shows: (drawing, live value, joint, keys version,
-/// light, tools).
-type Shown = (u32, Option<(usize, usize, f32)>, usize, usize, bool, bool);
+/// light, tools, channel, whole).
+type Shown = (u32, Option<Live>, usize, usize, bool, bool, Channel, bool);
+
+/// A value of a channel as text.
+pub fn value_text(ch: Channel, v: [f32; 2]) -> String {
+    match ch {
+        Channel::Turn => format!("{:.1}°", v[0]),
+        Channel::Scale => format!("x {:.3}, y {:.3}", v[0], v[1]),
+        Channel::Move => format!("x {:.1}, y {:.1}", v[0], v[1]),
+    }
+}
 
 /// A scene open for play and puppet work: the scene, the keys, the limits
 /// and the picture. `bent puppet` and `bent app` both drive it.
@@ -670,12 +787,19 @@ pub struct Session {
     /// The keys and the cast before each change, for Z.
     undo: Vec<Snap>,
     unsaved: usize,
-    /// A pose while paused, before K sets it as a key: the turn, and the
-    /// joint and the drawing that it belongs to.
-    pose: Option<f32>,
+    /// A pose while paused, before K sets it as a key: the value of the
+    /// channel (a turn is `[turn, 0]`), and the part and the drawing that
+    /// it belongs to.
+    pose: Option<[f32; 2]>,
     pose_at: (usize, u32),
-    /// A drag while paused: (mouse height, turn) when it started.
-    pose_drag: Option<(f32, f32)>,
+    /// A drag while paused: the mouse (x, y) and the value when it started.
+    pose_drag: Option<(f32, f32, [f32; 2])>,
+    /// The channel that a pose sets (B-025): turn, scale or move.
+    channel: Channel,
+    /// On: a pose moves the whole puppet of the picked part (B-025).
+    whole: bool,
+    /// A value typed in the app, for the next step.
+    typed: Option<[f32; 2]>,
     light: bool,
     /// Show the puppet tools on the picture: the ring on the pin, the
     /// limit lines and the key strip. Off, the picture is the scene.
@@ -752,7 +876,7 @@ impl Session {
         stage.keep_small_levels(w);
         stage.quality = tiny_skia::FilterQuality::Bilinear;
         let grain = Grain::new(stage.seed, stage.grain, w, h);
-        let joints = joints(&stage);
+        let joints = movable(&stage);
         let layers = layers(&stage, w, h);
         let ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);
         let saved = rig_limits(scene, &doc.cast()?, &stage, &joints)?;
@@ -785,6 +909,9 @@ impl Session {
             pose: None,
             pose_at: (usize::MAX, u32::MAX),
             pose_drag: None,
+            channel: Channel::Turn,
+            whole: false,
+            typed: None,
             light: true,
             tools: true,
             keys_version: 0,
@@ -839,6 +966,102 @@ impl Session {
             None => (String::new(), 0, 0),
         }
     }
+    /// The channel that a pose sets, and whether it moves the whole
+    /// puppet (B-025).
+    pub fn channel(&self) -> (Channel, bool) {
+        (self.channel, self.whole)
+    }
+    pub fn set_channel(&mut self, ch: Channel, whole: bool) {
+        if (ch, whole) != (self.channel, self.whole) && self.take.is_none() {
+            self.channel = ch;
+            self.whole = whole;
+            self.drop_pose();
+        }
+    }
+    /// The channel in words.
+    pub fn channel_name(&self) -> &'static str {
+        match self.channel {
+            Channel::Turn => "turn",
+            Channel::Scale => "squash and stretch",
+            Channel::Move => "move",
+        }
+    }
+    /// The part that a pose sets (none: the whole puppet), as an index
+    /// and as a name.
+    fn target_part(&self) -> (Option<usize>, Option<String>) {
+        match self.joints.get(self.ji) {
+            Some(j) if !self.whole => (Some(j.part), Some(j.name.clone())),
+            _ => (None, None),
+        }
+    }
+    /// The name of what a pose sets: the part, or the whole puppet.
+    pub fn target_name(&self) -> String {
+        match self.joints.get(self.ji) {
+            Some(j) if self.whole => format!("all of {}", j.who),
+            Some(j) => j.name.clone(),
+            None => String::new(),
+        }
+    }
+    /// The value of the channel on the picture now: the pose, or the keys.
+    pub fn value(&self) -> [f32; 2] {
+        let ch = self.channel;
+        if let Some(l) = self.stage.live
+            && let Some(j) = self.joints.get(self.ji)
+            && l.member == j.member
+            && l.part == self.target_part().0
+            && l.channel == ch
+        {
+            return l.v;
+        }
+        match self.joints.get(self.ji) {
+            Some(j) => self.stage.keyed(j.member, self.target_part().0, ch, self.t),
+            None => ch.start(),
+        }
+    }
+    /// The value of the channel as text.
+    pub fn value_text(&self) -> String {
+        value_text(self.channel, self.value())
+    }
+    /// Poses the channel to `v`, as a drag does, for the next step. Only
+    /// when paused; K then sets the key.
+    pub fn set_value(&mut self, v: [f32; 2]) {
+        if !self.playing && self.take.is_none() {
+            self.typed = Some(v);
+        }
+    }
+    /// Forgets a pose that is not a key.
+    fn drop_pose(&mut self) {
+        self.pose = None;
+        self.pose_drag = None;
+        self.typed = None;
+        self.stopped = None;
+        self.stage.live = None;
+    }
+    /// The value after a drag of (dx, dy) picture pixels from `base`.
+    fn dragged(&self, base: [f32; 2], dx: f32, dy: f32, t: f32) -> [f32; 2] {
+        match self.channel {
+            // Up turns counterclockwise (a negative angle).
+            Channel::Turn => [base[0] + dy * MOUSE_GAIN, 0.0],
+            Channel::Scale => [base[0] + dx * SCALE_GAIN, base[1] - dy * SCALE_GAIN],
+            Channel::Move => {
+                // The drag in the frame of the move: the part follows the
+                // mouse.
+                let j = &self.joints[self.ji];
+                let f = self
+                    .stage
+                    .move_frame(j.member, self.target_part().0, t, self.w);
+                let det = f.sx * f.sy - f.kx * f.ky;
+                if det.abs() < 1e-9 {
+                    return base;
+                }
+                [
+                    base[0] + (f.sy * dx - f.kx * dy) / det,
+                    base[1] + (-f.ky * dx + f.sx * dy) / det,
+                ]
+            }
+        }
+    }
+
     /// The limit dial of the picked joint (B-024).
     pub fn dial(&self) -> Dial {
         Dial {
@@ -1004,13 +1227,31 @@ impl Session {
         if self.take.is_none() && input.has(Act::LastJoint) {
             self.ji = (self.ji + n - 1) % n;
         }
+        if self.take.is_none() && input.has(Act::NextChannel) {
+            self.channel = self.channel.next();
+            self.drop_pose();
+            self.note = format!("a pose sets {}", self.channel_name());
+        }
+        if self.take.is_none() && input.has(Act::Whole) {
+            self.whole = !self.whole;
+            self.drop_pose();
+            self.note = if self.whole {
+                "a pose moves the whole puppet".into()
+            } else {
+                "a pose moves the picked part".into()
+            };
+        }
         let ji = self.ji;
         let j = self.joints[ji].clone();
+        let (part_ix, part_name) = self.target_part();
+        let ch = self.channel;
+        // Takes and limits are of the turn of a part (B-025).
+        let turning = ch == Channel::Turn && !self.whole;
         let back = input.has(Act::LastKey);
         let on = input.has(Act::NextKey);
         if !self.playing && (back || on) {
             let now_d = (self.playhead * fps + 1e-3).floor();
-            let ds = turn_keys(&self.doc.keys_json(), &j.who, &j.name)
+            let ds = channel_keys(&self.doc.keys_json(), &j.who, part_name.as_deref(), ch)
                 .into_iter()
                 .map(|k| (k.0 * fps).round());
             let to = if on {
@@ -1020,7 +1261,7 @@ impl Session {
             };
             match to {
                 Some(kd) => self.playhead = kd / fps,
-                None => self.note = format!("no more keys of {}", j.name),
+                None => self.note = format!("no more {} keys of {}", ch.key(), self.target_name()),
             }
         }
         if self.take.is_none() && input.has(Act::Undo) {
@@ -1060,6 +1301,7 @@ impl Session {
         self.was_down = input.mouse_down;
         if press
             && self.take.is_none()
+            && turning
             && let (Some(l), Some(e)) = (self.limits[ji], self.edge_at(input.mouse_x, mouse_y))
         {
             self.edge_drag = Some((e, l));
@@ -1092,6 +1334,13 @@ impl Session {
         let mouse_down = input.mouse_down && self.edge_drag.is_none();
         let (up, down) = (input.up, input.down);
         let held = mouse_down || up || down;
+        if !turning && held && self.playing && self.take.is_none() {
+            self.note = format!(
+                "pause first (Space): {} is set pose by pose",
+                self.channel_name()
+            );
+        }
+        let held = held && turning;
         if let Some(tk) = &mut self.take
             && (wrapped || !held || !self.playing)
         {
@@ -1149,46 +1398,61 @@ impl Session {
             if tk.samples.last().is_none_or(|s| s.0 != t) {
                 tk.samples.push((t, tk.value));
             }
-            self.stage.live = Some((j.member, j.part, tk.value));
+            self.stage.live = Some(Live::turn(j.member, j.part, tk.value));
         }
 
-        // Pose by pose, while paused (D12).
+        // Pose by pose, while paused (D12). The pose sets one channel of
+        // the part or of the whole puppet (B-025).
         if !self.playing && self.take.is_none() {
-            let now_value = self.pose.unwrap_or_else(|| {
-                self.stage.cast[j.member].parts[j.part]
-                    .ch
-                    .turn
-                    .at(t, [0.0, 0.0])[0]
-            });
-            // The pose starts within half a turn of the limit, so that a
+            let now_value = self
+                .pose
+                .unwrap_or_else(|| self.stage.keyed(j.member, part_ix, ch, t));
+            // A turn starts within half a turn of the limit, so that a
             // turn a whole turn off (Mikey's larm, B-024) comes back.
-            let limit = self.limits[ji];
-            let start = Limit::near_turn(limit, now_value);
+            let limit = if turning { self.limits[ji] } else { None };
+            let start = match ch {
+                Channel::Turn => [Limit::near_turn(limit, now_value[0]), 0.0],
+                _ => now_value,
+            };
             let mut v = start;
             if mouse_down {
-                let (py, base) = *self.pose_drag.get_or_insert((mouse_y, start));
-                // Up turns counterclockwise (a negative angle).
-                v = base - (py - mouse_y) * MOUSE_GAIN;
+                let (px, py, base) = *self
+                    .pose_drag
+                    .get_or_insert((input.mouse_x, mouse_y, start));
+                v = self.dragged(base, input.mouse_x - px, mouse_y - py, t);
             } else {
                 self.pose_drag = None;
             }
+            // Up turns counterclockwise, stretches up and moves up.
+            let k = dt
+                * match ch {
+                    Channel::Turn => -KEY_SPEED,
+                    Channel::Scale => SCALE_KEY_SPEED,
+                    Channel::Move => -MOVE_KEY_SPEED,
+                };
+            let i = if ch == Channel::Turn { 0 } else { 1 };
             if up {
-                v -= KEY_SPEED * dt;
+                v[i] += k;
             }
             if down {
-                v += KEY_SPEED * dt;
+                v[i] -= k;
             }
-            if v != start {
-                let c = limit.map_or(v, |l| l.clamp(v));
-                if c != v && mouse_down {
-                    self.pose_drag = Some((mouse_y, c));
+            if let Some(typed) = self.typed.take() {
+                v = typed;
+            }
+            if v != start && ch == Channel::Turn {
+                let c = limit.map_or(v[0], |l| l.clamp(v[0]));
+                if c != v[0]
+                    && let Some(d) = &mut self.pose_drag
+                {
+                    *d = (input.mouse_x, mouse_y, [c, 0.0]);
                 }
-                self.stopped = if c != v {
-                    limit.and_then(|l| l.past(v))
+                self.stopped = if c != v[0] {
+                    limit.and_then(|l| l.past(v[0]))
                 } else {
                     None
                 };
-                v = c;
+                v[0] = c;
             }
             if v != start {
                 self.pose = Some(v);
@@ -1199,21 +1463,23 @@ impl Session {
             if set || del {
                 let mut keys = self.doc.keys_json();
                 let before = keys.clone();
+                let name = self.target_name();
+                let what = self.channel_name();
                 let changed = if set {
                     let fresh = self.pose.is_some();
-                    set_pose_key(&mut keys, &j.who, &j.name, t, v);
-                    self.note = format!("key of {} at {t:.2} s: {v:.1} degrees", j.name);
+                    set_channel_key(&mut keys, &j.who, part_name.as_deref(), ch, t, v);
+                    self.note = format!("{what} key of {name} at {t:.2} s: {}", value_text(ch, v));
                     if !fresh {
                         // Mikey's note (B-024): a key without a new pose
-                        // keeps the turn that was already here.
-                        self.note += " (no new pose here: the key keeps the turn that was here)";
+                        // keeps the value that was already here.
+                        self.note += " (no new pose here: the key keeps the value that was here)";
                     }
                     true
-                } else if remove_turn_at(&mut keys, &j.who, &j.name, t) {
-                    self.note = format!("deleted the key of {} at {t:.2} s", j.name);
+                } else if remove_channel_at(&mut keys, &j.who, part_name.as_deref(), ch, t) {
+                    self.note = format!("deleted the {what} key of {name} at {t:.2} s");
                     true
                 } else {
-                    self.note = format!("no key of {} at {t:.2} s", j.name);
+                    self.note = format!("no {what} key of {name} at {t:.2} s");
                     false
                 };
                 if changed {
@@ -1230,22 +1496,29 @@ impl Session {
                     self.pose_drag = None;
                 }
             }
-            self.stage.live = self.pose.map(|v| (j.member, j.part, v));
+            self.stage.live = self.pose.map(|v| Live {
+                member: j.member,
+                part: part_ix,
+                channel: ch,
+                v,
+            });
         } else if self.playing && input.has(Act::SetKey) {
             self.note = "pause first (Space): K sets a key at a drawing".into();
         }
 
         // The limit of the joint (B-014).
         self.cur = match self.stage.live {
-            Some((m, p, v)) if (m, p) == (j.member, j.part) => v,
-            _ => self.stage.cast[j.member].parts[j.part]
-                .ch
-                .turn
-                .at(t, [0.0, 0.0])[0],
+            Some(l) if (l.member, l.part, l.channel) == (j.member, Some(j.part), Channel::Turn) => {
+                l.v[0]
+            }
+            _ => self.stage.keyed(j.member, Some(j.part), Channel::Turn, t)[0],
         };
         let cur = self.cur;
-        let lock = input.has(Act::Lock);
-        let near = self.take.is_none() && input.has(Act::Near);
+        let lock = turning && input.has(Act::Lock);
+        let near = turning && self.take.is_none() && input.has(Act::Near);
+        if !turning && (input.has(Act::Lock) || input.has(Act::Near)) {
+            self.note = "a limit is of the turn of a part (C picks turn, W the part)".into();
+        }
         if lock || near {
             let new = match self.limits[ji] {
                 Some(mut l) if lock => {
@@ -1325,6 +1598,8 @@ impl Session {
             self.keys_version,
             self.light,
             self.tools,
+            self.channel,
+            self.whole,
         );
         if self.drawn == Some(state) {
             return false;
@@ -1342,11 +1617,23 @@ impl Session {
             .get(self.ji)
             .filter(|_| self.tools && !self.place)
         {
-            let (px, py) = self.stage.pin_at(j.member, j.part, t, w);
-            let limit = self.limits[self.ji];
+            let (px, py) = if self.whole {
+                self.stage.origin_at(j.member, t, w)
+            } else {
+                self.stage.pin_at(j.member, j.part, t, w)
+            };
+            // Limit lines only for the turn of a part (B-025).
+            let turning = self.channel == Channel::Turn && !self.whole;
+            let limit = self.limits[self.ji].filter(|_| turning);
             if self.light || limit.is_some() {
                 self.mask.fill(tiny_skia::Color::TRANSPARENT);
-                if self.stage.draw_part(j.member, j.part, t, &mut self.mask) {
+                let drawn = if self.whole {
+                    self.stage.draw_member(j.member, t, &mut self.mask);
+                    true
+                } else {
+                    self.stage.draw_part(j.member, j.part, t, &mut self.mask)
+                };
+                if drawn {
                     if self.light {
                         highlight(&mut self.buf, w, h, &self.mask);
                     }
@@ -1363,7 +1650,8 @@ impl Session {
                 }
             }
             mark(&mut self.buf, w, h, px, py, self.take.is_some());
-            let keys = turn_keys(&self.doc.keys_json(), &j.who, &j.name);
+            let part = (!self.whole).then_some(j.name.as_str());
+            let keys = channel_keys(&self.doc.keys_json(), &j.who, part, self.channel);
             key_strip(&mut self.buf, w, h, &keys, self.stage.length, self.fps, d);
         }
         time_bar(&mut self.buf, w, h, t / self.stage.length);
@@ -1396,6 +1684,8 @@ fn keys_of_window(window: &Window) -> Input {
         (once(K::X) || once(K::Delete), Act::DeleteKey),
         (once(K::L), Act::Lock),
         (once(K::N), Act::Near),
+        (once(K::C), Act::NextChannel),
+        (once(K::W), Act::Whole),
     ] {
         if pressed {
             acts.push(act);
@@ -2023,6 +2313,178 @@ mod tests {
     }
 
     #[test]
+    fn channel_keys_set_and_delete_one_channel() {
+        let mut keys = vec![json!({"t": 1.0, "who": "s", "part": "body", "turn": 5.0})];
+        set_channel_key(
+            &mut keys,
+            "s",
+            Some("body"),
+            Channel::Scale,
+            1.0,
+            [1.0, 1.0204],
+        );
+        set_channel_key(&mut keys, "s", None, Channel::Move, 1.0, [-18.0, 4.0]);
+        assert_eq!(
+            keys[1],
+            json!({"t": 1.0, "who": "s", "part": "body", "scale": [1.0, 1.02],
+                    "ease": "inout", "take": "body-pose"})
+        );
+        assert_eq!(
+            keys[2],
+            json!({"t": 1.0, "who": "s", "move": [-18.0, 4.0],
+                    "ease": "inout", "take": "s-pose"})
+        );
+        assert_eq!(
+            channel_keys(&keys, "s", Some("body"), Channel::Scale),
+            vec![(1.0, true)]
+        );
+        assert_eq!(
+            channel_keys(&keys, "s", None, Channel::Move),
+            vec![(1.0, true)]
+        );
+        // A key of the whole member is not a key of a part.
+        assert!(channel_keys(&keys, "s", None, Channel::Scale).is_empty());
+        // X takes away only its channel: the turn stays.
+        assert!(remove_channel_at(
+            &mut keys,
+            "s",
+            Some("body"),
+            Channel::Scale,
+            1.0
+        ));
+        assert!(!remove_channel_at(
+            &mut keys,
+            "s",
+            Some("body"),
+            Channel::Scale,
+            1.0
+        ));
+        assert_eq!(keys.len(), 2);
+        assert_eq!(keys[0]["turn"], json!(5.0));
+    }
+
+    /// A copy of the shapes scene for one test, and a session on it.
+    fn shapes_session(tag: &str) -> (PathBuf, Session) {
+        let path = repo(&format!(
+            "scenes/test-{tag}-{}.scene.json",
+            std::process::id()
+        ));
+        std::fs::copy(repo("scenes/shapes.scene.json"), &path).unwrap();
+        let s = Session::open(&path, 320).unwrap();
+        (path, s)
+    }
+
+    fn at(acts: &[Act], mouse_down: bool, mouse_x: f32, mouse_y: f32) -> Input {
+        Input {
+            acts: acts.to_vec(),
+            mouse_down,
+            mouse_x,
+            mouse_y,
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn a_part_without_a_parent_breathes() {
+        // B-025: pick the body, squash and stretch, type a value, K.
+        let (path, mut s) = shapes_session("breathe");
+        let root = s
+            .joints
+            .iter()
+            .position(|j| s.stage.cast[j.member].parts[j.part].parent.is_none())
+            .expect("a figure has a part without a parent");
+        s.ji = root;
+        s.step(0.02, &at(&[Act::PlayPause], false, 0.0, 0.0))
+            .unwrap();
+        s.set_channel(Channel::Scale, false);
+        assert_eq!(s.value(), [1.0, 1.0]);
+        s.set_value([1.0, 1.02]);
+        s.step(0.02, &at(&[], false, 0.0, 0.0)).unwrap();
+        assert_eq!(s.value(), [1.0, 1.02]);
+        s.step(0.02, &at(&[Act::SetKey], false, 0.0, 0.0)).unwrap();
+        let keys = s.doc.keys_json();
+        std::fs::remove_file(&path).unwrap();
+        let j = &s.joints[root];
+        let k = keys
+            .iter()
+            .find(|k| k["part"] == json!(j.name) && k["take"] == json!(format!("{}-pose", j.name)))
+            .expect("a scale key");
+        assert_eq!(k["scale"], json!([1.0, 1.02]));
+        assert_eq!(k["ease"], json!("inout"));
+        // The key plays.
+        assert_eq!(
+            s.stage.keyed(j.member, Some(j.part), Channel::Scale, s.t),
+            [1.0, 1.02]
+        );
+    }
+
+    #[test]
+    fn the_skunk_can_breathe() {
+        // B-025, "Done when": the skunk's body is a pick, and two scale
+        // keys make it breathe.
+        let path = repo(&format!(
+            "scenes/test-skunk-{}.scene.json",
+            std::process::id()
+        ));
+        std::fs::copy(repo("scenes/skunk.scene.json"), &path).unwrap();
+        let mut s = Session::open(&path, 320).unwrap();
+        std::fs::remove_file(&path).unwrap();
+        s.ji = s
+            .joints
+            .iter()
+            .position(|j| j.who == "skunk" && j.name == "body")
+            .expect("the skunk's body is a pick");
+        s.step(0.02, &at(&[Act::PlayPause], false, 0.0, 0.0))
+            .unwrap();
+        s.set_channel(Channel::Scale, false);
+        s.playhead = 1.0;
+        s.set_value([1.0, 1.03]);
+        s.step(0.0, &at(&[], false, 0.0, 0.0)).unwrap();
+        s.step(0.0, &at(&[Act::SetKey], false, 0.0, 0.0)).unwrap();
+        let j = s.joints[s.ji].clone();
+        assert_eq!(
+            s.stage.keyed(j.member, Some(j.part), Channel::Scale, 1.0),
+            [1.0, 1.03]
+        );
+        let keys = s.doc.keys_json();
+        assert!(keys.iter().any(|k| k["part"] == json!("body")
+            && k["t"] == json!(1.0)
+            && k["scale"] == json!([1.0, 1.03])));
+    }
+
+    #[test]
+    fn a_drag_moves_the_whole_puppet_in_stage_pixels() {
+        let (path, mut s) = shapes_session("move");
+        s.step(0.02, &at(&[Act::PlayPause], false, 0.0, 0.0))
+            .unwrap();
+        for act in [Act::NextChannel, Act::NextChannel, Act::Whole] {
+            s.step(0.02, &at(&[act], false, 0.0, 0.0)).unwrap();
+        }
+        assert_eq!(s.channel(), (Channel::Move, true));
+        let j = s.joints[s.ji].clone();
+        let (x0, y0) = s.stage.origin_at(j.member, s.t, s.w);
+        s.step(0.02, &at(&[], true, 100.0, 100.0)).unwrap();
+        s.step(0.02, &at(&[], true, 110.0, 95.0)).unwrap();
+        // The puppet follows the mouse on the picture.
+        let (x1, y1) = s.stage.origin_at(j.member, s.t, s.w);
+        assert!((x1 - x0 - 10.0).abs() < 1e-3 && (y1 - y0 + 5.0).abs() < 1e-3);
+        s.step(0.02, &at(&[Act::SetKey], false, 110.0, 95.0))
+            .unwrap();
+        let keys = s.doc.keys_json();
+        std::fs::remove_file(&path).unwrap();
+        // 10 picture pixels of 320 are 90 stage pixels of 2880.
+        let k = keys
+            .iter()
+            .find(|k| k.get("part").is_none() && k["take"] == json!(format!("{}-pose", j.who)))
+            .expect("a move key of the whole member");
+        assert_eq!(k["who"], json!(j.who));
+        assert_eq!(k["move"], json!([90.0, -45.0]));
+        // No turn key came with it, and no limit changed.
+        assert!(k.get("turn").is_none());
+        assert_eq!(s.unsaved(), 1);
+    }
+
+    #[test]
     fn a_session_keys_a_pose_and_saves_it() {
         // What the app does: pause, drag the joint up, set a key, save.
         let path = repo(&format!(
@@ -2184,12 +2646,12 @@ mod tests {
         // A small drag: the pose comes back near the limit.
         s.step(0.02, &input(&[], true, 100.0)).unwrap();
         s.step(0.02, &input(&[], true, 98.0)).unwrap();
-        let v = s.pose.expect("the drag poses");
+        let v = s.pose.expect("the drag poses")[0];
         assert!((v - (l.mid() - 1.0)).abs() < 0.01, "{v}");
         assert!(s.dial().stopped.is_none());
         // A long drag up stops at the low edge.
         s.step(0.02, &input(&[], true, -2000.0)).unwrap();
-        assert_eq!(s.pose, Some(l.lo));
+        assert_eq!(s.pose, Some([l.lo, 0.0]));
         assert_eq!(s.dial().stopped, Some(Edge::Lo));
         s.step(0.02, &input(&[Act::SetKey], false, -2000.0))
             .unwrap();

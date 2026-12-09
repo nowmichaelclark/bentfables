@@ -2,21 +2,6 @@
 
 The full text of each row in `QUEUE.md`.
 
-## B-025 Squash, stretch and move keys in the app
-
-Mikey, 2026-12-09: "I see I think some sort of squashing and stretching
-with the skunk? ... why can't I do that? What all is the skunk doing
-that I don't have control over yet?" Puppet mode sets only `turn` keys.
-The skunk's script (`scenes/skunk_scene.py`) also sets `scale` keys (the
-body breathes: y 1.0 to 1.02 each 4 s) and `move` keys (a leaf drifts).
-`show` keys exist in the format too.
-
-Add `scale` (squash and stretch, x and y) and `move` keys for a part and
-for a whole puppet in the app, with the same pose-key steps as `turn`.
-
-Done when: Mikey can make the skunk breathe in the app, and the checks
-pass.
-
 ## B-026 A paper patch under a cut part
 
 D18. When `bent cut parts` cuts a part out of the middle of the figure

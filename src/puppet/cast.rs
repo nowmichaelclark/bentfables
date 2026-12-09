@@ -4,7 +4,7 @@
 //! so the render and the game need nothing new.
 
 use super::{
-    Act, Input, Limit, STAGE_W, Session, Step, highlight, joints, layers, mark, rig_limits, round3,
+    Act, Input, Limit, STAGE_W, Session, Step, highlight, layers, mark, movable, rig_limits, round3,
 };
 use crate::format::{self, Pair};
 use crate::stage::{Stage, StageMember};
@@ -371,7 +371,7 @@ impl Session {
             .joints
             .get(self.ji)
             .map(|j| (j.who.clone(), j.name.clone()));
-        self.joints = joints(&self.stage);
+        self.joints = movable(&self.stage);
         self.saved = rig_limits(&self.scene, &members, &self.stage, &self.joints)?;
         self.limits = self
             .joints

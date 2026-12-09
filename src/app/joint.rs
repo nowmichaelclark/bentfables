@@ -3,7 +3,7 @@
 //! the stage. A limit dial on it shows the allowed arc of the joint, the
 //! turn now, and whether the turn is inside the two limit lines.
 
-use crate::puppet::{Closeup, Dial, Edge, Session};
+use crate::puppet::{Channel, Closeup, Dial, Edge, Session};
 use eframe::egui;
 use std::f32::consts::TAU;
 
@@ -33,6 +33,8 @@ impl JointView {
             return;
         }
         ui.heading(format!("{name} ({n}/{of})"));
+        channel_form(ui, s);
+        let turning = s.channel() == (Channel::Turn, false);
         let dial = s.dial();
         let side = ui.available_width().max(64.0);
         let ppp = ui.ctx().pixels_per_point();
@@ -49,6 +51,12 @@ impl JointView {
         }
         let k = side / c.w as f32;
         let pin = rect.min + egui::vec2(c.pin.0, c.pin.1) * k;
+        if !turning {
+            // The dial is of the turn of a part (B-025).
+            ui.add_space(4.0);
+            ui.small("Stage: the wheel zooms, a right drag moves the view, 0 shows all.");
+            return;
+        }
         draw_dial(ui.painter(), pin, c.radius * k, c, &dial);
         ui.add_space(4.0);
         for (text, colour) in dial_text(&dial) {
@@ -84,6 +92,72 @@ impl JointView {
         }
         self.shown = Some(key);
     }
+}
+
+/// What a pose sets (B-025): the channel, the part or the whole puppet,
+/// and the value, which Mikey can also type when paused.
+fn channel_form(ui: &mut egui::Ui, s: &mut Session) {
+    let (mut ch, mut whole) = s.channel();
+    ui.horizontal_wrapped(|ui| {
+        ui.radio_value(&mut ch, Channel::Turn, "Turn");
+        ui.radio_value(&mut ch, Channel::Scale, "Squash and stretch");
+        ui.radio_value(&mut ch, Channel::Move, "Move");
+    });
+    ui.checkbox(&mut whole, "The whole puppet");
+    s.set_channel(ch, whole);
+    ui.label(format!("{}: {}", s.target_name(), s.channel_name()));
+    let mut v = s.value();
+    let paused = !s.playing() && !s.recording();
+    let changed = ui
+        .add_enabled_ui(paused, |ui| match ch {
+            Channel::Turn => ui
+                .add(egui::DragValue::new(&mut v[0]).speed(0.5).suffix("°"))
+                .changed(),
+            Channel::Scale => {
+                let x = ui.add(
+                    egui::DragValue::new(&mut v[0])
+                        .speed(0.002)
+                        .prefix("x ")
+                        .max_decimals(3),
+                );
+                let y = ui.add(
+                    egui::DragValue::new(&mut v[1])
+                        .speed(0.002)
+                        .prefix("y ")
+                        .max_decimals(3),
+                );
+                x.changed() || y.changed()
+            }
+            Channel::Move => {
+                let x = ui.add(
+                    egui::DragValue::new(&mut v[0])
+                        .speed(0.5)
+                        .prefix("x ")
+                        .max_decimals(1),
+                );
+                let y = ui.add(
+                    egui::DragValue::new(&mut v[1])
+                        .speed(0.5)
+                        .prefix("y ")
+                        .max_decimals(1),
+                );
+                x.changed() || y.changed()
+            }
+        })
+        .inner;
+    if changed {
+        s.set_value(v);
+    }
+    let help = match ch {
+        Channel::Turn => "Drag up or down on the stage, or hold Up or Down.",
+        Channel::Scale => {
+            "Drag right for wider, up for taller, or hold Up or Down. 1 is the rig's size."
+        }
+        Channel::Move => "The part follows a drag on the stage. Up and Down move it up and down.",
+    };
+    ui.small(help);
+    ui.small("Pause first (Space). K sets the key, X deletes it. C and W switch.");
+    ui.separator();
 }
 
 /// The dial: an arc around the pin, green where the limit allows the

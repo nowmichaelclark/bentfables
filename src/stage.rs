@@ -1,6 +1,6 @@
 //! A scene with its rigs and pictures loaded, ready to draw.
 
-use crate::anim::Channels;
+use crate::anim::{Channel, Channels};
 use crate::format::{self, Key, Pair, Scene, Shape};
 use std::collections::HashMap;
 use std::path::Path;
@@ -70,12 +70,33 @@ pub struct Stage {
     pub grain: f32,
     /// In draw order.
     pub cast: Vec<StageMember>,
-    /// The puppet window's live value: (member, part, turn). It replaces
-    /// the `turn` channel of that part while Mikey moves it.
-    pub live: Option<(usize, usize, f32)>,
+    /// The puppet window's live value. It replaces one channel of one
+    /// part (or of a whole member) while Mikey moves it.
+    pub live: Option<Live>,
     /// The filter for pictures: bicubic for the video, bilinear for the
     /// puppet window, which must be fast.
     pub quality: FilterQuality,
+}
+
+/// A live value of the puppet window (B-025): the member, the part (none:
+/// the whole member), the channel and the value (a turn is `[turn, 0]`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Live {
+    pub member: usize,
+    pub part: Option<usize>,
+    pub channel: Channel,
+    pub v: [f32; 2],
+}
+
+impl Live {
+    pub fn turn(member: usize, part: usize, v: f32) -> Live {
+        Live {
+            member,
+            part: Some(part),
+            channel: Channel::Turn,
+            v: [v, 0.0],
+        }
+    }
 }
 
 impl Stage {
@@ -180,11 +201,40 @@ impl Stage {
         w.sx * w.sy - w.kx * w.ky < 0.0
     }
 
-    fn live_for(&self, member: usize) -> Option<(usize, f32)> {
-        match self.live {
-            Some((mi, pi, v)) if mi == member => Some((pi, v)),
-            _ => None,
+    fn live_for(&self, member: usize) -> Option<Live> {
+        self.live.filter(|l| l.member == member)
+    }
+
+    /// The value of one channel of a part (or of the whole member) at
+    /// time `t`, from the keys only.
+    pub fn keyed(&self, member: usize, part: Option<usize>, ch: Channel, t: f32) -> [f32; 2] {
+        let m = &self.cast[member];
+        match part {
+            Some(pi) => m.parts[pi].ch.value(ch, t),
+            None => m.ch.value(ch, t),
         }
+    }
+
+    /// The frame that a `move` of the part (or of the whole member) is
+    /// in, in a picture of width `out_w`: the parent's picture, the
+    /// figure's space for a part without a parent, the stage for a whole
+    /// member (B-025).
+    pub fn move_frame(&self, member: usize, part: Option<usize>, t: f32, out_w: u32) -> Transform {
+        let m = &self.cast[member];
+        let view = view_of(out_w);
+        let Some(pi) = part else { return view };
+        let live = self.live_for(member);
+        match m.parts[pi].parent {
+            Some(pp) => pose_member(m, t, view, live).0[pp],
+            None => member_base(m, t, view, live),
+        }
+    }
+
+    /// Where the figure's space starts, in a picture of width `out_w`.
+    pub fn origin_at(&self, member: usize, t: f32, out_w: u32) -> (f32, f32) {
+        let m = &self.cast[member];
+        let b = member_base(m, t, view_of(out_w), self.live_for(member));
+        (b.tx, b.ty)
     }
 
     /// The number of video frames.
@@ -381,30 +431,48 @@ fn view_of(out_w: u32) -> Transform {
     Transform::from_scale(s, s)
 }
 
+/// (turn, move, scale) of a part (or of the whole member, `None`) at time
+/// `t`, with the live value in place of its channel.
+fn pose_with(
+    ch: &Channels,
+    t: f32,
+    me: Option<usize>,
+    live: Option<Live>,
+) -> (f32, [f32; 2], [f32; 2]) {
+    let (mut turn, mut mv, mut sc) = ch.pose(t);
+    if let Some(l) = live.filter(|l| l.part == me) {
+        match l.channel {
+            Channel::Turn => turn = l.v[0],
+            Channel::Move => mv = l.v,
+            Channel::Scale => sc = l.v,
+        }
+    }
+    (turn, mv, sc)
+}
+
+/// The transform of the figure's space of a member at time `t`.
+fn member_base(m: &StageMember, t: f32, view: Transform, live: Option<Live>) -> Transform {
+    let (turn, mv, sc) = pose_with(&m.ch, t, None, live);
+    view.pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
+        .pre_concat(Transform::from_rotate(m.turn + turn))
+        .pre_scale(m.scale[0] * sc[0], m.scale[1] * sc[1])
+}
+
 /// The transform of each part of a member at time `t`, and whether it
-/// shows. `live` replaces the turn of one part.
+/// shows. `live` replaces one channel of one part, or of the member.
 fn pose_member(
     m: &StageMember,
     t: f32,
     view: Transform,
-    live: Option<(usize, f32)>,
+    live: Option<Live>,
 ) -> (Vec<Transform>, Vec<bool>) {
-    let (turn, mv, sc) = m.ch.pose(t);
-    let base = view
-        .pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
-        .pre_concat(Transform::from_rotate(m.turn + turn))
-        .pre_scale(m.scale[0] * sc[0], m.scale[1] * sc[1]);
+    let base = member_base(m, t, view, live);
 
     let shown = shown_parts(m, t);
     let mut world = vec![Transform::identity(); m.parts.len()];
     let mut visible = vec![false; m.parts.len()];
     for (i, p) in m.parts.iter().enumerate() {
-        let (mut turn, mv, sc) = p.ch.pose(t);
-        if let Some((li, v)) = live
-            && li == i
-        {
-            turn = v;
-        }
+        let (turn, mv, sc) = pose_with(&p.ch, t, Some(i), live);
         let local = Transform::from_translate(p.at[0] + mv[0], p.at[1] + mv[1])
             .pre_concat(Transform::from_rotate(turn))
             .pre_scale(sc[0], sc[1])
@@ -698,7 +766,7 @@ mod tests {
         let mi = stage.cast.iter().position(|m| m.parts.len() > 1).unwrap();
         let mut stage = stage;
         let (_, r0, _) = stage.branch_reach(mi, leaf, 0.0);
-        stage.live = Some((mi, leaf, 40.0));
+        stage.live = Some(Live::turn(mi, leaf, 40.0));
         let (_, r1, _) = stage.branch_reach(mi, leaf, 0.0);
         assert!((r0 - r1).abs() < 0.01, "{r0} {r1}");
     }

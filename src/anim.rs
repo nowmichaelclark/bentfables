@@ -49,6 +49,43 @@ impl Track {
     }
 }
 
+/// A channel that a pose key sets (B-025). `show` is not one: it is not
+/// posed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Channel {
+    #[default]
+    Turn,
+    Scale,
+    Move,
+}
+
+impl Channel {
+    /// The name of the channel in a key.
+    pub fn key(self) -> &'static str {
+        match self {
+            Channel::Turn => "turn",
+            Channel::Scale => "scale",
+            Channel::Move => "move",
+        }
+    }
+
+    /// The value before the first key.
+    pub fn start(self) -> [f32; 2] {
+        match self {
+            Channel::Scale => [1.0, 1.0],
+            _ => [0.0, 0.0],
+        }
+    }
+
+    pub fn next(self) -> Channel {
+        match self {
+            Channel::Turn => Channel::Scale,
+            Channel::Scale => Channel::Move,
+            Channel::Move => Channel::Turn,
+        }
+    }
+}
+
 /// The animated channels of one part (or of a whole cast member).
 #[derive(Debug, Default, Clone)]
 pub struct Channels {
@@ -84,6 +121,16 @@ impl Channels {
         self.mov.finish();
         self.scale.finish();
         self.show.sort_by(|a, b| a.0.total_cmp(&b.0));
+    }
+
+    /// The value of one channel at time `t`. A turn is `[turn, 0]`.
+    pub fn value(&self, ch: Channel, t: f32) -> [f32; 2] {
+        let track = match ch {
+            Channel::Turn => &self.turn,
+            Channel::Scale => &self.scale,
+            Channel::Move => &self.mov,
+        };
+        track.at(t, ch.start())
     }
 
     /// (turn, move, scale) at time `t`.

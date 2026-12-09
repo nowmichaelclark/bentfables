@@ -338,6 +338,12 @@ impl App {
                     ("Undo the last key change", "Z", Act::Undo),
                     ("Lock or unlock the limit", "L", Act::Lock),
                     ("Move the near edge of the limit here", "N", Act::Near),
+                    (
+                        "Next channel: turn, squash and stretch, move",
+                        "C",
+                        Act::NextChannel,
+                    ),
+                    ("The whole puppet, or the joint alone", "W", Act::Whole),
                 ] {
                     let b = egui::Button::new(label).shortcut_text(key);
                     if ui.add_enabled(puppet, b).clicked() {
@@ -377,13 +383,23 @@ impl App {
                 ui.label(s.picked_text());
             }
             if self.mode == Mode::Puppet {
-                let (name, n, of) = s.joint();
+                let (_, n, of) = s.joint();
                 ui.separator();
-                ui.label(format!(
-                    "{name} ({n}/{of}) {:.1}°, {}",
-                    s.turn(),
-                    s.limit_text()
-                ));
+                if s.channel() == (puppet::Channel::Turn, false) {
+                    ui.label(format!(
+                        "{} ({n}/{of}) {:.1}°, {}",
+                        s.target_name(),
+                        s.turn(),
+                        s.limit_text()
+                    ));
+                } else {
+                    ui.label(format!(
+                        "{} ({n}/{of}) {}: {}",
+                        s.target_name(),
+                        s.channel_name(),
+                        s.value_text()
+                    ));
+                }
             }
             let zoom = self.view.zoom_text();
             if !zoom.is_empty() {
