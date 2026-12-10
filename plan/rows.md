@@ -11,24 +11,110 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
+## B-032 Split `src/puppet.rs` into smaller files
+
+D24. `src/puppet.rs` has about 2,800 lines, and almost every app row
+changes it, so only one session can work at a time. Split it into a
+`src/puppet/` module of several files by job: the session state and its
+undo, keys and takes, limits, the drawing of the stage overlay (limit
+lines, key strip), and the file load and save. No change in behaviour.
+Do the same for any other file above about 1,000 lines that the next
+rows touch (`src/app/cutout.rs`). Write a short file map in
+`plan/tech.md`: which file holds which job. Done when: `tools/check.sh`
+passes with the same tests, the same scene renders the same frames, and
+the file map is written.
+
+## B-033 A test that drives the real app window
+
+D24. Every app row so far ends with "not tried with the mouse". Add a
+test that drives the real egui window without Mikey (for example
+egui_kittest [unverified]): open a scene, click a part, drag it, press
+keys, and read what the app shows. Say the download size of new crates
+before the download, and check their licences (`THIRD-PARTY-NOTICES.md`
+if they need it). Keep it light on RAM. Write how a later row adds a
+test in `plan/tech.md`. Done when: one test drives Mikey's steps of
+B-030 (whole turn, pick a part, the turn stays) in the window, and
+`tools/check.sh` runs it.
+
+## B-034 The timeline: see every key
+
+D20. Put a timeline panel under the stage, the full width of the window,
+in place of the thin key strip. One row for each puppet. A puppet opens
+to one row for each joint, and a joint opens to one lane each for turn,
+squash and stretch (scale) and move. Buttons show one joint alone, and
+only turns, only scales or only moves. Takes and pose keys look
+different. The playhead shows the drawing now. A click on a key goes to
+its drawing and picks its part. Done when: Mikey's
+`scenes/12-10-26-test.scene.json` (read only in the main checkout, or a
+copy) shows all 14 keys in the right lanes, a window test (B-033) clicks
+one, and `tools/check.sh` passes.
+
+## B-035 The timeline: edit keys
+
+D20. In the timeline (B-034): drag a key to another drawing (retime, for
+every kind of key), select several keys with a box or Shift+click,
+delete them, copy and paste them at the playhead, and change their ease.
+Z undoes each edit. Done when: window tests retime, delete and paste
+keys, and the saved scene has the right keys.
+
+## B-036 Auto-key on and off
+
+D22. A switch (and a key) turns auto-key on and off, with a clear sign
+on the screen. On: a pose keys itself (as B-030 does on a part change),
+also at play and at a drawing change, so K is not needed. Off: no pose
+is ever keyed or saved. Mikey can move, turn and squash parts and the
+whole puppet freely, also while the scene plays. The free pose goes away
+when he turns auto-key on again or presses K (K still keys it). Answer
+the B-030 question in `plan/assumed.md`. Done when: window tests show
+both modes, also during play.
+
 ## B-031 Move and turn the whole puppet as keys while the scene plays
 
 Mikey asked for it on 2026-12-10: "If I am moving and turning the puppet
 while the scene is playing, I don't see those moves and turns, etc. as
-keyframes; in other words, I don't see any way to erase, change or
-change the timing of that movement". What the app does now (checked in
-B-030): in Cast mode a drag sets the puppet's place for the whole scene,
-not a key. In Puppet mode with "The whole puppet", a drag while playing
-does nothing ("pause first"). Only the turn of one part records a take.
-Build: (1) In Puppet mode, a drag of the whole puppet while playing
-records a take of move or turn keys, as a part's turn does. (2) The key
-strip shows those keys. `[`, `]` and X work on them, as on pose keys.
-(3) A drag on a key mark in the strip moves the key to another drawing
-(retime), for every kind of key. (4) Cast mode says in its note that a
-move there places the puppet for the whole scene. Ask Mikey: should a
-drag in Cast mode while playing record keys too? Done when: a test
-records a whole-puppet move while playing, retimes one of its keys and
-erases another, and the saved scene has the right keys.
+keyframes". Now in Puppet mode with "The whole puppet", a drag while
+playing does nothing ("pause first"), and only the turn of one part
+records a take. Build: with auto-key on (B-036), a drag of the whole
+puppet or a part's move or scale while playing records a take of keys,
+as a part's turn does. The timeline (B-034) shows them, and B-035 edits
+them. Cast mode says in its note that a move there places the puppet
+for the whole scene. Ask Mikey: should a drag in Cast mode while playing
+record keys too? Done when: a window test records a whole-puppet move
+while playing, and the saved scene has the keys.
+
+## B-037 Pose the joints in the joint viewport
+
+D23. Mikey: "I can't play with joints within the joint viewport". A drag
+in the joint panel (B-024) turns, squashes or moves the picked part, as
+a drag on the stage does, with the same limits, the same auto-key
+(B-036) and the same undo. A click there picks a child part. Done when:
+a window test turns a part in the joint panel and the stage shows the
+same pose.
+
+## B-038 `bent scene`: commands for Claude to read and edit a scene
+
+D24. So that Claude edits scenes without hand-written JSON. `bent scene
+show <file>`: a plain text list of the cast and the keys, by puppet,
+joint and channel, with times and drawings. `bent scene key add|move|
+delete ...`, `bent scene cast add|move ...`, and `bent scene check`
+(part names exist, keys inside the limits, times inside the length).
+Each command writes the file in the same format as the app. Work in
+`src/main.rs` and new files (for example `src/scene_cmd.rs`). Do not
+change `src/app/` or `src/puppet/`: if the scene model needs a change,
+add a row. Do not add crates. Document it in `plan/format.md` or a
+`plan/claude-tools.md`. Done when: tests make a short scene with the
+commands only, and `bent scene show` of Mikey's test scene is right.
+
+## B-039 Claude's copy and live reload
+
+D21. When Claude changes a scene, it writes a separate copy (for example
+`<scene>.claude.scene.json`, through `bent scene`, B-038). The app sees
+the copy appear or change (watch the file, no new heavy crate) and
+offers it. One switch goes back and forth between Mikey's version and
+Claude's, while the scene plays. Mikey can take Claude's version, or
+keep his. His version never changes without his click. Done when: a
+window test switches versions, and a test shows that a change by `bent
+scene` on Claude's copy shows in the open app.
 
 ## B-029 Move a cut-out to a bigger copy of the same picture
 
