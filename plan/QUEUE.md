@@ -1,7 +1,7 @@
 # The queue
 
-Updated: 2026-12-09 (Mikey tried the app with the kurd-man; B-024 to
-B-027, D17 to D19; B-024 to B-027 done). Write this file again each time. One line for each
+Updated: 2026-12-10 (B-030 done: a whole-puppet pose no longer snaps
+back when a part is picked). Write this file again each time. One line for each
 row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -12,7 +12,7 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **Next: Mikey tries the app (B-028).** B-024 to B-027 are done. B-029 is ready to build. B-002 waits on B-007.
+- **Next: Mikey tries the app (B-028).** B-024 to B-027 and the fix B-030 are done. B-029 is ready to build. B-002 waits on B-007.
 
 ## Waits on Mikey
 

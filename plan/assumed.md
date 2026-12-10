@@ -89,3 +89,13 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
   Ask Mikey: are points easy, or does he want to draw a free line?
 - **The pin is one click** with the pin tool (P). Ask Mikey: should the
   app place a first pin by itself, where the part meets its parent?
+
+## A pose keys itself (B-030), 2026-12-10
+
+- **A pose that waits for K keys itself** when Mikey picks another part
+  (Tab), ticks or unticks "The whole puppet", changes the channel, goes
+  to cast mode or saves. Z undoes it. Before B-030 the pose went away,
+  and the kurd-man snapped back.
+- **A pose still goes away** when the scene plays or the drawing changes
+  (the arrow keys). Ask Mikey: should a pose key itself there too, so
+  that K is never needed?

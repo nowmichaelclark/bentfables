@@ -978,6 +978,7 @@ impl Session {
     }
     pub fn set_channel(&mut self, ch: Channel, whole: bool) {
         if (ch, whole) != (self.channel, self.whole) && self.take.is_none() {
+            self.keep_pose_or_say();
             self.channel = ch;
             self.whole = whole;
             self.drop_pose();
@@ -1041,6 +1042,52 @@ impl Session {
         self.typed = None;
         self.stopped = None;
         self.stage.live = None;
+    }
+    /// Sets the key of a pose that waits for K, at its drawing, before
+    /// the pick changes or the scene saves (B-030). Mikey's bug: a turn or
+    /// a move of the whole puppet snapped back when he picked a part.
+    fn keep_pose(&mut self) -> Result<(), String> {
+        let Some(v) = self.pose else { return Ok(()) };
+        let (ji, d) = self.pose_at;
+        if self.take.is_some() || self.playing || ji != self.ji {
+            return Ok(());
+        }
+        let j = self.joints[ji].clone();
+        let (_, part) = self.target_part();
+        let ch = self.channel;
+        let t = d as f32 / self.fps;
+        let mut keys = self.doc.keys_json();
+        let before = keys.clone();
+        set_channel_key(&mut keys, &j.who, part.as_deref(), ch, t, v);
+        self.set_keys(before, keys)?;
+        self.note = format!(
+            "kept the {} pose of {} at {t:.2} s as a key: {} (Z undoes it)",
+            self.channel_name(),
+            self.target_name(),
+            value_text(ch, v)
+        );
+        self.drop_pose();
+        Ok(())
+    }
+    /// `keep_pose` for a caller that cannot return an error: the note
+    /// says it.
+    fn keep_pose_or_say(&mut self) {
+        if let Err(e) = self.keep_pose() {
+            self.note = format!("the pose was not kept: {e}");
+        }
+    }
+    /// Puts `keys` in the scene and on the stage, as one change for Z.
+    fn set_keys(&mut self, before: Vec<Value>, keys: Vec<Value>) -> Result<(), String> {
+        self.undo.push(Snap {
+            keys: before,
+            cast: self.doc.cast_json(),
+        });
+        self.doc.set_keys_json(keys);
+        self.stage.set_keys(&self.doc.keys()?)?;
+        self.keys_version += 1;
+        self.unsaved += 1;
+        self.quit_warned = false;
+        Ok(())
     }
     /// The value after a drag of (dx, dy) picture pixels from `base`.
     fn dragged(&self, base: [f32; 2], dx: f32, dy: f32, t: f32) -> [f32; 2] {
@@ -1165,6 +1212,7 @@ impl Session {
     /// Saves the keys into the scene and the changed limits into the
     /// rigs. Returns what it did, as a note.
     pub fn save(&mut self) -> Result<String, String> {
+        self.keep_pose()?;
         self.doc.save(&self.scene)?;
         let n = save_limits(&self.scene, &self.joints, &mut self.saved, &self.limits)?;
         self.unsaved = 0;
@@ -1226,6 +1274,10 @@ impl Session {
             return Ok(out);
         }
         let n = self.joints.len();
+        let repick = [Act::NextJoint, Act::LastJoint, Act::NextChannel, Act::Whole];
+        if self.take.is_none() && repick.iter().any(|&a| input.has(a)) {
+            self.keep_pose()?;
+        }
         if self.take.is_none() && input.has(Act::NextJoint) {
             self.ji = (self.ji + 1) % n;
         }
@@ -1488,15 +1540,7 @@ impl Session {
                     false
                 };
                 if changed {
-                    self.undo.push(Snap {
-                        keys: before,
-                        cast: self.doc.cast_json(),
-                    });
-                    self.doc.set_keys_json(keys);
-                    self.stage.set_keys(&self.doc.keys()?)?;
-                    self.keys_version += 1;
-                    self.unsaved += 1;
-                    self.quit_warned = false;
+                    self.set_keys(before, keys)?;
                     self.pose = None;
                     self.pose_drag = None;
                 }
@@ -2721,5 +2765,72 @@ mod tests {
         assert_eq!(keys[5]["turn"], json!(20.0));
         apply_take(&mut keys, "s", "jaw", &[(3.0, 1.0)]);
         assert_eq!(keys.last().unwrap()["take"], json!("jaw-2"));
+    }
+
+    /// B-030, Mikey's steps with the kurd-man: pause, tick the whole
+    /// puppet, turn him, pick a part; then move him, untick the whole
+    /// puppet; save. He stays where Mikey put him each time.
+    #[test]
+    fn a_whole_puppet_pose_stays_when_a_part_is_picked() {
+        let path = repo(&format!(
+            "scenes/test-kurd-{}.scene.json",
+            std::process::id()
+        ));
+        let scene = json!({
+            "format": "bentfables-scene 1",
+            "length": 10.0,
+            "drawn_fps": 30,
+            "seed": 1,
+            "paper": {"grey": 0.92, "grain": 0.05},
+            "cast": [{
+                "name": "kurd-man",
+                "rig": "../assets/kurd-man/kurd-man.rig.json",
+                "at": [1915, 855],
+                "z": 0
+            }],
+            "keys": []
+        });
+        std::fs::write(&path, serde_json::to_string_pretty(&scene).unwrap()).unwrap();
+        let mut s = Session::open(&path, 320).unwrap();
+        let m = s.joints[s.ji].member;
+        s.step(0.02, &at(&[Act::PlayPause], false, 0.0, 0.0))
+            .unwrap();
+        s.playhead = 1.0;
+        // Turn the whole body with a drag.
+        s.set_channel(Channel::Turn, true);
+        s.step(0.0, &at(&[], true, 100.0, 100.0)).unwrap();
+        s.step(0.0, &at(&[], true, 100.0, 80.0)).unwrap();
+        s.step(0.0, &at(&[], false, 100.0, 80.0)).unwrap();
+        let turned = s.value();
+        assert_ne!(turned, [0.0, 0.0]);
+        // Tab picks the next part: the body keeps its turn.
+        s.step(0.0, &at(&[Act::NextJoint], false, 100.0, 80.0))
+            .unwrap();
+        assert_eq!(s.stage.keyed(m, None, Channel::Turn, s.t), turned);
+        // Move the whole body, then untick the whole puppet.
+        s.set_channel(Channel::Move, true);
+        s.step(0.0, &at(&[], true, 100.0, 100.0)).unwrap();
+        s.step(0.0, &at(&[], true, 120.0, 90.0)).unwrap();
+        s.step(0.0, &at(&[], false, 120.0, 90.0)).unwrap();
+        let moved = s.value();
+        assert_ne!(moved, [0.0, 0.0]);
+        s.set_channel(Channel::Move, false);
+        s.step(0.0, &at(&[], false, 120.0, 90.0)).unwrap();
+        assert_eq!(s.stage.keyed(m, None, Channel::Move, s.t), moved);
+        assert_eq!(s.stage.keyed(m, None, Channel::Turn, s.t), turned);
+        // A pose that waits for K is kept by Scene > Save too.
+        s.set_channel(Channel::Turn, true);
+        s.set_value([turned[0] + 5.0, 0.0]);
+        s.step(0.0, &at(&[], false, 120.0, 90.0)).unwrap();
+        s.save().unwrap();
+        let saved = Session::open(&path, 320).unwrap();
+        std::fs::remove_file(&path).unwrap();
+        assert_eq!(
+            saved.stage.keyed(m, None, Channel::Turn, 1.0),
+            [turned[0] + 5.0, 0.0]
+        );
+        assert_eq!(saved.stage.keyed(m, None, Channel::Move, 1.0), moved);
+        // Z undoes each kept pose, as it undoes a key.
+        assert_eq!(s.undo.len(), 3);
     }
 }

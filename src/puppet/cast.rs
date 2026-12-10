@@ -186,6 +186,10 @@ fn at_json(at: [f32; 2]) -> Value {
 impl Session {
     /// Cast work on or off. On, the mouse picks and moves the members.
     pub fn set_place(&mut self, on: bool) {
+        if on && !self.place {
+            // A pose that waits for K stays (B-030).
+            self.keep_pose_or_say();
+        }
         self.place = on;
         self.place_drag = None;
         self.scaling = None;
