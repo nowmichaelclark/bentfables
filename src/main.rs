@@ -9,6 +9,7 @@ mod cut;
 mod format;
 mod grain;
 mod puppet;
+mod scene_cmd;
 mod stage;
 
 use std::io::Write;
@@ -23,6 +24,7 @@ usage: bent                          open the app (the same as bent app)
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
        bent cut mask|parts|sheet <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
+       bent scene show|check|key|cast <scene> ...   (bent scene --help)
 
   --out FILE     write the MP4 (the draft, 960 x 720, unless --master)
   --master       write the 4K master (2880 x 2160, CRF 10, preset slow)
@@ -129,6 +131,17 @@ fn main() {
             }
             eprintln!("{}", backdrop::USAGE);
             std::process::exit(if e.is_empty() { 2 } else { 1 });
+        }
+        return;
+    }
+    if first.as_deref() == Some("scene") {
+        if let Err(e) = scene_cmd::main(std::env::args().skip(2).collect()) {
+            if !e.is_empty() {
+                eprintln!("bent scene: {e}");
+                std::process::exit(1);
+            }
+            eprintln!("{}", scene_cmd::USAGE);
+            std::process::exit(2);
         }
         return;
     }

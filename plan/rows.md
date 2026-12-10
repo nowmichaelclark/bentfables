@@ -78,20 +78,6 @@ a drag on the stage does, with the same limits, the same auto-key
 a window test turns a part in the joint panel and the stage shows the
 same pose.
 
-## B-038 `bent scene`: commands for Claude to read and edit a scene
-
-D24. So that Claude edits scenes without hand-written JSON. `bent scene
-show <file>`: a plain text list of the cast and the keys, by puppet,
-joint and channel, with times and drawings. `bent scene key add|move|
-delete ...`, `bent scene cast add|move ...`, and `bent scene check`
-(part names exist, keys inside the limits, times inside the length).
-Each command writes the file in the same format as the app. Work in
-`src/main.rs` and new files (for example `src/scene_cmd.rs`). Do not
-change `src/app/` or `src/puppet/`: if the scene model needs a change,
-add a row. Do not add crates. Document it in `plan/format.md` or a
-`plan/claude-tools.md`. Done when: tests make a short scene with the
-commands only, and `bent scene show` of Mikey's test scene is right.
-
 ## B-039 Claude's copy and live reload
 
 D21. When Claude changes a scene, it writes a separate copy (for example
