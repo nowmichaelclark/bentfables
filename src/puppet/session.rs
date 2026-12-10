@@ -160,6 +160,29 @@ impl Session {
             ),
         };
     }
+    /// Changes the keys with `edit`, as one change for Z (B-035: the
+    /// timeline moves, deletes, pastes and eases keys). `edit` returns
+    /// the note. A pose that waits for K becomes a key first, as Tab
+    /// does. Not while a take records.
+    pub fn edit_keys(&mut self, edit: impl FnOnce(&mut Vec<Value>) -> String) {
+        if self.take.is_some() {
+            self.note = "let go of the take first".into();
+            return;
+        }
+        self.keep_pose_or_say();
+        self.drop_pose();
+        let mut keys = self.doc.keys_json();
+        let before = keys.clone();
+        let note = edit(&mut keys);
+        if keys == before {
+            self.note = note;
+            return;
+        }
+        self.note = match self.set_keys(before, keys) {
+            Ok(()) => format!("{note} (Z undoes it)"),
+            Err(e) => format!("the keys did not change: {e}"),
+        };
+    }
     /// The time of the drawing on the picture, and the length of the scene.
     pub fn time(&self) -> (f32, f32) {
         (self.t, self.stage.length)

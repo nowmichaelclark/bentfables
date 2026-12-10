@@ -111,6 +111,18 @@ when the sources changed and then opens the app.
   (`Session::set_strip(false)`). `bent puppet` keeps the strip. Each key
   in a lane has an AccessKit name, such as "larm of kurd-man, turn key
   at 7.43 s (pose)", so a window test can find it and click it.
+- **Timeline edits** (B-035, D20) are in `key_edit.rs`. A mark of the
+  timeline is one channel of one key (`KeyId`: who, part, channel, time
+  in ms). An edit takes the picked channels out of their keys, as keys
+  of one channel each, changes them, and puts them back. A channel that
+  goes back joins a key with the same time, part, ease and label. A
+  channel put at a time where the same channel already has a value
+  replaces it. `Session::edit_keys` makes each edit one change for Z.
+  Copy writes the keys as text on the clipboard, in the format
+  `bentfables-keys 1` (`{"format": ..., "keys": [...]}`, the first key
+  at 0 s). Paste reads that text, or else the keys of the last copy.
+  The keys and the lanes of the timeline take no focus, so Space and
+  Enter do not click them.
 
 ## Window tests (B-033)
 

@@ -16,6 +16,7 @@
 mod backdrop;
 mod cutout;
 mod joint;
+mod key_edit;
 mod new_scene;
 mod parts;
 mod scenes;
@@ -629,7 +630,7 @@ impl App {
                 .show(ui, |ui| self.timeline.show(ui, s))
                 .inner;
             if let Some(go) = go {
-                go.apply(s);
+                self.timeline.apply(go, s);
             }
         }
         // The joint view beside the stage (B-024, D19). It shows the

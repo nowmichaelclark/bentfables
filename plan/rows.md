@@ -11,14 +11,6 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
-## B-035 The timeline: edit keys
-
-D20. In the timeline (B-034): drag a key to another drawing (retime, for
-every kind of key), select several keys with a box or Shift+click,
-delete them, copy and paste them at the playhead, and change their ease.
-Z undoes each edit. Done when: window tests retime, delete and paste
-keys, and the saved scene has the right keys.
-
 ## B-036 Auto-key on and off
 
 D22. A switch (and a key) turns auto-key on and off, with a clear sign
