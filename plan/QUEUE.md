@@ -12,7 +12,7 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **Next: Mikey tries the app (B-028).** B-024 to B-027 and the fix B-030 are done. Tonight: `/cycle start` with B-032 first, then the timeline and Claude's tools (D24). B-002 waits on B-007.
+- **Next: Mikey tries the app (B-028).** The D24 run is done (B-029 to B-039): the timeline, auto-key, keys while playing, posing in the joint view, Claude's copy and the bigger kurd-man. His own scenes with the kurd-man need `bent cut fit` first (B-029). B-002 waits on B-007.
 
 ## Waits on Mikey
 
