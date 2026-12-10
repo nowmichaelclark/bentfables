@@ -377,6 +377,32 @@ parts". The parts step edits the `parts` list of `cut.json`
 - The app does not edit a paper `shape` or `trim`: they stay as they
   are in `cut.json`.
 
+## Move a cut-out to a bigger copy (B-029)
+
+The cut-out editor has "Move to a bigger copy ..." next to the size of
+the photo. Mikey picks a bigger copy of the same photo. The app runs
+`bent cut bigger <figure> --picture FILE` (`src/cut/bigger.rs`).
+
+- **It checks the picture.** The new copy must be bigger, with the same
+  shape (1% at most between the x and y steps). Made small, it must
+  match the old copy (a mean difference of 12 of 255 at most). The
+  kurd-man's Commons original gave 1.1.
+- **It scales, it does not find again.** `mask.png` scales (bicubic),
+  so the model does not run again and Mikey's strokes still fix the same
+  mask. The strokes, the outlines, the pins, the paper shapes and the
+  trims scale too, to whole pixels. Then `parts` cuts again. The limits
+  stay. A picked patch grey is picked again from the new copy.
+- **The scenes look the same.** Each scene in `scenes/` that uses the
+  figure gets its scale divided by the step, and each part `move` key
+  multiplied by it (moves are in the parent's picture pixels). Turns do
+  not change. The button is off while a scene has changes that are not
+  saved. After the move, the app opens the scene again.
+- **A scene outside `scenes/`**, or one made later from an old copy:
+  `bent cut fit <figure> <scene> --was 500x819`.
+- It writes the new source in `cut.json` and the new size in the
+  figure's row of `THIRD-PARTY-NOTICES.md`. The licence stays: it must be
+  the same picture.
+
 ## Cut-outs: the fringe step (B-015)
 
 The lesson of the skunk's hair, for every cut-out:

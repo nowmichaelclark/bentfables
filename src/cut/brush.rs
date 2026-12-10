@@ -52,6 +52,16 @@ impl Stroke {
         Ok(Stroke { add, r, points })
     }
 
+    /// The same stroke in a picture that is `kx` times as wide and `ky`
+    /// times as high (B-029). The radius takes the mean step.
+    pub fn scaled_xy(&self, kx: f64, ky: f64) -> Stroke {
+        Stroke {
+            add: self.add,
+            r: self.r * (kx * ky).sqrt(),
+            points: self.points.iter().map(|&(x, y)| (x * kx, y * ky)).collect(),
+        }
+    }
+
     /// The same stroke in a picture that is `k` times the size.
     pub fn scaled(&self, k: f64) -> Stroke {
         Stroke {

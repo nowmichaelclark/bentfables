@@ -7,7 +7,30 @@ impl Editor {
     pub fn form(&mut self, ui: &mut egui::Ui, root: &Path) -> Done {
         let mut done = Done::Stay;
         ui.heading("Cut out a puppet");
-        ui.label(format!("{} x {} px", self.w, self.h));
+        ui.horizontal(|ui| {
+            ui.label(format!("{} x {} px", self.w, self.h));
+            if self.rel.is_some() {
+                let ok = self.job.is_none()
+                    && !self.bigger.busy()
+                    && !self.unsaved()
+                    && self.no_bigger.is_none();
+                let why = if self.unsaved() {
+                    "save the strokes and the parts first"
+                } else {
+                    self.no_bigger.as_deref().unwrap_or("")
+                };
+                let b = ui
+                    .add_enabled(ok, egui::Button::new("Move to a bigger copy ..."))
+                    .on_hover_text(
+                        "pick a bigger copy of the same photo: the edge, the parts and \
+                         the pins scale to it, and the parts are cut again (B-029)",
+                    )
+                    .on_disabled_hover_text(why);
+                if b.clicked() {
+                    self.pick_bigger();
+                }
+            }
+        });
         if self.rel.is_none() {
             self.source_form(ui, root);
         } else {
@@ -28,6 +51,9 @@ impl Editor {
                     }
                 }
             }
+        }
+        if self.take_moved() && matches!(done, Done::Stay) {
+            done = Done::Moved;
         }
         ui.separator();
         ui.horizontal(|ui| {

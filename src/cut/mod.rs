@@ -32,10 +32,13 @@
 //!    that has none, from its name (`limits.rs`).
 //! 5. `sheet`  Writes sheet.png: the parts put back together, with the pins
 //!    marked, to check the cut.
+//! 6. `bigger` (B-029, `bigger.rs`) Moves the figure to a bigger copy of
+//!    its picture, and fits the scenes that use it. `fit` fits one scene.
 //!
 //! The pixel steps copy Pillow's maths (`pil.rs`), so `bent cut` and
 //! the old `cut.py` gave the same parts from the same mask and picture.
 
+pub(crate) mod bigger;
 pub(crate) mod brush;
 mod font;
 pub(crate) mod fringe;
@@ -56,6 +59,8 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
        bent cut parts <figure>
        bent cut limits <figure>
        bent cut sheet <figure>
+       bent cut bigger <figure> --picture FILE
+       bent cut fit <figure> <scene> --was WxH
 
   new     make the figure folder from a picture: cut.json (the source,
           no parts yet) and a row in THIRD-PARTY-NOTICES.md. The licence
@@ -66,6 +71,11 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
   limits  Claude's first limits (D16): a limit for each joint that has
           none, from its name, in the rig and in plan/limits-log.md
   sheet   write sheet.png to check the cut
+  bigger  move the figure to a bigger copy of its picture (B-029): scale
+          mask.png, brush.json and the outlines, pins and trims of cut.json,
+          then cut the parts again. The limits stay. Each scene in scenes/
+          that uses the figure is fitted, so it looks the same.
+  fit     fit one scene that was made when the picture was W x H px
   <figure> is the figure folder, for example assets/skunk
   --grid PX   the grid step of preview.png in picture pixels (default 250)
   --size N    the model input: 512 (light, default) or 1024 (about 3.5 GB of RAM)
@@ -122,9 +132,9 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
     let mut it = args.into_iter();
     let cmd = it
         .next()
-        .ok_or("give new, mask, preview, parts, limits or sheet")?;
+        .ok_or("give new, mask, preview, parts, limits, sheet, bigger or fit")?;
     let (mut figure, mut grid, mut size) = (None, 250usize, 512usize);
-    let mut picture = None;
+    let (mut picture, mut was, mut scene) = (None, None, None);
     let mut source = crate::backdrop::Source::default();
     while let Some(a) = it.next() {
         if source.take(&a, &mut it)? {
@@ -147,8 +157,14 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
                     .and_then(|v| v.parse().ok())
                     .ok_or("--size needs 512 or 1024")?
             }
+            "--was" => was = Some(it.next().ok_or("--was needs W x H")?),
             "-h" | "--help" => return Err(String::new()),
             s if s.starts_with('-') => return Err(format!("unknown option {s}")),
+            s if cmd == "fit" && figure.is_some() => {
+                if scene.replace(PathBuf::from(s)).is_some() {
+                    return Err("give one scene".into());
+                }
+            }
             s => {
                 if figure.replace(PathBuf::from(s)).is_some() {
                     return Err("give one figure folder".into());
@@ -164,6 +180,12 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         "parts" => cmd_parts(&figure),
         "limits" => limits::cmd_limits(&figure),
         "sheet" => cmd_sheet(&figure),
+        "bigger" => bigger::cmd_bigger(&figure, &picture.ok_or("give --picture FILE")?, grid),
+        "fit" => bigger::cmd_fit(
+            &figure,
+            &scene.ok_or("give a scene file")?,
+            &was.ok_or("give --was WxH")?,
+        ),
         "-h" | "--help" => Err(String::new()),
         c => Err(format!("unknown cut step {c}")),
     }

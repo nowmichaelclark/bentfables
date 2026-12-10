@@ -679,3 +679,40 @@ fn a_click_in_the_joint_view_picks_a_child_part() {
     shown(&h, "larm (");
     shown(&h, "picked larm in the joint view");
 }
+
+/// Opens Cut out > Fix the edge of a figure > `figure`.
+fn open_figure(h: &mut Harness<'_, App>, figure: &str) {
+    h.get_by_label("Cut out").click();
+    frames(h);
+    h.get_by_label("Fix the edge of a figure").hover();
+    frames(h);
+    h.get_by_label(figure).click();
+    frames(h);
+}
+
+/// B-029: the cut-out editor has Move to a bigger copy. It is off while
+/// the open scene has a change that is not saved, because the move fits
+/// the scene files on disk.
+#[test]
+fn move_to_a_bigger_copy_waits_for_a_saved_scene() {
+    let bigger = "Move to a bigger copy ...";
+    let mut h = window();
+    open_figure(&mut h, "kurd-man");
+    shown(&h, "538 x 881 px");
+    assert!(!h.get_by_label(bigger).accesskit_node().is_disabled());
+
+    let scene = TestScene::new("b029", &kurd_scene());
+    let mut h = window();
+    open(&mut h, &scene);
+    press(&mut h, egui::Key::Space);
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    let p = stage_point(&h);
+    drag(&mut h, p, [p[0], p[1] - 40.0]);
+    press(&mut h, egui::Key::K);
+    open_figure(&mut h, "kurd-man");
+    assert!(
+        h.get_by_label(bigger).accesskit_node().is_disabled(),
+        "the move must wait until the scene is saved"
+    );
+}

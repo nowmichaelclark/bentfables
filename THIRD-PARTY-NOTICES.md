@@ -17,7 +17,7 @@ and licence. Each one must allow commercial use (D1).
 | Code: the resize, blur, max filter and polygon fill of Pillow 13.0 (`src/libImaging`), written again in Rust | https://github.com/python-pillow/Pillow | MIT-CMU (HPND) | `src/cut/pil.rs` (`bent cut`, `bent backdrop`) |
 | Code: mozjpeg (a fork of libjpeg-turbo), built into `bent` by the `mozjpeg` crate. This software is based in part on the work of the Independent JPEG Group. | https://github.com/mozilla/mozjpeg | IJG, BSD-3-Clause, zlib | `bent cut` |
 | Library: ONNX Runtime 1.32.0, loaded at run time from the Python venv, not stored in the repo | https://github.com/microsoft/onnxruntime | MIT | `bent cut mask` |
-| Picture: Kurdish Man smoking a pipe by Max Karl Tilke (1920; National Museum of Georgia), 500 x 819 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Kurd_Man.png | Public domain | `assets/kurd-man/` |
+| Picture: Kurdish Man smoking a pipe by Max Karl Tilke (1920; National Museum of Georgia), 538 x 881 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Kurd_Man.png | Public domain | `assets/kurd-man/` |
 
 ## Credits for CC BY pictures
 

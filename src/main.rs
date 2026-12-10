@@ -22,7 +22,7 @@ usage: bent                          open the app (the same as bent app)
        bent app [scene.scene.json]
        bent <scene.scene.json> [--out FILE.mp4] [--master] [--sheet FILE.png]
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
-       bent cut mask|parts|sheet <figure>   (bent cut --help)
+       bent cut mask|parts|sheet|bigger <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
        bent scene show|check|key|cast <scene> ...   (bent scene --help)
 

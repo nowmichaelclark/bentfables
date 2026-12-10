@@ -628,7 +628,11 @@ impl App {
             }
         }
         // The cut-out editor takes the place of the scene while it is open.
+        let scene_unsaved =
+            self.session.as_ref().map_or(0, Session::unsaved) + self.claude.other_unsaved();
         if let Some(ed) = &mut self.cutout {
+            ed.no_bigger = (scene_unsaved > 0)
+                .then(|| "save the scene first: the move fits the scenes that use it".into());
             ed.poll(&ctx, &self.root);
             let done = egui::Panel::right("cutout")
                 .resizable(true)
@@ -646,6 +650,13 @@ impl App {
             match done {
                 cutout::Done::Stay => {}
                 cutout::Done::Close => self.cutout = None,
+                cutout::Done::Moved => {
+                    // The scene file may be fitted on disk (B-029), and the
+                    // rig's pictures changed: open the scene again.
+                    if let Some(path) = self.session.as_ref().map(|s| s.scene.clone()) {
+                        self.open(&path);
+                    }
+                }
                 cutout::Done::AddPuppet(rig) => {
                     if self.session.is_some() {
                         self.cutout = None;

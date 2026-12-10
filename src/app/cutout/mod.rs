@@ -12,6 +12,11 @@
 //! `parts` of `cut.json` and runs `bent cut parts`, then `bent cut limits`:
 //! Claude's first limits (D16). Mikey changes them later in Puppet mode.
 //!
+//! Move to a bigger copy (B-029) picks a bigger copy of the same photo and
+//! runs `bent cut bigger`: the strokes, the outlines and the pins scale to
+//! it, and the parts are cut again. The scenes that use the figure are
+//! fitted, so they look the same; the app opens the open scene again.
+//!
 //! The view works on a small copy of the photo (at most `VIEW_MAX` px on
 //! the long side). The strokes are kept in picture pixels.
 
@@ -45,6 +50,8 @@ pub enum Done {
     Close,
     /// Close, and add the rig to the open scene.
     AddPuppet(PathBuf),
+    /// The figure moved to a bigger copy (B-029): open the scene again.
+    Moved,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -70,6 +77,7 @@ enum Kind {
     Preview,
     Parts,
     Limits,
+    Bigger,
 }
 
 struct Job {
@@ -120,6 +128,13 @@ pub struct Editor {
     step: Step,
     /// The parts of cut.json, once the figure folder is made.
     parts: Option<Parts>,
+    /// The dialog that picks a bigger copy of the photo (B-029).
+    bigger: crate::app::backdrop::Picker,
+    /// Why Move to a bigger copy is off now (the app sets it each frame:
+    /// a scene with changes that are not saved).
+    pub no_bigger: Option<String>,
+    /// The move is done: the app opens the scene again.
+    moved: bool,
 }
 
 impl Editor {
@@ -166,6 +181,9 @@ impl Editor {
             asked_close: false,
             step: Step::Edge,
             parts: None,
+            bigger: Default::default(),
+            no_bigger: None,
+            moved: false,
         }
     }
 
@@ -366,6 +384,7 @@ impl Editor {
                         Kind::Preview => "writing preview.png ...",
                         Kind::Parts => "cutting the parts (about 10 s) ...",
                         Kind::Limits => "setting the first limits ...",
+                        Kind::Bigger => "moving to the bigger copy (about 10 s) ...",
                     }
                     .into(),
                 );
@@ -431,8 +450,32 @@ impl Editor {
         }
     }
 
-    /// Checks the `bent cut` job.
+    /// Opens the dialog for a bigger copy of the photo (B-029).
+    pub(super) fn pick_bigger(&mut self) {
+        self.error = None;
+        if let Err(e) = self.bigger.start("A bigger copy of the same photo") {
+            self.error = Some(e);
+        }
+    }
+
+    /// True once after the move to a bigger copy.
+    pub(super) fn take_moved(&mut self) -> bool {
+        std::mem::take(&mut self.moved)
+    }
+
+    /// Checks the dialog and the `bent cut` job.
     pub fn poll(&mut self, ctx: &egui::Context, root: &Path) {
+        if let Some(picture) = self.bigger.poll(ctx)
+            && let Some(rel) = self.rel.clone()
+        {
+            let args = vec![
+                "bigger".into(),
+                rel,
+                "--picture".into(),
+                picture.display().to_string(),
+            ];
+            self.run(root, Kind::Bigger, args);
+        }
         let Some(job) = &mut self.job else { return };
         let status = match job.child.try_wait() {
             Ok(None) => {
@@ -510,6 +553,18 @@ impl Editor {
                 let rel = self.rel.clone().unwrap_or_default();
                 self.run(root, Kind::Limits, vec!["limits".into(), rel]);
             }
+            Kind::Bigger => {
+                let Some(dir) = self.dir(root) else { return };
+                match Editor::open(root, &dir) {
+                    Ok(mut ed) => {
+                        ed.step = self.step;
+                        ed.moved = true;
+                        ed.line = Some(bigger_line(&out));
+                        *self = ed;
+                    }
+                    Err(e) => self.error = Some(e),
+                }
+            }
             Kind::Limits => {
                 self.read_limits(root);
                 let n = self.parts.as_ref().map_or(0, |p| p.list.len());
@@ -526,6 +581,28 @@ impl Editor {
             }
         }
     }
+}
+
+/// What `bent cut bigger` did, in one line for the side panel.
+fn bigger_line(out: &str) -> String {
+    let size = out
+        .lines()
+        .find_map(|l| l.strip_prefix("bigger: ")?.split_once("(from "))
+        .map_or(String::new(), |(_, s)| s.trim_end_matches(')').to_string());
+    let fitted: Vec<&str> = out
+        .lines()
+        .filter_map(|l| l.strip_prefix("fitted "))
+        .collect();
+    let scenes = match fitted.len() {
+        0 => " No scene in scenes/ uses it.".to_string(),
+        n => format!(
+            " Fitted {n} scene{} so {} looks the same: {}.",
+            if n == 1 { "" } else { "s" },
+            if n == 1 { "it" } else { "they" },
+            fitted.join("; ")
+        ),
+    };
+    format!("Moved {size}, and cut the parts again. The limits stayed.{scenes}")
 }
 
 /// The patches that `bent cut parts` printed (B-026): lines

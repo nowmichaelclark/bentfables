@@ -1,7 +1,7 @@
 # The queue
 
-Updated: 2026-12-10 (B-039 done: Claude's copy of a scene, and one
-switch between it and Mikey's version; B-029 is ready). Write this file again each time. One line for each
+Updated: 2026-12-11 (B-029 done: move a cut-out to a bigger copy; the
+kurd-man now comes from the Commons original). Write this file again each time. One line for each
 row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -26,10 +26,9 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 ## Build
 
 Run order (D24): B-032 first. Then the app chain one at a time: B-033,
-B-034, B-035, B-036, B-031, B-037, B-039 (all done), B-029. B-038 (`bent scene`)
+B-034, B-035, B-036, B-031, B-037, B-039, B-029 (all done). B-038 (`bent scene`)
 is done: see `claude-tools.md`, with Claude's copy (B-039).
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-029 | Move a cut-out to a bigger copy of the same picture | Opus 5.5, medium | **ready** |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |
