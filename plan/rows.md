@@ -11,6 +11,25 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
+## B-031 Move and turn the whole puppet as keys while the scene plays
+
+Mikey asked for it on 2026-12-10: "If I am moving and turning the puppet
+while the scene is playing, I don't see those moves and turns, etc. as
+keyframes; in other words, I don't see any way to erase, change or
+change the timing of that movement". What the app does now (checked in
+B-030): in Cast mode a drag sets the puppet's place for the whole scene,
+not a key. In Puppet mode with "The whole puppet", a drag while playing
+does nothing ("pause first"). Only the turn of one part records a take.
+Build: (1) In Puppet mode, a drag of the whole puppet while playing
+records a take of move or turn keys, as a part's turn does. (2) The key
+strip shows those keys. `[`, `]` and X work on them, as on pose keys.
+(3) A drag on a key mark in the strip moves the key to another drawing
+(retime), for every kind of key. (4) Cast mode says in its note that a
+move there places the puppet for the whole scene. Ask Mikey: should a
+drag in Cast mode while playing record keys too? Done when: a test
+records a whole-puppet move while playing, retimes one of its keys and
+erases another, and the saved scene has the right keys.
+
 ## B-029 Move a cut-out to a bigger copy of the same picture
 
 Mikey asked for it on 2026-12-09. In the app, a cut-out can move to a

@@ -12,7 +12,7 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **Next: Mikey tries the app (B-028).** B-024 to B-027 and the fix B-030 are done. B-029 is ready to build. B-002 waits on B-007.
+- **Next: Mikey tries the app (B-028).** B-024 to B-027 and the fix B-030 are done. B-031 and B-029 are ready to build. B-002 waits on B-007.
 
 ## Waits on Mikey
 
@@ -27,5 +27,6 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
+| B-031 | Move and turn the whole puppet as keys while playing; retime a key | Opus 5.5, medium | **ready** |
 | B-029 | Move a cut-out to a bigger copy of the same picture | Opus 5.5, medium | **ready** |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |
