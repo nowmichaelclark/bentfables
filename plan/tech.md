@@ -124,6 +124,14 @@ when the sources changed and then opens the app.
   The keys and the lanes of the timeline take no focus, so Space and
   Enter do not click them.
 
+- **Auto-key** (B-036, D22) is `Session::auto_key`, on at first. On,
+  `keep_pose` keys a waiting pose when the pick, the channel, the
+  drawing or the play changes, and at a save. Off, `keep_pose` moves the
+  pose into `Stage::free` instead. `Stage::free` holds one value for
+  each (member, part, channel). The stage draws it under `Stage::live`,
+  also while the scene plays. It is never in the keys. K keys the picked
+  one and takes it out. `set_auto_key(true)` clears them all.
+
 ## Window tests (B-033)
 
 A window test drives the real app, as Mikey does with the mouse and the

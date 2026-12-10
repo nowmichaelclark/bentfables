@@ -11,17 +11,6 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
-## B-036 Auto-key on and off
-
-D22. A switch (and a key) turns auto-key on and off, with a clear sign
-on the screen. On: a pose keys itself (as B-030 does on a part change),
-also at play and at a drawing change, so K is not needed. Off: no pose
-is ever keyed or saved. Mikey can move, turn and squash parts and the
-whole puppet freely, also while the scene plays. The free pose goes away
-when he turns auto-key on again or presses K (K still keys it). Answer
-the B-030 question in `plan/assumed.md`. Done when: window tests show
-both modes, also during play.
-
 ## B-031 Move and turn the whole puppet as keys while the scene plays
 
 Mikey asked for it on 2026-12-10: "If I am moving and turning the puppet

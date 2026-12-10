@@ -360,6 +360,8 @@ impl Session {
         cast.sort_by_key(|m| m.z);
         self.stage.cast = cast;
         self.stage.live = None;
+        // The member numbers may change: the free poses go (B-036).
+        self.stage.free.clear();
         self.pose = None;
         self.pose_drag = None;
         self.stage.set_keys(&self.doc.keys()?)?;

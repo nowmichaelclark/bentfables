@@ -48,6 +48,7 @@ impl Session {
             pose_drag: None,
             channel: Channel::Turn,
             whole: false,
+            auto_key: true,
             typed: None,
             light: true,
             tools: true,
@@ -249,6 +250,9 @@ impl Session {
         {
             return l.v;
         }
+        if let Some(v) = self.free_value() {
+            return v;
+        }
         match self.joints.get(self.ji) {
             Some(j) => self.stage.keyed(j.member, self.target_part().0, ch, self.t),
             None => ch.start(),
@@ -261,7 +265,7 @@ impl Session {
     /// Poses the channel to `v`, as a drag does, for the next step. Only
     /// when paused; K then sets the key.
     pub fn set_value(&mut self, v: [f32; 2]) {
-        if !self.playing && self.take.is_none() {
+        if (!self.playing || !self.auto_key) && self.take.is_none() {
             self.typed = Some(v);
         }
     }
@@ -276,10 +280,17 @@ impl Session {
     /// Sets the key of a pose that waits for K, at its drawing, before
     /// the pick changes or the scene saves (B-030). Mikey's bug: a turn or
     /// a move of the whole puppet snapped back when he picked a part.
+    /// With auto-key on, also when the scene starts to play or the
+    /// drawing changes (B-036). With auto-key off, the pose stays as a
+    /// free pose and no key is set (D22).
     pub(super) fn keep_pose(&mut self) -> Result<(), String> {
         let Some(v) = self.pose else { return Ok(()) };
         let (ji, d) = self.pose_at;
-        if self.take.is_some() || self.playing || ji != self.ji {
+        if self.take.is_some() || ji != self.ji {
+            return Ok(());
+        }
+        if !self.auto_key {
+            self.free_pose();
             return Ok(());
         }
         let j = self.joints[ji].clone();
@@ -298,6 +309,71 @@ impl Session {
         );
         self.drop_pose();
         Ok(())
+    }
+    /// Puts the pose that waits in the free poses of the stage, in place
+    /// of a free pose of the same part and channel (B-036).
+    fn free_pose(&mut self) {
+        if let Some(l) = self.stage.live.filter(|_| self.pose.is_some()) {
+            self.stage
+                .free
+                .retain(|f| (f.member, f.part, f.channel) != (l.member, l.part, l.channel));
+            self.stage.free.push(l);
+        }
+        self.drop_pose();
+    }
+    /// The free pose of the picked channel, if there is one (B-036).
+    pub(super) fn free_value(&self) -> Option<[f32; 2]> {
+        let j = self.joints.get(self.ji)?;
+        let part = self.target_part().0;
+        self.stage
+            .free
+            .iter()
+            .find(|f| (f.member, f.part, f.channel) == (j.member, part, self.channel))
+            .map(|f| f.v)
+    }
+    /// Forgets the free pose of the picked channel: K keyed it (B-036).
+    pub(super) fn forget_free(&mut self) {
+        if let Some(j) = self.joints.get(self.ji) {
+            let key = (j.member, self.target_part().0, self.channel);
+            self.stage
+                .free
+                .retain(|f| (f.member, f.part, f.channel) != key);
+        }
+    }
+    pub fn auto_key(&self) -> bool {
+        self.auto_key
+    }
+    /// The number of free poses on the stage (B-036).
+    pub fn free_poses(&self) -> usize {
+        self.stage.free.len() + usize::from(!self.auto_key && self.pose.is_some())
+    }
+    /// Auto-key on or off (B-036, D22). On: the free poses go, and the
+    /// puppet shows its keys again. Off: a pose that waits for K becomes
+    /// a key first, because it was made with auto-key on.
+    pub fn set_auto_key(&mut self, on: bool) {
+        if on == self.auto_key {
+            return;
+        }
+        if self.take.is_some() {
+            self.note = "let go of the take first".into();
+            return;
+        }
+        if on {
+            let n = self.free_poses();
+            self.drop_pose();
+            self.stage.free.clear();
+            self.auto_key = true;
+            self.note = match n {
+                0 => "auto-key on: a pose keys itself".into(),
+                n => format!("auto-key on: a pose keys itself ({n} free poses went away)"),
+            };
+        } else {
+            self.keep_pose_or_say();
+            self.auto_key = false;
+            self.note = "auto-key off: move the puppet freely, no key is set (K still keys)".into();
+        }
+        self.drawn = None;
+        self.keys_version += 1;
     }
     /// `keep_pose` for a caller that cannot return an error: the note
     /// says it.
@@ -415,11 +491,20 @@ impl Session {
         self.cur
     }
     pub fn state_text(&self) -> &'static str {
-        match (&self.take, self.playing, self.pose) {
-            (Some(_), _, _) => "RECORDING",
-            (None, true, _) => "playing",
-            (None, false, None) => "paused",
-            (None, false, Some(_)) => "paused, pose not keyed",
+        match (&self.take, self.playing, self.pose, self.auto_key) {
+            (Some(_), _, _, _) => "RECORDING",
+            (None, true, _, _) => "playing",
+            (None, false, None, _) => "paused",
+            (None, false, Some(_), true) => "paused, pose not keyed",
+            (None, false, Some(_), false) => "paused, free pose",
+        }
+    }
+    /// The sign of auto-key, for the screen (B-036).
+    pub fn auto_key_text(&self) -> &'static str {
+        if self.auto_key {
+            "auto-key on"
+        } else {
+            "AUTO-KEY OFF: nothing is keyed"
         }
     }
 
@@ -429,10 +514,11 @@ impl Session {
         let (t, length) = self.time();
         let unsaved = if self.unsaved > 0 { ", not saved" } else { "" };
         format!(
-            "bent puppet: {name} ({n}/{of}) {:.1} deg, {} | {} {t:.2}/{length:.1} s | {:.0} fps | {} changes{unsaved} | {}",
+            "bent puppet: {name} ({n}/{of}) {:.1} deg, {} | {} {t:.2}/{length:.1} s | {} | {:.0} fps | {} changes{unsaved} | {}",
             self.cur,
             self.limit_text(),
             self.state_text(),
+            self.auto_key_text(),
             self.rate,
             self.undo.len(),
             self.note,

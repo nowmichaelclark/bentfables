@@ -65,6 +65,9 @@ C  the channel that a pose sets: turn, squash and stretch, move
    (squash and stretch: drag right for wider, up for taller;
     move: the part follows the drag; Up and Down work too)
 W  the whole puppet of the joint, or the joint alone
+A  auto-key on or off. On: a pose keys itself when you pick another part,
+   play or change the drawing. Off: move the parts freely, also while the
+   scene plays; nothing is keyed or saved, K keys the pose of the joint.
 L  lock or unlock the limit of the joint
 N  move the near edge of the limit to this turn, and lock it
 Drag a yellow limit line, or the dot at its end, to move that edge.
@@ -126,6 +129,8 @@ pub enum Act {
     NextChannel,
     /// The whole puppet, or the picked part alone (B-025).
     Whole,
+    /// Auto-key on or off (B-036, D22).
+    AutoKey,
     /// Cast work (B-019): one step to the front or to the back, a bit
     /// bigger or smaller.
     Front,
@@ -218,6 +223,10 @@ pub struct Session {
     channel: Channel,
     /// On: a pose moves the whole puppet of the picked part (B-025).
     whole: bool,
+    /// Auto-key (B-036, D22). On: a pose keys itself when the pick, the
+    /// drawing or the play changes. Off: a pose is free (`Stage::free`)
+    /// and is never keyed, unless K keys it.
+    auto_key: bool,
     /// A value typed in the app, for the next step.
     typed: Option<[f32; 2]>,
     light: bool,

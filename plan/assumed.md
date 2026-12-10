@@ -96,9 +96,28 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
   (Tab), ticks or unticks "The whole puppet", changes the channel, goes
   to cast mode or saves. Z undoes it. Before B-030 the pose went away,
   and the kurd-man snapped back.
-- **A pose still goes away** when the scene plays or the drawing changes
-  (the arrow keys). Ask Mikey: should a pose key itself there too, so
-  that K is never needed?
+- **Answered by D22 (B-036).** With auto-key on, a pose now keys itself
+  when the scene plays or the drawing changes too, so K is not needed.
+
+## Auto-key (B-036), 2026-12-10
+
+- **Auto-key is on when the app opens.** It is not saved. A or the box
+  "Auto-key" in the joint panel turns it off. Off, a red "AUTO-KEY OFF"
+  shows on the status line. Ask Mikey: should the app remember it?
+- **Each part keeps its free pose.** With auto-key off, Mikey can turn
+  the whole puppet, then pick a part and turn it, and both stay. The
+  panel counts the free poses. Ask Mikey: is that how play feels right?
+- **K keys only the picked channel.** K keys the free pose of the picked
+  part and channel at the drawing, and that one free pose goes. The
+  others stay until auto-key is on again. Ask Mikey: should K key all
+  the free poses at once?
+- **K works while the scene plays** with auto-key off. It keys at the
+  drawing on the stage.
+- **A pose made with auto-key on** becomes a key when Mikey turns
+  auto-key off. A free pose made with auto-key off never becomes a key
+  by itself.
+- **With auto-key on, a move or a squash while playing** still says
+  "pause first". B-031 changes that.
 
 ## The timeline (B-034), 2026-12-10
 

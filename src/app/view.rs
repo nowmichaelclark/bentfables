@@ -294,6 +294,7 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         K::N => Act::Near,
         K::C => Act::NextChannel,
         K::W => Act::Whole,
+        K::A => Act::AutoKey,
         _ => return None,
     };
     let steps = matches!(

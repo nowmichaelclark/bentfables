@@ -368,6 +368,7 @@ impl App {
                         Act::NextChannel,
                     ),
                     ("The whole puppet, or the joint alone", "W", Act::Whole),
+                    ("Auto-key on or off", "A", Act::AutoKey),
                 ] {
                     let b = egui::Button::new(label).shortcut_text(key);
                     if ui.add_enabled(puppet, b).clicked() {
@@ -402,6 +403,11 @@ impl App {
                 ui.label(state);
             }
             ui.label(format!("{t:.2} / {length:.1} s"));
+            if s.has_joints() && !s.auto_key() {
+                // A clear sign (B-036, D22): nothing is keyed now.
+                ui.separator();
+                ui.colored_label(egui::Color32::from_rgb(230, 40, 40), s.auto_key_text());
+            }
             if self.mode == Mode::Cast {
                 ui.separator();
                 ui.label(s.picked_text());

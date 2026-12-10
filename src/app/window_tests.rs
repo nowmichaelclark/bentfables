@@ -372,3 +372,118 @@ fn the_timeline_moves_deletes_pastes_and_eases_keys() {
     );
     assert_eq!(scene.saved()["keys"].as_array().unwrap().len(), 13);
 }
+
+/// The number of keys in the saved scene.
+fn saved_key_count(scene: &TestScene) -> usize {
+    scene.saved()["keys"].as_array().map_or(0, Vec::len)
+}
+
+/// The turn on the status line: the text after "turn: ".
+fn whole_turn(h: &Harness<'_, App>) -> String {
+    let status = shown(h, "turn: ");
+    status.rsplit_once("turn: ").unwrap().1.to_string()
+}
+
+/// B-036, auto-key on (D22): a pose keys itself when the scene plays and
+/// when the drawing changes, so K is not needed. A drag of a part while
+/// the scene plays records a take, as before.
+#[test]
+fn auto_key_on_keys_a_pose_at_play_and_at_a_drawing_change() {
+    let scene = TestScene::new("b036-on", &kurd_scene());
+    let mut h = window();
+    open(&mut h, &scene);
+    shown(&h, "Auto-key: a pose keys itself");
+    press(&mut h, egui::Key::Space);
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    let p = stage_point(&h);
+
+    // A pose, then the next drawing: the pose keys itself.
+    drag(&mut h, p, [p[0], p[1] - 40.0]);
+    shown(&h, "paused, pose not keyed");
+    let turn = whole_turn(&h);
+    press(&mut h, egui::Key::ArrowRight);
+    shown(&h, "kept the turn pose");
+    shown(&h, "paused");
+
+    // A pose, then play: the pose keys itself too.
+    drag(&mut h, p, [p[0], p[1] + 25.0]);
+    shown(&h, "paused, pose not keyed");
+    press(&mut h, egui::Key::Space);
+    shown(&h, "playing");
+    shown(&h, "kept the turn pose");
+    press(&mut h, egui::Key::S);
+    h.get_by_label("saved");
+    assert_eq!(saved_key_count(&scene), 2, "{:#}", scene.saved()["keys"]);
+    assert_ne!(turn, "0.0°", "the drag did not turn the puppet");
+
+    // While it plays, a drag of a part records a take of keys.
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    drag(&mut h, p, [p[0], p[1] - 40.0]);
+    shown(&h, "take of ");
+}
+
+/// B-036, auto-key off (D22): A turns it off, and a red sign says so.
+/// Mikey moves the whole puppet and a part freely, also while the scene
+/// plays. Nothing is keyed or saved. K keys a pose, and A again (auto-key
+/// on) takes the free poses away.
+#[test]
+fn auto_key_off_lets_mikey_play_with_the_puppet() {
+    let scene = TestScene::new("b036-off", &kurd_scene());
+    let mut h = window();
+    open(&mut h, &scene);
+    press(&mut h, egui::Key::A);
+    shown(&h, "AUTO-KEY OFF");
+    shown(&h, "playing");
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    let p = stage_point(&h);
+
+    // While it plays: the whole puppet turns, and no take records.
+    drag(&mut h, p, [p[0], p[1] - 40.0]);
+    shown(&h, "playing");
+    let turn = whole_turn(&h);
+    assert_ne!(
+        turn, "0.0°",
+        "the drag did not turn the puppet while it played"
+    );
+    frames(&mut h);
+    assert_eq!(
+        whole_turn(&h),
+        turn,
+        "the free turn did not stay while it played"
+    );
+
+    // A part turns freely too, and the whole turn stays.
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    drag(&mut h, p, [p[0], p[1] + 30.0]);
+    shown(&h, "playing");
+    shown(&h, "Free poses: 2");
+    press(&mut h, egui::Key::Space);
+    press(&mut h, egui::Key::ArrowRight);
+    shown(&h, "Free poses: 2");
+    press(&mut h, egui::Key::S);
+    h.get_by_label("saved");
+    assert_eq!(saved_key_count(&scene), 0, "a free pose was keyed or saved");
+
+    // K keys the pose of the picked part: that free pose goes.
+    press(&mut h, egui::Key::K);
+    shown(&h, "Free poses: 1");
+    // Auto-key on again: the free whole turn goes away.
+    press(&mut h, egui::Key::A);
+    shown(
+        &h,
+        "auto-key on: a pose keys itself (1 free poses went away)",
+    );
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    assert_eq!(
+        whole_turn(&h),
+        "0.0°",
+        "the free whole turn did not go away"
+    );
+    press(&mut h, egui::Key::S);
+    assert_eq!(saved_key_count(&scene), 1, "{:#}", scene.saved()["keys"]);
+}

@@ -37,6 +37,9 @@ impl Session {
         if input.has(Act::Light) {
             self.light = !self.light;
         }
+        if input.has(Act::AutoKey) {
+            self.set_auto_key(!self.auto_key);
+        }
         if self.place {
             return self.step_place(input);
         }
@@ -118,9 +121,13 @@ impl Session {
         let d = ((self.playhead * fps + 1e-3).floor() as u32).min((length * fps) as u32 - 1);
         let t = d as f32 / fps;
         self.t = t;
-        // A pose that is not a key goes away when the scene plays, or
-        // when the drawing or the joint changes.
-        if self.pose.is_some() && (self.playing || self.pose_at != (ji, d)) {
+        // A pose that is not a key keys itself when the scene plays, or
+        // when the drawing changes (B-036). With auto-key off it stays
+        // free, also while the scene plays (D22).
+        if self.auto_key && self.pose.is_some() && (self.playing || self.pose_at != (ji, d)) {
+            self.keep_pose()?;
+        }
+        if self.auto_key && self.pose.is_some() && (self.playing || self.pose_at != (ji, d)) {
             self.pose = None;
             self.pose_drag = None;
             self.stage.live = None;
@@ -169,7 +176,7 @@ impl Session {
         let mouse_down = input.mouse_down && self.edge_drag.is_none();
         let (up, down) = (input.up, input.down);
         let held = mouse_down || up || down;
-        if !turning && held && self.playing && self.take.is_none() {
+        if !turning && held && self.playing && self.take.is_none() && self.auto_key {
             self.note = format!(
                 "pause first (Space): {} is set pose by pose",
                 self.channel_name()
@@ -195,7 +202,7 @@ impl Session {
                 self.quit_warned = false;
                 self.note = format!("take of {}: {:.2} s to {:.2} s", j.name, samples[0].0, t);
             }
-        } else if self.take.is_none() && held && self.playing && !wrapped {
+        } else if self.take.is_none() && held && self.playing && !wrapped && self.auto_key {
             let base = self.stage.cast[j.member].parts[j.part]
                 .ch
                 .turn
@@ -237,10 +244,13 @@ impl Session {
         }
 
         // Pose by pose, while paused (D12). The pose sets one channel of
-        // the part or of the whole puppet (B-025).
-        if !self.playing && self.take.is_none() {
+        // the part or of the whole puppet (B-025). With auto-key off, also
+        // while the scene plays (B-036).
+        if (!self.playing || !self.auto_key) && self.take.is_none() {
+            let free = self.free_value();
             let now_value = self
                 .pose
+                .or(free)
                 .unwrap_or_else(|| self.stage.keyed(j.member, part_ix, ch, t));
             // A turn starts within half a turn of the limit, so that a
             // turn a whole turn off (Mikey's larm, B-024) comes back.
@@ -301,7 +311,7 @@ impl Session {
                 let name = self.target_name();
                 let what = self.channel_name();
                 let changed = if set {
-                    let fresh = self.pose.is_some();
+                    let fresh = self.pose.is_some() || free.is_some();
                     set_channel_key(&mut keys, &j.who, part_name.as_deref(), ch, t, v);
                     self.note = format!("{what} key of {name} at {t:.2} s: {}", value_text(ch, v));
                     if !fresh {
@@ -321,6 +331,10 @@ impl Session {
                     self.set_keys(before, keys)?;
                     self.pose = None;
                     self.pose_drag = None;
+                    if set {
+                        // K keys a free pose: it goes away (B-036).
+                        self.forget_free();
+                    }
                 }
             }
             self.stage.live = self.pose.map(|v| Live {
@@ -338,7 +352,15 @@ impl Session {
             Some(l) if (l.member, l.part, l.channel) == (j.member, Some(j.part), Channel::Turn) => {
                 l.v[0]
             }
-            _ => self.stage.keyed(j.member, Some(j.part), Channel::Turn, t)[0],
+            _ => self
+                .stage
+                .free
+                .iter()
+                .find(|f| (f.member, f.part, f.channel) == (j.member, Some(j.part), Channel::Turn))
+                .map_or_else(
+                    || self.stage.keyed(j.member, Some(j.part), Channel::Turn, t)[0],
+                    |f| f.v[0],
+                ),
         };
         let cur = self.cur;
         let lock = turning && input.has(Act::Lock);

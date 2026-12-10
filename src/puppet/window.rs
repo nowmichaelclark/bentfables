@@ -28,6 +28,7 @@ pub(super) fn keys_of_window(window: &Window) -> Input {
         (once(K::N), Act::Near),
         (once(K::C), Act::NextChannel),
         (once(K::W), Act::Whole),
+        (once(K::A), Act::AutoKey),
     ] {
         if pressed {
             acts.push(act);

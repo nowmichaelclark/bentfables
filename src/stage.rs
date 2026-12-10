@@ -73,6 +73,10 @@ pub struct Stage {
     /// The puppet window's live value. It replaces one channel of one
     /// part (or of a whole member) while Mikey moves it.
     pub live: Option<Live>,
+    /// Free poses (B-036, D22): with auto-key off, each part that Mikey
+    /// moved keeps its pose here, also while the scene plays. They are
+    /// never keyed or saved. `live` goes on top of them.
+    pub free: Vec<Live>,
     /// The filter for pictures: bicubic for the video, bilinear for the
     /// puppet window, which must be fast.
     pub quality: FilterQuality,
@@ -121,6 +125,7 @@ impl Stage {
             grain: scene.paper.grain,
             cast,
             live: None,
+            free: Vec::new(),
             quality: FilterQuality::Bicubic,
         };
         stage.set_keys(&scene.keys)?;
@@ -185,7 +190,7 @@ impl Stage {
     /// Where the pin of a part is in a picture of width `out_w` at time `t`.
     pub fn pin_at(&self, member: usize, part: usize, t: f32, out_w: u32) -> (f32, f32) {
         let m = &self.cast[member];
-        let (world, _) = pose_member(m, t, view_of(out_w), self.live_for(member));
+        let (world, _) = pose_member(m, t, view_of(out_w), &self.live_for(member));
         let pin = m.parts[part].pin;
         let mut pt = [tiny_skia::Point::from_xy(pin[0], pin[1])];
         world[part].map_points(&mut pt);
@@ -196,13 +201,18 @@ impl Stage {
     /// Then a positive turn goes counterclockwise on the screen.
     pub fn is_mirrored(&self, member: usize, part: usize, t: f32) -> bool {
         let m = &self.cast[member];
-        let (world, _) = pose_member(m, t, view_of(1000), self.live_for(member));
+        let (world, _) = pose_member(m, t, view_of(1000), &self.live_for(member));
         let w = world[part];
         w.sx * w.sy - w.kx * w.ky < 0.0
     }
 
-    fn live_for(&self, member: usize) -> Option<Live> {
-        self.live.filter(|l| l.member == member)
+    fn live_for(&self, member: usize) -> Vec<Live> {
+        self.free
+            .iter()
+            .chain(&self.live)
+            .filter(|l| l.member == member)
+            .copied()
+            .collect()
     }
 
     /// The value of one channel of a part (or of the whole member) at
@@ -225,15 +235,15 @@ impl Stage {
         let Some(pi) = part else { return view };
         let live = self.live_for(member);
         match m.parts[pi].parent {
-            Some(pp) => pose_member(m, t, view, live).0[pp],
-            None => member_base(m, t, view, live),
+            Some(pp) => pose_member(m, t, view, &live).0[pp],
+            None => member_base(m, t, view, &live),
         }
     }
 
     /// Where the figure's space starts, in a picture of width `out_w`.
     pub fn origin_at(&self, member: usize, t: f32, out_w: u32) -> (f32, f32) {
         let m = &self.cast[member];
-        let b = member_base(m, t, view_of(out_w), self.live_for(member));
+        let b = member_base(m, t, view_of(out_w), &self.live_for(member));
         (b.tx, b.ty)
     }
 
@@ -262,7 +272,7 @@ impl Stage {
     /// Returns false if the part does not show at `t`.
     pub fn draw_part(&self, mi: usize, pi: usize, t: f32, pix: &mut Pixmap) -> bool {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, view_of(pix.width()), self.live_for(mi));
+        let (world, visible) = pose_member(m, t, view_of(pix.width()), &self.live_for(mi));
         if visible[pi] {
             draw_look(&m.parts[pi].look, world[pi], self.quality, pix);
         }
@@ -272,7 +282,7 @@ impl Stage {
     /// Draws one cast member at time `t` on top of `pix`.
     pub fn draw_member(&self, mi: usize, t: f32, pix: &mut Pixmap) {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, view_of(pix.width()), self.live_for(mi));
+        let (world, visible) = pose_member(m, t, view_of(pix.width()), &self.live_for(mi));
         for &i in &m.draw_order {
             if visible[i] {
                 draw_look(&m.parts[i].look, world[i], self.quality, pix);
@@ -285,7 +295,7 @@ impl Stage {
     /// view of the app uses it (B-024).
     pub fn draw_branch(&self, mi: usize, pi: usize, t: f32, view: Transform, pix: &mut Pixmap) {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, view, self.live_for(mi));
+        let (world, visible) = pose_member(m, t, view, &self.live_for(mi));
         let keep = m.branch(pi);
         for &i in &m.draw_order {
             if visible[i] && keep[i] {
@@ -300,7 +310,7 @@ impl Stage {
     /// part, to find the direction that it points in.
     pub fn branch_reach(&self, mi: usize, pi: usize, t: f32) -> ([f32; 2], f32, [f32; 2]) {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, Transform::identity(), self.live_for(mi));
+        let (world, visible) = pose_member(m, t, Transform::identity(), &self.live_for(mi));
         let map = |i: usize, x: f32, y: f32| {
             let mut p = [tiny_skia::Point::from_xy(x, y)];
             world[i].map_points(&mut p);
@@ -355,7 +365,7 @@ impl StageMember {
     /// `[x0, y0, x1, y1]`. None if no part shows.
     pub fn bounds(&self, t: f32) -> Option<[f32; 4]> {
         let m = self;
-        let (world, visible) = pose_member(m, t, Transform::identity(), None);
+        let (world, visible) = pose_member(m, t, Transform::identity(), &[]);
         let mut b: Option<[f32; 4]> = None;
         for (i, p) in m.parts.iter().enumerate() {
             if !visible[i] {
@@ -393,7 +403,7 @@ impl StageMember {
     /// Drops the picture levels that are bigger than a picture of width
     /// `out_w` needs at time 0. Call it one time for each member.
     pub fn keep_small_levels(&mut self, out_w: u32) {
-        let (world, _) = pose_member(self, 0.0, view_of(out_w), None);
+        let (world, _) = pose_member(self, 0.0, view_of(out_w), &[]);
         for (p, tr) in self.parts.iter_mut().zip(world) {
             if let Look::Picture(pic) = &mut p.look {
                 let level = pic.level_for(tr);
@@ -433,14 +443,9 @@ fn view_of(out_w: u32) -> Transform {
 
 /// (turn, move, scale) of a part (or of the whole member, `None`) at time
 /// `t`, with the live value in place of its channel.
-fn pose_with(
-    ch: &Channels,
-    t: f32,
-    me: Option<usize>,
-    live: Option<Live>,
-) -> (f32, [f32; 2], [f32; 2]) {
+fn pose_with(ch: &Channels, t: f32, me: Option<usize>, live: &[Live]) -> (f32, [f32; 2], [f32; 2]) {
     let (mut turn, mut mv, mut sc) = ch.pose(t);
-    if let Some(l) = live.filter(|l| l.part == me) {
+    for l in live.iter().filter(|l| l.part == me) {
         match l.channel {
             Channel::Turn => turn = l.v[0],
             Channel::Move => mv = l.v,
@@ -451,7 +456,7 @@ fn pose_with(
 }
 
 /// The transform of the figure's space of a member at time `t`.
-fn member_base(m: &StageMember, t: f32, view: Transform, live: Option<Live>) -> Transform {
+fn member_base(m: &StageMember, t: f32, view: Transform, live: &[Live]) -> Transform {
     let (turn, mv, sc) = pose_with(&m.ch, t, None, live);
     view.pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
         .pre_concat(Transform::from_rotate(m.turn + turn))
@@ -464,7 +469,7 @@ fn pose_member(
     m: &StageMember,
     t: f32,
     view: Transform,
-    live: Option<Live>,
+    live: &[Live],
 ) -> (Vec<Transform>, Vec<bool>) {
     let base = member_base(m, t, view, live);
 

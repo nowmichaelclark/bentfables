@@ -105,9 +105,23 @@ fn channel_form(ui: &mut egui::Ui, s: &mut Session) {
     });
     ui.checkbox(&mut whole, "The whole puppet");
     s.set_channel(ch, whole);
+    let mut auto = s.auto_key();
+    let label = "Auto-key: a pose keys itself (A)";
+    if ui.checkbox(&mut auto, label).changed() {
+        s.set_auto_key(auto);
+    }
+    if !auto {
+        ui.colored_label(
+            egui::Color32::from_rgb(230, 40, 40),
+            format!(
+                "Free poses: {}. Nothing is keyed or saved; K keys one.",
+                s.free_poses()
+            ),
+        );
+    }
     ui.label(format!("{}: {}", s.target_name(), s.channel_name()));
     let mut v = s.value();
-    let paused = !s.playing() && !s.recording();
+    let paused = (!s.playing() || !s.auto_key()) && !s.recording();
     let changed = ui
         .add_enabled_ui(paused, |ui| match ch {
             Channel::Turn => ui
