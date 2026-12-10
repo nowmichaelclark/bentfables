@@ -25,6 +25,11 @@ impl SceneDoc {
         SceneDoc { root }
     }
 
+    /// The whole scene as JSON.
+    pub fn root(&self) -> &Value {
+        &self.root
+    }
+
     pub fn keys_json(&self) -> Vec<Value> {
         match self.root.get("keys") {
             Some(Value::Array(a)) => a.clone(),

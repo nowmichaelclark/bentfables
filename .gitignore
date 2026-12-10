@@ -5,3 +5,5 @@
 __pycache__/
 *.mp4
 *.wav
+# Claude's copies of scenes (B-039): scratch, not the source.
+/scenes/*.claude.scene.json

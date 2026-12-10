@@ -153,6 +153,14 @@ when the sources changed and then opens the app.
   (`Stage::branch_part_at`, where the picture is not clear) and picks
   it, as Tab does. The picture has the AccessKit name of
   `joint::JOINT_VIEW_LABEL`, so a window test can find it.
+- **Claude's copy** (B-039, D21) is `claude.rs`. How Claude uses it is in
+  `claude-tools.md`. Each frame, the app reads the time and the size of
+  `<name>.claude.scene.json` (one `stat`, no watch crate). A change
+  opens the copy as a second `Session`. The switch swaps the two
+  sessions. `Session::carry_from` takes the time, the play, the pick and
+  auto-key across. `Session::same_as_file` tells the app's own save from
+  a change by Claude. An idle window looks again each 0.5 s
+  (`request_repaint_after`). The tests are in `window_tests/claude.rs`.
 
 ## Window tests (B-033)
 

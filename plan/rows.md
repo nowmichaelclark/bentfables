@@ -11,17 +11,6 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
-## B-039 Claude's copy and live reload
-
-D21. When Claude changes a scene, it writes a separate copy (for example
-`<scene>.claude.scene.json`, through `bent scene`, B-038). The app sees
-the copy appear or change (watch the file, no new heavy crate) and
-offers it. One switch goes back and forth between Mikey's version and
-Claude's, while the scene plays. Mikey can take Claude's version, or
-keep his. His version never changes without his click. Done when: a
-window test switches versions, and a test shows that a change by `bent
-scene` on Claude's copy shows in the open app.
-
 ## B-029 Move a cut-out to a bigger copy of the same picture
 
 Mikey asked for it on 2026-12-09. In the app, a cut-out can move to a

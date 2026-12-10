@@ -576,6 +576,36 @@ impl Session {
         )
     }
 
+    /// Takes the time, the play, the pick, the channel and auto-key of
+    /// `from`, and draws the picture again. The switch between Mikey's
+    /// version of a scene and Claude's copy uses it (B-039, D21).
+    pub fn carry_from(&mut self, from: &Session) {
+        let last = (self.stage.length * self.fps - 1.0).max(0.0) / self.fps;
+        self.playhead = from.playhead.clamp(0.0, last);
+        self.playing = from.playing && from.take.is_none();
+        if let Some(j) = from.joints.get(from.ji)
+            && let Some(ji) = self
+                .joints
+                .iter()
+                .position(|k| k.who == j.who && k.name == j.name)
+        {
+            self.ji = ji;
+            self.channel = from.channel;
+            self.whole = from.whole;
+        }
+        self.auto_key = from.auto_key;
+        self.drawn = None;
+        self.closeup = None;
+    }
+
+    /// The file at `path` holds the scene that this session has now.
+    pub fn same_as_file(&self, path: &Path) -> bool {
+        std::fs::read_to_string(path)
+            .ok()
+            .and_then(|t| serde_json::from_str::<Value>(&t).ok())
+            .is_some_and(|v| v == *self.doc.root())
+    }
+
     /// Saves the keys into the scene and the changed limits into the
     /// rigs. Returns what it did, as a note.
     pub fn save(&mut self) -> Result<String, String> {

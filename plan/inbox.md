@@ -31,3 +31,4 @@ Ideas for later, one line each.
 - The app: Puppet mode picks only figures with more than one part, so a one-part prop (a leaf) cannot get a move key in the app yet. Let W (the whole puppet) pick a prop too (B-025).
 - `bent scene`: add `cast remove` and `cast turn`, and `key add` for several parts at one time (a whole pose in one command). Not needed by B-038 (D24).
 - `bent scene show`: an option to show only one member or one part, for a scene with many keys.
+- A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).

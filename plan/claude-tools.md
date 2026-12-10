@@ -92,3 +92,33 @@ bent scene key add scenes/s.scene.json kurd-man move 2 400,0 --ease linear
 bent scene check scenes/s.scene.json
 bent scene show scenes/s.scene.json
 ```
+
+## Claude's copy of a scene (B-039, D21)
+
+When Mikey has a scene open, Claude does not change his file. Claude
+writes a copy beside it, `<name>.claude.scene.json`, and the app offers
+it. Git does not keep these copies.
+
+1. Make the copy with the first change: `bent scene ... scenes/s.scene.json
+   ... --out scenes/s.claude.scene.json`. This writes Mikey's saved scene
+   with the change into the copy. It replaces an older copy.
+2. Make each next change on the copy itself:
+   `bent scene key add scenes/s.claude.scene.json ...`.
+3. Tell Mikey that his scene has Claude's version now.
+
+In the app, a bar under the menu says "Claude has a version of this
+scene". "My version" and "Claude's version" switch between the two, also
+while the scene plays. The time, the play and the pick stay. While
+Claude's version shows, each change that Claude makes to the copy shows
+at once, with no click. If Mikey has unsaved changes in Claude's version,
+the app waits until he saves or undoes them. Save in Claude's version
+writes the copy, not Mikey's file.
+
+- **Take Claude's version** writes the copy (with Mikey's saved changes
+  in it) into Mikey's file. His old file goes to
+  `out/<name>.before-claude.scene.json`.
+- **Keep mine** shows his version and hides the bar, until Claude changes
+  the copy again.
+
+Mikey's file changes only when he clicks "Take Claude's version" or
+saves his own version. Scene > Open does not list the copies.

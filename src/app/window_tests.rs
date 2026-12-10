@@ -3,7 +3,10 @@
 //! stage and presses keys, as Mikey does, and then reads the text that
 //! the window shows. There is no GPU and no real window: egui runs the
 //! frames in memory. `plan/tech.md` says how a later row adds a test.
-//! `window_tests/` holds the scenes that a test reads.
+//! `window_tests/` holds the scenes that a test reads, and the tests of
+//! Claude's copy (`claude.rs`, B-039).
+
+mod claude;
 
 use super::App;
 use eframe::egui;

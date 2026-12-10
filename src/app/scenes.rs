@@ -20,7 +20,7 @@ pub fn root() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
-/// The scene files in `root/scenes`, by name.
+/// The scene files in `root/scenes`, by name, without Claude's copies.
 pub fn list(root: &Path) -> Vec<PathBuf> {
     let mut out: Vec<PathBuf> = std::fs::read_dir(root.join("scenes"))
         .into_iter()
@@ -28,6 +28,8 @@ pub fn list(root: &Path) -> Vec<PathBuf> {
         .flatten()
         .map(|e| e.path())
         .filter(|p| p.to_string_lossy().ends_with(".scene.json"))
+        // Claude's copy of a scene is in the bar of its scene (B-039).
+        .filter(|p| !super::claude::is_copy(p))
         .collect();
     out.sort();
     out

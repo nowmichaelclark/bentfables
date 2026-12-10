@@ -5,7 +5,8 @@
 //!
 //! The app grows one file for each mode or panel: `view.rs` draws the
 //! scene and reads the keys and the mouse, `scenes.rs` finds the scenes, `new_scene.rs` makes a new one (B-027),
-//! `timeline.rs` shows every key under the stage (B-034),
+//! `timeline.rs` shows every key under the stage (B-034), `claude.rs`
+//! offers Claude's copy of the scene and switches to it (B-039),
 //! `window_tests.rs` drives the whole window in tests (B-033),
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
 //! picture (B-018), `cutout.rs` cuts out a new puppet from a photo
@@ -14,6 +15,7 @@
 //! `puppet::Session`, which `bent puppet` drives too.
 
 mod backdrop;
+mod claude;
 mod cutout;
 mod joint;
 mod key_edit;
@@ -74,6 +76,8 @@ struct App {
     cutout: Option<cutout::Editor>,
     /// The form of Scene > New (B-027).
     new_scene: Option<new_scene::Form>,
+    /// Claude's copy of the open scene (B-039, D21).
+    claude: claude::Claude,
     last: Instant,
 }
 
@@ -122,6 +126,7 @@ impl App {
             cut_picker: backdrop::Picker::default(),
             cutout: None,
             new_scene: None,
+            claude: claude::Claude::default(),
             last: Instant::now(),
         }
     }
@@ -140,6 +145,7 @@ impl App {
                 s.set_strip(false);
                 eprintln!("bent: opened {}", path.display());
                 self.session = Some(s);
+                self.claude = claude::Claude::default();
                 self.view.forget();
                 self.joint.forget();
                 self.timeline.forget();
@@ -153,6 +159,7 @@ impl App {
     /// strokes of the cut-out editor.
     fn unsaved(&self) -> usize {
         self.session.as_ref().map_or(0, Session::unsaved)
+            + self.claude.other_unsaved()
             + self.cutout.as_ref().map_or(0, |c| c.unsaved() as usize)
     }
 
@@ -181,6 +188,49 @@ impl App {
             && let Err(e) = s.save()
         {
             self.error = Some(format!("not saved: {e}"));
+        }
+        if let Some(s) = self.claude.other_mut()
+            && s.unsaved() > 0
+            && let Err(e) = s.save()
+        {
+            self.error = Some(format!("not saved: {e}"));
+        }
+    }
+
+    /// Looks at Claude's copy, and shows the bar of Claude's version
+    /// when there is one (B-039, D21).
+    fn claude_bar(&mut self, ui: &mut egui::Ui) {
+        let width = self.view.picture_width();
+        let mut fresh = self.claude.poll(&mut self.session, width);
+        if self.claude.offer() {
+            let ask = egui::Panel::top("claude")
+                .show(ui, |ui| self.claude.bar(ui))
+                .inner;
+            fresh |= match ask {
+                Some(claude::Ask::Switch) => self.claude.switch(&mut self.session),
+                Some(claude::Ask::Keep) => self.claude.keep(&mut self.session),
+                Some(claude::Ask::Take) => {
+                    match self.claude.take(&mut self.session, &self.root, width) {
+                        Ok(done) => done,
+                        Err(e) => {
+                            self.error = Some(format!("not taken: {e}"));
+                            false
+                        }
+                    }
+                }
+                None => false,
+            };
+        }
+        if fresh && let Some(s) = &mut self.session {
+            apply_mode(s, self.mode);
+            s.set_strip(false);
+            self.joint.forget();
+            self.timeline.forget();
+        }
+        if self.session.is_some() {
+            // Look at the copy again soon, also when the window is idle.
+            ui.ctx()
+                .request_repaint_after(std::time::Duration::from_millis(500));
         }
     }
 
@@ -448,6 +498,10 @@ impl App {
                 ui.separator();
                 ui.label(s.note());
             }
+            if !self.claude.offer() && !self.claude.note().is_empty() {
+                ui.separator();
+                ui.label(self.claude.note());
+            }
         });
         if let Some(line) = self.video.line() {
             ui.horizontal(|ui| {
@@ -550,6 +604,7 @@ impl App {
 
         egui::Panel::top("menu").show(ui, |ui| self.menu(ui));
         egui::Panel::bottom("status").show(ui, |ui| self.status(ui));
+        self.claude_bar(ui);
         if let Some(form) = &mut self.new_scene {
             match form.show(&ctx, &self.root) {
                 new_scene::Done::Stay => {}
