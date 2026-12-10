@@ -487,3 +487,79 @@ fn auto_key_off_lets_mikey_play_with_the_puppet() {
     press(&mut h, egui::Key::S);
     assert_eq!(saved_key_count(&scene), 1, "{:#}", scene.saved()["keys"]);
 }
+
+/// The keys in the saved scene of the whole `who` (no part) that set
+/// `channel`.
+fn saved_whole_keys(scene: &TestScene, who: &str, channel: &str) -> Vec<Value> {
+    scene.saved()["keys"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|k| k["who"] == who && k.get("part").is_none() && k.get(channel).is_some())
+        .cloned()
+        .collect()
+}
+
+/// B-031: with auto-key on, Mikey moves the whole puppet while the scene
+/// plays. The drag records a take of move keys, the timeline shows them
+/// and S saves them. A squash of a part while it plays records a take
+/// too. Before B-031 both said "pause first".
+#[test]
+fn a_whole_puppet_move_while_playing_records_keys() {
+    let scene = TestScene::new("b031", &kurd_scene());
+    let mut h = window();
+    open(&mut h, &scene);
+    shown(&h, "playing");
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    // C picks the channel: turn, then squash and stretch, then move.
+    press(&mut h, egui::Key::C);
+    press(&mut h, egui::Key::C);
+    shown(&h, "a pose sets move");
+    let p = stage_point(&h);
+
+    drag(&mut h, p, [p[0] + 60.0, p[1] - 40.0]);
+    shown(&h, "playing");
+    shown(&h, "take of all of kurd-man (move)");
+    h.get_by_label("Open all").click();
+    frames(&mut h);
+    assert!(
+        timeline_keys(&h)
+            .iter()
+            .any(|k| k.starts_with("all of kurd-man, move key at")),
+        "the timeline shows no move key: {:#?}",
+        timeline_keys(&h)
+    );
+
+    // A part's squash while it plays records a take too.
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    press(&mut h, egui::Key::C);
+    press(&mut h, egui::Key::C);
+    shown(&h, "a pose sets squash and stretch");
+    drag(&mut h, p, [p[0] + 40.0, p[1]]);
+    shown(&h, "(scale)");
+
+    press(&mut h, egui::Key::S);
+    h.get_by_label("saved");
+    let moves = saved_whole_keys(&scene, "kurd-man", "move");
+    assert!(moves.len() >= 2, "{:#}", scene.saved()["keys"]);
+    assert!(
+        moves
+            .iter()
+            .all(|k| k["take"] == "kurd-man-1" && k["ease"] == "linear"),
+        "{moves:#?}"
+    );
+    assert_ne!(
+        moves.first().unwrap()["move"],
+        moves.last().unwrap()["move"],
+        "the take did not move the puppet: {moves:#?}"
+    );
+    let scales = scene.saved()["keys"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|k| k.get("part").is_some() && k.get("scale").is_some())
+        .count();
+    assert!(scales >= 2, "{:#}", scene.saved()["keys"]);
+}

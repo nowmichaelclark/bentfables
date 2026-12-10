@@ -92,6 +92,7 @@ pub struct Live {
     pub v: [f32; 2],
 }
 
+#[cfg(test)]
 impl Live {
     pub fn turn(member: usize, part: usize, v: f32) -> Live {
         Live {

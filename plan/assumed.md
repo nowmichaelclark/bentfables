@@ -116,8 +116,19 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
 - **A pose made with auto-key on** becomes a key when Mikey turns
   auto-key off. A free pose made with auto-key off never becomes a key
   by itself.
-- **With auto-key on, a move or a squash while playing** still says
-  "pause first". B-031 changes that.
+- **With auto-key on, a move or a squash while playing** records a take
+  (B-031), as a turn does.
+
+## Takes while playing (B-031), 2026-12-10
+
+- **A Cast-mode drag while playing records no keys.** Cast mode places
+  the puppet for the whole scene, as its note says. Asked Mikey whether
+  it should record keys too.
+- **The thin tolerance of a move is 1 px, of a squash 0.005.** A turn
+  keeps 0.5°. These are guesses: Mikey can say if a take has too many
+  keys or loses a wiggle.
+- **A take of the whole puppet has no limit.** Limits are of the turn of
+  a part (B-025).
 
 ## The timeline (B-034), 2026-12-10
 

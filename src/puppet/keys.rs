@@ -3,10 +3,22 @@
 
 use super::*;
 
+#[cfg(test)]
 /// Thins the samples (time, value) of a take to few keys with linear ease
 /// (Ramer-Douglas-Peucker). The line through the keys stays within `tol`
 /// of each sample. The first and the last sample always stay.
 pub fn thin(samples: &[(f32, f32)], tol: f32) -> Vec<(f32, f32)> {
+    let two: Vec<(f32, [f32; 2])> = samples.iter().map(|&(t, v)| (t, [v, 0.0])).collect();
+    thin2(&two, [tol, f32::INFINITY])
+        .into_iter()
+        .map(|(t, v)| (t, v[0]))
+        .collect()
+}
+
+/// `thin` for a value of two numbers (a move or a scale, B-031). The
+/// line stays within `tol[0]` of the first number and `tol[1]` of the
+/// second.
+pub fn thin2(samples: &[(f32, [f32; 2])], tol: [f32; 2]) -> Vec<(f32, [f32; 2])> {
     if samples.len() <= 2 {
         return samples.to_vec();
     }
@@ -19,17 +31,16 @@ pub fn thin(samples: &[(f32, f32)], tol: f32) -> Vec<(f32, f32)> {
         let (tb, vb) = samples[b];
         let mut worst = (0.0, a);
         for (i, &(t, v)) in samples.iter().enumerate().take(b).skip(a + 1) {
-            let line = if tb > ta {
-                va + (vb - va) * (t - ta) / (tb - ta)
-            } else {
-                va
-            };
-            let off = (v - line).abs();
+            let f = if tb > ta { (t - ta) / (tb - ta) } else { 0.0 };
+            // The offset in steps of the tolerance: above 1 is too far.
+            let off = (0..2)
+                .map(|n| (v[n] - (va[n] + (vb[n] - va[n]) * f)).abs() / tol[n])
+                .fold(0.0, f32::max);
             if off > worst.0 {
                 worst = (off, i);
             }
         }
-        if worst.0 > tol {
+        if worst.0 > 1.0 {
             keep[worst.1] = true;
             stack.push((a, worst.1));
             stack.push((worst.1, b));
@@ -58,38 +69,61 @@ pub fn next_label(keys: &[Value], part: &str) -> String {
     format!("{prefix}{}", n + 1)
 }
 
-/// Puts a take into the keys. The `turn` keys of the same part from the
-/// first to the last sample go away: the take replaces them. Then the
-/// thinned samples go in as `turn` keys with linear ease.
+#[cfg(test)]
+/// Puts a take of the turn of `part` into the keys (`apply_channel_take`).
 pub fn apply_take(keys: &mut Vec<Value>, who: &str, part: &str, samples: &[(f32, f32)]) {
+    let two: Vec<(f32, [f32; 2])> = samples.iter().map(|&(t, v)| (t, [v, 0.0])).collect();
+    apply_channel_take(keys, who, Some(part), Channel::Turn, &two);
+}
+
+/// How near the keys of a take stay to what Mikey did: 0.5 degree of a
+/// turn, 1 pixel of a move, 0.005 of a scale (B-031).
+fn take_tolerance(ch: Channel) -> [f32; 2] {
+    match ch {
+        Channel::Turn => [THIN_TOLERANCE, f32::INFINITY],
+        Channel::Move => [1.0, 1.0],
+        Channel::Scale => [0.005, 0.005],
+    }
+}
+
+/// Puts a take into the keys: channel `ch` of `part` (no part: of the
+/// whole member, B-031). The keys of that channel from the first to the
+/// last sample go away: the take replaces them. Then the thinned samples
+/// go in as keys with linear ease, labelled `<part>-1`, `<part>-2` and on
+/// (`<who>-1` for the whole member).
+pub fn apply_channel_take(
+    keys: &mut Vec<Value>,
+    who: &str,
+    part: Option<&str>,
+    ch: Channel,
+    samples: &[(f32, [f32; 2])],
+) {
     let Some(&(t0, _)) = samples.first() else {
         return;
     };
     let t1 = samples.last().map_or(t0, |s| s.0);
-    let label = next_label(keys, part);
+    let label = next_label(keys, part.unwrap_or(who));
     let (lo, hi) = (round3(t0) - 1e-6, round3(t1) + 1e-6);
     keys.retain_mut(|k| {
         let Some(obj) = k.as_object_mut() else {
             return true;
         };
-        let same = obj.get("who").and_then(Value::as_str) == Some(who)
-            && obj.get("part").and_then(Value::as_str) == Some(part);
         let t = obj.get("t").and_then(Value::as_f64).unwrap_or(f64::NAN);
-        if !same || !(lo..=hi).contains(&t) || !obj.contains_key("turn") {
+        if !same_target(obj, who, part) || !(lo..=hi).contains(&t) || !obj.contains_key(ch.key()) {
             return true;
         }
-        obj.remove("turn");
+        obj.remove(ch.key());
         // Keep the key only if it still sets a channel.
-        ["move", "scale", "show"]
-            .iter()
-            .any(|c| obj.contains_key(*c))
+        CHANNELS.iter().any(|c| obj.contains_key(*c))
     });
-    for (t, v) in thin(samples, THIN_TOLERANCE) {
+    for (t, v) in thin2(samples, take_tolerance(ch)) {
         let mut k = Map::new();
         k.insert("t".into(), json!(round3(t)));
         k.insert("who".into(), json!(who));
-        k.insert("part".into(), json!(part));
-        k.insert("turn".into(), json!((v as f64 * 100.0).round() / 100.0));
+        if let Some(p) = part {
+            k.insert("part".into(), json!(p));
+        }
+        k.insert(ch.key().into(), channel_json(ch, v));
         k.insert("ease".into(), json!("linear"));
         k.insert("take".into(), json!(label));
         keys.push(Value::Object(k));

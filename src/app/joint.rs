@@ -170,7 +170,9 @@ fn channel_form(ui: &mut egui::Ui, s: &mut Session) {
         Channel::Move => "The part follows a drag on the stage. Up and Down move it up and down.",
     };
     ui.small(help);
-    ui.small("Pause first (Space). K sets the key, X deletes it. C and W switch.");
+    ui.small(
+        "A drag while it plays records a take. Paused: K sets the key, X deletes it. C and W switch.",
+    );
     ui.separator();
 }
 

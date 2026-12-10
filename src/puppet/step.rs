@@ -176,71 +176,92 @@ impl Session {
         let mouse_down = input.mouse_down && self.edge_drag.is_none();
         let (up, down) = (input.up, input.down);
         let held = mouse_down || up || down;
-        if !turning && held && self.playing && self.take.is_none() && self.auto_key {
-            self.note = format!(
-                "pause first (Space): {} is set pose by pose",
-                self.channel_name()
-            );
-        }
-        let held = held && turning;
+        // With auto-key on, a drag while the scene plays records a take
+        // of the channel of the part or of the whole puppet (B-031).
         if let Some(tk) = &mut self.take
             && (wrapped || !held || !self.playing)
         {
             // The take ends at the end of the loop too, so that it does
             // not run on over the start.
             let samples = std::mem::take(&mut tk.samples);
+            let (part, ch) = (tk.part_name.clone(), tk.channel);
             self.take = None;
             self.stage.live = None;
             if !samples.is_empty() {
                 let mut keys = self.doc.keys_json();
                 self.undo.push(self.snap());
-                apply_take(&mut keys, &j.who, &j.name, &samples);
+                apply_channel_take(&mut keys, &j.who, part.as_deref(), ch, &samples);
                 self.doc.set_keys_json(keys);
                 self.stage.set_keys(&self.doc.keys()?)?;
                 self.keys_version += 1;
                 self.unsaved += 1;
                 self.quit_warned = false;
-                self.note = format!("take of {}: {:.2} s to {:.2} s", j.name, samples[0].0, t);
+                self.note = format!(
+                    "take of {} ({}): {:.2} s to {:.2} s",
+                    part.unwrap_or_else(|| format!("all of {}", j.who)),
+                    ch.key(),
+                    samples[0].0,
+                    t
+                );
             }
         } else if self.take.is_none() && held && self.playing && !wrapped && self.auto_key {
-            let base = self.stage.cast[j.member].parts[j.part]
-                .ch
-                .turn
-                .at(t, [0.0, 0.0])[0];
-            let base = Limit::near_turn(self.limits[ji], base);
+            let mut base = self.stage.keyed(j.member, part_ix, ch, t);
+            if turning {
+                base[0] = Limit::near_turn(self.limits[ji], base[0]);
+            }
             self.take = Some(Take {
+                part: part_ix,
+                part_name: part_name.clone(),
+                channel: ch,
                 base,
-                press_y: mouse_y,
+                press: (input.mouse_x, mouse_y),
                 keyed: 0.0,
-                value: base,
                 samples: Vec::new(),
             });
         }
-        if let Some(tk) = &mut self.take {
+        if let Some(tk) = &self.take {
+            let (mut base, mut press, mut keyed) = (tk.base, tk.press, tk.keyed);
+            // Up turns counterclockwise, stretches up and moves up.
+            let speed = match ch {
+                Channel::Turn => -KEY_SPEED,
+                Channel::Scale => SCALE_KEY_SPEED,
+                Channel::Move => -MOVE_KEY_SPEED,
+            };
             if up {
-                tk.keyed -= KEY_SPEED * dt;
+                keyed += speed * dt;
             }
             if down {
-                tk.keyed += KEY_SPEED * dt;
+                keyed -= speed * dt;
             }
-            // Up turns counterclockwise (a negative angle).
-            let raw = tk.base - (tk.press_y - mouse_y) * MOUSE_GAIN + tk.keyed;
-            let v = self.limits[ji].map_or(raw, |l| l.clamp(raw));
-            self.stopped = self.limits[ji]
-                .filter(|_| v != raw)
-                .and_then(|l| l.past(raw));
-            if v != raw {
-                // At the limit: the part stops, and a move back turns it
-                // back at once.
-                tk.base = v;
-                tk.press_y = mouse_y;
-                tk.keyed = 0.0;
+            let i = if ch == Channel::Turn { 0 } else { 1 };
+            let mut raw = self.dragged(base, input.mouse_x - press.0, mouse_y - press.1, t);
+            raw[i] += keyed;
+            let mut v = raw;
+            if turning {
+                let limit = self.limits[ji];
+                v[0] = limit.map_or(raw[0], |l| l.clamp(raw[0]));
+                self.stopped = limit
+                    .filter(|_| v[0] != raw[0])
+                    .and_then(|l| l.past(raw[0]));
+                if v[0] != raw[0] {
+                    // At the limit: the part stops, and a move back turns
+                    // it back at once.
+                    base = v;
+                    press = (input.mouse_x, mouse_y);
+                    keyed = 0.0;
+                }
             }
-            tk.value = v;
+            let tk = self.take.as_mut().expect("a take records");
+            (tk.base, tk.press, tk.keyed) = (base, press, keyed);
             if tk.samples.last().is_none_or(|s| s.0 != t) {
-                tk.samples.push((t, tk.value));
+                tk.samples.push((t, v));
             }
-            self.stage.live = Some(Live::turn(j.member, j.part, tk.value));
+            self.stage.live = Some(Live {
+                member: j.member,
+                part: tk.part,
+                channel: ch,
+                v,
+            });
         }
 
         // Pose by pose, while paused (D12). The pose sets one channel of

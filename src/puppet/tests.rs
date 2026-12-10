@@ -611,6 +611,44 @@ fn a_take_replaces_the_old_turn_keys_in_its_time() {
     assert_eq!(keys.last().unwrap()["take"], json!("jaw-2"));
 }
 
+/// B-031: a take of the move of the whole puppet replaces its old move
+/// keys in its time. Keys of a part and other channels stay. A path that
+/// bends keeps a key at the bend.
+#[test]
+fn a_whole_move_take_replaces_the_old_move_keys_in_its_time() {
+    let mut keys = vec![
+        json!({"t": 2.0, "who": "s", "move": [5, 5], "turn": 3}),
+        json!({"t": 2.0, "who": "s", "part": "jaw", "move": [1, 1]}),
+        json!({"t": 6.0, "who": "s", "move": [0, 0]}),
+    ];
+    let samples: Vec<(f32, [f32; 2])> = (0..=20)
+        .map(|i| {
+            let t = 1.0 + i as f32 / 10.0;
+            let x = (i as f32 * 10.0).min(100.0);
+            let y = (i as f32 * 10.0 - 100.0).max(0.0);
+            (t, [x, y])
+        })
+        .collect();
+    apply_channel_take(&mut keys, "s", None, Channel::Move, &samples);
+    assert_eq!(keys[0], json!({"t": 2.0, "who": "s", "turn": 3}));
+    assert_eq!(keys[1]["part"], json!("jaw"));
+    assert_eq!(keys[2]["t"], json!(6.0));
+    let take: Vec<&Value> = keys.iter().filter(|k| k["take"] == "s-1").collect();
+    let moves: Vec<Value> = take.iter().map(|k| k["move"].clone()).collect();
+    assert_eq!(
+        moves,
+        vec![
+            json!([0.0, 0.0]),
+            json!([100.0, 0.0]),
+            json!([100.0, 100.0])
+        ]
+    );
+    assert!(
+        take.iter()
+            .all(|k| k.get("part").is_none() && k["ease"] == "linear")
+    );
+}
+
 /// B-030, Mikey's steps with the kurd-man: pause, tick the whole
 /// puppet, turn him, pick a part; then move him, untick the whole
 /// puppet; save. He stays where Mikey put him each time.

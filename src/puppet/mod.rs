@@ -91,16 +91,20 @@ pub struct Opts {
     pub bench: bool,
 }
 
-/// A take while Mikey records it.
+/// A take while Mikey records it: one channel of a part or of the whole
+/// puppet, while the scene plays (B-031).
 struct Take {
-    /// The turn of the joint when the take started.
-    base: f32,
-    /// The mouse height when the take started.
-    press_y: f32,
-    /// The turn from the arrow keys.
+    /// The part (None: the whole cast member) and its name.
+    part: Option<usize>,
+    part_name: Option<String>,
+    channel: Channel,
+    /// The value of the channel when the take started.
+    base: [f32; 2],
+    /// The mouse point when the take started.
+    press: (f32, f32),
+    /// The change from the arrow keys.
     keyed: f32,
-    value: f32,
-    samples: Vec<(f32, f32)>,
+    samples: Vec<(f32, [f32; 2])>,
 }
 
 /// One thing that Mikey asks for, by a key or a menu. The window or the

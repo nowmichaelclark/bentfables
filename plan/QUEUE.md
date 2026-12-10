@@ -1,7 +1,7 @@
 # The queue
 
-Updated: 2026-12-10 (B-036 done: auto-key on and off;
-B-031 is ready). Write this file again each time. One line for each
+Updated: 2026-12-10 (B-031 done: whole-puppet, move and scale takes
+while playing; B-037 is ready). Write this file again each time. One line for each
 row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -26,13 +26,12 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 ## Build
 
 Run order (D24): B-032 first. Then the app chain one at a time: B-033,
-B-034, B-035, B-036 (all done), B-031, B-037, B-039, B-029. B-038 (`bent scene`)
+B-034, B-035, B-036, B-031 (all done), B-037, B-039, B-029. B-038 (`bent scene`)
 is done: see `claude-tools.md`.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-031 | Whole-puppet and move keys while playing | Opus 5.5, medium | **ready** |
-| B-037 | Pose the joints in the joint viewport (D23) | Opus 5.5, medium | waiting on B-031 |
+| B-037 | Pose the joints in the joint viewport (D23) | Opus 5.5, medium | **ready** |
 | B-039 | Claude's copy and live reload (D21) | Opus 5.5, medium | waiting on B-037 |
 | B-029 | Move a cut-out to a bigger copy of the same picture | Opus 5.5, medium | waiting on B-039 |
 | B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |

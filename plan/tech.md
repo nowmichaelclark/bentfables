@@ -131,6 +131,15 @@ when the sources changed and then opens the app.
   each (member, part, channel). The stage draws it under `Stage::live`,
   also while the scene plays. It is never in the keys. K keys the picked
   one and takes it out. `set_auto_key(true)` clears them all.
+- **Takes of every channel** (B-031). With auto-key on, a drag while
+  the scene plays records a take. Up and Down do too. The take is of the
+  picked channel (turn, move or squash) of the picked part or of the
+  whole puppet. The drag works as a pose drag does (`Session::dragged`).
+  At the release, `apply_channel_take` puts the take in the keys. It
+  replaces the keys of that channel in the time of the take. It thins
+  the samples to keys with linear ease, within 0.5°, 1 px or 0.005 of a
+  scale. The keys of a take of the whole puppet have no `part`, and
+  their label is `<who>-1`. Cast mode records no keys.
 
 ## Window tests (B-033)
 
