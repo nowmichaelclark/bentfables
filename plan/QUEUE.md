@@ -1,7 +1,7 @@
 # The queue
 
-Updated: 2026-12-10 (B-030 done: a whole-puppet pose no longer snaps
-back when a part is picked). Write this file again each time. One line for each
+Updated: 2026-12-10 (B-033 done: window tests drive the real app;
+B-034 is ready). Write this file again each time. One line for each
 row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -31,8 +31,7 @@ is done: see `claude-tools.md`.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-033 | A test that drives the real app window | Opus 5.5, medium | **ready** |
-| B-034 | The timeline: see every key (D20) | Opus 5.5, medium | waiting on B-033 |
+| B-034 | The timeline: see every key (D20) | Opus 5.5, medium | **ready** |
 | B-035 | The timeline: edit keys | Opus 5.5, medium | waiting on B-034 |
 | B-036 | Auto-key on and off (D22) | Opus 5.5, medium | waiting on B-035 |
 | B-031 | Whole-puppet and move keys while playing | Opus 5.5, medium | waiting on B-036 |

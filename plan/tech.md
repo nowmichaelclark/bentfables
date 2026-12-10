@@ -104,6 +104,55 @@ when the sources changed and then opens the app.
   draft video with the same `bent` command that Claude runs. A new mode
   or panel is a new file and one `Mode` value.
 
+## Window tests (B-033)
+
+A window test drives the real app, as Mikey does with the mouse and the
+keys. It clicks menus and boxes, drags on the stage, presses keys, and
+then reads the text that the window shows. Use one for each app row:
+its "Done when" can then be tested without Mikey.
+
+- **The tool: egui_kittest 0.38** (MIT OR Apache-2.0), a dev-dependency
+  only, so it is not in `bent`. It has no default features: no GPU, no
+  real window and no pictures of the window. egui runs the frames in
+  memory. It gives the AccessKit tree, and the test finds each widget in
+  it by its text. Its 5 new crates are about 230 KB of downloads. The
+  `eframe` feature is not used: it pulls in about 70 more crates (D-Bus,
+  Windows) for no gain.
+- **Cost.** The B-030 test takes 2.2 s and at most 40 MB of RAM
+  (debug build). `cargo test` runs it, so `tools/check.sh` does too.
+- **How it reaches the app.** `App::new(root)` makes the app.
+  `App::show(ui)` draws one frame of the whole window. eframe calls
+  `show`. The test calls it too, at the same window size (1320 × 820).
+
+How a later row adds a test:
+
+1. Put it in `src/app/window_tests.rs`, or in a new file
+   `src/app/window_tests/<topic>.rs` when that file passes about 800
+   lines.
+2. Make a scene with `TestScene::new("<name>", &scene_json)`. It writes
+   `scenes/window-<name>-<pid>.scene.json` and deletes it when the test
+   ends, also when it fails. Do not use Mikey's scenes: copy one into the
+   JSON if the row needs it.
+3. `window()` opens the app. `open(&mut h, &scene)` opens the scene with
+   Scene > Open. The scene plays at first: press Space to pause it.
+4. Do Mikey's steps with the helpers: `press(&mut h, egui::Key::Tab)`,
+   `drag(&mut h, from, to)`, `stage_point(&h)` (a point on the stage),
+   and `h.get_by_label("The whole puppet").click()` then `frames(&mut h)`.
+   Use `frames`, not `h.run()`: a playing scene never stops repainting,
+   so `run` fails.
+5. Check what the window shows with `shown(&h, "text")`. It gives the
+   first label that contains the text. If no label does, it fails and
+   lists every label of the window. Check the saved file with
+   `scene.saved()`.
+6. Name the test after what Mikey sees, as
+   `a_whole_turn_stays_when_tab_picks_a_part` does. Check that it fails
+   when the fix is taken out, and say so in the commit.
+
+A new panel needs text that the test can find: a label, a button or a
+checkbox with a clear name. A painted picture (the stage, the joint
+view) has no text, so a test drags on it at a point and reads the
+status line.
+
 ## The file map of the puppet engine (B-032)
 
 `src/puppet.rs` had 2,836 lines, so B-032 split it by job. The behaviour

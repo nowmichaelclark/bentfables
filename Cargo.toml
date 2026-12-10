@@ -28,3 +28,7 @@ eframe = { version = "0.38.0", default-features = false, features = ["glow", "x1
 
 [profile.release]
 debug = false
+
+[dev-dependencies]
+# Window tests (B-033): drive the real app with egui's test harness. No GPU.
+egui_kittest = { version = "0.38.0", default-features = false }

@@ -1,0 +1,181 @@
+//! Window tests (B-033): they drive the real app window with
+//! egui_kittest. A test clicks the menus and the panels, drags on the
+//! stage and presses keys, as Mikey does, and then reads the text that
+//! the window shows. There is no GPU and no real window: egui runs the
+//! frames in memory. `plan/tech.md` says how a later row adds a test.
+
+use super::App;
+use eframe::egui;
+use egui_kittest::Harness;
+use egui_kittest::kittest::{NodeT, Queryable};
+use serde_json::{Value, json};
+use std::path::{Path, PathBuf};
+
+/// The size of the window, as `bent app` opens it.
+const SIZE: [f32; 2] = [1320.0, 820.0];
+
+/// A test scene in `scenes/` (the Scene > Open menu lists that folder).
+/// It goes away at the end of the test, also when the test fails.
+struct TestScene(PathBuf);
+
+impl TestScene {
+    /// Writes `scene` as `scenes/window-<name>-<pid>.scene.json`.
+    fn new(name: &str, scene: &Value) -> Self {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let path = root.join(format!(
+            "scenes/window-{name}-{}.scene.json",
+            std::process::id()
+        ));
+        std::fs::write(&path, serde_json::to_string_pretty(scene).unwrap()).unwrap();
+        TestScene(path)
+    }
+
+    /// The scene file, as the app saves it now.
+    fn saved(&self) -> Value {
+        serde_json::from_str(&std::fs::read_to_string(&self.0).unwrap()).unwrap()
+    }
+}
+
+impl Drop for TestScene {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.0);
+    }
+}
+
+/// A scene of ten seconds with one puppet: Mikey's kurd-man.
+fn kurd_scene() -> Value {
+    json!({
+        "format": "bentfables-scene 1",
+        "length": 10.0,
+        "drawn_fps": 30,
+        "seed": 1,
+        "paper": {"grey": 0.92, "grain": 0.05},
+        "cast": [{
+            "name": "kurd-man",
+            "rig": "../assets/kurd-man/kurd-man.rig.json",
+            "at": [1915, 855],
+            "z": 0
+        }],
+        "keys": []
+    })
+}
+
+/// The app in a window of `SIZE`, with no scene open.
+fn window() -> Harness<'static, App> {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let mut h = Harness::builder()
+        .with_size(SIZE)
+        .build_ui_state(|ui, app: &mut App| app.show(ui), App::new(root));
+    frames(&mut h);
+    h
+}
+
+/// Runs a few frames. `Harness::run` waits until the window is still,
+/// and a playing scene is never still.
+fn frames(h: &mut Harness<'_, App>) {
+    h.run_steps(3);
+}
+
+/// Opens `scene` with the menu: Scene > Open > its name.
+fn open(h: &mut Harness<'_, App>, scene: &TestScene) {
+    h.get_by_label("Scene").click();
+    frames(h);
+    h.get_by_label("Open").hover();
+    frames(h);
+    h.get_by_label(&super::scenes::name(&scene.0)).click();
+    frames(h);
+}
+
+/// Presses `key` and lets the app run the frames after it.
+fn press(h: &mut Harness<'_, App>, key: egui::Key) {
+    h.key_press(key);
+    frames(h);
+}
+
+/// A drag with the left button from `from` to `to`, in window points,
+/// in a few steps, as a hand does.
+fn drag(h: &mut Harness<'_, App>, from: [f32; 2], to: [f32; 2]) {
+    let at = |f: f32| {
+        egui::pos2(
+            from[0] + (to[0] - from[0]) * f,
+            from[1] + (to[1] - from[1]) * f,
+        )
+    };
+    h.hover_at(at(0.0));
+    frames(h);
+    h.drag_at(at(0.0));
+    frames(h);
+    for i in 1..=4 {
+        h.hover_at(at(i as f32 / 4.0));
+        frames(h);
+    }
+    h.drop_at(at(1.0));
+    frames(h);
+}
+
+/// A point on the stage: the middle of the free space left of the joint
+/// panel.
+fn stage_point(h: &Harness<'_, App>) -> [f32; 2] {
+    let panel = h.get_by_label("The whole puppet").rect();
+    [panel.left() / 2.0, SIZE[1] / 2.0]
+}
+
+/// The first label that the window shows and that contains `text`. It fails
+/// with every label of the window, so that a failed test says what
+/// showed.
+fn shown(h: &Harness<'_, App>, text: &str) -> String {
+    if let Some(n) = h.query_all_by_label_contains(text).next() {
+        return text_of(&n.accesskit_node());
+    }
+    let all: Vec<String> = h
+        .query_all_by(|n| !text_of(n).is_empty())
+        .map(|n| text_of(&n.accesskit_node()))
+        .collect();
+    panic!("no label with {text:?} in the window. It shows: {all:#?}");
+}
+
+/// The text of a node: AccessKit keeps the text of a label in its value.
+fn text_of(n: &egui_kittest::kittest::AccessKitNode<'_>) -> String {
+    let text = if n.role() == egui::accesskit::Role::Label {
+        n.value()
+    } else {
+        n.label()
+    };
+    text.unwrap_or_default()
+}
+
+/// Mikey's steps of B-030 in the window: tick "The whole puppet", turn
+/// the kurd-man with a drag, press Tab to pick the next part. The turn
+/// stays (before B-030 it snapped back to 0). S saves it as a key.
+#[test]
+fn a_whole_turn_stays_when_tab_picks_a_part() {
+    let scene = TestScene::new("b030", &kurd_scene());
+    let mut h = window();
+    open(&mut h, &scene);
+    shown(&h, "playing");
+    press(&mut h, egui::Key::Space);
+    shown(&h, "paused");
+
+    h.get_by_label("The whole puppet").click();
+    frames(&mut h);
+    let p = stage_point(&h);
+    drag(&mut h, p, [p[0], p[1] - 40.0]);
+    shown(&h, "paused, pose not keyed");
+    let status = shown(&h, "turn: ");
+    let turn = status.rsplit_once("turn: ").unwrap().1.to_string();
+    assert_ne!(turn, "0.0°", "the drag did not turn the puppet: {status}");
+
+    press(&mut h, egui::Key::Tab);
+    let status = shown(&h, "turn: ");
+    assert!(
+        status.ends_with(&format!("turn: {turn}")),
+        "the turn did not stay after Tab: {status} (was {turn})"
+    );
+    let note = shown(&h, "kept the turn pose");
+    assert!(note.contains(&turn), "{note}");
+
+    press(&mut h, egui::Key::S);
+    h.get_by_label("saved");
+    let keys = scene.saved()["keys"].clone();
+    assert_eq!(keys.as_array().map(Vec::len), Some(1), "{keys:#}");
+}

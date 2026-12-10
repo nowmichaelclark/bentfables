@@ -2,7 +2,10 @@
 # The checks of /finish. Run from anywhere: bash tools/check.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# The laptop has 7.6 GB of RAM: build with 2 jobs unless told otherwise.
+export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-2}"
 if [ -f Cargo.toml ]; then
+  # cargo test runs the window tests too (B-033, src/app/window_tests.rs).
   cargo fmt --check
   cargo clippy --all-targets -- -D warnings
   cargo test

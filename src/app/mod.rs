@@ -5,6 +5,7 @@
 //!
 //! The app grows one file for each mode or panel: `view.rs` draws the
 //! scene and reads the keys and the mouse, `scenes.rs` finds the scenes, `new_scene.rs` makes a new one (B-027),
+//! `window_tests.rs` drives the whole window in tests (B-033),
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
 //! picture (B-018), `cutout.rs` cuts out a new puppet from a photo
 //! (B-020) and `parts.rs` draws its parts and pins (B-021). The Cast menu adds a puppet and Cast mode moves and
@@ -19,6 +20,8 @@ mod parts;
 mod scenes;
 mod video;
 mod view;
+#[cfg(test)]
+mod window_tests;
 
 use crate::puppet::{self, Act, Session};
 use eframe::egui;
@@ -83,25 +86,7 @@ pub fn run(scene: Option<PathBuf>) -> Result<(), String> {
         "Bent Fables",
         options,
         Box::new(move |_cc| {
-            let mut app = App {
-                root,
-                session: None,
-                mode: Mode::Puppet,
-                view: view::View::default(),
-                joint: joint::JointView::default(),
-                acts: Vec::new(),
-                pending: None,
-                closing: false,
-                error: None,
-                show_keys: false,
-                video: video::Video::default(),
-                picker: backdrop::Picker::default(),
-                backdrop: None,
-                cut_picker: backdrop::Picker::default(),
-                cutout: None,
-                new_scene: None,
-                last: Instant::now(),
-            };
+            let mut app = App::new(root);
             if let Some(s) = scene {
                 app.open(&s);
             }
@@ -112,6 +97,29 @@ pub fn run(scene: Option<PathBuf>) -> Result<(), String> {
 }
 
 impl App {
+    /// The app with no scene open, in Puppet mode.
+    fn new(root: PathBuf) -> Self {
+        App {
+            root,
+            session: None,
+            mode: Mode::Puppet,
+            view: view::View::default(),
+            joint: joint::JointView::default(),
+            acts: Vec::new(),
+            pending: None,
+            closing: false,
+            error: None,
+            show_keys: false,
+            video: video::Video::default(),
+            picker: backdrop::Picker::default(),
+            backdrop: None,
+            cut_picker: backdrop::Picker::default(),
+            cutout: None,
+            new_scene: None,
+            last: Instant::now(),
+        }
+    }
+
     /// Opens a scene now. Unsaved changes of the old scene are lost, so
     /// call `ask_open` from the menu.
     fn open(&mut self, path: &Path) {
@@ -505,6 +513,14 @@ fn apply_mode(s: &mut Session, mode: Mode) {
 
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.show(ui);
+    }
+}
+
+impl App {
+    /// One frame of the whole window. The window tests (B-033) call it
+    /// too, with no eframe `Frame`.
+    fn show(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         // A quit with unsaved changes waits for an answer.
         if ctx.input(|i| i.viewport().close_requested()) && !self.closing && self.unsaved() > 0 {

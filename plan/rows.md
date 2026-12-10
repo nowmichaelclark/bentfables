@@ -11,18 +11,6 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
-## B-033 A test that drives the real app window
-
-D24. Every app row so far ends with "not tried with the mouse". Add a
-test that drives the real egui window without Mikey (for example
-egui_kittest [unverified]): open a scene, click a part, drag it, press
-keys, and read what the app shows. Say the download size of new crates
-before the download, and check their licences (`THIRD-PARTY-NOTICES.md`
-if they need it). Keep it light on RAM. Write how a later row adds a
-test in `plan/tech.md`. Done when: one test drives Mikey's steps of
-B-030 (whole turn, pick a part, the turn stays) in the window, and
-`tools/check.sh` runs it.
-
 ## B-034 The timeline: see every key
 
 D20. Put a timeline panel under the stage, the full width of the window,
