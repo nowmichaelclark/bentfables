@@ -31,9 +31,8 @@ app chain (its own files).
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-032 | Split `src/puppet.rs` into smaller files | Opus 5.5, medium | **ready** |
-| B-033 | A test that drives the real app window | Opus 5.5, medium | waiting on B-032 |
-| B-038 | `bent scene`: commands for Claude to read and edit a scene | Opus 5.5, medium | waiting on B-032 |
+| B-033 | A test that drives the real app window | Opus 5.5, medium | **ready** |
+| B-038 | `bent scene`: commands for Claude to read and edit a scene | Opus 5.5, medium | **ready** |
 | B-034 | The timeline: see every key (D20) | Opus 5.5, medium | waiting on B-033 |
 | B-035 | The timeline: edit keys | Opus 5.5, medium | waiting on B-034 |
 | B-036 | Auto-key on and off (D22) | Opus 5.5, medium | waiting on B-035 |

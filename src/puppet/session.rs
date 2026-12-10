@@ -1,0 +1,371 @@
+//! The Session: open a scene, read and set its state, poses and undo,
+//! the close-up, and save.
+
+use super::*;
+
+impl Session {
+    /// Opens `scene` with a picture `width` pixels wide (4:3).
+    pub fn open(scene: &Path, width: u32) -> Result<Session, String> {
+        let w = width.clamp(160, 2880);
+        let h = w * 3 / 4;
+        let doc = SceneDoc::load(scene)?;
+        let mut stage = Stage::load(scene)?;
+        stage.keep_small_levels(w);
+        stage.quality = tiny_skia::FilterQuality::Bilinear;
+        let grain = Grain::new(stage.seed, stage.grain, w, h);
+        let joints = movable(&stage);
+        let layers = layers(&stage, w, h);
+        let ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);
+        let saved = rig_limits(scene, &doc.cast()?, &stage, &joints)?;
+        let limits = saved.iter().map(|(_, l)| *l).collect();
+        let fps = stage.drawn_fps as f32;
+        Ok(Session {
+            scene: scene.to_path_buf(),
+            doc,
+            stage,
+            grain,
+            pix: Pixmap::new(w, h).expect("non-zero size"),
+            mask: Pixmap::new(w, h).expect("non-zero size"),
+            layers,
+            joints,
+            ji,
+            saved,
+            limits,
+            edges: None,
+            edge_drag: None,
+            was_down: false,
+            w,
+            h,
+            buf: vec![0u32; (w * h) as usize],
+            fps,
+            playing: true,
+            playhead: 0.0,
+            take: None,
+            undo: Vec::new(),
+            unsaved: 0,
+            pose: None,
+            pose_at: (usize::MAX, u32::MAX),
+            pose_drag: None,
+            channel: Channel::Turn,
+            whole: false,
+            typed: None,
+            light: true,
+            tools: true,
+            keys_version: 0,
+            quit_warned: false,
+            note: String::new(),
+            place: false,
+            picked: None,
+            place_drag: None,
+            scaling: None,
+            drawn: None,
+            redraws: 0,
+            rate: 0.0,
+            rate_since: Instant::now(),
+            cur: 0.0,
+            t: 0.0,
+            stopped: None,
+            closeup: None,
+        })
+    }
+
+    pub fn has_joints(&self) -> bool {
+        !self.joints.is_empty()
+    }
+    pub fn playing(&self) -> bool {
+        self.playing
+    }
+    pub fn recording(&self) -> bool {
+        self.take.is_some()
+    }
+    /// The number of changes that are not saved.
+    pub fn unsaved(&self) -> usize {
+        self.unsaved
+    }
+    pub fn set_tools(&mut self, on: bool) {
+        self.tools = on;
+    }
+    /// The time of the drawing on the picture, and the length of the scene.
+    pub fn time(&self) -> (f32, f32) {
+        (self.t, self.stage.length)
+    }
+    /// Pictures drawn each second.
+    pub fn rate(&self) -> f32 {
+        self.rate
+    }
+    pub fn note(&self) -> &str {
+        &self.note
+    }
+    /// The name of the picked joint, its number and the number of joints.
+    pub fn joint(&self) -> (String, usize, usize) {
+        match self.joints.get(self.ji) {
+            Some(j) => (j.name.clone(), self.ji + 1, self.joints.len()),
+            None => (String::new(), 0, 0),
+        }
+    }
+    /// The channel that a pose sets, and whether it moves the whole
+    /// puppet (B-025).
+    pub fn channel(&self) -> (Channel, bool) {
+        (self.channel, self.whole)
+    }
+    pub fn set_channel(&mut self, ch: Channel, whole: bool) {
+        if (ch, whole) != (self.channel, self.whole) && self.take.is_none() {
+            self.keep_pose_or_say();
+            self.channel = ch;
+            self.whole = whole;
+            self.drop_pose();
+        }
+    }
+    /// The channel in words.
+    pub fn channel_name(&self) -> &'static str {
+        match self.channel {
+            Channel::Turn => "turn",
+            Channel::Scale => "squash and stretch",
+            Channel::Move => "move",
+        }
+    }
+    /// The part that a pose sets (none: the whole puppet), as an index
+    /// and as a name.
+    pub(super) fn target_part(&self) -> (Option<usize>, Option<String>) {
+        match self.joints.get(self.ji) {
+            Some(j) if !self.whole => (Some(j.part), Some(j.name.clone())),
+            _ => (None, None),
+        }
+    }
+    /// The name of what a pose sets: the part, or the whole puppet.
+    pub fn target_name(&self) -> String {
+        match self.joints.get(self.ji) {
+            Some(j) if self.whole => format!("all of {}", j.who),
+            Some(j) => j.name.clone(),
+            None => String::new(),
+        }
+    }
+    /// The value of the channel on the picture now: the pose, or the keys.
+    pub fn value(&self) -> [f32; 2] {
+        let ch = self.channel;
+        if let Some(l) = self.stage.live
+            && let Some(j) = self.joints.get(self.ji)
+            && l.member == j.member
+            && l.part == self.target_part().0
+            && l.channel == ch
+        {
+            return l.v;
+        }
+        match self.joints.get(self.ji) {
+            Some(j) => self.stage.keyed(j.member, self.target_part().0, ch, self.t),
+            None => ch.start(),
+        }
+    }
+    /// The value of the channel as text.
+    pub fn value_text(&self) -> String {
+        value_text(self.channel, self.value())
+    }
+    /// Poses the channel to `v`, as a drag does, for the next step. Only
+    /// when paused; K then sets the key.
+    pub fn set_value(&mut self, v: [f32; 2]) {
+        if !self.playing && self.take.is_none() {
+            self.typed = Some(v);
+        }
+    }
+    /// Forgets a pose that is not a key.
+    pub(super) fn drop_pose(&mut self) {
+        self.pose = None;
+        self.pose_drag = None;
+        self.typed = None;
+        self.stopped = None;
+        self.stage.live = None;
+    }
+    /// Sets the key of a pose that waits for K, at its drawing, before
+    /// the pick changes or the scene saves (B-030). Mikey's bug: a turn or
+    /// a move of the whole puppet snapped back when he picked a part.
+    pub(super) fn keep_pose(&mut self) -> Result<(), String> {
+        let Some(v) = self.pose else { return Ok(()) };
+        let (ji, d) = self.pose_at;
+        if self.take.is_some() || self.playing || ji != self.ji {
+            return Ok(());
+        }
+        let j = self.joints[ji].clone();
+        let (_, part) = self.target_part();
+        let ch = self.channel;
+        let t = d as f32 / self.fps;
+        let mut keys = self.doc.keys_json();
+        let before = keys.clone();
+        set_channel_key(&mut keys, &j.who, part.as_deref(), ch, t, v);
+        self.set_keys(before, keys)?;
+        self.note = format!(
+            "kept the {} pose of {} at {t:.2} s as a key: {} (Z undoes it)",
+            self.channel_name(),
+            self.target_name(),
+            value_text(ch, v)
+        );
+        self.drop_pose();
+        Ok(())
+    }
+    /// `keep_pose` for a caller that cannot return an error: the note
+    /// says it.
+    pub(super) fn keep_pose_or_say(&mut self) {
+        if let Err(e) = self.keep_pose() {
+            self.note = format!("the pose was not kept: {e}");
+        }
+    }
+    /// Puts `keys` in the scene and on the stage, as one change for Z.
+    pub(super) fn set_keys(&mut self, before: Vec<Value>, keys: Vec<Value>) -> Result<(), String> {
+        self.undo.push(Snap {
+            keys: before,
+            cast: self.doc.cast_json(),
+        });
+        self.doc.set_keys_json(keys);
+        self.stage.set_keys(&self.doc.keys()?)?;
+        self.keys_version += 1;
+        self.unsaved += 1;
+        self.quit_warned = false;
+        Ok(())
+    }
+    /// The value after a drag of (dx, dy) picture pixels from `base`.
+    pub(super) fn dragged(&self, base: [f32; 2], dx: f32, dy: f32, t: f32) -> [f32; 2] {
+        match self.channel {
+            // Up turns counterclockwise (a negative angle).
+            Channel::Turn => [base[0] + dy * MOUSE_GAIN, 0.0],
+            Channel::Scale => [base[0] + dx * SCALE_GAIN, base[1] - dy * SCALE_GAIN],
+            Channel::Move => {
+                // The drag in the frame of the move: the part follows the
+                // mouse.
+                let j = &self.joints[self.ji];
+                let f = self
+                    .stage
+                    .move_frame(j.member, self.target_part().0, t, self.w);
+                let det = f.sx * f.sy - f.kx * f.ky;
+                if det.abs() < 1e-9 {
+                    return base;
+                }
+                [
+                    base[0] + (f.sy * dx - f.kx * dy) / det,
+                    base[1] + (-f.ky * dx + f.sx * dy) / det,
+                ]
+            }
+        }
+    }
+
+    /// The limit dial of the picked joint (B-024).
+    pub fn dial(&self) -> Dial {
+        Dial {
+            cur: self.cur,
+            limit: self.limits.get(self.ji).copied().flatten(),
+            stopped: self.stopped,
+        }
+    }
+
+    /// The picked part and its children up close, in a picture of at most
+    /// `w` by `h` pixels (B-024). It draws again only when the picture
+    /// of the stage changed, or the size.
+    pub fn closeup(&mut self, w: u32, h: u32) -> Option<&Closeup> {
+        let j = self.joints.get(self.ji)?;
+        let state = self.drawn?;
+        let (w, h) = (w.clamp(16, 1600), h.clamp(16, 1600));
+        let fresh = matches!(&self.closeup, Some((s, c)) if *s == state && c.w == w && c.h == h);
+        if !fresh {
+            let t = self.t;
+            let (pin, reach, centre) = self.stage.branch_reach(j.member, j.part, t);
+            let mut pix = Pixmap::new(w, h)?;
+            self.stage.fill_paper(&mut pix);
+            let radius = w.min(h) as f32 / 2.0 * 0.92;
+            let k = radius / reach;
+            let (cx, cy) = (w as f32 / 2.0, h as f32 / 2.0);
+            let view = tiny_skia::Transform::from_translate(cx, cy)
+                .pre_scale(k, k)
+                .pre_translate(-pin[0], -pin[1]);
+            self.stage.draw_branch(j.member, j.part, t, view, &mut pix);
+            let mut buf = vec![0u32; (w * h) as usize];
+            to_buffer(&pix, &mut buf);
+            let sign = if self.stage.is_mirrored(j.member, j.part, t) {
+                -1.0
+            } else {
+                1.0
+            };
+            let now = (centre[1] - pin[1]).atan2(centre[0] - pin[0]);
+            let serial = self.closeup.as_ref().map_or(0, |(_, c)| c.serial + 1);
+            let c = Closeup {
+                serial,
+                w,
+                h,
+                buf,
+                pin: (cx, cy),
+                radius,
+                now,
+                sign,
+            };
+            self.closeup = Some((state, c));
+        }
+        self.closeup.as_ref().map(|(_, c)| c)
+    }
+
+    /// The limit of the picked joint, as text.
+    pub fn limit_text(&self) -> String {
+        let text = match self.limits.get(self.ji).copied().flatten() {
+            Some(l) if l.locked => format!("limit {} to {}", num(l.lo), num(l.hi)),
+            Some(l) => format!("limit {} to {} UNLOCKED", num(l.lo), num(l.hi)),
+            None => "no limit".into(),
+        };
+        if self.stopped.is_some() {
+            text + ", STOPPED at the limit"
+        } else {
+            text
+        }
+    }
+    /// The turn of the picked joint on the picture, in degrees.
+    pub fn turn(&self) -> f32 {
+        self.cur
+    }
+    pub fn state_text(&self) -> &'static str {
+        match (&self.take, self.playing, self.pose) {
+            (Some(_), _, _) => "RECORDING",
+            (None, true, _) => "playing",
+            (None, false, None) => "paused",
+            (None, false, Some(_)) => "paused, pose not keyed",
+        }
+    }
+
+    /// One line of state, for the title of the `bent puppet` window.
+    pub fn status(&self) -> String {
+        let (name, n, of) = self.joint();
+        let (t, length) = self.time();
+        let unsaved = if self.unsaved > 0 { ", not saved" } else { "" };
+        format!(
+            "bent puppet: {name} ({n}/{of}) {:.1} deg, {} | {} {t:.2}/{length:.1} s | {:.0} fps | {} changes{unsaved} | {}",
+            self.cur,
+            self.limit_text(),
+            self.state_text(),
+            self.rate,
+            self.undo.len(),
+            self.note,
+        )
+    }
+
+    /// Saves the keys into the scene and the changed limits into the
+    /// rigs. Returns what it did, as a note.
+    pub fn save(&mut self) -> Result<String, String> {
+        self.keep_pose()?;
+        self.doc.save(&self.scene)?;
+        let n = save_limits(&self.scene, &self.joints, &mut self.saved, &self.limits)?;
+        self.unsaved = 0;
+        let mut note = format!("saved {}", self.scene.display());
+        if n > 0 {
+            note += &format!(" and {n} limits");
+        }
+        eprintln!("bent: {note}");
+        self.note = note.clone();
+        Ok(note)
+    }
+
+    pub(super) fn count_rate(&mut self, redrawn: bool) {
+        if redrawn {
+            self.redraws += 1;
+        }
+        let since = self.rate_since.elapsed().as_secs_f32();
+        if since >= 1.0 {
+            self.rate = self.redraws as f32 / since;
+            self.redraws = 0;
+            self.rate_since = Instant::now();
+        }
+    }
+}

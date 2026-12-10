@@ -11,19 +11,6 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
-## B-032 Split `src/puppet.rs` into smaller files
-
-D24. `src/puppet.rs` has about 2,800 lines, and almost every app row
-changes it, so only one session can work at a time. Split it into a
-`src/puppet/` module of several files by job: the session state and its
-undo, keys and takes, limits, the drawing of the stage overlay (limit
-lines, key strip), and the file load and save. No change in behaviour.
-Do the same for any other file above about 1,000 lines that the next
-rows touch (`src/app/cutout.rs`). Write a short file map in
-`plan/tech.md`: which file holds which job. Done when: `tools/check.sh`
-passes with the same tests, the same scene renders the same frames, and
-the file map is written.
-
 ## B-033 A test that drives the real app window
 
 D24. Every app row so far ends with "not tried with the mouse". Add a

@@ -104,6 +104,41 @@ when the sources changed and then opens the app.
   draft video with the same `bent` command that Claude runs. A new mode
   or panel is a new file and one `Mode` value.
 
+## The file map of the puppet engine (B-032)
+
+`src/puppet.rs` had 2,836 lines, so B-032 split it by job. The behaviour
+did not change. Keep each file below about 800 lines. When a file gets
+bigger, split it in the same way.
+
+| File in `src/puppet/` | Its job |
+|---|---|
+| `mod.rs` | The shared parts: the constants, `HELP`, `Opts`, `Act`, `Input`, `Step`, the `Session` struct with its fields, `Closeup` and `Dial`. It also has the imports that every file uses. |
+| `session.rs` | `impl Session`: open a scene, the state for the app (time, channel, value, note), the pose and its undo, the close-up, and save. |
+| `step.rs` | `Session::step`: move the scene on by one frame and act on the input (play, takes, keys, drags, undo). |
+| `keys.rs` | Keys and takes: thin a take, write and remove the keys of one channel, and find the keys of a part. |
+| `limits.rs` | `Limit`, the rig limits and `plan/limits-log.md`, `Edges` (the limit lines in the picture), and `impl Session` for the limit work. |
+| `draw.rs` | The picture: the still layers, the highlight, the limit lines, the key strip, the time bar, and `Session::draw`. |
+| `doc.rs` | `SceneDoc` (load and save the scene file) and the joints that can move. |
+| `window.rs` | `bent puppet`: the minifb window, its keys, and `--bench`. |
+| `cast.rs` | Cast work (B-019): add, move, scale and reorder the puppets. |
+| `tests.rs` | The tests of the puppet engine. |
+
+`src/app/cutout.rs` had 1,182 lines. It is now `src/app/cutout/`:
+
+| File in `src/app/cutout/` | Its job |
+|---|---|
+| `mod.rs` | `Editor`: open a photo, the mask, the jobs (`bent cut` commands), save and poll. |
+| `form.rs` | The side panel: the source, the brush and the parts. |
+| `view.rs` | The view: the texture, the cut look, and the brush strokes. |
+| `tests.rs` | The tests of the cut-out editor. |
+
+How the files see each other: each file starts with `use super::*;`. So
+it sees the items and the imports of `mod.rs`. An item that another file
+of the module uses is `pub(super)`. An item that the rest of the crate
+uses is `pub`, and `mod.rs` names it in a `pub use` line. Because the
+methods of `Session` are in several files, a new method goes in the file
+of its job.
+
 ## Why this setup
 
 - **No browser.** Remotion runs a browser to render. That is too heavy for
