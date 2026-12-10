@@ -1,7 +1,7 @@
 # The queue
 
-Updated: 2026-12-10 (B-033 done: window tests drive the real app;
-B-034 is ready). Write this file again each time. One line for each
+Updated: 2026-12-10 (B-034 done: the timeline shows every key;
+B-035 is ready). Write this file again each time. One line for each
 row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -26,13 +26,12 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 ## Build
 
 Run order (D24): B-032 first. Then the app chain one at a time: B-033,
-B-034, B-035, B-036, B-031, B-037, B-039, B-029. B-038 (`bent scene`)
+B-034 (both done), B-035, B-036, B-031, B-037, B-039, B-029. B-038 (`bent scene`)
 is done: see `claude-tools.md`.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-034 | The timeline: see every key (D20) | Opus 5.5, medium | **ready** |
-| B-035 | The timeline: edit keys | Opus 5.5, medium | waiting on B-034 |
+| B-035 | The timeline: edit keys | Opus 5.5, medium | **ready** |
 | B-036 | Auto-key on and off (D22) | Opus 5.5, medium | waiting on B-035 |
 | B-031 | Whole-puppet and move keys while playing | Opus 5.5, medium | waiting on B-036 |
 | B-037 | Pose the joints in the joint viewport (D23) | Opus 5.5, medium | waiting on B-031 |

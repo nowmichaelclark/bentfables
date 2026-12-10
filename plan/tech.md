@@ -103,6 +103,14 @@ when the sources changed and then opens the app.
   the keys and the mouse. `scenes.rs` finds the scenes. `video.rs` makes a
   draft video with the same `bent` command that Claude runs. A new mode
   or panel is a new file and one `Mode` value.
+- **The timeline** (B-034, D20) is `timeline.rs`, a bottom panel the full
+  width of the window. It reads the keys of the session again only when
+  `Session::keys_version` changes. A click on a key calls
+  `Session::go_to_key`: it pauses at the key's drawing and picks its part
+  and its channel. In the app, the picture has no key strip
+  (`Session::set_strip(false)`). `bent puppet` keeps the strip. Each key
+  in a lane has an AccessKit name, such as "larm of kurd-man, turn key
+  at 7.43 s (pose)", so a window test can find it and click it.
 
 ## Window tests (B-033)
 

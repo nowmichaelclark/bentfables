@@ -51,6 +51,7 @@ impl Session {
             typed: None,
             light: true,
             tools: true,
+            strip: true,
             keys_version: 0,
             quit_warned: false,
             note: String::new(),
@@ -84,6 +85,80 @@ impl Session {
     }
     pub fn set_tools(&mut self, on: bool) {
         self.tools = on;
+    }
+    /// Draw the key strip on the picture, or not (B-034).
+    pub fn set_strip(&mut self, on: bool) {
+        self.strip = on;
+        self.drawn = None;
+    }
+    /// The keys of the scene now, with the changes that are not saved.
+    pub fn keys_json(&self) -> Vec<Value> {
+        self.doc.keys_json()
+    }
+    /// Goes up each time the keys change.
+    pub fn keys_version(&self) -> usize {
+        self.keys_version
+    }
+    /// The names of the cast members, in the order of the scene.
+    pub fn members(&self) -> Vec<String> {
+        self.stage.cast.iter().map(|m| m.name.clone()).collect()
+    }
+    /// Each part that can be picked, as (member, part), in pick order.
+    pub fn parts(&self) -> Vec<(String, String)> {
+        self.joints
+            .iter()
+            .map(|j| (j.who.clone(), j.name.clone()))
+            .collect()
+    }
+    /// What a pose sets now: the member, and the part (none: the whole
+    /// puppet).
+    pub fn picked_target(&self) -> Option<(String, Option<String>)> {
+        let j = self.joints.get(self.ji)?;
+        Some((j.who.clone(), (!self.whole).then(|| j.name.clone())))
+    }
+    /// Drawings each second.
+    pub fn fps(&self) -> f32 {
+        self.fps
+    }
+    /// Goes to a key (B-034): pauses at the drawing of time `t` and picks
+    /// the part of member `who` (none: the whole puppet) and the channel
+    /// `ch`. A pose that waits for K becomes a key first, as Tab does.
+    pub fn go_to_key(&mut self, t: f32, who: &str, part: Option<&str>, ch: Option<Channel>) {
+        if self.take.is_some() {
+            return;
+        }
+        self.keep_pose_or_say();
+        let ji = self
+            .joints
+            .iter()
+            .position(|j| j.who == who && part.is_none_or(|p| j.name == p));
+        if let Some(ji) = ji {
+            self.ji = ji;
+            self.whole = part.is_none();
+            if let Some(ch) = ch {
+                self.channel = ch;
+            }
+        }
+        self.drop_pose();
+        self.playing = false;
+        let last = (self.stage.length * self.fps - 1.0).max(0.0);
+        self.playhead = (t * self.fps).round().clamp(0.0, last) / self.fps;
+        let what = match ch {
+            Some(ch) => ch.key(),
+            None => "show",
+        };
+        self.note = match ji {
+            Some(_) => format!(
+                "the {what} key of {} at {:.2} s",
+                self.target_name(),
+                self.playhead
+            ),
+            None => format!(
+                "{} cannot be picked: went to {:.2} s",
+                part.unwrap_or(who),
+                self.playhead
+            ),
+        };
     }
     /// The time of the drawing on the picture, and the length of the scene.
     pub fn time(&self) -> (f32, f32) {

@@ -3,6 +3,7 @@
 //! stage and presses keys, as Mikey does, and then reads the text that
 //! the window shows. There is no GPU and no real window: egui runs the
 //! frames in memory. `plan/tech.md` says how a later row adds a test.
+//! `window_tests/` holds the scenes that a test reads.
 
 use super::App;
 use eframe::egui;
@@ -178,4 +179,68 @@ fn a_whole_turn_stays_when_tab_picks_a_part() {
     h.get_by_label("saved");
     let keys = scene.saved()["keys"].clone();
     assert_eq!(keys.as_array().map(Vec::len), Some(1), "{keys:#}");
+}
+
+/// Mikey's scene of 2026-12-10 (a copy): 14 keys of the kurd-man.
+fn mikeys_test_scene() -> Value {
+    serde_json::from_str(include_str!("window_tests/12-10-26-test.scene.json")).unwrap()
+}
+
+/// The labels of the timeline keys in the window (B-034).
+fn timeline_keys(h: &Harness<'_, App>) -> Vec<String> {
+    let mut v: Vec<String> = h
+        .query_all_by_label_contains(" key at ")
+        .map(|n| text_of(&n.accesskit_node()))
+        .collect();
+    v.sort();
+    v
+}
+
+/// B-034: the timeline shows every key of Mikey's scene in its lane, and
+/// a click on a key goes to its drawing and picks its part.
+#[test]
+fn the_timeline_shows_every_key_and_a_click_goes_to_it() {
+    let scene = TestScene::new("b034", &mikeys_test_scene());
+    let mut h = window();
+    open(&mut h, &scene);
+    press(&mut h, egui::Key::Space);
+    shown(&h, "paused");
+    h.get_by_label("Open all").click();
+    frames(&mut h);
+
+    let keys = timeline_keys(&h);
+    assert_eq!(keys.len(), 14, "{keys:#?}");
+    let lane = |what: &str| keys.iter().filter(|k| k.starts_with(what)).count();
+    assert_eq!(lane("body of kurd-man, turn key"), 1, "{keys:#?}");
+    assert_eq!(lane("larm of kurd-man, turn key"), 4, "{keys:#?}");
+    assert_eq!(lane("rfoot of kurd-man, turn key"), 5, "{keys:#?}");
+    assert_eq!(lane("leyebrow of kurd-man, turn key"), 1, "{keys:#?}");
+    assert_eq!(lane("leyebrow of kurd-man, move key"), 3, "{keys:#?}");
+    assert!(keys.iter().all(|k| k.ends_with("(pose)")), "{keys:#?}");
+
+    // Only moves: the turn lanes go away.
+    h.get_by_label("Only moves").click();
+    frames(&mut h);
+    assert_eq!(timeline_keys(&h).len(), 3);
+    h.get_by_label("All keys").click();
+    frames(&mut h);
+
+    h.get_by_label("larm of kurd-man, turn key at 7.43 s (pose)")
+        .click();
+    frames(&mut h);
+    shown(&h, "7.43 / 10.0 s");
+    let status = shown(&h, "larm (");
+    assert!(status.contains("35.7°"), "{status}");
+    shown(&h, "the turn key of larm at 7.43 s");
+
+    // A move key picks the move channel. Only moves: the move lane is
+    // in view without a scroll.
+    h.get_by_label("Only moves").click();
+    frames(&mut h);
+    h.get_by_label("leyebrow of kurd-man, move key at 3.47 s (pose)")
+        .click();
+    frames(&mut h);
+    shown(&h, "3.47 / 10.0 s");
+    shown(&h, "leyebrow (");
+    shown(&h, "move: x -1.5, y -0.6");
 }

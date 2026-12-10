@@ -288,9 +288,11 @@ impl Session {
                 }
             }
             mark(&mut self.buf, w, h, px, py, self.take.is_some());
-            let part = (!self.whole).then_some(j.name.as_str());
-            let keys = channel_keys(&self.doc.keys_json(), &j.who, part, self.channel);
-            key_strip(&mut self.buf, w, h, &keys, self.stage.length, self.fps, d);
+            if self.strip {
+                let part = (!self.whole).then_some(j.name.as_str());
+                let keys = channel_keys(&self.doc.keys_json(), &j.who, part, self.channel);
+                key_strip(&mut self.buf, w, h, &keys, self.stage.length, self.fps, d);
+            }
         }
         time_bar(&mut self.buf, w, h, t / self.stage.length);
         self.drawn = Some(state);

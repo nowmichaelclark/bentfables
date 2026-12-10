@@ -99,3 +99,17 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
 - **A pose still goes away** when the scene plays or the drawing changes
   (the arrow keys). Ask Mikey: should a pose key itself there too, so
   that K is never needed?
+
+## The timeline (B-034), 2026-12-10
+
+- **Marks.** A pose key is a diamond, a key of a take is a dot, and a key
+  with no take label (from a script or by hand) is a square. The key at
+  the drawing on the stage is red. Ask Mikey: can he tell them apart?
+- **What shows.** A puppet row is open at first. A part row is closed:
+  it shows all its keys on one line, and opens to its lanes. Only parts
+  with keys show, and the picked part. "Every part" shows all of them.
+  Ask Mikey: is that the right amount at first?
+- **A puppet with no parts to pick and no keys has no row** (a
+  background). Ask Mikey: should a background have a row too?
+- **A click on a key pauses the scene.** It goes to the drawing and picks
+  the part and the channel. Ask Mikey: should it go on playing instead?

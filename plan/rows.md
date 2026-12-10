@@ -11,19 +11,6 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
-## B-034 The timeline: see every key
-
-D20. Put a timeline panel under the stage, the full width of the window,
-in place of the thin key strip. One row for each puppet. A puppet opens
-to one row for each joint, and a joint opens to one lane each for turn,
-squash and stretch (scale) and move. Buttons show one joint alone, and
-only turns, only scales or only moves. Takes and pose keys look
-different. The playhead shows the drawing now. A click on a key goes to
-its drawing and picks its part. Done when: Mikey's
-`scenes/12-10-26-test.scene.json` (read only in the main checkout, or a
-copy) shows all 14 keys in the right lanes, a window test (B-033) clicks
-one, and `tools/check.sh` passes.
-
 ## B-035 The timeline: edit keys
 
 D20. In the timeline (B-034): drag a key to another drawing (retime, for

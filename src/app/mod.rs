@@ -5,6 +5,7 @@
 //!
 //! The app grows one file for each mode or panel: `view.rs` draws the
 //! scene and reads the keys and the mouse, `scenes.rs` finds the scenes, `new_scene.rs` makes a new one (B-027),
+//! `timeline.rs` shows every key under the stage (B-034),
 //! `window_tests.rs` drives the whole window in tests (B-033),
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
 //! picture (B-018), `cutout.rs` cuts out a new puppet from a photo
@@ -18,6 +19,7 @@ mod joint;
 mod new_scene;
 mod parts;
 mod scenes;
+mod timeline;
 mod video;
 mod view;
 #[cfg(test)]
@@ -53,6 +55,8 @@ struct App {
     view: view::View,
     /// The joint view beside the stage in Puppet mode (B-024).
     joint: joint::JointView,
+    /// The timeline under the stage (B-034, D20).
+    timeline: timeline::Timeline,
     /// Acts from the menu, for the next step of the session.
     acts: Vec<Act>,
     pending: Option<Pending>,
@@ -105,6 +109,7 @@ impl App {
             mode: Mode::Puppet,
             view: view::View::default(),
             joint: joint::JointView::default(),
+            timeline: timeline::Timeline::default(),
             acts: Vec::new(),
             pending: None,
             closing: false,
@@ -130,10 +135,13 @@ impl App {
                     self.mode = Mode::Play;
                 }
                 apply_mode(&mut s, self.mode);
+                // The timeline shows the keys, so the picture has no strip.
+                s.set_strip(false);
                 eprintln!("bent: opened {}", path.display());
                 self.session = Some(s);
                 self.view.forget();
                 self.joint.forget();
+                self.timeline.forget();
                 self.error = None;
             }
             Err(e) => self.error = Some(e),
@@ -611,6 +619,18 @@ impl App {
             self.video.poll(&ctx);
             self.ask(&ctx);
             return;
+        }
+        // The timeline under the stage, the full width of the window
+        // (B-034, D20).
+        if let Some(s) = &mut self.session {
+            let go = egui::Panel::bottom("timeline")
+                .resizable(true)
+                .default_size(230.0)
+                .show(ui, |ui| self.timeline.show(ui, s))
+                .inner;
+            if let Some(go) = go {
+                go.apply(s);
+            }
         }
         // The joint view beside the stage (B-024, D19). It shows the
         // picture of the last step.

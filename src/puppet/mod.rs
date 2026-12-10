@@ -224,6 +224,9 @@ pub struct Session {
     /// Show the puppet tools on the picture: the ring on the pin, the
     /// limit lines and the key strip. Off, the picture is the scene.
     tools: bool,
+    /// Draw the key strip on the picture. The app turns it off: its
+    /// timeline shows the keys (B-034).
+    strip: bool,
     /// Goes up each time the keys change, so that the picture draws again.
     keys_version: usize,
     quit_warned: bool,
