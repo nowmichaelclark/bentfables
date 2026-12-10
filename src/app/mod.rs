@@ -660,6 +660,9 @@ impl App {
                 return;
             };
             let mut input = self.view.show(ui, s, self.mode, self.pending.is_none());
+            if self.mode == Mode::Puppet && self.pending.is_none() {
+                self.joint.steer(&mut input);
+            }
             input.acts.append(&mut self.acts);
             match s.step(dt, &input) {
                 Ok(step) => {

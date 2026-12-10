@@ -140,6 +140,19 @@ when the sources changed and then opens the app.
   the samples to keys with linear ease, within 0.5°, 1 px or 0.005 of a
   scale. The keys of a take of the whole puppet have no `part`, and
   their label is `<who>-1`. Cast mode records no keys.
+- **Poses in the joint view** (B-037, D23). A left drag on the picture
+  of the joint view gives the stage a mouse of its own
+  (`JointView::steer`). That mouse moves as the drag does, scaled from
+  the joint view to the stage picture (`Closeup::picture_per_px`). So
+  the step treats it as a drag on the stage: the same limits, auto-key,
+  takes and undo. A part that moves follows the mouse in the joint view.
+  A turn needs more mouse there than on the stage, because the part is
+  bigger. `Input::in_joint_view` keeps the press from grabbing a limit
+  line of the stage. A click calls `Session::pick_in_closeup`: it finds
+  the top part of the branch under the point
+  (`Stage::branch_part_at`, where the picture is not clear) and picks
+  it, as Tab does. The picture has the AccessKit name of
+  `joint::JOINT_VIEW_LABEL`, so a window test can find it.
 
 ## Window tests (B-033)
 

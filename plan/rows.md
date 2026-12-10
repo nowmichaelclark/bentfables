@@ -11,15 +11,6 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
-## B-037 Pose the joints in the joint viewport
-
-D23. Mikey: "I can't play with joints within the joint viewport". A drag
-in the joint panel (B-024) turns, squashes or moves the picked part, as
-a drag on the stage does, with the same limits, the same auto-key
-(B-036) and the same undo. A click there picks a child part. Done when:
-a window test turns a part in the joint panel and the stage shows the
-same pose.
-
 ## B-039 Claude's copy and live reload
 
 D21. When Claude changes a scene, it writes a separate copy (for example

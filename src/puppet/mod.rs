@@ -153,6 +153,9 @@ pub struct Input {
     /// The mouse position in picture pixels.
     pub mouse_x: f32,
     pub mouse_y: f32,
+    /// The drag is in the joint view (B-037): its press does not grab a
+    /// limit line of the stage.
+    pub in_joint_view: bool,
 }
 
 impl Input {
@@ -286,6 +289,13 @@ pub struct Closeup {
     pub sign: f32,
     /// Goes up by one for each new picture.
     pub serial: u64,
+    /// The pin on the stage, in stage pixels (B-037).
+    pub stage_pin: [f32; 2],
+    /// Stage pixels for each pixel of this picture.
+    pub stage_per_px: f32,
+    /// Pixels of the stage picture for each pixel of this picture: a drag
+    /// in the joint view moves the mouse by that much on the stage.
+    pub picture_per_px: f32,
 }
 
 /// What the limit dial of the joint view shows.

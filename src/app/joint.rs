@@ -2,6 +2,10 @@
 //! shows the picked part and its children alone and large, at the pose on
 //! the stage. A limit dial on it shows the allowed arc of the joint, the
 //! turn now, and whether the turn is inside the two limit lines.
+//!
+//! A drag on the picture poses the part as a drag on the stage does
+//! (B-037, D23): the panel gives the stage a mouse that moves as the
+//! drag does, scaled to the stage. A click on a child part picks it.
 
 use crate::puppet::{Channel, Closeup, Dial, Edge, Session};
 use eframe::egui;
@@ -12,7 +16,13 @@ pub struct JointView {
     texture: Option<egui::TextureHandle>,
     /// The serial number of the picture that the texture holds.
     shown: Option<u64>,
+    /// While a drag on the picture holds the button: where the mouse of
+    /// the stage is, in pixels of the stage picture (B-037).
+    mouse: Option<(f32, f32)>,
 }
+
+/// The name of the joint view's picture, for the window tests (B-037).
+pub const JOINT_VIEW_LABEL: &str = "The joint view: drag to pose, click a part to pick it";
 
 const GREEN: egui::Color32 = egui::Color32::from_rgb(60, 190, 90);
 const RED: egui::Color32 = egui::Color32::from_rgb(230, 50, 40);
@@ -24,6 +34,17 @@ impl JointView {
     pub fn forget(&mut self) {
         self.texture = None;
         self.shown = None;
+        self.mouse = None;
+    }
+
+    /// Puts a drag of the joint view in the stage's input: the drag
+    /// poses as a drag on the stage does (B-037).
+    pub fn steer(&self, input: &mut crate::puppet::Input) {
+        if let Some((x, y)) = self.mouse {
+            input.mouse_down = true;
+            (input.mouse_x, input.mouse_y) = (x, y);
+            input.in_joint_view = true;
+        }
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui, s: &mut Session) {
@@ -44,21 +65,46 @@ impl JointView {
             return;
         };
         self.update(ui.ctx(), c);
-        let (rect, _) = ui.allocate_exact_size(egui::vec2(side, side), egui::Sense::hover());
+        let (rect, response) =
+            ui.allocate_exact_size(egui::vec2(side, side), egui::Sense::click_and_drag());
+        response
+            .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, JOINT_VIEW_LABEL));
         if let Some(t) = &self.texture {
             let uv = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
             ui.painter().image(t.id(), rect, uv, egui::Color32::WHITE);
         }
         let k = side / c.w as f32;
         let pin = rect.min + egui::vec2(c.pin.0, c.pin.1) * k;
+        let picture_per_px = c.picture_per_px;
+        if turning {
+            draw_dial(ui.painter(), pin, c.radius * k, c, &dial);
+        }
+        // A drag with the left button poses (B-037). The stage turns the
+        // drag into a turn, a squash or a move, with its limits, auto-key
+        // and undo. The mouse of the stage moves as the drag does, scaled
+        // to the stage: a part that moves follows the mouse in this view.
+        if response.dragged_by(egui::PointerButton::Primary) {
+            let d = response.drag_delta() / k * picture_per_px;
+            let (x, y) = self.mouse.unwrap_or((0.0, 0.0));
+            self.mouse = Some((x + d.x, y + d.y));
+            ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+        } else {
+            self.mouse = None;
+        }
+        // A click picks the part under the mouse: a child of the part.
+        if response.clicked()
+            && let Some(p) = response.interact_pointer_pos()
+        {
+            let p = (p - rect.min) / k;
+            s.pick_in_closeup(p.x, p.y);
+        }
+        ui.add_space(4.0);
+        ui.small("Here too: drag to pose, click a part to pick it.");
         if !turning {
             // The dial is of the turn of a part (B-025).
-            ui.add_space(4.0);
             ui.small("Stage: the wheel zooms, a right drag moves the view, 0 shows all.");
             return;
         }
-        draw_dial(ui.painter(), pin, c.radius * k, c, &dial);
-        ui.add_space(4.0);
         for (text, colour) in dial_text(&dial) {
             match colour {
                 Some(c) => ui.colored_label(c, egui::RichText::new(text).strong()),

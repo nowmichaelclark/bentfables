@@ -142,6 +142,7 @@ impl Session {
         let press = input.mouse_down && !self.was_down;
         self.was_down = input.mouse_down;
         if press
+            && !input.in_joint_view
             && self.take.is_none()
             && turning
             && let (Some(l), Some(e)) = (self.limits[ji], self.edge_at(input.mouse_x, mouse_y))

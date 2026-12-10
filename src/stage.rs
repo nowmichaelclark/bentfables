@@ -305,6 +305,42 @@ impl Stage {
         }
     }
 
+    /// The part of the branch of part `pi` (the part and its children)
+    /// that shows at the stage point `at` at time `t`: the top one, where
+    /// its picture is not clear. The joint view picks it on a click
+    /// (B-037).
+    pub fn branch_part_at(&self, mi: usize, pi: usize, t: f32, at: [f32; 2]) -> Option<usize> {
+        let m = &self.cast[mi];
+        let (world, visible) = pose_member(m, t, Transform::identity(), &self.live_for(mi));
+        let keep = m.branch(pi);
+        m.draw_order.iter().rev().copied().find(|&i| {
+            let Some(inv) = world[i].invert() else {
+                return false;
+            };
+            if !visible[i] || !keep[i] {
+                return false;
+            }
+            let mut p = [tiny_skia::Point::from_xy(at[0], at[1])];
+            inv.map_points(&mut p);
+            let (x, y) = (p[0].x, p[0].y);
+            match &m.parts[i].look {
+                Look::Shape(path, _) => {
+                    let r = path.bounds();
+                    x >= r.left() && x <= r.right() && y >= r.top() && y <= r.bottom()
+                }
+                Look::Picture(pic) => {
+                    let f = (1u32 << pic.dropped) as f32;
+                    let l = &pic.levels[0];
+                    let (px, py) = ((x / f).floor(), (y / f).floor());
+                    px >= 0.0
+                        && py >= 0.0
+                        && l.pixel(px as u32, py as u32)
+                            .is_some_and(|c| c.alpha() > 32)
+                }
+            }
+        })
+    }
+
     /// The pin of part `pi`, and how far the corners of the part and its
     /// children reach from the pin, at time `t`, in stage pixels. The
     /// reach does not change when the part turns. Also the centre of the

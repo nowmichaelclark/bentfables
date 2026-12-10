@@ -467,10 +467,61 @@ impl Session {
                 radius,
                 now,
                 sign,
+                stage_pin: pin,
+                stage_per_px: 1.0 / k,
+                picture_per_px: self.w as f32 / crate::format::STAGE_W / k,
             };
             self.closeup = Some((state, c));
         }
         self.closeup.as_ref().map(|(_, c)| c)
+    }
+
+    /// The width of the joint view's last picture, in pixels.
+    #[cfg(test)]
+    pub fn closeup_size(&self) -> Option<u32> {
+        self.closeup.as_ref().map(|(_, c)| c.w)
+    }
+
+    /// The part under the point (x, y) of the joint view's picture: the
+    /// picked part or one of its children (B-037).
+    pub fn part_in_closeup(&self, x: f32, y: f32) -> Option<String> {
+        let j = self.joints.get(self.ji)?;
+        let (_, c) = self.closeup.as_ref()?;
+        let at = [
+            c.stage_pin[0] + (x - c.pin.0) * c.stage_per_px,
+            c.stage_pin[1] + (y - c.pin.1) * c.stage_per_px,
+        ];
+        let pi = self.stage.branch_part_at(j.member, j.part, self.t, at)?;
+        Some(self.stage.cast[j.member].parts[pi].name.clone())
+    }
+
+    /// A click on the joint view (B-037): picks the part under the point
+    /// (x, y) of its picture, as Tab does. True if it picked a new part.
+    pub fn pick_in_closeup(&mut self, x: f32, y: f32) -> bool {
+        if self.take.is_some() {
+            return false;
+        }
+        let Some(name) = self.part_in_closeup(x, y) else {
+            return false;
+        };
+        let j = &self.joints[self.ji];
+        let member = j.member;
+        let Some(ji) = self
+            .joints
+            .iter()
+            .position(|j| j.member == member && j.name == name)
+        else {
+            return false;
+        };
+        if ji == self.ji {
+            return false;
+        }
+        self.keep_pose_or_say();
+        self.ji = ji;
+        self.whole = false;
+        self.drop_pose();
+        self.note = format!("picked {name} in the joint view");
+        true
     }
 
     /// The limit of the picked joint, as text.

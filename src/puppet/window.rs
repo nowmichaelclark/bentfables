@@ -45,6 +45,7 @@ pub(super) fn keys_of_window(window: &Window) -> Input {
         mouse_y: window
             .get_mouse_pos(MouseMode::Clamp)
             .map_or(0.0, |(_, y)| y),
+        in_joint_view: false,
     }
 }
 
