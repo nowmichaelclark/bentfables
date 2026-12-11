@@ -30,11 +30,17 @@ the queue" or "keep going", follow `.claude/skills/cycle/start.md`.
 |---|---|---|---|
 | `/build` | Builds rows of the Build table | Opus 5.5, medium, or the model of the row | Build |
 | `/tune` | Turns Mikey's notes on a video into new values | Sonnet 5.5, medium | Waits on Mikey (watch rows) |
+| `/fix` | Finds, shows and fixes bugs | Opus 5.5, medium | Fix |
+| `/hygiene` | Docs, tests, licences, weak spots, a clean repo | Sonnet 5.5, medium | Hygiene |
+| `/research` | Wiki articles, research before a row, lab and scout | Sonnet 5.5, medium | Research |
+| `/birdseye` | Sorts, checks the direction, red-teams, plans | Opus 5.5, high | Bird's-eye |
 
-`/verify` checks `[unverified]` claims, and it needs web access.
-`/plain-style` has the writing rules and a scanner. Add a type (for
-example `fix`, `hygiene` or `research`) when the queue needs it. Copy it
-from Broken Friends with the same name.
+A table that has no rows is not in `QUEUE.md`. The first row of a type
+adds its table. `/verify` checks `[unverified]` claims, and it needs web
+access. `/plain-style` has the writing rules and a scanner. The types keep
+the names of the Broken Friends and Ballad Falls skills. This repo has no
+`/speed` (it renders offline, with no frame budget) and no `/paint` (the
+app has no design docs).
 
 ## Watch rows
 
