@@ -1,0 +1,31 @@
+# The checks of tools/check.sh, on every push to main and every PR.
+# A copy of Broken Friends' ci.yml, with the paths of this repo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check-plan.py
+      - run: python3 tools/check-docs.py
+      - run: PYTHONPYCACHEPREFIX="$(mktemp -d)" python3 -m py_compile tools/*.py
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.97.0"
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      # The window tests (B-033) need no GPU. Tests that need a source
+      # picture from ~/.cache/bentfables/ skip themselves here.
+      - run: cargo test

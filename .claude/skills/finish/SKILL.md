@@ -1,6 +1,6 @@
 ---
 name: finish
-description: Use at the end of every agenda row, before the final summary. Runs the checks, updates QUEUE.md and rows.md, makes the commit and pushes to main. Ends with Weak spots.
+description: Use at the end of every agenda row, before the final summary. Runs the checks, updates QUEUE.md and rows.md, makes the commit, pushes to main and waits for CI. Ends with Weak spots.
 ---
 
 # Finish: the end of every agenda row
@@ -18,8 +18,12 @@ description: Use at the end of every agenda row, before the final summary. Runs 
 4. Push to `main`: `git pull --rebase origin main`, then `git push origin
    HEAD:main`. If a different session changed the same file, keep the rows
    of both sessions.
-5. This repo has no CI, so `tools/check.sh` is the only check of a push.
-   Say in the summary that it passed.
+5. CI (`.github/workflows/ci.yml`) runs the same checks on every push.
+   Start `tools/wait-ci.sh` as a background command right after the push,
+   and do not end your turn while it runs. If CI is red, fix it before you
+   stop. A push that changes only docs waits only for the `docs` job.
+   Re-run a red run once at most, and only when its log names a network
+   or runner fault. Never wait in a loop on `pgrep -f`.
 6. At the end of your summary, write **Weak spots**: the real problems that
    you found, or "none". Do not write a fixed number.
 

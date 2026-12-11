@@ -693,8 +693,19 @@ fn open_figure(h: &mut Harness<'_, App>, figure: &str) {
 /// B-029: the cut-out editor has Move to a bigger copy. It is off while
 /// the open scene has a change that is not saved, because the move fits
 /// the scene files on disk.
+///
+/// The editor reads the kurd-man's source picture from the cache, so the
+/// test runs only where the source is in the cache (not on CI).
 #[test]
 fn move_to_a_bigger_copy_waits_for_a_saved_scene() {
+    let home = std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .unwrap_or_default();
+    let src = home.join(".cache/bentfables/sources/48b2c1d2-Kurd_Man.png");
+    if !src.is_file() {
+        eprintln!("skipped: no {}", src.display());
+        return;
+    }
     let bigger = "Move to a bigger copy ...";
     let mut h = window();
     open_figure(&mut h, "kurd-man");

@@ -28,6 +28,7 @@
       "Bash(gh pr list:*)",
       "Bash(gh run list:*)",
       "Bash(gh run view:*)",
+      "Bash(tools/wait-ci.sh:*)",
       "Bash(python3 .claude/skills/plain-style/scan.py:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",

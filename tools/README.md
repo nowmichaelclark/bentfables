@@ -21,3 +21,6 @@
 - `install-desktop-entry.sh`: writes the desktop menu entry "Bent Fables"
   in `~/.local/share/applications/` (no sudo). It changes a file outside
   the repo. Run it from the main checkout.
+- `wait-ci.sh`: waits for the CI runs of a pushed commit and says green or
+  red. Run it in the background after a push (`/finish`). A copy of the
+  Broken Friends tool.
