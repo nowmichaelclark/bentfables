@@ -69,6 +69,9 @@ These rules are the same in Broken Friends and Ballad Falls.
 - **Report facts that you checked.** Say what you ran, read or measured,
   and what it showed. If you did not check a statement, mark it
   `[unverified]`.
+- **A behavior that agrees with a row or a decision is not a weak spot.**
+  If you think that the row or the decision is wrong, ask Mikey about it
+  as a taste question.
 - **If you cannot tell if a result is intended, say so.** Name the row or
   the decision that does not answer it.
 
@@ -77,3 +80,23 @@ These rules are the same in Broken Friends and Ballad Falls.
 Write prose about 80% of the way to Simplified Technical English (ASD-STE100).
 Use short sentences (25 words at most, 20 in a step), the active voice and
 simple words. The rules and a scanner are in the `/plain-style` skill.
+
+## Skills (`.claude/skills/`)
+
+Session types. Mikey starts each one. The model and effort are in the skill.
+
+- `/cycle`: pick the next session from `plan/QUEUE.md`. `/cycle start` (or
+  "continue the queue") keeps up to two running.
+- `/build`: build the rows of the Build table, or the rows that you name.
+- `/tune`: turn Mikey's notes on a video into new values.
+
+Helpers. A session can use these on its own.
+
+- `/finish`: the end of every row (`tools/check.sh`, `QUEUE.md`, commit,
+  push).
+- `/plain-style`: the writing style, and a scanner for `.md` files.
+- `/verify`: check `[unverified]` claims against primary sources.
+
+Sessions may run the checks, the tests, `bent scene`, read-only git and gh,
+commit and push without a prompt (`.claude/settings.json`). A force push
+still asks. Do not change that file except in a `/workflow` session.

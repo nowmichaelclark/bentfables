@@ -2,9 +2,17 @@
 
 - `check.sh`: the checks of `/finish`. It runs `cargo fmt --check`,
   `cargo clippy -D warnings` and `cargo test`, compiles each `tools/*.py`,
-  and runs `check-plan.py`. Run it with `bash tools/check.sh`.
+  and runs `check-plan.py` and `check-docs.py`. Run it with `bash tools/check.sh`.
 - `check-plan.py`: checks that each row is in both `plan/QUEUE.md` and
-  `plan/rows.md`, and that no row waits on a row that is gone.
+  `plan/rows.md`, that no row waits on a row that is gone, and that
+  `QUEUE.md` has at most 60 lines and the shared headings (Phase, Next
+  session, Waits on Mikey).
+- `check-docs.py`: gives each doc and skill a size limit, and checks the
+  skills' frontmatter and the paths that they name. A copy of the Broken
+  Friends tool. `--list` shows every size.
+- `workflow-cost.py`: one line for each week: the commits, the docs-only
+  share, the words a session reads before it works and the queue size.
+  A copy of the Broken Friends tool. `/workflow` in `~/dev` runs it.
 - `cut-compare.py`: compares two cuts of one figure (the rig files byte for
   byte, mask.png and the parts pixel by pixel). Run it with the shared
   venv: `~/.cache/bentfables/venv/bin/python -I tools/cut-compare.py A B`.

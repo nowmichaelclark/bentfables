@@ -17,4 +17,5 @@ if [ ${#py[@]} -gt 0 ]; then
   PYTHONPYCACHEPREFIX="$(mktemp -d)" python3 -m py_compile "${py[@]}"
 fi
 python3 tools/check-plan.py
+python3 tools/check-docs.py
 echo "check.sh: all checks pass"

@@ -76,7 +76,10 @@ shared things outside the repo, so that each worktree does not download
 them again: the Python environment in `~/.cache/bentfables/venv`, and the
 models in their tool's own cache.
 
-**Tools and skills.** `tools/` holds the tools. Make a tool when you do a
+**Docs stay small.** `tools/check-docs.py` gives each doc a size limit. If a
+doc is over its limit, take out the finished parts. Do not raise the limit.
+
+**Tools and skills.** `tools/README.md` lists the tools. Look there first. Make a tool when you do a
 check the second time, and a skill when you follow a procedure the second
 time. A skill that the other projects need too is a `/workflow` session in
 `~/dev`.

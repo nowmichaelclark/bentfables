@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tools/check.sh:*)",
+      "Bash(bash tools/check.sh:*)",
+      "Bash(tools/check-plan.py:*)",
+      "Bash(python3 tools/check-plan.py:*)",
+      "Bash(tools/check-docs.py:*)",
+      "Bash(python3 tools/check-docs.py:*)",
+      "Bash(tools/workflow-cost.py:*)",
+      "Bash(python3 tools/workflow-cost.py:*)",
+      "Bash(cargo fmt:*)",
+      "Bash(cargo clippy:*)",
+      "Bash(cargo build:*)",
+      "Bash(cargo test:*)",
+      "Bash(target/debug/bent scene:*)",
+      "Bash(target/release/bent scene:*)",
+      "Bash(./target/debug/bent scene:*)",
+      "Bash(./target/release/bent scene:*)",
+      "Bash(git fetch:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git worktree list:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(python3 .claude/skills/plain-style/scan.py:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git pull --rebase:*)",
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)"
+    ]
+  }
+}
