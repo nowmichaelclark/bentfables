@@ -2237,6 +2237,16 @@
    "turn": -60,
    "scale": 0.806,
    "z": 3
+  },
+  {
+   "name": "kurd-man",
+   "rig": "../assets/kurd-man/kurd-man.rig.json",
+   "at": [
+    1374,
+    331
+   ],
+   "z": 4,
+   "scale": 0.907
   }
  ],
  "keys": [
@@ -2664,6 +2674,46 @@
     4
    ],
    "ease": "inout"
+  },
+  {
+   "t": 14.867,
+   "who": "kurd-man",
+   "part": "larm",
+   "turn": -381.78,
+   "ease": "inout",
+   "take": "larm-pose"
+  },
+  {
+   "t": 19.967,
+   "who": "kurd-man",
+   "part": "larm",
+   "turn": -381.78,
+   "ease": "inout",
+   "take": "larm-pose"
+  },
+  {
+   "t": 22.333,
+   "who": "kurd-man",
+   "part": "larm",
+   "turn": -381.78,
+   "ease": "linear",
+   "take": "larm-1"
+  },
+  {
+   "t": 22.467,
+   "who": "kurd-man",
+   "part": "larm",
+   "turn": -381.09,
+   "ease": "linear",
+   "take": "larm-1"
+  },
+  {
+   "t": 22.833,
+   "who": "kurd-man",
+   "part": "larm",
+   "turn": -381.09,
+   "ease": "linear",
+   "take": "larm-1"
   }
  ]
 }

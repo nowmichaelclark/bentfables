@@ -49,3 +49,5 @@ a joint shows Claude's value. The date is UTC.
 | 2026-12-09 | kurd-man | larm | -25 to 25 | -392 to -304 |
 | 2026-12-09 | kurd-man | leyebrow | -20 to 20 | -20 to 13 |
 | 2026-12-09 | kurd-man | larm | -392 to -304 | -32 to 56 (Claude, B-024: the same lines, one turn nearer the rest turn) |
+| 2026-12-10 | kurd-man | rfoot | -25 to 25 | -33 to 25 |
+| 2026-12-10 | kurd-man | leyebrow | -20 to 13 | -20 to 17 |
