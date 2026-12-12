@@ -25,8 +25,10 @@ mod form;
 mod tests;
 mod view;
 
+use super::commons;
 use super::parts::Parts;
 use crate::backdrop::{LICENCES, Source, good_name, write_json};
+use crate::commons::{Found, licence_index};
 use crate::cut::brush::{self, Stroke};
 use crate::cut::fringe::{self, Fringe};
 use crate::cut::pil::{self, Filter, Img};
@@ -135,6 +137,8 @@ pub struct Editor {
     pub no_bigger: Option<String>,
     /// The move is done: the app opens the scene again.
     moved: bool,
+    /// Fill in from Commons: the `bent commons` job.
+    commons: crate::app::commons::Lookup,
 }
 
 impl Editor {
@@ -184,6 +188,7 @@ impl Editor {
             bigger: Default::default(),
             no_bigger: None,
             moved: false,
+            commons: Default::default(),
         }
     }
 
@@ -198,19 +203,10 @@ impl Editor {
             ));
         }
         let mut ed = Editor::blank(picture, &rgb);
+        ed.name = name_from(picture);
         let stem = picture
             .file_stem()
             .map_or(String::new(), |s| s.to_string_lossy().to_lowercase());
-        ed.name = stem
-            .chars()
-            .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
-            .collect::<String>()
-            .split('-')
-            .filter(|p| !p.is_empty() && p.chars().any(|c| !c.is_ascii_digit()))
-            .filter(|p| *p != "pexels" && *p != "unsplash")
-            .take(3)
-            .collect::<Vec<_>>()
-            .join("-");
         ed.licence = if stem.contains("pexels") {
             0
         } else if stem.contains("unsplash") {
@@ -219,6 +215,37 @@ impl Editor {
             LICENCES.len()
         };
         Ok(ed)
+    }
+
+    /// Fill in from Commons is done: fill in the source, and open the
+    /// largest copy in place of the picked photo.
+    pub(super) fn take_commons(&mut self, f: Found) {
+        self.error = None;
+        if let Some(path) = commons::picture(&f) {
+            match Editor::new_from(&path) {
+                Ok(mut ed) => {
+                    // Keep a name that Mikey typed.
+                    if self.name.trim() != name_from(&self.picture) {
+                        ed.name = self.name.clone();
+                    }
+                    ed.source = self.source.clone();
+                    // A new picture: Mikey checks it again (D6).
+                    ed.source.not_ai = false;
+                    *self = ed;
+                }
+                Err(e) => {
+                    self.error = Some(e);
+                    return;
+                }
+            }
+        }
+        self.source.page = f.page.clone();
+        if !f.author.is_empty() {
+            self.source.author = f.author.clone();
+        }
+        self.source.what = f.what.clone();
+        self.licence = licence_index(&f);
+        self.line = Some(commons::line(&f));
     }
 
     /// A figure folder that has a cut.json: its photo, mask and strokes.
@@ -465,6 +492,11 @@ impl Editor {
 
     /// Checks the dialog and the `bent cut` job.
     pub fn poll(&mut self, ctx: &egui::Context, root: &Path) {
+        match self.commons.poll(ctx) {
+            Some(Ok(f)) => self.take_commons(f),
+            Some(Err(e)) => self.error = Some(e),
+            None => {}
+        }
         if let Some(picture) = self.bigger.poll(ctx)
             && let Some(rel) = self.rel.clone()
         {
@@ -581,6 +613,23 @@ impl Editor {
             }
         }
     }
+}
+
+/// The figure name from a file name: up to three words, no numbers alone,
+/// no "pexels" or "unsplash".
+fn name_from(picture: &Path) -> String {
+    let stem = picture
+        .file_stem()
+        .map_or(String::new(), |s| s.to_string_lossy().to_lowercase());
+    stem.chars()
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
+        .collect::<String>()
+        .split('-')
+        .filter(|p| !p.is_empty() && p.chars().any(|c| !c.is_ascii_digit()))
+        .filter(|p| *p != "pexels" && *p != "unsplash")
+        .take(3)
+        .collect::<Vec<_>>()
+        .join("-")
 }
 
 /// What `bent cut bigger` did, in one line for the side panel.

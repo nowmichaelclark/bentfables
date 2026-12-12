@@ -51,9 +51,8 @@ files for its cutscenes. We started it on 2026-12-07.
 - **Mark guesses.** If you did not check a statement about a tool, a model,
   a licence or speed, add `[unverified]` after it.
 - **Make tools and skills** when you do a check or a procedure for the
-  second time. This repo has `cycle`, `build`, `tune`, `finish`,
-  `verify` and `plain-style`. The other repos have more shared skills
-  (`fix`, `hygiene`, `research`, `birdseye`). Copy one here when this repo needs it, with the same name.
+  second time. The skills keep the names of the shared skills of Broken
+  Friends and Ballad Falls.
 - **Research goes in the wiki**: `nowmichaelclark/hub`, folder
   `wiki/Bent Fables/`. Follow the hub's `CLAUDE.md`.
 - **Ask before you delete or move a file.**
@@ -89,6 +88,11 @@ Session types. Mikey starts each one. The model and effort are in the skill.
   "continue the queue") keeps up to two running.
 - `/build`: build the rows of the Build table, or the rows that you name.
 - `/tune`: turn Mikey's notes on a video into new values.
+- `/fix`: find a bug, show it, fix it, and add the check for the next one.
+- `/hygiene`: clean after a run of rows. No features.
+- `/research`: research for the wiki and the next row. `lab` tests an
+  idea, `scout` looks for better ways.
+- `/birdseye`: plan with Mikey, red-team the plan, sort the inbox.
 
 Helpers. A session can use these on its own.
 
