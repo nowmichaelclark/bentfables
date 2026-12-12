@@ -17,7 +17,7 @@ mod tests;
 mod window;
 
 use cast::Snap;
-pub use cast::{CAST_HELP, rig_files};
+pub use cast::{CAST_HELP, remove_member_json, rig_files};
 
 pub use crate::anim::Channel;
 use crate::format::{self, Key, STAGE_W};
@@ -141,6 +141,8 @@ pub enum Act {
     Behind,
     Bigger,
     Smaller,
+    /// Cast work: take the picked puppet out, with its keys.
+    Remove,
 }
 
 /// The input of one step: the acts, and what is held down now.

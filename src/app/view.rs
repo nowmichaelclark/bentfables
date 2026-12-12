@@ -277,6 +277,7 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         K::PageDown if cast => Act::Behind,
         K::Plus | K::Equals if cast => Act::Bigger,
         K::Minus if cast => Act::Smaller,
+        K::Delete if cast => Act::Remove,
         K::Space => Act::PlayPause,
         K::Home => Act::Start,
         K::ArrowLeft => Act::Back,
@@ -313,6 +314,7 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
             | Act::Behind
             | Act::Bigger
             | Act::Smaller
+            | Act::Remove
             | Act::Undo
             | Act::Save
             | Act::Light
@@ -365,6 +367,16 @@ mod tests {
             Some(Act::NextJoint)
         );
         assert_eq!(act_of(egui::Key::K, false, false, c), None);
+        assert_eq!(
+            act_of(egui::Key::Delete, false, false, c),
+            Some(Act::Remove)
+        );
+        assert_eq!(act_of(egui::Key::Delete, false, true, c), None);
+        assert_eq!(act_of(egui::Key::X, false, false, c), None);
+        assert_eq!(
+            act_of(egui::Key::Delete, false, false, Mode::Puppet),
+            Some(Act::DeleteKey)
+        );
         assert_eq!(act_of(egui::Key::PageUp, false, false, Mode::Puppet), None);
     }
 }
