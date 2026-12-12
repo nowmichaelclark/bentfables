@@ -31,5 +31,4 @@ Ideas for later, one line each.
 - `bent scene`: add `cast remove` and `cast turn`, and `key add` for several parts at one time (a whole pose in one command). Not needed by B-038 (D24).
 - `bent scene show`: an option to show only one member or one part, for a scene with many keys.
 - A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).
-- The window test `move_to_a_bigger_copy_waits_for_a_saved_scene` (B-029) skips itself without the kurd-man source in `~/.cache/bentfables/sources/`, so CI never runs it. A small test picture in the repo would let it run everywhere (2026-12-11).
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).
