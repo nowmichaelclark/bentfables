@@ -12,7 +12,7 @@ struct Copy {
 
 impl Copy {
     fn of(scene: &TestScene) -> Self {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let root = scene.root();
         let name = crate::app::scenes::name(&scene.0);
         Copy {
             copy: copy_path(&scene.0),
@@ -69,7 +69,7 @@ fn the_switch_goes_between_my_version_and_claudes_while_playing() {
     ]);
     std::fs::write(&copy.copy, serde_json::to_string_pretty(&claudes).unwrap()).unwrap();
 
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     look(&mut h);
     shown(&h, "playing");
@@ -117,7 +117,7 @@ fn a_change_by_bent_scene_on_claudes_copy_shows_in_the_open_app() {
     let mine = scene.0.display().to_string();
     let theirs = copy.copy.display().to_string();
 
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     press(&mut h, egui::Key::Space);
     look(&mut h);

@@ -19,20 +19,54 @@ use std::path::{Path, PathBuf};
 /// The size of the window, as `bent app` opens it.
 const SIZE: [f32; 2] = [1320.0, 820.0];
 
-/// A test scene in `scenes/` (the Scene > Open menu lists that folder).
-/// It goes away at the end of the test, also when the test fails.
+/// A test scene in `scenes/` of a temp folder of its own (the Scene > Open
+/// menu lists that folder). Each test has its own folder, because the
+/// tests run at the same time: a scene that another test adds or removes
+/// moves the rows of the menu between two frames, and a click then opens
+/// the wrong scene. `assets` in the folder is a link to the repo's
+/// `assets/`, and each rig of the repo's `scenes/` has a link too. The
+/// folder goes away at the end of the test, also when the
+/// test fails.
 struct TestScene(PathBuf);
 
 impl TestScene {
-    /// Writes `scene` as `scenes/window-<name>-<pid>.scene.json`.
+    /// Writes `scene` as `scenes/window-<name>.scene.json` in a new temp
+    /// folder.
     fn new(name: &str, scene: &Value) -> Self {
-        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let path = root.join(format!(
-            "scenes/window-{name}-{}.scene.json",
-            std::process::id()
-        ));
+        let repo = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let root = std::env::temp_dir().join(format!("bent-window-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("scenes")).unwrap();
+        std::os::unix::fs::symlink(repo.join("assets"), root.join("assets")).unwrap();
+        // The rigs of `scenes/` (the ground and the shapes man), for the
+        // scenes that name them.
+        for e in std::fs::read_dir(repo.join("scenes")).unwrap().flatten() {
+            if e.file_name().to_string_lossy().ends_with(".rig.json") {
+                std::os::unix::fs::symlink(e.path(), root.join("scenes").join(e.file_name()))
+                    .unwrap();
+            }
+        }
+        Self::write(root.join(format!("scenes/window-{name}.scene.json")), scene)
+    }
+
+    fn write(path: PathBuf, scene: &Value) -> Self {
         std::fs::write(&path, serde_json::to_string_pretty(scene).unwrap()).unwrap();
         TestScene(path)
+    }
+
+    /// The temp folder: the root of the app in the test.
+    fn root(&self) -> PathBuf {
+        self.0
+            .parent()
+            .and_then(Path::parent)
+            .unwrap()
+            .to_path_buf()
+    }
+
+    /// The app in a window of `SIZE` on the temp folder, with no scene
+    /// open.
+    fn window(&self) -> Harness<'static, App> {
+        window_on(self.root())
     }
 
     /// The scene file, as the app saves it now.
@@ -43,7 +77,7 @@ impl TestScene {
 
 impl Drop for TestScene {
     fn drop(&mut self) {
-        let _ = std::fs::remove_file(&self.0);
+        let _ = std::fs::remove_dir_all(self.root());
     }
 }
 
@@ -65,9 +99,8 @@ fn kurd_scene() -> Value {
     })
 }
 
-/// The app in a window of `SIZE`, with no scene open.
-fn window() -> Harness<'static, App> {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+/// The app in a window of `SIZE` on `root`, with no scene open.
+fn window_on(root: PathBuf) -> Harness<'static, App> {
     let mut h = Harness::builder()
         .with_size(SIZE)
         .build_ui_state(|ui, app: &mut App| app.show(ui), App::new(root));
@@ -155,7 +188,7 @@ fn text_of(n: &egui_kittest::kittest::AccessKitNode<'_>) -> String {
 #[test]
 fn a_whole_turn_stays_when_tab_picks_a_part() {
     let scene = TestScene::new("b030", &kurd_scene());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     shown(&h, "playing");
     press(&mut h, egui::Key::Space);
@@ -205,7 +238,7 @@ fn timeline_keys(h: &Harness<'_, App>) -> Vec<String> {
 #[test]
 fn the_timeline_shows_every_key_and_a_click_goes_to_it() {
     let scene = TestScene::new("b034", &mikeys_test_scene());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     press(&mut h, egui::Key::Space);
     shown(&h, "paused");
@@ -287,7 +320,7 @@ fn saved_keys(scene: &TestScene, part: &str, channel: &str) -> Vec<(f64, String)
 #[test]
 fn the_timeline_moves_deletes_pastes_and_eases_keys() {
     let scene = TestScene::new("b035", &mikeys_test_scene());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     press(&mut h, egui::Key::Space);
     shown(&h, "paused");
@@ -394,7 +427,7 @@ fn whole_turn(h: &Harness<'_, App>) -> String {
 #[test]
 fn auto_key_on_keys_a_pose_at_play_and_at_a_drawing_change() {
     let scene = TestScene::new("b036-on", &kurd_scene());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     shown(&h, "Auto-key: a pose keys itself");
     press(&mut h, egui::Key::Space);
@@ -435,7 +468,7 @@ fn auto_key_on_keys_a_pose_at_play_and_at_a_drawing_change() {
 #[test]
 fn auto_key_off_lets_mikey_play_with_the_puppet() {
     let scene = TestScene::new("b036-off", &kurd_scene());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     press(&mut h, egui::Key::A);
     shown(&h, "AUTO-KEY OFF");
@@ -511,7 +544,7 @@ fn saved_whole_keys(scene: &TestScene, who: &str, channel: &str) -> Vec<Value> {
 #[test]
 fn a_whole_puppet_move_while_playing_records_keys() {
     let scene = TestScene::new("b031", &kurd_scene());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     shown(&h, "playing");
     h.get_by_label("The whole puppet").click();
@@ -599,7 +632,7 @@ fn dial_turn(h: &Harness<'_, App>) -> String {
 #[test]
 fn a_drag_in_the_joint_view_turns_the_part_on_the_stage() {
     let scene = TestScene::new("b037-drag", &kurd_scene());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     press(&mut h, egui::Key::Space);
     shown(&h, "paused");
@@ -646,7 +679,7 @@ fn a_drag_in_the_joint_view_turns_the_part_on_the_stage() {
 #[test]
 fn a_click_in_the_joint_view_picks_a_child_part() {
     let scene = TestScene::new("b037-click", &kurd_scene());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     press(&mut h, egui::Key::Space);
     pick(&mut h, "body");
@@ -729,18 +762,15 @@ impl TempRepo {
 
     /// The app in a window of `SIZE` on this copy, with no scene open.
     fn window(&self) -> Harness<'static, App> {
-        let mut h = Harness::builder()
-            .with_size(SIZE)
-            .build_ui_state(|ui, app: &mut App| app.show(ui), App::new(self.0.clone()));
-        frames(&mut h);
-        h
+        window_on(self.0.clone())
     }
 
     /// Writes `scene` as `scenes/window-<name>.scene.json` in this copy.
     fn scene(&self, name: &str, scene: &Value) -> TestScene {
-        let path = self.0.join(format!("scenes/window-{name}.scene.json"));
-        std::fs::write(&path, serde_json::to_string_pretty(scene).unwrap()).unwrap();
-        TestScene(path)
+        TestScene::write(
+            self.0.join(format!("scenes/window-{name}.scene.json")),
+            scene,
+        )
     }
 }
 
