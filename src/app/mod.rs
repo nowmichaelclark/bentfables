@@ -16,6 +16,7 @@
 
 mod backdrop;
 mod claude;
+mod commons;
 mod cutout;
 mod joint;
 mod key_edit;

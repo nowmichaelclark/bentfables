@@ -151,3 +151,69 @@ fn undo_takes_the_last_stroke_off_the_mask() {
     assert_eq!(ed.mask.as_ref().unwrap().data[40 * 100 + 50], 0);
     assert!(ed.unsaved(), "an undo after a save is a change too");
 }
+
+#[test]
+fn fill_in_from_commons_fills_the_form_and_opens_the_largest_copy() {
+    let dir = std::env::temp_dir().join(format!("bent-cut-commons-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let small = dir.join("Kurd_Man-small.png");
+    let big = dir.join("Kurd_Man.png");
+    crate::cut::write_png(&small, &Img::filled(300, 480, 3, 120)).unwrap();
+    crate::cut::write_png(&big, &Img::filled(900, 1440, 3, 120)).unwrap();
+    let mut ed = Editor::new_from(&small).unwrap();
+    assert_eq!(ed.name, "kurd-man-small");
+    ed.source.not_ai = true;
+    let found = Found {
+        page: "https://commons.wikimedia.org/wiki/File:Kurd_Man.png".into(),
+        author: "Max Karl Tilke".into(),
+        what: "Kurd Man".into(),
+        licence: "Public domain".into(),
+        on_commons: "Public domain".into(),
+        width: 900,
+        height: 1440,
+        bytes: 5000,
+        picture: big.display().to_string(),
+        ..Found::default()
+    };
+    ed.take_commons(found.clone());
+    assert_eq!((ed.w, ed.h), (900, 1440), "the largest copy is open");
+    assert_eq!(ed.picture, big);
+    assert_eq!(ed.name, "kurd-man", "the name follows the new file");
+    assert_eq!(ed.source.page, found.page);
+    assert_eq!(ed.source.author, "Max Karl Tilke");
+    assert_eq!(ed.source.what, "Kurd Man");
+    assert_eq!(LICENCES[ed.licence], "Public domain");
+    assert!(!ed.source.not_ai, "a new picture is checked again (D6)");
+    assert!(ed.line.as_deref().unwrap().contains("900 x 1440"));
+
+    // A name that Mikey typed stays. A license that the rules do not
+    // allow (CC BY-SA here) leaves the license unpicked.
+    ed.name = "pipe-man".into();
+    ed.take_commons(Found {
+        licence: String::new(),
+        note: "Commons says CC BY-SA 4.0.".into(),
+        author: String::new(),
+        ..found
+    });
+    assert_eq!(ed.name, "pipe-man");
+    assert_eq!(ed.licence, LICENCES.len());
+    assert_eq!(
+        ed.source.author, "Max Karl Tilke",
+        "no author on Commons: it stays"
+    );
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_failed_commons_job_says_why() {
+    use crate::app::commons::read_result;
+    let e = read_result(
+        false,
+        "",
+        "bent commons: Commons has no file \"File:X.jpg\"\nusage: ...",
+    )
+    .unwrap_err();
+    assert_eq!(e, "not filled in: Commons has no file \"File:X.jpg\"");
+    let f = read_result(true, "{\"page\":\"p\",\"width\":3}\n", "").unwrap();
+    assert_eq!((f.page.as_str(), f.width), ("p", 3));
+}
