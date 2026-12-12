@@ -6,6 +6,7 @@
 //! `window_tests/` holds the scenes that a test reads, and the tests of
 //! Claude's copy (`claude.rs`, B-039).
 
+mod cast;
 mod claude;
 
 use super::App;

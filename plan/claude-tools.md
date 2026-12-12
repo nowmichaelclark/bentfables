@@ -11,8 +11,11 @@ bent scene check <scene>
 bent scene key add <scene> <who>[/<part>] <channel> <time> <value> [--ease E] [--take LABEL]
 bent scene key move <scene> <who>[/<part>] <channel> <time> <new time>
 bent scene key delete <scene> <who>[/<part>] <channel> <time>
+bent scene key pose <scene> <who> <time> <part>=<value> ... [--channel C] [--ease E] [--take LABEL]
 bent scene cast add <scene> <rig file> [--name N] [--at X,Y] [--scale S] [--z Z]
 bent scene cast move <scene> <name> <X,Y> [--scale S] [--z Z]
+bent scene cast turn <scene> <name> <degrees>
+bent scene cast remove <scene> <name>
 ```
 
 The words:
@@ -71,6 +74,10 @@ fails writes nothing.
   them.
 - `key delete` takes one channel away at one time. A key that still sets
   another channel stays, as `X` in the app.
+- `key pose` sets a whole pose in one command: one key for each
+  `<part>=<value>` of member `<who>`, all at `<time>`. Each key is as
+  `key add` makes it. The channel is `turn`, or the one of `--channel`.
+  If one part, value or limit is wrong, nothing is written.
 - `cast add` adds a rig as Cast > Add a puppet does (`format.md`, "Cast
   work in the app"). The new member gets a free name. It goes on top of
   the others, in the middle of the stage. A rig in the cast already gets its scale. Another rig
@@ -78,6 +85,12 @@ fails writes nothing.
   change the name, the place, the scale and the `z`.
 - `cast move` sets `at`, in whole stage pixels, and also `scale` and `z`
   if you give them.
+- `cast turn` sets the `turn` of a member, in degrees (to 0.01). The
+  whole member turns on its `at`. A turn of 0 takes the field away. The
+  app has no tool for this turn yet.
+- `cast remove` takes a member out of the cast, with every key whose
+  `who` is that member. It does the same as Delete in Cast mode of the
+  app.
 
 A key that is replaced or moved goes to the end of the `keys` list, as in
 the app. The order of the list does not change the video.
@@ -89,6 +102,7 @@ bent scene cast add scenes/s.scene.json assets/kurd-man/kurd-man.rig.json
 bent scene key add scenes/s.scene.json kurd-man/larm turn 0 0
 bent scene key add scenes/s.scene.json kurd-man/larm turn d30 -30
 bent scene key add scenes/s.scene.json kurd-man move 2 400,0 --ease linear
+bent scene key pose scenes/s.scene.json kurd-man d45 larm=-20 rarm=15 head=5
 bent scene check scenes/s.scene.json
 bent scene show scenes/s.scene.json
 ```

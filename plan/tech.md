@@ -227,7 +227,8 @@ bigger, split it in the same way.
 | `draw.rs` | The picture: the still layers, the highlight, the limit lines, the key strip, the time bar, and `Session::draw`. |
 | `doc.rs` | `SceneDoc` (load and save the scene file) and the joints that can move. |
 | `window.rs` | `bent puppet`: the minifb window, its keys, and `--bench`. |
-| `cast.rs` | Cast work (B-019): add, move, scale and reorder the puppets. |
+| `cast/mod.rs` | Cast work (B-019): add, move, scale, reorder and remove the puppets. `remove_member_json` is the one rule for a removal, for the app and `bent scene`. |
+| `cast/tests.rs` | The tests of cast work. |
 | `tests.rs` | The tests of the puppet engine. |
 
 `src/app/cutout.rs` had 1,182 lines. It is now `src/app/cutout/`:
@@ -238,6 +239,11 @@ bigger, split it in the same way.
 | `form.rs` | The side panel: the source, the brush and the parts. |
 | `view.rs` | The view: the texture, the cut look, and the brush strokes. |
 | `tests.rs` | The tests of the cut-out editor. |
+
+`src/scene_cmd.rs` (`bent scene`, B-038) had 1,006 lines. It is now
+`src/scene_cmd/`. `mod.rs` reads the command and holds the scene while
+it changes (`Edit`). `keys.rs` and `cast.rs` have the commands that
+change it. `show.rs` has `show` and `check`.
 
 How the files see each other: each file starts with `use super::*;`. So
 it sees the items and the imports of `mod.rs`. An item that another file

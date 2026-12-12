@@ -1,0 +1,275 @@
+//! The tests of `bent scene`.
+
+use super::*;
+
+/// A folder in the temp dir with a two-part shape rig and an empty
+/// scene of 2 s at 15 drawings each second.
+fn setup(name: &str) -> (PathBuf, PathBuf) {
+    let dir = std::env::temp_dir().join(format!("bent-scene-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("rigs")).unwrap();
+    std::fs::write(
+            dir.join("rigs/stick.rig.json"),
+            format!(
+                r#"{{"format": "{}", "name": "stick", "parts": [
+                {{"name": "body", "shape": {{"kind": "rect", "size": [100, 300]}}, "pin": [50, 150]}},
+                {{"name": "arm", "shape": {{"kind": "rect", "size": [20, 120]}}, "parent": "body",
+                  "pin": [10, 0], "at": [50, 20], "limit": [-40, 40]}}]}}"#,
+                format::RIG_FORMAT
+            ),
+        )
+        .unwrap();
+    std::fs::create_dir_all(dir.join("scenes")).unwrap();
+    let scene = dir.join("scenes/s.scene.json");
+    std::fs::write(
+        &scene,
+        format!(
+            r#"{{"format": "{}", "length": 2.0, "drawn_fps": 15, "seed": 3, "cast": []}}"#,
+            format::SCENE_FORMAT
+        ),
+    )
+    .unwrap();
+    (dir, scene)
+}
+
+fn run(words: &str) -> Result<(), String> {
+    main(words.split_whitespace().map(String::from).collect())
+}
+
+#[test]
+fn the_commands_alone_make_a_short_scene() {
+    let (dir, scene) = setup("make");
+    let s = scene.display().to_string();
+    let rig = dir.join("rigs/stick.rig.json").display().to_string();
+    run(&format!("cast add {s} {rig}")).unwrap();
+    run(&format!("cast add {s} {rig} --at 2000,1000")).unwrap();
+    run(&format!("key add {s} stick/arm turn 0 -30")).unwrap();
+    run(&format!("key add {s} stick/arm turn d15 30 --ease linear")).unwrap();
+    run(&format!("key add {s} stick-2 move 0.5 120,-4")).unwrap();
+    run(&format!("key add {s} stick-2/body scale 1.2 1,1.1")).unwrap();
+    run(&format!("key add {s} stick/arm show 1.8 false")).unwrap();
+    // The same channel at the same time replaces the value.
+    run(&format!("key add {s} stick/arm turn 0 -35")).unwrap();
+    run(&format!("key move {s} stick-2 move 0.5 d12")).unwrap();
+    run(&format!("key delete {s} stick/arm show 1.8")).unwrap();
+    run(&format!("cast move {s} stick 1000,1100 --z 5")).unwrap();
+
+    // The renderer reads it, and check finds no problem.
+    assert!(check(&scene).unwrap().is_empty());
+    let stage = Stage::load(&scene).unwrap();
+    assert_eq!(stage.cast.len(), 2);
+
+    let root: Value = serde_json::from_str(&std::fs::read_to_string(&scene).unwrap()).unwrap();
+    assert_eq!(root["cast"][0]["name"], "stick");
+    assert_eq!(root["cast"][0]["rig"], "../rigs/stick.rig.json");
+    assert_eq!(root["cast"][0]["at"], json!([1000, 1100]));
+    assert_eq!(root["cast"][0]["z"], 5);
+    assert_eq!(root["cast"][1]["name"], "stick-2");
+    assert_eq!(root["cast"][1]["at"], json!([2000, 1000]));
+    // The same rig gets the same scale as the first one.
+    assert_eq!(root["cast"][0].get("scale"), root["cast"][1].get("scale"));
+    let keys = root["keys"].as_array().unwrap();
+    assert_eq!(keys.len(), 4);
+    assert_eq!(
+        keys[0],
+        json!({"t": 1.0, "who": "stick", "part": "arm", "turn": 30.0,
+                   "ease": "linear", "take": "arm-pose"})
+    );
+    // A replaced or moved key goes to the end, as in the app.
+    assert_eq!(keys[2]["turn"], -35.0);
+    assert_eq!(keys[3]["t"], 0.8);
+    assert_eq!(keys[3]["move"], json!([120.0, -4.0]));
+    assert_eq!(keys[3]["take"], "stick-2-pose");
+
+    let text = show(&scene).unwrap();
+    assert!(text.contains("    parts: body, arm [-40, 40]"), "{text}");
+    assert!(
+        text.contains("      turn    0.000 s  d0     -35  inout  (arm-pose)"),
+        "{text}"
+    );
+    assert!(
+        text.contains("      turn    1.000 s  d15    30  linear  (arm-pose)"),
+        "{text}"
+    );
+    assert!(
+        text.contains("    (whole member)\n      move    0.800 s  d12    [120, -4]"),
+        "{text}"
+    );
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_command_refuses_a_wrong_key() {
+    let (dir, scene) = setup("refuse");
+    let s = scene.display().to_string();
+    let rig = dir.join("rigs/stick.rig.json").display().to_string();
+    run(&format!("cast add {s} {rig}")).unwrap();
+    let before = std::fs::read_to_string(&scene).unwrap();
+    for bad in [
+        "key add {s} stick/leg turn 0 10",  // no such part
+        "key add {s} nobody turn 0 10",     // no such member
+        "key add {s} stick/arm turn 2.5 0", // after the end
+        "key add {s} stick/arm turn 0 50",  // past the locked limit
+        "key add {s} stick/arm spin 0 50",  // no such channel
+        "key move {s} stick/arm turn 1 0",  // no key there
+    ] {
+        assert!(run(&bad.replace("{s}", &s)).is_err(), "{bad}");
+    }
+    assert_eq!(std::fs::read_to_string(&scene).unwrap(), before);
+    // A turn of 370 is 10 after a whole turn: inside the limit.
+    run(&format!("key add {s} stick/arm turn 0 370")).unwrap();
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn check_lists_each_problem() {
+    let (dir, scene) = setup("check");
+    std::fs::write(
+        &scene,
+        format!(
+            r#"{{"format": "{}", "length": 2.0, "cast": [
+                  {{"name": "a", "rig": "../rigs/stick.rig.json"}}],
+                 "keys": [
+                  {{"t": 0, "who": "a", "part": "leg", "turn": 1}},
+                  {{"t": 3, "who": "a", "part": "arm", "turn": 1}},
+                  {{"t": 1, "who": "a", "part": "arm", "turn": 60}},
+                  {{"t": 1, "who": "a", "part": "arm", "turn": 2, "ease": "linear"}},
+                  {{"t": 1, "who": "b", "turn": 2}},
+                  {{"t": 1, "who": "a"}}]}}"#,
+            format::SCENE_FORMAT
+        ),
+    )
+    .unwrap();
+    let p = check(&scene).unwrap();
+    assert_eq!(p.len(), 6, "{p:#?}");
+    assert!(p[0].contains("no part \"leg\""));
+    assert!(p[1].contains("outside the scene"));
+    assert!(p[2].contains("outside the locked limit"));
+    assert!(p[3].contains("the same turn at the same time"));
+    assert!(p[4].contains("not in the cast"));
+    assert!(p[5].contains("sets no channel"));
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn out_writes_a_copy_and_keeps_the_scene() {
+    let (dir, scene) = setup("out");
+    let s = scene.display().to_string();
+    let rig = dir.join("rigs/stick.rig.json").display().to_string();
+    let before = std::fs::read_to_string(&scene).unwrap();
+    let copy = dir.join("scenes/s.claude.scene.json");
+    run(&format!("cast add {s} {rig} --out {}", copy.display())).unwrap();
+    assert_eq!(std::fs::read_to_string(&scene).unwrap(), before);
+    assert!(std::fs::read_to_string(&copy).unwrap().contains("stick"));
+    let away = dir.join("rigs/s.scene.json");
+    assert!(run(&format!("cast add {s} {rig} --out {}", away.display())).is_err());
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// A scene with two sticks: `stick` with keys of each part and of the
+/// whole member, and `stick-2` with one key.
+fn two_sticks(name: &str) -> (PathBuf, PathBuf, String) {
+    let (dir, scene) = setup(name);
+    let s = scene.display().to_string();
+    let rig = dir.join("rigs/stick.rig.json").display().to_string();
+    run(&format!("cast add {s} {rig}")).unwrap();
+    run(&format!("cast add {s} {rig}")).unwrap();
+    run(&format!("key add {s} stick/arm turn 0 -30")).unwrap();
+    run(&format!("key add {s} stick/body turn 1 5")).unwrap();
+    run(&format!("key add {s} stick move 1 10,0")).unwrap();
+    run(&format!("key add {s} stick-2/arm turn 1 20")).unwrap();
+    (dir, scene, s)
+}
+
+fn root_of(scene: &Path) -> Value {
+    serde_json::from_str(&std::fs::read_to_string(scene).unwrap()).unwrap()
+}
+
+#[test]
+fn cast_remove_takes_the_member_and_only_its_keys() {
+    let (dir, scene, s) = two_sticks("remove");
+    run(&format!("cast remove {s} stick")).unwrap();
+    let root = root_of(&scene);
+    let cast = root["cast"].as_array().unwrap();
+    assert_eq!(cast.len(), 1);
+    assert_eq!(cast[0]["name"], "stick-2");
+    let keys = root["keys"].as_array().unwrap();
+    assert_eq!(keys.len(), 1, "{keys:#?}");
+    assert_eq!(keys[0]["who"], "stick-2");
+    assert!(check(&scene).unwrap().is_empty());
+    // A member that is not there: an error, and the file stays.
+    let before = std::fs::read_to_string(&scene).unwrap();
+    assert!(run(&format!("cast remove {s} stick")).is_err());
+    assert_eq!(std::fs::read_to_string(&scene).unwrap(), before);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn cast_turn_sets_and_clears_the_turn_of_a_member() {
+    let (dir, scene, s) = two_sticks("turn");
+    run(&format!("cast turn {s} stick-2 -12.345")).unwrap();
+    let root = root_of(&scene);
+    let m = &root["cast"][1];
+    assert_eq!(m["turn"], -12.35);
+    // The turn comes after `at`, as in the format.
+    let fields: Vec<&String> = m.as_object().unwrap().keys().collect();
+    assert_eq!(fields, ["name", "rig", "at", "turn", "z"]);
+    // The renderer reads it.
+    let stage = Stage::load(&scene).unwrap();
+    assert!((stage.cast[1].turn - -12.35).abs() < 1e-4);
+    assert!(show(&scene).unwrap().contains("turn -12.35"));
+    run(&format!("cast turn {s} stick-2 0")).unwrap();
+    assert!(root_of(&scene)["cast"][1].get("turn").is_none());
+    assert!(run(&format!("cast turn {s} nobody 5")).is_err());
+    assert!(run(&format!("cast turn {s} stick-2 left")).is_err());
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn key_pose_sets_several_parts_in_one_command() {
+    let (dir, scene, s) = two_sticks("pose");
+    run(&format!("key pose {s} stick d15 arm=25 body=-8")).unwrap();
+    let keys = root_of(&scene)["keys"].as_array().unwrap().clone();
+    let at_1: Vec<&Value> = keys
+        .iter()
+        .filter(|k| k["who"] == "stick" && k["t"] == 1.0 && k.get("turn").is_some())
+        .collect();
+    assert_eq!(at_1.len(), 2, "{keys:#?}");
+    // body=-8 replaced the turn of 5 at 1 s; the whole-member move stays.
+    assert!(
+        keys.contains(&json!({"t": 1.0, "who": "stick", "part": "body",
+        "turn": -8.0, "ease": "inout", "take": "body-pose"}))
+    );
+    assert!(
+        keys.contains(&json!({"t": 1.0, "who": "stick", "part": "arm",
+        "turn": 25.0, "ease": "inout", "take": "arm-pose"}))
+    );
+    assert!(keys.iter().any(|k| k.get("move").is_some()));
+    // Another channel, ease and label for every part.
+    run(&format!(
+        "key pose {s} stick 0.5 arm=1,1.2 body=0.9 --channel scale --ease linear --take wave"
+    ))
+    .unwrap();
+    let keys = root_of(&scene)["keys"].as_array().unwrap().clone();
+    assert!(
+        keys.contains(&json!({"t": 0.5, "who": "stick", "part": "arm",
+        "scale": [1.0, 1.2], "ease": "linear", "take": "wave"}))
+    );
+    assert!(check(&scene).unwrap().is_empty());
+    // One wrong part, value or limit: nothing is written.
+    let before = std::fs::read_to_string(&scene).unwrap();
+    for bad in [
+        "key pose {s} stick 0 arm=10 leg=5",   // no such part
+        "key pose {s} stick 0 arm=10 body=x",  // not a number
+        "key pose {s} stick 0 body=10 arm=50", // past the locked limit
+        "key pose {s} stick 0 arm=10 arm=12",  // a part two times
+        "key pose {s} stick 0 arm",            // no value
+        "key pose {s} stick/arm 0 arm=10",     // a part, not a member
+        "key pose {s} stick 3 arm=10",         // after the end
+    ] {
+        assert!(run(&bad.replace("{s}", &s)).is_err(), "{bad}");
+    }
+    assert!(run(&format!("key pose {s} stick 0")).is_err(), "no parts");
+    assert_eq!(std::fs::read_to_string(&scene).unwrap(), before);
+    std::fs::remove_dir_all(&dir).unwrap();
+}

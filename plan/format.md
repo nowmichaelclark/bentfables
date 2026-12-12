@@ -247,7 +247,7 @@ one space of indent, as the scene scripts do.
 ### Cast work in the app
 
 Cast mode of the app (B-019) puts several puppets in a scene. Each change
-is a change of the `cast` list. The keys do not change.
+is a change of the `cast` list. Only Remove changes the keys too.
 
 - **Add a puppet** (Cast > Add a puppet) adds a member at the end of the
   list. Its `name` is the rig's `name`, with `-2`, `-3` and on if that
@@ -264,6 +264,10 @@ is a change of the `cast` list. The keys do not change.
   places with the next member in the draw order. The member takes the `z`
   of that member, and goes just after it (or just before it) in the list.
   No other member changes.
+- **Remove** (Cast > Remove the puppet and its keys, or Delete) takes the
+  picked member out of the list. Each key whose `who` is that member goes
+  too. No other member or key changes. Z puts both back.
+  `bent scene cast remove` does the same.
 
 A cast member has no rule for its rig: the same rig can be in the cast
 two times, as two members.
