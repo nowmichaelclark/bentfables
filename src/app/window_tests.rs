@@ -24,7 +24,8 @@ const SIZE: [f32; 2] = [1320.0, 820.0];
 /// tests run at the same time: a scene that another test adds or removes
 /// moves the rows of the menu between two frames, and a click then opens
 /// the wrong scene. `assets` in the folder is a link to the repo's
-/// `assets/`. The folder goes away at the end of the test, also when the
+/// `assets/`, and each rig of the repo's `scenes/` has a link too. The
+/// folder goes away at the end of the test, also when the
 /// test fails.
 struct TestScene(PathBuf);
 
@@ -37,6 +38,14 @@ impl TestScene {
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(root.join("scenes")).unwrap();
         std::os::unix::fs::symlink(repo.join("assets"), root.join("assets")).unwrap();
+        // The rigs of `scenes/` (the ground and the shapes man), for the
+        // scenes that name them.
+        for e in std::fs::read_dir(repo.join("scenes")).unwrap().flatten() {
+            if e.file_name().to_string_lossy().ends_with(".rig.json") {
+                std::os::unix::fs::symlink(e.path(), root.join("scenes").join(e.file_name()))
+                    .unwrap();
+            }
+        }
         Self::write(root.join(format!("scenes/window-{name}.scene.json")), scene)
     }
 

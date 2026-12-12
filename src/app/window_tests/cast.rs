@@ -41,7 +41,7 @@ fn cast_mode(h: &mut Harness<'_, App>) {
 #[test]
 fn cast_removes_a_puppet_with_its_keys() {
     let scene = TestScene::new("cast-remove", &two_puppets());
-    let mut h = window();
+    let mut h = scene.window();
     open(&mut h, &scene);
     press(&mut h, egui::Key::Space);
     shown(&h, "paused");
