@@ -36,7 +36,7 @@ A row or a line whose name starts with "Lab:" or "Scout:" uses that mode.
    Read the hub's `CLAUDE.md`. Then read
    `~/dev/hub/.claude/skills/write-article/SKILL.md`, and use it for step 3.
 2. Use subagents to read external sources. Each one sends back a short
-   summary: the method, the cost, the licence and the source URL. The
+   summary: the method, the cost, the license and the source URL. The
    cost is the RAM, the time and the download size.
 3. Write the article in `~/dev/hub/wiki/Bent Fables/`. Never invent a
    source. Link to background articles. Do not repeat them.
@@ -77,15 +77,15 @@ tests it.
 
 ## Rules
 
-- **Licences first.** For a model, a font, a crate or a picture, find its
-  licence page and read it. A non-commercial (NC) or no-changes (ND)
-  licence is out (D1, D5). Ask Mikey before CC BY-SA. A model that makes
+- **Licenses first.** For a model, a font, a crate or a picture, find its
+  license page and read it. A non-commercial (NC) or no-changes (ND)
+  license is out (D1, D5). Ask Mikey before CC BY-SA. A model that makes
   or fills in pixels is out (D6).
 - **The laptop.** A tool that needs more than about 1.5 GB of RAM does not
   fit (`CLAUDE.md`). Write the RAM and the download size of each candidate.
 - The wiki has its own writing rules. The plain style of this repo
   (`/plain-style`) is for this repo only.
-- Mark a statement about a tool, a model, a licence or speed that nobody
+- Mark a statement about a tool, a model, a license or speed that nobody
   checked with `[unverified]`. `/verify` checks such marks later.
 - A new idea goes in `plan/inbox.md`, one line.
 - If research shows that a row or `plan/tech.md` is wrong, do not change

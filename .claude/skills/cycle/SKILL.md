@@ -31,7 +31,7 @@ the queue" or "keep going", follow `.claude/skills/cycle/start.md`.
 | `/build` | Builds rows of the Build table | Opus 5.5, medium, or the model of the row | Build |
 | `/tune` | Turns Mikey's notes on a video into new values | Sonnet 5.5, medium | Waits on Mikey (watch rows) |
 | `/fix` | Finds, shows and fixes bugs | Opus 5.5, medium | Fix |
-| `/hygiene` | Docs, tests, licences, weak spots, a clean repo | Sonnet 5.5, medium | Hygiene |
+| `/hygiene` | Docs, tests, licenses, weak spots, a clean repo | Sonnet 5.5, medium | Hygiene |
 | `/research` | Wiki articles, research before a row, lab and scout | Sonnet 5.5, medium | Research |
 | `/birdseye` | Sorts, checks the direction, red-teams, plans | Opus 5.5, high | Bird's-eye |
 

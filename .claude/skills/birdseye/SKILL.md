@@ -40,7 +40,7 @@ blocks.
    - Gaps: a row that waits on work that no row does, or a decision with
      no row.
    - Shaky facts: a claim with no source, or an `[unverified]` mark that a
-     row depends on. A licence claim with no source is always shaky.
+     row depends on. A license claim with no source is always shaky.
 
    Write each one as a line in **Weak spots**, with the files and the
    lines. Do not edit the plan to hide a finding. Mikey decides what to do

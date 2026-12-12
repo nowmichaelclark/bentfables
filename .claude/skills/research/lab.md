@@ -57,7 +57,7 @@ and propose `/research scout`.
 - Compare like with like: the same scene, pictures, seeds, build type and
   machine.
 - Keep the laptop rules: about 1.5 GB of RAM at most, and say the size of
-  each download before it starts. The licence rules of `CLAUDE.md` hold
+  each download before it starts. The license rules of `CLAUDE.md` hold
   for a prototype too.
 - Do not claim that an idea is new to the world. Say "new to us", and name
   what you read that is close to it.

@@ -1,6 +1,6 @@
 ---
 name: hygiene
-description: Use when Mikey starts a Hygiene session. Cleans after a run of rows. Turns weak spots into rows, keeps docs, tests, tools, licences and the plan files true and small, and fixes what the checks report. Adds no features.
+description: Use when Mikey starts a Hygiene session. Cleans after a run of rows. Turns weak spots into rows, keeps docs, tests, tools, licenses and the plan files true and small, and fixes what the checks report. Adds no features.
 disable-model-invocation: true
 model: claude-sonnet-5-5
 effort: medium
@@ -37,7 +37,7 @@ Do not raise the limit.
   `plan/assumed.md` that a decision or a doc now answers. Say in the
   commit where each answer lives. An assumption that Mikey never answered
   stays, and goes to `/birdseye` as a taste question.
-- **Licences.** Each picture, model and font in the repo has its entry in
+- **Licenses.** Each picture, model and font in the repo has its entry in
   `THIRD-PARTY-NOTICES.md` (D1, D5, D6). A missing entry is a Fix row.
   Never remove a picture yourself.
 - **Unverified claims.** Count the `[unverified]` marks
