@@ -403,6 +403,25 @@ the photo. Mikey picks a bigger copy of the same photo. The app runs
   figure's row of `THIRD-PARTY-NOTICES.md`. The licence stays: it must be
   the same picture.
 
+## Fill in from Commons (Mikey, 2026-12-09)
+
+The source forms of Cut out and Background have "Fill in from Commons".
+Mikey pastes the link of a Wikimedia Commons file into Page. The app runs
+`bent commons <link>` (`src/commons.rs`, `claude-tools.md`).
+
+- **One API call** (`action=query`, `prop=imageinfo|categories`) gives
+  the page, the author (`Artist`), the title (`ObjectName`), the license
+  (`License`, then `LicenseShortName`) and the original file. The
+  original is the largest copy. The field names come from the API docs,
+  not from a live call: the cloud session cannot reach Commons
+  [unverified].
+- **The license rules stay.** CC BY-SA and licenses not in the list fill
+  in no license. NC and ND download nothing. A file in an AI-generated
+  category is refused (D6). The "not AI-made" box stays Mikey's.
+- **The download** goes to `~/.cache/bentfables/sources/` (JPEG and PNG
+  only, 200 MB at most). The form opens it in place of the picked photo.
+- **curl, not a Rust HTTP crate**: no TLS crate to build on the laptop.
+
 ## Cut-outs: the fringe step (B-015)
 
 The lesson of the skunk's hair, for every cut-out:

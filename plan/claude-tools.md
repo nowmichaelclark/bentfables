@@ -122,3 +122,17 @@ writes the copy, not Mikey's file.
 
 Mikey's file changes only when he clicks "Take Claude's version" or
 saves his own version. Scene > Open does not list the copies.
+
+## `bent commons`: the source of a Commons picture
+
+```
+bent commons <link> [--no-download]
+```
+
+It reads a Wikimedia Commons file page and prints one JSON object. The
+object has the page, the author, `what` (the title) and `licence` (an
+allowed license, or empty). It also has `on_commons`, a `note`, the size
+and `picture`. Then
+it downloads the original file to `~/.cache/bentfables/sources/`. Use
+`picture` with `bent cut new --picture` or `bent backdrop`. Read `note`
+first: it says why `licence` is empty (CC BY-SA asks Mikey first).

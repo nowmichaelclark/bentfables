@@ -4,7 +4,9 @@
 //! small grey, soft copy of the picture, so the lift and the soft settings
 //! show before the background is made.
 
+use super::commons::{self, Lookup};
 use crate::backdrop::{self as bd, LICENCES, Spec};
+use crate::commons::{Found, licence_index};
 use crate::cut::decode;
 use crate::cut::pil::{self, Filter, Img};
 use eframe::egui;
@@ -138,6 +140,8 @@ pub struct Editor {
     line: Option<String>,
     error: Option<String>,
     made: Option<PathBuf>,
+    /// Fill in from Commons: the `bent commons` job.
+    commons: Lookup,
 }
 
 impl Editor {
@@ -155,18 +159,10 @@ impl Editor {
         let small = pil::resize(&rgb, sw, sh, Filter::Bilinear);
         drop(rgb);
         let [x0, y0, x1, _] = bd::largest_box(w, h);
+        let name = name_from(picture);
         let stem = picture
             .file_stem()
             .map_or(String::new(), |s| s.to_string_lossy().to_lowercase());
-        let name: String = stem
-            .chars()
-            .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
-            .collect::<String>()
-            .split('-')
-            .filter(|p| !p.is_empty())
-            .take(4)
-            .collect::<Vec<_>>()
-            .join("-");
         let licence = if stem.contains("pexels") {
             0
         } else if stem.contains("unsplash") {
@@ -199,7 +195,44 @@ impl Editor {
             line: None,
             error: None,
             made: None,
+            commons: Lookup::default(),
         })
+    }
+
+    /// Fill in from Commons is done: fill in the source, and open the
+    /// largest copy in place of the picked picture.
+    fn take_commons(&mut self, f: Found) {
+        self.error = None;
+        if let Some(path) = commons::picture(&f) {
+            match Editor::open(&path) {
+                Ok(mut ed) => {
+                    // Keep a name that Mikey typed, and the look.
+                    if self.name.trim() != name_from(&self.picture) {
+                        ed.name = self.name.clone();
+                    }
+                    ed.page = self.page.clone();
+                    ed.author = self.author.clone();
+                    ed.what = self.what.clone();
+                    ed.lift = self.lift;
+                    ed.soft = self.soft;
+                    ed.look = self.look;
+                    // A new picture: Mikey checks it again (D6).
+                    ed.not_ai = false;
+                    *self = ed;
+                }
+                Err(e) => {
+                    self.error = Some(e);
+                    return;
+                }
+            }
+        }
+        self.page = f.page.clone();
+        if !f.author.is_empty() {
+            self.author = f.author.clone();
+        }
+        self.what = f.what.clone();
+        self.licence = licence_index(&f);
+        self.line = Some(commons::line(&f));
     }
 
     fn bh(&self) -> f32 {
@@ -322,6 +355,12 @@ impl Editor {
                 });
             ui.end_row();
         });
+        if commons::button(ui, &self.commons, &self.page, self.job.is_none()) {
+            self.error = None;
+            if let Err(e) = self.commons.start(root, &self.page) {
+                self.error = Some(e);
+            }
+        }
         ui.small("Not here: NC, ND (never), CC BY-SA (ask in a Claude session first).");
         ui.checkbox(
             &mut self.not_ai,
@@ -340,7 +379,7 @@ impl Editor {
         ui.separator();
 
         ui.horizontal(|ui| {
-            let busy = self.job.is_some();
+            let busy = self.job.is_some() || self.commons.busy();
             if ui
                 .add_enabled(!busy, egui::Button::new("Make the background"))
                 .clicked()
@@ -395,6 +434,11 @@ impl Editor {
 
     /// Checks the `bent backdrop` job.
     pub fn poll(&mut self, ctx: &egui::Context, root: &Path) {
+        match self.commons.poll(ctx) {
+            Some(Ok(f)) => self.take_commons(f),
+            Some(Err(e)) => self.error = Some(e),
+            None => {}
+        }
         let Some(child) = &mut self.job else { return };
         match child.try_wait() {
             Ok(None) => ctx.request_repaint_after(Duration::from_millis(300)),
@@ -600,6 +644,21 @@ impl Editor {
     }
 }
 
+/// The background name from a file name: up to four words.
+fn name_from(picture: &Path) -> String {
+    let stem = picture
+        .file_stem()
+        .map_or(String::new(), |s| s.to_string_lossy().to_lowercase());
+    stem.chars()
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
+        .collect::<String>()
+        .split('-')
+        .filter(|p| !p.is_empty())
+        .take(4)
+        .collect::<Vec<_>>()
+        .join("-")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -630,7 +689,44 @@ mod tests {
             line: None,
             error: None,
             made: None,
+            commons: Lookup::default(),
         }
+    }
+
+    #[test]
+    fn fill_in_from_commons_opens_the_largest_copy() {
+        let dir = std::env::temp_dir().join(format!("bent-bg-commons-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let small = dir.join("small-falls.png");
+        let big = dir.join("Georgia_Falls.png");
+        crate::cut::write_png(&small, &Img::filled(800, 600, 3, 90)).unwrap();
+        crate::cut::write_png(&big, &Img::filled(1600, 1200, 3, 90)).unwrap();
+        let mut e = Editor::open(&small).unwrap();
+        e.name = "falls".into();
+        e.not_ai = true;
+        e.lift = 0.5;
+        e.take_commons(Found {
+            page: "https://commons.wikimedia.org/wiki/File:Georgia_Falls.png".into(),
+            author: "Ann Lee".into(),
+            what: "Georgia Falls".into(),
+            licence: "CC BY 4.0".into(),
+            picture: big.display().to_string(),
+            width: 1600,
+            height: 1200,
+            ..Found::default()
+        });
+        assert_eq!((e.w, e.h), (1600.0, 1200.0), "the bigger copy is open");
+        assert_eq!(e.picture, big);
+        assert_eq!(e.name, "falls", "Mikey's name stays");
+        assert_eq!(
+            (e.author.as_str(), e.what.as_str()),
+            ("Ann Lee", "Georgia Falls")
+        );
+        assert_eq!(LICENCES[e.licence], "CC BY 4.0");
+        assert_eq!(e.lift, 0.5);
+        assert!(!e.not_ai, "a new picture is checked again (D6)");
+        assert_eq!(e.spec().crop, [0, 0, 1600, 1200]);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
