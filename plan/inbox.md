@@ -31,5 +31,4 @@ Ideas for later, one line each.
 - The app: Puppet mode picks only figures with more than one part, so a one-part prop (a leaf) cannot get a move key in the app yet. Let W (the whole puppet) pick a prop too (B-025).
 - `bent scene show`: an option to show only one member or one part, for a scene with many keys.
 - A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).
-- The window test `move_to_a_bigger_copy_waits_for_a_saved_scene` (B-029) skips itself without the kurd-man source in `~/.cache/bentfables/sources/`, so CI never runs it. A small test picture in the repo would let it run everywhere (2026-12-11).
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).

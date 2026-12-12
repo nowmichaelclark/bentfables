@@ -691,30 +691,94 @@ fn open_figure(h: &mut Harness<'_, App>, figure: &str) {
     frames(h);
 }
 
+/// A temp copy of the repo for a window test that reads a source picture:
+/// `scenes/` and a copy of the kurd-man figure.
+/// The source picture of the copy is a picture that the test makes, at
+/// the size of the real one (538 x 881 px): the figure in dark grey on
+/// light paper, from the figure's own mask.png. So the test needs no
+/// picture from `~/.cache/bentfables/sources/` and runs on CI too. The
+/// folder goes away at the end of the test, also when the test fails.
+struct TempRepo(PathBuf);
+
+impl TempRepo {
+    fn new(name: &str) -> Self {
+        let repo = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let root = std::env::temp_dir().join(format!("bent-window-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("scenes")).unwrap();
+        let fig = root.join("assets/kurd-man");
+        copy_dir(&repo.join("assets/kurd-man"), &fig);
+        let mask = crate::cut::read_png_file(&fig.join("mask.png")).unwrap();
+        let mut photo = crate::cut::pil::Img::filled(mask.w, mask.h, 3, 235);
+        for (i, &m) in mask.data.iter().enumerate() {
+            if m > 127 {
+                photo.data[i * 3..i * 3 + 3].copy_from_slice(&[40, 40, 40]);
+            }
+        }
+        crate::cut::write_png(&fig.join("test-photo.png"), &photo).unwrap();
+        let mut cut = crate::cut::read_json(&fig.join("cut.json")).unwrap();
+        cut["source"]["path"] = json!("test-photo.png");
+        cut["source"]["sha256"] = json!("");
+        std::fs::write(
+            fig.join("cut.json"),
+            serde_json::to_string_pretty(&cut).unwrap(),
+        )
+        .unwrap();
+        TempRepo(root)
+    }
+
+    /// The app in a window of `SIZE` on this copy, with no scene open.
+    fn window(&self) -> Harness<'static, App> {
+        let mut h = Harness::builder()
+            .with_size(SIZE)
+            .build_ui_state(|ui, app: &mut App| app.show(ui), App::new(self.0.clone()));
+        frames(&mut h);
+        h
+    }
+
+    /// Writes `scene` as `scenes/window-<name>.scene.json` in this copy.
+    fn scene(&self, name: &str, scene: &Value) -> TestScene {
+        let path = self.0.join(format!("scenes/window-{name}.scene.json"));
+        std::fs::write(&path, serde_json::to_string_pretty(scene).unwrap()).unwrap();
+        TestScene(path)
+    }
+}
+
+impl Drop for TempRepo {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+fn copy_dir(from: &Path, to: &Path) {
+    std::fs::create_dir_all(to).unwrap();
+    for e in std::fs::read_dir(from).unwrap().flatten() {
+        let p = e.path();
+        if p.is_dir() {
+            copy_dir(&p, &to.join(e.file_name()));
+        } else {
+            std::fs::copy(&p, to.join(e.file_name())).unwrap();
+        }
+    }
+}
+
 /// B-029: the cut-out editor has Move to a bigger copy. It is off while
 /// the open scene has a change that is not saved, because the move fits
 /// the scene files on disk.
 ///
-/// The editor reads the kurd-man's source picture from the cache, so the
-/// test runs only where the source is in the cache (not on CI).
+/// The editor reads the figure's source picture, so the test uses a temp
+/// copy of the repo with a source picture that it makes (`TempRepo`).
 #[test]
 fn move_to_a_bigger_copy_waits_for_a_saved_scene() {
-    let home = std::env::var_os("HOME")
-        .map(PathBuf::from)
-        .unwrap_or_default();
-    let src = home.join(".cache/bentfables/sources/48b2c1d2-Kurd_Man.png");
-    if !src.is_file() {
-        eprintln!("skipped: no {}", src.display());
-        return;
-    }
+    let repo = TempRepo::new("b029");
     let bigger = "Move to a bigger copy ...";
-    let mut h = window();
+    let mut h = repo.window();
     open_figure(&mut h, "kurd-man");
     shown(&h, "538 x 881 px");
     assert!(!h.get_by_label(bigger).accesskit_node().is_disabled());
 
-    let scene = TestScene::new("b029", &kurd_scene());
-    let mut h = window();
+    let scene = repo.scene("b029", &kurd_scene());
+    let mut h = repo.window();
     open(&mut h, &scene);
     press(&mut h, egui::Key::Space);
     h.get_by_label("The whole puppet").click();
