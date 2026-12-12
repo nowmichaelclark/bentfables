@@ -10,8 +10,8 @@
 //! `window_tests.rs` drives the whole window in tests (B-033),
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
 //! picture (B-018), `cutout.rs` cuts out a new puppet from a photo
-//! (B-020) and `parts.rs` draws its parts and pins (B-021). The Cast menu adds a puppet and Cast mode moves and
-//! scales the puppets (B-019, `puppet::cast`). Puppet work itself is
+//! (B-020) and `parts.rs` draws its parts and pins (B-021). The Cast menu adds a puppet and Cast mode moves,
+//! scales and removes the puppets (B-019, `puppet::cast`). Puppet work itself is
 //! `puppet::Session`, which `bent puppet` drives too.
 
 mod backdrop;
@@ -323,6 +323,7 @@ impl App {
                     ("One step to the back", "Page Down", Act::Behind),
                     ("A bit bigger", "+", Act::Bigger),
                     ("A bit smaller", "-", Act::Smaller),
+                    ("Remove the puppet and its keys", "Delete", Act::Remove),
                     ("Undo", "Z", Act::Undo),
                 ] {
                     let b = egui::Button::new(label).shortcut_text(key);

@@ -1,0 +1,197 @@
+//! The tests of cast work (B-019) and of removing a cast member.
+
+use super::*;
+
+fn cast(v: Value) -> Vec<Value> {
+    v.as_array().unwrap().clone()
+}
+
+fn names(cast: &[Value]) -> Vec<&str> {
+    draw_order(cast)
+        .iter()
+        .map(|&i| name_of(&cast[i]))
+        .collect()
+}
+
+#[test]
+fn one_step_swaps_only_two_members() {
+    let mut c = cast(json!([
+        { "name": "bg", "z": -1 },
+        { "name": "a" }, { "name": "b" }, { "name": "c" },
+        { "name": "top", "z": 2 }
+    ]));
+    assert_eq!(names(&c), ["bg", "a", "b", "c", "top"]);
+    assert_eq!(one_step(&mut c, "a", true).unwrap(), "b");
+    assert_eq!(names(&c), ["bg", "b", "a", "c", "top"]);
+    assert_eq!(one_step(&mut c, "c", true).unwrap(), "top");
+    assert_eq!(names(&c), ["bg", "b", "a", "top", "c"]);
+    assert_eq!(z_of(&c[4]), 2);
+    assert_eq!(one_step(&mut c, "b", false).unwrap(), "bg");
+    assert_eq!(names(&c), ["b", "bg", "a", "top", "c"]);
+    assert!(one_step(&mut c, "c", true).is_err());
+    assert!(one_step(&mut c, "b", false).is_err());
+}
+
+#[test]
+fn a_new_name_is_free() {
+    let c = cast(json!([{ "name": "skunk" }, { "name": "skunk-2" }]));
+    assert_eq!(unique_name(&c, "skunk"), "skunk-3");
+    assert_eq!(unique_name(&c, "man"), "man");
+}
+
+#[test]
+fn a_rig_path_is_relative_to_the_scene() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    assert_eq!(
+        relative(
+            &root.join("scenes"),
+            &root.join("assets/skunk/skunk.rig.json")
+        ),
+        "../assets/skunk/skunk.rig.json"
+    );
+    assert_eq!(
+        relative(&root.join("scenes"), &root.join("scenes/shapes.rig.json")),
+        "shapes.rig.json"
+    );
+}
+
+#[test]
+fn the_menu_lists_the_rigs() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let groups = rig_files(root);
+    let has = |g: &str, f: &str| {
+        groups
+            .iter()
+            .any(|(n, fs)| n == g && fs.iter().any(|p| p.ends_with(f)))
+    };
+    assert!(has("skunk", "skunk.rig.json"), "{groups:?}");
+    assert!(has("scenes", "shapes.rig.json"), "{groups:?}");
+}
+
+fn step(s: &mut Session, acts: &[Act], down: bool, x: f32, y: f32) {
+    let input = Input {
+        acts: acts.to_vec(),
+        mouse_down: down,
+        mouse_x: x,
+        mouse_y: y,
+        ..Default::default()
+    };
+    s.step(0.02, &input).unwrap();
+}
+
+#[test]
+fn cast_work_adds_moves_scales_and_saves() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    s.set_place(true);
+    step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
+    let joints_before = s.joints.len();
+    let name = s.add_member(&root.join("scenes/shapes.rig.json")).unwrap();
+    assert_eq!(name, "shapes");
+    // The same rig: the same scale, more joints, and it is on top.
+    assert_eq!(s.joints.len(), joints_before * 2);
+    assert_eq!(s.stage.cast.last().unwrap().name, "shapes");
+    // Drag it 32 picture pixels right: 288 stage pixels.
+    let at = s.stage.cast[s.picked_index().unwrap()].at;
+    let b = s.stage.cast[s.picked_index().unwrap()].bounds(0.0).unwrap();
+    let (cx, cy) = ((b[0] + b[2]) / 2.0 / 9.0, (b[1] + b[3]) / 2.0 / 9.0);
+    step(&mut s, &[], true, cx, cy);
+    step(&mut s, &[], true, cx + 32.0, cy);
+    step(&mut s, &[], false, cx + 32.0, cy);
+    let now = s.stage.cast[s.picked_index().unwrap()].at;
+    assert_eq!(now, [at[0] + 288.0, at[1]]);
+    // Three steps bigger are one change; one step to the back.
+    for _ in 0..3 {
+        step(&mut s, &[Act::Bigger], false, 0.0, 0.0);
+    }
+    step(&mut s, &[Act::Behind], false, 0.0, 0.0);
+    assert_eq!(s.unsaved(), 4);
+    assert_eq!(s.stage.cast.last().unwrap().name, "man");
+    s.save().unwrap();
+    let back = Session::open(&path, 320).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    let names: Vec<&str> = back.stage.cast.iter().map(|m| m.name.as_str()).collect();
+    assert_eq!(names, ["ground", "shapes", "man"]);
+    let m2 = &back.stage.cast[1];
+    assert_eq!(m2.at, now);
+    assert!((m2.scale[0] - 1.157).abs() < 1e-3, "{:?}", m2.scale);
+    // Undo goes back over the order, the scale and the move.
+    let mut s = s;
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast.last().unwrap().name, "shapes");
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast.len(), 2);
+    assert_eq!(s.joints.len(), joints_before);
+}
+
+#[test]
+fn remove_takes_only_that_member_and_its_keys() {
+    let mut c = cast(json!([{ "name": "a" }, { "name": "b" }]));
+    let mut keys = cast(json!([
+        { "t": 0, "who": "a", "turn": 1 },
+        { "t": 0, "who": "b", "part": "arm", "turn": 2 },
+        { "t": 1, "who": "a", "part": "arm", "turn": 3 }
+    ]));
+    assert_eq!(remove_member_json(&mut c, &mut keys, "a").unwrap(), 2);
+    assert_eq!(c, cast(json!([{ "name": "b" }])));
+    assert_eq!(keys.len(), 1);
+    assert_eq!(keys[0]["who"], "b");
+    assert!(remove_member_json(&mut c, &mut keys, "a").is_err());
+    assert_eq!(keys.len(), 1);
+}
+
+#[test]
+fn delete_removes_the_picked_puppet_with_its_keys_and_z_puts_it_back() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-remove-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    let keys_before = s.doc.keys_json().len();
+    let joints_before = s.joints.len();
+    s.set_place(true);
+    step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
+    // Cast mode picks the front member at first: the man.
+    assert_eq!(s.picked.as_deref(), Some("man"));
+    step(&mut s, &[Act::Remove], false, 0.0, 0.0);
+    let names: Vec<&str> = s.stage.cast.iter().map(|m| m.name.as_str()).collect();
+    assert_eq!(names, ["ground"]);
+    assert!(s.doc.keys_json().is_empty(), "every key was the man's");
+    assert!(s.joints.len() < joints_before);
+    assert_eq!(s.picked.as_deref(), Some("ground"));
+    assert!(
+        s.note.contains(&format!("its {keys_before} keys")),
+        "{}",
+        s.note
+    );
+    assert_eq!(s.unsaved(), 1);
+    // Z puts the man and all his keys back.
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast.len(), 2);
+    assert_eq!(s.doc.keys_json().len(), keys_before);
+    assert_eq!(s.joints.len(), joints_before);
+    // Remove both: an empty stage still plays and saves.
+    s.picked = Some("man".into());
+    step(&mut s, &[Act::Remove], false, 0.0, 0.0);
+    step(&mut s, &[Act::Remove], false, 0.0, 0.0);
+    assert!(s.stage.cast.is_empty());
+    assert_eq!(s.picked, None);
+    step(&mut s, &[Act::Remove], false, 0.0, 0.0);
+    assert_eq!(s.note, "no puppet picked");
+    step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
+    step(&mut s, &[], false, 0.0, 0.0);
+    s.save().unwrap();
+    let saved: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    assert_eq!(saved["cast"], json!([]));
+    assert_eq!(saved["keys"], json!([]));
+}
