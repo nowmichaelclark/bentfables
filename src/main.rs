@@ -5,6 +5,7 @@
 mod anim;
 mod app;
 mod backdrop;
+mod commons;
 mod cut;
 mod format;
 mod grain;
@@ -25,6 +26,7 @@ usage: bent                          open the app (the same as bent app)
        bent cut mask|parts|sheet|bigger <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
        bent scene show|check|key|cast <scene> ...   (bent scene --help)
+       bent commons <link> [--no-download]   (bent commons --help)
 
   --out FILE     write the MP4 (the draft, 960 x 720, unless --master)
   --master       write the 4K master (2880 x 2160, CRF 10, preset slow)
@@ -130,6 +132,16 @@ fn main() {
                 eprintln!("bent backdrop: {e}");
             }
             eprintln!("{}", backdrop::USAGE);
+            std::process::exit(if e.is_empty() { 2 } else { 1 });
+        }
+        return;
+    }
+    if first.as_deref() == Some("commons") {
+        if let Err(e) = commons::main(std::env::args().skip(2).collect()) {
+            if !e.is_empty() {
+                eprintln!("bent commons: {e}");
+            }
+            eprintln!("{}", commons::USAGE);
             std::process::exit(if e.is_empty() { 2 } else { 1 });
         }
         return;

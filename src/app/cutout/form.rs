@@ -114,6 +114,13 @@ impl Editor {
                 });
             ui.end_row();
         });
+        let free = self.job.is_none();
+        if commons::button(ui, &self.commons, &self.source.page, free) {
+            self.error = None;
+            if let Err(e) = self.commons.start(root, &self.source.page) {
+                self.error = Some(e);
+            }
+        }
         ui.small("Not here: NC, ND (never), CC BY-SA (ask in a Claude session first).");
         ui.checkbox(
             &mut self.source.not_ai,
@@ -131,7 +138,10 @@ impl Editor {
         }
         ui.separator();
         let b = egui::Button::new("Make the folder and find the figure");
-        if ui.add_enabled(self.job.is_none(), b).clicked() {
+        if ui
+            .add_enabled(self.job.is_none() && !self.commons.busy(), b)
+            .clicked()
+        {
             self.make(root);
         }
     }
