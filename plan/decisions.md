@@ -28,6 +28,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D22 | Auto-keying is a mode that Mikey turns on and off. When it is off, no pose is saved, and he can move and turn parts freely, also while the scene plays, "so I can just play around". This adds to D12. | Mikey, 2026-12-10 |
 | D23 | Mikey can pose the joints in the joint viewport (D19), not only look at them. | Mikey, 2026-12-10 |
 | D24 | Tonight's run: split `src/puppet.rs` first, then all the timeline rows and all of Claude's new tools (`bent scene`, live reload, a test that drives the app window). | Mikey, 2026-12-10 |
+| D25 | Prose uses American English, as in Ballad Falls, Broken Friends and the hub ("Add it to all three"). Identifiers and data fields keep their spelling. | Mikey, 2026-12-11 |
 
 ## Decided against
 
