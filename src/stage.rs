@@ -3,7 +3,8 @@
 use crate::anim::{Channel, Channels};
 use crate::format::{self, Key, Pair, Scene, Shape};
 use std::collections::HashMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use tiny_skia::{
     FillRule, FilterQuality, Paint, PathBuilder, Pixmap, PixmapPaint, Rect, Transform,
 };
@@ -12,7 +13,9 @@ use tiny_skia::{
 /// level is half the size of the one before, so a part drawn small does
 /// not shimmer.
 pub struct Picture {
-    levels: Vec<Pixmap>,
+    /// Cast members with the same picture file share these levels (Arc),
+    /// so a picture is in RAM one time.
+    levels: Vec<Arc<Pixmap>>,
     /// The number of big levels that `keep_small_levels` dropped.
     dropped: usize,
 }
@@ -109,12 +112,13 @@ impl Stage {
         let scene: Scene = format::load_scene(scene_path)?;
         let mut cast = Vec::new();
         let mut names: HashMap<String, usize> = HashMap::new();
+        let mut pictures = Pictures::new();
         for m in &scene.cast {
             if names.insert(m.name.clone(), cast.len()).is_some() {
                 return Err(format!("cast member {:?} is in the cast twice", m.name));
             }
             let rig_path = format::beside(scene_path, &m.rig);
-            cast.push(load_member(m, &rig_path)?);
+            cast.push(load_member(m, &rig_path, &mut pictures)?);
         }
         // A stable sort: same z, the order of the file.
         cast.sort_by_key(|m| m.z);
@@ -185,7 +189,7 @@ impl Stage {
     /// Loads one cast member of the scene at `scene_path` (the app adds
     /// a puppet with it, B-019). Its keys come from `set_keys`.
     pub fn load_member(scene_path: &Path, m: &format::Member) -> Result<StageMember, String> {
-        load_member(m, &format::beside(scene_path, &m.rig))
+        load_member(m, &format::beside(scene_path, &m.rig), &mut Pictures::new())
     }
 
     /// Where the pin of a part is in a picture of width `out_w` at time `t`.
@@ -578,7 +582,7 @@ fn draw_look(look: &Look, tr: Transform, quality: FilterQuality, pix: &mut Pixma
             pix.draw_pixmap(
                 0,
                 0,
-                pic.levels[level - pic.dropped].as_ref(),
+                (*pic.levels[level - pic.dropped]).as_ref(),
                 &paint,
                 tr.pre_scale(f, f),
                 None,
@@ -587,7 +591,15 @@ fn draw_look(look: &Look, tr: Transform, quality: FilterQuality, pix: &mut Pixma
     }
 }
 
-fn load_member(m: &format::Member, rig_path: &Path) -> Result<StageMember, String> {
+/// The pictures that are loaded, by file, so that cast members with the
+/// same file share one copy.
+type Pictures = HashMap<PathBuf, Vec<Arc<Pixmap>>>;
+
+fn load_member(
+    m: &format::Member,
+    rig_path: &Path,
+    pictures: &mut Pictures,
+) -> Result<StageMember, String> {
     let rig = format::load_rig(rig_path)?;
     let here = |msg: String| format!("{}: {msg}", rig_path.display());
     let mut index: HashMap<&str, usize> = HashMap::new();
@@ -641,7 +653,17 @@ fn load_member(m: &format::Member, rig_path: &Path) -> Result<StageMember, Strin
         let p = &rig.parts[old];
         let look = match (&p.file, &p.shape) {
             (Some(file), None) => {
-                Look::Picture(load_picture(&format::beside(rig_path, file)).map_err(here)?)
+                let path = format::beside(rig_path, file);
+                let key = path.canonicalize().unwrap_or_else(|_| path.clone());
+                let levels = match pictures.get(&key) {
+                    Some(levels) => levels.clone(),
+                    None => {
+                        let levels = load_picture(&path).map_err(here)?;
+                        pictures.insert(key, levels.clone());
+                        levels
+                    }
+                };
+                Look::Picture(Picture { levels, dropped: 0 })
             }
             (None, Some(shape)) => Look::Shape(
                 shape_path(shape)
@@ -704,7 +726,7 @@ fn shape_path(shape: &Shape) -> Option<tiny_skia::Path> {
 }
 
 /// Loads a PNG, makes it grey (BT.709 weights) and builds its halves.
-fn load_picture(path: &Path) -> Result<Picture, String> {
+fn load_picture(path: &Path) -> Result<Vec<Arc<Pixmap>>, String> {
     let mut pix = Pixmap::load_png(path).map_err(|e| format!("{}: {e}", path.display()))?;
     for px in pix.pixels_mut() {
         // Premultiplied: the weighted sum of premultiplied values is the
@@ -721,7 +743,7 @@ fn load_picture(path: &Path) -> Result<Picture, String> {
         }
         levels.push(half(last));
     }
-    Ok(Picture { levels, dropped: 0 })
+    Ok(levels.into_iter().map(Arc::new).collect())
 }
 
 /// A picture at half the size: each pixel is the mean of a 2 × 2 block.
@@ -763,6 +785,45 @@ mod tests {
             .filter(|(_, s)| *s)
             .map(|(p, _)| p.name.as_str())
             .collect()
+    }
+
+    #[test]
+    fn members_with_the_same_picture_share_it() {
+        let dir = std::env::temp_dir().join(format!("bent-stage-share-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut pix = Pixmap::new(1024, 512).unwrap();
+        pix.fill(tiny_skia::Color::from_rgba8(90, 90, 90, 255));
+        pix.save_png(dir.join("leaf.png")).unwrap();
+        std::fs::write(
+            dir.join("leaf.rig.json"),
+            r#"{"format": "bentfables-rig 1", "name": "leaf",
+                "parts": [{"name": "leaf", "file": "leaf.png", "pin": [100, 50]}]}"#,
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("two.scene.json"),
+            r#"{"format": "bentfables-scene 1", "length": 1.0, "drawn_fps": 15, "seed": 1,
+                "paper": {"grey": 0.9, "grain": 0.0},
+                "cast": [{"name": "a", "rig": "leaf.rig.json", "at": [500, 500], "z": 0},
+                         {"name": "b", "rig": "leaf.rig.json", "at": [900, 500], "scale": 0.1, "z": 1}],
+                "keys": []}"#,
+        )
+        .unwrap();
+        let mut stage = Stage::load(&dir.join("two.scene.json")).unwrap();
+        let pic = |stage: &Stage, m: usize| match &stage.cast[m].parts[0].look {
+            Look::Picture(p) => p.levels.clone(),
+            Look::Shape(..) => panic!("a picture part"),
+        };
+        let (a, b) = (pic(&stage, 0), pic(&stage, 1));
+        assert_eq!(a.len(), b.len());
+        assert!(a.iter().zip(&b).all(|(x, y)| Arc::ptr_eq(x, y)));
+        // Each member still drops its own big levels: the small one more.
+        stage.keep_small_levels(320);
+        let (a2, b2) = (pic(&stage, 0), pic(&stage, 1));
+        assert!(b2.len() < a2.len(), "{} {}", a2.len(), b2.len());
+        assert!(Arc::ptr_eq(a2.last().unwrap(), b2.last().unwrap()));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
