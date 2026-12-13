@@ -273,3 +273,27 @@ fn key_pose_sets_several_parts_in_one_command() {
     assert_eq!(std::fs::read_to_string(&scene).unwrap(), before);
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+#[test]
+fn show_can_name_one_member_or_one_part() {
+    let (dir, scene, s) = two_sticks("show-only");
+    let all = show(&scene).unwrap();
+    assert!(all.contains("keys (4)"), "{all}");
+    assert!(all.contains("  stick-2: rig"), "{all}");
+
+    let one = show_only(&scene, Some("stick")).unwrap();
+    assert!(one.contains("keys of stick (3)"), "{one}");
+    assert!(one.contains("  stick: rig"), "{one}");
+    assert!(!one.contains("stick-2"), "{one}");
+
+    let arm = show_only(&scene, Some("stick/arm")).unwrap();
+    assert!(arm.contains("keys of stick/arm (1)"), "{arm}");
+    assert!(arm.contains("    arm\n      turn"), "{arm}");
+    assert!(!arm.contains("    body\n"), "{arm}");
+    assert!(!arm.contains("(whole member)"), "{arm}");
+
+    // The command takes the name as a third word.
+    assert!(run(&format!("show {s} stick-2/arm")).is_ok());
+    assert!(show_only(&scene, Some("nobody")).is_err());
+    std::fs::remove_dir_all(&dir).unwrap();
+}

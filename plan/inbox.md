@@ -29,6 +29,5 @@ Ideas for later, one line each.
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.
 - The app: draw the stage again at the zoom, so that a zoom past 2x is sharp. Now the zoom enlarges the picture of at most 960 pixels (B-024).
 - The app: Puppet mode picks only figures with more than one part, so a one-part prop (a leaf) cannot get a move key in the app yet. Let W (the whole puppet) pick a prop too (B-025).
-- `bent scene show`: an option to show only one member or one part, for a scene with many keys.
 - A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).

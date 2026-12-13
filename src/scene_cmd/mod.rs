@@ -16,7 +16,7 @@ mod show;
 #[cfg(test)]
 mod tests;
 
-pub use show::{check, show};
+pub use show::{check, show, show_only};
 
 use crate::format::{self, Pair, STAGE_W};
 use crate::puppet::SceneDoc;
@@ -26,7 +26,7 @@ use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
 
 pub const USAGE: &str = "\
-usage: bent scene show <scene>
+usage: bent scene show <scene> [<who>[/<part>]]
        bent scene check <scene>
        bent scene key add <scene> <who>[/<part>] <channel> <time> <value> [--ease E] [--take LABEL]
        bent scene key move <scene> <who>[/<part>] <channel> <time> <new time>
@@ -38,7 +38,7 @@ usage: bent scene show <scene>
        bent scene cast remove <scene> <name>
 
   <who>/<part>  a part of a cast member, as kurd-man/larm; <who> alone is
-                the whole member
+                the whole member (show: only the keys of that member or part)
   <channel>     turn (degrees), move (X,Y), scale (S or X,Y), show (true or false)
   <time>        seconds (1.933), or a drawing (d58)
   --ease E      step, linear or inout (default inout, as a pose key of the app)
@@ -55,6 +55,10 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
     match pos.as_slice() {
         ["show", scene] => {
             print!("{}", show(Path::new(scene))?);
+            Ok(())
+        }
+        ["show", scene, target] => {
+            print!("{}", show_only(Path::new(scene), Some(target))?);
             Ok(())
         }
         ["check", scene] => {
