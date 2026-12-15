@@ -1363,7 +1363,7 @@ fn cmd_sheet(figure_dir: &Path) -> Result<(), String> {
 
 /// A new cut must not lose the limits that Claude or Mikey set (B-014).
 /// The `limit` of each part in the old rig goes into the part of the same
-/// name in the new rig.
+/// name in the new rig, with its `limit_unlocked` (B-017) when that is true.
 fn keep_limits(old_path: &Path, rig: &mut Value) {
     let Ok(text) = std::fs::read_to_string(old_path) else {
         return;
@@ -1378,12 +1378,14 @@ fn keep_limits(old_path: &Path, rig: &mut Value) {
         return;
     };
     for part in parts {
-        let found = old_parts
-            .iter()
-            .find(|o| o["name"] == part["name"])
-            .and_then(|o| o.get("limit"));
-        if let (Some(limit), Some(obj)) = (found, part.as_object_mut()) {
+        let Some(o) = old_parts.iter().find(|o| o["name"] == part["name"]) else {
+            continue;
+        };
+        if let (Some(limit), Some(obj)) = (o.get("limit"), part.as_object_mut()) {
             obj.insert("limit".into(), limit.clone());
+            if o["limit_unlocked"] == json!(true) {
+                obj.insert("limit_unlocked".into(), json!(true));
+            }
         }
     }
 }
@@ -1407,6 +1409,28 @@ mod tests {
             rig,
             json!({"parts": [{"name": "body", "z": 0}, {"name": "tail", "z": 1, "limit": [-30, 30]}]})
         );
+    }
+
+    #[test]
+    fn a_new_cut_keeps_an_unlocked_limit_unlocked() {
+        let old = std::env::temp_dir().join(format!("bent-cut-unlock-{}.json", std::process::id()));
+        std::fs::write(
+            &old,
+            r#"{"parts": [{"name": "tail", "limit": [-30, 30], "limit_unlocked": true},
+                          {"name": "head", "limit": [-10, 10]}]}"#,
+        )
+        .unwrap();
+        let mut rig = json!({"parts": [{"name": "head", "z": 1}, {"name": "tail", "z": 0}]});
+        keep_limits(&old, &mut rig);
+        std::fs::remove_file(&old).unwrap();
+        assert_eq!(
+            rig,
+            json!({"parts": [{"name": "head", "z": 1, "limit": [-10, 10]},
+                             {"name": "tail", "z": 0, "limit": [-30, 30], "limit_unlocked": true}]})
+        );
+        // The field comes after `limit`, as the app writes it.
+        let keys: Vec<&String> = rig["parts"][1].as_object().unwrap().keys().collect();
+        assert_eq!(keys, ["name", "z", "limit", "limit_unlocked"]);
     }
 
     #[test]
