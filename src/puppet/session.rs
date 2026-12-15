@@ -31,6 +31,7 @@ impl Session {
             ji,
             saved,
             limits,
+            parked_limits: Vec::new(),
             edges: None,
             edge_drag: None,
             was_down: false,

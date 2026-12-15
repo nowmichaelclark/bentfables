@@ -204,6 +204,9 @@ pub struct Session {
     saved: Vec<RigLimit>,
     /// The limit of each joint in the window, at first as the rig saves it.
     limits: Vec<Option<Limit>>,
+    /// Unsaved limit changes of joints that left the cast (Delete): the
+    /// rig file, the joint and the limit. Z brings the puppet back with them.
+    parked_limits: Vec<(PathBuf, String, Option<Limit>)>,
     /// Where the limit lines are on the picture, from the last drawing.
     edges: Option<Edges>,
     /// A drag of a limit edge: the edge, and the limit when it started.

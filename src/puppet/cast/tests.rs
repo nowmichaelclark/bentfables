@@ -195,3 +195,37 @@ fn delete_removes_the_picked_puppet_with_its_keys_and_z_puts_it_back() {
     assert_eq!(saved["cast"], json!([]));
     assert_eq!(saved["keys"], json!([]));
 }
+
+#[test]
+fn z_brings_back_a_removed_puppet_with_its_unsaved_limit() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-limit-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    s.set_place(true);
+    step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
+    assert_eq!(s.picked.as_deref(), Some("man"));
+    let ji = s.joints.iter().position(|j| j.who == "man").unwrap();
+    let name = s.joints[ji].name.clone();
+    let changed = Limit {
+        lo: -12.0,
+        hi: 34.0,
+        locked: false,
+    };
+    assert_ne!(s.limits[ji], Some(changed));
+    s.set_limit(ji, changed);
+    step(&mut s, &[Act::Remove], false, 0.0, 0.0);
+    assert!(s.joints.iter().all(|j| j.who != "man"));
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    std::fs::remove_file(&path).unwrap();
+    let back = s
+        .joints
+        .iter()
+        .position(|j| j.who == "man" && j.name == name)
+        .unwrap();
+    assert_eq!(s.limits[back], Some(changed));
+    assert!(s.parked_limits.is_empty());
+}
