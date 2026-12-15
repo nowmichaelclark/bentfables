@@ -9,19 +9,19 @@ so every sound is made by Mikey's own code.
 Later, [Broken Friends](https://github.com/nowmichaelclark/brokenfriends) uses
 the same files for its cutscenes.
 
-## How a video is made (planned)
+## How a video is made
 
 1. **Cut.** The pictures are real photos and engravings from Pexels,
    Unsplash, Wikimedia Commons and Openverse. No AI-generated pictures.
-   A Python tool removes the background of each picture with
-   BiRefNet and saves the parts as PNG files. It runs once for each picture,
-   on the laptop's processor.
-2. **Write.** Claude writes a short scene file: which parts move, on which
-   beats, what swaps in, and the mood of the music.
-3. **Render.** A Rust tool draws the frames (usually 15 drawings a second),
-   adds paper grain and writes a 4:3 4K MP4 at 30 fps with ffmpeg. Later, it also makes the
-   music with the Ballad Falls core. Until then, Mikey adds music when he
-   uploads a video.
+   `bent cut` (Rust) removes the background of each picture with
+   BiRefNet-lite and saves the parts as PNG files. It runs once for each
+   picture, on the laptop's processor.
+2. **Write.** Mikey poses the puppets in the app. Claude edits the scene
+   file with `bent scene`. The scene says which parts move and when.
+3. **Render.** `bent` draws the frames, adds paper grain and writes a 4:3
+   4K MP4 at 30 fps with ffmpeg. The default is 15 drawings a second. The
+   skunk video uses 30. Later, it also makes the music with the Ballad
+   Falls core. Until then, Mikey adds music when he uploads a video.
 4. **Check.** Claude looks at a strip of still frames. Mikey watches the MP4
    and says how it feels.
 
