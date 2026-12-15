@@ -289,7 +289,10 @@ scale=2 threads=0 vcodec=libx264
 What the renderer makes from them:
 
 - **Size and rate.** 2880 × 2160 (4:3 with square pixels, 2160 lines),
-  30 fps, progressive. YouTube shows 2160 lines as 4K [unverified].
+  30 fps, progressive. YouTube shows 2160 lines as 4K [unverified for 4:3:
+  YouTube's "Recommended upload encoding settings" (support.google.com/youtube/answer/1722171,
+  read 2026-12-13) lists "2160p (4K)", but it names only 16:9, vertical and
+  square. Next step: check the quality menu after the first 4:3 upload].
 - **Master.** Until B-002 adds music, Mikey adds music in his editor and
   exports again (D7). So the final file is a master: H.264 (libx264),
   `yuv420p`, BT.709 tags, TV range, `preset slow`, GOP 15, 2 B-frames,
@@ -315,7 +318,9 @@ What the renderer makes from them:
   scene gave the same MP4 bytes, for the draft and for the master.
 - **Pictures for 4K.** A part on the screen needs about as many pixels as
   it fills in the frame. Pick photos where the main subject is at least
-  about 2000 px across. BiRefNet-lite works at about 1024 px [unverified]:
+  about 2000 px across. BiRefNet-lite works at about 1024 px [checked: the
+  model card's own example resizes to 1024 × 1024, huggingface.co/ZhengPeng7/BiRefNet_lite,
+  BiRefNet_lite (MIT), 2026-12-13]:
   scale its mask to the full photo, then cut a crisp paper edge.
 
 ## The style in numbers (first guesses)
