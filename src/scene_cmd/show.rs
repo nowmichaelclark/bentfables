@@ -29,6 +29,19 @@ fn drawing(t: f64, fps: f64) -> String {
 /// A plain text view of the scene: the cast in draw order with the parts
 /// of each rig, then the keys by member, part and channel, in time order.
 pub fn show(path: &Path) -> Result<String, String> {
+    show_only(path, None)
+}
+
+/// `show`, but only for one member (`kurd-man`) or one part
+/// (`kurd-man/larm`) when `only` names one.
+pub fn show_only(path: &Path, only: Option<&str>) -> Result<String, String> {
+    let (only_who, only_part) = match only {
+        Some(t) => {
+            let (w, p) = split_target(t);
+            (Some(w), p)
+        }
+        None => (None, None),
+    };
     let e = Edit::load(path)?;
     let fps = e.drawn_fps();
     let length = e.length();
@@ -44,11 +57,24 @@ pub fn show(path: &Path) -> Result<String, String> {
         (length * fps).round() as i64 - 1,
         e.root["seed"].as_u64().unwrap_or(0)
     );
-    let cast = e.root["cast"].as_array().cloned().unwrap_or_default();
-    let keys = e.root["keys"].as_array().cloned().unwrap_or_default();
+    let mut cast = e.root["cast"].as_array().cloned().unwrap_or_default();
+    let mut keys = e.root["keys"].as_array().cloned().unwrap_or_default();
+    if let Some(w) = only_who {
+        let named = |v: &Value, f: &str| v[f].as_str() == Some(w);
+        if !cast.iter().any(|m| named(m, "name")) && !keys.iter().any(|k| named(k, "who")) {
+            return Err(format!("no cast member or key named {w:?}"));
+        }
+        cast.retain(|m| named(m, "name"));
+        keys.retain(|k| {
+            named(k, "who") && (only_part.is_none() || k["part"].as_str() == only_part)
+        });
+    }
     let mut order: Vec<usize> = (0..cast.len()).collect();
     order.sort_by_key(|&i| cast[i]["z"].as_i64().unwrap_or(0));
-    out += "\ncast, from the back to the front:\n";
+    out += match only_who {
+        Some(_) => "\ncast, only this member:\n",
+        None => "\ncast, from the back to the front:\n",
+    };
     let mut rigs: HashMap<String, Option<format::Rig>> = HashMap::new();
     for &i in &order {
         let m = &cast[i];
@@ -88,7 +114,10 @@ pub fn show(path: &Path) -> Result<String, String> {
         rigs.insert(name, rig.and_then(Result::ok));
     }
 
-    out += &format!("\nkeys ({}), by member, part and channel:\n", keys.len());
+    match only {
+        Some(t) => out += &format!("\nkeys of {t} ({}), by part and channel:\n", keys.len()),
+        None => out += &format!("\nkeys ({}), by member, part and channel:\n", keys.len()),
+    }
     if keys.is_empty() {
         out += "  none\n";
     }

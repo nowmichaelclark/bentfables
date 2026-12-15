@@ -14,7 +14,6 @@ Ideas for later, one line each.
 - A lying skunk: cut a resting photo if one with a safe licence appears, or redraw the Prang skunk's legs folded by hand from its own pixels (no AI), so that the paws can move.
 - A sourwood leaf for the Georgia lookbook: the Commons photos found in B-009 are CC BY-SA (ask Mikey), and Pexels had none.
 - Make 30 drawn fps the default of `drawn_fps` in `plan/format.md` and `src/` if Mikey wants it for every video (D11 names only the skunk video).
-- `bent cut`: write grey 0 under alpha 0, so that no hidden photo shows in a viewer that ignores alpha. B-010 cleared it by hand in the tulip leaf `t1.png` (the word "Tulpenbaum").
 - Let `bent cut` find onnxruntime without the Python venv (the `ort` crate's own download, or a system package), so the venv can go one day.
 - `bent puppet`: a key to remove the limit of a joint, and Z for limit changes (B-014 has neither).
 - The app: a file dialog to open a scene outside `scenes/` (B-016 lists only `scenes/*.scene.json`).
@@ -28,6 +27,5 @@ Ideas for later, one line each.
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.
 - The app: draw the stage again at the zoom, so that a zoom past 2x is sharp. Now the zoom enlarges the picture of at most 960 pixels (B-024).
 - The app: Puppet mode picks only figures with more than one part, so a one-part prop (a leaf) cannot get a move key in the app yet. Let W (the whole puppet) pick a prop too (B-025).
-- `bent scene show`: an option to show only one member or one part, for a scene with many keys.
 - A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).

@@ -1028,11 +1028,7 @@ fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
             g = pil::composite(&g, &white, &a);
             a = outer;
         }
-        let mut out = Img::new(a.w, a.h, 2);
-        for (k, px) in out.data.chunks_exact_mut(2).enumerate() {
-            px[0] = g.data[k];
-            px[1] = a.data[k];
-        }
+        let out = pack_la(&g, &a);
         let fname = format!("parts/{name}.png");
         write_png(&figure_dir.join(&fname), &out)?;
 
@@ -1173,6 +1169,18 @@ fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
 }
 
 // ---------------------------------------------------------------- sheet
+
+/// Packs grey and alpha into one "LA" picture. Under alpha 0 the grey is 0,
+/// so that no hidden photo shows in a viewer that ignores alpha.
+fn pack_la(grey: &Img, alpha: &Img) -> Img {
+    let mut out = Img::new(alpha.w, alpha.h, 2);
+    for (k, px) in out.data.chunks_exact_mut(2).enumerate() {
+        let a = alpha.data[k];
+        px[0] = if a == 0 { 0 } else { grey.data[k] };
+        px[1] = a;
+    }
+    out
+}
 
 /// Resizes a grey picture with alpha as Pillow does for "LA": with the
 /// alpha multiplied in.
@@ -1408,6 +1416,17 @@ mod tests {
         let mut v = vec![7.0f32, 0.5, 9.5, 1.25, 3.0];
         assert_eq!(percentile(&mut v, 1.0), 0.53);
         assert_eq!(percentile(&mut v, 99.0), 9.4);
+    }
+
+    #[test]
+    fn no_grey_hides_under_alpha_0() {
+        let mut grey = Img::new(3, 1, 1);
+        grey.data = vec![200, 120, 90];
+        let mut alpha = Img::new(3, 1, 1);
+        alpha.data = vec![0, 1, 255];
+        let out = pack_la(&grey, &alpha);
+        assert_eq!(out.ch, 2);
+        assert_eq!(out.data, vec![0, 0, 120, 1, 90, 255]);
     }
 
     #[test]
