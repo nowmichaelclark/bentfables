@@ -21,7 +21,6 @@ Ideas for later, one line each.
 - The app: put a new background into the open scene from the Background panel (B-018 only makes `assets/bg-<name>/`; B-019 adds cast members).
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
 - The app: a tool to turn a whole cast member (its `turn`). Only `bent scene cast turn` sets it now (2026-12-12).
-- The app: keep an unsaved limit change of a puppet that Delete removes in Cast mode, for Z. Now it goes with the puppet (2026-12-12).
 - The app: a click on an empty part of the stage picks the background in Cast mode, so a drag can move it. Maybe lock the background member.
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.
 - The app: draw the stage again at the zoom, so that a zoom past 2x is sharp. Now the zoom enlarges the picture of at most 960 pixels (B-024).

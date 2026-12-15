@@ -377,7 +377,8 @@ impl Session {
     /// Makes the stage match the cast of the scene: keeps the members that
     /// stay (their pictures stay loaded), loads new ones, drops the others,
     /// and sorts them in draw order. Then the joints, the limits and the
-    /// still layers again. A limit change that is not saved stays.
+    /// still layers again. A limit change that is not saved stays, also
+    /// when its puppet leaves the cast and Z brings it back.
     fn sync_cast(&mut self) -> Result<(), String> {
         let members = self.doc.cast()?;
         for (i, m) in members.iter().enumerate() {
@@ -419,12 +420,12 @@ impl Session {
         self.pose_drag = None;
         self.stage.set_keys(&self.doc.keys()?)?;
 
-        let kept: Vec<(PathBuf, String, Option<Limit>)> = self
+        let kept: Vec<(PathBuf, String, Option<Limit>, Option<Limit>)> = self
             .joints
             .iter()
             .zip(&self.saved)
             .zip(&self.limits)
-            .map(|((j, (p, _)), l)| (p.clone(), j.name.clone(), *l))
+            .map(|((j, (p, saved)), l)| (p.clone(), j.name.clone(), *l, *saved))
             .collect();
         let was = self
             .joints
@@ -432,14 +433,46 @@ impl Session {
             .map(|j| (j.who.clone(), j.name.clone()));
         self.joints = movable(&self.stage);
         self.saved = rig_limits(&self.scene, &members, &self.stage, &self.joints)?;
+        // Park the unsaved changes of joints that are gone.
+        for (p, name, l, saved) in &kept {
+            let stays = self
+                .joints
+                .iter()
+                .zip(&self.saved)
+                .any(|(j, (sp, _))| sp == p && j.name == *name);
+            if !stays && l != saved {
+                self.parked_limits
+                    .retain(|(pp, pn, _)| !(pp == p && pn == name));
+                self.parked_limits.push((p.clone(), name.clone(), *l));
+            }
+        }
+        let parked = std::mem::take(&mut self.parked_limits);
         self.limits = self
             .joints
             .iter()
             .zip(&self.saved)
             .map(|(j, (p, l))| {
                 kept.iter()
-                    .find(|(kp, kn, _)| kp == p && *kn == j.name)
-                    .map_or(*l, |k| k.2)
+                    .find(|(kp, kn, _, _)| kp == p && *kn == j.name)
+                    .map(|k| k.2)
+                    .or_else(|| {
+                        parked
+                            .iter()
+                            .find(|(pp, pn, _)| pp == p && *pn == j.name)
+                            .map(|k| k.2)
+                    })
+                    .unwrap_or(*l)
+            })
+            .collect();
+        // A parked change stays parked until its joint is back.
+        self.parked_limits = parked
+            .into_iter()
+            .filter(|(p, name, _)| {
+                !self
+                    .joints
+                    .iter()
+                    .zip(&self.saved)
+                    .any(|(j, (sp, _))| sp == p && j.name == *name)
             })
             .collect();
         self.ji = was
