@@ -53,6 +53,9 @@ same files as the Python tool `tools/cut.py`. Mikey agreed to delete
   `parts` step gave the same rig files (byte for byte) and the same part
   pixels as `cut.py` for the skunk and the maple, birch, scarlet oak,
   sweetgum and tulip poplar leaves.
+- **Props.** `bent cut props <figure> --part leaf` writes one prop rig
+  for each picture part, in `<figure>/props/`. It makes the same files as
+  the B-006 script for all five leaf figures (checked 2026-12-15).
 - **Grey 0 under alpha 0** (2026-12-13). `parts` writes grey 0 where
   the alpha is 0, so no hidden photo shows in a viewer that ignores alpha.
   So a new part file differs from `cut.py`'s there, and only there.
