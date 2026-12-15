@@ -89,7 +89,7 @@ limit has `"limit_unlocked": true`. A locked limit has no such field.
 
 `bent cut limits` (B-021) sets the first limit of each joint that has
 none (see "A figure from a photo"). `bent cut parts` keeps the `limit` of each part when it writes the rig
-again. It does not keep `limit_unlocked` yet (`plan/inbox.md`). `plan/limits-log.md` has Claude's first limits and Mikey's changes.
+again, with `limit_unlocked` when it is true. `plan/limits-log.md` has Claude's first limits and Mikey's changes.
 
 ## The scene file (`<scene>.scene.json`)
 
