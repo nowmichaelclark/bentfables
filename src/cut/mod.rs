@@ -45,6 +45,7 @@ pub(crate) mod fringe;
 pub(crate) mod limits;
 pub(crate) mod patch;
 pub(crate) mod pil;
+mod props;
 
 use pil::{Filter, Img, Window};
 use serde_json::{Value, json};
@@ -59,6 +60,7 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
        bent cut parts <figure>
        bent cut limits <figure>
        bent cut sheet <figure>
+       bent cut props <figure> [--part NAME]
        bent cut bigger <figure> --picture FILE
        bent cut fit <figure> <scene> --was WxH
 
@@ -71,6 +73,8 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
   limits  Claude's first limits (D16): a limit for each joint that has
           none, from its name, in the rig and in plan/limits-log.md
   sheet   write sheet.png to check the cut
+  props   write props/<part>.rig.json: one prop rig (one part) for each
+          picture part. --part NAME names that one part (the leaves use leaf)
   bigger  move the figure to a bigger copy of its picture (B-029): scale
           mask.png, brush.json and the outlines, pins and trims of cut.json,
           then cut the parts again. The limits stay. Each scene in scenes/
@@ -132,9 +136,10 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
     let mut it = args.into_iter();
     let cmd = it
         .next()
-        .ok_or("give new, mask, preview, parts, limits, sheet, bigger or fit")?;
+        .ok_or("give new, mask, preview, parts, limits, sheet, props, bigger or fit")?;
     let (mut figure, mut grid, mut size) = (None, 250usize, 512usize);
     let (mut picture, mut was, mut scene) = (None, None, None);
+    let mut part_name: Option<String> = None;
     let mut source = crate::backdrop::Source::default();
     while let Some(a) = it.next() {
         if source.take(&a, &mut it)? {
@@ -158,6 +163,7 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
                     .ok_or("--size needs 512 or 1024")?
             }
             "--was" => was = Some(it.next().ok_or("--was needs W x H")?),
+            "--part" => part_name = Some(it.next().ok_or("--part needs a name")?),
             "-h" | "--help" => return Err(String::new()),
             s if s.starts_with('-') => return Err(format!("unknown option {s}")),
             s if cmd == "fit" && figure.is_some() => {
@@ -180,6 +186,7 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         "parts" => cmd_parts(&figure),
         "limits" => limits::cmd_limits(&figure),
         "sheet" => cmd_sheet(&figure),
+        "props" => props::cmd_props(&figure, part_name.as_deref()),
         "bigger" => bigger::cmd_bigger(&figure, &picture.ok_or("give --picture FILE")?, grid),
         "fit" => bigger::cmd_fit(
             &figure,

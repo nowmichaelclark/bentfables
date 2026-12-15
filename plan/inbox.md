@@ -10,7 +10,6 @@ Ideas for later, one line each.
 - A thin dark paper edge or a soft drop shadow under each cutout, if the parts look flat on the paper.
 - A scene option for grain that "boils" (changes with each drawing), like old film.
 - Compare the BiRefNet-lite masks at 512 px and 1024 px (`bent cut mask --size`) for look, peak RAM and workflow, on two or three pictures (Mikey's idea, 2026-12-07).
-- A `props` step in `bent cut` that writes one rig for each part (B-006 wrote the leaf prop rigs with a short inline script).
 - A lying skunk: cut a resting photo if one with a safe licence appears, or redraw the Prang skunk's legs folded by hand from its own pixels (no AI), so that the paws can move.
 - A sourwood leaf for the Georgia lookbook: the Commons photos found in B-009 are CC BY-SA (ask Mikey), and Pexels had none.
 - Make 30 drawn fps the default of `drawn_fps` in `plan/format.md` and `src/` if Mikey wants it for every video (D11 names only the skunk video).
