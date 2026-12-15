@@ -6,7 +6,7 @@ hand-written JSON (D24). The file formats are in `format.md`.
 ## `bent scene`: read and edit a scene (B-038)
 
 ```
-bent scene show <scene>
+bent scene show <scene> [<who>[/<part>]]
 bent scene check <scene>
 bent scene key add <scene> <who>[/<part>] <channel> <time> <value> [--ease E] [--take LABEL]
 bent scene key move <scene> <who>[/<part>] <channel> <time> <new time>
@@ -43,6 +43,8 @@ The words:
   order), then channel (`turn`, `scale`, `move`, `show`), in time order.
   Each line has the time, the drawing, the value, the ease and the label.
   `d~58` means that the time is between two drawings.
+- `show <scene> kurd-man` shows only that member and its keys.
+  `show <scene> kurd-man/larm` shows only the keys of that part.
 
 `check` lists each problem and exits with 1, or prints `check: no
 problems`:

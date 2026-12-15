@@ -53,6 +53,9 @@ same files as the Python tool `tools/cut.py`. Mikey agreed to delete
   `parts` step gave the same rig files (byte for byte) and the same part
   pixels as `cut.py` for the skunk and the maple, birch, scarlet oak,
   sweetgum and tulip poplar leaves.
+- **Grey 0 under alpha 0** (2026-12-13). `parts` writes grey 0 where
+  the alpha is 0, so no hidden photo shows in a viewer that ignores alpha.
+  So a new part file differs from `cut.py`'s there, and only there.
 - **JPEG.** Pillow decodes JPEG with libjpeg-turbo. `zune-jpeg` (pure
   Rust) differed by up to 3 grey levels on 22% of the maple's pixels. The
   `mozjpeg` crate builds the libjpeg-turbo decoder from C (no SIMD, no
