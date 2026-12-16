@@ -285,6 +285,8 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         K::S => Act::Save,
         K::Tab if shift => Act::LastJoint,
         K::Tab => Act::NextJoint,
+        K::P if shift => Act::LastProp,
+        K::P => Act::NextProp,
         K::H => Act::Light,
         K::OpenBracket => Act::LastKey,
         K::CloseBracket => Act::NextKey,
@@ -310,6 +312,8 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         act,
         Act::NextJoint
             | Act::LastJoint
+            | Act::NextProp
+            | Act::LastProp
             | Act::Front
             | Act::Behind
             | Act::Bigger

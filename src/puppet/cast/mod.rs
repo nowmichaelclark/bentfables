@@ -4,7 +4,8 @@
 //! so the render and the game need nothing new.
 
 use super::{
-    Act, Input, Limit, STAGE_W, Session, Step, highlight, layers, mark, movable, rig_limits, round3,
+    Act, Input, Limit, STAGE_W, Session, Step, cycle, highlight, is_prop, layers, mark, movable,
+    rig_limits, round3,
 };
 use crate::format::{self, Pair};
 use crate::stage::{Stage, StageMember};
@@ -14,7 +15,8 @@ use std::path::{Component, Path, PathBuf};
 pub const CAST_HELP: &str = "\
 Cast mode: add, move and scale the puppets, and put them in front or behind.
 Cast > Add a puppet  puts a rig in the scene, on top of the others.
-Click a puppet to pick it. Drag it to move it.  Tab, Shift+Tab  the next or the last puppet
+Click a puppet or a prop to pick it. Drag it to move it.  Tab, Shift+Tab  the next or the last puppet
+P, Shift+P  the next or the last prop (a one-part figure, such as a leaf)
 + or the mouse wheel up  a bit bigger    - or the wheel down  a bit smaller
 Page Up  one step to the front           Page Down  one step to the back
 Delete  remove the picked puppet and all of its keys
@@ -551,17 +553,41 @@ impl Session {
             self.quit_warned = true;
             self.note = "not saved: S saves, Esc again quits".into();
         }
-        let n = self.stage.cast.len();
-        let next = input.has(Act::NextJoint);
-        if n > 0 && self.place_drag.is_none() && (next || input.has(Act::LastJoint)) {
-            let i = match (self.picked_index(), next) {
-                (Some(i), true) => (i + 1) % n,
-                (Some(i), false) => (i + n - 1) % n,
-                (None, _) => n - 1,
+        // Tab picks among the puppets, P among the props (D26). A scene
+        // with no puppet lets Tab pick the props too.
+        let tab = input.has(Act::NextJoint) || input.has(Act::LastJoint);
+        let p = input.has(Act::NextProp) || input.has(Act::LastProp);
+        if self.place_drag.is_none() && (tab || p) {
+            let n = self.stage.cast.len();
+            let of = |prop: bool| -> Vec<usize> {
+                (0..n)
+                    .filter(|&i| {
+                        let m = &self.stage.cast[i];
+                        if prop { is_prop(m) } else { m.parts.len() >= 2 }
+                    })
+                    .collect()
             };
-            self.picked = Some(self.stage.cast[i].name.clone());
-            self.scaling = None;
-            self.keys_version += 1;
+            let pick = match (tab, of(false)) {
+                (true, v) if v.is_empty() => (0..n).collect(),
+                (true, v) => v,
+                (false, _) => of(true),
+            };
+            let forward = input.has(Act::NextJoint) || input.has(Act::NextProp);
+            // Without a pick, Tab and P start at the top of the stack.
+            let now = self.picked_index();
+            let i = match now {
+                Some(_) => cycle(&pick, now, forward),
+                None => pick.last().copied(),
+            };
+            match i {
+                Some(i) => {
+                    self.picked = Some(self.stage.cast[i].name.clone());
+                    self.scaling = None;
+                    self.keys_version += 1;
+                }
+                None if p => self.note = "this scene has no props".into(),
+                None => {}
+            }
         }
 
         // A press picks the top member under the mouse; a drag moves it.

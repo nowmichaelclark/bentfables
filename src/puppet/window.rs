@@ -16,6 +16,8 @@ pub(super) fn keys_of_window(window: &Window) -> Input {
         (again(K::Right), Act::On),
         (once(K::Tab) && !shift, Act::NextJoint),
         (once(K::Tab) && shift, Act::LastJoint),
+        (once(K::P) && !shift, Act::NextProp),
+        (once(K::P) && shift, Act::LastProp),
         (once(K::H), Act::Light),
         (again(K::LeftBracket), Act::LastKey),
         (again(K::RightBracket), Act::NextKey),

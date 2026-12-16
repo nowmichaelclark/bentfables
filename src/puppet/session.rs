@@ -105,10 +105,14 @@ impl Session {
     pub fn members(&self) -> Vec<String> {
         self.stage.cast.iter().map(|m| m.name.clone()).collect()
     }
-    /// Each part that can be picked, as (member, part), in pick order.
+    /// Each part of a puppet that can be picked, as (member, part), in
+    /// pick order. The props are left out (D26), so that a scene with
+    /// hundreds of leaves keeps a short timeline: a prop shows there once
+    /// it has a key.
     pub fn parts(&self) -> Vec<(String, String)> {
         self.joints
             .iter()
+            .filter(|j| !j.prop)
             .map(|j| (j.who.clone(), j.name.clone()))
             .collect()
     }

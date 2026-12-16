@@ -319,6 +319,8 @@ impl App {
                 for (label, key, act) in [
                     ("Next puppet", "Tab", Act::NextJoint),
                     ("Last puppet", "Shift+Tab", Act::LastJoint),
+                    ("Next prop", "P", Act::NextProp),
+                    ("Last prop", "Shift+P", Act::LastProp),
                     ("One step to the front", "Page Up", Act::Front),
                     ("One step to the back", "Page Down", Act::Behind),
                     ("A bit bigger", "+", Act::Bigger),
@@ -404,8 +406,10 @@ impl App {
             });
             ui.menu_button("Puppet", |ui| {
                 for (label, key, act) in [
-                    ("Next joint", "Tab", Act::NextJoint),
-                    ("Last joint", "Shift+Tab", Act::LastJoint),
+                    ("Next joint of a puppet", "Tab", Act::NextJoint),
+                    ("Last joint of a puppet", "Shift+Tab", Act::LastJoint),
+                    ("Next prop", "P", Act::NextProp),
+                    ("Last prop", "Shift+P", Act::LastProp),
                     ("Light on the joint, on or off", "H", Act::Light),
                     ("Set a key of the pose (paused)", "K", Act::SetKey),
                     ("Delete the key here (paused)", "X", Act::DeleteKey),
