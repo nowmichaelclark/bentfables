@@ -307,7 +307,7 @@ What the renderer makes from them:
 - **Colour.** Convert RGB to YUV with the BT.709 matrix, and tag it. For
   grey pixels the matrix makes no difference, but colour splashes later
   need it. ffmpeg uses BT.601 for RGB input unless told [checked:
-ffmpeg 6.1.1, 2026-12-16: red gave Y 81, or Y 62 with bt709].
+  ffmpeg 6.1.1, 2026-12-16: red gave Y 81, or Y 62 with bt709].
 - **RAM.** Measured on the 5 second test scene (B-001, ffmpeg 9.0.2):
   with all threads, x264 at 4K with `preset slow` peaked at 1.79 GB. With
   `-threads 4` it peaks at 1.38 GB and takes the same time (28 s). So
