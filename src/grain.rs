@@ -64,3 +64,60 @@ impl Grain {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Same input, same video (CLAUDE.md): the same seed makes the same
+    /// grain, and another seed makes another grain.
+    #[test]
+    fn the_seed_sets_the_grain() {
+        let a = Grain::new(7, 0.05, 96, 72);
+        assert_eq!(a.factor, Grain::new(7, 0.05, 96, 72).factor);
+        assert_ne!(a.factor, Grain::new(8, 0.05, 96, 72).factor);
+    }
+
+    /// Each factor stays within the strength of 1, and the grain is not
+    /// flat.
+    #[test]
+    fn the_strength_bounds_the_grain() {
+        let g = Grain::new(3, 0.05, 96, 72);
+        assert_eq!(g.factor.len(), 96 * 72);
+        assert!(g.factor.iter().all(|f| (0.95..=1.05).contains(f)));
+        let lo = g.factor.iter().cloned().fold(f32::INFINITY, f32::min);
+        let hi = g.factor.iter().cloned().fold(0.0, f32::max);
+        assert!(hi - lo > 0.01, "the grain is flat: {lo} to {hi}");
+        assert!(Grain::new(3, 0.0, 96, 72).factor.iter().all(|f| *f == 1.0));
+    }
+
+    /// The grain is set in stage pixels: a draft pixel has the grain of
+    /// the master pixel at the same point of the stage. The draft is one
+    /// third of the master's width, so draft x is master 3x + 1.
+    #[test]
+    fn a_draft_has_the_grain_of_the_master() {
+        let (w, h) = (STAGE_W as u32 / 3, 24);
+        let draft = Grain::new(5, 0.05, w, h);
+        let master = Grain::new(5, 0.05, w * 3, h * 3);
+        for y in [0, 7, 23] {
+            for x in [0, 1, 400, w - 1] {
+                let d = draft.factor[(y * w + x) as usize];
+                let m = master.factor[((3 * y + 1) * w * 3 + 3 * x + 1) as usize];
+                assert_eq!(d, m, "draft ({x}, {y})");
+            }
+        }
+    }
+
+    /// `apply` multiplies the colour, keeps the alpha and clamps at 255.
+    #[test]
+    fn apply_multiplies_and_clamps() {
+        let g = Grain {
+            factor: vec![1.5, 0.5],
+        };
+        let mut pix = Pixmap::new(2, 1).unwrap();
+        pix.data_mut()
+            .copy_from_slice(&[200, 100, 10, 255, 200, 100, 11, 255]);
+        g.apply(&mut pix);
+        assert_eq!(pix.data(), &[255, 150, 15, 255, 100, 50, 6, 255]);
+    }
+}
