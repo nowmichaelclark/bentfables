@@ -30,6 +30,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D24 | Tonight's run: split `src/puppet.rs` first, then all the timeline rows and all of Claude's new tools (`bent scene`, live reload, a test that drives the app window). | Mikey, 2026-12-10 |
 | D25 | Prose uses American English, as in Ballad Falls, Broken Friends and the hub ("Add it to all three"). Identifiers and data fields keep their spelling. | Mikey, 2026-12-11 |
 | D26 | One-part figures (props, such as the leaves) can be picked and posed in the app, apart from the puppets: "a way to differentiate between prop and puppet to where we don't have to press tab hundreds of times when we only want to play with the puppets". The keys are Claude's pick: Tab and Shift+Tab step through the parts of the puppets only, P and Shift+P step through the props, in Puppet mode and in Cast mode. A click in Cast mode still picks either. A prop shows in the timeline only once it has a key. | Mikey, 2026-12-16 (the keys: Claude) |
+| D27 | A drag in Cast mode while the scene plays records move keys of the whole puppet (a take, as in Puppet mode), "but only if autokeying is turned on". With auto-key off, or while paused, the drag places the puppet for the whole scene, as before. | Mikey, 2026-12-16 |
 
 ## Decided against
 

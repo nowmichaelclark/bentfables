@@ -1,7 +1,7 @@
 # The queue
 
-Updated: 2026-12-13 (Mikey's two kurd-man scenes are fitted to the
-bigger picture). Write this file again each time. One line for each
+Updated: 2026-12-16 (Mikey approved the skunk video, B-007 done; B-002
+is free; D26 props, D27 Cast-mode takes). Write this file again each time. One line for each
 row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -12,7 +12,7 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **Next: Mikey tries the app (B-028).** The D24 run is done (B-029 to B-039): the timeline, auto-key, keys while playing, posing in the joint view, Claude's copy and the bigger kurd-man. His scenes `12-10-26-test` and `skunk-30` are fitted to the bigger kurd-man (B-029). B-002 waits on B-007.
+- **Next: Mikey tries the app (B-028).** The D24 run is done (B-029 to B-039): the timeline, auto-key, keys while playing, posing in the joint view, Claude's copy and the bigger kurd-man. His scenes `12-10-26-test` and `skunk-30` are fitted to the bigger kurd-man (B-029). B-007 is done: Mikey saw the draft demos of `skunk-30` and `12-10-26-test` on 2026-12-16 ("Everything you showed me in the demos looks fine"): the skunk's motion, the hair edge, the kurd-man on the skunk and by the waterfall. So B-002 is free.
 
 ## Waits on Mikey
 
@@ -21,7 +21,6 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 | # | Row | Status |
 |---|---|---|
 | B-028 | Try the app: Scene > New, add the kurd-man, puppet him, save (B-024 to B-027) | **ready** |
-| B-007 | Watch the skunk in the Georgia woods (v4, 30 fps, no white hair edge, B-015) and say how it feels | **ready** |
 
 ## Build
 
@@ -31,4 +30,4 @@ is done: see `claude-tools.md`, with Claude's copy (B-039).
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | waiting on B-007 |
+| B-002 | The music from the Ballad Falls core (later, D7) | Opus 5.5, medium | ready (B-007 done) |

@@ -119,9 +119,8 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
 
 ## Takes while playing (B-031), 2026-12-10
 
-- **A Cast-mode drag while playing records no keys.** Cast mode places
-  the puppet for the whole scene, as its note says. Asked Mikey whether
-  it should record keys too.
+- **A Cast-mode drag while playing** records move keys only with
+  auto-key on (D27, Mikey 2026-12-16). Otherwise it places the puppet.
 - **The thin tolerance of a move is 1 px, of a squash 0.005.** A turn
   keeps 0.5°. These are guesses: Mikey can say if a take has too many
   keys or loses a wiggle.
