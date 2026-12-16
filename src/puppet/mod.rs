@@ -14,6 +14,8 @@ mod session;
 mod step;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_props;
 mod window;
 
 use cast::Snap;
@@ -54,7 +56,8 @@ const MOVE_KEY_SPEED: f32 = 40.0;
 const THIN_TOLERANCE: f32 = 0.5;
 
 pub const HELP: &str = "\
-Space  play or pause         Tab, Shift+Tab  the next or the last joint
+Space  play or pause         Tab, Shift+Tab  the next or the last joint of a puppet
+P, Shift+P  the next or the last prop (a one-part figure, such as a leaf)
 Drag up or down with the left mouse button, or hold Up or Down:
   while the scene plays, a take records while the button or key is held;
   while it is paused, the part turns to a pose, and K sets a key there.
@@ -116,8 +119,12 @@ pub enum Act {
     /// One drawing back or on, when paused.
     Back,
     On,
+    /// The next or the last part of a puppet: Tab skips the props (D26).
     NextJoint,
     LastJoint,
+    /// The next or the last prop, a one-part figure such as a leaf (D26).
+    NextProp,
+    LastProp,
     Light,
     /// The last or the next key of the joint, when paused.
     LastKey,

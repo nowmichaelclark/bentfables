@@ -55,16 +55,21 @@ impl Session {
             return Ok(out);
         }
         let n = self.joints.len();
-        let repick = [Act::NextJoint, Act::LastJoint, Act::NextChannel, Act::Whole];
+        let repick = [
+            Act::NextJoint,
+            Act::LastJoint,
+            Act::NextProp,
+            Act::LastProp,
+            Act::NextChannel,
+            Act::Whole,
+        ];
         if self.take.is_none() && repick.iter().any(|&a| input.has(a)) {
             self.keep_pose()?;
         }
-        if self.take.is_none() && input.has(Act::NextJoint) {
-            self.ji = (self.ji + 1) % n;
+        if self.take.is_none() {
+            self.step_pick(input);
         }
-        if self.take.is_none() && input.has(Act::LastJoint) {
-            self.ji = (self.ji + n - 1) % n;
-        }
+        debug_assert!(self.ji < n);
         if self.take.is_none() && input.has(Act::NextChannel) {
             self.channel = self.channel.next();
             self.drop_pose();
@@ -413,5 +418,38 @@ impl Session {
         out.redrawn = self.draw(d);
         self.count_rate(out.redrawn);
         Ok(out)
+    }
+}
+
+impl Session {
+    /// Tab picks among the parts of the puppets, P among the props (D26).
+    /// A scene with no puppet lets Tab pick the props too.
+    fn step_pick(&mut self, input: &Input) {
+        let tab = [Act::NextJoint, Act::LastJoint].map(|a| input.has(a));
+        let p = [Act::NextProp, Act::LastProp].map(|a| input.has(a));
+        let of = |prop: bool| -> Vec<usize> {
+            (0..self.joints.len())
+                .filter(|&i| self.joints[i].prop == prop)
+                .collect()
+        };
+        if tab[0] || tab[1] {
+            let mut pick = of(false);
+            if pick.is_empty() {
+                pick = (0..self.joints.len()).collect();
+            }
+            if let Some(i) = cycle(&pick, Some(self.ji), tab[0]) {
+                self.ji = i;
+            }
+        }
+        if p[0] || p[1] {
+            match cycle(&of(true), Some(self.ji), p[0]) {
+                Some(i) => {
+                    self.ji = i;
+                    self.whole = false;
+                    self.note = format!("picked the prop {}", self.joints[i].who);
+                }
+                None => self.note = "this scene has no props".into(),
+            }
+        }
     }
 }

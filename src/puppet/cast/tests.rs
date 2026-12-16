@@ -90,11 +90,12 @@ fn cast_work_adds_moves_scales_and_saves() {
     let mut s = Session::open(&path, 320).unwrap();
     s.set_place(true);
     step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
-    let joints_before = s.joints.len();
+    let puppet_parts = |s: &Session| s.joints.iter().filter(|j| !j.prop).count();
+    let joints_before = puppet_parts(&s);
     let name = s.add_member(&root.join("scenes/shapes.rig.json")).unwrap();
     assert_eq!(name, "shapes");
     // The same rig: the same scale, more joints, and it is on top.
-    assert_eq!(s.joints.len(), joints_before * 2);
+    assert_eq!(puppet_parts(&s), joints_before * 2);
     assert_eq!(s.stage.cast.last().unwrap().name, "shapes");
     // Drag it 32 picture pixels right: 288 stage pixels.
     let at = s.stage.cast[s.picked_index().unwrap()].at;
@@ -128,7 +129,7 @@ fn cast_work_adds_moves_scales_and_saves() {
     step(&mut s, &[Act::Undo], false, 0.0, 0.0);
     step(&mut s, &[Act::Undo], false, 0.0, 0.0);
     assert_eq!(s.stage.cast.len(), 2);
-    assert_eq!(s.joints.len(), joints_before);
+    assert_eq!(puppet_parts(&s), joints_before);
 }
 
 #[test]
