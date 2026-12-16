@@ -16,7 +16,6 @@ Ideas for later, one line each.
 - Let `bent cut` find onnxruntime without the Python venv (the `ort` crate's own download, or a system package), so the venv can go one day.
 - `bent puppet`: a key to remove the limit of a joint, and Z for limit changes (B-014 has neither).
 - The app: a file dialog to open a scene outside `scenes/` (B-016 lists only `scenes/*.scene.json`).
-- The app: a test that drives the real window (egui_kittest, a new crate set), so the mouse and key path is checked without Mikey.
 - The app: put a new background into the open scene from the Background panel (B-018 only makes `assets/bg-<name>/`; B-019 adds cast members).
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
 - The app: a tool to turn a whole cast member (its `turn`). Only `bent scene cast turn` sets it now (2026-12-12).
@@ -26,7 +25,5 @@ Ideas for later, one line each.
 - The app: Puppet mode picks only figures with more than one part, so a one-part prop (a leaf) cannot get a move key in the app yet. Let W (the whole puppet) pick a prop too (B-025).
 - A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).
-- Red-team 2026-12-13: `plan/assumed.md` (B-014) says "The lock is not saved", but rigs now save `limit_unlocked` (`src/format.rs`, B-017) and `limits-log.md` logs locks (L). Ask Mikey to drop that line.
-- Red-team 2026-12-13: the inbox line "a test that drives the real window (egui_kittest)" is built (B-033, `tech.md` "Window tests"). Ask Mikey to drop it.
 - Red-team 2026-12-13: the skunk scenes still come from `scenes/skunk_scene.py` (B-007 row), but `bent scene` (B-038) now edits scenes. A run of the script would overwrite a `bent scene` change in `skunk-30.scene.json`. Decide which one owns the skunk scenes before the next `/tune` (D10 prefers Rust).
 - Red-team 2026-12-13: try `bent commons` once on Mikey's laptop with a real Commons link. The cloud cannot reach Commons, so the API field names are still [unverified] (`tech.md`, "Fill in from Commons"), and the Commons buttons depend on them.
