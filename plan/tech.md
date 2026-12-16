@@ -42,8 +42,7 @@ for YouTube first.
 ## The cut in Rust (B-012)
 
 `bent cut mask|parts|sheet <figure>` has the same steps and wrote the
-same files as the Python tool `tools/cut.py`. Mikey agreed to delete
-`cut.py` after B-012 (D14); git history keeps it.
+same files as the Python tool `tools/cut.py`, now deleted (D14).
 `tools/cut-compare.py` compares two cuts of a figure pixel by pixel.
 
 - **Same pixels.** `src/cut/pil.rs` copies the C code of Pillow 13.0: the
@@ -219,9 +218,8 @@ status line.
 
 ## The file map of the puppet engine (B-032)
 
-`src/puppet.rs` had 2,836 lines, so B-032 split it by job. The behaviour
-did not change. Keep each file below about 800 lines. When a file gets
-bigger, split it in the same way.
+B-032 split `src/puppet.rs` (2,836 lines) by job. Keep each file below
+about 800 lines. When a file gets bigger, split it in the same way.
 
 | File in `src/puppet/` | Its job |
 |---|---|
@@ -277,8 +275,8 @@ of its job.
 
 ## Output (D9)
 
-Mikey's export settings (2026-12-07). They look like the settings of an
-MLT editor such as Shotcut [unverified]:
+Mikey's export settings (2026-12-07), from an MLT editor [checked:
+mltframework.github.io/mlt_web/plugins/ConsumerAvformat/, 2026-12-16]:
 
 ```text
 ab=384k acodec=aac ar=48000 bf=2 channels=2 color_primaries=bt709
@@ -308,7 +306,8 @@ What the renderer makes from them:
   master.
 - **Colour.** Convert RGB to YUV with the BT.709 matrix, and tag it. For
   grey pixels the matrix makes no difference, but colour splashes later
-  need it. ffmpeg uses BT.601 for RGB input unless told [unverified].
+  need it. ffmpeg uses BT.601 for RGB input unless told [checked:
+  ffmpeg 6.1.1, 2026-12-16: red gave Y 81, or Y 62 with bt709].
 - **RAM.** Measured on the 5 second test scene (B-001, ffmpeg 9.0.2):
   with all threads, x264 at 4K with `preset slow` peaked at 1.79 GB. With
   `-threads 4` it peaks at 1.38 GB and takes the same time (28 s). So
