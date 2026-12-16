@@ -4,8 +4,8 @@
 //! so the render and the game need nothing new.
 
 use super::{
-    Act, Input, Limit, STAGE_W, Session, Step, cycle, highlight, is_prop, layers, mark, movable,
-    rig_limits, round3,
+    Act, Input, Limit, STAGE_W, Session, Step, apply_channel_take, cycle, highlight, is_prop,
+    layers, mark, movable, rig_limits, round3,
 };
 use crate::format::{self, Pair};
 use crate::stage::{Stage, StageMember};
@@ -15,7 +15,7 @@ use std::path::{Component, Path, PathBuf};
 pub const CAST_HELP: &str = "\
 Cast mode: add, move and scale the puppets, and put them in front or behind.
 Cast > Add a puppet  puts a rig in the scene, on top of the others.
-Click a puppet or a prop to pick it. Drag it to move it.  Tab, Shift+Tab  the next or the last puppet
+Click a puppet or a prop to pick it. Drag it to move it (with auto-key on, a drag while it plays records move keys).  Tab, Shift+Tab  the next or the last puppet
 P, Shift+P  the next or the last prop (a one-part figure, such as a leaf)
 + or the mouse wheel up  a bit bigger    - or the wheel down  a bit smaller
 Page Up  one step to the front           Page Down  one step to the back
@@ -40,7 +40,14 @@ pub struct Drag {
     from: (f32, f32),
     at: [f32; 2],
     moved: bool,
+    /// With auto-key on, a drag while the scene plays records a take of
+    /// the move of the whole member (D27): the move at the press, and the
+    /// samples. Otherwise the drag places the member for the whole scene.
+    take: Option<([f32; 2], Vec<Sample>)>,
 }
+
+/// One drawing of a take: its time and the value of the channel.
+type Sample = (f32, [f32; 2]);
 
 fn name_of(m: &Value) -> &str {
     m.get("name").and_then(Value::as_str).unwrap_or("")
@@ -594,16 +601,40 @@ impl Session {
         let press = input.mouse_down && !self.was_down;
         self.was_down = input.mouse_down;
         let (x, y) = (input.mouse_x, input.mouse_y);
+        let fps = self.fps;
+        let now_t = {
+            let length = self.stage.length;
+            ((self.playhead * fps + 1e-3).floor() as u32).min((length * fps) as u32 - 1) as f32
+                / fps
+        };
         if press {
             match self.member_at(x, y) {
                 Some(mi) => {
                     let m = &self.stage.cast[mi];
-                    self.picked = Some(m.name.clone());
+                    let name = m.name.clone();
+                    let at = m.at;
+                    self.picked = Some(name.clone());
+                    // With auto-key on and the scene playing, the drag is
+                    // a take of the move of the whole member (D27).
+                    let ji = self.joints.iter().position(|j| j.member == mi);
+                    let take = match ji {
+                        Some(ji) if self.playing && self.auto_key => {
+                            self.ji = ji;
+                            self.whole = true;
+                            self.channel = crate::anim::Channel::Move;
+                            let base =
+                                self.stage
+                                    .keyed(mi, None, crate::anim::Channel::Move, now_t);
+                            Some((base, Vec::new()))
+                        }
+                        _ => None,
+                    };
                     self.place_drag = Some(Drag {
-                        name: m.name.clone(),
+                        name,
                         from: (x, y),
-                        at: m.at,
+                        at,
                         moved: false,
+                        take,
                     });
                     self.scaling = None;
                     self.keys_version += 1;
@@ -611,7 +642,10 @@ impl Session {
                 None => self.note = "no puppet there".into(),
             }
         }
-        if let Some(drag) = &self.place_drag {
+        let taking = self.place_drag.as_ref().is_some_and(|d| d.take.is_some());
+        if taking {
+            self.step_cast_take(input, now_t)?;
+        } else if let Some(drag) = &self.place_drag {
             if input.mouse_down {
                 let k = STAGE_W / self.w as f32;
                 let at = [
@@ -718,3 +752,64 @@ impl Session {
 
 #[cfg(test)]
 mod tests;
+
+impl Session {
+    /// One step of a Cast-mode take (D27): while the button is held and
+    /// the scene plays, the member follows the mouse and each drawing is a
+    /// sample. At the release, the pause or the end of the loop, the
+    /// samples become move keys of the whole member, as a Puppet-mode take
+    /// does (B-031).
+    fn step_cast_take(&mut self, input: &Input, t: f32) -> Result<(), String> {
+        use crate::anim::Channel;
+        let Some(drag) = self.place_drag.as_ref() else {
+            return Ok(());
+        };
+        let Some((base, samples)) = drag.take.as_ref() else {
+            return Ok(());
+        };
+        let wrapped = samples.last().is_some_and(|s| t < s.0);
+        if input.mouse_down && self.playing && !wrapped {
+            let v = self.dragged(
+                *base,
+                input.mouse_x - drag.from.0,
+                input.mouse_y - drag.from.1,
+                t,
+            );
+            let member = self.joints[self.ji].member;
+            if let Some(d) = self.place_drag.as_mut()
+                && let Some((_, s)) = d.take.as_mut()
+                && s.last().is_none_or(|s| s.0 != t)
+            {
+                s.push((t, v));
+            }
+            self.stage.live = Some(crate::stage::Live {
+                member,
+                part: None,
+                channel: Channel::Move,
+                v,
+            });
+            return Ok(());
+        }
+        let drag = self.place_drag.take().expect("a take records");
+        self.stage.live = None;
+        let samples = drag.take.map(|(_, s)| s).unwrap_or_default();
+        if samples.is_empty() {
+            return Ok(());
+        }
+        let mut keys = self.doc.keys_json();
+        self.undo.push(self.snap());
+        apply_channel_take(&mut keys, &drag.name, None, Channel::Move, &samples);
+        self.doc.set_keys_json(keys);
+        self.stage.set_keys(&self.doc.keys()?)?;
+        self.keys_version += 1;
+        self.unsaved += 1;
+        self.quit_warned = false;
+        self.note = format!(
+            "take of all of {} (move): {:.2} s to {:.2} s",
+            drag.name,
+            samples[0].0,
+            samples[samples.len() - 1].0
+        );
+        Ok(())
+    }
+}

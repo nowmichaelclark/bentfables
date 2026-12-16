@@ -230,3 +230,56 @@ fn z_brings_back_a_removed_puppet_with_its_unsaved_limit() {
     assert_eq!(s.limits[back], Some(changed));
     assert!(s.parked_limits.is_empty());
 }
+
+/// The move keys of the whole member `who`.
+fn whole_moves(s: &Session, who: &str) -> usize {
+    s.doc
+        .keys_json()
+        .iter()
+        .filter(|k| k["who"] == who && k.get("part").is_none() && k.get("move").is_some())
+        .count()
+}
+
+#[test]
+fn a_cast_drag_while_playing_keys_only_with_auto_key() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    for auto in [true, false] {
+        let path = root.join(format!(
+            "scenes/test-cast-take-{auto}-{}.scene.json",
+            std::process::id()
+        ));
+        std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+        let mut s = Session::open(&path, 320).unwrap();
+        s.set_auto_key(auto);
+        s.set_place(true);
+        step(&mut s, &[], false, 0.0, 0.0);
+        assert!(s.playing());
+        let man = s.stage.member("man").unwrap();
+        let mut point = None;
+        'find: for y in (0..240).step_by(4) {
+            for x in (0..320).step_by(4) {
+                if s.member_at(x as f32, y as f32) == Some(man) {
+                    point = Some((x as f32, y as f32));
+                    break 'find;
+                }
+            }
+        }
+        let (x, y) = point.expect("a point on the man");
+        let (at, moves) = (s.stage.cast[man].at, whole_moves(&s, "man"));
+        for k in 0..30 {
+            step(&mut s, &[], true, x + k as f32, y);
+        }
+        step(&mut s, &[], false, x + 30.0, y);
+        std::fs::remove_file(&path).unwrap();
+        if auto {
+            // A take: new move keys, and the place stays.
+            assert_eq!(s.stage.cast[man].at, at);
+            assert!(whole_moves(&s, "man") > moves, "{}", s.note);
+            assert!(s.note.starts_with("take of all of man"), "{}", s.note);
+        } else {
+            // A place for the whole scene, and no new key.
+            assert_ne!(s.stage.cast[man].at, at);
+            assert_eq!(whole_moves(&s, "man"), moves);
+        }
+    }
+}
