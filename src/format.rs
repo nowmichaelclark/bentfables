@@ -85,6 +85,8 @@ pub struct Scene {
     pub cast: Vec<Member>,
     #[serde(default)]
     pub keys: Vec<Key>,
+    /// The music: a Ballad Falls seed and request (B-002, D28).
+    pub music: Option<crate::music::Music>,
 }
 
 fn default_drawn_fps() -> u32 {

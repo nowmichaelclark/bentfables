@@ -129,6 +129,7 @@ The top fields:
 | `paper` | no | The paper behind the cast: `grey` (default 0.92) and `grain`, the strength of the grain (default 0.05). The grain covers the whole frame. |
 | `cast` | yes | The figures and props on the stage. A prop is a rig with one part. |
 | `keys` | no | The keys, in any order. |
+| `music` | no | The music (B-002): `{ "seed": 1, "request": "bpm=100" }`, a Ballad Falls seed and a request in Ballad Falls' words (`""` asks for nothing). The sound is made again at each render, never kept as a file. See `tech.md`, "Music". |
 
 The fields of a cast member:
 

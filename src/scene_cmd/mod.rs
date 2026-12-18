@@ -40,7 +40,8 @@ usage: bent scene show <scene> [<who>[/<part>]]
   <who>/<part>  a part of a cast member, as kurd-man/larm; <who> alone is
                 the whole member (show: only the keys of that member or part)
   <channel>     turn (degrees), move (X,Y), scale (S or X,Y), show (true or false)
-  <time>        seconds (1.933), or a drawing (d58)
+  <time>        seconds (1.933), a drawing (d58), a beat of the music (b5,
+                b5.5, from b1), or a bar and its beat (2:1, 3:2.5)
   --ease E      step, linear or inout (default inout, as a pose key of the app)
   --take LABEL  the label of the key (default <part>-pose, as the app)
   --channel C   key pose: the channel of every part (default turn)
@@ -261,6 +262,15 @@ impl Edit {
         self.root["length"].as_f64().unwrap_or(0.0)
     }
 
+    /// The beats and bars of the music of the scene.
+    fn grid(&self) -> Result<crate::music::Grid, String> {
+        let m = self.root.get("music").filter(|m| !m.is_null());
+        let m = m.ok_or("a beat or a bar needs music in the scene")?;
+        let m: crate::music::Music =
+            serde_json::from_value(m.clone()).map_err(|e| format!("music: {e}"))?;
+        crate::music::grid(&m)
+    }
+
     fn drawn_fps(&self) -> f64 {
         self.root["drawn_fps"].as_f64().unwrap_or(15.0)
     }
@@ -272,12 +282,18 @@ impl Edit {
         self.root[name].as_array_mut().expect("an array")
     }
 
-    /// A time in seconds (`1.933`) or a drawing (`d58`), to 0.001 s. It
+    /// A time in seconds (`1.933`), a drawing (`d58`), a beat of the
+    /// music (`b5`, `b5.5`) or a bar and a beat (`2:3`), to 0.001 s. It
     /// must be inside the length of the scene.
     fn time(&self, v: &str) -> Result<f64, String> {
-        let t = match v.strip_prefix('d') {
-            Some(d) => num(d, "drawing")? / self.drawn_fps(),
-            None => num(v, "time")?,
+        let t = if let Some(d) = v.strip_prefix('d') {
+            num(d, "drawing")? / self.drawn_fps()
+        } else if let Some(b) = v.strip_prefix('b') {
+            self.grid()?.beat(num(b, "beat")?)
+        } else if let Some((bar, beat)) = v.split_once(':') {
+            self.grid()?.bar(num(bar, "bar")?, num(beat, "beat")?)
+        } else {
+            num(v, "time")?
         };
         let t = round_to(t, 1000.0);
         if !(0.0..=self.length()).contains(&t) {

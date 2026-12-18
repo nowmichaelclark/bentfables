@@ -9,6 +9,7 @@ mod commons;
 mod cut;
 mod format;
 mod grain;
+mod music;
 mod puppet;
 mod scene_cmd;
 mod stage;
@@ -21,7 +22,7 @@ use tiny_skia::Pixmap;
 const USAGE: &str = "\
 usage: bent                          open the app (the same as bent app)
        bent app [scene.scene.json]
-       bent <scene.scene.json> [--out FILE.mp4] [--master] [--sheet FILE.png]
+       bent <scene.scene.json> [--out FILE.mp4] [--master|--upload] [--sheet FILE.png]
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
        bent cut mask|parts|sheet|props|bigger <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
@@ -30,6 +31,9 @@ usage: bent                          open the app (the same as bent app)
 
   --out FILE     write the MP4 (the draft, 960 x 720, unless --master)
   --master       write the 4K master (2880 x 2160, CRF 10, preset slow)
+  --upload       write the 4K upload file with Mikey's export settings
+                 (CRF 15, preset slow, AAC 384 kb/s)
+A scene with music gets its sound in the MP4 (48 kHz, stereo).
   --sheet FILE   write a contact sheet: 12 frames, 1280 x 720
 At least one of --out and --sheet.
 
@@ -41,19 +45,31 @@ At least one of --out and --sheet.
 struct Args {
     scene: PathBuf,
     out: Option<PathBuf>,
-    master: bool,
+    size: Size,
     sheet: Option<PathBuf>,
+}
+
+/// The kind of MP4 (tech.md, "Output", D9).
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Size {
+    Draft,
+    Master,
+    Upload,
 }
 
 fn parse_args() -> Result<Args, String> {
     let mut it = std::env::args().skip(1);
     let mut scene = None;
-    let (mut out, mut master, mut sheet) = (None, false, None);
+    let (mut out, mut size, mut sheet) = (None, Size::Draft, None);
     while let Some(a) = it.next() {
         match a.as_str() {
             "--out" => out = Some(PathBuf::from(it.next().ok_or("--out needs a file")?)),
             "--sheet" => sheet = Some(PathBuf::from(it.next().ok_or("--sheet needs a file")?)),
-            "--master" => master = true,
+            "--master" | "--upload" if size != Size::Draft => {
+                return Err("give --master or --upload, not both".into());
+            }
+            "--master" => size = Size::Master,
+            "--upload" => size = Size::Upload,
             "-h" | "--help" => return Err(String::new()),
             s if s.starts_with('-') => return Err(format!("unknown option {s}")),
             s => {
@@ -70,7 +86,7 @@ fn parse_args() -> Result<Args, String> {
     Ok(Args {
         scene,
         out,
-        master,
+        size,
         sheet,
     })
 }
@@ -197,7 +213,7 @@ fn run(args: &Args) -> Result<(), String> {
         eprintln!("bent: wrote {}", sheet.display());
     }
     if let Some(out) = &args.out {
-        write_video(&stage, out, args.master)?;
+        write_video(&stage, out, args.size)?;
         eprintln!("bent: wrote {}", out.display());
     }
     Ok(())
@@ -209,18 +225,60 @@ fn frame(stage: &stage::Stage, t: f32, pix: &mut Pixmap, grain: &grain::Grain) {
     grain.apply(pix);
 }
 
-fn write_video(stage: &stage::Stage, out: &PathBuf, master: bool) -> Result<(), String> {
-    let (w, h) = if master { (2880, 2160) } else { (960, 720) };
-    // tech.md, "Output" (D9).
-    let (preset, crf) = if master {
-        ("slow", "10")
-    } else {
-        ("veryfast", "18")
+/// The music of the scene as a WAV file for ffmpeg, for as long as the
+/// video. Removed when dropped.
+struct Sound(PathBuf);
+
+impl Drop for Sound {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.0);
+    }
+}
+
+fn sound(stage: &stage::Stage, out: &std::path::Path) -> Result<Option<Sound>, String> {
+    let Some(m) = &stage.music else {
+        return Ok(None);
     };
-    let mut child = Command::new("ffmpeg")
-        .args(["-hide_banner", "-loglevel", "error", "-y"])
+    let seconds = f64::from(stage.frames()) / f64::from(format::VIDEO_FPS);
+    eprintln!("bent: making the music (seed {}, {seconds} s)", m.seed);
+    let samples = music::render(m, seconds)?;
+    let name = format!(
+        ".{}.{}.wav",
+        out.file_name().and_then(|n| n.to_str()).unwrap_or("bent"),
+        std::process::id()
+    );
+    let path = out
+        .parent()
+        .filter(|d| !d.as_os_str().is_empty())
+        .unwrap_or(std::path::Path::new("."))
+        .join(name);
+    let s = Sound(path);
+    music::write_wav(&s.0, &samples)?;
+    Ok(Some(s))
+}
+
+fn write_video(stage: &stage::Stage, out: &PathBuf, size: Size) -> Result<(), String> {
+    let (w, h) = if size == Size::Draft {
+        (960, 720)
+    } else {
+        (2880, 2160)
+    };
+    // tech.md, "Output" (D9).
+    let (preset, crf) = match size {
+        Size::Draft => ("veryfast", "18"),
+        Size::Master => ("slow", "10"),
+        Size::Upload => ("slow", "15"),
+    };
+    let sound = sound(stage, out)?;
+    let mut cmd = Command::new("ffmpeg");
+    cmd.args(["-hide_banner", "-loglevel", "error", "-y"])
         .args(["-f", "rawvideo", "-pix_fmt", "rgba"])
-        .args(["-s", &format!("{w}x{h}"), "-r", "30", "-i", "-"])
+        .args(["-s", &format!("{w}x{h}"), "-r", "30", "-i", "-"]);
+    if let Some(s) = &sound {
+        cmd.arg("-i").arg(&s.0);
+    }
+    let bitrate = if size == Size::Upload { "384k" } else { "192k" };
+    let mut child = cmd
         .args([
             "-vf",
             "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,\
@@ -235,6 +293,16 @@ fn write_video(stage: &stage::Stage, out: &PathBuf, master: bool) -> Result<(), 
         // the ffmpeg build more than they must.
         .args(["-fflags", "+bitexact", "-flags:v", "+bitexact"])
         .args(["-movflags", "+faststart"])
+        .args(if sound.is_some() {
+            vec!["-c:a", "aac", "-b:a", bitrate, "-ar", "48000", "-ac", "2"]
+        } else {
+            vec!["-an"]
+        })
+        .args(if sound.is_some() {
+            vec!["-flags:a", "+bitexact"]
+        } else {
+            vec![]
+        })
         .arg(out)
         .stdin(Stdio::piped())
         .spawn()
@@ -314,4 +382,66 @@ fn write_sheet(stage: &stage::Stage, path: &PathBuf) -> Result<(), String> {
         .map_err(|e| format!("{}: {e}", path.display()))?;
     eprintln!("bent: sheet frames, left to right: {}", shown.join(", "));
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The streams of an MP4, as ffprobe names them, or None without ffprobe.
+    fn streams(path: &std::path::Path) -> Option<String> {
+        let out = Command::new("ffprobe")
+            .args(["-v", "error", "-show_entries"])
+            .args(["stream=codec_type,sample_rate,channels", "-of", "compact"])
+            .arg(path)
+            .output()
+            .ok()?;
+        Some(String::from_utf8_lossy(&out.stdout).into_owned())
+    }
+
+    #[test]
+    fn a_scene_with_music_gets_its_sound_in_the_mp4() {
+        let ok = |c: &str| Command::new(c).arg("-version").output().is_ok();
+        if !ok("ffmpeg") || !ok("ffprobe") {
+            eprintln!("no ffmpeg: skipped");
+            return;
+        }
+        let dir = std::env::temp_dir().join(format!("bent-music-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        for (name, music) in [
+            ("with", r#", "music": {"seed": 1, "request": "bpm=100"}"#),
+            ("without", ""),
+        ] {
+            let scene = dir.join(format!("{name}.scene.json"));
+            std::fs::write(
+                &scene,
+                format!(
+                    r#"{{"format": "{}", "length": 1.0, "cast": []{music}}}"#,
+                    format::SCENE_FORMAT
+                ),
+            )
+            .unwrap();
+            let stage = stage::Stage::load(&scene).unwrap();
+            let out = dir.join(format!("{name}.mp4"));
+            write_video(&stage, &out, Size::Draft).unwrap();
+            let s = streams(&out).unwrap();
+            assert!(s.contains("codec_type=video"), "{s}");
+            if music.is_empty() {
+                assert!(!s.contains("codec_type=audio"), "{s}");
+            } else {
+                assert!(
+                    s.contains("codec_type=audio|sample_rate=48000|channels=2"),
+                    "{s}"
+                );
+            }
+        }
+        // The sound file is gone after the render.
+        let left: Vec<_> = std::fs::read_dir(&dir).unwrap().flatten().collect();
+        assert!(
+            left.iter()
+                .all(|e| !e.path().to_string_lossy().ends_with(".wav"))
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

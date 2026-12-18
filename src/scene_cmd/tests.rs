@@ -297,3 +297,35 @@ fn show_can_name_one_member_or_one_part() {
     assert!(show_only(&scene, Some("nobody")).is_err());
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+#[test]
+fn a_key_can_fall_on_a_beat_or_a_bar_of_the_music() {
+    let (dir, scene) = setup("beats");
+    let s = scene.display().to_string();
+    let rig = dir.join("rigs/stick.rig.json").display().to_string();
+    run(&format!("cast add {s} {rig}")).unwrap();
+    // No music: a beat is an error, and the scene is not changed.
+    let err = run(&format!("key add {s} stick/arm turn b2 10")).unwrap_err();
+    assert!(err.contains("needs music"), "{err}");
+
+    let mut root: Value = serde_json::from_str(&std::fs::read_to_string(&scene).unwrap()).unwrap();
+    root["music"] = json!({"seed": 1, "request": "bpm=120"});
+    std::fs::write(&scene, root.to_string()).unwrap();
+    run(&format!("key add {s} stick/arm turn b2 10")).unwrap();
+    run(&format!("key add {s} stick/arm turn 1:4 20")).unwrap();
+    // A beat past the end of the scene is outside it, as a time is.
+    assert!(run(&format!("key add {s} stick/arm turn b9 5")).is_err());
+
+    // The file keeps seconds: beat 2 at 120 bpm is 0.05 + 0.5 s.
+    let root: Value = serde_json::from_str(&std::fs::read_to_string(&scene).unwrap()).unwrap();
+    let times: Vec<f64> = root["keys"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|k| k["t"].as_f64().unwrap())
+        .collect();
+    assert_eq!(times, vec![0.55, 1.55]);
+    let stage = Stage::load(&scene).unwrap();
+    assert_eq!(stage.music.as_ref().map(|m| m.seed), Some(1));
+    let _ = std::fs::remove_dir_all(&dir);
+}
