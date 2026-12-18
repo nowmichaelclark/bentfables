@@ -25,8 +25,10 @@ The words:
 - `<channel>` is `turn` (degrees), `move` (`X,Y`), `scale` (`S` or
   `X,Y`) or `show` (`true` or `false`). The units are in `format.md`,
   "Keys".
-- `<time>` is seconds (`1.933`) or a drawing (`d58`). A drawing is
-  `d / drawn_fps` seconds. Times are rounded to 0.001 s, as the app does.
+- `<time>` is seconds (`1.933`), a drawing (`d58`), a beat of the
+  music (`b5`, `b5.5`, from `b1`) or a bar and its beat (`2:1`). A drawing is
+  `d / drawn_fps` seconds. A beat needs `music` in the scene; the file
+  keeps seconds (`tech.md`, "Music"). Times are rounded to 0.001 s, as the app does.
 - `--out FILE` writes the result to `FILE` and keeps `<scene>` as it
   was. `FILE` must be in the folder of `<scene>`, so that the rig paths
   stay right. B-039 uses it for Claude's copy of a scene.

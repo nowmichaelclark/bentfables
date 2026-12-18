@@ -15,7 +15,7 @@ for YouTube first.
 | Parts and pins | Claude looks at one small preview and writes the cut lines and the pins. Add SAM 2.1 Tiny (click prompts) only if this is too weak. | Processor |
 | Write | A scene file (text), written by Claude | – |
 | Render | Rust: `bent` draws with `tiny-skia` 0.11 on the processor, then `ffmpeg` makes the MP4 (B-001) | Processor, no window |
-| Music (later, D7) | The Ballad Falls core as a Rust crate (`../balladfalls/core`), from a seed and a request (D2). Its `dlrender` example shows how to host it. | Processor |
+| Music | The Ballad Falls core (D2), see "Music" | Processor |
 | Check | A contact sheet of frames for Claude; the MP4 for Mikey | – |
 
 ## The cut (B-003)
@@ -267,8 +267,8 @@ of its job.
 - **No big pose models.** Gemini suggested Sapiens2 (5B) and SAM 3. They do
   not fit in this RAM. Also, pose models learn from photos and may fail on
   old engravings [unverified]. Cutout figures have only 3 to 6 parts.
-- **Rust for the renderer**, like the other two projects. The renderer can
-  then link the Ballad Falls core directly, and keyframes can be in beats.
+- **Rust for the renderer**, like the other two projects, so it links
+  the Ballad Falls core directly (B-002).
 - **Rust for the cut too** (D10, B-012). The model runs in onnxruntime,
   which is C++. Only the one-time export of the model needs Python and
   PyTorch.
@@ -294,13 +294,9 @@ What the renderer makes from them:
   YouTube's "Recommended upload encoding settings" (support.google.com/youtube/answer/1722171,
   read 2026-12-13) lists "2160p (4K)", but it names only 16:9, vertical and
   square. Next step: check the quality menu after the first 4:3 upload].
-- **Master.** Until B-002 adds music, Mikey adds music in his editor and
-  exports again (D7). So the final file is a master: H.264 (libx264),
-  `yuv420p`, BT.709 tags, TV range, `preset slow`, GOP 15, 2 B-frames,
-  `+faststart`, but CRF 10 instead of 15. Then his export at CRF 15 loses
-  very little.
-- **Upload preset (with B-002).** When the core makes the music, add a
-  preset with his exact settings: CRF 15, AAC at 384 kb/s, 48 kHz, stereo.
+- **Upload (B-002).** `--upload`: H.264, `yuv420p`, BT.709 tags, TV
+  range, `preset slow`, GOP 15, 2 B-frames, `+faststart`, CRF 15, AAC
+  384 kb/s, 48 kHz, stereo. `--master`: CRF 10, for a file Mikey edits.
 - **Draft.** 960 × 720, a fast preset, for checks and `/tune` rounds. The
   grain and the pads scale with the frame, so a draft looks like the
   master.
@@ -324,6 +320,15 @@ What the renderer makes from them:
   model card's own example resizes to 1024 × 1024, huggingface.co/ZhengPeng7/BiRefNet_lite,
   BiRefNet_lite (MIT), 2026-12-13]:
   scale its mask to the full photo, then cut a crisp paper edge.
+
+## Music (B-002)
+
+- **The core.** `dlcore` from git at one commit (CI has no
+  `../balladfalls`), hosted as `dlrender` hosts it. The end fades 0.5 s.
+- **The grid.** `b1` is 0.05 s (`player::START`), a beat is 4 steps, a
+  bar `steps_per_bar` steps. Key times stay seconds in the file, so
+  Broken Friends needs no beats. [checked: `12-10-26-test-music` at
+  100 bpm, onsets 0.03 s after the grid, 2026-12-18.]
 
 ## The style in numbers (first guesses)
 

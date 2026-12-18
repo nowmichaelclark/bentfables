@@ -38,8 +38,9 @@ cargo build --release
 ```
 
 Without `--master`, it writes the draft (960 × 720). With `--master`, it
-writes the 4:3 4K master (2880 × 2160, 30 fps). `--sheet` writes 12 frames
-in one small picture.
+writes the 4:3 4K master (2880 × 2160, 30 fps). `--upload` writes the 4K
+file with Mikey's export settings. A scene with `music` gets its sound in
+the MP4. `--sheet` writes 12 frames in one small picture.
 
 ## The app
 

@@ -24,6 +24,9 @@ ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "
 mozjpeg = "0.10"
 png = "0.17"
 sha2 = "0.10"
+# The music (B-002): Ballad Falls' audio core, from its repo at one commit,
+# so the same scene gives the same sound. No dependencies of its own.
+dlcore = { git = "https://github.com/nowmichaelclark/balladfalls", rev = "42e52cd9ba38ab556f13f2c475376016be095908" }
 eframe = { version = "0.38.0", default-features = false, features = ["glow", "x11", "default_fonts", "clipboard"] }
 
 [profile.release]
