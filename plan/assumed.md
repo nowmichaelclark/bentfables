@@ -159,9 +159,6 @@ picks for inbox lines; ask him when he tries the app.
 - **The version key.** While the bar of Claude's version shows, V
   switches between Mikey's version and Claude's copy, as the two buttons
   do (not while a text box has the keys). Ask Mikey: is V a good key?
-- **The boil.** `paper.boil` (off by default) changes the grain with
-  each drawing, round 3 patterns of the scene's seed. The app shows it
-  too. Ask Mikey: 3 patterns, or a new one for each drawing?
 - **Music that changes.** `music.changes` asks Ballad Falls for a new
   loop at a time, and it starts at the next bar (or beat, phrase, pass)
   that Ballad Falls can reach, with a crossfade (default 1 s). The keys'
