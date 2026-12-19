@@ -59,7 +59,17 @@ impl View {
         }
     }
 
-    /// The part of the picture that shows, as texture coordinates.
+    /// The part of the stage that the session draws (D30): the session
+    /// draws the stage again at the zoom, so that it stays sharp.
+    pub fn zoom(&self) -> crate::stage::Zoom {
+        let uv = self.shown_uv();
+        crate::stage::Zoom {
+            zoom: self.zoom.max(1.0),
+            at: [uv.left(), uv.top()],
+        }
+    }
+
+    /// The part of the stage that shows, from 0 to 1.
     fn shown_uv(&self) -> egui::Rect {
         let z = self.zoom.max(1.0);
         let half = 0.5 / z;
@@ -168,14 +178,15 @@ impl View {
         if keys && ui.input(|i| i.key_pressed(egui::Key::Num0)) {
             self.reset_zoom();
         }
-        let uv = self.shown_uv();
+        // The picture is the zoomed stage already (D30): it fills the view.
+        let all = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
         if let Some(t) = &self.texture {
-            ui.painter().image(t.id(), rect, uv, egui::Color32::WHITE);
+            ui.painter().image(t.id(), rect, all, egui::Color32::WHITE);
         }
-        // The mouse position in picture pixels, through the zoom.
+        // The mouse position in picture pixels.
         let to_picture = |p: egui::Pos2| {
-            let x = (uv.left() + (p.x - rect.left()) / rect.width() * uv.width()) * s.w as f32;
-            let y = (uv.top() + (p.y - rect.top()) / rect.height() * uv.height()) * s.h as f32;
+            let x = (p.x - rect.left()) / rect.width() * s.w as f32;
+            let y = (p.y - rect.top()) / rect.height() * s.h as f32;
             (
                 x.clamp(0.0, s.w as f32 - 1.0),
                 y.clamp(0.0, s.h as f32 - 1.0),
@@ -278,6 +289,10 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         K::Plus | K::Equals if cast => Act::Bigger,
         K::Minus if cast => Act::Smaller,
         K::Delete if cast => Act::Remove,
+        K::R if cast && shift => Act::TurnLeft,
+        K::R if cast => Act::TurnRight,
+        K::F if cast => Act::Flip,
+        K::B if cast => Act::FreeBackground,
         K::Space => Act::PlayPause,
         K::Home => Act::Start,
         K::ArrowLeft => Act::Back,
@@ -293,6 +308,7 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         K::Z => Act::Undo,
         K::K => Act::SetKey,
         K::X | K::Delete => Act::DeleteKey,
+        K::L if shift => Act::NoLimit,
         K::L => Act::Lock,
         K::N => Act::Near,
         K::C => Act::NextChannel,
@@ -302,7 +318,14 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
     };
     let steps = matches!(
         act,
-        Act::Back | Act::On | Act::LastKey | Act::NextKey | Act::Bigger | Act::Smaller
+        Act::Back
+            | Act::On
+            | Act::LastKey
+            | Act::NextKey
+            | Act::Bigger
+            | Act::Smaller
+            | Act::TurnRight
+            | Act::TurnLeft
     );
     if repeat && !steps {
         return None;
@@ -319,6 +342,10 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
             | Act::Bigger
             | Act::Smaller
             | Act::Remove
+            | Act::TurnRight
+            | Act::TurnLeft
+            | Act::Flip
+            | Act::FreeBackground
             | Act::Undo
             | Act::Save
             | Act::Light
@@ -365,6 +392,13 @@ mod tests {
     fn cast_mode_has_its_own_keys() {
         let c = Mode::Cast;
         assert_eq!(act_of(egui::Key::PageUp, false, false, c), Some(Act::Front));
+        assert_eq!(act_of(egui::Key::R, false, true, c), Some(Act::TurnRight));
+        assert_eq!(act_of(egui::Key::R, true, false, c), Some(Act::TurnLeft));
+        assert_eq!(act_of(egui::Key::F, false, false, c), Some(Act::Flip));
+        assert_eq!(act_of(egui::Key::F, false, false, Mode::Play), None);
+        let p = Mode::Puppet;
+        assert_eq!(act_of(egui::Key::L, true, false, p), Some(Act::NoLimit));
+        assert_eq!(act_of(egui::Key::L, false, false, p), Some(Act::Lock));
         assert_eq!(act_of(egui::Key::Minus, false, true, c), Some(Act::Smaller));
         assert_eq!(
             act_of(egui::Key::Tab, false, false, c),

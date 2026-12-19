@@ -10,9 +10,9 @@ impl Session {
         let h = w * 3 / 4;
         let doc = SceneDoc::load(scene)?;
         let mut stage = Stage::load(scene)?;
-        stage.keep_small_levels(w);
+        stage.keep_small_levels(sharp_width(w));
         stage.quality = tiny_skia::FilterQuality::Bilinear;
-        let grain = Grain::new(stage.seed, stage.grain, w, h);
+        let grain = Grain::of_scene(stage.seed, stage.grain, stage.boil, w, h);
         let joints = movable(&stage);
         let layers = layers(&stage, w, h);
         let ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);
@@ -61,6 +61,7 @@ impl Session {
             picked: None,
             place_drag: None,
             scaling: None,
+            bg_free: false,
             drawn: None,
             redraws: 0,
             rate: 0.0,
@@ -392,6 +393,7 @@ impl Session {
         self.undo.push(Snap {
             keys: before,
             cast: self.doc.cast_json(),
+            limits: self.limits_now(),
         });
         self.doc.set_keys_json(keys);
         self.stage.set_keys(&self.doc.keys()?)?;
@@ -474,7 +476,7 @@ impl Session {
                 sign,
                 stage_pin: pin,
                 stage_per_px: 1.0 / k,
-                picture_per_px: self.w as f32 / crate::format::STAGE_W / k,
+                picture_per_px: self.stage.picture_per_stage(self.w) / k,
             };
             self.closeup = Some((state, c));
         }
@@ -637,5 +639,21 @@ impl Session {
             self.redraws = 0;
             self.rate_since = Instant::now();
         }
+    }
+}
+
+impl Session {
+    /// Shows the part of the stage that `view` names (the app's zoom,
+    /// D30): the picture is drawn again at that zoom, so it stays sharp.
+    /// The mouse and the marks follow it, because they go through the
+    /// stage's view too.
+    pub fn set_view(&mut self, view: crate::stage::Zoom) {
+        if self.stage.view == view {
+            return;
+        }
+        self.stage.view = view;
+        self.layers = layers(&self.stage, self.w, self.h);
+        self.drawn = None;
+        self.closeup = None;
     }
 }

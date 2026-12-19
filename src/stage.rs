@@ -54,6 +54,8 @@ pub struct StagePart {
 
 pub struct StageMember {
     pub name: String,
+    /// The rig, as the scene names it. A new rig loads the member anew.
+    pub rig: String,
     pub at: [f32; 2],
     pub turn: f32,
     pub scale: [f32; 2],
@@ -71,6 +73,8 @@ pub struct Stage {
     pub seed: u64,
     pub paper_grey: f32,
     pub grain: f32,
+    /// The grain changes with each drawing (`paper.boil`).
+    pub boil: bool,
     /// The music of the scene, if it has one (B-002).
     pub music: Option<crate::music::Music>,
     /// In draw order.
@@ -85,6 +89,26 @@ pub struct Stage {
     /// The filter for pictures: bicubic for the video, bilinear for the
     /// puppet window, which must be fast.
     pub quality: FilterQuality,
+    /// The part of the stage that a picture shows (the app's zoom, D30).
+    /// The video always shows all of it.
+    pub view: Zoom,
+}
+
+/// A zoom of the stage: `zoom` 1 shows all of it; `at` is the top left
+/// of the part that shows, from 0 to 1 of the stage's width and height.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Zoom {
+    pub zoom: f32,
+    pub at: [f32; 2],
+}
+
+impl Default for Zoom {
+    fn default() -> Self {
+        Zoom {
+            zoom: 1.0,
+            at: [0.0, 0.0],
+        }
+    }
 }
 
 /// A live value of the puppet window (B-025): the member, the part (none:
@@ -130,11 +154,13 @@ impl Stage {
             seed: scene.seed,
             paper_grey: scene.paper.grey,
             grain: scene.paper.grain,
+            boil: scene.paper.boil,
             music: scene.music.clone(),
             cast,
             live: None,
             free: Vec::new(),
             quality: FilterQuality::Bicubic,
+            view: Zoom::default(),
         };
         stage.set_keys(&scene.keys)?;
         Ok(stage)
@@ -198,7 +224,7 @@ impl Stage {
     /// Where the pin of a part is in a picture of width `out_w` at time `t`.
     pub fn pin_at(&self, member: usize, part: usize, t: f32, out_w: u32) -> (f32, f32) {
         let m = &self.cast[member];
-        let (world, _) = pose_member(m, t, view_of(out_w), &self.live_for(member));
+        let (world, _) = pose_member(m, t, self.view_of(out_w), &self.live_for(member));
         let pin = m.parts[part].pin;
         let mut pt = [tiny_skia::Point::from_xy(pin[0], pin[1])];
         world[part].map_points(&mut pt);
@@ -209,7 +235,7 @@ impl Stage {
     /// Then a positive turn goes counterclockwise on the screen.
     pub fn is_mirrored(&self, member: usize, part: usize, t: f32) -> bool {
         let m = &self.cast[member];
-        let (world, _) = pose_member(m, t, view_of(1000), &self.live_for(member));
+        let (world, _) = pose_member(m, t, self.view_of(1000), &self.live_for(member));
         let w = world[part];
         w.sx * w.sy - w.kx * w.ky < 0.0
     }
@@ -239,7 +265,7 @@ impl Stage {
     /// member (B-025).
     pub fn move_frame(&self, member: usize, part: Option<usize>, t: f32, out_w: u32) -> Transform {
         let m = &self.cast[member];
-        let view = view_of(out_w);
+        let view = self.view_of(out_w);
         let Some(pi) = part else { return view };
         let live = self.live_for(member);
         match m.parts[pi].parent {
@@ -251,8 +277,29 @@ impl Stage {
     /// Where the figure's space starts, in a picture of width `out_w`.
     pub fn origin_at(&self, member: usize, t: f32, out_w: u32) -> (f32, f32) {
         let m = &self.cast[member];
-        let b = member_base(m, t, view_of(out_w), &self.live_for(member));
+        let b = member_base(m, t, self.view_of(out_w), &self.live_for(member));
         (b.tx, b.ty)
+    }
+
+    /// Takes stage pixels to the pixels of a picture `out_w` wide, through
+    /// the zoom.
+    pub fn view_of(&self, out_w: u32) -> Transform {
+        let s = out_w as f32 / format::STAGE_W * self.view.zoom;
+        let (w, h) = (out_w as f32, out_w as f32 * 3.0 / 4.0);
+        let z = self.view.zoom;
+        Transform::from_row(
+            s,
+            0.0,
+            0.0,
+            s,
+            -self.view.at[0] * w * z,
+            -self.view.at[1] * h * z,
+        )
+    }
+
+    /// Picture pixels for each stage pixel, in a picture `out_w` wide.
+    pub fn picture_per_stage(&self, out_w: u32) -> f32 {
+        out_w as f32 / format::STAGE_W * self.view.zoom
     }
 
     /// The number of video frames.
@@ -280,7 +327,7 @@ impl Stage {
     /// Returns false if the part does not show at `t`.
     pub fn draw_part(&self, mi: usize, pi: usize, t: f32, pix: &mut Pixmap) -> bool {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, view_of(pix.width()), &self.live_for(mi));
+        let (world, visible) = pose_member(m, t, self.view_of(pix.width()), &self.live_for(mi));
         if visible[pi] {
             draw_look(&m.parts[pi].look, world[pi], self.quality, pix);
         }
@@ -290,7 +337,7 @@ impl Stage {
     /// Draws one cast member at time `t` on top of `pix`.
     pub fn draw_member(&self, mi: usize, t: f32, pix: &mut Pixmap) {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, view_of(pix.width()), &self.live_for(mi));
+        let (world, visible) = pose_member(m, t, self.view_of(pix.width()), &self.live_for(mi));
         for &i in &m.draw_order {
             if visible[i] {
                 draw_look(&m.parts[i].look, world[i], self.quality, pix);
@@ -697,6 +744,7 @@ fn load_member(
 
     Ok(StageMember {
         name: m.name.clone(),
+        rig: m.rig.clone(),
         at: m.at,
         turn: m.turn,
         scale: m.scale.unwrap_or(Pair::One(1.0)).xy(),

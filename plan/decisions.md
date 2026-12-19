@@ -33,6 +33,10 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D27 | A drag in Cast mode while the scene plays records move keys of the whole puppet (a take, as in Puppet mode), "but only if autokeying is turned on". With auto-key off, or while paused, the drag places the puppet for the whole scene, as before. | Mikey, 2026-12-16 |
 | D28 | The skunk scene gets no music ("Skip adding music to the skunk scene"). | Mikey, 2026-12-19 |
 | D29 | The Rust tool owns the skunk scenes: they are changed with the app and `bent scene`, and `scenes/skunk_scene.py` is gone ("make the rust tool the only owner"). | Mikey, 2026-12-19 |
+| D30 | A zoom of the stage stays sharp: the app draws the stage again at the zoom, down to the pictures' own pixels ("sharp zoom is also a good idea"). | Mikey, 2026-12-19 |
+| D31 | The app turns and flips a whole cast member ("turn and flip would also be a good idea"). The keys are Claude's pick: in Cast mode R and Shift+R turn the picked member 5 degrees on its `at`, and F flips it left to right in place. | Mikey, 2026-12-19 (the keys: Claude) |
+| D32 | A new background goes into the open scene from the Background panel ("background into the open scene sounds good"). Claude's pick: it replaces the scene's background (the member behind the others, its name, place and keys stay), or comes in as `background` at [0, 0], `z` -1; the panel offers the plain or the quiet copy. | Mikey, 2026-12-19 (the details: Claude) |
+| D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box under Scene > Open takes a pasted path (quotes, a `file://` link and `~` work), with no new file-picker library. | Mikey, 2026-12-19 (the box: Claude) |
 
 ## Decided against
 

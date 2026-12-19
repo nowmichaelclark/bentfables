@@ -283,3 +283,139 @@ fn a_cast_drag_while_playing_keys_only_with_auto_key() {
         }
     }
 }
+
+#[test]
+fn r_turns_and_f_flips_the_picked_member() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-turn-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    s.set_place(true);
+    step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
+    assert_eq!(s.picked.as_deref(), Some("man"));
+    let mi = s.stage.member("man").unwrap();
+    let turn0 = s.stage.cast[mi].turn;
+    // Three steps one way are one change; one step back.
+    for _ in 0..3 {
+        step(&mut s, &[Act::TurnRight], false, 0.0, 0.0);
+    }
+    step(&mut s, &[Act::TurnLeft], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast[mi].turn, turn0 + 10.0);
+    assert_eq!(s.unsaved(), 1);
+    // F flips it and keeps the middle of its box.
+    let b = s.stage.cast[mi].bounds(s.t).unwrap();
+    let scale = s.stage.cast[mi].scale;
+    step(&mut s, &[Act::Flip], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast[mi].scale, [-scale[0], scale[1]]);
+    let a = s.stage.cast[mi].bounds(s.t).unwrap();
+    assert!(((a[0] + a[2]) - (b[0] + b[2])).abs() <= 2.0, "{a:?} {b:?}");
+    assert!(((a[1] + a[3]) - (b[1] + b[3])).abs() <= 2.0, "{a:?} {b:?}");
+    s.save().unwrap();
+    let saved: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let man = saved["cast"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|m| m["name"] == "man")
+        .unwrap()
+        .clone();
+    assert_eq!(man["turn"], json!(f64::from(turn0) + 10.0));
+    assert_eq!(man["scale"][0].as_f64().unwrap() as f32, -scale[0]);
+    // The saved scene, turned and flipped, has no problem.
+    assert!(crate::scene_cmd::check(&path).unwrap().is_empty());
+    // Z undoes the flip, then the turn.
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast[mi].scale, scale);
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast[mi].turn, turn0);
+    std::fs::remove_file(&path).unwrap();
+}
+
+#[test]
+fn a_new_background_goes_into_the_open_scene() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-bg-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    let members = s.stage.cast.len();
+    let woods = root.join("assets/bg-georgia-woods/bg-georgia-woods.rig.json");
+    let quiet = root.join("assets/bg-georgia-woods/bg-quiet.rig.json");
+    // No background yet: one comes in behind the others.
+    assert_eq!(s.set_background(&woods).unwrap(), "background");
+    assert_eq!(s.stage.cast.len(), members + 1);
+    let bg = &s.stage.cast[0];
+    assert_eq!(
+        (bg.name.as_str(), bg.z, bg.at),
+        ("background", -1, [0.0, 0.0])
+    );
+    assert_eq!(
+        bg.rig,
+        "../assets/bg-georgia-woods/bg-georgia-woods.rig.json"
+    );
+    // A second one takes its place, with the same name.
+    s.set_background(&quiet).unwrap();
+    assert_eq!(s.stage.cast.len(), members + 1);
+    assert_eq!(
+        s.stage.cast[0].rig,
+        "../assets/bg-georgia-woods/bg-quiet.rig.json"
+    );
+    assert_eq!(s.unsaved(), 2);
+    // Z gives back the woods, and the stage loads them again.
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(
+        s.stage.cast[0].rig,
+        "../assets/bg-georgia-woods/bg-georgia-woods.rig.json"
+    );
+    // A rig that does not load changes nothing.
+    assert!(s.set_background(&root.join("no-such.rig.json")).is_err());
+    assert_eq!(s.stage.cast.len(), members + 1);
+    s.save().unwrap();
+    assert!(crate::scene_cmd::check(&path).unwrap().is_empty());
+    let saved: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    assert_eq!(
+        saved["cast"][0],
+        json!({"name": "background", "rig": "../assets/bg-georgia-woods/bg-georgia-woods.rig.json", "at": [0, 0], "z": -1})
+    );
+}
+
+#[test]
+fn a_click_on_empty_stage_picks_the_background_and_b_lets_it_move() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-bgheld-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    s.set_background(&root.join("assets/bg-georgia-woods/bg-georgia-woods.rig.json"))
+        .unwrap();
+    s.set_place(true);
+    step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
+    // The top left corner shows only the background.
+    let bg = s.stage.member("background").unwrap();
+    assert_eq!(s.member_at(2.0, 2.0), Some(bg));
+    // Held still: the click picks it, the drag does not move it.
+    step(&mut s, &[], true, 2.0, 2.0);
+    step(&mut s, &[], true, 30.0, 20.0);
+    step(&mut s, &[], false, 30.0, 20.0);
+    assert_eq!(s.picked.as_deref(), Some("background"));
+    assert_eq!(s.stage.cast[bg].at, [0.0, 0.0]);
+    assert!(s.note.contains("held still"), "{}", s.note);
+    // B lets it move: 16 picture pixels are 144 stage pixels.
+    step(&mut s, &[Act::FreeBackground], false, 2.0, 2.0);
+    step(&mut s, &[], true, 2.0, 2.0);
+    step(&mut s, &[], true, 18.0, 2.0);
+    step(&mut s, &[], false, 18.0, 2.0);
+    assert_eq!(s.stage.cast[bg].at, [144.0, 0.0]);
+    // B again holds it.
+    step(&mut s, &[Act::FreeBackground], false, 2.0, 2.0);
+    assert!(s.note.contains("held still"), "{}", s.note);
+    std::fs::remove_file(&path).unwrap();
+}

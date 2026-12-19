@@ -77,6 +77,8 @@ struct App {
     cutout: Option<cutout::Editor>,
     /// The form of Scene > New (B-027).
     new_scene: Option<new_scene::Form>,
+    /// Scene > Open: the box for a path outside `scenes/` (D33).
+    path_box: scenes::PathBox,
     /// Claude's copy of the open scene (B-039, D21).
     claude: claude::Claude,
     last: Instant,
@@ -127,6 +129,7 @@ impl App {
             cut_picker: backdrop::Picker::default(),
             cutout: None,
             new_scene: None,
+            path_box: scenes::PathBox::default(),
             claude: claude::Claude::default(),
             last: Instant::now(),
         }
@@ -270,6 +273,11 @@ impl App {
                             self.ask_open(path);
                         }
                     }
+                    ui.separator();
+                    if let Some(path) = self.path_box.show(ui) {
+                        ui.close();
+                        self.ask_open(path);
+                    }
                 });
                 let save = egui::Button::new("Save").shortcut_text("S");
                 if ui.add_enabled(has_scene, save).clicked() {
@@ -325,6 +333,14 @@ impl App {
                     ("One step to the back", "Page Down", Act::Behind),
                     ("A bit bigger", "+", Act::Bigger),
                     ("A bit smaller", "-", Act::Smaller),
+                    ("Turn 5 degrees", "R", Act::TurnRight),
+                    ("Turn 5 degrees back", "Shift+R", Act::TurnLeft),
+                    ("Flip left to right", "F", Act::Flip),
+                    (
+                        "Let the background move, or hold it",
+                        "B",
+                        Act::FreeBackground,
+                    ),
                     ("Remove the puppet and its keys", "Delete", Act::Remove),
                     ("Undo", "Z", Act::Undo),
                 ] {
@@ -417,6 +433,7 @@ impl App {
                     ("Next key of the joint (paused)", "]", Act::NextKey),
                     ("Undo the last key change", "Z", Act::Undo),
                     ("Lock or unlock the limit", "L", Act::Lock),
+                    ("Take the limit away", "Shift+L", Act::NoLimit),
                     ("Move the near edge of the limit here", "N", Act::Near),
                     (
                         "Next channel: turn, squash and stretch, move",
@@ -677,6 +694,7 @@ impl App {
             return;
         }
         // The crop editor takes the place of the scene while it is open.
+        let open = self.session.is_some();
         if let Some(ed) = &mut self.backdrop {
             ed.poll(&ctx, &self.root);
             let done = egui::Panel::right("backdrop")
@@ -684,7 +702,7 @@ impl App {
                 .default_size(330.0)
                 .show(ui, |ui| {
                     egui::ScrollArea::vertical()
-                        .show(ui, |ui| ed.form(ui, &self.root))
+                        .show(ui, |ui| ed.form(ui, &self.root, open))
                         .inner
                 })
                 .inner;
@@ -692,8 +710,18 @@ impl App {
             if ed.busy() {
                 ctx.request_repaint();
             }
-            if matches!(done, backdrop::Done::Close) {
-                self.backdrop = None;
+            match done {
+                backdrop::Done::Stay => {}
+                backdrop::Done::Close => self.backdrop = None,
+                backdrop::Done::Into(rig) => {
+                    self.backdrop = None;
+                    if let Some(s) = &mut self.session {
+                        match s.set_background(&rig) {
+                            Ok(_) => self.error = None,
+                            Err(e) => self.error = Some(e),
+                        }
+                    }
+                }
             }
             self.video.poll(&ctx);
             self.ask(&ctx);
@@ -732,6 +760,7 @@ impl App {
                 return;
             };
             let mut input = self.view.show(ui, s, self.mode, self.pending.is_none());
+            s.set_view(self.view.zoom());
             if self.mode == Mode::Puppet && self.pending.is_none() {
                 self.joint.steer(&mut input);
             }

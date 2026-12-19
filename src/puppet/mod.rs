@@ -15,7 +15,11 @@ mod step;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+mod tests_limits;
+#[cfg(test)]
 mod tests_props;
+#[cfg(test)]
+mod tests_zoom;
 mod window;
 
 use cast::Snap;
@@ -71,7 +75,7 @@ W  the whole puppet of the joint, or the joint alone
 A  auto-key on or off. On: a pose keys itself when you pick another part,
    play or change the drawing. Off: move the parts freely, also while the
    scene plays; nothing is keyed or saved, K keys the pose of the joint.
-L  lock or unlock the limit of the joint
+L  lock or unlock the limit of the joint    Shift+L  take the limit away (Z puts it back)
 N  move the near edge of the limit to this turn, and lock it
 Drag a yellow limit line, or the dot at its end, to move that edge.
 Z  undo the last key change  S  save the keys into the scene, the limits into the rig
@@ -83,6 +87,13 @@ edges and the lock into the rig.";
 
 /// The `ease` of a pose key: smooth from the key before it.
 const POSE_EASE: &str = "inout";
+
+/// The width of picture whose picture levels a session keeps: the
+/// stage's own width, so that a zoom stays sharp down to the pixels of
+/// the pictures (D30).
+pub(super) fn sharp_width(w: u32) -> u32 {
+    (STAGE_W as u32).max(w)
+}
 /// The tint of the picked part, as a part of 1, and its colour.
 const TINT: f32 = 0.22;
 const TINT_RGB: [f32; 3] = [255.0, 90.0, 60.0];
@@ -135,6 +146,8 @@ pub enum Act {
     SetKey,
     DeleteKey,
     Lock,
+    /// Shift+L: takes the limit of the picked joint away (D34).
+    NoLimit,
     Near,
     /// The next channel that a pose sets: turn, scale, move (B-025).
     NextChannel,
@@ -150,6 +163,12 @@ pub enum Act {
     Smaller,
     /// Cast work: take the picked puppet out, with its keys.
     Remove,
+    /// Cast work: turn the picked member a step, or flip it (D31).
+    TurnRight,
+    TurnLeft,
+    Flip,
+    /// Cast work: let the background move with a drag, or hold it still.
+    FreeBackground,
 }
 
 /// The input of one step: the acts, and what is held down now.
@@ -268,6 +287,9 @@ pub struct Session {
     /// The member that the last change scaled, so that many small steps
     /// of one scale are one change for Z.
     scaling: Option<String>,
+    /// Cast mode: false holds the background still, so a click on an
+    /// empty part of the stage picks it but a drag does not move it.
+    bg_free: bool,
     drawn: Option<Shown>,
     redraws: u32,
     rate: f32,

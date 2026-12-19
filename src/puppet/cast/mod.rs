@@ -5,7 +5,7 @@
 
 use super::{
     Act, Input, Limit, STAGE_W, Session, Step, apply_channel_take, cycle, highlight, is_prop,
-    layers, mark, movable, rig_limits, round3,
+    layers, mark, movable, rig_limits, round3, sharp_width,
 };
 use crate::format::{self, Pair};
 use crate::stage::{Stage, StageMember};
@@ -18,8 +18,10 @@ Cast > Add a puppet  puts a rig in the scene, on top of the others.
 Click a puppet or a prop to pick it. Drag it to move it (with auto-key on, a drag while it plays records move keys).  Tab, Shift+Tab  the next or the last puppet
 P, Shift+P  the next or the last prop (a one-part figure, such as a leaf)
 + or the mouse wheel up  a bit bigger    - or the wheel down  a bit smaller
+R, Shift+R  turn it 5 degrees one way or the other    F  flip it left to right
 Page Up  one step to the front           Page Down  one step to the back
 Delete  remove the picked puppet and all of its keys
+A click on an empty part of the stage picks the background. B lets it move with a drag, or holds it still again.
 Z  undo     S  save the cast and the keys into the scene     Space  play or pause";
 
 /// Each scale step changes the size by this part.
@@ -31,6 +33,8 @@ const NEW_FIT: f32 = 0.5;
 pub struct Snap {
     pub keys: Vec<Value>,
     pub cast: Vec<Value>,
+    /// The limits of the joints, by rig file and joint (D34).
+    pub limits: Vec<(PathBuf, String, Option<Limit>)>,
 }
 
 /// A drag of a cast member.
@@ -260,7 +264,18 @@ impl Session {
         Snap {
             keys: self.doc.keys_json(),
             cast: self.doc.cast_json(),
+            limits: self.limits_now(),
         }
+    }
+
+    /// The limit of each joint, by rig file and joint, for undo (D34).
+    pub(super) fn limits_now(&self) -> Vec<(PathBuf, String, Option<Limit>)> {
+        self.joints
+            .iter()
+            .zip(&self.saved)
+            .zip(&self.limits)
+            .map(|((j, (p, _)), l)| (p.clone(), j.name.clone(), *l))
+            .collect()
     }
 
     /// Z: goes back to the keys and the cast before the last change.
@@ -277,10 +292,26 @@ impl Session {
         } else {
             self.stage.set_keys(&self.doc.keys()?)?;
         }
+        // The limits as they were (D34). The joints are the same rig
+        // parts after the cast came back, so a rig and a name find them.
+        let mut limits_back = false;
+        for k in 0..self.joints.len() {
+            let key = (&self.saved[k].0, &self.joints[k].name);
+            if let Some((_, _, l)) = snap.limits.iter().find(|(p, n, _)| (p, n) == key)
+                && self.limits[k] != *l
+            {
+                self.limits[k] = *l;
+                limits_back = true;
+            }
+        }
         self.keys_version += 1;
         self.unsaved += 1;
         self.scaling = None;
-        self.note = "undone".into();
+        self.note = if limits_back {
+            "undone (with the limit)".into()
+        } else {
+            "undone".into()
+        };
         Ok(())
     }
 
@@ -331,7 +362,7 @@ impl Session {
             (stage_h / 2.0 - (b[1] + b[3]) / 2.0 * fit).round(),
         ];
         sm.at = at;
-        sm.keep_small_levels(self.w);
+        sm.keep_small_levels(sharp_width(self.w));
         let mut entry = json!({ "name": name, "rig": rel, "at": at_json(at) });
         if sm.scale != [1.0, 1.0] {
             entry["scale"] = scale_json(sm.scale);
@@ -398,13 +429,20 @@ impl Session {
         // Load the new members first, so that an error changes nothing.
         let mut new: Vec<StageMember> = Vec::new();
         for m in &members {
-            if self.stage.member(&m.name).is_none() {
+            if !self
+                .stage
+                .cast
+                .iter()
+                .any(|o| o.name == m.name && o.rig == m.rig)
+            {
                 let mut sm = Stage::load_member(&self.scene, m)?;
-                sm.keep_small_levels(self.w);
+                sm.keep_small_levels(sharp_width(self.w));
                 new.push(sm);
             }
         }
         let mut old = std::mem::take(&mut self.stage.cast);
+        // A member with a new rig (D32) loads anew: the old one goes.
+        old.retain(|o| members.iter().any(|m| m.name == o.name && m.rig == o.rig));
         old.append(&mut new);
         let mut cast = Vec::new();
         for m in &members {
@@ -607,8 +645,26 @@ impl Session {
             ((self.playhead * fps + 1e-3).floor() as u32).min((length * fps) as u32 - 1) as f32
                 / fps
         };
+        if input.has(Act::FreeBackground) {
+            self.bg_free = !self.bg_free;
+            self.note = if self.bg_free {
+                "the background can move now: drag it (B holds it still)".into()
+            } else {
+                "the background is held still (B lets it move)".into()
+            };
+        }
         if press {
             match self.member_at(x, y) {
+                Some(mi) if self.stage.cast[mi].z < 0 && !self.bg_free => {
+                    // The background: picked, but held still.
+                    self.picked = Some(self.stage.cast[mi].name.clone());
+                    self.scaling = None;
+                    self.keys_version += 1;
+                    self.note = format!(
+                        "picked {}: it is held still (B lets it move)",
+                        self.stage.cast[mi].name
+                    );
+                }
                 Some(mi) => {
                     let m = &self.stage.cast[mi];
                     let name = m.name.clone();
@@ -647,7 +703,7 @@ impl Session {
             self.step_cast_take(input, now_t)?;
         } else if let Some(drag) = &self.place_drag {
             if input.mouse_down {
-                let k = STAGE_W / self.w as f32;
+                let k = 1.0 / self.stage.picture_per_stage(self.w);
                 let at = [
                     (drag.at[0] + (x - drag.from.0) * k).round(),
                     (drag.at[1] + (y - drag.from.1) * k).round(),
@@ -715,6 +771,7 @@ impl Session {
                 self.set_place_of(&name, None, Some(s));
                 self.note = format!("{name}: scale {}", round3(s[0].abs()));
             }
+            self.turn_or_flip(&name, input);
         }
 
         let fps = self.fps;
@@ -737,21 +794,24 @@ impl Session {
             self.stage.draw_member(mi, t, &mut self.mask);
             highlight(&mut self.buf, w, h, &self.mask);
         }
-        let k = w as f32 / STAGE_W;
         let at = self.stage.cast[mi].at;
+        let mut p = [tiny_skia::Point::from_xy(at[0], at[1])];
+        self.stage.view_of(w).map_points(&mut p);
         mark(
             &mut self.buf,
             w,
             h,
-            at[0] * k,
-            at[1] * k,
+            p[0].x,
+            p[0].y,
             self.place_drag.is_some(),
         );
     }
 }
 
+mod background;
 #[cfg(test)]
 mod tests;
+mod turn;
 
 impl Session {
     /// One step of a Cast-mode take (D27): while the button is held and
