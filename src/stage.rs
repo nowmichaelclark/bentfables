@@ -73,6 +73,8 @@ pub struct Stage {
     pub seed: u64,
     pub paper_grey: f32,
     pub grain: f32,
+    /// The grain changes with each drawing (`paper.boil`).
+    pub boil: bool,
     /// The music of the scene, if it has one (B-002).
     pub music: Option<crate::music::Music>,
     /// In draw order.
@@ -152,6 +154,7 @@ impl Stage {
             seed: scene.seed,
             paper_grey: scene.paper.grey,
             grain: scene.paper.grain,
+            boil: scene.paper.boil,
             music: scene.music.clone(),
             cast,
             live: None,

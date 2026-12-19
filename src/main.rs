@@ -219,10 +219,10 @@ fn run(args: &Args) -> Result<(), String> {
     Ok(())
 }
 
-/// Draws the frame of drawing time `t` at `width` × 3/4 `width`, with grain.
-fn frame(stage: &stage::Stage, t: f32, pix: &mut Pixmap, grain: &grain::Grain) {
+/// Draws the frame of drawing `d` (at time `t`), with the grain of `d`.
+fn frame(stage: &stage::Stage, d: u32, t: f32, pix: &mut Pixmap, grain: &grain::Grain) {
     stage.draw(t, pix);
-    grain.apply(pix);
+    grain.apply_drawing(pix, d);
 }
 
 /// The music of the scene as a WAV file for ffmpeg, for as long as the
@@ -309,7 +309,7 @@ fn write_video(stage: &stage::Stage, out: &PathBuf, size: Size) -> Result<(), St
         .map_err(|e| format!("cannot start ffmpeg: {e}"))?;
     let mut pipe = child.stdin.take().expect("piped stdin");
 
-    let grain = grain::Grain::new(stage.seed, stage.grain, w, h);
+    let grain = grain::Grain::of_scene(stage.seed, stage.grain, stage.boil, w, h);
     let mut pix = Pixmap::new(w, h).expect("non-zero size");
     let frames = stage.frames();
     let mut last_drawing = None;
@@ -317,7 +317,7 @@ fn write_video(stage: &stage::Stage, out: &PathBuf, size: Size) -> Result<(), St
         let (d, t) = anim::drawing_of_frame(n, stage.drawn_fps);
         // A held drawing is sent again without drawing it again.
         if last_drawing != Some(d) {
-            frame(stage, t, &mut pix, &grain);
+            frame(stage, d, t, &mut pix, &grain);
             last_drawing = Some(d);
         }
         if let Err(e) = pipe.write_all(pix.data()) {
@@ -346,14 +346,14 @@ fn write_sheet(stage: &stage::Stage, path: &PathBuf) -> Result<(), String> {
     const CH: u32 = 240;
     let mut sheet = Pixmap::new(COLS * CW, ROWS * CH).expect("non-zero size");
     let mut cell = Pixmap::new(CW, CH).expect("non-zero size");
-    let grain = grain::Grain::new(stage.seed, stage.grain, CW, CH);
+    let grain = grain::Grain::of_scene(stage.seed, stage.grain, stage.boil, CW, CH);
     let last = stage.frames().saturating_sub(1);
     let count = COLS * ROWS;
     let mut shown = Vec::new();
     for i in 0..count {
         let n = (i * last + (count - 1) / 2) / (count - 1);
-        let (_, t) = anim::drawing_of_frame(n, stage.drawn_fps);
-        frame(stage, t, &mut cell, &grain);
+        let (d, t) = anim::drawing_of_frame(n, stage.drawn_fps);
+        frame(stage, d, t, &mut cell, &grain);
         // A black line on the left and top of each cell.
         let (cx, cy) = ((i % COLS) * CW, (i / COLS) * CH);
         sheet.draw_pixmap(

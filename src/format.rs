@@ -100,6 +100,10 @@ pub struct Paper {
     pub grey: f32,
     #[serde(default = "default_grain")]
     pub grain: f32,
+    /// True: the grain changes with each drawing, like old film (a
+    /// "boil"). Default false: the paper stays still.
+    #[serde(default)]
+    pub boil: bool,
 }
 
 fn default_paper_grey() -> f32 {
@@ -114,6 +118,7 @@ impl Default for Paper {
         Paper {
             grey: default_paper_grey(),
             grain: default_grain(),
+            boil: false,
         }
     }
 }
