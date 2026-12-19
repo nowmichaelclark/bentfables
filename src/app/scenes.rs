@@ -62,7 +62,11 @@ mod tests {
         for e in std::fs::read_dir(&dir).unwrap().flatten() {
             let p = e.path();
             let ext = p.extension().and_then(|x| x.to_str()).unwrap_or("");
-            assert!(!["py", "sh", "js"].contains(&ext), "a script: {}", p.display());
+            assert!(
+                !["py", "sh", "js"].contains(&ext),
+                "a script: {}",
+                p.display()
+            );
         }
         for p in list(Path::new(env!("CARGO_MANIFEST_DIR"))) {
             if name(&p).starts_with("skunk") {
