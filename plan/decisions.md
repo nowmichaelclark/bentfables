@@ -34,6 +34,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D28 | The skunk scene gets no music ("Skip adding music to the skunk scene"). | Mikey, 2026-12-19 |
 | D29 | The Rust tool owns the skunk scenes: they are changed with the app and `bent scene`, and `scenes/skunk_scene.py` is gone ("make the rust tool the only owner"). | Mikey, 2026-12-19 |
 | D30 | A zoom of the stage stays sharp: the app draws the stage again at the zoom, down to the pictures' own pixels ("sharp zoom is also a good idea"). | Mikey, 2026-12-19 |
+| D31 | The app turns and flips a whole cast member ("turn and flip would also be a good idea"). The keys are Claude's pick: in Cast mode R and Shift+R turn the picked member 5 degrees on its `at`, and F flips it left to right in place. | Mikey, 2026-12-19 (the keys: Claude) |
 
 ## Decided against
 

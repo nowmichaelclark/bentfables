@@ -18,6 +18,7 @@ Cast > Add a puppet  puts a rig in the scene, on top of the others.
 Click a puppet or a prop to pick it. Drag it to move it (with auto-key on, a drag while it plays records move keys).  Tab, Shift+Tab  the next or the last puppet
 P, Shift+P  the next or the last prop (a one-part figure, such as a leaf)
 + or the mouse wheel up  a bit bigger    - or the wheel down  a bit smaller
+R, Shift+R  turn it 5 degrees one way or the other    F  flip it left to right
 Page Up  one step to the front           Page Down  one step to the back
 Delete  remove the picked puppet and all of its keys
 Z  undo     S  save the cast and the keys into the scene     Space  play or pause";
@@ -715,6 +716,7 @@ impl Session {
                 self.set_place_of(&name, None, Some(s));
                 self.note = format!("{name}: scale {}", round3(s[0].abs()));
             }
+            self.turn_or_flip(&name, input);
         }
 
         let fps = self.fps;
@@ -753,6 +755,7 @@ impl Session {
 
 #[cfg(test)]
 mod tests;
+mod turn;
 
 impl Session {
     /// One step of a Cast-mode take (D27): while the button is held and
