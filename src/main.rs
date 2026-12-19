@@ -2,17 +2,15 @@
 //! `bent` alone opens the app (B-016).
 //! The formats are in `plan/format.md`, the output in `plan/tech.md`.
 
-mod anim;
+// The scene player is the library (src/lib.rs), shared with Broken Friends.
+use bentfables::{anim, format, grain, music, stage};
+
 mod app;
 mod backdrop;
 mod commons;
 mod cut;
-mod format;
-mod grain;
-mod music;
 mod puppet;
 mod scene_cmd;
-mod stage;
 
 use std::io::Write;
 use std::path::PathBuf;
