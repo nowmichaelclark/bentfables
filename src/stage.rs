@@ -54,6 +54,8 @@ pub struct StagePart {
 
 pub struct StageMember {
     pub name: String,
+    /// The rig, as the scene names it. A new rig loads the member anew.
+    pub rig: String,
     pub at: [f32; 2],
     pub turn: f32,
     pub scale: [f32; 2],
@@ -739,6 +741,7 @@ fn load_member(
 
     Ok(StageMember {
         name: m.name.clone(),
+        rig: m.rig.clone(),
         at: m.at,
         turn: m.turn,
         scale: m.scale.unwrap_or(Pair::One(1.0)).xy(),

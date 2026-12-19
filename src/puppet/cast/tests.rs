@@ -333,3 +333,54 @@ fn r_turns_and_f_flips_the_picked_member() {
     assert_eq!(s.stage.cast[mi].turn, turn0);
     std::fs::remove_file(&path).unwrap();
 }
+
+#[test]
+fn a_new_background_goes_into_the_open_scene() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-bg-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    let members = s.stage.cast.len();
+    let woods = root.join("assets/bg-georgia-woods/bg-georgia-woods.rig.json");
+    let quiet = root.join("assets/bg-georgia-woods/bg-quiet.rig.json");
+    // No background yet: one comes in behind the others.
+    assert_eq!(s.set_background(&woods).unwrap(), "background");
+    assert_eq!(s.stage.cast.len(), members + 1);
+    let bg = &s.stage.cast[0];
+    assert_eq!(
+        (bg.name.as_str(), bg.z, bg.at),
+        ("background", -1, [0.0, 0.0])
+    );
+    assert_eq!(
+        bg.rig,
+        "../assets/bg-georgia-woods/bg-georgia-woods.rig.json"
+    );
+    // A second one takes its place, with the same name.
+    s.set_background(&quiet).unwrap();
+    assert_eq!(s.stage.cast.len(), members + 1);
+    assert_eq!(
+        s.stage.cast[0].rig,
+        "../assets/bg-georgia-woods/bg-quiet.rig.json"
+    );
+    assert_eq!(s.unsaved(), 2);
+    // Z gives back the woods, and the stage loads them again.
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(
+        s.stage.cast[0].rig,
+        "../assets/bg-georgia-woods/bg-georgia-woods.rig.json"
+    );
+    // A rig that does not load changes nothing.
+    assert!(s.set_background(&root.join("no-such.rig.json")).is_err());
+    assert_eq!(s.stage.cast.len(), members + 1);
+    s.save().unwrap();
+    assert!(crate::scene_cmd::check(&path).unwrap().is_empty());
+    let saved: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    std::fs::remove_file(&path).unwrap();
+    assert_eq!(
+        saved["cast"][0],
+        json!({"name": "background", "rig": "../assets/bg-georgia-woods/bg-georgia-woods.rig.json", "at": [0, 0], "z": -1})
+    );
+}
