@@ -129,7 +129,7 @@ The top fields:
 | `paper` | no | The paper behind the cast: `grey` (default 0.92), `grain`, the strength of the grain (default 0.05), and `boil` (default false): true changes the grain with each drawing, round 3 patterns, like old film. The grain covers the whole frame. |
 | `cast` | yes | The figures and props on the stage. A prop is a rig with one part. |
 | `keys` | no | The keys, in any order. |
-| `music` | no | The music (B-002): `{ "seed": 1, "request": "bpm=100" }`, a Ballad Falls seed and a request in Ballad Falls' words (`""` asks for nothing). The sound is made again at each render, never kept as a file. See `tech.md`, "Music". |
+| `music` | no | The music (B-002): `{ "seed": 1, "request": "bpm=100" }`, a Ballad Falls seed and a request in Ballad Falls' words (`""` asks for nothing). `changes` (optional) lists changes in time order: `{ "at": 4.0, "seed": 3, "request": "bpm=80", "moment": "bar", "fade": 1.5 }` asks at `at` s for a new loop, which starts at the next `moment` (now, beat, bar, phrase or pass; default bar) that Ballad Falls can still reach (about 0.7 s on), in a crossfade of `fade` s (default 1). Beats and bars of keys follow the first music. The sound is made again at each render, never kept as a file. See `tech.md`, "Music". |
 
 The fields of a cast member:
 

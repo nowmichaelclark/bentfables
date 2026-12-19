@@ -241,7 +241,10 @@ fn sound(stage: &stage::Stage, out: &std::path::Path) -> Result<Option<Sound>, S
     };
     let seconds = f64::from(stage.frames()) / f64::from(format::VIDEO_FPS);
     eprintln!("bent: making the music (seed {}, {seconds} s)", m.seed);
-    let samples = music::render(m, seconds)?;
+    let (samples, begun) = music::render_with_changes(m, seconds)?;
+    for (i, t) in begun.iter().enumerate() {
+        eprintln!("bent: the music changes ({}) at {t:.3} s", i + 2);
+    }
     let name = format!(
         ".{}.{}.wav",
         out.file_name().and_then(|n| n.to_str()).unwrap_or("bent"),

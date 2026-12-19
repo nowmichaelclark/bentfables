@@ -8,7 +8,7 @@
 //! beat 1 is at 0.05 s and beat `n` at 0.05 + (n - 1) × 60 / bpm.
 
 use dlcore::Core;
-use dlcore::player::{Player, Request};
+use dlcore::player::{CROSSFADE, Handover, Moment, Player, Request};
 use std::io::Write;
 use std::path::Path;
 
@@ -27,6 +27,50 @@ pub struct Music {
     pub seed: u32,
     #[serde(default)]
     pub request: String,
+    /// Changes of the music partway through, in time order. The
+    /// beats and bars of the keys follow the first music.
+    #[serde(default)]
+    pub changes: Vec<Change>,
+}
+
+/// A change of the music partway through the scene: at `at` seconds it
+/// asks Ballad Falls for the loop of `seed` and `request`, which starts
+/// at the next `moment` (`now`, `beat`, `bar`, `phrase` or `pass`,
+/// default `bar`) that Ballad Falls can still reach (it makes the loop
+/// first, about 0.7 s), and takes over in a crossfade of `fade` seconds
+/// (default Ballad Falls' 1 s), as the game music will.
+#[derive(serde::Deserialize, Debug, Clone, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct Change {
+    pub at: f64,
+    pub seed: u32,
+    #[serde(default)]
+    pub request: String,
+    #[serde(default = "default_moment")]
+    pub moment: String,
+    pub fade: Option<f64>,
+}
+
+fn default_moment() -> String {
+    "bar".into()
+}
+
+impl Change {
+    fn moment(&self) -> Result<Moment, String> {
+        Ok(match self.moment.as_str() {
+            "now" => Moment::Now,
+            "beat" => Moment::Beat,
+            "bar" => Moment::Bar,
+            "phrase" => Moment::Phrase,
+            "pass" => Moment::Pass,
+            m => {
+                return Err(format!(
+                    "music change at {} s: moment {m:?} is not now, beat, bar, phrase or pass",
+                    self.at
+                ));
+            }
+        })
+    }
 }
 
 /// What the keys need to know of the music: its tempo and its bars.
@@ -107,33 +151,69 @@ fn grid_here(m: &Music) -> Result<Grid, String> {
 
 /// The sound of the first `seconds` of the music, left and right samples
 /// in turn, with the fade at the end.
+#[cfg(test)]
 pub fn render(m: &Music, seconds: f64) -> Result<Vec<f32>, String> {
+    Ok(render_with_changes(m, seconds)?.0)
+}
+
+/// `render`, and the time at which each change of the music begins to
+/// play (its moment), for the changes that begin before the end.
+pub fn render_with_changes(m: &Music, seconds: f64) -> Result<(Vec<f32>, Vec<f64>), String> {
     on_big_stack(|| render_here(m, seconds))
 }
 
-fn render_here(m: &Music, seconds: f64) -> Result<Vec<f32>, String> {
+fn render_here(m: &Music, seconds: f64) -> Result<(Vec<f32>, Vec<f64>), String> {
+    let mut asks = Vec::new();
+    for (i, c) in m.changes.iter().enumerate() {
+        if i > 0 && c.at < m.changes[i - 1].at {
+            return Err("the music changes must be in time order".into());
+        }
+        let req = Request::parse(&c.request)
+            .map_err(|e| format!("music change at {} s, request {:?}: {e}", c.at, c.request))?;
+        let fade = Handover::Crossfade(c.fade.unwrap_or(CROSSFADE));
+        asks.push((c.at, c.seed, req, c.moment()?, fade));
+    }
     let (mut core, mut player) = start(m)?;
     let frames = (seconds * f64::from(RATE)).round() as usize;
     let mut left = vec![0.0f32; frames];
     let mut right = vec![0.0f32; frames];
+    let mut next = 0;
+    let mut waiting = false;
+    let mut begun = Vec::new();
     {
+        let rate = f64::from(RATE);
         let mut out: Vec<&mut [f32]> = vec![&mut left, &mut right];
         core.render_with(&mut out, |core| {
+            let now = core.next_frame() as f64 / rate;
+            if waiting && let Some(t) = player.next_change() {
+                begun.push(t);
+                waiting = false;
+            }
+            if let Some((at, seed, req, moment, fade)) = asks.get(next)
+                && now >= *at
+            {
+                player.change(*seed, req, *moment, *fade);
+                next += 1;
+                waiting = true;
+            }
             player.decide(core);
         })
         .map_err(|e| e.message().to_string())?;
     }
+    begun.retain(|&t| t < seconds);
     let fade = ((FADE * f64::from(RATE)) as usize).min(frames);
     for i in 0..fade {
         let g = i as f32 / fade as f32;
         left[frames - 1 - i] *= g;
         right[frames - 1 - i] *= g;
     }
-    Ok(left
-        .iter()
-        .zip(&right)
-        .flat_map(|(&l, &r)| [l, r])
-        .collect())
+    Ok((
+        left.iter()
+            .zip(&right)
+            .flat_map(|(&l, &r)| [l, r])
+            .collect(),
+        begun,
+    ))
 }
 
 /// Writes interleaved stereo samples as a 32-bit float WAV file.
@@ -169,6 +249,7 @@ mod tests {
         Music {
             seed,
             request: request.into(),
+            changes: Vec::new(),
         }
     }
 
@@ -201,5 +282,51 @@ mod tests {
         let loud = a.iter().fold(0.0f32, |x, s| x.max(s.abs()));
         assert!(loud > 0.01 && loud <= 1.0, "peak {loud}");
         assert_eq!(*a.last().unwrap(), 0.0, "the fade ends at silence");
+    }
+
+    #[test]
+    fn the_music_changes_at_the_next_bar_after_its_time() {
+        let plain = m(1, "bpm=100");
+        let mut changing = plain.clone();
+        changing.changes.push(Change {
+            at: 2.0,
+            seed: 7,
+            request: "bpm=140".into(),
+            moment: "bar".into(),
+            fade: Some(0.5),
+        });
+        let (a, begun) = render_with_changes(&changing, 8.0).unwrap();
+        assert_eq!(begun.len(), 1, "{begun:?}");
+        let g = grid(&plain).unwrap();
+        // The first bar line of the first music that Ballad Falls can
+        // still reach after 2 s: it makes the new loop first (its lead,
+        // 0.68 s at 48 kHz), so the 2.45 s line is too near.
+        let bar = 60.0 / g.bpm * g.beats_per_bar;
+        assert!(
+            begun[0] >= 2.0 + 0.6 && begun[0] <= 2.0 + 0.7 + bar,
+            "{begun:?}"
+        );
+        let steps = (begun[0] - g.beat(1.0)) / (bar / 4.0);
+        assert!(
+            (steps - steps.round()).abs() < 1e-6,
+            "not on a beat: {begun:?}"
+        );
+        let b = render(&plain, 8.0).unwrap();
+        let at = |t: f64| 2 * (t * f64::from(RATE)) as usize;
+        // Before the ask the sound is the same, after the crossfade not.
+        assert_eq!(a[..at(1.9)], b[..at(1.9)]);
+        assert_ne!(
+            a[at(begun[0] + 0.6)..at(7.0)],
+            b[at(begun[0] + 0.6)..at(7.0)]
+        );
+        // The same scene, the same sound.
+        assert_eq!(a, render(&changing, 8.0).unwrap());
+        // A moment that Ballad Falls has no name for is an error.
+        changing.changes[0].moment = "soon".into();
+        assert!(
+            render(&changing, 1.0)
+                .unwrap_err()
+                .contains("not now, beat")
+        );
     }
 }

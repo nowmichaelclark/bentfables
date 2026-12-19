@@ -162,3 +162,8 @@ picks for inbox lines; ask him when he tries the app.
 - **The boil.** `paper.boil` (off by default) changes the grain with
   each drawing, round 3 patterns of the scene's seed. The app shows it
   too. Ask Mikey: 3 patterns, or a new one for each drawing?
+- **Music that changes.** `music.changes` asks Ballad Falls for a new
+  loop at a time, and it starts at the next bar (or beat, phrase, pass)
+  that Ballad Falls can reach, with a crossfade (default 1 s). The keys'
+  beats and bars follow the first music only. Ask Mikey: should beats
+  after a change follow the new tempo?
