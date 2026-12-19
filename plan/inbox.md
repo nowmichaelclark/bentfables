@@ -18,7 +18,6 @@ Ideas for later, one line each.
 - The app: a file dialog to open a scene outside `scenes/` (B-016 lists only `scenes/*.scene.json`).
 - The app: put a new background into the open scene from the Background panel (B-018 only makes `assets/bg-<name>/`; B-019 adds cast members).
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
-- The app: a tool to turn a whole cast member (its `turn`). Only `bent scene cast turn` sets it now (2026-12-12).
 - The app: a click on an empty part of the stage picks the background in Cast mode, so a drag can move it. Maybe lock the background member.
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.
 - A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).

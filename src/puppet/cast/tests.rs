@@ -283,3 +283,53 @@ fn a_cast_drag_while_playing_keys_only_with_auto_key() {
         }
     }
 }
+
+#[test]
+fn r_turns_and_f_flips_the_picked_member() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-turn-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    s.set_place(true);
+    step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
+    assert_eq!(s.picked.as_deref(), Some("man"));
+    let mi = s.stage.member("man").unwrap();
+    let turn0 = s.stage.cast[mi].turn;
+    // Three steps one way are one change; one step back.
+    for _ in 0..3 {
+        step(&mut s, &[Act::TurnRight], false, 0.0, 0.0);
+    }
+    step(&mut s, &[Act::TurnLeft], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast[mi].turn, turn0 + 10.0);
+    assert_eq!(s.unsaved(), 1);
+    // F flips it and keeps the middle of its box.
+    let b = s.stage.cast[mi].bounds(s.t).unwrap();
+    let scale = s.stage.cast[mi].scale;
+    step(&mut s, &[Act::Flip], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast[mi].scale, [-scale[0], scale[1]]);
+    let a = s.stage.cast[mi].bounds(s.t).unwrap();
+    assert!(((a[0] + a[2]) - (b[0] + b[2])).abs() <= 2.0, "{a:?} {b:?}");
+    assert!(((a[1] + a[3]) - (b[1] + b[3])).abs() <= 2.0, "{a:?} {b:?}");
+    s.save().unwrap();
+    let saved: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+    let man = saved["cast"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|m| m["name"] == "man")
+        .unwrap()
+        .clone();
+    assert_eq!(man["turn"], json!(f64::from(turn0) + 10.0));
+    assert_eq!(man["scale"][0].as_f64().unwrap() as f32, -scale[0]);
+    // The saved scene, turned and flipped, has no problem.
+    assert!(crate::scene_cmd::check(&path).unwrap().is_empty());
+    // Z undoes the flip, then the turn.
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast[mi].scale, scale);
+    step(&mut s, &[Act::Undo], false, 0.0, 0.0);
+    assert_eq!(s.stage.cast[mi].turn, turn0);
+    std::fs::remove_file(&path).unwrap();
+}

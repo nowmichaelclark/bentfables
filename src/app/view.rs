@@ -289,6 +289,9 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         K::Plus | K::Equals if cast => Act::Bigger,
         K::Minus if cast => Act::Smaller,
         K::Delete if cast => Act::Remove,
+        K::R if cast && shift => Act::TurnLeft,
+        K::R if cast => Act::TurnRight,
+        K::F if cast => Act::Flip,
         K::Space => Act::PlayPause,
         K::Home => Act::Start,
         K::ArrowLeft => Act::Back,
@@ -313,7 +316,14 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
     };
     let steps = matches!(
         act,
-        Act::Back | Act::On | Act::LastKey | Act::NextKey | Act::Bigger | Act::Smaller
+        Act::Back
+            | Act::On
+            | Act::LastKey
+            | Act::NextKey
+            | Act::Bigger
+            | Act::Smaller
+            | Act::TurnRight
+            | Act::TurnLeft
     );
     if repeat && !steps {
         return None;
@@ -330,6 +340,9 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
             | Act::Bigger
             | Act::Smaller
             | Act::Remove
+            | Act::TurnRight
+            | Act::TurnLeft
+            | Act::Flip
             | Act::Undo
             | Act::Save
             | Act::Light
@@ -376,6 +389,10 @@ mod tests {
     fn cast_mode_has_its_own_keys() {
         let c = Mode::Cast;
         assert_eq!(act_of(egui::Key::PageUp, false, false, c), Some(Act::Front));
+        assert_eq!(act_of(egui::Key::R, false, true, c), Some(Act::TurnRight));
+        assert_eq!(act_of(egui::Key::R, true, false, c), Some(Act::TurnLeft));
+        assert_eq!(act_of(egui::Key::F, false, false, c), Some(Act::Flip));
+        assert_eq!(act_of(egui::Key::F, false, false, Mode::Play), None);
         assert_eq!(act_of(egui::Key::Minus, false, true, c), Some(Act::Smaller));
         assert_eq!(
             act_of(egui::Key::Tab, false, false, c),

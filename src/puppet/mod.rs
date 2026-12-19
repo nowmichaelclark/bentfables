@@ -159,6 +159,10 @@ pub enum Act {
     Smaller,
     /// Cast work: take the picked puppet out, with its keys.
     Remove,
+    /// Cast work: turn the picked member a step, or flip it (D31).
+    TurnRight,
+    TurnLeft,
+    Flip,
 }
 
 /// The input of one step: the acts, and what is held down now.

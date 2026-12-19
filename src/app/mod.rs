@@ -325,6 +325,9 @@ impl App {
                     ("One step to the back", "Page Down", Act::Behind),
                     ("A bit bigger", "+", Act::Bigger),
                     ("A bit smaller", "-", Act::Smaller),
+                    ("Turn 5 degrees", "R", Act::TurnRight),
+                    ("Turn 5 degrees back", "Shift+R", Act::TurnLeft),
+                    ("Flip left to right", "F", Act::Flip),
                     ("Remove the puppet and its keys", "Delete", Act::Remove),
                     ("Undo", "Z", Act::Undo),
                 ] {
