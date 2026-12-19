@@ -16,6 +16,8 @@ mod step;
 mod tests;
 #[cfg(test)]
 mod tests_props;
+#[cfg(test)]
+mod tests_zoom;
 mod window;
 
 use cast::Snap;
@@ -83,6 +85,13 @@ edges and the lock into the rig.";
 
 /// The `ease` of a pose key: smooth from the key before it.
 const POSE_EASE: &str = "inout";
+
+/// The width of picture whose picture levels a session keeps: the
+/// stage's own width, so that a zoom stays sharp down to the pixels of
+/// the pictures (D30).
+pub(super) fn sharp_width(w: u32) -> u32 {
+    (STAGE_W as u32).max(w)
+}
 /// The tint of the picked part, as a part of 1, and its colour.
 const TINT: f32 = 0.22;
 const TINT_RGB: [f32; 3] = [255.0, 90.0, 60.0];
