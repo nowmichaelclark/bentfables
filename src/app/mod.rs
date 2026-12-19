@@ -77,6 +77,8 @@ struct App {
     cutout: Option<cutout::Editor>,
     /// The form of Scene > New (B-027).
     new_scene: Option<new_scene::Form>,
+    /// Scene > Open: the box for a path outside `scenes/` (D33).
+    path_box: scenes::PathBox,
     /// Claude's copy of the open scene (B-039, D21).
     claude: claude::Claude,
     last: Instant,
@@ -127,6 +129,7 @@ impl App {
             cut_picker: backdrop::Picker::default(),
             cutout: None,
             new_scene: None,
+            path_box: scenes::PathBox::default(),
             claude: claude::Claude::default(),
             last: Instant::now(),
         }
@@ -269,6 +272,11 @@ impl App {
                         if ui.button(name).clicked() {
                             self.ask_open(path);
                         }
+                    }
+                    ui.separator();
+                    if let Some(path) = self.path_box.show(ui) {
+                        ui.close();
+                        self.ask_open(path);
                     }
                 });
                 let save = egui::Button::new("Save").shortcut_text("S");

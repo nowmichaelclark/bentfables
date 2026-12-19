@@ -10,6 +10,7 @@
 mod cast;
 mod claude;
 mod joint_view;
+mod open_path;
 
 use super::App;
 use eframe::egui;
