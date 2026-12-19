@@ -26,6 +26,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
+      # The scene player alone, as Broken Friends links it.
+      - run: cargo clippy --lib --no-default-features -- -D warnings
       # The window tests (B-033) need no GPU. Tests that need a source
       # picture from ~/.cache/bentfables/ skip themselves here.
       - run: cargo test
