@@ -16,7 +16,6 @@ Ideas for later, one line each.
 - Let `bent cut` find onnxruntime without the Python venv (the `ort` crate's own download, or a system package), so the venv can go one day.
 - `bent puppet`: a key to remove the limit of a joint, and Z for limit changes (B-014 has neither).
 - The app: a file dialog to open a scene outside `scenes/` (B-016 lists only `scenes/*.scene.json`).
-- The app: put a new background into the open scene from the Background panel (B-018 only makes `assets/bg-<name>/`; B-019 adds cast members).
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
 - The app: a click on an empty part of the stage picks the background in Cast mode, so a drag can move it. Maybe lock the background member.
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.

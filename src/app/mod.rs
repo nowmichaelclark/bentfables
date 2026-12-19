@@ -680,6 +680,7 @@ impl App {
             return;
         }
         // The crop editor takes the place of the scene while it is open.
+        let open = self.session.is_some();
         if let Some(ed) = &mut self.backdrop {
             ed.poll(&ctx, &self.root);
             let done = egui::Panel::right("backdrop")
@@ -687,7 +688,7 @@ impl App {
                 .default_size(330.0)
                 .show(ui, |ui| {
                     egui::ScrollArea::vertical()
-                        .show(ui, |ui| ed.form(ui, &self.root))
+                        .show(ui, |ui| ed.form(ui, &self.root, open))
                         .inner
                 })
                 .inner;
@@ -695,8 +696,18 @@ impl App {
             if ed.busy() {
                 ctx.request_repaint();
             }
-            if matches!(done, backdrop::Done::Close) {
-                self.backdrop = None;
+            match done {
+                backdrop::Done::Stay => {}
+                backdrop::Done::Close => self.backdrop = None,
+                backdrop::Done::Into(rig) => {
+                    self.backdrop = None;
+                    if let Some(s) = &mut self.session {
+                        match s.set_background(&rig) {
+                            Ok(_) => self.error = None,
+                            Err(e) => self.error = Some(e),
+                        }
+                    }
+                }
             }
             self.video.poll(&ctx);
             self.ask(&ctx);

@@ -109,6 +109,8 @@ enum Drag {
 pub enum Done {
     Stay,
     Close,
+    /// Put this background rig into the open scene and close (D32).
+    Into(PathBuf),
 }
 
 pub struct Editor {
@@ -294,7 +296,8 @@ impl Editor {
     }
 
     /// The side panel: the source, the licence and the look.
-    pub fn form(&mut self, ui: &mut egui::Ui, root: &Path) -> Done {
+    /// `open`: a scene is open, so the made background can go into it.
+    pub fn form(&mut self, ui: &mut egui::Ui, root: &Path, open: bool) -> Done {
         let mut done = Done::Stay;
         ui.heading("Background from a picture");
         ui.label(
@@ -393,10 +396,29 @@ impl Editor {
         if let Some(l) = &self.line {
             ui.label(l);
         }
-        if let Some(dir) = &self.made
-            && ui.button("Show the folder").clicked()
-        {
-            super::video::watch(dir);
+        if let Some(dir) = &self.made {
+            if ui.button("Show the folder").clicked() {
+                super::video::watch(dir);
+            }
+            if let Some(rigs) = made_rigs(dir) {
+                ui.horizontal(|ui| {
+                    if ui
+                        .add_enabled(open, egui::Button::new("Put it into the open scene"))
+                        .clicked()
+                    {
+                        done = Done::Into(rigs.0.clone());
+                    }
+                    if ui
+                        .add_enabled(open, egui::Button::new("Put the quiet one in"))
+                        .clicked()
+                    {
+                        done = Done::Into(rigs.1.clone());
+                    }
+                });
+                if !open {
+                    ui.small("Open a scene to put the background into it.");
+                }
+            }
         }
         if let Some(e) = &self.error {
             ui.colored_label(egui::Color32::from_rgb(230, 40, 40), e);
@@ -645,6 +667,15 @@ impl Editor {
 }
 
 /// The background name from a file name: up to four words.
+/// The two rigs that `bent backdrop` made in `dir`: the background and
+/// its quiet copy. None if either is missing.
+pub fn made_rigs(dir: &Path) -> Option<(PathBuf, PathBuf)> {
+    let name = dir.file_name()?.to_str()?;
+    let plain = dir.join(format!("{name}.rig.json"));
+    let quiet = dir.join("bg-quiet.rig.json");
+    (plain.is_file() && quiet.is_file()).then_some((plain, quiet))
+}
+
 fn name_from(picture: &Path) -> String {
     let stem = picture
         .file_stem()
@@ -727,6 +758,16 @@ mod tests {
         assert!(!e.not_ai, "a new picture is checked again (D6)");
         assert_eq!(e.spec().crop, [0, 0, 1600, 1200]);
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn the_made_rigs_are_the_background_and_its_quiet_copy() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let dir = root.join("assets/bg-georgia-woods");
+        let (plain, quiet) = made_rigs(&dir).unwrap();
+        assert!(plain.ends_with("bg-georgia-woods.rig.json"));
+        assert!(quiet.ends_with("bg-quiet.rig.json"));
+        assert!(made_rigs(&root.join("assets")).is_none());
     }
 
     #[test]

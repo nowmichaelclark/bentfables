@@ -399,13 +399,20 @@ impl Session {
         // Load the new members first, so that an error changes nothing.
         let mut new: Vec<StageMember> = Vec::new();
         for m in &members {
-            if self.stage.member(&m.name).is_none() {
+            if !self
+                .stage
+                .cast
+                .iter()
+                .any(|o| o.name == m.name && o.rig == m.rig)
+            {
                 let mut sm = Stage::load_member(&self.scene, m)?;
                 sm.keep_small_levels(sharp_width(self.w));
                 new.push(sm);
             }
         }
         let mut old = std::mem::take(&mut self.stage.cast);
+        // A member with a new rig (D32) loads anew: the old one goes.
+        old.retain(|o| members.iter().any(|m| m.name == o.name && m.rig == o.rig));
         old.append(&mut new);
         let mut cast = Vec::new();
         for m in &members {
@@ -753,6 +760,7 @@ impl Session {
     }
 }
 
+mod background;
 #[cfg(test)]
 mod tests;
 mod turn;
