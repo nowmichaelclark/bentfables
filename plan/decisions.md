@@ -37,6 +37,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D31 | The app turns and flips a whole cast member ("turn and flip would also be a good idea"). The keys are Claude's pick: in Cast mode R and Shift+R turn the picked member 5 degrees on its `at`, and F flips it left to right in place. | Mikey, 2026-12-19 (the keys: Claude) |
 | D32 | A new background goes into the open scene from the Background panel ("background into the open scene sounds good"). Claude's pick: it replaces the scene's background (the member behind the others, its name, place and keys stay), or comes in as `background` at [0, 0], `z` -1; the panel offers the plain or the quiet copy. | Mikey, 2026-12-19 (the details: Claude) |
 | D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box under Scene > Open takes a pasted path (quotes, a `file://` link and `~` work), with no new file-picker library. | Mikey, 2026-12-19 (the box: Claude) |
+| D35 | No grain that changes with each drawing ("We don't need film grain"). The paper grain stays the same in every drawing; the `paper.boil` option of PR 30 is taken out again. | Mikey, 2026-12-19 |
 
 ## Decided against
 

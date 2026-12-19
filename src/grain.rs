@@ -33,65 +33,13 @@ fn noise(seed: u64, layer: u64, sx: f32, sy: f32, cell: f32) -> f32 {
     top + (bottom - top) * ty
 }
 
-/// With a boil, the grain goes round this many patterns, one for each
-/// drawing, as old film does (the scene's `paper.boil`).
-pub const BOIL: usize = 3;
-
-/// The grain of one frame size: a factor for each pixel, about 1. With
-/// a boil, one such grain for each of `BOIL` drawings.
+/// The grain of one frame size: a factor for each pixel, about 1.
 pub struct Grain {
     factor: Vec<f32>,
-    more: Vec<Vec<f32>>,
 }
 
 impl Grain {
     pub fn new(seed: u64, strength: f32, width: u32, height: u32) -> Grain {
-        Grain {
-            factor: factors(seed, strength, width, height),
-            more: Vec::new(),
-        }
-    }
-
-    /// The grain of a scene: still, or with a boil (`BOIL` patterns).
-    /// The first pattern is the still grain of `seed`.
-    pub fn of_scene(seed: u64, strength: f32, boil: bool, width: u32, height: u32) -> Grain {
-        let mut g = Grain::new(seed, strength, width, height);
-        if boil {
-            for k in 1..BOIL as u64 {
-                let s = seed ^ k.wrapping_mul(0xD6E8_FEB8_6659_FD93);
-                g.more.push(factors(s, strength, width, height));
-            }
-        }
-        g
-    }
-
-    /// Multiplies each pixel by the grain of drawing `d`.
-    pub fn apply_drawing(&self, pix: &mut Pixmap, d: u32) {
-        let k = d as usize % (1 + self.more.len());
-        let f = if k == 0 {
-            &self.factor
-        } else {
-            &self.more[k - 1]
-        };
-        multiply(pix, f);
-    }
-
-    /// Multiplies each pixel by its grain. The frame must be opaque.
-    pub fn apply(&self, pix: &mut Pixmap) {
-        multiply(pix, &self.factor);
-    }
-}
-
-fn multiply(pix: &mut Pixmap, factor: &[f32]) {
-    for (px, f) in pix.data_mut().chunks_exact_mut(4).zip(factor) {
-        for c in &mut px[..3] {
-            *c = (*c as f32 * f).round().clamp(0.0, 255.0) as u8;
-        }
-    }
-}
-
-fn factors(seed: u64, strength: f32, width: u32, height: u32) -> Vec<f32> {
-    {
         let per_px = STAGE_W / width as f32;
         let mut factor = Vec::with_capacity((width * height) as usize);
         for y in 0..height {
@@ -104,40 +52,22 @@ fn factors(seed: u64, strength: f32, width: u32, height: u32) -> Vec<f32> {
                 factor.push(1.0 + strength * g);
             }
         }
-        factor
+        Grain { factor }
+    }
+
+    /// Multiplies each pixel by its grain. The frame must be opaque.
+    pub fn apply(&self, pix: &mut Pixmap) {
+        for (px, f) in pix.data_mut().chunks_exact_mut(4).zip(&self.factor) {
+            for c in &mut px[..3] {
+                *c = (*c as f32 * f).round().clamp(0.0, 255.0) as u8;
+            }
+        }
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn grey(w: u32, h: u32) -> Pixmap {
-        let mut p = Pixmap::new(w, h).unwrap();
-        p.fill(tiny_skia::Color::from_rgba8(200, 200, 200, 255));
-        p
-    }
-
-    /// The boil (paper.boil): off, every drawing has the same grain; on,
-    /// the grain goes round `BOIL` patterns, the first of them the still
-    /// grain, and the same seed gives the same patterns.
-    #[test]
-    fn a_boil_changes_the_grain_with_each_drawing() {
-        let drawn = |g: &Grain, d: u32| {
-            let mut p = grey(96, 72);
-            g.apply_drawing(&mut p, d);
-            p.data().to_vec()
-        };
-        let still = Grain::of_scene(7, 0.05, false, 96, 72);
-        assert_eq!(drawn(&still, 0), drawn(&still, 1));
-        let boil = Grain::of_scene(7, 0.05, true, 96, 72);
-        assert_eq!(drawn(&boil, 0), drawn(&still, 0));
-        assert_ne!(drawn(&boil, 1), drawn(&boil, 0));
-        assert_ne!(drawn(&boil, 2), drawn(&boil, 1));
-        assert_eq!(drawn(&boil, BOIL as u32), drawn(&boil, 0));
-        let again = Grain::of_scene(7, 0.05, true, 96, 72);
-        assert_eq!(drawn(&again, 1), drawn(&boil, 1));
-    }
 
     /// Same input, same video (CLAUDE.md): the same seed makes the same
     /// grain, and another seed makes another grain.
@@ -183,7 +113,6 @@ mod tests {
     fn apply_multiplies_and_clamps() {
         let g = Grain {
             factor: vec![1.5, 0.5],
-            more: Vec::new(),
         };
         let mut pix = Pixmap::new(2, 1).unwrap();
         pix.data_mut()

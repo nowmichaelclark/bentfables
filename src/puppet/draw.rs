@@ -244,7 +244,7 @@ impl Session {
         }
         let (w, h, t) = (self.w, self.h, self.t);
         draw_layers(&self.stage, &self.layers, t, &mut self.pix);
-        self.grain.apply_drawing(&mut self.pix, d);
+        self.grain.apply(&mut self.pix);
         to_buffer(&self.pix, &mut self.buf);
         self.edges = None;
         if self.place {
