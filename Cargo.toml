@@ -5,9 +5,22 @@ edition = "2024"
 license = "MIT"
 description = "Renders black and white cutout animations from rig and scene files"
 
+[lib]
+# The scene player (format, keys, drawing, grain, music): what a game needs
+# to play a scene from its files. Broken Friends links it with
+# `default-features = false`, which leaves out the app's windows and tools.
+name = "bentfables"
+path = "src/lib.rs"
+
 [[bin]]
 name = "bent"
 path = "src/main.rs"
+required-features = ["app"]
+
+[features]
+default = ["app"]
+# The `bent` app: the puppet window, the cutter and the video export.
+app = ["dep:minifb", "dep:ort", "dep:mozjpeg", "dep:png", "dep:sha2", "dep:eframe"]
 
 [dependencies]
 tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd", "png-format"] }
@@ -15,19 +28,19 @@ serde = { version = "1", features = ["derive"] }
 # preserve_order: the puppet saves a scene with its fields in the same order.
 serde_json = { version = "1", features = ["preserve_order"] }
 # The puppet window (B-011). X11 only: it loads libX11 at run time (XWayland on Wayland).
-minifb = { version = "0.29", default-features = false, features = ["x11"] }
+minifb = { version = "0.29", default-features = false, features = ["x11"], optional = true }
 # `bent cut` (B-012). ort loads libonnxruntime.so at run time (no download):
 # by default the one in the Python venv, so both tools run the same build.
-ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic"] }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic"], optional = true }
 # JPEG: libjpeg-turbo maths (the mozjpeg fork, built from C, no SIMD), so the
 # pixels match Pillow, which uses libjpeg-turbo too.
-mozjpeg = "0.10"
-png = "0.17"
-sha2 = "0.10"
+mozjpeg = { version = "0.10", optional = true }
+png = { version = "0.17", optional = true }
+sha2 = { version = "0.10", optional = true }
 # The music (B-002): Ballad Falls' audio core, from its repo at one commit,
 # so the same scene gives the same sound. No dependencies of its own.
 dlcore = { git = "https://github.com/nowmichaelclark/balladfalls", rev = "42e52cd9ba38ab556f13f2c475376016be095908" }
-eframe = { version = "0.38.0", default-features = false, features = ["glow", "x11", "default_fonts", "clipboard"] }
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "x11", "default_fonts", "clipboard"], optional = true }
 
 [profile.release]
 debug = false

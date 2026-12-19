@@ -2,7 +2,8 @@
 
 Version 1. The renderer (`src/`) reads these files. The cutting tool
 (`bent cut`) writes rig files. Later, the Broken Friends player reads
-both. So keep them small and plain.
+both. So keep them small and plain. The game links the scene player
+as a library (`src/lib.rs`, with `default-features = false`).
 
 Both files are JSON. Each file starts with a `format` field. A reader must
 refuse a file with a format that it does not know. Unknown fields are
