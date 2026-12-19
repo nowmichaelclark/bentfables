@@ -292,6 +292,7 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         K::R if cast && shift => Act::TurnLeft,
         K::R if cast => Act::TurnRight,
         K::F if cast => Act::Flip,
+        K::B if cast => Act::FreeBackground,
         K::Space => Act::PlayPause,
         K::Home => Act::Start,
         K::ArrowLeft => Act::Back,
@@ -344,6 +345,7 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
             | Act::TurnRight
             | Act::TurnLeft
             | Act::Flip
+            | Act::FreeBackground
             | Act::Undo
             | Act::Save
             | Act::Light
