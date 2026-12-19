@@ -53,4 +53,26 @@ mod tests {
         let names: Vec<String> = list(root).iter().map(|p| name(p)).collect();
         assert!(names.contains(&"skunk".to_string()), "{names:?}");
     }
+
+    /// D29: the app and `bent scene` own the scenes. No script in
+    /// `scenes/` writes them again, and each scene there passes the check.
+    #[test]
+    fn the_scenes_have_no_script_and_pass_the_check() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("scenes");
+        for e in std::fs::read_dir(&dir).unwrap().flatten() {
+            let p = e.path();
+            let ext = p.extension().and_then(|x| x.to_str()).unwrap_or("");
+            assert!(
+                !["py", "sh", "js"].contains(&ext),
+                "a script: {}",
+                p.display()
+            );
+        }
+        for p in list(Path::new(env!("CARGO_MANIFEST_DIR"))) {
+            if name(&p).starts_with("skunk") {
+                let problems = crate::scene_cmd::check(&p).unwrap();
+                assert!(problems.is_empty(), "{}: {problems:?}", p.display());
+            }
+        }
+    }
 }

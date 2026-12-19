@@ -269,7 +269,7 @@ pub fn largest_box(w: usize, h: usize) -> [usize; 4] {
 }
 
 /// The quiet copy: `point(lambda v: round(255 - (255 - v) * lift))`, then
-/// `GaussianBlur(soft)`, as `scenes/skunk_scene.py` (B-010).
+/// `GaussianBlur(soft)`, as the old `scenes/skunk_scene.py` did (B-010).
 pub fn quiet(grey: &Img, lift: f64, soft: f32) -> Img {
     // Python's float maths in f64, and round() ties to even.
     let lut: Vec<u8> = (0..=255)
