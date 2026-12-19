@@ -24,5 +24,4 @@ Ideas for later, one line each.
 - The app: draw the stage again at the zoom, so that a zoom past 2x is sharp. Now the zoom enlarges the picture of at most 960 pixels (B-024).
 - A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).
-- Red-team 2026-12-13: the skunk scenes still come from `scenes/skunk_scene.py` (B-007 row), but `bent scene` (B-038) now edits scenes. A run of the script would overwrite a `bent scene` change in `skunk-30.scene.json`. Decide which one owns the skunk scenes before the next `/tune` (D10 prefers Rust).
 - Red-team 2026-12-13: try `bent commons` once on Mikey's laptop with a real Commons link. The cloud cannot reach Commons, so the API field names are still [unverified] (`tech.md`, "Fill in from Commons"), and the Commons buttons depend on them.
