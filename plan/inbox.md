@@ -4,7 +4,6 @@ Ideas for later, one line each.
 
 - Splashes of colour on one part (a mask), after the black and white look works.
 - The Broken Friends cutscene player: a small Rust node that reads the same rig and scene files.
-- Music that changes in the middle of a scene, the way the game music will change in a cave (Ballad Falls roadmap item 18; `dlrender --changes --moment beat|bar|phrase`).
 - Vertical 9:16 renders for YouTube Shorts.
 - Cutouts made from the game's own 3D models, drawn in black and white, so the cutscene characters match the game.
 - A thin dark paper edge or a soft drop shadow under each cutout, if the parts look flat on the paper.
