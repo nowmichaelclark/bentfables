@@ -21,6 +21,7 @@ P, Shift+P  the next or the last prop (a one-part figure, such as a leaf)
 R, Shift+R  turn it 5 degrees one way or the other    F  flip it left to right
 Page Up  one step to the front           Page Down  one step to the back
 Delete  remove the picked puppet and all of its keys
+A click on an empty part of the stage picks the background. B lets it move with a drag, or holds it still again.
 Z  undo     S  save the cast and the keys into the scene     Space  play or pause";
 
 /// Each scale step changes the size by this part.
@@ -644,8 +645,26 @@ impl Session {
             ((self.playhead * fps + 1e-3).floor() as u32).min((length * fps) as u32 - 1) as f32
                 / fps
         };
+        if input.has(Act::FreeBackground) {
+            self.bg_free = !self.bg_free;
+            self.note = if self.bg_free {
+                "the background can move now: drag it (B holds it still)".into()
+            } else {
+                "the background is held still (B lets it move)".into()
+            };
+        }
         if press {
             match self.member_at(x, y) {
+                Some(mi) if self.stage.cast[mi].z < 0 && !self.bg_free => {
+                    // The background: picked, but held still.
+                    self.picked = Some(self.stage.cast[mi].name.clone());
+                    self.scaling = None;
+                    self.keys_version += 1;
+                    self.note = format!(
+                        "picked {}: it is held still (B lets it move)",
+                        self.stage.cast[mi].name
+                    );
+                }
                 Some(mi) => {
                     let m = &self.stage.cast[mi];
                     let name = m.name.clone();

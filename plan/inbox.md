@@ -15,7 +15,6 @@ Ideas for later, one line each.
 - Make 30 drawn fps the default of `drawn_fps` in `plan/format.md` and `src/` if Mikey wants it for every video (D11 names only the skunk video).
 - Let `bent cut` find onnxruntime without the Python venv (the `ort` crate's own download, or a system package), so the venv can go one day.
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
-- The app: a click on an empty part of the stage picks the background in Cast mode, so a drag can move it. Maybe lock the background member.
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.
 - A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).

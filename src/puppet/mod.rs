@@ -167,6 +167,8 @@ pub enum Act {
     TurnRight,
     TurnLeft,
     Flip,
+    /// Cast work: let the background move with a drag, or hold it still.
+    FreeBackground,
 }
 
 /// The input of one step: the acts, and what is held down now.
@@ -285,6 +287,9 @@ pub struct Session {
     /// The member that the last change scaled, so that many small steps
     /// of one scale are one change for Z.
     scaling: Option<String>,
+    /// Cast mode: false holds the background still, so a click on an
+    /// empty part of the stage picks it but a drag does not move it.
+    bg_free: bool,
     drawn: Option<Shown>,
     redraws: u32,
     rate: f32,

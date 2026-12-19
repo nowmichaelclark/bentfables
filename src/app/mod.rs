@@ -336,6 +336,11 @@ impl App {
                     ("Turn 5 degrees", "R", Act::TurnRight),
                     ("Turn 5 degrees back", "Shift+R", Act::TurnLeft),
                     ("Flip left to right", "F", Act::Flip),
+                    (
+                        "Let the background move, or hold it",
+                        "B",
+                        Act::FreeBackground,
+                    ),
                     ("Remove the puppet and its keys", "Delete", Act::Remove),
                     ("Undo", "Z", Act::Undo),
                 ] {

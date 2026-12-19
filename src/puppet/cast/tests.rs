@@ -384,3 +384,38 @@ fn a_new_background_goes_into_the_open_scene() {
         json!({"name": "background", "rig": "../assets/bg-georgia-woods/bg-georgia-woods.rig.json", "at": [0, 0], "z": -1})
     );
 }
+
+#[test]
+fn a_click_on_empty_stage_picks_the_background_and_b_lets_it_move() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let path = root.join(format!(
+        "scenes/test-cast-bgheld-{}.scene.json",
+        std::process::id()
+    ));
+    std::fs::copy(root.join("scenes/shapes.scene.json"), &path).unwrap();
+    let mut s = Session::open(&path, 320).unwrap();
+    s.set_background(&root.join("assets/bg-georgia-woods/bg-georgia-woods.rig.json"))
+        .unwrap();
+    s.set_place(true);
+    step(&mut s, &[Act::PlayPause], false, 0.0, 0.0);
+    // The top left corner shows only the background.
+    let bg = s.stage.member("background").unwrap();
+    assert_eq!(s.member_at(2.0, 2.0), Some(bg));
+    // Held still: the click picks it, the drag does not move it.
+    step(&mut s, &[], true, 2.0, 2.0);
+    step(&mut s, &[], true, 30.0, 20.0);
+    step(&mut s, &[], false, 30.0, 20.0);
+    assert_eq!(s.picked.as_deref(), Some("background"));
+    assert_eq!(s.stage.cast[bg].at, [0.0, 0.0]);
+    assert!(s.note.contains("held still"), "{}", s.note);
+    // B lets it move: 16 picture pixels are 144 stage pixels.
+    step(&mut s, &[Act::FreeBackground], false, 2.0, 2.0);
+    step(&mut s, &[], true, 2.0, 2.0);
+    step(&mut s, &[], true, 18.0, 2.0);
+    step(&mut s, &[], false, 18.0, 2.0);
+    assert_eq!(s.stage.cast[bg].at, [144.0, 0.0]);
+    // B again holds it.
+    step(&mut s, &[Act::FreeBackground], false, 2.0, 2.0);
+    assert!(s.note.contains("held still"), "{}", s.note);
+    std::fs::remove_file(&path).unwrap();
+}

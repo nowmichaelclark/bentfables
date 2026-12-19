@@ -151,3 +151,8 @@ picks for inbox lines; ask him when he tries the app.
   rig. Z undoes L, N, Shift+L and a drag of a limit edge. A new
   `bent cut` of the figure may set a first limit again. Ask Mikey: is
   Shift+L a good key?
+- **The background in Cast mode.** A click on an empty part of the
+  stage picks the background, and it is held still, so a stray drag
+  does not move it. B (or Cast > "Let the background move, or hold
+  it") lets a drag move it, and B again holds it. The hold is not
+  saved: each session starts held. Ask Mikey: should it start free?

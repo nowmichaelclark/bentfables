@@ -61,6 +61,7 @@ impl Session {
             picked: None,
             place_drag: None,
             scaling: None,
+            bg_free: false,
             drawn: None,
             redraws: 0,
             rate: 0.0,
