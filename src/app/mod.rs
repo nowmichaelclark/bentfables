@@ -732,6 +732,7 @@ impl App {
                 return;
             };
             let mut input = self.view.show(ui, s, self.mode, self.pending.is_none());
+            s.set_view(self.view.zoom());
             if self.mode == Mode::Puppet && self.pending.is_none() {
                 self.joint.steer(&mut input);
             }

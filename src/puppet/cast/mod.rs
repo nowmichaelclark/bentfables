@@ -5,7 +5,7 @@
 
 use super::{
     Act, Input, Limit, STAGE_W, Session, Step, apply_channel_take, cycle, highlight, is_prop,
-    layers, mark, movable, rig_limits, round3,
+    layers, mark, movable, rig_limits, round3, sharp_width,
 };
 use crate::format::{self, Pair};
 use crate::stage::{Stage, StageMember};
@@ -331,7 +331,7 @@ impl Session {
             (stage_h / 2.0 - (b[1] + b[3]) / 2.0 * fit).round(),
         ];
         sm.at = at;
-        sm.keep_small_levels(self.w);
+        sm.keep_small_levels(sharp_width(self.w));
         let mut entry = json!({ "name": name, "rig": rel, "at": at_json(at) });
         if sm.scale != [1.0, 1.0] {
             entry["scale"] = scale_json(sm.scale);
@@ -400,7 +400,7 @@ impl Session {
         for m in &members {
             if self.stage.member(&m.name).is_none() {
                 let mut sm = Stage::load_member(&self.scene, m)?;
-                sm.keep_small_levels(self.w);
+                sm.keep_small_levels(sharp_width(self.w));
                 new.push(sm);
             }
         }
@@ -647,7 +647,7 @@ impl Session {
             self.step_cast_take(input, now_t)?;
         } else if let Some(drag) = &self.place_drag {
             if input.mouse_down {
-                let k = STAGE_W / self.w as f32;
+                let k = 1.0 / self.stage.picture_per_stage(self.w);
                 let at = [
                     (drag.at[0] + (x - drag.from.0) * k).round(),
                     (drag.at[1] + (y - drag.from.1) * k).round(),
@@ -737,14 +737,15 @@ impl Session {
             self.stage.draw_member(mi, t, &mut self.mask);
             highlight(&mut self.buf, w, h, &self.mask);
         }
-        let k = w as f32 / STAGE_W;
         let at = self.stage.cast[mi].at;
+        let mut p = [tiny_skia::Point::from_xy(at[0], at[1])];
+        self.stage.view_of(w).map_points(&mut p);
         mark(
             &mut self.buf,
             w,
             h,
-            at[0] * k,
-            at[1] * k,
+            p[0].x,
+            p[0].y,
             self.place_drag.is_some(),
         );
     }

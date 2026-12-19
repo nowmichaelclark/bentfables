@@ -59,7 +59,17 @@ impl View {
         }
     }
 
-    /// The part of the picture that shows, as texture coordinates.
+    /// The part of the stage that the session draws (D30): the session
+    /// draws the stage again at the zoom, so that it stays sharp.
+    pub fn zoom(&self) -> crate::stage::Zoom {
+        let uv = self.shown_uv();
+        crate::stage::Zoom {
+            zoom: self.zoom.max(1.0),
+            at: [uv.left(), uv.top()],
+        }
+    }
+
+    /// The part of the stage that shows, from 0 to 1.
     fn shown_uv(&self) -> egui::Rect {
         let z = self.zoom.max(1.0);
         let half = 0.5 / z;
@@ -168,14 +178,15 @@ impl View {
         if keys && ui.input(|i| i.key_pressed(egui::Key::Num0)) {
             self.reset_zoom();
         }
-        let uv = self.shown_uv();
+        // The picture is the zoomed stage already (D30): it fills the view.
+        let all = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
         if let Some(t) = &self.texture {
-            ui.painter().image(t.id(), rect, uv, egui::Color32::WHITE);
+            ui.painter().image(t.id(), rect, all, egui::Color32::WHITE);
         }
-        // The mouse position in picture pixels, through the zoom.
+        // The mouse position in picture pixels.
         let to_picture = |p: egui::Pos2| {
-            let x = (uv.left() + (p.x - rect.left()) / rect.width() * uv.width()) * s.w as f32;
-            let y = (uv.top() + (p.y - rect.top()) / rect.height() * uv.height()) * s.h as f32;
+            let x = (p.x - rect.left()) / rect.width() * s.w as f32;
+            let y = (p.y - rect.top()) / rect.height() * s.h as f32;
             (
                 x.clamp(0.0, s.w as f32 - 1.0),
                 y.clamp(0.0, s.h as f32 - 1.0),
