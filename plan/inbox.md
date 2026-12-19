@@ -16,6 +16,5 @@ Ideas for later, one line each.
 - Let `bent cut` find onnxruntime without the Python venv (the `ort` crate's own download, or a system package), so the venv can go one day.
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.
-- A key for the switch between Mikey's version and Claude's copy (B-039 has buttons only).
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).
 - Red-team 2026-12-13: try `bent commons` once on Mikey's laptop with a real Commons link. The cloud cannot reach Commons, so the API field names are still [unverified] (`tech.md`, "Fill in from Commons"), and the Commons buttons depend on them.

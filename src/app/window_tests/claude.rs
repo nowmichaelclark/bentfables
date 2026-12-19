@@ -180,3 +180,26 @@ fn a_change_by_bent_scene_on_claudes_copy_shows_in_the_open_app() {
     look(&mut h);
     shown(&h, "Claude has a version of this scene");
 }
+
+/// V switches between his version and Claude's, as the two buttons do.
+#[test]
+fn v_switches_between_my_version_and_claudes() {
+    let scene = TestScene::new("b039-v", &kurd_scene());
+    let copy = Copy::of(&scene);
+    let mut claudes = kurd_scene();
+    claudes["keys"] = json!([
+        {"t": 2.0, "who": "kurd-man", "part": "larm", "turn": -20.0, "ease": "inout", "take": "larm-pose"}
+    ]);
+    std::fs::write(&copy.copy, serde_json::to_string_pretty(&claudes).unwrap()).unwrap();
+    let mut h = scene.window();
+    open(&mut h, &scene);
+    look(&mut h);
+    shown(&h, "Claude has a version of this scene");
+    press(&mut h, egui::Key::V);
+    shown(&h, "You see Claude's copy");
+    assert_eq!(all_keys(&mut h).len(), 1);
+    press(&mut h, egui::Key::V);
+    shown(&h, "Claude has a version of this scene");
+    assert!(timeline_keys(&h).is_empty(), "{:?}", timeline_keys(&h));
+    assert_eq!(scene.saved(), kurd_scene(), "Mikey's file changed");
+}

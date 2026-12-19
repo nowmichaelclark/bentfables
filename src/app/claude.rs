@@ -249,6 +249,12 @@ impl Claude {
             {
                 ask = Some(Ask::Switch);
             }
+            ui.small("V switches");
+            // V goes back and forth too, unless a text box has the keys.
+            let v = ui.input(|i| i.key_pressed(egui::Key::V) && i.modifiers.is_none());
+            if v && !ui.ctx().text_edit_focused() {
+                ask = Some(Ask::Switch);
+            }
             ui.separator();
             if ui.button("Take Claude's version").clicked() {
                 ask = Some(Ask::Take);

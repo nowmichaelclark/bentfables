@@ -156,3 +156,6 @@ picks for inbox lines; ask him when he tries the app.
   does not move it. B (or Cast > "Let the background move, or hold
   it") lets a drag move it, and B again holds it. The hold is not
   saved: each session starts held. Ask Mikey: should it start free?
+- **The version key.** While the bar of Claude's version shows, V
+  switches between Mikey's version and Claude's copy, as the two buttons
+  do (not while a text box has the keys). Ask Mikey: is V a good key?
