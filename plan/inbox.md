@@ -14,7 +14,6 @@ Ideas for later, one line each.
 - A sourwood leaf for the Georgia lookbook: the Commons photos found in B-009 are CC BY-SA (ask Mikey), and Pexels had none.
 - Make 30 drawn fps the default of `drawn_fps` in `plan/format.md` and `src/` if Mikey wants it for every video (D11 names only the skunk video).
 - Let `bent cut` find onnxruntime without the Python venv (the `ort` crate's own download, or a system package), so the venv can go one day.
-- `bent puppet`: a key to remove the limit of a joint, and Z for limit changes (B-014 has neither).
 - The app: a way to use a CC BY-SA picture for a background after Mikey says yes (B-018 refuses it).
 - The app: a click on an empty part of the stage picks the background in Cast mode, so a drag can move it. Maybe lock the background member.
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.

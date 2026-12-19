@@ -140,3 +140,14 @@ simplest version and asks Mikey. When Mikey answers, move the answer to
   background). Ask Mikey: should a background have a row too?
 - **A click on a key pauses the scene.** It goes to the drawing and picks
   the part and the channel. Ask Mikey: should it go on playing instead?
+
+## Inbox work, 2026-12-19
+
+Mikey said "keep going on everything as needed". These are Claude's
+picks for inbox lines; ask him when he tries the app.
+
+- **Taking a limit away.** Shift+L takes the limit of the picked joint
+  away, in the app and in `bent puppet`, and a save takes it out of the
+  rig. Z undoes L, N, Shift+L and a drag of a limit edge. A new
+  `bent cut` of the figure may set a first limit again. Ask Mikey: is
+  Shift+L a good key?

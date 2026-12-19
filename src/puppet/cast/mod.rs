@@ -32,6 +32,8 @@ const NEW_FIT: f32 = 0.5;
 pub struct Snap {
     pub keys: Vec<Value>,
     pub cast: Vec<Value>,
+    /// The limits of the joints, by rig file and joint (D34).
+    pub limits: Vec<(PathBuf, String, Option<Limit>)>,
 }
 
 /// A drag of a cast member.
@@ -261,7 +263,18 @@ impl Session {
         Snap {
             keys: self.doc.keys_json(),
             cast: self.doc.cast_json(),
+            limits: self.limits_now(),
         }
+    }
+
+    /// The limit of each joint, by rig file and joint, for undo (D34).
+    pub(super) fn limits_now(&self) -> Vec<(PathBuf, String, Option<Limit>)> {
+        self.joints
+            .iter()
+            .zip(&self.saved)
+            .zip(&self.limits)
+            .map(|((j, (p, _)), l)| (p.clone(), j.name.clone(), *l))
+            .collect()
     }
 
     /// Z: goes back to the keys and the cast before the last change.
@@ -278,10 +291,26 @@ impl Session {
         } else {
             self.stage.set_keys(&self.doc.keys()?)?;
         }
+        // The limits as they were (D34). The joints are the same rig
+        // parts after the cast came back, so a rig and a name find them.
+        let mut limits_back = false;
+        for k in 0..self.joints.len() {
+            let key = (&self.saved[k].0, &self.joints[k].name);
+            if let Some((_, _, l)) = snap.limits.iter().find(|(p, n, _)| (p, n) == key)
+                && self.limits[k] != *l
+            {
+                self.limits[k] = *l;
+                limits_back = true;
+            }
+        }
         self.keys_version += 1;
         self.unsaved += 1;
         self.scaling = None;
-        self.note = "undone".into();
+        self.note = if limits_back {
+            "undone (with the limit)".into()
+        } else {
+            "undone".into()
+        };
         Ok(())
     }
 
