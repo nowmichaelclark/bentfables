@@ -307,6 +307,7 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
         K::Z => Act::Undo,
         K::K => Act::SetKey,
         K::X | K::Delete => Act::DeleteKey,
+        K::L if shift => Act::NoLimit,
         K::L => Act::Lock,
         K::N => Act::Near,
         K::C => Act::NextChannel,
@@ -393,6 +394,9 @@ mod tests {
         assert_eq!(act_of(egui::Key::R, true, false, c), Some(Act::TurnLeft));
         assert_eq!(act_of(egui::Key::F, false, false, c), Some(Act::Flip));
         assert_eq!(act_of(egui::Key::F, false, false, Mode::Play), None);
+        let p = Mode::Puppet;
+        assert_eq!(act_of(egui::Key::L, true, false, p), Some(Act::NoLimit));
+        assert_eq!(act_of(egui::Key::L, false, false, p), Some(Act::Lock));
         assert_eq!(act_of(egui::Key::Minus, false, true, c), Some(Act::Smaller));
         assert_eq!(
             act_of(egui::Key::Tab, false, false, c),

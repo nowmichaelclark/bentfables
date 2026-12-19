@@ -152,6 +152,7 @@ impl Session {
             && turning
             && let (Some(l), Some(e)) = (self.limits[ji], self.edge_at(input.mouse_x, mouse_y))
         {
+            self.undo.push(self.snap());
             self.edge_drag = Some((e, l));
         }
         if let Some((edge, before)) = self.edge_drag {
@@ -176,6 +177,9 @@ impl Session {
                 if self.limits[ji] != Some(before) {
                     self.unsaved += 1;
                     self.quit_warned = false;
+                } else {
+                    // A press with no move changed nothing.
+                    self.undo.pop();
                 }
             }
         }
@@ -392,7 +396,18 @@ impl Session {
         let cur = self.cur;
         let lock = turning && input.has(Act::Lock);
         let near = turning && self.take.is_none() && input.has(Act::Near);
-        if !turning && (input.has(Act::Lock) || input.has(Act::Near)) {
+        let remove = turning && self.take.is_none() && input.has(Act::NoLimit);
+        if remove {
+            if self.limits[ji].is_some() {
+                self.undo.push(self.snap());
+                self.clear_limit(ji);
+                self.unsaved += 1;
+                self.quit_warned = false;
+            } else {
+                self.note = format!("{} has no limit", j.name);
+            }
+        }
+        if !turning && (input.has(Act::Lock) || input.has(Act::Near) || input.has(Act::NoLimit)) {
             self.note = "a limit is of the turn of a part (C picks turn, W the part)".into();
         }
         if lock || near {
@@ -408,6 +423,7 @@ impl Session {
                 old => Some(Limit::set_near(old, Limit::near_turn(old, cur)).normal()),
             };
             if let Some(l) = new {
+                self.undo.push(self.snap());
                 self.set_limit(ji, l);
                 // A save writes the edges and the lock (B-017).
                 self.unsaved += 1;

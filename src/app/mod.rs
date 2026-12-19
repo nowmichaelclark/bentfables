@@ -428,6 +428,7 @@ impl App {
                     ("Next key of the joint (paused)", "]", Act::NextKey),
                     ("Undo the last key change", "Z", Act::Undo),
                     ("Lock or unlock the limit", "L", Act::Lock),
+                    ("Take the limit away", "Shift+L", Act::NoLimit),
                     ("Move the near edge of the limit here", "N", Act::Near),
                     (
                         "Next channel: turn, squash and stretch, move",

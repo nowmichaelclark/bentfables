@@ -172,9 +172,9 @@ fn a_save_writes_limits_and_keeps_the_rest_of_the_rig() {
     let mut rig: Value = serde_json::from_str(&text).unwrap();
     let lim = |lo, hi, locked| Limit { lo, hi, locked };
     // The same limits again: the same bytes as the file.
-    set_rig_limits(&mut rig, &[("tail".into(), lim(-30.0, 30.0, true))]);
+    set_rig_limits(&mut rig, &[("tail".into(), Some(lim(-30.0, 30.0, true)))]);
     assert_eq!(serde_json::to_string_pretty(&rig).unwrap() + "\n", text);
-    set_rig_limits(&mut rig, &[("tail".into(), lim(-40.0, 25.5, false))]);
+    set_rig_limits(&mut rig, &[("tail".into(), Some(lim(-40.0, 25.5, false)))]);
     let tail = rig["parts"]
         .as_array()
         .unwrap()
@@ -193,7 +193,7 @@ fn a_save_writes_limits_and_keeps_the_rest_of_the_rig() {
     let p = back.parts.iter().find(|p| p.name == "tail").unwrap();
     assert!(p.limit_unlocked);
     // A lock again takes the field away.
-    set_rig_limits(&mut rig, &[("tail".into(), lim(-30.0, 30.0, true))]);
+    set_rig_limits(&mut rig, &[("tail".into(), Some(lim(-30.0, 30.0, true)))]);
     assert_eq!(serde_json::to_string_pretty(&rig).unwrap() + "\n", text);
     assert_eq!(
         log_row(
@@ -201,7 +201,7 @@ fn a_save_writes_limits_and_keeps_the_rest_of_the_rig() {
             "skunk",
             "tail",
             Some(lim(-30.0, 30.0, true)),
-            lim(-40.0, 25.5, false)
+            Some(lim(-40.0, 25.5, false))
         ),
         "| 2026-12-08 | skunk | tail | -30 to 30 | -40 to 25.5, unlocked |\n"
     );

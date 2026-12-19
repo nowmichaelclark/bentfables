@@ -392,6 +392,7 @@ impl Session {
         self.undo.push(Snap {
             keys: before,
             cast: self.doc.cast_json(),
+            limits: self.limits_now(),
         });
         self.doc.set_keys_json(keys);
         self.stage.set_keys(&self.doc.keys()?)?;

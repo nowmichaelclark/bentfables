@@ -95,25 +95,36 @@ pub(super) fn num(v: f32) -> Value {
 /// Sets the `limit` and the lock of named parts in a rig file's JSON.
 /// `limit_unlocked` is written only when the limit is unlocked. Other
 /// fields stay.
-pub fn set_rig_limits(rig: &mut Value, changes: &[(String, Limit)]) {
+pub fn set_rig_limits(rig: &mut Value, changes: &[(String, Option<Limit>)]) {
     let Some(parts) = rig.get_mut("parts").and_then(Value::as_array_mut) else {
         return;
     };
     for part in parts.iter_mut().filter_map(Value::as_object_mut) {
         let name = part.get("name").and_then(Value::as_str).unwrap_or("");
-        if let Some((_, l)) = changes.iter().find(|c| c.0 == name) {
-            part.insert("limit".into(), json!([num(l.lo), num(l.hi)]));
-            if l.locked {
-                part.remove("limit_unlocked");
-            } else {
-                part.insert("limit_unlocked".into(), json!(true));
+        match changes.iter().find(|c| c.0 == name) {
+            Some((_, Some(l))) => {
+                part.insert("limit".into(), json!([num(l.lo), num(l.hi)]));
+                if l.locked {
+                    part.remove("limit_unlocked");
+                } else {
+                    part.insert("limit_unlocked".into(), json!(true));
+                }
             }
+            // No limit (D34): the joint turns freely.
+            Some((_, None)) => {
+                part.remove("limit");
+                part.remove("limit_unlocked");
+            }
+            None => {}
         }
     }
 }
 
 /// Writes the new limits into a rig file, in the layout of `bent cut`.
-pub(super) fn save_rig_limits(path: &Path, changes: &[(String, Limit)]) -> Result<(), String> {
+pub(super) fn save_rig_limits(
+    path: &Path,
+    changes: &[(String, Option<Limit>)],
+) -> Result<(), String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let mut rig: Value =
         serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -156,11 +167,17 @@ pub(super) fn range(l: Option<Limit>) -> String {
 }
 
 /// One row of the table "Mikey's changes" in `plan/limits-log.md`.
-pub fn log_row(date: &str, rig: &str, joint: &str, before: Option<Limit>, after: Limit) -> String {
+pub fn log_row(
+    date: &str,
+    rig: &str,
+    joint: &str,
+    before: Option<Limit>,
+    after: Option<Limit>,
+) -> String {
     format!(
         "| {date} | {rig} | {joint} | {} | {} |\n",
         range(before),
-        range(Some(after))
+        range(after)
     )
 }
 
@@ -175,7 +192,7 @@ pub(super) fn find_log(scene: &Path) -> Option<PathBuf> {
 /// The rig file of a joint and its limit in that file.
 pub(super) type RigLimit = (PathBuf, Option<Limit>);
 /// The new limits of the parts of one rig file.
-pub(super) type RigChanges = (PathBuf, Vec<(String, Limit)>);
+pub(super) type RigChanges = (PathBuf, Vec<(String, Option<Limit>)>);
 
 /// The limits of the joints, as the rig files give them.
 pub(super) fn rig_limits(
@@ -219,9 +236,9 @@ pub(super) fn save_limits(
     let mut rows = String::new();
     let date = today();
     for (k, j) in joints.iter().enumerate() {
-        let Some(now) = limits[k] else { continue };
+        let now = limits[k];
         let (path, before) = &saved[k];
-        if *before == Some(now)
+        if *before == now
             || by_rig
                 .iter()
                 .any(|(p, c)| p == path && c.iter().any(|c| c.0 == j.name))
@@ -246,7 +263,7 @@ pub(super) fn save_limits(
             if &saved[k].0 == path
                 && let Some((_, now)) = changes.iter().find(|c| c.0 == j.name)
             {
-                saved[k].1 = Some(*now);
+                saved[k].1 = *now;
             }
         }
     }
@@ -378,6 +395,19 @@ impl Session {
             num(l.lo),
             num(l.hi)
         );
+        self.keys_version += 1;
+    }
+
+    /// Takes the limit of joint `ji` away (D34), also in the other cast
+    /// members with the same rig. A save takes it out of the rig file.
+    pub(super) fn clear_limit(&mut self, ji: usize) {
+        let name = self.joints[ji].name.clone();
+        for (k, other) in self.joints.iter().enumerate() {
+            if other.name == name && self.saved[k].0 == self.saved[ji].0 {
+                self.limits[k] = None;
+            }
+        }
+        self.note = format!("{name} has no limit now: it turns freely (Z puts it back)");
         self.keys_version += 1;
     }
 

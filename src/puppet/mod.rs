@@ -15,6 +15,8 @@ mod step;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+mod tests_limits;
+#[cfg(test)]
 mod tests_props;
 #[cfg(test)]
 mod tests_zoom;
@@ -73,7 +75,7 @@ W  the whole puppet of the joint, or the joint alone
 A  auto-key on or off. On: a pose keys itself when you pick another part,
    play or change the drawing. Off: move the parts freely, also while the
    scene plays; nothing is keyed or saved, K keys the pose of the joint.
-L  lock or unlock the limit of the joint
+L  lock or unlock the limit of the joint    Shift+L  take the limit away (Z puts it back)
 N  move the near edge of the limit to this turn, and lock it
 Drag a yellow limit line, or the dot at its end, to move that edge.
 Z  undo the last key change  S  save the keys into the scene, the limits into the rig
@@ -144,6 +146,8 @@ pub enum Act {
     SetKey,
     DeleteKey,
     Lock,
+    /// Shift+L: takes the limit of the picked joint away (D34).
+    NoLimit,
     Near,
     /// The next channel that a pose sets: turn, scale, move (B-025).
     NextChannel,
