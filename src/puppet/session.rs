@@ -12,7 +12,7 @@ impl Session {
         let mut stage = Stage::load(scene)?;
         stage.keep_small_levels(sharp_width(w));
         stage.quality = tiny_skia::FilterQuality::Bilinear;
-        let grain = Grain::new(stage.seed, stage.grain, w, h);
+        let grain = Grain::of_scene(stage.seed, stage.grain, stage.boil, w, h);
         let joints = movable(&stage);
         let layers = layers(&stage, w, h);
         let ji = joints.iter().position(|j| j.name == "jaw").unwrap_or(0);

@@ -8,7 +8,6 @@ Ideas for later, one line each.
 - Vertical 9:16 renders for YouTube Shorts.
 - Cutouts made from the game's own 3D models, drawn in black and white, so the cutscene characters match the game.
 - A thin dark paper edge or a soft drop shadow under each cutout, if the parts look flat on the paper.
-- A scene option for grain that "boils" (changes with each drawing), like old film.
 - Compare the BiRefNet-lite masks at 512 px and 1024 px (`bent cut mask --size`) for look, peak RAM and workflow, on two or three pictures (Mikey's idea, 2026-12-07).
 - A lying skunk: cut a resting photo if one with a safe licence appears, or redraw the Prang skunk's legs folded by hand from its own pixels (no AI), so that the paws can move.
 - A sourwood leaf for the Georgia lookbook: the Commons photos found in B-009 are CC BY-SA (ask Mikey), and Pexels had none.

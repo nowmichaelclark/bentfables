@@ -126,7 +126,7 @@ The top fields:
 | `length` | yes | The length of the video, in seconds. |
 | `drawn_fps` | no | The drawings for each second: 30, 15 or 10. The video is always 30 fps, so each drawing holds for 1, 2 or 3 frames. Default 15. |
 | `seed` | no | The seed of the paper grain. Default 0. |
-| `paper` | no | The paper behind the cast: `grey` (default 0.92) and `grain`, the strength of the grain (default 0.05). The grain covers the whole frame. |
+| `paper` | no | The paper behind the cast: `grey` (default 0.92), `grain`, the strength of the grain (default 0.05), and `boil` (default false): true changes the grain with each drawing, round 3 patterns, like old film. The grain covers the whole frame. |
 | `cast` | yes | The figures and props on the stage. A prop is a rig with one part. |
 | `keys` | no | The keys, in any order. |
 | `music` | no | The music (B-002): `{ "seed": 1, "request": "bpm=100" }`, a Ballad Falls seed and a request in Ballad Falls' words (`""` asks for nothing). The sound is made again at each render, never kept as a file. See `tech.md`, "Music". |
@@ -358,5 +358,6 @@ limits" in `plan/limits-log.md`. A second run changes nothing.
 ## Same input, same video
 
 The renderer uses no clock and no random state other than `seed`. The
-grain is the same in each drawing, so the paper does not "boil". This is
-a first guess. A scene option can add a boil later.
+grain is the same in each drawing, so the paper does not "boil", unless
+the scene sets `paper.boil`: then drawing `d` has pattern `d mod 3` of
+the same seed.
