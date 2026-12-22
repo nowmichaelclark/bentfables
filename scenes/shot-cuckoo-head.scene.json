@@ -3,10 +3,10 @@
  "length": 11.0,
  "drawn_fps": 30,
  "seed": 1,
- "paper": {"grey": 0.9, "grain": 0.05},
+ "paper": {"grey": 0.26, "grain": 0.05},
  "music": {"seed": 8, "request": "bpm=60"},
  "cast": [
-  {"name": "background", "rig": "../assets/bg-parlor/bg-quiet.rig.json", "at": [-516.34, -436.16], "turn": 0, "scale": [1.35857, 1.35857], "z": -50},
+  {"name": "background", "rig": "../assets/bg-parlor-night/bg-parlor-night.rig.json", "at": [-516.34, -436.16], "turn": 0, "scale": [1.35857, 1.35857], "z": -50},
   {"name": "man", "rig": "shots/cuckoo-head-man.rig.json", "at": [305.04, 0.43], "turn": 0.0, "scale": [2.35714, 2.35714], "z": 3},
   {"name": "hole", "rig": "shots/cuckoo-head-hole.rig.json", "at": [1435.56, 654.17], "turn": 0.0, "scale": [1.32, 1.32], "z": 1},
   {"name": "cuckoo", "rig": "../assets/cuckoo/cuckoo.rig.json", "at": [899.28, 1027.29], "turn": -6.0, "scale": [0.75273, 0.75273], "z": 2},

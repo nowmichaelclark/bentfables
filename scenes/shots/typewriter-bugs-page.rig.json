@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "typewriter-bugs-page",
+ "parts": [
+  {
+   "name": "p",
+   "file": "typewriter-bugs-page-p.png",
+   "pin": [
+    247,
+    0
+   ],
+   "at": [
+    247,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

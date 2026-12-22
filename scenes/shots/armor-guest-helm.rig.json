@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "armor-guest-helm",
+ "parts": [
+  {
+   "name": "head",
+   "file": "armor-guest-helm-head.png",
+   "pin": [
+    97,
+    182
+   ],
+   "at": [
+    101,
+    186
+   ],
+   "z": 0
+  }
+ ]
+}
