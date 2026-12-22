@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cuckoo-head-neck",
+ "parts": [
+  {
+   "name": "n",
+   "file": "cuckoo-head-neck-n.png",
+   "pin": [
+    63,
+    376
+   ],
+   "at": [
+    880,
+    400
+   ],
+   "z": 0
+  }
+ ]
+}

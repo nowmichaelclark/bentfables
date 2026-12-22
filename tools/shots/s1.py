@@ -691,7 +691,7 @@ def cut_sky():
     # behind the sky there is somebody
     fl=9.6
     s.put('photographer',1440,2500,2150,f=lambda t:D(y=0,x=30*sin(t*.8),turn=1.5*sin(t*.9)+3*ss(fl-.6,fl-.2,t),sy=1+.03*spring(t-fl,2,3)),z=-8,rate=30)
-    for h,a in((2900,0),(2200,35)):s.put('firework-one',1440,1150,h,'mid',f=(lambda a:lambda t:(lambda u:D(turn=a+30*u,s=.2+1.1*min(1,u*9),show=0<=t-fl<.34))(max(0,t-fl)))(a),z=9,rate=30)
+    s.rig('flash',[('l',rect(3400,2600),.97,(0,0),(1700,1300),0)],x=1440,y=1080,z=9,f=lambda t:D(show=fl<=t<fl+.1 or fl+.17<=t<fl+.22),rate=30)
     def sky(t):
         u=max(0,t-dr);hang=ss(c1-.1,c1+.5,t)
         return D(turn=9*hang+5*spring(t-c1-.3,1.0,1.4)+34*ss(0,1.2,u)*(u>0),y=60*hang+2600*u*u*(u>0),show=u<1.5)

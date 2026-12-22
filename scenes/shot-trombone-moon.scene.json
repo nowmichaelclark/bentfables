@@ -40,6 +40,7 @@
  "keys": [
   {"t": 0.0, "who": "background", "move": [0.0, 0.0], "scale": [1.0, 1.0], "turn": 0, "ease": "step", "take": "camera"},
   {"t": 0.0, "who": "man", "move": [0.0, 0.0], "scale": [1.0, 1.0], "turn": 0.0, "ease": "step", "take": "camera"},
+  {"t": 0.0, "who": "man", "part": "tube", "turn": 0, "ease": "step"},
   {"t": 0.0, "who": "man", "part": "slide", "move": [0.0, 0.0], "ease": "step"},
   {"t": 0.0, "who": "man", "part": "mid", "move": [0.0, 0.0], "ease": "step"},
   {"t": 0.0, "who": "man", "part": "near", "move": [0.0, 0.0], "ease": "step"},
@@ -1972,6 +1973,7 @@
   {"t": 9.7667, "who": "moon-face", "move": [473.99, 8605.57], "scale": [1.0, 1.0], "turn": 692.65, "ease": "linear", "take": "camera"},
   {"t": 9.8, "who": "background", "move": [0.0, 0.0], "scale": [1.0, 1.0], "turn": 0, "ease": "linear", "take": "camera"},
   {"t": 9.8, "who": "man", "move": [3.32, -0.11], "scale": [1.0, 0.9975], "turn": 0.13, "ease": "linear", "take": "camera"},
+  {"t": 9.8, "who": "man", "part": "tube", "turn": 0, "ease": "linear"},
   {"t": 9.8, "who": "man", "part": "slide", "move": [0.0, 0.0], "ease": "linear"},
   {"t": 9.8, "who": "man", "part": "mid", "move": [0.0, 0.0], "ease": "linear"},
   {"t": 9.8, "who": "man", "part": "near", "move": [0.0, 0.0], "ease": "linear"},

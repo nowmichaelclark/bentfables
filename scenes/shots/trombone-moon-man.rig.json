@@ -16,6 +16,20 @@
    "z": 4
   },
   {
+   "name": "tube",
+   "file": "trombone-moon-man-tube.png",
+   "pin": [
+    0,
+    55
+   ],
+   "at": [
+    459,
+    217
+   ],
+   "z": 0,
+   "parent": "body"
+  },
+  {
    "name": "slide",
    "file": "trombone-moon-man-slide.png",
    "pin": [

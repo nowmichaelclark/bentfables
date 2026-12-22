@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "nose-diver-lip",
+ "parts": [
+  {
+   "name": "jaw",
+   "file": "nose-diver-lip-jaw.png",
+   "pin": [
+    411,
+    65
+   ],
+   "at": [
+    520,
+    900
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -691,9 +691,9 @@ def people_cage():
     s.put('birdcage-round',CX,TY,CH,(.5,0),f=lambda t:dict(turn=sw(t)),z=4,rate=30)
     calm=5.6
     def man(t):
-        j=abs(sin(pi*t/b))*(1-ss(calm-.6,calm-.4,t));x,y=hang(t,10,CH*.80-110*j);return dict(x=x,y=y,turn=sw(t)+4*sin(2*pi*t/b)*(t<calm),sy=1-.1*(1-j)*(t<calm-.5),sx=1 if int(t/(4*b))%2==0 else -1,show=t<calm)
-    s.put('businessman',0,0,940,(.5,1),f=man,z=3,rate=30)
-    s.put('businessman',0,0,940,(.5,1),f=lambda t:(lambda p:dict(x=p[0],y=p[1],turn=sw(t)+3*sin(2*pi*t/(2*b)),sy=1+.05*abs(sin(pi*t/b)),show=t>=calm))(hang(t,10,CH*.80)),z=3,rate=30)
+        j=abs(sin(pi*t/b))*(1-ss(calm-.6,calm-.4,t));x,y=hang(t,-30,CH*.49-90*j);return dict(x=x,y=y,turn=sw(t)+4*sin(2*pi*t/b)*(t<calm),sy=1-.1*(1-j)*(t<calm-.5),sx=1 if int(t/(4*b))%2==0 else -1,show=t<calm)
+    s.put('angry-man',0,0,720,(.5,1),f=man,z=5,rate=30)
+    s.put('laughing-man',0,0,720,(.5,1),f=lambda t:(lambda p:dict(x=p[0],y=p[1],turn=sw(t)+3*sin(2*pi*t/(2*b)),sy=1+.05*abs(sin(pi*t/b)),show=t>=calm))(hang(t,-30,CH*.49)),z=5,rate=30)
     P=dict(beak=dict(f=lambda t:8*sin(t*21)*(noise(t,6,.8)>-.1),rate=30),tail=lambda t:9*sin(t*4),head=lambda t:6*sin(t*2.6))
     s.put('sparrow-singing',330,2150,1350,(.6,1),f=lambda t:dict(x=-900*(1-ss(1.7,2.0,t)),y=-260*sin(pi*lin(1.6,2.05,t)),sy=1-.12*spring(t-2.05,2.4,4),turn=7*ss(4.4,4.8,t)*(1-ss(5.2,5.5,t))),parts=P,z=6,rate=30)
     s.put('robin',2590,2150,1300,(.45,1),flip=True,f=lambda t:dict(x=1000*(1-ss(2.7,3.0,t)),y=-260*sin(pi*lin(2.6,3.05,t)),sy=1-.12*spring(t-3.05,2.4,4),turn=-3*sin(t*2)*(t>3.2)),parts=dict(head=lambda t:6*sin(t*3.1),tail=lambda t:9*sin(t*4)),z=6,rate=30)

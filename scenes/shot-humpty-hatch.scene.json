@@ -6,7 +6,7 @@
  "paper": {"grey": 0.9, "grain": 0.05},
  "music": {"seed": 173, "request": "bpm=106"},
  "cast": [
-  {"name": "background", "rig": "../assets/bg-ga-oaks/bg-ga-oaks.rig.json", "at": [-216.0, -162.0], "turn": 0, "scale": [1.15, 1.15], "z": -50},
+  {"name": "background", "rig": "../assets/bg-ga-oaks/bg-quiet.rig.json", "at": [-216.0, -162.0], "turn": 0, "scale": [1.15, 1.15], "z": -50},
   {"name": "humpty-dumpty", "rig": "../assets/humpty-dumpty/humpty-dumpty.rig.json", "at": [774.37, 593.29], "turn": 0.0, "scale": [1.39276, 1.39276], "z": 3},
   {"name": "plymouth-rock-hen", "rig": "../assets/plymouth-rock-hen/plymouth-rock-hen.rig.json", "at": [-642.46, 1462.7], "turn": 0.0, "scale": [0.5619, 0.5619], "z": 5},
   {"name": "dodo", "rig": "../assets/dodo/dodo.rig.json", "at": [1442.73, 2088.85], "turn": 0.0, "scale": [0.13156, 0.13156], "z": 4},

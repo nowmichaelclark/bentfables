@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "chimney-hog-stack",
+ "parts": [
+  {
+   "name": "c",
+   "file": "chimney-hog-stack-c.png",
+   "pin": [
+    335,
+    1520
+   ],
+   "at": [
+    340,
+    1522
+   ],
+   "z": 0
+  }
+ ]
+}

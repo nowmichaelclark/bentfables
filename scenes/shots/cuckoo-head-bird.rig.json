@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cuckoo-head-bird",
+ "parts": [
+  {
+   "name": "b",
+   "file": "cuckoo-head-bird-b.png",
+   "pin": [
+    426,
+    866
+   ],
+   "at": [
+    480,
+    900
+   ],
+   "z": 0
+  }
+ ]
+}

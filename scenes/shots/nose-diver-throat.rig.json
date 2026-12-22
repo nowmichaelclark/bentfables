@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "nose-diver-throat",
+ "parts": [
+  {
+   "name": "t",
+   "file": "nose-diver-throat-t.png",
+   "pin": [
+    365,
+    0
+   ],
+   "at": [
+    515,
+    840
+   ],
+   "z": 0
+  }
+ ]
+}

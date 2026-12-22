@@ -6,7 +6,7 @@
  "paper": {"grey": 0.9, "grain": 0.05},
  "music": {"seed": 33, "request": "bpm=96"},
  "cast": [
-  {"name": "background", "rig": "../assets/bg-parlor/bg-quiet.rig.json", "at": [-446.89, -335.17], "turn": 0, "scale": [1.31034, 1.31034], "z": -50},
+  {"name": "background", "rig": "../assets/bg-hay-field/bg-hay-field.rig.json", "at": [-446.89, -335.17], "turn": 0, "scale": [1.31034, 1.31034], "z": -50},
   {"name": "gramophone", "rig": "../assets/gramophone/gramophone.rig.json", "at": [952.94, 611.49], "turn": 0.0, "scale": [1.64218, 1.64218], "z": 3},
   {"name": "basset-hound", "rig": "../assets/basset-hound/basset-hound.rig.json", "at": [29.75, 1173.38], "turn": 0.0, "scale": [0.61569, 0.61569], "z": 4},
   {"name": "leaf", "rig": "../assets/leaves-birch/props/b1.rig.json", "at": [114.68, 2075.88], "turn": 29.64, "scale": [0.52883, 0.52883], "z": 5},

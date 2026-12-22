@@ -1,0 +1,47 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "drum-bounce-drum",
+ "parts": [
+  {
+   "name": "case",
+   "file": "drum-bounce-drum-case.png",
+   "pin": [
+    452,
+    987
+   ],
+   "at": [
+    478,
+    1000
+   ],
+   "z": 0
+  },
+  {
+   "name": "deep",
+   "file": "drum-bounce-drum-deep.png",
+   "pin": [
+    392,
+    342
+   ],
+   "at": [
+    452,
+    385
+   ],
+   "z": 1,
+   "parent": "case"
+  },
+  {
+   "name": "skin",
+   "file": "drum-bounce-drum-skin.png",
+   "pin": [
+    392,
+    354
+   ],
+   "at": [
+    452,
+    397
+   ],
+   "z": 2,
+   "parent": "case"
+  }
+ ]
+}
