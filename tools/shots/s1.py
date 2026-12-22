@@ -1080,7 +1080,6 @@ def scale_wren():
     # it eats something, just to be sure: now the pole gives in
     end=BK+1.7
     s.put('photo-acorn',0,0,120,'mid',f=lambda t:(lambda p,u:D(x=p[0]-150,y=p[1]-60-1500*(1-u*u),turn=200*u,show=t>end-.4))(pan(1,t),lin(end-.4,end,t)),z=9,rate=30) if os.path.exists(R+'assets/photo-acorn') else None
-    dust(s,pan(-1,0)[0],2120,BK+.35,300,7)
     s.cam=lambda t:(1440,1080+14*sum(math.exp(-7*(t-q))*sin(60*(t-q)) for q in(B1,fly,BK+.35) if t>=q),mix(1,1.0,t));s.save()
 if os.environ.get('WIN'):  # WIN=a,b : only that window, as scenes/shot-zz1-NAME (for a cheap sheet of 12 frames)
     A0,B0=map(float,os.environ['WIN'].split(','));_save=Shot.save
