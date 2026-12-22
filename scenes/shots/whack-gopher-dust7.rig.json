@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "whack-gopher-dust7",
+ "parts": [
+  {
+   "name": "d",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     54,
+     46
+    ]
+   },
+   "grey": 0.8,
+   "pin": [
+    30,
+    30
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

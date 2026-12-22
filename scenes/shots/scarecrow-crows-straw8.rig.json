@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "scarecrow-crows-straw8",
+ "parts": [
+  {
+   "name": "s",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     110,
+     9
+    ]
+   },
+   "grey": 0.2,
+   "pin": [
+    55,
+    4
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

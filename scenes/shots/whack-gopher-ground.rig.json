@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "whack-gopher-ground",
+ "parts": [
+  {
+   "name": "g",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     4600,
+     2000
+    ]
+   },
+   "grey": 0.5,
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

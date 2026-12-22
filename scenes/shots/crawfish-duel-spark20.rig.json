@@ -1,0 +1,36 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "crawfish-duel-spark20",
+ "parts": [
+  {
+   "name": "s",
+   "shape": {
+    "kind": "polygon",
+    "points": [
+     [
+      0,
+      -14
+     ],
+     [
+      210,
+      0
+     ],
+     [
+      0,
+      14
+     ]
+    ]
+   },
+   "grey": 0.98,
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "whack-gopher-hole0",
+ "parts": [
+  {
+   "name": "o",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     800,
+     190
+    ]
+   },
+   "grey": 0.06,
+   "pin": [
+    400,
+    95
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

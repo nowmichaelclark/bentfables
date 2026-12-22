@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "crawfish-duel-mud6",
+ "parts": [
+  {
+   "name": "m",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     156,
+     156
+    ]
+   },
+   "grey": 0.86,
+   "pin": [
+    78.0,
+    78.0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}
