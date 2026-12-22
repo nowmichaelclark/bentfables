@@ -1,0 +1,107 @@
+{
+  "figure": "anchovy",
+  "source": {
+    "path": "~/.cache/bentfables/sources/anchovy-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Anchovy_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "40cd305055504bdae78ef2e345c1665a25ff9e2a7bf51b3f12cdf61d62385b4e"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pin": [
+        787,
+        169
+      ],
+      "polygon": [
+        [
+          787,
+          132
+        ],
+        [
+          925,
+          47
+        ],
+        [
+          960,
+          88
+        ],
+        [
+          877,
+          174
+        ],
+        [
+          940,
+          271
+        ],
+        [
+          856,
+          264
+        ],
+        [
+          787,
+          206
+        ],
+        [
+          778,
+          205
+        ],
+        [
+          769,
+          201
+        ],
+        [
+          761,
+          196
+        ],
+        [
+          755,
+          188
+        ],
+        [
+          751,
+          179
+        ],
+        [
+          750,
+          169
+        ],
+        [
+          751,
+          160
+        ],
+        [
+          755,
+          151
+        ],
+        [
+          761,
+          143
+        ],
+        [
+          769,
+          137
+        ],
+        [
+          778,
+          134
+        ]
+      ],
+      "z": 5
+    }
+  ],
+  "trim": null
+}

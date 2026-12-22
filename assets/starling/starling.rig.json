@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "starling",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        407,
+        372
+      ],
+      "at": [
+        529,
+        485
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        57,
+        56
+      ],
+      "at": [
+        660,
+        463
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        240,
+        125
+      ],
+      "at": [
+        132,
+        41
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

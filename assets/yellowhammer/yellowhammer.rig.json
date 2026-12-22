@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yellowhammer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        372,
+        311
+      ],
+      "at": [
+        478,
+        424
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        69,
+        69
+      ],
+      "at": [
+        580,
+        576
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        209,
+        121
+      ],
+      "at": [
+        121,
+        47
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

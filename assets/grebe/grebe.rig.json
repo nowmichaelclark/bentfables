@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grebe",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        367,
+        172
+      ],
+      "at": [
+        579,
+        492
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        182,
+        65
+      ],
+      "at": [
+        533,
+        268
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        270,
+        308
+      ],
+      "at": [
+        70,
+        -3
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

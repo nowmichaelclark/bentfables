@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tuba",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        453,
+        630
+      ],
+      "at": [
+        486,
+        637
+      ],
+      "z": 4
+    }
+  ]
+}

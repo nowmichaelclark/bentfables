@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "anchovy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        374,
+        145
+      ],
+      "at": [
+        403,
+        171
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        43,
+        104
+      ],
+      "at": [
+        758,
+        143
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

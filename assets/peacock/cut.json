@@ -1,0 +1,134 @@
+{
+  "figure": "peacock",
+  "source": {
+    "path": "~/.cache/bentfables/sources/peacock-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Peacock_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "2ce089c73b44c32333c21c178586360a654231e9dbcfc7adf7a03aaee9424f97"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        462,
+        463
+      ],
+      "polygon": [
+        [
+          487,
+          463
+        ],
+        [
+          512,
+          400
+        ],
+        [
+          462,
+          351
+        ],
+        [
+          417,
+          392
+        ],
+        [
+          437,
+          463
+        ],
+        [
+          438,
+          469
+        ],
+        [
+          440,
+          475
+        ],
+        [
+          444,
+          480
+        ],
+        [
+          449,
+          484
+        ],
+        [
+          455,
+          487
+        ],
+        [
+          462,
+          488
+        ],
+        [
+          468,
+          487
+        ],
+        [
+          474,
+          484
+        ],
+        [
+          479,
+          480
+        ],
+        [
+          483,
+          475
+        ],
+        [
+          486,
+          469
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        616
+      ],
+      [
+        442,
+        607
+      ],
+      [
+        446,
+        600
+      ],
+      [
+        490,
+        600
+      ],
+      [
+        499,
+        607
+      ],
+      [
+        960,
+        616
+      ],
+      [
+        960,
+        662
+      ],
+      [
+        0,
+        662
+      ]
+    ]
+  ]
+}

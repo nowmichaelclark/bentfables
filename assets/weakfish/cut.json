@@ -1,0 +1,174 @@
+{
+  "figure": "weakfish",
+  "source": {
+    "path": "~/.cache/bentfables/sources/weakfish-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Weakfish_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "be7e3c7c33c581e7aba9183466d086d54cc0b0ab7b2c9428b1858378abbd030f"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pin": [
+        802,
+        228
+      ],
+      "polygon": [
+        [
+          802,
+          187
+        ],
+        [
+          918,
+          124
+        ],
+        [
+          973,
+          141
+        ],
+        [
+          973,
+          312
+        ],
+        [
+          916,
+          322
+        ],
+        [
+          802,
+          269
+        ],
+        [
+          791,
+          267
+        ],
+        [
+          781,
+          263
+        ],
+        [
+          773,
+          257
+        ],
+        [
+          766,
+          248
+        ],
+        [
+          762,
+          239
+        ],
+        [
+          761,
+          228
+        ],
+        [
+          762,
+          217
+        ],
+        [
+          766,
+          208
+        ],
+        [
+          773,
+          199
+        ],
+        [
+          781,
+          193
+        ],
+        [
+          791,
+          189
+        ]
+      ],
+      "z": 5
+    },
+    {
+      "name": "fin",
+      "parent": "body",
+      "pin": [
+        259,
+        294
+      ],
+      "polygon": [
+        [
+          278,
+          296
+        ],
+        [
+          328,
+          388
+        ],
+        [
+          275,
+          397
+        ],
+        [
+          240,
+          293
+        ],
+        [
+          241,
+          288
+        ],
+        [
+          243,
+          283
+        ],
+        [
+          247,
+          280
+        ],
+        [
+          251,
+          277
+        ],
+        [
+          256,
+          275
+        ],
+        [
+          261,
+          275
+        ],
+        [
+          266,
+          276
+        ],
+        [
+          270,
+          278
+        ],
+        [
+          274,
+          282
+        ],
+        [
+          277,
+          286
+        ],
+        [
+          278,
+          291
+        ]
+      ],
+      "z": 3
+    }
+  ],
+  "trim": null
+}

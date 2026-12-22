@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "weakfish",
+  "parts": [
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        26,
+        26
+      ],
+      "at": [
+        259,
+        294
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        392,
+        191
+      ],
+      "at": [
+        392,
+        191
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        47,
+        86
+      ],
+      "at": [
+        802,
+        228
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}
