@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "potter",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        475,
+        483
+      ],
+      "at": [
+        484,
+        586
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        213,
+        50
+      ],
+      "at": [
+        486,
+        588
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        177,
+        141
+      ],
+      "at": [
+        543,
+        49
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        6
+      ]
+    }
+  ]
+}

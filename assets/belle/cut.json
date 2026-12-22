@@ -1,0 +1,148 @@
+{
+  "figure": "belle",
+  "source": {
+    "path": "~/.cache/bentfables/sources/belle-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Curtsy_2_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "91c3686a8d2525321f53ff0a7233600025191114246f616dd9b05d4d20a615b1"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        405,
+        182
+      ],
+      "polygon": [
+        [
+          463,
+          178
+        ],
+        [
+          485,
+          92
+        ],
+        [
+          428,
+          21
+        ],
+        [
+          352,
+          32
+        ],
+        [
+          318,
+          93
+        ],
+        [
+          318,
+          180
+        ],
+        [
+          348,
+          187
+        ],
+        [
+          351,
+          202
+        ],
+        [
+          358,
+          215
+        ],
+        [
+          368,
+          227
+        ],
+        [
+          380,
+          235
+        ],
+        [
+          395,
+          239
+        ],
+        [
+          410,
+          240
+        ],
+        [
+          425,
+          237
+        ],
+        [
+          438,
+          230
+        ],
+        [
+          449,
+          220
+        ],
+        [
+          457,
+          207
+        ],
+        [
+          462,
+          193
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": [
+    [
+      [
+        619,
+        307
+      ],
+      [
+        677,
+        307
+      ],
+      [
+        744,
+        461
+      ],
+      [
+        734,
+        485
+      ],
+      [
+        667,
+        468
+      ]
+    ],
+    [
+      [
+        305,
+        348
+      ],
+      [
+        315,
+        276
+      ],
+      [
+        348,
+        276
+      ],
+      [
+        355,
+        328
+      ]
+    ]
+  ]
+}

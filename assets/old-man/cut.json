@@ -1,0 +1,164 @@
+{
+  "figure": "old-man",
+  "source": {
+    "path": "~/.cache/bentfables/sources/old-man-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Man_in_inverness_cape_(line_art)_(PSF_I-490001_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "c4fe16b9019a0e77bfd2f31082f5cc8c58a31ad34a9d621f12b86c3d1d0610a6"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        466,
+        286
+      ],
+      "polygon": [
+        [
+          566,
+          288
+        ],
+        [
+          613,
+          136
+        ],
+        [
+          599,
+          81
+        ],
+        [
+          482,
+          25
+        ],
+        [
+          293,
+          39
+        ],
+        [
+          270,
+          253
+        ],
+        [
+          365,
+          283
+        ],
+        [
+          368,
+          309
+        ],
+        [
+          377,
+          334
+        ],
+        [
+          393,
+          355
+        ],
+        [
+          413,
+          372
+        ],
+        [
+          437,
+          382
+        ],
+        [
+          463,
+          386
+        ],
+        [
+          489,
+          384
+        ],
+        [
+          514,
+          374
+        ],
+        [
+          535,
+          359
+        ],
+        [
+          552,
+          338
+        ],
+        [
+          562,
+          314
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        960
+      ],
+      [
+        154,
+        960
+      ],
+      [
+        427,
+        948
+      ],
+      [
+        597,
+        852
+      ],
+      [
+        672,
+        843
+      ],
+      [
+        710,
+        869
+      ],
+      [
+        960,
+        869
+      ],
+      [
+        960,
+        1440
+      ],
+      [
+        0,
+        1440
+      ]
+    ],
+    [
+      [
+        922,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        960
+      ],
+      [
+        922,
+        960
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "croquet-girl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        151,
+        340
+      ],
+      "at": [
+        238,
+        522
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        84,
+        52
+      ],
+      "at": [
+        67,
+        296
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        86,
+        142
+      ],
+      "at": [
+        208,
+        26
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}
