@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hoop-skirt",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        459,
+        451
+      ],
+      "at": [
+        474,
+        556
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        213,
+        39
+      ],
+      "at": [
+        359,
+        92
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        2
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        68,
+        158
+      ],
+      "at": [
+        466,
+        70
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

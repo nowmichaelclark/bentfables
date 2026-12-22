@@ -1,0 +1,186 @@
+{
+  "figure": "potter-man",
+  "source": {
+    "path": "~/.cache/bentfables/sources/potter-man-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Potter_Wheel_Male_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "1f5cacae6cc25c1ea1b9de627a2f70bae73d5246d8f2db727511e11b390b0910"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        534,
+        150
+      ],
+      "polygon": [
+        [
+          568,
+          104
+        ],
+        [
+          485,
+          0
+        ],
+        [
+          369,
+          25
+        ],
+        [
+          367,
+          112
+        ],
+        [
+          453,
+          195
+        ],
+        [
+          499,
+          197
+        ],
+        [
+          512,
+          204
+        ],
+        [
+          527,
+          208
+        ],
+        [
+          542,
+          208
+        ],
+        [
+          557,
+          203
+        ],
+        [
+          570,
+          196
+        ],
+        [
+          580,
+          185
+        ],
+        [
+          588,
+          172
+        ],
+        [
+          591,
+          157
+        ],
+        [
+          591,
+          142
+        ],
+        [
+          587,
+          127
+        ],
+        [
+          579,
+          114
+        ]
+      ],
+      "z": 6
+    },
+    {
+      "name": "leg",
+      "parent": "body",
+      "pin": [
+        486,
+        687
+      ],
+      "polygon": [
+        [
+          549,
+          712
+        ],
+        [
+          533,
+          867
+        ],
+        [
+          488,
+          1015
+        ],
+        [
+          313,
+          984
+        ],
+        [
+          273,
+          932
+        ],
+        [
+          372,
+          892
+        ],
+        [
+          422,
+          662
+        ],
+        [
+          431,
+          647
+        ],
+        [
+          443,
+          634
+        ],
+        [
+          459,
+          625
+        ],
+        [
+          476,
+          620
+        ],
+        [
+          493,
+          620
+        ],
+        [
+          511,
+          624
+        ],
+        [
+          526,
+          633
+        ],
+        [
+          539,
+          645
+        ],
+        [
+          548,
+          660
+        ],
+        [
+          553,
+          677
+        ],
+        [
+          553,
+          695
+        ]
+      ],
+      "z": 5
+    }
+  ],
+  "trim": null
+}

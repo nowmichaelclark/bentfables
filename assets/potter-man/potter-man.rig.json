@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "potter-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        474,
+        514
+      ],
+      "at": [
+        482,
+        533
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        217,
+        73
+      ],
+      "at": [
+        478,
+        668
+      ],
+      "z": 5,
+      "limit": [
+        -2,
+        3
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        155,
+        148
+      ],
+      "at": [
+        526,
+        131
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        6
+      ]
+    }
+  ]
+}

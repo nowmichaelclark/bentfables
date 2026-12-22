@@ -1,0 +1,103 @@
+{
+  "figure": "spinner",
+  "source": {
+    "path": "~/.cache/bentfables/sources/spinner-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Woman_at_spinning_wheel_(line_art)_(PSF_S-870000_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "cd15adf4c5f8ced5fe3703c3af66197a0a1a4ff2bdb98a76ebadc71275cb1c19"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        660,
+        213
+      ],
+      "polygon": [
+        [
+          708,
+          207
+        ],
+        [
+          728,
+          120
+        ],
+        [
+          665,
+          59
+        ],
+        [
+          571,
+          92
+        ],
+        [
+          558,
+          176
+        ],
+        [
+          612,
+          219
+        ],
+        [
+          616,
+          231
+        ],
+        [
+          622,
+          242
+        ],
+        [
+          631,
+          251
+        ],
+        [
+          641,
+          258
+        ],
+        [
+          654,
+          261
+        ],
+        [
+          666,
+          261
+        ],
+        [
+          678,
+          258
+        ],
+        [
+          689,
+          252
+        ],
+        [
+          698,
+          243
+        ],
+        [
+          705,
+          232
+        ],
+        [
+          708,
+          220
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

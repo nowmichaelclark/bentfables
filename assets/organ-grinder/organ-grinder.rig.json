@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "organ-grinder",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        368,
+        570
+      ],
+      "at": [
+        496,
+        773
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        107,
+        172
+      ],
+      "at": [
+        560,
+        57
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "monkey_head",
+      "file": "parts/monkey_head.png",
+      "parent": "body",
+      "pin": [
+        55,
+        100
+      ],
+      "at": [
+        124,
+        879
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

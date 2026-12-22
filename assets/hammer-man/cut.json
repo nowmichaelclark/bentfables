@@ -1,0 +1,107 @@
+{
+  "figure": "hammer-man",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hammer-man-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Sledge_Hammer_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "504a77f1c9488092159afdb25be05216eaa9013d128ad5ca161c3d9c3d2b197b"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        741,
+        596
+      ],
+      "polygon": [
+        [
+          830,
+          636
+        ],
+        [
+          901,
+          511
+        ],
+        [
+          879,
+          380
+        ],
+        [
+          766,
+          353
+        ],
+        [
+          657,
+          414
+        ],
+        [
+          644,
+          498
+        ],
+        [
+          651,
+          557
+        ],
+        [
+          644,
+          581
+        ],
+        [
+          643,
+          607
+        ],
+        [
+          649,
+          632
+        ],
+        [
+          662,
+          654
+        ],
+        [
+          679,
+          673
+        ],
+        [
+          701,
+          686
+        ],
+        [
+          726,
+          693
+        ],
+        [
+          751,
+          694
+        ],
+        [
+          776,
+          687
+        ],
+        [
+          799,
+          675
+        ],
+        [
+          817,
+          657
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

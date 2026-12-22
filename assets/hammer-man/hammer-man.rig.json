@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hammer-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        455,
+        528
+      ],
+      "at": [
+        487,
+        563
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        104,
+        227
+      ],
+      "at": [
+        709,
+        561
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

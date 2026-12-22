@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tugboat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        384,
+        286
+      ],
+      "at": [
+        433,
+        395
+      ],
+      "z": 4
+    },
+    {
+      "name": "flag",
+      "file": "parts/flag.png",
+      "parent": "body",
+      "pin": [
+        24,
+        62
+      ],
+      "at": [
+        606,
+        26
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

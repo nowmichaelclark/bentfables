@@ -1,0 +1,103 @@
+{
+  "figure": "teapot",
+  "source": {
+    "path": "~/.cache/bentfables/sources/teapot-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Teapot_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "9cc54a6382025e031e37f45782cf7904cf899f5c27138654382edb0787037119"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "lid",
+      "parent": "body",
+      "pin": [
+        502,
+        173
+      ],
+      "polygon": [
+        [
+          672,
+          171
+        ],
+        [
+          701,
+          130
+        ],
+        [
+          548,
+          17
+        ],
+        [
+          436,
+          17
+        ],
+        [
+          306,
+          131
+        ],
+        [
+          331,
+          175
+        ],
+        [
+          338,
+          219
+        ],
+        [
+          355,
+          260
+        ],
+        [
+          382,
+          295
+        ],
+        [
+          418,
+          321
+        ],
+        [
+          459,
+          338
+        ],
+        [
+          504,
+          343
+        ],
+        [
+          548,
+          337
+        ],
+        [
+          588,
+          319
+        ],
+        [
+          623,
+          292
+        ],
+        [
+          650,
+          256
+        ],
+        [
+          667,
+          215
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

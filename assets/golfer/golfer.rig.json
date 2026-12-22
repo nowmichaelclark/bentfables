@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "golfer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        226,
+        573
+      ],
+      "at": [
+        373,
+        785
+      ],
+      "z": 4
+    },
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        87,
+        324
+      ],
+      "at": [
+        56,
+        118
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        91,
+        199
+      ],
+      "at": [
+        154,
+        93
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}
