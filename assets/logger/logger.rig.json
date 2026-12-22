@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "logger",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        94,
+        76
+      ],
+      "at": [
+        311,
+        452
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        256,
+        489
+      ],
+      "at": [
+        886,
+        760
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        170,
+        95
+      ],
+      "at": [
+        167,
+        465
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        108,
+        176
+      ],
+      "at": [
+        144,
+        46
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        499,
+        60
+      ],
+      "at": [
+        120,
+        151
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        12
+      ]
+    }
+  ]
+}

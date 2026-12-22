@@ -29,7 +29,8 @@ middle of A and B. The part gets a round end there, as wide as the cut, so
 it turns in a round socket and no gap opens. The body is the rest of the
 figure, at z 4. A `trim` line cuts a region away (a branch, a caption).
 `clear : x,y x,y` opens a closed gap, such as the paper between two legs: the
-white goes out from each point up to the ink.
+white goes out from each point up to the ink. `fill : points` keeps a region
+of the drawing's own paper, where the ink of the outline is open.
 """
 
 import json
@@ -123,7 +124,7 @@ def read_spec(path):
         if not line:
             continue
         if line.startswith("@"):
-            cur = figures.setdefault(line[1:].strip(), {"parts": [], "trim": [], "clear": []})
+            cur = figures.setdefault(line[1:].strip(), {"parts": [], "trim": [], "clear": [], "fill": []})
             continue
         if cur is None:
             sys.exit(f"{path}:{n}: a line before the first @figure")
@@ -131,6 +132,8 @@ def read_spec(path):
         head = f[0].split()
         if head == ["trim"] and len(f) == 2:
             cur["trim"].append(pts(f[1]))
+        elif head == ["fill"] and len(f) == 2:
+            cur["fill"].append(pts(f[1]))
         elif head == ["clear"] and len(f) == 2:
             cur["clear"] += pts(f[1])
         elif len(head) == 5 and len(f) == 3 and len(pts(f[1])) == 2:
@@ -332,6 +335,11 @@ def joint(spec_path, only):
             poly, pin = outline(p["cut"], p["out"])
             parts.append({"name": p["name"], "parent": p["parent"], "pin": px([pin])[0],
                           "polygon": px(poly), "z": p["z"]})
+        if spec["fill"]:
+            mask = Image.open(d / "mask.png").convert("L")
+            for t in spec["fill"]:
+                ImageDraw.Draw(mask).polygon([tuple(q) for q in px(t)], fill=255)
+            mask.save(d / "mask.png", optimize=True)
         if spec["clear"]:
             for fault in clear(name, d / "mask.png", spec["clear"]):
                 print(f"{name}: {fault}")

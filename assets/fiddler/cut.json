@@ -1,0 +1,111 @@
+{
+  "figure": "fiddler",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fiddler-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Violin_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "7951d7690dd16c48e6c278cff539d57d06a87fee48deb2cf8d78f9ef705ee43d"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        470,
+        571
+      ],
+      "polygon": [
+        [
+          614,
+          605
+        ],
+        [
+          706,
+          491
+        ],
+        [
+          785,
+          291
+        ],
+        [
+          740,
+          87
+        ],
+        [
+          538,
+          21
+        ],
+        [
+          315,
+          88
+        ],
+        [
+          261,
+          345
+        ],
+        [
+          326,
+          538
+        ],
+        [
+          323,
+          576
+        ],
+        [
+          329,
+          614
+        ],
+        [
+          345,
+          649
+        ],
+        [
+          369,
+          679
+        ],
+        [
+          401,
+          702
+        ],
+        [
+          437,
+          715
+        ],
+        [
+          475,
+          719
+        ],
+        [
+          513,
+          713
+        ],
+        [
+          548,
+          697
+        ],
+        [
+          578,
+          672
+        ],
+        [
+          601,
+          641
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

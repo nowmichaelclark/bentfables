@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tanager",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        555,
+        556
+      ],
+      "at": [
+        892,
+        787
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        534,
+        267
+      ],
+      "at": [
+        208,
+        62
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        206,
+        214
+      ],
+      "at": [
+        1093,
+        366
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

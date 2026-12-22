@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "guitar-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        620,
+        632
+      ],
+      "at": [
+        622,
+        823
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        168,
+        411
+      ],
+      "at": [
+        536,
+        231
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hand",
+      "file": "parts/hand.png",
+      "parent": "body",
+      "pin": [
+        88,
+        130
+      ],
+      "at": [
+        171,
+        851
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

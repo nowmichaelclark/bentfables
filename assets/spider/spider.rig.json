@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spider",
+  "parts": [
+    {
+      "name": "front_left",
+      "file": "parts/front_left.png",
+      "parent": "body",
+      "pin": [
+        360,
+        815
+      ],
+      "at": [
+        166,
+        193
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "front_right",
+      "file": "parts/front_right.png",
+      "parent": "body",
+      "pin": [
+        61,
+        808
+      ],
+      "at": [
+        329,
+        193
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "back_left",
+      "file": "parts/back_left.png",
+      "parent": "body",
+      "pin": [
+        291,
+        24
+      ],
+      "at": [
+        68,
+        320
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "back_right",
+      "file": "parts/back_right.png",
+      "parent": "body",
+      "pin": [
+        17,
+        -5
+      ],
+      "at": [
+        416,
+        320
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        242,
+        430
+      ],
+      "at": [
+        479,
+        1075
+      ],
+      "z": 4
+    }
+  ]
+}

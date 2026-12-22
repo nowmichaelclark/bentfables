@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "batter",
+  "parts": [
+    {
+      "name": "bat",
+      "file": "parts/bat.png",
+      "parent": "torso",
+      "pin": [
+        230,
+        314
+      ],
+      "at": [
+        131,
+        45
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        147,
+        336
+      ],
+      "at": [
+        379,
+        1000
+      ],
+      "z": 4
+    },
+    {
+      "name": "torso",
+      "file": "parts/torso.png",
+      "parent": "body",
+      "pin": [
+        89,
+        351
+      ],
+      "at": [
+        133,
+        63
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "torso",
+      "pin": [
+        58,
+        185
+      ],
+      "at": [
+        252,
+        56
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

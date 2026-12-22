@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wren",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        409,
+        435
+      ],
+      "at": [
+        656,
+        898
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        196,
+        536
+      ],
+      "at": [
+        118,
+        94
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        142,
+        179
+      ],
+      "at": [
+        681,
+        158
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

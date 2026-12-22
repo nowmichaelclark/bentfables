@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "coral-snake",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        464,
+        535
+      ],
+      "at": [
+        479,
+        800
+      ],
+      "z": 4
+    },
+    {
+      "name": "front",
+      "file": "parts/front.png",
+      "parent": "body",
+      "pin": [
+        813,
+        282
+      ],
+      "at": [
+        876,
+        49
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        91,
+        371
+      ],
+      "at": [
+        774,
+        733
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "front",
+      "pin": [
+        136,
+        153
+      ],
+      "at": [
+        136,
+        153
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "firefly",
+  "parts": [
+    {
+      "name": "leg_1",
+      "file": "parts/leg_1.png",
+      "parent": "body",
+      "pin": [
+        226,
+        29
+      ],
+      "at": [
+        36,
+        71
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_2",
+      "file": "parts/leg_2.png",
+      "parent": "body",
+      "pin": [
+        236,
+        34
+      ],
+      "at": [
+        19,
+        207
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_3",
+      "file": "parts/leg_3.png",
+      "parent": "body",
+      "pin": [
+        166,
+        36
+      ],
+      "at": [
+        10,
+        500
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_4",
+      "file": "parts/leg_4.png",
+      "parent": "body",
+      "pin": [
+        30,
+        29
+      ],
+      "at": [
+        427,
+        68
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_5",
+      "file": "parts/leg_5.png",
+      "parent": "body",
+      "pin": [
+        35,
+        35
+      ],
+      "at": [
+        444,
+        207
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_6",
+      "file": "parts/leg_6.png",
+      "parent": "body",
+      "pin": [
+        36,
+        36
+      ],
+      "at": [
+        471,
+        500
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        244,
+        491
+      ],
+      "at": [
+        479,
+        680
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        435,
+        201
+      ],
+      "at": [
+        240,
+        17
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

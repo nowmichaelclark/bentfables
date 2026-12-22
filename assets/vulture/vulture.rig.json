@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "vulture",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        550,
+        853
+      ],
+      "at": [
+        557,
+        864
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        131,
+        169
+      ],
+      "at": [
+        902,
+        319
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

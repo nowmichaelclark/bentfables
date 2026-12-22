@@ -1,0 +1,142 @@
+{
+  "figure": "falcon",
+  "source": {
+    "path": "~/.cache/bentfables/sources/falcon-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Falcon_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "8a77a532bb8a9da1578ef03eba5a351dabab036fd67091ce29af209e1b100650"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        291,
+        250
+      ],
+      "polygon": [
+        [
+          435,
+          211
+        ],
+        [
+          359,
+          27
+        ],
+        [
+          255,
+          0
+        ],
+        [
+          68,
+          35
+        ],
+        [
+          8,
+          125
+        ],
+        [
+          31,
+          242
+        ],
+        [
+          119,
+          259
+        ],
+        [
+          147,
+          288
+        ],
+        [
+          162,
+          324
+        ],
+        [
+          186,
+          355
+        ],
+        [
+          217,
+          379
+        ],
+        [
+          252,
+          394
+        ],
+        [
+          291,
+          399
+        ],
+        [
+          330,
+          394
+        ],
+        [
+          366,
+          379
+        ],
+        [
+          396,
+          355
+        ],
+        [
+          420,
+          324
+        ],
+        [
+          435,
+          288
+        ],
+        [
+          440,
+          250
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        1786
+      ],
+      [
+        128,
+        1786
+      ],
+      [
+        166,
+        1824
+      ],
+      [
+        717,
+        1837
+      ],
+      [
+        870,
+        1792
+      ],
+      [
+        922,
+        1984
+      ],
+      [
+        0,
+        1984
+      ]
+    ]
+  ]
+}

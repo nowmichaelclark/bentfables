@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hog",
+  "parts": [
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        180,
+        95
+      ],
+      "at": [
+        1334,
+        671
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        821,
+        447
+      ],
+      "at": [
+        903,
+        462
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        158,
+        98
+      ],
+      "at": [
+        616,
+        652
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        108,
+        107
+      ],
+      "at": [
+        1526,
+        695
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        64,
+        89
+      ],
+      "at": [
+        1623,
+        340
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        415,
+        245
+      ],
+      "at": [
+        345,
+        571
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        8
+      ]
+    }
+  ]
+}

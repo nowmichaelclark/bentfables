@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snail",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        657,
+        418
+      ],
+      "at": [
+        777,
+        425
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        110,
+        277
+      ],
+      "at": [
+        1243,
+        706
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

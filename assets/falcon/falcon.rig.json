@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "falcon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        621,
+        895
+      ],
+      "at": [
+        640,
+        985
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        246,
+        224
+      ],
+      "at": [
+        272,
+        160
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}
