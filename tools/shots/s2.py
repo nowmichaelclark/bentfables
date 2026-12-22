@@ -703,6 +703,6 @@ def people_cage():
         t0=6.2+i*.27
         s.put(['music-scrap','music-scrap-two'][i%2],0,0,200,'mid',f=(lambda t0,i:lambda t:(lambda u,p:dict(x=p[0]+(1 if i%2 else -1)*(160+520*u)+60*sin(u*4),y=p[1]-560*u,turn=30*sin(u*3+i),s=min(1,.2+3*u),show=0<u<2.2))(t-t0,hang(t0,0,CH*.5)))(t0,i),z=7,rate=30,name=f'song{i}')
     slab(s,'leaves-ground',2030,5,scale=1.2)
-    s.cam=lambda t:(1440,mix(1010,1080,ss(1.2,2.6,t)),mix(1.75,1.0,ss(1.2,2.6,t))+.06*ss(6,9,t));s.save()
+    s.cam=lambda t:(1440,mix(640,1080,ss(1.2,2.6,t)),mix(1.7,1.0,ss(1.2,2.6,t))+.06*ss(6,9,t));s.save()
 if __name__=='__main__':
     for n in sys.argv[1:] or W:W[n]()
