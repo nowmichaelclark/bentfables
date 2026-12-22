@@ -1,0 +1,6014 @@
+{
+ "format": "bentfables-scene 1",
+ "length": 16,
+ "drawn_fps": 30,
+ "seed": 1,
+ "paper": {
+  "grey": 0.9,
+  "grain": 0.05
+ },
+ "cast": [
+  {
+   "name": "hills",
+   "rig": "farm-hills.rig.json",
+   "at": [
+    0,
+    0
+   ],
+   "z": -10
+  },
+  {
+   "name": "surrey",
+   "rig": "../assets/surrey/surrey.rig.json",
+   "at": [
+    701.54,
+    1109.23
+   ],
+   "scale": [
+    1.5385,
+    1.5385
+   ],
+   "z": -2
+  },
+  {
+   "name": "roadster",
+   "rig": "../assets/roadster/roadster.rig.json",
+   "at": [
+    922.33,
+    1380.23
+   ],
+   "scale": [
+    1.0853,
+    1.0853
+   ],
+   "z": 2
+  },
+  {
+   "name": "rider",
+   "rig": "../assets/rider/rider.rig.json",
+   "at": [
+    1825.14,
+    1068.57
+   ],
+   "scale": [
+    -1.1429,
+    1.1429
+   ],
+   "z": -3
+  },
+  {
+   "name": "umbrella-lady",
+   "rig": "../assets/umbrella-lady/umbrella-lady.rig.json",
+   "at": [
+    -87.28,
+    1015.89
+   ],
+   "scale": [
+    1.2182,
+    1.2182
+   ],
+   "z": 6
+  },
+  {
+   "name": "hen",
+   "rig": "../assets/hen/hen.rig.json",
+   "at": [
+    2183.39,
+    1693.39
+   ],
+   "scale": [
+    0.3478,
+    0.3478
+   ],
+   "z": 5
+  },
+  {
+   "name": "dragonfly-large",
+   "rig": "../assets/dragonfly-large/dragonfly-large.rig.json",
+   "at": [
+    1240.63,
+    618.62
+   ],
+   "scale": [
+    0.3886,
+    0.3886
+   ],
+   "z": 9
+  }
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "who": "surrey",
+   "move": [
+    2400,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "surrey",
+   "part": "wheel_front",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "surrey",
+   "part": "wheel_back",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "roadster",
+   "move": [
+    2600,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "roadster",
+   "part": "wheel_front",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "roadster",
+   "part": "wheel_back",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "rider",
+   "move": [
+    -2000,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "hen",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "dragonfly-large",
+   "move": [
+    2000,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.5,
+   "who": "surrey",
+   "move": [
+    2400,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 0.5,
+   "who": "surrey",
+   "part": "wheel_front",
+   "turn": 0,
+   "ease": "step"
+  },
+  {
+   "t": 0.5,
+   "who": "surrey",
+   "part": "wheel_back",
+   "turn": 0,
+   "ease": "step"
+  },
+  {
+   "t": 0.5,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0.675,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 0.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 0.847,
+   "who": "surrey",
+   "move": [
+    2266.67,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1,
+   "who": "rider",
+   "move": [
+    -2000,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 1,
+   "who": "rider",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1,
+   "who": "rider",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1,
+   "who": "rider",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1.025,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 1.194,
+   "who": "surrey",
+   "move": [
+    2133.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.2,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.2,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 1.275,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.375,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 1.403,
+   "who": "rider",
+   "move": [
+    -1888.89,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.542,
+   "who": "surrey",
+   "move": [
+    2000.0,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.6,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.6,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.6,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 1.725,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 1.806,
+   "who": "rider",
+   "move": [
+    -1777.78,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.825,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.889,
+   "who": "surrey",
+   "move": [
+    1866.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.99,
+   "who": "umbrella-lady",
+   "turn": -1.2,
+   "ease": "inout"
+  },
+  {
+   "t": 2.0,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.0,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.0,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 2,
+   "who": "hen",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 2,
+   "who": "hen",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2,
+   "who": "hen",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2,
+   "who": "hen",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2.075,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 2.15,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 2.15,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.208,
+   "who": "rider",
+   "move": [
+    -1666.67,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.236,
+   "who": "surrey",
+   "move": [
+    1733.33,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 2.3,
+   "who": "hen",
+   "move": [
+    -22.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.3,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.375,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.425,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 2.45,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 2.45,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.45,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.583,
+   "who": "surrey",
+   "move": [
+    1600.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.6,
+   "who": "hen",
+   "move": [
+    -45.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.611,
+   "who": "rider",
+   "move": [
+    -1555.56,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.75,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.775,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 2.8,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.8,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.8,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.9,
+   "who": "hen",
+   "move": [
+    -67.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.9,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.925,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.931,
+   "who": "surrey",
+   "move": [
+    1466.67,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.014,
+   "who": "rider",
+   "move": [
+    -1444.44,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.05,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.05,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.05,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.125,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 3.2,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.2,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.2,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.2,
+   "who": "hen",
+   "move": [
+    -90.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.278,
+   "who": "surrey",
+   "move": [
+    1333.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.35,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.35,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.35,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.417,
+   "who": "rider",
+   "move": [
+    -1333.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.475,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 3.475,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.5,
+   "who": "hen",
+   "move": [
+    -112.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.5,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.6,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.6,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.6,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.625,
+   "who": "surrey",
+   "move": [
+    1200.0,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.65,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.65,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.65,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 3.8,
+   "who": "hen",
+   "move": [
+    -135.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.819,
+   "who": "rider",
+   "move": [
+    -1222.22,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.825,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 3.95,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.95,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.95,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.972,
+   "who": "surrey",
+   "move": [
+    1066.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.99,
+   "who": "umbrella-lady",
+   "turn": 1.2,
+   "ease": "inout"
+  },
+  {
+   "t": 4.0,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.0,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.0,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 4.025,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.1,
+   "who": "hen",
+   "move": [
+    -157.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.1,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 4.175,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 4.222,
+   "who": "rider",
+   "move": [
+    -1111.11,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.25,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.319,
+   "who": "surrey",
+   "move": [
+    933.33,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.4,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.4,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.4,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 4.4,
+   "who": "hen",
+   "move": [
+    -180.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.525,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 4.55,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 4.55,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.55,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.575,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.625,
+   "who": "rider",
+   "move": [
+    -1000.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.667,
+   "who": "surrey",
+   "move": [
+    800.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.7,
+   "who": "hen",
+   "move": [
+    -202.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.7,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 4.85,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 4.85,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.85,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 5.0,
+   "who": "hen",
+   "move": [
+    -225.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5,
+   "who": "dragonfly-large",
+   "move": [
+    2000,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 5,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.014,
+   "who": "surrey",
+   "move": [
+    666.67,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.028,
+   "who": "rider",
+   "move": [
+    -888.89,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.062,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.062,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.15,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 5.15,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.15,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.188,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.188,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.188,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.188,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.2,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.2,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.2,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 5.225,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 5.3,
+   "who": "hen",
+   "move": [
+    -247.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.3,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 5.312,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.312,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.312,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.312,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.361,
+   "who": "surrey",
+   "move": [
+    533.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.431,
+   "who": "rider",
+   "move": [
+    -777.78,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.438,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.438,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.438,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.438,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.45,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 5.45,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.45,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "dragonfly-large",
+   "move": [
+    1750.0,
+    -90
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.562,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.562,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.562,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.562,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.575,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 5.6,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.6,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.6,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 5.6,
+   "who": "hen",
+   "move": [
+    -270.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.675,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.688,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.688,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.688,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.688,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.708,
+   "who": "surrey",
+   "move": [
+    400.0,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.75,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 5.75,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.75,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.812,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.812,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.812,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.812,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.833,
+   "who": "rider",
+   "move": [
+    -666.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.9,
+   "who": "hen",
+   "move": [
+    -292.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.9,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 5.925,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 5.938,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.938,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.938,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.938,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.99,
+   "who": "umbrella-lady",
+   "turn": -1.2,
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "dragonfly-large",
+   "move": [
+    1500.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.05,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.05,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.05,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.056,
+   "who": "surrey",
+   "move": [
+    266.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.062,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.062,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.062,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.062,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.188,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.188,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.188,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.188,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.2,
+   "who": "hen",
+   "move": [
+    -315.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.225,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.236,
+   "who": "rider",
+   "move": [
+    -555.56,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.275,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 6.312,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.312,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.312,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.312,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.35,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.35,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.35,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.4,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.4,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.4,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.403,
+   "who": "surrey",
+   "move": [
+    133.33,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.438,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.438,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.438,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.438,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.5,
+   "who": "hen",
+   "move": [
+    -337.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.5,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.5,
+   "who": "dragonfly-large",
+   "move": [
+    1250.0,
+    -90
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.562,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.562,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.562,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.562,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.625,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 6.639,
+   "who": "rider",
+   "move": [
+    -444.44,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.65,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.65,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.65,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.688,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.688,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.688,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.688,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "surrey",
+   "move": [
+    0.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 6.775,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.8,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.8,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.8,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.8,
+   "who": "hen",
+   "move": [
+    -360.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.812,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.812,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.812,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.812,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.938,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.938,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.938,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.938,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.95,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.95,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.95,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.975,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 7.0,
+   "who": "dragonfly-large",
+   "move": [
+    1000.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.042,
+   "who": "rider",
+   "move": [
+    -333.33,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.062,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.062,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.062,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.062,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.097,
+   "who": "surrey",
+   "move": [
+    -133.33,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.1,
+   "who": "hen",
+   "move": [
+    -382.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.1,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 7.188,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.188,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.188,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.188,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.312,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.312,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.312,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.312,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.325,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 7.325,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.4,
+   "who": "hen",
+   "move": [
+    -405.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.438,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.438,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.438,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.438,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.444,
+   "who": "surrey",
+   "move": [
+    -266.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.444,
+   "who": "rider",
+   "move": [
+    -222.22,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.5,
+   "who": "dragonfly-large",
+   "move": [
+    750.0,
+    -90
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.55,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.55,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.55,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.562,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.562,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.562,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.562,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.6,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.6,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.6,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 7.675,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 7.688,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.688,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.688,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.688,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.7,
+   "who": "hen",
+   "move": [
+    -427.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.7,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 7.792,
+   "who": "surrey",
+   "move": [
+    -400.0,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.812,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.812,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.812,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.812,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.847,
+   "who": "rider",
+   "move": [
+    -111.11,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.85,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.85,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.85,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.875,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.938,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.938,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.938,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.938,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.99,
+   "who": "umbrella-lady",
+   "turn": 1.2,
+   "ease": "inout"
+  },
+  {
+   "t": 8,
+   "who": "roadster",
+   "move": [
+    2600,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 8,
+   "who": "roadster",
+   "part": "wheel_front",
+   "turn": 0,
+   "ease": "step"
+  },
+  {
+   "t": 8,
+   "who": "roadster",
+   "part": "wheel_back",
+   "turn": 0,
+   "ease": "step"
+  },
+  {
+   "t": 8.0,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.0,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.0,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.0,
+   "who": "hen",
+   "move": [
+    -450.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.0,
+   "who": "dragonfly-large",
+   "move": [
+    500.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.025,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 8.062,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.062,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.062,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.062,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.139,
+   "who": "surrey",
+   "move": [
+    -533.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.15,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 8.15,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.15,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.188,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.188,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.188,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.188,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.197,
+   "who": "roadster",
+   "move": [
+    2463.16,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.25,
+   "who": "rider",
+   "move": [
+    0.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 8.3,
+   "who": "hen",
+   "move": [
+    -472.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.3,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.312,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.312,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.312,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.312,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.375,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 8.395,
+   "who": "roadster",
+   "move": [
+    2326.32,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.4,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.4,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.4,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.425,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.438,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.438,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.438,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.438,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.45,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 8.45,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.45,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.486,
+   "who": "surrey",
+   "move": [
+    -666.67,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.5,
+   "who": "dragonfly-large",
+   "move": [
+    250.0,
+    -90
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.562,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.562,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.562,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.562,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.592,
+   "who": "roadster",
+   "move": [
+    2189.47,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.6,
+   "who": "hen",
+   "move": [
+    -495.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.653,
+   "who": "rider",
+   "move": [
+    111.11,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.688,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.688,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.688,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.688,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.725,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.789,
+   "who": "roadster",
+   "move": [
+    2052.63,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.8,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.8,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.8,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.812,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.812,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.812,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.812,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.833,
+   "who": "surrey",
+   "move": [
+    -800.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.9,
+   "who": "hen",
+   "move": [
+    -517.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.9,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.938,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.938,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.938,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.938,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.975,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.987,
+   "who": "roadster",
+   "move": [
+    1915.79,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.0,
+   "who": "dragonfly-large",
+   "move": [
+    0.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.05,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.05,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.05,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.056,
+   "who": "rider",
+   "move": [
+    222.22,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.062,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.062,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.062,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.062,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.075,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 9.181,
+   "who": "surrey",
+   "move": [
+    -933.33,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.184,
+   "who": "roadster",
+   "move": [
+    1778.95,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.188,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.188,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.188,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.188,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "hen",
+   "move": [
+    -540.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.312,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.312,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.312,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.312,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.35,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.35,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.35,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.382,
+   "who": "roadster",
+   "move": [
+    1642.11,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.425,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 9.438,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.438,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.438,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.438,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.458,
+   "who": "rider",
+   "move": [
+    333.33,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.5,
+   "who": "hen",
+   "move": [
+    -562.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.5,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 9.5,
+   "who": "dragonfly-large",
+   "move": [
+    -250.0,
+    -90
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.525,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.528,
+   "who": "surrey",
+   "move": [
+    -1066.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.562,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.562,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.562,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.562,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.579,
+   "who": "roadster",
+   "move": [
+    1505.26,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.6,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.6,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.6,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 9.65,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.65,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.65,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.688,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.688,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.688,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.688,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 9.775,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 9.776,
+   "who": "roadster",
+   "move": [
+    1368.42,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.8,
+   "who": "hen",
+   "move": [
+    -585.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.812,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.812,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.812,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.812,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.861,
+   "who": "rider",
+   "move": [
+    444.44,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.875,
+   "who": "surrey",
+   "move": [
+    -1200.0,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.938,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.938,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.938,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.938,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.95,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.95,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.95,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.974,
+   "who": "roadster",
+   "move": [
+    1231.58,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.99,
+   "who": "umbrella-lady",
+   "turn": -1.2,
+   "ease": "inout"
+  },
+  {
+   "t": 10.0,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.0,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.0,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 10.0,
+   "who": "dragonfly-large",
+   "move": [
+    -500.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.062,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.062,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.062,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.062,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.075,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.1,
+   "who": "hen",
+   "move": [
+    -607.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.1,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 10.125,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 10.171,
+   "who": "roadster",
+   "move": [
+    1094.74,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.188,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.188,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.188,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.188,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.222,
+   "who": "surrey",
+   "move": [
+    -1333.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.25,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.25,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.25,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.264,
+   "who": "rider",
+   "move": [
+    555.56,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.312,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.312,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.312,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.312,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.368,
+   "who": "roadster",
+   "move": [
+    957.89,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.4,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.4,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.4,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 10.4,
+   "who": "hen",
+   "move": [
+    -630.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.438,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.438,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.438,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.438,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.475,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 10.5,
+   "who": "dragonfly-large",
+   "move": [
+    -750.0,
+    -90
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.55,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.55,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.55,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.562,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.562,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.562,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.562,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.566,
+   "who": "roadster",
+   "move": [
+    821.05,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.569,
+   "who": "surrey",
+   "move": [
+    -1466.67,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.625,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.667,
+   "who": "rider",
+   "move": [
+    666.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.688,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.688,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.688,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.688,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.7,
+   "who": "hen",
+   "move": [
+    -652.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.7,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 10.763,
+   "who": "roadster",
+   "move": [
+    684.21,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.8,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.8,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.8,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 10.812,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.812,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.812,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.812,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.825,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 10.85,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.85,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.85,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.917,
+   "who": "surrey",
+   "move": [
+    -1600.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.938,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.938,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.938,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.938,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.961,
+   "who": "roadster",
+   "move": [
+    547.37,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.0,
+   "who": "hen",
+   "move": [
+    -675.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.0,
+   "who": "dragonfly-large",
+   "move": [
+    -1000.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.062,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.062,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.062,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.062,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.069,
+   "who": "rider",
+   "move": [
+    777.78,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.15,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.15,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.15,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.158,
+   "who": "roadster",
+   "move": [
+    410.53,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.175,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 11.175,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.188,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.188,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.188,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.188,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.2,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.2,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.2,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 11.264,
+   "who": "surrey",
+   "move": [
+    -1733.33,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.3,
+   "who": "hen",
+   "move": [
+    -697.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.3,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 11.312,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.312,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.312,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.312,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.355,
+   "who": "roadster",
+   "move": [
+    273.68,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.438,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.438,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.438,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.438,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.45,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.45,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.45,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.472,
+   "who": "rider",
+   "move": [
+    888.89,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.5,
+   "who": "dragonfly-large",
+   "move": [
+    -1250.0,
+    -90
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.525,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 11.553,
+   "who": "roadster",
+   "move": [
+    136.84,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.562,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.562,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.562,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.562,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "hen",
+   "move": [
+    -720.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.611,
+   "who": "surrey",
+   "move": [
+    -1866.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.688,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.688,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.688,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.688,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.725,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.75,
+   "who": "roadster",
+   "move": [
+    0.0,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.75,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.75,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.75,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.812,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.812,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.812,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.812,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.875,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 11.875,
+   "who": "rider",
+   "move": [
+    1000.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.9,
+   "who": "hen",
+   "move": [
+    -742.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.9,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 11.938,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.938,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.938,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.938,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.947,
+   "who": "roadster",
+   "move": [
+    -136.84,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.958,
+   "who": "surrey",
+   "move": [
+    -2000.0,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.99,
+   "who": "umbrella-lady",
+   "turn": 1.2,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "dragonfly-large",
+   "move": [
+    -1500.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.05,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.05,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.05,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.062,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.062,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.062,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.062,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.145,
+   "who": "roadster",
+   "move": [
+    -273.68,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.188,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.188,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.188,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.188,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.2,
+   "who": "hen",
+   "move": [
+    -765.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.225,
+   "who": "surrey",
+   "part": "heads",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 12.275,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.278,
+   "who": "rider",
+   "move": [
+    1111.11,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.306,
+   "who": "surrey",
+   "move": [
+    -2133.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.312,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.312,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.312,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.312,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.342,
+   "who": "roadster",
+   "move": [
+    -410.53,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.35,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.35,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.35,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.4,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.4,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.4,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 12.438,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.438,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.438,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.438,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.5,
+   "who": "hen",
+   "move": [
+    -787.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.5,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 12.5,
+   "who": "dragonfly-large",
+   "move": [
+    -1750.0,
+    -90
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.539,
+   "who": "roadster",
+   "move": [
+    -547.37,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.562,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.562,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.562,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.562,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.575,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 12.65,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.65,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.65,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.653,
+   "who": "surrey",
+   "move": [
+    -2266.67,
+    -5
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.681,
+   "who": "rider",
+   "move": [
+    1222.22,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.688,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.688,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.688,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.688,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.737,
+   "who": "roadster",
+   "move": [
+    -684.21,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 12.8,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.8,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.8,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 12.8,
+   "who": "hen",
+   "move": [
+    -810.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.812,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.812,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.812,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.812,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.825,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.934,
+   "who": "roadster",
+   "move": [
+    -821.05,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.938,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.938,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.938,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.938,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.95,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.95,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.95,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "surrey",
+   "move": [
+    -2400.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13,
+   "who": "surrey",
+   "part": "wheel_front",
+   "turn": -2160,
+   "ease": "linear"
+  },
+  {
+   "t": 13,
+   "who": "surrey",
+   "part": "wheel_back",
+   "turn": -2160,
+   "ease": "linear"
+  },
+  {
+   "t": 13,
+   "who": "surrey",
+   "part": "heads",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "dragonfly-large",
+   "move": [
+    -2000.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13,
+   "who": "dragonfly-large",
+   "part": "wing_1",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13,
+   "who": "dragonfly-large",
+   "part": "wing_2",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13,
+   "who": "dragonfly-large",
+   "part": "wing_3",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13,
+   "who": "dragonfly-large",
+   "part": "wing_4",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13.083,
+   "who": "rider",
+   "move": [
+    1333.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.1,
+   "who": "hen",
+   "move": [
+    -832.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.1,
+   "who": "hen",
+   "part": "tail",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 13.132,
+   "who": "roadster",
+   "move": [
+    -957.89,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.2,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.2,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.2,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 13.25,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.25,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.25,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.329,
+   "who": "roadster",
+   "move": [
+    -1094.74,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.375,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.4,
+   "who": "hen",
+   "move": [
+    -855.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.486,
+   "who": "rider",
+   "move": [
+    1444.44,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.526,
+   "who": "roadster",
+   "move": [
+    -1231.58,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.55,
+   "who": "hen",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.55,
+   "who": "hen",
+   "part": "leg",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.55,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 13.7,
+   "who": "hen",
+   "move": [
+    -877.5,
+    -6
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.7,
+   "who": "hen",
+   "part": "tail",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 13.724,
+   "who": "roadster",
+   "move": [
+    -1368.42,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.85,
+   "who": "hen",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.85,
+   "who": "hen",
+   "part": "leg",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.85,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.889,
+   "who": "rider",
+   "move": [
+    1555.56,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.921,
+   "who": "roadster",
+   "move": [
+    -1505.26,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.925,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.99,
+   "who": "umbrella-lady",
+   "turn": -1.2,
+   "ease": "inout"
+  },
+  {
+   "t": 14.0,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.0,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.0,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 14.0,
+   "who": "hen",
+   "move": [
+    -900.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14,
+   "who": "hen",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14,
+   "who": "hen",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14,
+   "who": "hen",
+   "part": "leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14,
+   "who": "hen",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.118,
+   "who": "roadster",
+   "move": [
+    -1642.11,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 14.292,
+   "who": "rider",
+   "move": [
+    1666.67,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.316,
+   "who": "roadster",
+   "move": [
+    -1778.95,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.4,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 14.475,
+   "who": "rider",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.513,
+   "who": "roadster",
+   "move": [
+    -1915.79,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.694,
+   "who": "rider",
+   "move": [
+    1777.78,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.711,
+   "who": "roadster",
+   "move": [
+    -2052.63,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.8,
+   "who": "rider",
+   "part": "leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.8,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.8,
+   "who": "rider",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 14.908,
+   "who": "roadster",
+   "move": [
+    -2189.47,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.025,
+   "who": "rider",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 15.097,
+   "who": "rider",
+   "move": [
+    1888.89,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.105,
+   "who": "roadster",
+   "move": [
+    -2326.32,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.2,
+   "who": "rider",
+   "part": "leg",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 15.2,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 15.2,
+   "who": "rider",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 15.303,
+   "who": "roadster",
+   "move": [
+    -2463.16,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.5,
+   "who": "roadster",
+   "move": [
+    -2600.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.5,
+   "who": "roadster",
+   "part": "wheel_front",
+   "turn": -2520,
+   "ease": "linear"
+  },
+  {
+   "t": 15.5,
+   "who": "roadster",
+   "part": "wheel_back",
+   "turn": -2520,
+   "ease": "linear"
+  },
+  {
+   "t": 15.5,
+   "who": "rider",
+   "move": [
+    2000.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.5,
+   "who": "rider",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15.5,
+   "who": "rider",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15.5,
+   "who": "rider",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15.5,
+   "who": "rider",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15.99,
+   "who": "umbrella-lady",
+   "turn": 1.2,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  }
+ ],
+ "music": {
+  "seed": 14,
+  "request": "bpm=100"
+ }
+}

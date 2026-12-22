@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "game-cock",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        148,
+        64
+      ],
+      "at": [
+        201,
+        627
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        249,
+        341
+      ],
+      "at": [
+        378,
+        525
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        97,
+        96
+      ],
+      "at": [
+        437,
+        459
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        81,
+        56
+      ],
+      "at": [
+        332,
+        667
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        203,
+        175
+      ],
+      "at": [
+        121,
+        -9
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

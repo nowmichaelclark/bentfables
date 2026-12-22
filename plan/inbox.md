@@ -16,5 +16,6 @@ Ideas for later, one line each.
 - `bent cut`: make the fringe step better, because some white still shows on the skunk's fine hairs in v4 (D17). Measure it on a close-up first.
 - The app: "Move to a bigger copy" could take a Commons link too, with `bent commons` (2026-12-12).
 - Red-team 2026-12-13: try `bent commons` once on Mikey's laptop with a real Commons link. The cloud cannot reach Commons, so the API field names are still [unverified] (`tech.md`, "Fill in from Commons"), and the Commons buttons depend on them.
-- Puppets still missing because Commons has only small drawings (under 960 px): alligator, armadillo, cardinal, catfish, bullfrog and beaver. Look on Openverse or in old plates (2026-12-22).
+- Puppets still missing because Commons has only small drawings (under 960 px): alligator, cardinal, catfish and bullfrog. Look on Openverse or in old plates (2026-12-22).
 - The fiddler's bow and the grasshopper's jumping leg cross the body, so they do not move. The cutter needs a way to paint the body behind a part that cuts it in two (2026-12-22).
+- Six puppets are copies of a drawing that we have: leopard-frog (frog), panther (puma), ram-curly (ram), sheep-standing (sheep), spinning-wheel (spinner) and swan-swimming (swan). Delete them if Mikey says yes (2026-12-22).

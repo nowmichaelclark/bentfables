@@ -1,0 +1,107 @@
+{
+  "figure": "umbrella-lady",
+  "source": {
+    "path": "~/.cache/bentfables/sources/umbrella-lady-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Umbrella_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "c5055e2bc247e002719ebe22bef2327c6e25e8f750e1348062d7e47783d41d39"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        442,
+        476
+      ],
+      "polygon": [
+        [
+          504,
+          461
+        ],
+        [
+          575,
+          384
+        ],
+        [
+          508,
+          254
+        ],
+        [
+          396,
+          240
+        ],
+        [
+          337,
+          352
+        ],
+        [
+          352,
+          430
+        ],
+        [
+          379,
+          492
+        ],
+        [
+          385,
+          507
+        ],
+        [
+          395,
+          521
+        ],
+        [
+          408,
+          531
+        ],
+        [
+          424,
+          538
+        ],
+        [
+          440,
+          540
+        ],
+        [
+          457,
+          539
+        ],
+        [
+          473,
+          532
+        ],
+        [
+          486,
+          523
+        ],
+        [
+          497,
+          509
+        ],
+        [
+          503,
+          494
+        ],
+        [
+          506,
+          477
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

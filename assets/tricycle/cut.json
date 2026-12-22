@@ -1,0 +1,107 @@
+{
+  "figure": "tricycle",
+  "source": {
+    "path": "~/.cache/bentfables/sources/tricycle-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Tricycle_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d9134d810f7fed1bb191f33c4aa90c9c567f0c57e71dfde4312ba362b96b783e"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        427,
+        277
+      ],
+      "polygon": [
+        [
+          485,
+          276
+        ],
+        [
+          551,
+          233
+        ],
+        [
+          534,
+          69
+        ],
+        [
+          411,
+          30
+        ],
+        [
+          291,
+          98
+        ],
+        [
+          299,
+          202
+        ],
+        [
+          370,
+          278
+        ],
+        [
+          372,
+          293
+        ],
+        [
+          378,
+          307
+        ],
+        [
+          387,
+          319
+        ],
+        [
+          399,
+          328
+        ],
+        [
+          413,
+          333
+        ],
+        [
+          428,
+          335
+        ],
+        [
+          443,
+          333
+        ],
+        [
+          457,
+          327
+        ],
+        [
+          469,
+          317
+        ],
+        [
+          478,
+          305
+        ],
+        [
+          483,
+          291
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

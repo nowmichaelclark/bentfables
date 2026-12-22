@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "motorboat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        254,
+        156
+      ],
+      "at": [
+        618,
+        212
+      ],
+      "z": 4
+    },
+    {
+      "name": "dinghy",
+      "file": "parts/dinghy.png",
+      "parent": "body",
+      "pin": [
+        302,
+        25
+      ],
+      "at": [
+        6,
+        255
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

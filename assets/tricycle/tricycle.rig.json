@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tricycle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        430,
+        459
+      ],
+      "at": [
+        484,
+        708
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        120,
+        226
+      ],
+      "at": [
+        373,
+        28
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

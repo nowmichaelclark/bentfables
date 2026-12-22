@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crosscut-saw",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        479,
+        112
+      ],
+      "at": [
+        479,
+        114
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thresher",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        116,
+        219
+      ],
+      "at": [
+        786,
+        317
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        74,
+        91
+      ],
+      "at": [
+        61,
+        24
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        313,
+        57
+      ],
+      "at": [
+        33,
+        111
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "flail",
+      "file": "parts/flail.png",
+      "parent": "arms",
+      "pin": [
+        10,
+        166
+      ],
+      "at": [
+        10,
+        74
+      ],
+      "z": 7,
+      "limit": [
+        -25,
+        25
+      ]
+    }
+  ]
+}

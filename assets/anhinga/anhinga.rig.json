@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "anhinga",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        219,
+        110
+      ],
+      "at": [
+        521,
+        178
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        40,
+        41
+      ],
+      "at": [
+        400,
+        128
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        313,
+        79
+      ],
+      "at": [
+        37,
+        38
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

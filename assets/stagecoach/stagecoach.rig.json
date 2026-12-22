@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stagecoach",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        452,
+        171
+      ],
+      "at": [
+        453,
+        171
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        96,
+        50
+      ],
+      "at": [
+        125,
+        176
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head_far",
+      "file": "parts/head_far.png",
+      "parent": "body",
+      "pin": [
+        106,
+        47
+      ],
+      "at": [
+        372,
+        154
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}
