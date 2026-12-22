@@ -27,7 +27,8 @@ A and B of the joint's cut, then the outline from B round the part and back
 to A. Points are in thousandths of the picture's width. The pin is in the
 middle of A and B. The part gets a round end there, as wide as the cut, so
 it turns in a round socket and no gap opens. The body is the rest of the
-figure, at z 4. A `trim` line cuts a region away (a branch, a caption).
+figure, at z 4. `wheel name parent z : x,y r` is a round part that turns on its
+middle, with `r` a little bigger than the rim. A `trim` line cuts a region away (a branch, a caption).
 `clear : x,y x,y` opens a closed gap, such as the paper between two legs: the
 white goes out from each point up to the ink. `fill : points` keeps a region
 of the drawing's own paper, where the ink of the outline is open.
@@ -136,6 +137,10 @@ def read_spec(path):
             cur["fill"].append(pts(f[1]))
         elif head == ["clear"] and len(f) == 2:
             cur["clear"] += pts(f[1])
+        elif len(head) == 4 and head[0] == "wheel" and len(f) == 2:
+            (mid, (r, _)) = pts(f[1].rsplit(None, 1)[0])[0], pts(f[1].split()[-1] + ",0")[0]
+            cur["parts"].append(dict(name=head[1], parent=head[2], z=int(head[3]),
+                                     limit=[-180, 180], wheel=(mid, r)))
         elif len(head) == 5 and len(f) == 3 and len(pts(f[1])) == 2:
             lo, hi = int(head[3]), int(head[4])
             if lo > hi:
@@ -332,7 +337,12 @@ def joint(spec_path, only):
         # A round socket needs no big pad, and a pad takes in thin rims of the limbs.
         parts = [{"name": "body", "polygon": "rest", "z": BODY_Z, "pad_px": 2}]
         for p in spec["parts"]:
-            poly, pin = outline(p["cut"], p["out"])
+            if "wheel" in p:
+                pin, r = p["wheel"]
+                poly = [(pin[0] + r * math.cos(a * math.pi / 24), pin[1] + r * math.sin(a * math.pi / 24))
+                        for a in range(48)]
+            else:
+                poly, pin = outline(p["cut"], p["out"])
             parts.append({"name": p["name"], "parent": p["parent"], "pin": px([pin])[0],
                           "polygon": px(poly), "z": p["z"]})
         if spec["fill"]:
@@ -346,7 +356,9 @@ def joint(spec_path, only):
         mask = Image.open(d / "mask.png").convert("L")
         for t in spec["trim"]:
             ImageDraw.Draw(mask).polygon([tuple(q) for q in px(t)], fill=0)
-        for p in parts[1:]:
+        for p, given in zip(parts[1:], spec["parts"]):
+            if "wheel" in given:
+                continue
             p["polygon"] = tighten(mask, p["polygon"])
         cut = json.loads((d / "cut.json").read_text())
         cut["parts"] = parts
@@ -437,7 +449,9 @@ def check(out, names):
                 for p in (p for p in parts if "parent" in p):
                     q = next(q for q in parts if q["name"] == p["parent"])
                     # The parent has a round socket here, so look further out.
-                    for part, at, far in ((p, p["pin"], 60), (q, p["at"], 8)):
+                    # A wheel sits over a hole as big as itself.
+                    wheel = p.get("limit") == [-180, 180]
+                    for part, at, far in ((p, p["pin"], 60), (q, p["at"], 3 if wheel else 8)):
                         a = np.asarray(Image.open(d / part["file"]).convert("LA"))[..., 1]
                         x, y = int(at[0]), int(at[1])
                         r = max(3, max(Image.open(d / "mask.png").size) // far)

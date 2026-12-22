@@ -1,0 +1,77 @@
+{
+  "figure": "hammer",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hammer-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Hammering_a_nail_(line_art)_(PSF_H-420004_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "478bdbf9b98da40923db82cbc8eb2d090878001cde59b24ddf9a30a64e89b001"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        614,
+        0
+      ],
+      [
+        662,
+        326
+      ],
+      [
+        618,
+        394
+      ],
+      [
+        662,
+        518
+      ],
+      [
+        634,
+        634
+      ],
+      [
+        384,
+        691
+      ],
+      [
+        0,
+        691
+      ]
+    ],
+    [
+      [
+        0,
+        710
+      ],
+      [
+        1920,
+        710
+      ],
+      [
+        1920,
+        1152
+      ],
+      [
+        0,
+        1152
+      ]
+    ]
+  ]
+}

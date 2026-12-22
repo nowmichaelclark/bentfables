@@ -1,0 +1,3272 @@
+{
+ "format": "bentfables-scene 1",
+ "length": 16,
+ "drawn_fps": 30,
+ "seed": 1,
+ "paper": {
+  "grey": 0.92,
+  "grain": 0.05
+ },
+ "cast": [
+  {
+   "name": "background",
+   "rig": "../assets/bg-georgia-woods/bg-quiet.rig.json",
+   "at": [
+    0,
+    0
+   ],
+   "z": -10
+  },
+  {
+   "name": "fox",
+   "rig": "../assets/fox/fox.rig.json",
+   "at": [
+    848.29,
+    1507.69
+   ],
+   "scale": [
+    0.6196,
+    0.6196
+   ],
+   "z": 5
+  },
+  {
+   "name": "turkey",
+   "rig": "../assets/turkey/turkey.rig.json",
+   "at": [
+    1106.53,
+    1278.6
+   ],
+   "scale": [
+    0.3503,
+    0.3503
+   ],
+   "z": 3
+  },
+  {
+   "name": "raccoon",
+   "rig": "../assets/raccoon/raccoon.rig.json",
+   "at": [
+    1137.72,
+    1515.49
+   ],
+   "scale": [
+    0.3155,
+    0.3155
+   ],
+   "z": 7
+  },
+  {
+   "name": "deer",
+   "rig": "../assets/deer/deer.rig.json",
+   "at": [
+    1075.12,
+    930.01
+   ],
+   "scale": [
+    0.3841,
+    0.3841
+   ],
+   "z": 1
+  },
+  {
+   "name": "wren",
+   "rig": "../assets/wren/wren.rig.json",
+   "at": [
+    -11.02,
+    268.63
+   ],
+   "scale": [
+    0.4736,
+    0.4736
+   ],
+   "z": 2
+  }
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "who": "fox",
+   "move": [
+    2300,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "fox",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "turkey",
+   "move": [
+    2300,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "raccoon",
+   "move": [
+    2300,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "deer",
+   "move": [
+    2600,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "wren",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "wren",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0.125,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.125,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.225,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 0.25,
+   "who": "fox",
+   "move": [
+    2086.36,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 0.25,
+   "who": "fox",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 0.375,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.375,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.375,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.375,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.4,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 0.5,
+   "who": "fox",
+   "move": [
+    1872.73,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 0.625,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.625,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.625,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.625,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.675,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 0.75,
+   "who": "fox",
+   "move": [
+    1659.09,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 0.75,
+   "who": "fox",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 0.8,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 0.875,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.875,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.875,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 0.875,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.0,
+   "who": "fox",
+   "move": [
+    1445.45,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.125,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.125,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.125,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.125,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.125,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 1.2,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 1.25,
+   "who": "fox",
+   "move": [
+    1231.82,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.25,
+   "who": "fox",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 1.375,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.375,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.375,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.375,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "fox",
+   "move": [
+    1018.18,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.575,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 1.6,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 1.625,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.625,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.625,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.625,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.75,
+   "who": "fox",
+   "move": [
+    804.55,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.75,
+   "who": "fox",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 1.875,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.875,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.875,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.875,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.0,
+   "who": "fox",
+   "move": [
+    590.91,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.0,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 2.025,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 2.125,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.125,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.125,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.125,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "fox",
+   "move": [
+    377.27,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.25,
+   "who": "fox",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 2.375,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.375,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.375,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.375,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 2.475,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 2.5,
+   "who": "fox",
+   "move": [
+    163.64,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.5,
+   "who": "turkey",
+   "move": [
+    2100,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 2.5,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2.5,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2.5,
+   "who": "turkey",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2.625,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.625,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.625,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.625,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.675,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.675,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "fox",
+   "move": [
+    -50.0,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.75,
+   "who": "fox",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 2.8,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 2.853,
+   "who": "turkey",
+   "move": [
+    1958.82,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.875,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.875,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.875,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.875,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.925,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "fox",
+   "move": [
+    -263.64,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.025,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.025,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.025,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.125,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.125,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.125,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.125,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.2,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 3.206,
+   "who": "turkey",
+   "move": [
+    1817.65,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.25,
+   "who": "fox",
+   "move": [
+    -477.27,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.25,
+   "who": "fox",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 3.5,
+   "who": "fox",
+   "move": [
+    -690.91,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.559,
+   "who": "turkey",
+   "move": [
+    1676.47,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.6,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.625,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.625,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.625,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.625,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.725,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.725,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.725,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "fox",
+   "move": [
+    -904.55,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.75,
+   "who": "fox",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 3.825,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 3.875,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.875,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.875,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.875,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.912,
+   "who": "turkey",
+   "move": [
+    1535.29,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.0,
+   "who": "fox",
+   "move": [
+    -1118.18,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.0,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 4.075,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.075,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 4.075,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "fox",
+   "move": [
+    -1331.82,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.25,
+   "who": "fox",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 4.265,
+   "who": "turkey",
+   "move": [
+    1394.12,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.275,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 4.375,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.375,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.375,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.375,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.4,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 4.425,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.425,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 4.425,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.5,
+   "who": "fox",
+   "move": [
+    -1545.45,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.618,
+   "who": "turkey",
+   "move": [
+    1252.94,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.625,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.625,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.625,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.625,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.725,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 4.75,
+   "who": "fox",
+   "move": [
+    -1759.09,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.75,
+   "who": "fox",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 4.775,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.775,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 4.775,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.971,
+   "who": "turkey",
+   "move": [
+    1111.76,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.0,
+   "who": "fox",
+   "move": [
+    -1972.73,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.125,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.175,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 5.2,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "fox",
+   "move": [
+    -2186.36,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.25,
+   "who": "fox",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 5.324,
+   "who": "turkey",
+   "move": [
+    970.59,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.375,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.375,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.375,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.375,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.475,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.475,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 5.475,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "fox",
+   "move": [
+    -2400.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.5,
+   "who": "fox",
+   "part": "front_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "fox",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "fox",
+   "part": "front_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "fox",
+   "part": "hind_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "fox",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.6,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 5.625,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 5.676,
+   "who": "turkey",
+   "move": [
+    829.41,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.825,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.825,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 5.825,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 6,
+   "who": "raccoon",
+   "move": [
+    2300,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 6,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 6,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 6,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 6,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.029,
+   "who": "turkey",
+   "move": [
+    688.24,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.075,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 6.15,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.175,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.175,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 6.175,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 6.3,
+   "who": "raccoon",
+   "move": [
+    2206.67,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.382,
+   "who": "turkey",
+   "move": [
+    547.06,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.4,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.525,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.525,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 6.525,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.525,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 6.6,
+   "who": "raccoon",
+   "move": [
+    2113.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.735,
+   "who": "turkey",
+   "move": [
+    405.88,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.75,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.8,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.875,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.875,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 6.875,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 6.9,
+   "who": "raccoon",
+   "move": [
+    2020.0,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.975,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 7.05,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.05,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.05,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.088,
+   "who": "turkey",
+   "move": [
+    264.71,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.2,
+   "who": "raccoon",
+   "move": [
+    1926.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.2,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 7.225,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.225,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 7.225,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.35,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.35,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.35,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.35,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.425,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 7.441,
+   "who": "turkey",
+   "move": [
+    123.53,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.5,
+   "who": "raccoon",
+   "move": [
+    1833.33,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.575,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.575,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 7.575,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 7.6,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.65,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.65,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.65,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.794,
+   "who": "turkey",
+   "move": [
+    -17.65,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.8,
+   "who": "raccoon",
+   "move": [
+    1740.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.875,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 7.925,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.925,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 7.925,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.95,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.95,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.95,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.0,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 8.1,
+   "who": "raccoon",
+   "move": [
+    1646.67,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.147,
+   "who": "turkey",
+   "move": [
+    -158.82,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.25,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.275,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.275,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 8.275,
+   "who": "turkey",
+   "part": "head",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 8.325,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 8.4,
+   "who": "raccoon",
+   "move": [
+    1553.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.4,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 8.5,
+   "who": "turkey",
+   "move": [
+    -300.0,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.5,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 8.5,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 8.5,
+   "who": "turkey",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 8.55,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.55,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.55,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.7,
+   "who": "raccoon",
+   "move": [
+    1460.0,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.775,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 8.8,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 8.85,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.85,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.85,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 9,
+   "who": "turkey",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "raccoon",
+   "move": [
+    1366.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.15,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.15,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.15,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.15,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.225,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 9.3,
+   "who": "raccoon",
+   "move": [
+    1273.33,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.4,
+   "who": "turkey",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.45,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.45,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.45,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.5,
+   "who": "deer",
+   "move": [
+    2600,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 9.6,
+   "who": "raccoon",
+   "move": [
+    1180.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.6,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 9.675,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.85,
+   "who": "deer",
+   "move": [
+    2150.0,
+    -260
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.85,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 9.85,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 9.85,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 9.9,
+   "who": "raccoon",
+   "move": [
+    1086.67,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.0,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.05,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.05,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.05,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.05,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.125,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "raccoon",
+   "move": [
+    993.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.2,
+   "who": "deer",
+   "move": [
+    1700,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.35,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.35,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.35,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.4,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 10.5,
+   "who": "raccoon",
+   "move": [
+    900.0,
+    -10
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.5,
+   "who": "raccoon",
+   "part": "front_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 10.5,
+   "who": "raccoon",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 10.5,
+   "who": "raccoon",
+   "part": "front_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 10.5,
+   "who": "raccoon",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 10.55,
+   "who": "deer",
+   "move": [
+    1250.0,
+    -260
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.55,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.55,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.55,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.575,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 10.8,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.85,
+   "who": "raccoon",
+   "part": "head",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 10.9,
+   "who": "deer",
+   "move": [
+    800,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.9,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.9,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.9,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 10.95,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.0,
+   "who": "turkey",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 11.025,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 11.2,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "deer",
+   "move": [
+    350.0,
+    -260
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 11.475,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 11.55,
+   "who": "raccoon",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "deer",
+   "move": [
+    -100,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 11.6,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.8,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.85,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 11.925,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 11.95,
+   "who": "deer",
+   "move": [
+    -550.0,
+    -260
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.95,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 11.95,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 11.95,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 12.25,
+   "who": "raccoon",
+   "part": "head",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 12.3,
+   "who": "deer",
+   "move": [
+    -1000,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.3,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 12.3,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 12.3,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 12.375,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 12.4,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "turkey",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 12.65,
+   "who": "deer",
+   "move": [
+    -1450.0,
+    -260
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.65,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 12.65,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 12.65,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 12.8,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 12.825,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 12.95,
+   "who": "raccoon",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "deer",
+   "move": [
+    -1900,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.2,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.275,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 13.35,
+   "who": "deer",
+   "move": [
+    -2350.0,
+    -260
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.35,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.35,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.35,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.4,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 13.65,
+   "who": "raccoon",
+   "part": "head",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 13.65,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 13.7,
+   "who": "deer",
+   "move": [
+    -2800,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.7,
+   "who": "deer",
+   "part": "front_legs",
+   "turn": -25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.7,
+   "who": "deer",
+   "part": "hind_leg",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.7,
+   "who": "deer",
+   "part": "hind_leg_far",
+   "turn": 25,
+   "ease": "inout"
+  },
+  {
+   "t": 13.725,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 14.0,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 14.175,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 14.2,
+   "who": "turkey",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 14.35,
+   "who": "raccoon",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "wren",
+   "part": "tail",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 14.55,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 14.625,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 14.8,
+   "who": "wren",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 15.0,
+   "who": "turkey",
+   "part": "head",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 15.05,
+   "who": "raccoon",
+   "part": "head",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 15.075,
+   "who": "turkey",
+   "part": "beard",
+   "turn": -12,
+   "ease": "inout"
+  },
+  {
+   "t": 15.2,
+   "who": "wren",
+   "part": "tail",
+   "turn": 12,
+   "ease": "inout"
+  },
+  {
+   "t": 15.45,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 15.525,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 18,
+   "ease": "inout"
+  },
+  {
+   "t": 15.6,
+   "who": "wren",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 15.75,
+   "who": "raccoon",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "turkey",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "turkey",
+   "part": "beard",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "raccoon",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "raccoon",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "wren",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "wren",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  }
+ ]
+}

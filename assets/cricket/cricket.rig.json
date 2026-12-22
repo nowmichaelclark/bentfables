@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cricket",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        46,
+        151
+      ],
+      "at": [
+        1091,
+        259
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        643,
+        244
+      ],
+      "at": [
+        781,
+        628
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        440,
+        71
+      ],
+      "at": [
+        442,
+        278
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "mid_leg",
+      "file": "parts/mid_leg.png",
+      "parent": "body",
+      "pin": [
+        37,
+        36
+      ],
+      "at": [
+        661,
+        317
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "antennae",
+      "file": "parts/antennae.png",
+      "parent": "body",
+      "pin": [
+        44,
+        276
+      ],
+      "at": [
+        320,
+        58
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

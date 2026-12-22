@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "guernsey-cow",
+  "parts": [
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        71,
+        73
+      ],
+      "at": [
+        596,
+        612
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        737,
+        456
+      ],
+      "at": [
+        1019,
+        473
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        50,
+        50
+      ],
+      "at": [
+        1417,
+        324
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        12
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        216,
+        82
+      ],
+      "at": [
+        371,
+        626
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        179,
+        72
+      ],
+      "at": [
+        1264,
+        597
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        316,
+        204
+      ],
+      "at": [
+        73,
+        199
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        12
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hammer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        503,
+        298
+      ],
+      "at": [
+        1117,
+        324
+      ],
+      "z": 4
+    }
+  ]
+}

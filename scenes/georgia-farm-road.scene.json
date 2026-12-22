@@ -1,0 +1,4234 @@
+{
+ "format": "bentfables-scene 1",
+ "length": 15,
+ "drawn_fps": 30,
+ "seed": 1,
+ "paper": {
+  "grey": 0.9,
+  "grain": 0.05
+ },
+ "cast": [
+  {
+   "name": "hills",
+   "rig": "farm-hills.rig.json",
+   "at": [
+    0,
+    0
+   ],
+   "z": -10
+  },
+  {
+   "name": "fence_left",
+   "rig": "../assets/split-rail-fence/split-rail-fence.rig.json",
+   "at": [
+    -101.82,
+    1217.3
+   ],
+   "scale": [
+    0.6352,
+    0.6352
+   ],
+   "z": 0
+  },
+  {
+   "name": "fence_mid",
+   "rig": "../assets/split-rail-fence/split-rail-fence.rig.json",
+   "at": [
+    968.18,
+    1222.3
+   ],
+   "scale": [
+    0.6352,
+    0.6352
+   ],
+   "z": 0
+  },
+  {
+   "name": "fence_right",
+   "rig": "../assets/split-rail-fence/split-rail-fence.rig.json",
+   "at": [
+    2038.18,
+    1207.3
+   ],
+   "scale": [
+    0.6352,
+    0.6352
+   ],
+   "z": 0
+  },
+  {
+   "name": "scarecrow",
+   "rig": "../assets/scarecrow/scarecrow.rig.json",
+   "at": [
+    1870.54,
+    654.46
+   ],
+   "scale": [
+    0.6757,
+    0.6757
+   ],
+   "z": -1
+  },
+  {
+   "name": "crow",
+   "rig": "../assets/crow/crow.rig.json",
+   "at": [
+    1809.71,
+    720.03
+   ],
+   "scale": [
+    0.1834,
+    0.1834
+   ],
+   "z": 1
+  },
+  {
+   "name": "mule",
+   "rig": "../assets/mule/mule.rig.json",
+   "at": [
+    960.07,
+    1049.38
+   ],
+   "scale": [
+    0.4948,
+    0.4948
+   ],
+   "z": 5
+  },
+  {
+   "name": "covered-wagon",
+   "rig": "../assets/covered-wagon/covered-wagon.rig.json",
+   "at": [
+    2193.16,
+    1035.02
+   ],
+   "scale": [
+    -1.7495,
+    1.7495
+   ],
+   "z": 4
+  },
+  {
+   "name": "beagle",
+   "rig": "../assets/beagle/beagle.rig.json",
+   "at": [
+    1133.48,
+    1607.94
+   ],
+   "scale": [
+    0.3343,
+    0.3343
+   ],
+   "z": 8
+  }
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "scarecrow",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "crow",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "crow",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "covered-wagon",
+   "move": [
+    -2480,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "mule",
+   "move": [
+    -1500,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "mule",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "beagle",
+   "move": [
+    -3300,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.3,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 0.375,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 0.9,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 1.0,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 1.125,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.25,
+   "who": "scarecrow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "covered-wagon",
+   "move": [
+    -2480,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 1.5,
+   "who": "mule",
+   "move": [
+    -1500,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 1.5,
+   "who": "covered-wagon",
+   "part": "wheel_back",
+   "turn": 0,
+   "ease": "step"
+  },
+  {
+   "t": 1.5,
+   "who": "covered-wagon",
+   "part": "wheel_front",
+   "turn": 0,
+   "ease": "step"
+  },
+  {
+   "t": 1.5,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "mule",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 1.75,
+   "who": "covered-wagon",
+   "move": [
+    -2357.08,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.75,
+   "who": "mule",
+   "move": [
+    -1377.08,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 1.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.875,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 2.0,
+   "who": "covered-wagon",
+   "move": [
+    -2234.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.0,
+   "who": "mule",
+   "move": [
+    -1254.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.1,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "covered-wagon",
+   "move": [
+    -2111.25,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.25,
+   "who": "mule",
+   "move": [
+    -1131.25,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": 16,
+   "ease": "inout"
+  },
+  {
+   "t": 2.5,
+   "who": "covered-wagon",
+   "move": [
+    -1988.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.5,
+   "who": "mule",
+   "move": [
+    -1008.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.625,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.7,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "covered-wagon",
+   "move": [
+    -1865.42,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.75,
+   "who": "mule",
+   "move": [
+    -885.42,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": -16,
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "covered-wagon",
+   "move": [
+    -1742.5,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.0,
+   "who": "mule",
+   "move": [
+    -762.5,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3,
+   "who": "beagle",
+   "move": [
+    -3300,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 3,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 3,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 3,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 3,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 3.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 3.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.25,
+   "who": "covered-wagon",
+   "move": [
+    -1619.58,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.25,
+   "who": "mule",
+   "move": [
+    -639.58,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.253,
+   "who": "beagle",
+   "move": [
+    -3150.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.3,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 3.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.5,
+   "who": "covered-wagon",
+   "move": [
+    -1496.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.5,
+   "who": "mule",
+   "move": [
+    -516.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 3.505,
+   "who": "beagle",
+   "move": [
+    -3000.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 3.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "scarecrow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "covered-wagon",
+   "move": [
+    -1373.75,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.75,
+   "who": "mule",
+   "move": [
+    -393.75,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.758,
+   "who": "beagle",
+   "move": [
+    -2850.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 3.9,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 3.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 4.0,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.0,
+   "who": "covered-wagon",
+   "move": [
+    -1250.83,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.0,
+   "who": "mule",
+   "move": [
+    -270.83,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.011,
+   "who": "beagle",
+   "move": [
+    -2700.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "covered-wagon",
+   "move": [
+    -1127.92,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.25,
+   "who": "mule",
+   "move": [
+    -147.92,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 4.263,
+   "who": "beagle",
+   "move": [
+    -2550.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 4.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.5,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 4.5,
+   "who": "covered-wagon",
+   "move": [
+    -1005.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.5,
+   "who": "mule",
+   "move": [
+    -25.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 4.516,
+   "who": "beagle",
+   "move": [
+    -2400.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 4.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 4.75,
+   "who": "covered-wagon",
+   "move": [
+    -882.08,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.75,
+   "who": "mule",
+   "move": [
+    97.92,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 4.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.768,
+   "who": "beagle",
+   "move": [
+    -2250.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.875,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 4.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 5.0,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.0,
+   "who": "covered-wagon",
+   "move": [
+    -759.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.0,
+   "who": "mule",
+   "move": [
+    220.83,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.021,
+   "who": "beagle",
+   "move": [
+    -2100.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.1,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 5.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "covered-wagon",
+   "move": [
+    -636.25,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.25,
+   "who": "mule",
+   "move": [
+    343.75,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 5.274,
+   "who": "beagle",
+   "move": [
+    -1950.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 5.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "covered-wagon",
+   "move": [
+    -513.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.5,
+   "who": "mule",
+   "move": [
+    466.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 5.526,
+   "who": "beagle",
+   "move": [
+    -1800.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.6,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": 16,
+   "ease": "inout"
+  },
+  {
+   "t": 5.625,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 5.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.7,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 5.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 5.75,
+   "who": "covered-wagon",
+   "move": [
+    -390.42,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.75,
+   "who": "mule",
+   "move": [
+    589.58,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 5.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.779,
+   "who": "beagle",
+   "move": [
+    -1650.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 5.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 6,
+   "who": "crow",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 6,
+   "who": "crow",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 6.0,
+   "who": "covered-wagon",
+   "move": [
+    -267.5,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.0,
+   "who": "mule",
+   "move": [
+    712.5,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.032,
+   "who": "beagle",
+   "move": [
+    -1500.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.25,
+   "who": "scarecrow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.25,
+   "who": "covered-wagon",
+   "move": [
+    -144.58,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.25,
+   "who": "mule",
+   "move": [
+    835.42,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 6.284,
+   "who": "beagle",
+   "move": [
+    -1350.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.375,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 6.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.5,
+   "who": "crow",
+   "move": [
+    -160,
+    -260
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.5,
+   "who": "covered-wagon",
+   "move": [
+    -21.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.5,
+   "who": "mule",
+   "move": [
+    958.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.537,
+   "who": "beagle",
+   "move": [
+    -1200.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "covered-wagon",
+   "move": [
+    101.25,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.75,
+   "who": "mule",
+   "move": [
+    1081.25,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.789,
+   "who": "beagle",
+   "move": [
+    -1050.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 6.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.0,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": -16,
+   "ease": "inout"
+  },
+  {
+   "t": 7.0,
+   "who": "covered-wagon",
+   "move": [
+    224.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.0,
+   "who": "mule",
+   "move": [
+    1204.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.042,
+   "who": "beagle",
+   "move": [
+    -900.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.125,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "covered-wagon",
+   "move": [
+    347.08,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.25,
+   "who": "mule",
+   "move": [
+    1327.08,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 7.295,
+   "who": "beagle",
+   "move": [
+    -750.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.5,
+   "who": "covered-wagon",
+   "move": [
+    470.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.5,
+   "who": "mule",
+   "move": [
+    1450.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.547,
+   "who": "beagle",
+   "move": [
+    -600.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.75,
+   "who": "covered-wagon",
+   "move": [
+    592.92,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.75,
+   "who": "mule",
+   "move": [
+    1572.92,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 7.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.8,
+   "who": "beagle",
+   "move": [
+    -450.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.875,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 7.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 7.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 8.0,
+   "who": "covered-wagon",
+   "move": [
+    715.83,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.0,
+   "who": "mule",
+   "move": [
+    1695.83,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.053,
+   "who": "beagle",
+   "move": [
+    -300.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 8.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "covered-wagon",
+   "move": [
+    838.75,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.25,
+   "who": "mule",
+   "move": [
+    1818.75,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 8.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 8.305,
+   "who": "beagle",
+   "move": [
+    -150.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.5,
+   "who": "covered-wagon",
+   "move": [
+    961.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.5,
+   "who": "mule",
+   "move": [
+    1941.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 8.558,
+   "who": "beagle",
+   "move": [
+    0.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.625,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "scarecrow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "covered-wagon",
+   "move": [
+    1084.58,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.75,
+   "who": "mule",
+   "move": [
+    2064.58,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 8.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.8,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": 16,
+   "ease": "inout"
+  },
+  {
+   "t": 8.811,
+   "who": "beagle",
+   "move": [
+    150.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9,
+   "who": "crow",
+   "move": [
+    -2300,
+    -900
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.0,
+   "who": "covered-wagon",
+   "move": [
+    1207.5,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.0,
+   "who": "mule",
+   "move": [
+    2187.5,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.063,
+   "who": "beagle",
+   "move": [
+    300.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.25,
+   "who": "covered-wagon",
+   "move": [
+    1330.42,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.25,
+   "who": "mule",
+   "move": [
+    2310.42,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 9.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 9.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 9.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 9.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 9.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.316,
+   "who": "beagle",
+   "move": [
+    450.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.375,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 9.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.5,
+   "who": "covered-wagon",
+   "move": [
+    1453.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.5,
+   "who": "mule",
+   "move": [
+    2433.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.568,
+   "who": "beagle",
+   "move": [
+    600.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "covered-wagon",
+   "move": [
+    1576.25,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.75,
+   "who": "mule",
+   "move": [
+    2556.25,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.821,
+   "who": "beagle",
+   "move": [
+    750.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 10.0,
+   "who": "covered-wagon",
+   "move": [
+    1699.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.0,
+   "who": "mule",
+   "move": [
+    2679.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.074,
+   "who": "beagle",
+   "move": [
+    900.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 10.125,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.25,
+   "who": "covered-wagon",
+   "move": [
+    1822.08,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.25,
+   "who": "mule",
+   "move": [
+    2802.08,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 10.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 10.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 10.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 10.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 10.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 10.326,
+   "who": "beagle",
+   "move": [
+    1050.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.4,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.5,
+   "who": "covered-wagon",
+   "move": [
+    1945.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.5,
+   "who": "mule",
+   "move": [
+    2925.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 10.579,
+   "who": "beagle",
+   "move": [
+    1200.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 10.75,
+   "who": "covered-wagon",
+   "move": [
+    2067.92,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.75,
+   "who": "mule",
+   "move": [
+    3047.92,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 10.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 10.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 10.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 10.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.832,
+   "who": "beagle",
+   "move": [
+    1350.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 10.875,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 10.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 10.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 11.0,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": -16,
+   "ease": "inout"
+  },
+  {
+   "t": 11.0,
+   "who": "covered-wagon",
+   "move": [
+    2190.83,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.0,
+   "who": "mule",
+   "move": [
+    3170.83,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.084,
+   "who": "beagle",
+   "move": [
+    1500.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 11.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 11.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "scarecrow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "covered-wagon",
+   "move": [
+    2313.75,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.25,
+   "who": "mule",
+   "move": [
+    3293.75,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 11.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 11.337,
+   "who": "beagle",
+   "move": [
+    1650.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.5,
+   "who": "covered-wagon",
+   "move": [
+    2436.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.5,
+   "who": "mule",
+   "move": [
+    3416.67,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 11.589,
+   "who": "beagle",
+   "move": [
+    1800.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.625,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.625,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.625,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 11.625,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.625,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.7,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 11.75,
+   "who": "covered-wagon",
+   "move": [
+    2559.58,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.75,
+   "who": "mule",
+   "move": [
+    3539.58,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 11.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 11.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 11.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 11.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.842,
+   "who": "beagle",
+   "move": [
+    1950.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.875,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.875,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.875,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.875,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 11.9,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": 16,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "covered-wagon",
+   "move": [
+    2682.5,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.0,
+   "who": "mule",
+   "move": [
+    3662.5,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.095,
+   "who": "beagle",
+   "move": [
+    2100.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.1,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 12.125,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 12.125,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 12.125,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 12.125,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 12.25,
+   "who": "covered-wagon",
+   "move": [
+    2805.42,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.25,
+   "who": "mule",
+   "move": [
+    3785.42,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 12.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 12.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 12.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 12.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 12.3,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 12.347,
+   "who": "beagle",
+   "move": [
+    2250.0,
+    -16
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.375,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 12.375,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 12.375,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 12.375,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 12.375,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 12.5,
+   "who": "covered-wagon",
+   "move": [
+    2928.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.5,
+   "who": "mule",
+   "move": [
+    3908.33,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.5,
+   "who": "beagle",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "beagle",
+   "move": [
+    2400.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.6,
+   "who": "beagle",
+   "part": "front_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "beagle",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "beagle",
+   "part": "front_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "beagle",
+   "part": "hind_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "beagle",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "covered-wagon",
+   "move": [
+    3051.25,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.75,
+   "who": "mule",
+   "move": [
+    4031.25,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.75,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "mule",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": 14,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "covered-wagon",
+   "move": [
+    3174.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.0,
+   "who": "mule",
+   "move": [
+    4154.17,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.125,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.25,
+   "who": "covered-wagon",
+   "move": [
+    3297.08,
+    -4
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.25,
+   "who": "mule",
+   "move": [
+    4277.08,
+    -7
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.25,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 13.25,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 13.25,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 20,
+   "ease": "inout"
+  },
+  {
+   "t": 13.25,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": -20,
+   "ease": "inout"
+  },
+  {
+   "t": 13.25,
+   "who": "mule",
+   "part": "head",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 13.5,
+   "who": "covered-wagon",
+   "move": [
+    3420.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.5,
+   "who": "mule",
+   "move": [
+    4400.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 13.5,
+   "who": "covered-wagon",
+   "part": "wheel_back",
+   "turn": 2415.29,
+   "ease": "linear"
+  },
+  {
+   "t": 13.5,
+   "who": "covered-wagon",
+   "part": "wheel_front",
+   "turn": 2415.29,
+   "ease": "linear"
+  },
+  {
+   "t": 13.5,
+   "who": "mule",
+   "part": "front_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13.5,
+   "who": "mule",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13.5,
+   "who": "mule",
+   "part": "front_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13.5,
+   "who": "mule",
+   "part": "hind_leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13.5,
+   "who": "mule",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": -14,
+   "ease": "inout"
+  },
+  {
+   "t": 13.75,
+   "who": "scarecrow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 13.875,
+   "who": "mule",
+   "part": "tail",
+   "turn": 24,
+   "ease": "inout"
+  },
+  {
+   "t": 14.625,
+   "who": "mule",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 15,
+   "who": "scarecrow",
+   "part": "arm_left",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15,
+   "who": "scarecrow",
+   "part": "arm_right",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15,
+   "who": "scarecrow",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15,
+   "who": "mule",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  }
+ ],
+ "music": {
+  "seed": 4,
+  "request": "bpm=88"
+ }
+}

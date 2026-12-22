@@ -1,0 +1,2561 @@
+{
+ "format": "bentfables-scene 1",
+ "length": 14.4,
+ "drawn_fps": 30,
+ "seed": 1,
+ "paper": {
+  "grey": 0.92,
+  "grain": 0.05
+ },
+ "cast": [
+  {
+   "name": "background",
+   "rig": "../assets/bg-georgia-woods/bg-quiet.rig.json",
+   "at": [
+    0,
+    0
+   ],
+   "z": -10
+  },
+  {
+   "name": "banjo-player",
+   "rig": "../assets/banjo-player/banjo-player.rig.json",
+   "at": [
+    19.17,
+    612.04
+   ],
+   "scale": [
+    0.5593,
+    0.5593
+   ],
+   "z": 2
+  },
+  {
+   "name": "fiddler",
+   "rig": "../assets/fiddler/fiddler.rig.json",
+   "at": [
+    828.07,
+    622.1
+   ],
+   "scale": [
+    0.7148,
+    0.7148
+   ],
+   "z": 3
+  },
+  {
+   "name": "guitar-player",
+   "rig": "../assets/guitar-player/guitar-player.rig.json",
+   "at": [
+    1950.84,
+    547.19
+   ],
+   "scale": [
+    0.7537,
+    0.7537
+   ],
+   "z": 2
+  },
+  {
+   "name": "rail",
+   "rig": "porch-rail.rig.json",
+   "at": [
+    0,
+    1560
+   ],
+   "z": 5
+  },
+  {
+   "name": "basset-hound",
+   "rig": "../assets/basset-hound/basset-hound.rig.json",
+   "at": [
+    534.5,
+    1605.12
+   ],
+   "scale": [
+    0.3488,
+    0.3488
+   ],
+   "z": 6
+  },
+  {
+   "name": "crow",
+   "rig": "../assets/crow/crow.rig.json",
+   "at": [
+    1769.71,
+    1336.03
+   ],
+   "scale": [
+    0.1834,
+    0.1834
+   ],
+   "z": 6
+  }
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "fiddler",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "crow",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "crow",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0.15,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 0.15,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 0.15,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 0.3,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 0.45,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 0.45,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 0.45,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 0.6,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 0.6,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.6,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.6,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.6,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 0.6,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 0.75,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 0.75,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 0.75,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 0.9,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 1.05,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.05,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.05,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 1.2,
+   "who": "fiddler",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 1.2,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.2,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.2,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.2,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 1.35,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.35,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.35,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 1.65,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.65,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.65,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 1.8,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 1.8,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 1.8,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.8,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.8,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.8,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.8,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 1.95,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.95,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.95,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 2.1,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.25,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "fiddler",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 2.55,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.55,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.55,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 2.7,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 2.85,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.85,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.85,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.0,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.15,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.15,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.15,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 3.3,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 3.45,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.45,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.45,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 3.6,
+   "who": "fiddler",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.6,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.6,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.6,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.6,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 3.9,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 4.05,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.05,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.05,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 4.2,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 4.2,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 4.2,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.2,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.2,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.2,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.2,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 4.35,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.35,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.35,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 4.5,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 4.65,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.65,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.65,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "fiddler",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 4.95,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.95,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.95,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 5.1,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.25,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 5.4,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 5.4,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 5.4,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.4,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.4,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.4,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.4,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 5.55,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.55,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.55,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 5.7,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 5.85,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.85,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.85,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "fiddler",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.0,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 6.15,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.15,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.15,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.3,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.6,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.6,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.6,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.6,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.6,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.6,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.6,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.9,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.05,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.05,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.05,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "fiddler",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 7.35,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.35,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.35,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.5,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 7.65,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.65,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.65,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.8,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.8,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.8,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.8,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.8,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.8,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.8,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 7.95,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.95,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.95,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 8.1,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 8.4,
+   "who": "fiddler",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.4,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.4,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.4,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.4,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 8.55,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.55,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.55,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 8.7,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 8.85,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.85,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.85,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 9.15,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.15,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.15,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.3,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 9.45,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.45,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.45,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.6,
+   "who": "fiddler",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.6,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.6,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.6,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.6,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 9.9,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.05,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.05,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.05,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.2,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 10.35,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.35,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.35,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 10.5,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 10.65,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.65,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.65,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 10.8,
+   "who": "fiddler",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 10.8,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.8,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.8,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.8,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 10.95,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.95,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.95,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 11.1,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.25,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 11.55,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.55,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.55,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 11.7,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 11.85,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.85,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.85,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "fiddler",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 12.15,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.15,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.15,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 12.3,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 12.45,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.45,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.45,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.6,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 12.9,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 13.05,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.05,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.05,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 13.2,
+   "who": "fiddler",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 13.2,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.2,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.2,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.2,
+   "who": "crow",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 13.35,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.35,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.35,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 13.5,
+   "who": "crow",
+   "part": "head",
+   "turn": 10,
+   "ease": "inout"
+  },
+  {
+   "t": 13.65,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.65,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.65,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "banjo-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "fiddler",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "guitar-player",
+   "move": [
+    0,
+    -14
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.8,
+   "who": "crow",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 13.95,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.95,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.95,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 15,
+   "ease": "inout"
+  },
+  {
+   "t": 14.1,
+   "who": "crow",
+   "part": "head",
+   "turn": -10,
+   "ease": "inout"
+  },
+  {
+   "t": 14.25,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 14.25,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 14.25,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": -15,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "banjo-player",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "banjo-player",
+   "part": "hand",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "fiddler",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "guitar-player",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "guitar-player",
+   "part": "hand",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "banjo-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "fiddler",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "guitar-player",
+   "move": [
+    0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "basset-hound",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "basset-hound",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "crow",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 14.4,
+   "who": "crow",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  }
+ ],
+ "music": {
+  "seed": 1,
+  "request": "bpm=100"
+ }
+}

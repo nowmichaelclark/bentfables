@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mouse",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        564,
+        100
+      ],
+      "at": [
+        99,
+        518
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        427,
+        406
+      ],
+      "at": [
+        898,
+        406
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        254,
+        253
+      ],
+      "at": [
+        791,
+        470
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        5
+      ]
+    }
+  ]
+}

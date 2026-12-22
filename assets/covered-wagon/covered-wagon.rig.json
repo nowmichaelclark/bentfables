@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "covered-wagon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        399,
+        257
+      ],
+      "at": [
+        430,
+        291
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        87,
+        86
+      ],
+      "at": [
+        205,
+        406
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        92,
+        91
+      ],
+      "at": [
+        525,
+        406
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

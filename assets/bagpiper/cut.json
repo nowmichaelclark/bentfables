@@ -1,0 +1,107 @@
+{
+  "figure": "bagpiper",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bagpiper-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Bagpiper_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f4df90d84ba62f1070102394a5c4b665c474422d2e9694994f212276ce5a050f"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        429,
+        646
+      ],
+      "polygon": [
+        [
+          550,
+          627
+        ],
+        [
+          581,
+          419
+        ],
+        [
+          482,
+          253
+        ],
+        [
+          273,
+          266
+        ],
+        [
+          251,
+          384
+        ],
+        [
+          257,
+          553
+        ],
+        [
+          307,
+          666
+        ],
+        [
+          316,
+          696
+        ],
+        [
+          333,
+          724
+        ],
+        [
+          356,
+          746
+        ],
+        [
+          385,
+          761
+        ],
+        [
+          416,
+          769
+        ],
+        [
+          448,
+          768
+        ],
+        [
+          479,
+          759
+        ],
+        [
+          506,
+          742
+        ],
+        [
+          528,
+          719
+        ],
+        [
+          544,
+          691
+        ],
+        [
+          551,
+          659
+        ]
+      ],
+      "z": 5
+    }
+  ],
+  "trim": null
+}

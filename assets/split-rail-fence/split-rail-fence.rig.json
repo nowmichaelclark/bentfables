@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "split-rail-fence",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        893,
+        343
+      ],
+      "at": [
+        980,
+        358
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sturgeon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        711,
+        165
+      ],
+      "at": [
+        745,
+        225
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        65,
+        207
+      ],
+      "at": [
+        1430,
+        161
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        32,
+        53
+      ],
+      "at": [
+        456,
+        269
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

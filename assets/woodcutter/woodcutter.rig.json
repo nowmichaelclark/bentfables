@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "woodcutter",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        267,
+        706
+      ],
+      "at": [
+        554,
+        974
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        206,
+        211
+      ],
+      "at": [
+        279,
+        346
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        8
+      ]
+    },
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        428,
+        581
+      ],
+      "at": [
+        323,
+        442
+      ],
+      "z": 6,
+      "limit": [
+        -25,
+        18
+      ]
+    }
+  ]
+}

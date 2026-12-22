@@ -1,0 +1,24 @@
+{
+  "figure": "split-rail-fence",
+  "source": {
+    "path": "~/.cache/bentfables/sources/split-rail-fence-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Rail_1_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "1769031b28bcd9fc988595ccd47212b360e66dd03a014b1fed5fe738b0f00f52"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}
