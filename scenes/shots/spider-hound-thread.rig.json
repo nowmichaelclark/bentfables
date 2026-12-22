@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "spider-hound-thread",
+ "parts": [
+  {
+   "name": "t",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     7,
+     3000
+    ]
+   },
+   "grey": 0.25,
+   "pin": [
+    3,
+    3000
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

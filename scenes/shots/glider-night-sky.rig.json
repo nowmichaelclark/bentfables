@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "glider-night-sky",
+ "parts": [
+  {
+   "name": "sky",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     4400,
+     3400
+    ]
+   },
+   "grey": 0.16,
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

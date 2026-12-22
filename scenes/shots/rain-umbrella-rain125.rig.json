@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "rain-umbrella-rain125",
+ "parts": [
+  {
+   "name": "r",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     6,
+     140
+    ]
+   },
+   "grey": 0.97,
+   "pin": [
+    2,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

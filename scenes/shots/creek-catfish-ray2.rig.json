@@ -1,0 +1,40 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "creek-catfish-ray2",
+ "parts": [
+  {
+   "name": "r",
+   "shape": {
+    "kind": "polygon",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      380,
+      0
+     ],
+     [
+      -300,
+      3400
+     ],
+     [
+      -900,
+      3400
+     ]
+    ]
+   },
+   "grey": 0.83,
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

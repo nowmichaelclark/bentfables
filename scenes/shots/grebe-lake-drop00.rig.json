@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "grebe-lake-drop00",
+ "parts": [
+  {
+   "name": "d",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     25,
+     38
+    ]
+   },
+   "grey": 0.95,
+   "pin": [
+    17,
+    25
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

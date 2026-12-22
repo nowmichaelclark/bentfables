@@ -1,0 +1,66 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "snake-strike-ground",
+ "parts": [
+  {
+   "name": "g",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     4800,
+     1500
+    ]
+   },
+   "grey": 0.68,
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  },
+  {
+   "name": "a",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     1700,
+     130
+    ]
+   },
+   "grey": 0.55,
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    600,
+    520
+   ],
+   "z": 1
+  },
+  {
+   "name": "b",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     600,
+     50
+    ]
+   },
+   "grey": 0.6,
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    3000,
+    300
+   ],
+   "z": 1
+  }
+ ]
+}

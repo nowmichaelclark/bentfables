@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "snake-strike-sun",
+ "parts": [
+  {
+   "name": "s",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     900,
+     900
+    ]
+   },
+   "grey": 0.95,
+   "pin": [
+    450,
+    450
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

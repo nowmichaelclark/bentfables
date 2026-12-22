@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "biplane-loop-puff19",
+ "parts": [
+  {
+   "name": "p",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     134,
+     134
+    ]
+   },
+   "grey": 0.98,
+   "pin": [
+    67.0,
+    67.0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

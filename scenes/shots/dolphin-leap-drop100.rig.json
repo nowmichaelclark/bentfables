@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "dolphin-leap-drop100",
+ "parts": [
+  {
+   "name": "d",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     52,
+     64
+    ]
+   },
+   "grey": 0.97,
+   "pin": [
+    17,
+    25
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

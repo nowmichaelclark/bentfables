@@ -101,6 +101,10 @@ def check_scene(path, figures, grounds):
         kind, faces = figures[fig]
         say = lambda t, text: bad.append(f"{m['name']} at {t:g} s: {text}")
         seen = [(t, b, s) for t, b, s in way if b[2] > 0 and b[0] < 2880]
+        # Keys with the take "camera" hold a camera that moves, so the size and the
+        # place on the stage say nothing about how the figure moves.
+        if any(k["who"] == m["name"] and k.get("take") == "camera" for k in scene["keys"]):
+            continue
         if kind == "cut":
             for t, b, _ in seen:
                 hidden = b[3] >= BOTTOM or any(

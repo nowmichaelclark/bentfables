@@ -1,0 +1,40 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "woodpecker-peck-chip15",
+ "parts": [
+  {
+   "name": "c",
+   "shape": {
+    "kind": "polygon",
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      31.4,
+      8
+     ],
+     [
+      25.1,
+      26
+     ],
+     [
+      6,
+      20
+     ]
+    ]
+   },
+   "grey": 0.93,
+   "pin": [
+    15.710549509800682,
+    13
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

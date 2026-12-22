@@ -78,7 +78,7 @@ beech-tree plant
 beetle flat
 belfry cut front
 belle ground left
-bi-plane air right
+bi-plane air left
 birch-tree plant
 bird-nest hang
 bison ground left
@@ -192,7 +192,7 @@ flounder water right
 fly-walking ground left
 flycatcher perch right
 flying-fish air right
-flying-squirrel air front
+flying-squirrel air left
 fox ground left
 fox-snarling ground left
 fox-terrier ground right

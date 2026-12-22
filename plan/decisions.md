@@ -39,6 +39,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box under Scene > Open takes a pasted path (quotes, a `file://` link and `~` work), with no new file-picker library. | Mikey, 2026-12-19 (the box: Claude) |
 | D35 | No grain that changes with each drawing ("We don't need film grain"). The paper grain stays the same in every drawing; the `paper.boil` option of PR 30 is taken out again. | Mikey, 2026-12-19 |
 | D36 | Each figure and each background says how it can be used, and scenes follow it: a figure that is "only from the waist up" must not look "as if their waist is popping out of the ground", and vehicles do not drive "back and forth" on a road that goes away from the camera. Puppets come toward the camera only "if they are orientated that way". The kinds in `assets/uses.txt` and the check in `tools/uses.py` are Claude's pick. | Mikey, 2026-12-22 (the kinds: Claude) |
+| D37 | A creature moves in the way that fits it, not mostly with a walk cycle ("a bit too often you lean towards making creatures have a walk cycle instead of doing some other sort of movement"). Scenes also use "overhead shots, medium shots, close ups". | Mikey, 2026-12-22 |
 
 ## Decided against
 

@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "turtle-above-light3",
+ "parts": [
+  {
+   "name": "l",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     1500,
+     520
+    ]
+   },
+   "grey": 0.81,
+   "pin": [
+    750,
+    260
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}
