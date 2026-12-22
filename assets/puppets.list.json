@@ -1,0 +1,155 @@
+{
+ "bald-eagle": {
+  "picture": "~/.cache/bentfables/sources/puppets/bald-eagle.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Bald Eagle (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Bald_Eagle_%28PSF%29.png/1280px-Bald_Eagle_%28PSF%29.png"
+ },
+ "deer": {
+  "picture": "~/.cache/bentfables/sources/puppets/deer.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Deer_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Deer (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Deer_%28PSF%29.png/1920px-Deer_%28PSF%29.png"
+ },
+ "dove": {
+  "picture": "~/.cache/bentfables/sources/puppets/dove.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Dove_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Dove (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Dove_%28PSF%29.png/1920px-Dove_%28PSF%29.png"
+ },
+ "eagle": {
+  "picture": "~/.cache/bentfables/sources/puppets/eagle.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Eagle_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Eagle (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Eagle_%28PSF%29.png/1920px-Eagle_%28PSF%29.png"
+ },
+ "fawn": {
+  "picture": "~/.cache/bentfables/sources/puppets/fawn.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Fawn_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Fawn (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Fawn_%28PSF%29.png/1920px-Fawn_%28PSF%29.png"
+ },
+ "flying-squirrel": {
+  "picture": "~/.cache/bentfables/sources/puppets/flying-squirrel.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Flying_Squirrel_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Flying Squirrel (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flying_Squirrel_%28PSF%29.png/1280px-Flying_Squirrel_%28PSF%29.png"
+ },
+ "fox": {
+  "picture": "~/.cache/bentfables/sources/puppets/fox.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Fox_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Fox (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Fox_%28PSF%29.png/1920px-Fox_%28PSF%29.png"
+ },
+ "opossum": {
+  "picture": "~/.cache/bentfables/sources/puppets/opossum.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Opossum_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Opossum (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Opossum_%28PSF%29.png/1920px-Opossum_%28PSF%29.png"
+ },
+ "oriole": {
+  "picture": "~/.cache/bentfables/sources/puppets/oriole.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Oriole_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Oriole (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Baltimore_Oriole_%28PSF%29.png/960px-Baltimore_Oriole_%28PSF%29.png"
+ },
+ "otter": {
+  "picture": "~/.cache/bentfables/sources/puppets/otter.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Otter_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Otter (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Otter_%28PSF%29.png/1920px-Otter_%28PSF%29.png"
+ },
+ "owl": {
+  "picture": "~/.cache/bentfables/sources/puppets/owl.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Owl_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Owl (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Owl_%28PSF%29.png/1920px-Owl_%28PSF%29.png"
+ },
+ "pig": {
+  "picture": "~/.cache/bentfables/sources/puppets/pig.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pig_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Pig (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Pig_%28PSF%29.png/1280px-Pig_%28PSF%29.png"
+ },
+ "pigeon": {
+  "picture": "~/.cache/bentfables/sources/puppets/pigeon.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pigeon_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Pigeon (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Pigeon_%28PSF%29.png/1280px-Pigeon_%28PSF%29.png"
+ },
+ "puma": {
+  "picture": "~/.cache/bentfables/sources/puppets/puma.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Puma_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Puma (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Puma_%28PSF%29.png/1920px-Puma_%28PSF%29.png"
+ },
+ "squirrel": {
+  "picture": "~/.cache/bentfables/sources/puppets/squirrel.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Squirrel_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Squirrel (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Squirrel_%28PSF%29.png/1920px-Squirrel_%28PSF%29.png"
+ },
+ "thrasher": {
+  "picture": "~/.cache/bentfables/sources/puppets/thrasher.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Thrasher_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Thrasher (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Thrasher_%28PSF%29.png/1920px-Thrasher_%28PSF%29.png"
+ },
+ "turkey-buzzard": {
+  "picture": "~/.cache/bentfables/sources/puppets/turkey-buzzard.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Turkey_Buzzard_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Turkey Buzzard (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Turkey_Buzzard_%28PSF%29.png/1920px-Turkey_Buzzard_%28PSF%29.png"
+ },
+ "woodchuck": {
+  "picture": "~/.cache/bentfables/sources/puppets/woodchuck.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Woodchuck_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Woodchuck (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Woodchuck_%28PSF%29.png/1920px-Woodchuck_%28PSF%29.png",
+  "gap": 10
+ },
+ "woodcock": {
+  "picture": "~/.cache/bentfables/sources/puppets/woodcock.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Woodcock_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Woodcock (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Woodcock_%28PSF%29.png/1280px-Woodcock_%28PSF%29.png"
+ }
+}

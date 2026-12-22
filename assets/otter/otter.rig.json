@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "otter",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        221,
+        122
+      ],
+      "at": [
+        112,
+        751
+      ],
+      "z": 3,
+      "limit": [
+        -30,
+        25
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        699,
+        437
+      ],
+      "at": [
+        961,
+        694
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        72,
+        72
+      ],
+      "at": [
+        1096,
+        487
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        20
+      ]
+    },
+    {
+      "name": "hind_foot",
+      "file": "parts/hind_foot.png",
+      "parent": "body",
+      "pin": [
+        117,
+        116
+      ],
+      "at": [
+        280,
+        850
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        20
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        188,
+        454
+      ],
+      "at": [
+        1048,
+        209
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        15
+      ]
+    }
+  ]
+}

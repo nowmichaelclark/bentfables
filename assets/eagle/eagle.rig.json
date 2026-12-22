@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "eagle",
+  "parts": [
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "parent": "body",
+      "pin": [
+        748,
+        545
+      ],
+      "at": [
+        59,
+        256
+      ],
+      "z": 3,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "parent": "body",
+      "pin": [
+        166,
+        547
+      ],
+      "at": [
+        413,
+        256
+      ],
+      "z": 3,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        214,
+        354
+      ],
+      "at": [
+        927,
+        655
+      ],
+      "z": 4
+    },
+    {
+      "name": "arrows",
+      "file": "parts/arrows.png",
+      "parent": "body",
+      "pin": [
+        471,
+        197
+      ],
+      "at": [
+        228,
+        697
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        215,
+        215
+      ],
+      "at": [
+        247,
+        64
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

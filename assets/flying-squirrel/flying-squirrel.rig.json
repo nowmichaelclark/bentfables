@@ -1,0 +1,145 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flying-squirrel",
+  "parts": [
+    {
+      "name": "tail_tip",
+      "file": "parts/tail_tip.png",
+      "parent": "tail",
+      "pin": [
+        63,
+        62
+      ],
+      "at": [
+        408,
+        156
+      ],
+      "z": 2,
+      "limit": [
+        -30,
+        30
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        77,
+        125
+      ],
+      "at": [
+        606,
+        219
+      ],
+      "z": 3,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        188,
+        88
+      ],
+      "at": [
+        55,
+        79
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        56,
+        78
+      ],
+      "at": [
+        603,
+        66
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        381,
+        359
+      ],
+      "at": [
+        540,
+        578
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        115,
+        51
+      ],
+      "at": [
+        171,
+        619
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        51,
+        52
+      ],
+      "at": [
+        711,
+        367
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        207,
+        125
+      ],
+      "at": [
+        148,
+        363
+      ],
+      "z": 6,
+      "limit": [
+        -20,
+        20
+      ]
+    }
+  ]
+}

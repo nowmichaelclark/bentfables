@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "opossum",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        98,
+        86
+      ],
+      "at": [
+        1020,
+        436
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        25
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        491,
+        355
+      ],
+      "at": [
+        973,
+        452
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        119,
+        91
+      ],
+      "at": [
+        176,
+        527
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        153,
+        99
+      ],
+      "at": [
+        860,
+        517
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        314,
+        196
+      ],
+      "at": [
+        80,
+        369
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

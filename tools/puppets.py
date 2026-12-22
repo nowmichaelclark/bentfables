@@ -10,7 +10,7 @@ Run it with the shared venv (Pillow and NumPy) after `cargo build --release`:
     $PY -I tools/puppets.py check OUT.png FIGURE...   # poses at the limits, and faults
 
 A LIST is {"fox": {"picture": FILE, "page": URL, "author": TEXT, "what": TEXT,
-"licence": TEXT, "model": false}}. An ink drawing has white fur or
+"licence": TEXT, "url": URL, "model": false}}. An ink drawing has white fur or
 feathers on white paper, and the model (BiRefNet) takes them for background. So
 `add` uses the picture's own clear background. A picture without one is
 filled from its edge up to the ink. `gap` closes gaps in the outline, in px of
@@ -83,7 +83,7 @@ def add(list_path, only):
     for name, v in json.loads(Path(list_path).read_text()).items():
         if only and name not in only:
             continue
-        img = Image.open(v["picture"])
+        img = Image.open(Path(v["picture"]).expanduser())
         white = Image.new("RGBA", img.size, "white")
         white.alpha_composite(img.convert("RGBA"))
         flat = Path("~/.cache/bentfables/sources").expanduser() / f"{name}-flat.png"

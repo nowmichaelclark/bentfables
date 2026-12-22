@@ -1,0 +1,145 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fox",
+  "parts": [
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        104,
+        79
+      ],
+      "at": [
+        1036,
+        371
+      ],
+      "z": 2,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        293,
+        73
+      ],
+      "at": [
+        261,
+        352
+      ],
+      "z": 3,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        139,
+        138
+      ],
+      "at": [
+        1034,
+        256
+      ],
+      "z": 3,
+      "limit": [
+        -30,
+        25
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        515,
+        251
+      ],
+      "at": [
+        777,
+        283
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail_tip",
+      "file": "parts/tail_tip.png",
+      "parent": "tail",
+      "pin": [
+        135,
+        132
+      ],
+      "at": [
+        439,
+        327
+      ],
+      "z": 4,
+      "limit": [
+        -30,
+        30
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        139,
+        56
+      ],
+      "at": [
+        446,
+        347
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        171,
+        100
+      ],
+      "at": [
+        760,
+        357
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        292,
+        155
+      ],
+      "at": [
+        45,
+        179
+      ],
+      "z": 6,
+      "limit": [
+        -20,
+        15
+      ]
+    }
+  ]
+}
