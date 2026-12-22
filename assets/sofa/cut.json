@@ -1,0 +1,25 @@
+{
+  "figure": "sofa",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sofa-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Fancy-sofa/79444.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "d8fdf23d78af7cc8fb11982dcea39654e0bfbde064247ef4e33d61fe2f181913"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7698b8a381208f42055b963d3d9c42465b582d3f11df17ece52585446abb47de"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

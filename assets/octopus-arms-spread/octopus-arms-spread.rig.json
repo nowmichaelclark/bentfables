@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "octopus-arms-spread",
+  "parts": [
+    {
+      "name": "armll",
+      "file": "parts/armll.png",
+      "parent": "body",
+      "pin": [
+        226,
+        79
+      ],
+      "at": [
+        303,
+        570
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "armrl",
+      "file": "parts/armrl.png",
+      "parent": "body",
+      "pin": [
+        97,
+        64
+      ],
+      "at": [
+        536,
+        572
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "armlu",
+      "file": "parts/armlu.png",
+      "parent": "body",
+      "pin": [
+        189,
+        204
+      ],
+      "at": [
+        298,
+        200
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        416,
+        409
+      ],
+      "at": [
+        451,
+        451
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        116,
+        250
+      ],
+      "at": [
+        419,
+        387
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

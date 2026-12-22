@@ -1,0 +1,25 @@
+{
+  "figure": "gravestone-jack",
+  "source": {
+    "path": "~/.cache/bentfables/sources/gravestone-jack-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Gravestone-with-pumpkin-vector-image/15241.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e9a6f2e789d9cf8ef68a3579f6e584a2857acf5f30ee3648af9dc7e883b832da"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "83d254c4115d7e0ff5384fbb570b570716ebd287ed5ba34156d0350a2045dabd"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "toy-soldier",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        181,
+        655
+      ],
+      "at": [
+        195,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

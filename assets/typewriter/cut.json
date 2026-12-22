@@ -1,0 +1,44 @@
+{
+  "figure": "typewriter",
+  "source": {
+    "path": "~/.cache/bentfables/sources/typewriter-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Classic-typewriter/73184.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "97db3003f26754ff80b26b0f378e959cd842e73e21e1bcf9348520ebdafa130c"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "50d937ce147481d6c8ddb72121973ae3e50a056ed46384a34c04dc0c4011b1b2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1278,
+        -17
+      ],
+      [
+        1710,
+        -17
+      ],
+      [
+        1710,
+        1114
+      ],
+      [
+        1278,
+        1114
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "figure": "hourglass",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hourglass-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Hourglass/75807.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "12ff092b299bdb5da18dbdc60f035e4a77b70d7385d6f0794ed8b6dd2ef664f6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7495f5b1638f684c69aff60785db1d9ce1c53d7403c9d48522884894979c489a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        894,
+        -11
+      ],
+      [
+        1147,
+        -11
+      ],
+      [
+        1147,
+        1277
+      ],
+      [
+        894,
+        1277
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "clock-hand-short",
+  "source": {
+    "path": "~/.cache/bentfables/sources/clock-hand-short-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Small-vintage-alarm-clock-vector-graphics/16671.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e2839363affd7a8a10d77422527bc11a1c27c09a1ef70897130afa0722aabf1d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4800c0cc2956618058583db93693ffaa2a7fbb296223527e798ae227ea2bca88"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "pup-tent",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pup-tent-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Tent-sketch/57769.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "4bfbedc71377a7efe3a61f20baf0ccc9b0c43550899d019626ee8ce8be491934"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0a6ff02874a10ca02c5e51876c886a052cf4fb840cf87d1bba0f84d27de589a3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

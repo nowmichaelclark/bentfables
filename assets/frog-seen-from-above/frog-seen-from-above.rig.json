@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frog-seen-from-above",
+  "parts": [
+    {
+      "name": "lfore",
+      "file": "parts/lfore.png",
+      "parent": "body",
+      "pin": [
+        185,
+        256
+      ],
+      "at": [
+        50,
+        338
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "rfore",
+      "file": "parts/rfore.png",
+      "parent": "body",
+      "pin": [
+        66,
+        304
+      ],
+      "at": [
+        301,
+        321
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "lhind",
+      "file": "parts/lhind.png",
+      "parent": "body",
+      "pin": [
+        198,
+        167
+      ],
+      "at": [
+        88,
+        600
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "rhind",
+      "file": "parts/rhind.png",
+      "parent": "body",
+      "pin": [
+        95,
+        228
+      ],
+      "at": [
+        293,
+        574
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        172,
+        354
+      ],
+      "at": [
+        335,
+        415
+      ],
+      "z": 4
+    }
+  ]
+}

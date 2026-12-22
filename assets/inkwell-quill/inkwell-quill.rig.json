@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "inkwell-quill",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        550,
+        445
+      ],
+      "at": [
+        554,
+        450
+      ],
+      "z": 4
+    }
+  ]
+}

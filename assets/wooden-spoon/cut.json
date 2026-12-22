@@ -1,0 +1,25 @@
+{
+  "figure": "wooden-spoon",
+  "source": {
+    "path": "~/.cache/bentfables/sources/wooden-spoon-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Cooking-spoon/50514.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "314101c73cfe00e48efbbae2cdfe15bf005c560d545c2ddc951ec22b8f46020a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c60b5c628691533ad2c6758a8600612bd9f7cd8d315ea8828edb269d112d0746"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

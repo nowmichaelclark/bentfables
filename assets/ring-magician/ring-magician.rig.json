@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ring-magician",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        355,
+        301
+      ],
+      "at": [
+        376,
+        187
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        430,
+        490
+      ],
+      "at": [
+        444,
+        836
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        130,
+        343
+      ],
+      "at": [
+        608,
+        11
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

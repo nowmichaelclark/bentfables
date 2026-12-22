@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tandem-bicycle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        631,
+        330
+      ],
+      "at": [
+        635,
+        334
+      ],
+      "z": 4
+    }
+  ]
+}

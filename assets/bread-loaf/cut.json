@@ -1,0 +1,25 @@
+{
+  "figure": "bread-loaf",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bread-loaf-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-bread/4591.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "5893b56358cfb5e54eb6fe598777f0cd1556fe5265417bd9a2487161650beaf1"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4426c856c3340164b8c0d9a99b9886d2d65cb02d7f98453324ddbbe3497f6988"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

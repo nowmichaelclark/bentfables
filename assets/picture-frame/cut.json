@@ -1,0 +1,25 @@
+{
+  "figure": "picture-frame",
+  "source": {
+    "path": "~/.cache/bentfables/sources/picture-frame-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Mirror-frame/37314.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "d8d48bca6efcac3fe107de0d4fa7c771f66cc6bdba8fb01933367888003de777"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5bba2235f3889c5f1dd8ebcbb3fd3b867045f7ff428e002f4836ce8d38008062"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

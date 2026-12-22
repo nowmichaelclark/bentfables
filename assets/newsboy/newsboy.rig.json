@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "newsboy",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        187,
+        398
+      ],
+      "at": [
+        155,
+        204
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        381,
+        559
+      ],
+      "at": [
+        430,
+        767
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "witch-flying",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        607
+      ],
+      "at": [
+        670,
+        623
+      ],
+      "z": 4
+    }
+  ]
+}

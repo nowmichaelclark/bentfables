@@ -1,0 +1,70 @@
+{
+  "figure": "wagon-truck",
+  "source": {
+    "path": "~/.cache/bentfables/sources/wagon-truck-flat.png",
+    "page": "https://openclipart.org/detail/16318/old-light-truck",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "0915cf51d2271c530b63f9a8ec816949915aa0b285320600cfd7f67d494bb3c5"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "51288f308bdbf3447d19551ecf3e780c2b9c51fbc1e88871b294aee6c8cdfd14"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        335,
+        536
+      ],
+      [
+        750,
+        536
+      ],
+      [
+        777,
+        590
+      ],
+      [
+        858,
+        670
+      ],
+      [
+        335,
+        670
+      ]
+    ],
+    [
+      [
+        1139,
+        536
+      ],
+      [
+        1340,
+        536
+      ],
+      [
+        1340,
+        697
+      ],
+      [
+        1032,
+        697
+      ],
+      [
+        1099,
+        603
+      ]
+    ]
+  ]
+}

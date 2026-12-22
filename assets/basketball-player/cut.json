@@ -1,0 +1,25 @@
+{
+  "figure": "basketball-player",
+  "source": {
+    "path": "~/.cache/bentfables/sources/basketball-player-flat.png",
+    "page": "https://openclipart.org/detail/429/basketball-player",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a893f917b620e0e469cf4f3a7623e838ac216292b0548128e6e0f73700f17292"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "80f1810e88413f25047cfe415c02881486bc80d244c8f4b17dd65e50e21d1deb"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

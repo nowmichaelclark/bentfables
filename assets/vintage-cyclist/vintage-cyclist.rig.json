@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "vintage-cyclist",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        238,
+        339
+      ],
+      "at": [
+        633,
+        272
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        574,
+        622
+      ],
+      "at": [
+        588,
+        703
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        200,
+        199
+      ],
+      "at": [
+        942,
+        969
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "side-chair",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        382,
+        625
+      ],
+      "at": [
+        389,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

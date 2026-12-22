@@ -1,0 +1,25 @@
+{
+  "figure": "witch-flying",
+  "source": {
+    "path": "~/.cache/bentfables/sources/witch-flying-flat.png",
+    "page": "https://openclipart.org/detail/10372/witch-on-a-broom-stick",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "8cda8bad8fdefc3e0191b825165bc104f6f0a0fe36e3df171b7aa37969573b6a"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "7061418c60d20a09905cf3a1886f300fce97f9a4ec9ec28b67f47ad2a3eff9c1"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

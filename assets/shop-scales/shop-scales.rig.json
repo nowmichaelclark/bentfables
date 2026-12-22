@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shop-scales",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        532,
+        655
+      ],
+      "at": [
+        547,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

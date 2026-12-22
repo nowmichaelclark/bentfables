@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "royal-crown",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        473
+      ],
+      "at": [
+        632,
+        479
+      ],
+      "z": 4
+    }
+  ]
+}

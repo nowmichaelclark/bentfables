@@ -1,0 +1,25 @@
+{
+  "figure": "waffle-iron",
+  "source": {
+    "path": "~/.cache/bentfables/sources/waffle-iron-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Waffle-iron-and-waffle-vector-image/5561.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "9de964140ebd36355230a535370ba72645798a4453ecbe1640392fa55d040fd5"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "48ddd1168f9eb9b0b07f2ae72548c7e2f2481ac013a05ec12a3d9ffca87eacf2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

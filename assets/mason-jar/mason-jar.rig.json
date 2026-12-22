@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mason-jar",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        310,
+        626
+      ],
+      "at": [
+        316,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skull",
+  "parts": [
+    {
+      "name": "jaw",
+      "file": "parts/jaw.png",
+      "parent": "body",
+      "pin": [
+        652,
+        96
+      ],
+      "at": [
+        670,
+        847
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        3
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        515
+      ],
+      "at": [
+        631,
+        521
+      ],
+      "z": 4
+    }
+  ]
+}

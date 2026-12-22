@@ -1,0 +1,25 @@
+{
+  "figure": "suitcase",
+  "source": {
+    "path": "~/.cache/bentfables/sources/suitcase-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-art-deco-suitcase/31302.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "32c4bd0c4e6360ae048d9d8d6abe7a552b5d1ae7bc455c5ded4b6434ca1d1eb3"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "60f4e2f674ea2d21acf14f81eb1d8e86e207932b99a8deec14709e31e93eca59"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

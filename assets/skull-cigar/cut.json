@@ -1,0 +1,25 @@
+{
+  "figure": "skull-cigar",
+  "source": {
+    "path": "~/.cache/bentfables/sources/skull-cigar-flat.png",
+    "page": "https://openclipart.org/detail/1066/skull-with-top-hat-and-cigar",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b42d60395545db90de9e74aa4f0faacfe4ddcba44ce364353797645d9a3f182c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5862a564ea23b1fabed2c41a03d35590abc08535693e6d33f8b101ac40611c8e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "old-man-cane",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        326,
+        656
+      ],
+      "at": [
+        341,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

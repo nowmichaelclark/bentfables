@@ -31,6 +31,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Welsh_Terrier_-_Dog_%28PSF%29.png/960px-Welsh_Terrier_-_Dog_%28PSF%29.png"
  },
+ "alarm-clock": {
+  "picture": "~/.cache/bentfables/sources/puppets/alarm-clock.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Small-vintage-alarm-clock-vector-graphics/16671.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Small vintage alarm clock vector graphics",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16671"
+ },
  "albatross": {
   "picture": "~/.cache/bentfables/sources/puppets/albatross.png",
   "page": "https://commons.wikimedia.org/wiki/File:Albatross_2_(PSF).png",
@@ -38,6 +46,22 @@
   "what": "Albatross 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Albatross_2_%28PSF%29.png/1920px-Albatross_2_%28PSF%29.png"
+ },
+ "alligator": {
+  "picture": "~/.cache/bentfables/sources/puppets/alligator.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n173",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "alligator, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n173_w2800.jpg"
+ },
+ "alligator-terrapin": {
+  "picture": "~/.cache/bentfables/sources/puppets/alligator-terrapin.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n173",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "alligator terrapin, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n173_w2800.jpg"
  },
  "anaconda": {
   "picture": "~/.cache/bentfables/sources/puppets/anaconda.png",
@@ -47,6 +71,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Anaconda_%28PSF%29.png/1920px-Anaconda_%28PSF%29.png"
  },
+ "anchor": {
+  "picture": "~/.cache/bentfables/sources/puppets/anchor.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Anchor-drawing/56844.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Anchor drawing",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/56844"
+ },
  "anchovy": {
   "picture": "~/.cache/bentfables/sources/puppets/anchovy.png",
   "page": "https://commons.wikimedia.org/wiki/File:Anchovy_(PSF).png",
@@ -54,6 +86,14 @@
   "what": "Anchovy (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Anchovy_%28PSF%29.png/1920px-Anchovy_%28PSF%29.png"
+ },
+ "angry-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/angry-man.png",
+  "page": "https://openclipart.org/detail/26625/angry-guy",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "angry guy",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/26625"
  },
  "anhinga": {
   "picture": "~/.cache/bentfables/sources/puppets/snakebird.png",
@@ -95,6 +135,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Apple_%28PSF%29.png/960px-Apple_%28PSF%29.png"
  },
+ "apple-cut": {
+  "picture": "~/.cache/bentfables/sources/puppets/apple-cut.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Sliced-apple-vector-drawing/4573.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Sliced apple vector drawing",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/4573"
+ },
  "archer": {
   "picture": "~/.cache/bentfables/sources/puppets/archery.png",
   "page": "https://commons.wikimedia.org/wiki/File:Archery_(PSF).png",
@@ -111,6 +159,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Texas_Armadillo_%28PSF%29.png/1920px-Texas_Armadillo_%28PSF%29.png"
  },
+ "armchair": {
+  "picture": "~/.cache/bentfables/sources/puppets/armchair.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Old-fashioned-chair/37021.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Old-fashioned chair",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/37021"
+ },
+ "armchair-reader": {
+  "picture": "~/.cache/bentfables/sources/puppets/armchair-reader.png",
+  "page": "https://openclipart.org/detail/26614/slouching-man-reading-paper",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "slouching man reading paper",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/26614"
+ },
  "aster": {
   "picture": "~/.cache/bentfables/sources/puppets/aster.png",
   "page": "https://commons.wikimedia.org/wiki/File:Aster_(PSF).png",
@@ -119,6 +183,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Aster_%28PSF%29.png/960px-Aster_%28PSF%29.png",
   "gap": 1
+ },
+ "astronaut": {
+  "picture": "~/.cache/bentfables/sources/puppets/astronaut.png",
+  "page": "https://openclipart.org/detail/352839/astronaut-floating",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "astronaut floating",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/352839"
  },
  "autoharp": {
   "picture": "~/.cache/bentfables/sources/puppets/autoharp-player.png",
@@ -136,6 +208,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Ax_%28PSF%29.png/1920px-Ax_%28PSF%29.png"
  },
+ "axolotl": {
+  "picture": "~/.cache/bentfables/sources/puppets/axolotl.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n429",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "axolotl, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n429_w2800.jpg"
+ },
+ "bacon": {
+  "picture": "~/.cache/bentfables/sources/puppets/bacon.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Bacon-vector-illustration/6540.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Bacon vector illustration",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/6540"
+ },
  "badger": {
   "picture": "~/.cache/bentfables/sources/puppets/badger.png",
   "page": "https://commons.wikimedia.org/wiki/File:Badger_(PSF).png",
@@ -152,6 +240,30 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Bagpiper_%28PSF%29.png/1280px-Bagpiper_%28PSF%29.png"
  },
+ "baker-mixing": {
+  "picture": "~/.cache/bentfables/sources/puppets/baker-mixing.png",
+  "page": "https://openclipart.org/detail/185002/a-baker-mixing",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "a baker mixing",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/185002"
+ },
+ "baker-table": {
+  "picture": "~/.cache/bentfables/sources/puppets/baker-table.png",
+  "page": "https://openclipart.org/detail/165037/baker",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "baker",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/165037"
+ },
+ "balance-scale": {
+  "picture": "~/.cache/bentfables/sources/puppets/balance-scale.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Brass-scale/40286.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Brass scale",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/40286"
+ },
  "bald-eagle": {
   "picture": "~/.cache/bentfables/sources/puppets/bald-eagle.png",
   "page": "https://commons.wikimedia.org/wiki/File:Bald_Eagle_(PSF).png",
@@ -159,6 +271,30 @@
   "what": "Bald Eagle (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Bald_Eagle_%28PSF%29.png/1280px-Bald_Eagle_%28PSF%29.png"
+ },
+ "balloon-basket": {
+  "picture": "~/.cache/bentfables/sources/puppets/balloon-basket.png",
+  "page": "https://openclipart.org/detail/123841/hot-air-balloon-basket",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "hot air balloon basket",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/123841"
+ },
+ "balloon-boat": {
+  "picture": "~/.cache/bentfables/sources/puppets/balloon-boat.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Airship-vector-image/16674.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Airship vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16674"
+ },
+ "balloon-ship": {
+  "picture": "~/.cache/bentfables/sources/puppets/balloon-ship.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vintage-air-ship/56803.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vintage air ship",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/56803"
  },
  "baltimore-oriole": {
   "picture": "~/.cache/bentfables/sources/puppets/baltimore-oriole.png",
@@ -184,6 +320,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Banjo_%28PSF%29.png/1920px-Banjo_%28PSF%29.png"
  },
+ "banquet-table": {
+  "picture": "~/.cache/bentfables/sources/puppets/banquet-table.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Table-spread/52747.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Table spread",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/52747"
+ },
+ "bare-leg": {
+  "picture": "~/.cache/bentfables/sources/puppets/bare-leg.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Slim-foot/57907.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Slim foot",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/57907"
+ },
  "barn": {
   "picture": "~/.cache/bentfables/sources/puppets/barn.png",
   "page": "https://commons.wikimedia.org/wiki/File:Gambrel_Roof_(PSF).png",
@@ -200,6 +352,54 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Barrel_%28PSF%29.png"
  },
+ "barrel-drum": {
+  "picture": "~/.cache/bentfables/sources/puppets/barrel-drum.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Taiko-Drum-vector-graphics/10632.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Taiko Drum vector graphics",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/10632"
+ },
+ "barrel-oak": {
+  "picture": "~/.cache/bentfables/sources/puppets/barrel-oak.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Barrel-drawing/53987.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Barrel drawing",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/53987"
+ },
+ "bartender": {
+  "picture": "~/.cache/bentfables/sources/puppets/bartender.png",
+  "page": "https://openclipart.org/detail/185864/american-bartender",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "american bartender",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/185864"
+ },
+ "baseball-batter": {
+  "picture": "~/.cache/bentfables/sources/puppets/baseball-batter.png",
+  "page": "https://openclipart.org/detail/26587/old-time-ball-player",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old time ball player",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/26587"
+ },
+ "baseball-catch": {
+  "picture": "~/.cache/bentfables/sources/puppets/baseball-catch.png",
+  "page": "https://openclipart.org/detail/9391/making-the-catch",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "making the catch",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/9391"
+ },
+ "baseball-runner": {
+  "picture": "~/.cache/bentfables/sources/puppets/baseball-runner.png",
+  "page": "https://openclipart.org/detail/9389/running-home",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "running home",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/9389"
+ },
  "basket": {
   "picture": "~/.cache/bentfables/sources/puppets/basket.png",
   "page": "https://commons.wikimedia.org/wiki/File:Basket_493_(PSF).png",
@@ -207,6 +407,14 @@
   "what": "Basket 493 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Basket_493_%28PSF%29.png/1280px-Basket_493_%28PSF%29.png"
+ },
+ "basketball-player": {
+  "picture": "~/.cache/bentfables/sources/puppets/basketball-player.png",
+  "page": "https://openclipart.org/detail/429/basketball-player",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "basketball player",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/429"
  },
  "bass-player": {
   "picture": "~/.cache/bentfables/sources/puppets/bass-player.png",
@@ -223,6 +431,22 @@
   "what": "Basset Hound (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Basset_Hound_Dog_%28PSF%29.png/1920px-Basset_Hound_Dog_%28PSF%29.png"
+ },
+ "bat-flying": {
+  "picture": "~/.cache/bentfables/sources/puppets/bat-flying.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n497",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "hoary bat flying, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n497_w2800.jpg"
+ },
+ "bathtub": {
+  "picture": "~/.cache/bentfables/sources/puppets/bathtub.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Antique-bathtub/56174.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Antique bathtub",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/56174"
  },
  "batter": {
   "picture": "~/.cache/bentfables/sources/puppets/batter.png",
@@ -257,6 +481,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/download/livesofhuntedcon00setouoft/page/n189_w2800.jpg"
  },
+ "bear-sitting-wave": {
+  "picture": "~/.cache/bentfables/sources/puppets/bear-sitting-wave.png",
+  "page": "https://archive.org/details/livesofhuntedcon00setouoft/page/n156",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "bear sitting with a paw up, from \u201cLives of the hunted, containing a true account of the doings\u201d (1901)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/livesofhuntedcon00setouoft/page/n156_w2800.jpg"
+ },
  "bearded-goat": {
   "picture": "~/.cache/bentfables/sources/puppets/bearded-goat.png",
   "page": "https://commons.wikimedia.org/wiki/File:Bearded_goat_(PSF).png",
@@ -290,6 +522,14 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Beech_tree_%28PSF%29.png/1920px-Beech_tree_%28PSF%29.png",
   "gap": 1
  },
+ "beer-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/beer-man.png",
+  "page": "https://openclipart.org/detail/1308/the-beer-snob",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "the beer snob",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1308"
+ },
  "beetle": {
   "picture": "~/.cache/bentfables/sources/puppets/beetle.png",
   "page": "https://commons.wikimedia.org/wiki/File:Beetle_(PSF).png",
@@ -306,6 +546,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Belfry_%28PSF%29.png/1280px-Belfry_%28PSF%29.png"
  },
+ "bell-arch": {
+  "picture": "~/.cache/bentfables/sources/puppets/bell-arch.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-bell-columns-frame/26128.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector graphics of bell columns frame",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/26128"
+ },
  "belle": {
   "picture": "~/.cache/bentfables/sources/puppets/curtsy2.png",
   "page": "https://commons.wikimedia.org/wiki/File:Curtsy_2_(PSF).png",
@@ -313,6 +561,14 @@
   "what": "Curtsy 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Curtsy_2_%28PSF%29.png/1920px-Curtsy_2_%28PSF%29.png"
+ },
+ "bevel-gears": {
+  "picture": "~/.cache/bentfables/sources/puppets/bevel-gears.png",
+  "page": "https://openclipart.org/detail/26071/gears",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "gears",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/26071"
  },
  "bi-plane": {
   "picture": "~/.cache/bentfables/sources/puppets/bi-plane.png",
@@ -322,6 +578,30 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Bi-plane_%28PSF%29.png/1920px-Bi-plane_%28PSF%29.png"
  },
+ "bill-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/bill-man.png",
+  "page": "https://openclipart.org/detail/1031/worried-about-a-bill",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "worried about a bill",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1031"
+ },
+ "binocular-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/binocular-man.png",
+  "page": "https://openclipart.org/detail/26611/man-using-binoculars",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "man using binoculars",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/26611"
+ },
+ "biplane-side": {
+  "picture": "~/.cache/bentfables/sources/puppets/biplane-side.png",
+  "page": "https://openclipart.org/detail/293969/vickers-vimy-biplane",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "vickers vimy biplane",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/293969"
+ },
  "birch-tree": {
   "picture": "~/.cache/bentfables/sources/puppets/birch-tree.png",
   "page": "https://commons.wikimedia.org/wiki/File:Birch_Tree_(PSF).png",
@@ -330,6 +610,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Birch_Tree_%28PSF%29.png/960px-Birch_Tree_%28PSF%29.png",
   "gap": 1
+ },
+ "bird-claw": {
+  "picture": "~/.cache/bentfables/sources/puppets/bird-claw.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Crows-foot/69512.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Crow's foot",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/69512"
  },
  "bird-nest": {
   "picture": "~/.cache/bentfables/sources/puppets/bird-nest.png",
@@ -347,6 +635,22 @@
   "what": "bird spider, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
   "licence": "Public domain",
   "url": "https://archive.org/download/centurydictionar01whituoft/page/n586_w2800.jpg"
+ },
+ "birdcage-round": {
+  "picture": "~/.cache/bentfables/sources/puppets/birdcage-round.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vintage-Victorian-birdcage/47975.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vintage Victorian birdcage",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/47975"
+ },
+ "birdcage-tall": {
+  "picture": "~/.cache/bentfables/sources/puppets/birdcage-tall.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Birdcage-silhouette/79736.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Birdcage silhouette",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/79736"
  },
  "bison": {
   "picture": "~/.cache/bentfables/sources/puppets/bison.png",
@@ -389,6 +693,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Black_snake_1_%28PSF%29.png/1920px-Black_snake_1_%28PSF%29.png"
  },
+ "black-snake-coiled": {
+  "picture": "~/.cache/bentfables/sources/puppets/black-snake-coiled.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n599",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "black snake, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n599_w2800.jpg"
+ },
  "black-vulture": {
   "picture": "~/.cache/bentfables/sources/puppets/urubu.png",
   "page": "https://commons.wikimedia.org/wiki/File:Urubu_(PSF).png",
@@ -422,6 +734,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Quail_2_%28PSF%29.png/1280px-Quail_2_%28PSF%29.png"
  },
+ "bonnet-skater": {
+  "picture": "~/.cache/bentfables/sources/puppets/bonnet-skater.png",
+  "page": "https://openclipart.org/detail/20710/skating",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "skating",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/20710"
+ },
+ "bowlegged-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/bowlegged-man.png",
+  "page": "https://openclipart.org/detail/293516/man-with-bowed-legs",
+  "author": "Firkin (Openclipart)",
+  "what": "man with bowed legs",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/293516"
+ },
  "box-turtle": {
   "picture": "~/.cache/bentfables/sources/puppets/box-turtle.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Terrapene_carolinaHolbrookV1P02_flipped.jpg",
@@ -439,6 +767,30 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Uppercut_%28PSF%29.png/1920px-Uppercut_%28PSF%29.png"
  },
+ "boy-on-wolf": {
+  "picture": "~/.cache/bentfables/sources/puppets/boy-on-wolf.png",
+  "page": "https://openclipart.org/detail/6109/boy-and-wolf",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "boy and wolf",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/6109"
+ },
+ "bread-loaf": {
+  "picture": "~/.cache/bentfables/sources/puppets/bread-loaf.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-bread/4591.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector clip art of bread",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/4591"
+ },
+ "brick-chimney": {
+  "picture": "~/.cache/bentfables/sources/puppets/brick-chimney.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Chimney-with-snow-vector-graphics/31469.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Chimney with snow vector graphics",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/31469"
+ },
  "buck": {
   "picture": "~/.cache/bentfables/sources/puppets/deer1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Deer_1_(PSF).png",
@@ -446,6 +798,22 @@
   "what": "Deer 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Deer_1_%28PSF%29.png/1920px-Deer_1_%28PSF%29.png"
+ },
+ "bulb-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/bulb-man.png",
+  "page": "https://openclipart.org/detail/165049/lightbulb-scientist",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "lightbulb scientist",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/165049"
+ },
+ "bullfrog": {
+  "picture": "~/.cache/bentfables/sources/puppets/bullfrog.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n741",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "bullfrog, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n741_w2800.jpg"
  },
  "bullhead": {
   "picture": "~/.cache/bentfables/sources/puppets/pout.png",
@@ -464,6 +832,30 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Bee_%28PSF%29.png/960px-Bee_%28PSF%29.png",
   "gap": 9
  },
+ "burying-beetle": {
+  "picture": "~/.cache/bentfables/sources/puppets/burying-beetle.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n756",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "burying beetle, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n756_w2800.jpg"
+ },
+ "businessman": {
+  "picture": "~/.cache/bentfables/sources/puppets/businessman.png",
+  "page": "https://openclipart.org/detail/7297/businessman",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "businessman",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/7297"
+ },
+ "butcher": {
+  "picture": "~/.cache/bentfables/sources/puppets/butcher.png",
+  "page": "https://openclipart.org/detail/185184/butcher",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "butcher",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/185184"
+ },
  "butterfly": {
   "picture": "~/.cache/bentfables/sources/puppets/butterfly.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Butterfly_(PSF).jpg",
@@ -471,6 +863,14 @@
   "what": "Butterfly (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Butterfly_%28PSF%29.jpg/960px-Butterfly_%28PSF%29.jpg"
+ },
+ "butterfly-dark": {
+  "picture": "~/.cache/bentfables/sources/puppets/butterfly-dark.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n762",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "butterfly, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n762_w2800.jpg"
  },
  "cabbage-butterfly": {
   "picture": "~/.cache/bentfables/sources/puppets/cabbage-butterfly.png",
@@ -480,6 +880,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/download/centurydictionar01whituoft/page/n771_w2800.jpg"
  },
+ "cake-and-pie": {
+  "picture": "~/.cache/bentfables/sources/puppets/cake-and-pie.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Pies-and-cake-vector/1410.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Pies and cake vector",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/1410"
+ },
  "camel": {
   "picture": "~/.cache/bentfables/sources/puppets/camel.png",
   "page": "https://commons.wikimedia.org/wiki/File:Bactrian_Camel_(PSF).png",
@@ -487,6 +895,62 @@
   "what": "Bactrian Camel (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Bactrian_Camel_%28PSF%29.png/1920px-Bactrian_Camel_%28PSF%29.png"
+ },
+ "campfire-wood": {
+  "picture": "~/.cache/bentfables/sources/puppets/campfire-wood.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Wood-for-outdoor-fire-vector-image/12333.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Wood for outdoor fire vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/12333"
+ },
+ "cannon": {
+  "picture": "~/.cache/bentfables/sources/puppets/cannon.png",
+  "page": "https://openclipart.org/detail/7478/cannon",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "cannon",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/7478"
+ },
+ "cannon-ink": {
+  "picture": "~/.cache/bentfables/sources/puppets/cannon-ink.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Medieval-cannon/46988.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Medieval cannon",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/46988"
+ },
+ "cannon-ornate": {
+  "picture": "~/.cache/bentfables/sources/puppets/cannon-ornate.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Cannon-drawing/46984.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Cannon drawing",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/46984"
+ },
+ "capybara": {
+  "picture": "~/.cache/bentfables/sources/puppets/capybara.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n829",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "capybara, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n829_w2800.jpg"
+ },
+ "car-1915": {
+  "picture": "~/.cache/bentfables/sources/puppets/car-1915.png",
+  "page": "https://openclipart.org/detail/15429/an-automobile-of-1915",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "an automobile of 1915",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/15429"
+ },
+ "card-magician": {
+  "picture": "~/.cache/bentfables/sources/puppets/card-magician.png",
+  "page": "https://openclipart.org/detail/1259/card-trick",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "card trick",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1259"
  },
  "carpenter-moth": {
   "picture": "~/.cache/bentfables/sources/puppets/carpenter-moth.png",
@@ -503,6 +967,22 @@
   "what": "Victoria (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Victoria_%28PSF%29.png/1920px-Victoria_%28PSF%29.png"
+ },
+ "carved-chair": {
+  "picture": "~/.cache/bentfables/sources/puppets/carved-chair.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Old-chair/48028.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Old chair",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/48028"
+ },
+ "cat-crouching": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-crouching.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n80",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "white cat eating, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n80_w2800.jpg"
  },
  "cat-face-black": {
   "picture": "~/.cache/bentfables/sources/puppets/cat-face-black.png",
@@ -528,6 +1008,62 @@
   "licence": "Public domain",
   "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n6_w2800.jpg"
  },
+ "cat-fluffy": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-fluffy.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n234",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "long-haired cat from behind, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n234_w2800.jpg"
+ },
+ "cat-lying": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-lying.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n79",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "cat lying down, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n79_w2800.jpg"
+ },
+ "cat-prowling": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-prowling.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n171",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "wild cat prowling, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n171_w2800.jpg"
+ },
+ "cat-spotted-sitting": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-spotted-sitting.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n65",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "spotted cat sitting, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n65_w2800.jpg"
+ },
+ "cat-tabby-sitting": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-tabby-sitting.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n61",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "tabby cat sitting, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n61_w2800.jpg"
+ },
+ "cat-tabby-standing": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-tabby-standing.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n59",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "tabby cat, tail up, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n59_w2800.jpg"
+ },
+ "cat-tuxedo": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-tuxedo.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n145",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "black and white cat, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n145_w2800.jpg"
+ },
  "caterpillar": {
   "picture": "~/.cache/bentfables/sources/puppets/silkworm.png",
   "page": "https://commons.wikimedia.org/wiki/File:Silkworm_(PSF).png",
@@ -535,6 +1071,38 @@
   "what": "Silkworm (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Silkworm_%28PSF%29.png/1920px-Silkworm_%28PSF%29.png"
+ },
+ "cauldron": {
+  "picture": "~/.cache/bentfables/sources/puppets/cauldron.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Cauldron-image/67577.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Cauldron image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/67577"
+ },
+ "chandelier": {
+  "picture": "~/.cache/bentfables/sources/puppets/chandelier.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Indian-lamp/53465.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Indian lamp",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/53465"
+ },
+ "chef-tray": {
+  "picture": "~/.cache/bentfables/sources/puppets/chef-tray.png",
+  "page": "https://openclipart.org/detail/165055/chef-with-tray",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "chef with tray",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/165055"
+ },
+ "church-bell": {
+  "picture": "~/.cache/bentfables/sources/puppets/church-bell.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Old-bell-vector-image/2786.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Old bell vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/2786"
  },
  "cicada": {
   "picture": "~/.cache/bentfables/sources/puppets/cicada.png",
@@ -544,6 +1112,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Seventeen-year_old_cicada_%28PSF%29.png/1280px-Seventeen-year_old_cicada_%28PSF%29.png"
  },
+ "cigar-walker": {
+  "picture": "~/.cache/bentfables/sources/puppets/cigar-walker.png",
+  "page": "https://openclipart.org/detail/26608/funny-little-cigar-smoker",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "funny little cigar smoker",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/26608"
+ },
  "clapper-rail": {
   "picture": "~/.cache/bentfables/sources/puppets/rail-bird.png",
   "page": "https://commons.wikimedia.org/wiki/File:Rail_-_Bird_1_(PSF).png",
@@ -551,6 +1127,38 @@
   "what": "Rail - Bird 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Rail_-_Bird_1_%28PSF%29.png/1920px-Rail_-_Bird_1_%28PSF%29.png"
+ },
+ "clock-face": {
+  "picture": "~/.cache/bentfables/sources/puppets/clock-face.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Small-vintage-alarm-clock-vector-graphics/16671.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Small vintage alarm clock vector graphics (the hands and the words are taken off)",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16671"
+ },
+ "clock-hand-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/clock-hand-long.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Small-vintage-alarm-clock-vector-graphics/16671.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Small vintage alarm clock vector graphics",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16671"
+ },
+ "clock-hand-short": {
+  "picture": "~/.cache/bentfables/sources/puppets/clock-hand-short.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Small-vintage-alarm-clock-vector-graphics/16671.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Small vintage alarm clock vector graphics",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16671"
+ },
+ "clock-tower": {
+  "picture": "~/.cache/bentfables/sources/puppets/clock-tower.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/French-church/53499.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "French church",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/53499"
  },
  "cloud": {
   "picture": "~/.cache/bentfables/sources/puppets/cloud.png",
@@ -569,6 +1177,14 @@
   "url": "https://www.metmuseum.org/art/collection/search/361510",
   "alpha": true
  },
+ "clown": {
+  "picture": "~/.cache/bentfables/sources/puppets/clown.png",
+  "page": "https://openclipart.org/detail/2347/clown",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "clown",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/2347"
+ },
  "cod": {
   "picture": "~/.cache/bentfables/sources/puppets/cod.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cod_(PSF).jpg",
@@ -577,6 +1193,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Cod_%28PSF%29.jpg/960px-Cod_%28PSF%29.jpg"
  },
+ "coffee-pot": {
+  "picture": "~/.cache/bentfables/sources/puppets/coffee-pot.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Jug-with-chain/70972.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Jug with chain",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/70972"
+ },
  "coiled-snake": {
   "picture": "~/.cache/bentfables/sources/puppets/black-snake2.png",
   "page": "https://commons.wikimedia.org/wiki/File:Black_snake_2_(PSF).png",
@@ -584,6 +1208,54 @@
   "what": "Black snake 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Black_snake_2_%28PSF%29.png/1920px-Black_snake_2_%28PSF%29.png"
+ },
+ "conductor-bend": {
+  "picture": "~/.cache/bentfables/sources/puppets/conductor-bend.png",
+  "page": "https://openclipart.org/detail/4386/maestro-2",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "maestro 2",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/4386"
+ },
+ "conductor-high": {
+  "picture": "~/.cache/bentfables/sources/puppets/conductor-high.png",
+  "page": "https://openclipart.org/detail/4385/maestro",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "maestro",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/4385"
+ },
+ "conductor-point": {
+  "picture": "~/.cache/bentfables/sources/puppets/conductor-point.png",
+  "page": "https://openclipart.org/detail/4387/maestro-3",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "maestro 3",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/4387"
+ },
+ "conductor-reach": {
+  "picture": "~/.cache/bentfables/sources/puppets/conductor-reach.png",
+  "page": "https://openclipart.org/detail/4384/maestro-1",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "maestro 1",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/4384"
+ },
+ "cook-stove": {
+  "picture": "~/.cache/bentfables/sources/puppets/cook-stove.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Kitchen-stove-image/56238.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Kitchen stove image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/56238"
+ },
+ "cookie-jar": {
+  "picture": "~/.cache/bentfables/sources/puppets/cookie-jar.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Bread-bin-vector-clip-art/18221.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Bread bin vector clip art",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/18221"
  },
  "coral-snake": {
   "picture": "~/.cache/bentfables/sources/puppets/coral-snake.jpg",
@@ -601,6 +1273,30 @@
   "what": "Welsh Corgi (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Welsh_Corgi_%28PSF%29.png/1920px-Welsh_Corgi_%28PSF%29.png"
+ },
+ "corn-broom": {
+  "picture": "~/.cache/bentfables/sources/puppets/corn-broom.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Broom-image/52767.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Broom image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/52767"
+ },
+ "corn-ear": {
+  "picture": "~/.cache/bentfables/sources/puppets/corn-ear.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Ear-of-corn-vector-illustration/18181.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Ear of corn vector illustration",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/18181"
+ },
+ "cottage": {
+  "picture": "~/.cache/bentfables/sources/puppets/cottage.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Victorian-House-vector-image/7734.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Victorian House vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/7734"
  },
  "cotton-plant": {
   "picture": "~/.cache/bentfables/sources/puppets/cotton-plant.png",
@@ -659,6 +1355,38 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Crab_%28PSF%29.png/1920px-Crab_%28PSF%29.png"
  },
+ "crab-long-legs": {
+  "picture": "~/.cache/bentfables/sources/puppets/crab-long-legs.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n518",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "crab from above, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n518_w2800.jpg"
+ },
+ "crab-masked": {
+  "picture": "~/.cache/bentfables/sources/puppets/crab-masked.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n526",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "crab, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n526_w2800.jpg"
+ },
+ "crab-swimming": {
+  "picture": "~/.cache/bentfables/sources/puppets/crab-swimming.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n524",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "swimming crab, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n524_w2800.jpg"
+ },
+ "cracked-bell": {
+  "picture": "~/.cache/bentfables/sources/puppets/cracked-bell.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Simple-liberty-bell/53075.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Simple liberty bell",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/53075"
+ },
  "crane": {
   "picture": "~/.cache/bentfables/sources/puppets/crane.png",
   "page": "https://commons.wikimedia.org/wiki/File:Crane_1_(PSF).png",
@@ -666,6 +1394,14 @@
   "what": "Crane 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Crane_1_%28PSF%29.png/1920px-Crane_1_%28PSF%29.png"
+ },
+ "crane-flying": {
+  "picture": "~/.cache/bentfables/sources/puppets/crane-flying.png",
+  "page": "https://openclipart.org/detail/22213/giant-crane",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "giant crane",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/22213"
  },
  "crane-truck": {
   "picture": "~/.cache/bentfables/sources/puppets/crane2.png",
@@ -707,6 +1443,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Crocodile_%28PSF%29.png/1920px-Crocodile_%28PSF%29.png"
  },
+ "crooked-house": {
+  "picture": "~/.cache/bentfables/sources/puppets/crooked-house.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Witchs-house/62864.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Witch's house",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/62864"
+ },
  "croquet-girl": {
   "picture": "~/.cache/bentfables/sources/puppets/croquet.png",
   "page": "https://commons.wikimedia.org/wiki/File:Croquet_(PSF).png",
@@ -739,6 +1483,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Crow_1_%28PSF%29.png/1920px-Crow_1_%28PSF%29.png"
  },
+ "crow-calling": {
+  "picture": "~/.cache/bentfables/sources/puppets/crow-calling.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n79",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "crow on a branch, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n79_w2800.jpg"
+ },
  "crow-face": {
   "picture": "~/.cache/bentfables/sources/puppets/crow-face.png",
   "page": "https://archive.org/details/wildanimalsihave00seto/page/n64",
@@ -762,6 +1514,22 @@
   "what": "Crow 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Crow_2_%28PSF%29.png/1280px-Crow_2_%28PSF%29.png"
+ },
+ "crowned-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/crowned-man.png",
+  "page": "https://openclipart.org/detail/22493/big-man-in-a-suit",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "big man in a suit",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/22493"
+ },
+ "crowned-skull": {
+  "picture": "~/.cache/bentfables/sources/puppets/crowned-skull.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-of-king-of-the-dead/16698.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector illustration of king of the dead",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16698"
  },
  "cuckoo": {
   "picture": "~/.cache/bentfables/sources/puppets/cuckoo.png",
@@ -803,6 +1571,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Cuttlefish_1_%28PSF%29.png/960px-Cuttlefish_1_%28PSF%29.png"
  },
+ "cuttlefish-above": {
+  "picture": "~/.cache/bentfables/sources/puppets/cuttlefish-above.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n491",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "cuttlefish from above, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n491_w2800.jpg"
+ },
  "dace": {
   "picture": "~/.cache/bentfables/sources/puppets/dace.png",
   "page": "https://commons.wikimedia.org/wiki/File:Dace_(PSF).png",
@@ -835,6 +1611,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Dalmatian_%28PSF%29.png/1920px-Dalmatian_%28PSF%29.png"
  },
+ "dancing-skeleton": {
+  "picture": "~/.cache/bentfables/sources/puppets/dancing-skeleton.png",
+  "page": "https://openclipart.org/detail/1258/skeleton",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "skeleton",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1258"
+ },
+ "dapper-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/dapper-man.png",
+  "page": "https://openclipart.org/detail/22489/dapper-dan",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "dapper dan",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/22489"
+ },
  "darter": {
   "picture": "~/.cache/bentfables/sources/puppets/darter.png",
   "page": "https://commons.wikimedia.org/wiki/File:Darter_(PSF).png",
@@ -866,6 +1658,14 @@
   "what": "Demijohn (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Demijohn_%28PSF%29.png/960px-Demijohn_%28PSF%29.png"
+ },
+ "devil-hat": {
+  "picture": "~/.cache/bentfables/sources/puppets/devil-hat.png",
+  "page": "https://openclipart.org/detail/4798/devil-in-top-hat",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "devil in top hat",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/4798"
  },
  "dirigible": {
   "picture": "~/.cache/bentfables/sources/puppets/dirigible.png",
@@ -972,6 +1772,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Donkey_%28PSF%29.png/1920px-Donkey_%28PSF%29.png"
  },
+ "door-knocker": {
+  "picture": "~/.cache/bentfables/sources/puppets/door-knocker.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Door-knocker/39274.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Door knocker",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/39274"
+ },
  "dory-boat": {
   "picture": "~/.cache/bentfables/sources/puppets/dory-boat.png",
   "page": "https://commons.wikimedia.org/wiki/File:Dory_-_boat_(PSF).png",
@@ -1012,6 +1820,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Dragon_%28PSF%29.png/1920px-Dragon_%28PSF%29.png"
  },
+ "dragon-kettle": {
+  "picture": "~/.cache/bentfables/sources/puppets/dragon-kettle.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Teapot-with-decoration/52589.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Teapot with decoration",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/52589"
+ },
  "dragonfly": {
   "picture": "~/.cache/bentfables/sources/puppets/dragonfly.png",
   "page": "https://commons.wikimedia.org/wiki/File:Dragonfly_(PSF).png",
@@ -1036,6 +1852,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Dromedary_%28PSF%29.png/1920px-Dromedary_%28PSF%29.png"
  },
+ "drum": {
+  "picture": "~/.cache/bentfables/sources/puppets/drum.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-drum/6009.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector image of drum",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/6009"
+ },
  "drum-major": {
   "picture": "~/.cache/bentfables/sources/puppets/drum-major.png",
   "page": "https://commons.wikimedia.org/wiki/File:Drum_major_(PSF).png",
@@ -1043,6 +1867,14 @@
   "what": "Drum major (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Drum_major_%28PSF%29.png/1920px-Drum_major_%28PSF%29.png"
+ },
+ "drummer-boy": {
+  "picture": "~/.cache/bentfables/sources/puppets/drummer-boy.png",
+  "page": "https://openclipart.org/detail/6252/drummer-boy",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "drummer boy",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/6252"
  },
  "duck": {
   "picture": "~/.cache/bentfables/sources/puppets/duck.png",
@@ -1060,6 +1892,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Dulcimer_player_%28line_art%29_%28PSF-D280000_%28cropped%29%29.png/1280px-Dulcimer_player_%28line_art%29_%28PSF-D280000_%28cropped%29%29.png"
  },
+ "dunce-boy": {
+  "picture": "~/.cache/bentfables/sources/puppets/dunce-boy.png",
+  "page": "https://openclipart.org/detail/292171/boy-with-dunce-cap",
+  "author": "Firkin (Openclipart)",
+  "what": "boy with dunce cap",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/292171"
+ },
  "dunlin": {
   "picture": "~/.cache/bentfables/sources/puppets/dunlin.png",
   "page": "https://commons.wikimedia.org/wiki/File:Dunlin_-_Bird_(PSF).png",
@@ -1067,6 +1907,14 @@
   "what": "Dunlin - Bird (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Dunlin_-_Bird_%28PSF%29.png/1920px-Dunlin_-_Bird_%28PSF%29.png"
+ },
+ "dutch-woman": {
+  "picture": "~/.cache/bentfables/sources/puppets/dutch-woman.png",
+  "page": "https://openclipart.org/detail/8078/old-dutch-woman",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old dutch woman",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/8078"
  },
  "eagle": {
   "picture": "~/.cache/bentfables/sources/puppets/eagle.png",
@@ -1092,6 +1940,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Eel_%28PSF%29.png/1920px-Eel_%28PSF%29.png"
  },
+ "eggs-in-bowl": {
+  "picture": "~/.cache/bentfables/sources/puppets/eggs-in-bowl.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-eggs/5568.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector clip art of eggs",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/5568"
+ },
  "egret": {
   "picture": "~/.cache/bentfables/sources/puppets/egret.png",
   "page": "https://commons.wikimedia.org/wiki/File:Egret_(PSF).png",
@@ -1099,6 +1955,14 @@
   "what": "Egret (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Egret_%28PSF%29.png/1920px-Egret_%28PSF%29.png"
+ },
+ "electric-fan": {
+  "picture": "~/.cache/bentfables/sources/puppets/electric-fan.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Electric-Fan-3D-Drawing/87190.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Electric Fan 3D Drawing",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/87190"
  },
  "elephant": {
   "picture": "~/.cache/bentfables/sources/puppets/elephant.png",
@@ -1150,6 +2014,14 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Evergreen_%28PSF%29.png/1280px-Evergreen_%28PSF%29.png",
   "gap": 1
  },
+ "fairy-castle": {
+  "picture": "~/.cache/bentfables/sources/puppets/fairy-castle.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Neuschwanstein-castle-in-black-and-white-vector-clip-art/26996.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Neuschwanstein castle in black and white vector clip art",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/26996"
+ },
  "falcon": {
   "picture": "~/.cache/bentfables/sources/puppets/falcon.png",
   "page": "https://commons.wikimedia.org/wiki/File:Falcon_(PSF).png",
@@ -1174,6 +2046,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Hoe_%28PSF%29.png/1920px-Hoe_%28PSF%29.png"
  },
+ "fat-gentleman": {
+  "picture": "~/.cache/bentfables/sources/puppets/fat-gentleman.png",
+  "page": "https://openclipart.org/detail/294201/fat-man-2",
+  "author": "Firkin (Openclipart)",
+  "what": "fat man 2",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/294201"
+ },
+ "father-time": {
+  "picture": "~/.cache/bentfables/sources/puppets/father-time.png",
+  "page": "https://openclipart.org/detail/10269/father-time",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "father time",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/10269"
+ },
  "faun": {
   "picture": "~/.cache/bentfables/sources/puppets/faun.png",
   "page": "https://commons.wikimedia.org/wiki/File:Faun_(PSF).png",
@@ -1189,6 +2077,14 @@
   "what": "Fawn (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Fawn_%28PSF%29.png/1920px-Fawn_%28PSF%29.png"
+ },
+ "feather": {
+  "picture": "~/.cache/bentfables/sources/puppets/feather.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Drawing-of-grey-feather/31638.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Drawing of grey feather",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/31638"
  },
  "fence": {
   "picture": "~/.cache/bentfables/sources/puppets/fence.png",
@@ -1276,6 +2172,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Fiddler_Crab_%28PSF%29.png/1280px-Fiddler_Crab_%28PSF%29.png"
  },
+ "field-gun": {
+  "picture": "~/.cache/bentfables/sources/puppets/field-gun.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Cannon-at-Stockholm/46986.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Cannon at Stockholm",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/46986"
+ },
  "finch": {
   "picture": "~/.cache/bentfables/sources/puppets/finch.png",
   "page": "https://commons.wikimedia.org/wiki/File:Finch_(PSF).png",
@@ -1350,6 +2254,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Flamingo_%28PSF%29.png/1920px-Flamingo_%28PSF%29.png"
  },
+ "flat-iron-electric": {
+  "picture": "~/.cache/bentfables/sources/puppets/flat-iron-electric.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Iron-vector-illustration/4811.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Iron vector illustration",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/4811"
+ },
  "flatcar": {
   "picture": "~/.cache/bentfables/sources/puppets/piggyback.png",
   "page": "https://commons.wikimedia.org/wiki/File:Piggyback_(PSF).png",
@@ -1381,6 +2293,14 @@
   "what": "Flickers (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Flickers_%28PSF%29.png/1920px-Flickers_%28PSF%29.png"
+ },
+ "floating-lady": {
+  "picture": "~/.cache/bentfables/sources/puppets/floating-lady.png",
+  "page": "https://openclipart.org/detail/4375/magician-and-floating-lady",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "magician and floating lady",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/4375"
  },
  "flood-gate": {
   "picture": "~/.cache/bentfables/sources/puppets/flood-gate.png",
@@ -1439,6 +2359,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flying_Squirrel_%28PSF%29.png/1280px-Flying_Squirrel_%28PSF%29.png"
  },
+ "flywheel-engine": {
+  "picture": "~/.cache/bentfables/sources/puppets/flywheel-engine.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Engine/61869.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Engine",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/61869"
+ },
+ "football-runner": {
+  "picture": "~/.cache/bentfables/sources/puppets/football-runner.png",
+  "page": "https://openclipart.org/detail/3552/old-time-football-player",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old time football player",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/3552"
+ },
  "forest-front": {
   "picture": "~/.cache/bentfables/sources/puppets/forest-front.png",
   "page": "https://archive.org/details/specimenbookofel00paci",
@@ -1464,6 +2400,30 @@
   "what": "Fox (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Fox_%28PSF%29.png/1920px-Fox_%28PSF%29.png"
+ },
+ "fox-face-front": {
+  "picture": "~/.cache/bentfables/sources/puppets/fox-face-front.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n228",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "face of a fox, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n228_w2800.jpg"
+ },
+ "fox-jumping": {
+  "picture": "~/.cache/bentfables/sources/puppets/fox-jumping.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n205",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "fox standing up on its hind legs, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n205_w2800.jpg"
+ },
+ "fox-sitting": {
+  "picture": "~/.cache/bentfables/sources/puppets/fox-sitting.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n214",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "fox sitting, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n214_w2800.jpg"
  },
  "fox-snarling": {
   "picture": "~/.cache/bentfables/sources/puppets/fox2.png",
@@ -1512,6 +2472,30 @@
   "what": "Frog (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Frog_%28PSF%29.png/1280px-Frog_%28PSF%29.png"
+ },
+ "frog-mandolin": {
+  "picture": "~/.cache/bentfables/sources/puppets/frog-mandolin.png",
+  "page": "https://openclipart.org/detail/293744/frog-with-mandolin",
+  "author": "Firkin (Openclipart)",
+  "what": "frog with mandolin",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/293744"
+ },
+ "frog-seen-from-above": {
+  "picture": "~/.cache/bentfables/sources/puppets/frog-seen-from-above.png",
+  "page": "https://archive.org/details/twolittlesavages00setouoft/page/n46",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "frog from above, from \u201cTwo little savages\u201d ([191)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/twolittlesavages00setouoft/page/n46_w2800.jpg"
+ },
+ "front-door": {
+  "picture": "~/.cache/bentfables/sources/puppets/front-door.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-hotel-door-in-grayscale/31342.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector clip art of hotel door in grayscale",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/31342"
  },
  "front-porch": {
   "picture": "~/.cache/bentfables/sources/puppets/stoop.png",
@@ -1577,6 +2561,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Garfish_%28Atlantic_Needlefish%29_%28PSF%29.png/1920px-Garfish_%28Atlantic_Needlefish%29_%28PSF%29.png"
  },
+ "gate-leaf": {
+  "picture": "~/.cache/bentfables/sources/puppets/gate-leaf.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Iron-gate/56168.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Iron gate (one leaf)",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/56168"
+ },
+ "genie-lamp": {
+  "picture": "~/.cache/bentfables/sources/puppets/genie-lamp.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Genie-lamp/44091.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Genie lamp",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/44091"
+ },
  "gentleman": {
   "picture": "~/.cache/bentfables/sources/puppets/prince-albert-coat.png",
   "page": "https://commons.wikimedia.org/wiki/File:Prince_Albert_Coat_(PSF).png",
@@ -1610,6 +2610,14 @@
   "url": "https://www.gutenberg.org/ebooks/43320",
   "alpha": true
  },
+ "giant-hand": {
+  "picture": "~/.cache/bentfables/sources/puppets/giant-hand.png",
+  "page": "https://openclipart.org/detail/168136/man-stopped-by-giant-hand",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "man stopped by giant hand",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/168136"
+ },
  "giraffe": {
   "picture": "~/.cache/bentfables/sources/puppets/giraffe.png",
   "page": "https://commons.wikimedia.org/wiki/File:Giraffe_(PSF).png",
@@ -1618,6 +2626,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Giraffe_%28PSF%29.png/1920px-Giraffe_%28PSF%29.png"
  },
+ "globe-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/globe-man.png",
+  "page": "https://openclipart.org/detail/791/globe-man",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "globe man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/791"
+ },
  "gnat": {
   "picture": "~/.cache/bentfables/sources/puppets/resin-gnat.png",
   "page": "https://commons.wikimedia.org/wiki/File:Resin_Gnat_(PSF).png",
@@ -1625,6 +2641,14 @@
   "what": "Resin Gnat (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Resin_Gnat_%28PSF%29.png/1280px-Resin_Gnat_%28PSF%29.png"
+ },
+ "gnome-horn": {
+  "picture": "~/.cache/bentfables/sources/puppets/gnome-horn.png",
+  "page": "https://openclipart.org/detail/122983/gnome-playing-horn",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "gnome playing horn",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/122983"
  },
  "goat": {
   "picture": "~/.cache/bentfables/sources/puppets/goat.png",
@@ -1723,6 +2747,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Gown_%28PSF%29.png/960px-Gown_%28PSF%29.png"
  },
+ "gramophone": {
+  "picture": "~/.cache/bentfables/sources/puppets/gramophone.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Old-phonograph/71879.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Old phonograph",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/71879"
+ },
  "grampus": {
   "picture": "~/.cache/bentfables/sources/puppets/grampus.png",
   "page": "https://commons.wikimedia.org/wiki/File:Grampus_(PSF).png",
@@ -1730,6 +2762,22 @@
   "what": "Grampus (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Grampus_%28PSF%29.png/1920px-Grampus_%28PSF%29.png"
+ },
+ "grand-gentleman": {
+  "picture": "~/.cache/bentfables/sources/puppets/grand-gentleman.png",
+  "page": "https://openclipart.org/detail/299934/smartly-dressed-man",
+  "author": "Firkin (Openclipart)",
+  "what": "smartly dressed man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/299934"
+ },
+ "grand-piano": {
+  "picture": "~/.cache/bentfables/sources/puppets/grand-piano.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Piano-vector-illustration/3241.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Piano vector illustration",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/3241"
  },
  "grape-branch": {
   "picture": "~/.cache/bentfables/sources/puppets/grape-branch.png",
@@ -1756,6 +2804,14 @@
   "what": "Grasshopper (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Grasshopper_%28PSF%29.png/1920px-Grasshopper_%28PSF%29.png"
+ },
+ "gravestone-jack": {
+  "picture": "~/.cache/bentfables/sources/puppets/gravestone-jack.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Gravestone-with-pumpkin-vector-image/15241.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Gravestone with pumpkin vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/15241"
  },
  "gray-wolf": {
   "picture": "~/.cache/bentfables/sources/puppets/wolf2.png",
@@ -1797,6 +2853,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Grebe_%28PSF%29.png/1920px-Grebe_%28PSF%29.png"
  },
+ "greek-jug": {
+  "picture": "~/.cache/bentfables/sources/puppets/greek-jug.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Illustration-of-an-ancient-vase/34916.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Illustration of an ancient vase",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/34916"
+ },
  "greyhound": {
   "picture": "~/.cache/bentfables/sources/puppets/greyhound.png",
   "page": "https://commons.wikimedia.org/wiki/File:Greyhound_(PSF).png",
@@ -1820,6 +2884,14 @@
   "what": "Grindstone - Male (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Grindstone_-_Male_%28PSF%29.png/960px-Grindstone_-_Male_%28PSF%29.png"
+ },
+ "grinning-head": {
+  "picture": "~/.cache/bentfables/sources/puppets/grinning-head.png",
+  "page": "https://openclipart.org/detail/7509/fat-man",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "fat man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/7509"
  },
  "grizzly-bear": {
   "picture": "~/.cache/bentfables/sources/puppets/grizzly-bear.png",
@@ -1853,6 +2925,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Grouse_%28PSF%29.png/1920px-Grouse_%28PSF%29.png"
  },
+ "gruff-face": {
+  "picture": "~/.cache/bentfables/sources/puppets/gruff-face.png",
+  "page": "https://openclipart.org/detail/26672/gruff-man",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "gruff man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/26672"
+ },
  "guernsey-cow": {
   "picture": "~/.cache/bentfables/sources/puppets/guernsey.png",
   "page": "https://commons.wikimedia.org/wiki/File:Guernsey_cow_(PSF).png",
@@ -1884,6 +2964,14 @@
   "what": "Guitar (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Guitar_%28PSF%29.png/1280px-Guitar_%28PSF%29.png"
+ },
+ "ham": {
+  "picture": "~/.cache/bentfables/sources/puppets/ham.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Boiled-turkey-vector-image/9408.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Boiled turkey vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/9408"
  },
  "hammer": {
   "picture": "~/.cache/bentfables/sources/puppets/hammering.png",
@@ -1917,6 +3005,54 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Woman_reading_in_hammock_%28line_art%29_%28PSF_H-420005_%28cropped%29%29.png/1920px-Woman_reading_in_hammock_%28line_art%29_%28PSF_H-420005_%28cropped%29%29.png"
  },
+ "hand-card": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-card.png",
+  "page": "https://openclipart.org/detail/184849/hand-holding-blank-card",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "hand holding blank card",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/184849"
+ },
+ "hand-dagger": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-dagger.png",
+  "page": "https://openclipart.org/detail/1261/knife-trick",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "knife trick",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1261"
+ },
+ "hand-fan": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-fan.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Paper-fan/51309.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Paper fan",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/51309"
+ },
+ "hand-saw": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-saw.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-handsaw/11174.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector clip art of handsaw",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/11174"
+ },
+ "hand-sign": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-sign.png",
+  "page": "https://openclipart.org/detail/188480/hand-with-hatchet",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "hand with hatchet",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/188480"
+ },
+ "hand-sword": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-sword.png",
+  "page": "https://openclipart.org/detail/21771/position-of-hand-on-foil",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "position of hand on foil",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/21771"
+ },
  "handstand": {
   "picture": "~/.cache/bentfables/sources/puppets/handstand.png",
   "page": "https://commons.wikimedia.org/wiki/File:Handstand_(PSF).png",
@@ -1941,6 +3077,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Harlequin_%28PSF%29.png/1280px-Harlequin_%28PSF%29.png"
  },
+ "harlequin-dancers": {
+  "picture": "~/.cache/bentfables/sources/puppets/harlequin-dancers.png",
+  "page": "https://openclipart.org/detail/3428/harlequin-dancers",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "harlequin dancers",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/3428"
+ },
  "harmonica": {
   "picture": "~/.cache/bentfables/sources/puppets/harmonica-player.png",
   "page": "https://commons.wikimedia.org/wiki/File:Harmonica_(SF).png",
@@ -1957,6 +3101,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Harp_%28PSF%29.png/1920px-Harp_%28PSF%29.png"
  },
+ "hat-lady": {
+  "picture": "~/.cache/bentfables/sources/puppets/hat-lady.png",
+  "page": "https://openclipart.org/detail/293416/that-is-some-hat",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "that is some hat",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/293416"
+ },
  "hatchet": {
   "picture": "~/.cache/bentfables/sources/puppets/hatchet.png",
   "page": "https://commons.wikimedia.org/wiki/File:Hatchet_(PSF).png",
@@ -1972,6 +3124,14 @@
   "what": "Hawk (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Hawk_%28PSF%29.png/960px-Hawk_%28PSF%29.png"
+ },
+ "hawk-swooping": {
+  "picture": "~/.cache/bentfables/sources/puppets/hawk-swooping.png",
+  "page": "https://archive.org/details/livesofhuntedcon00setouoft/page/n216",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "hawk swooping down, from \u201cLives of the hunted, containing a true account of the doings\u201d (1901)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/livesofhuntedcon00setouoft/page/n216_w2800.jpg"
  },
  "hawthorn": {
   "picture": "~/.cache/bentfables/sources/puppets/hawthorn.png",
@@ -2246,6 +3406,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Hornet_%28PSF%29.png/1280px-Hornet_%28PSF%29.png"
  },
+ "horrified-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/horrified-man.png",
+  "page": "https://openclipart.org/detail/299155/horrified-man",
+  "author": "Firkin (Openclipart)",
+  "what": "horrified man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/299155"
+ },
  "horse": {
   "picture": "~/.cache/bentfables/sources/puppets/horse.png",
   "page": "https://commons.wikimedia.org/wiki/File:Horse_(PSF).png",
@@ -2254,6 +3422,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Horse_%28PSF%29.png/1920px-Horse_%28PSF%29.png"
  },
+ "horse-rider-galloping": {
+  "picture": "~/.cache/bentfables/sources/puppets/horse-rider-galloping.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n6",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "rider on a galloping horse, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n6_w2800.jpg",
+  "model": true
+ },
  "horsefly": {
   "picture": "~/.cache/bentfables/sources/puppets/horsefly.png",
   "page": "https://commons.wikimedia.org/wiki/File:Horsefly_(PSF).png",
@@ -2261,6 +3438,22 @@
   "what": "Horsefly (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Horsefly_%28PSF%29.png/960px-Horsefly_%28PSF%29.png"
+ },
+ "hot-air-balloon": {
+  "picture": "~/.cache/bentfables/sources/puppets/hot-air-balloon.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Hot-air-balloon-vector-drawing/16664.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Hot air balloon vector drawing",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16664"
+ },
+ "hourglass": {
+  "picture": "~/.cache/bentfables/sources/puppets/hourglass.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Hourglass/75807.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Hourglass",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/75807"
  },
  "house-fly": {
   "picture": "~/.cache/bentfables/sources/puppets/fly.png",
@@ -2319,6 +3512,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Hummingbird_2_%28PSF%29.png/960px-Hummingbird_2_%28PSF%29.png"
  },
+ "humpty-dumpty": {
+  "picture": "~/.cache/bentfables/sources/puppets/humpty-dumpty.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-drawing-of-humpty-dumpty-jumps-the-fence/18814.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector drawing of humpty dumpty jumps the fence",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/18814"
+ },
  "hurdler": {
   "picture": "~/.cache/bentfables/sources/puppets/hurdler.png",
   "page": "https://commons.wikimedia.org/wiki/File:Hurdle_(PSF).png",
@@ -2326,6 +3527,14 @@
   "what": "Hurdle (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Hurdle_%28PSF%29.png/1920px-Hurdle_%28PSF%29.png"
+ },
+ "hurry-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/hurry-man.png",
+  "page": "https://openclipart.org/detail/291551/man-in-a-hurry",
+  "author": "Firkin (Openclipart)",
+  "what": "man in a hurry",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/291551"
  },
  "husk": {
   "picture": "~/.cache/bentfables/sources/puppets/husk.png",
@@ -2351,6 +3560,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Ibis_%28PSF%29.png/1920px-Ibis_%28PSF%29.png"
  },
+ "ichneumon-wasp": {
+  "picture": "~/.cache/bentfables/sources/puppets/ichneumon-wasp.png",
+  "page": "https://archive.org/details/centurydictionar02whituoft/page/n747",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "wasp, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar02whituoft/page/n747_w2800.jpg"
+ },
  "indigo-bunting": {
   "picture": "~/.cache/bentfables/sources/puppets/indigo-bunting.png",
   "page": "https://commons.wikimedia.org/wiki/File:Indigo_Bunting_(PSF).png",
@@ -2358,6 +3575,22 @@
   "what": "Indigo Bunting (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Indigo_Bunting_%28PSF%29.png/1280px-Indigo_Bunting_%28PSF%29.png"
+ },
+ "inkwell-quill": {
+  "picture": "~/.cache/bentfables/sources/puppets/inkwell-quill.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Grahics-of-inkwell-with-quill-pen/31660.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Grahics of inkwell with quill pen",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/31660"
+ },
+ "irate-gent": {
+  "picture": "~/.cache/bentfables/sources/puppets/irate-gent.png",
+  "page": "https://openclipart.org/detail/9395/irate-guy",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "irate guy",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/9395"
  },
  "irish-setter": {
   "picture": "~/.cache/bentfables/sources/puppets/irish-setter.png",
@@ -2383,6 +3616,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Irish_Wolfhound_%28PSF%29.png/1920px-Irish_Wolfhound_%28PSF%29.png"
  },
+ "iron-bound-door": {
+  "picture": "~/.cache/bentfables/sources/puppets/iron-bound-door.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Ancient-door/39287.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Ancient door",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/39287"
+ },
+ "iron-fence-ornate": {
+  "picture": "~/.cache/bentfables/sources/puppets/iron-fence-ornate.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Iron-fence/56169.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Iron fence",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/56169"
+ },
  "ivy": {
   "picture": "~/.cache/bentfables/sources/puppets/ivy.png",
   "page": "https://commons.wikimedia.org/wiki/File:Ivy_(PSF).png",
@@ -2390,6 +3639,22 @@
   "what": "Ivy (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Ivy_%28PSF%29.png/1280px-Ivy_%28PSF%29.png"
+ },
+ "jack-lantern-goofy": {
+  "picture": "~/.cache/bentfables/sources/puppets/jack-lantern-goofy.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-jack-o-lantern-with-eyes/15239.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector clip art of jack o lantern with eyes",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/15239"
+ },
+ "jack-lantern-ink": {
+  "picture": "~/.cache/bentfables/sources/puppets/jack-lantern-ink.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Pumpkin-lantern-scanned-copy-vector-image/15115.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Pumpkin lantern scanned copy vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/15115"
  },
  "jaguar": {
   "picture": "~/.cache/bentfables/sources/puppets/jaguar.png",
@@ -2423,6 +3688,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Kerchief_%28PSF%29.png/1920px-Kerchief_%28PSF%29.png"
  },
+ "kettle": {
+  "picture": "~/.cache/bentfables/sources/puppets/kettle.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Kettle-icon/69796.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Kettle icon",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/69796"
+ },
+ "kicking-boy": {
+  "picture": "~/.cache/bentfables/sources/puppets/kicking-boy.png",
+  "page": "https://openclipart.org/detail/294011/boy-kicking-something",
+  "author": "Firkin (Openclipart)",
+  "what": "boy kicking something",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/294011"
+ },
  "killdeer": {
   "picture": "~/.cache/bentfables/sources/puppets/killdeer.png",
   "page": "https://commons.wikimedia.org/wiki/File:Killdeer_(PSF).png",
@@ -2430,6 +3711,22 @@
   "what": "Killdeer (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Killdeer_%28PSF%29.png/1920px-Killdeer_%28PSF%29.png"
+ },
+ "kitten-playing": {
+  "picture": "~/.cache/bentfables/sources/puppets/kitten-playing.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n154",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "kitten playing, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n154_w2800.jpg"
+ },
+ "kitten-standing": {
+  "picture": "~/.cache/bentfables/sources/puppets/kitten-standing.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n128",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "kitten with a ball, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n128_w2800.jpg"
  },
  "kiwi": {
   "picture": "~/.cache/bentfables/sources/puppets/kiwi.png",
@@ -2447,6 +3744,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Retriever_Labador_%28PSF%29.png/1920px-Retriever_Labador_%28PSF%29.png"
  },
+ "langoustine": {
+  "picture": "~/.cache/bentfables/sources/puppets/langoustine.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n534",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "Norway lobster, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n534_w2800.jpg"
+ },
+ "lantern": {
+  "picture": "~/.cache/bentfables/sources/puppets/lantern.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Lanterns-vector-image/12309.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Lanterns vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/12309"
+ },
  "lapwing": {
   "picture": "~/.cache/bentfables/sources/puppets/lapwing.png",
   "page": "https://commons.wikimedia.org/wiki/File:Lapwing_(PSF).png",
@@ -2454,6 +3767,30 @@
   "what": "Lapwing (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Lapwing_%28PSF%29.png/1280px-Lapwing_%28PSF%29.png"
+ },
+ "laughing-banker": {
+  "picture": "~/.cache/bentfables/sources/puppets/laughing-banker.png",
+  "page": "https://openclipart.org/detail/188582/big-happy-man",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "big happy man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/188582"
+ },
+ "laughing-head": {
+  "picture": "~/.cache/bentfables/sources/puppets/laughing-head.png",
+  "page": "https://openclipart.org/detail/167220/jolly-fellow",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "jolly fellow",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/167220"
+ },
+ "laughing-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/laughing-man.png",
+  "page": "https://openclipart.org/detail/190236/big-laughing-man",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "big laughing man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/190236"
  },
  "lava-burst": {
   "picture": "~/.cache/bentfables/sources/puppets/lava-burst.png",
@@ -2481,6 +3818,38 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lean-to_%28PSF%29.png/1280px-Lean-to_%28PSF%29.png"
  },
+ "leaning-tower": {
+  "picture": "~/.cache/bentfables/sources/puppets/leaning-tower.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Leaning-tower-of-Pisa-vector-image/11360.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Leaning tower of Pisa vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/11360"
+ },
+ "lectern": {
+  "picture": "~/.cache/bentfables/sources/puppets/lectern.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-book-on-stand/4870.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector image of book on stand",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/4870"
+ },
+ "lighthouse": {
+  "picture": "~/.cache/bentfables/sources/puppets/lighthouse.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Old-lighthouse/69935.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Old lighthouse",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/69935"
+ },
+ "limousine": {
+  "picture": "~/.cache/bentfables/sources/puppets/limousine.png",
+  "page": "https://openclipart.org/detail/188319/peerless-automobile",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "peerless automobile",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/188319"
+ },
  "llama": {
   "picture": "~/.cache/bentfables/sources/puppets/llama.png",
   "page": "https://commons.wikimedia.org/wiki/File:LLama_(PSF).png",
@@ -2504,6 +3873,30 @@
   "what": "Lobster (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Lobster_%28PSF%29.png/1920px-Lobster_%28PSF%29.png"
+ },
+ "locomotive": {
+  "picture": "~/.cache/bentfables/sources/puppets/locomotive.png",
+  "page": "https://openclipart.org/detail/292741/locomotive",
+  "author": "Firkin (Openclipart)",
+  "what": "locomotive",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/292741"
+ },
+ "locust": {
+  "picture": "~/.cache/bentfables/sources/puppets/locust.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n795",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "locust, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n795_w2800.jpg"
+ },
+ "log-cabin-ink": {
+  "picture": "~/.cache/bentfables/sources/puppets/log-cabin-ink.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Old-cabin/43453.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Old cabin",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/43453"
  },
  "logger": {
   "picture": "~/.cache/bentfables/sources/puppets/dog1.png",
@@ -2529,6 +3922,38 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/atmosphere00flamiala",
   "alpha": true
+ },
+ "magic-lantern": {
+  "picture": "~/.cache/bentfables/sources/puppets/magic-lantern.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Magic-lantern/60979.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Magic lantern",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/60979"
+ },
+ "magician": {
+  "picture": "~/.cache/bentfables/sources/puppets/magician.png",
+  "page": "https://openclipart.org/detail/1260/magician",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "magician",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1260"
+ },
+ "magnifying-glass": {
+  "picture": "~/.cache/bentfables/sources/puppets/magnifying-glass.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Magnifying-glass-vector-clip-art/9817.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Magnifying glass vector clip art",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/9817"
+ },
+ "mailbox": {
+  "picture": "~/.cache/bentfables/sources/puppets/mailbox.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Mailbox-image/61453.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Mailbox image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/61453"
  },
  "manatee": {
   "picture": "~/.cache/bentfables/sources/puppets/manatee.png",
@@ -2578,6 +4003,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Marten_%28PSF%29.png/1920px-Marten_%28PSF%29.png"
  },
+ "mason-jar": {
+  "picture": "~/.cache/bentfables/sources/puppets/mason-jar.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Glass-jar/44063.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Glass jar",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/44063"
+ },
  "mason-wasp": {
   "picture": "~/.cache/bentfables/sources/puppets/mason-wasp.png",
   "page": "https://commons.wikimedia.org/wiki/File:Mason_Wasp_(PSF).png",
@@ -2593,6 +4026,14 @@
   "what": "Meadow Lark (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Meadow_Lark_%28PSF%29.png/1280px-Meadow_Lark_%28PSF%29.png"
+ },
+ "meat-grinder": {
+  "picture": "~/.cache/bentfables/sources/puppets/meat-grinder.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-meat-mincing-machine/20618.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector graphics of meat mincing machine",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/20618"
  },
  "merino-sheep": {
   "picture": "~/.cache/bentfables/sources/puppets/merino-sheep.png",
@@ -2610,6 +4051,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/specimenbookofel00paci",
   "alpha": true
+ },
+ "milk-can": {
+  "picture": "~/.cache/bentfables/sources/puppets/milk-can.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Milk-can/70962.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Milk can",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/70962"
  },
  "millipede": {
   "picture": "~/.cache/bentfables/sources/puppets/millipede.png",
@@ -2750,6 +4199,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Mud_puppy_%28PSF%29.png/1280px-Mud_puppy_%28PSF%29.png"
  },
+ "muff-lady": {
+  "picture": "~/.cache/bentfables/sources/puppets/muff-lady.png",
+  "page": "https://openclipart.org/detail/299156/woman-with-muff",
+  "author": "Firkin (Openclipart)",
+  "what": "woman with muff",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/299156"
+ },
  "mule": {
   "picture": "~/.cache/bentfables/sources/puppets/mule.png",
   "page": "https://commons.wikimedia.org/wiki/File:Mule_(PSF).png",
@@ -2825,6 +4282,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Newfoundland_%28PSF%29.png/1920px-Newfoundland_%28PSF%29.png"
  },
+ "newsboy": {
+  "picture": "~/.cache/bentfables/sources/puppets/newsboy.png",
+  "page": "https://openclipart.org/detail/22477/newsboy",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "newsboy",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/22477"
+ },
  "newt": {
   "picture": "~/.cache/bentfables/sources/puppets/newt.png",
   "page": "https://commons.wikimedia.org/wiki/File:Newt_(PSF).png",
@@ -2841,6 +4306,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Nighthawk_%28PSF%29.png/1920px-Nighthawk_%28PSF%29.png"
  },
+ "nighthawk-flying": {
+  "picture": "~/.cache/bentfables/sources/puppets/nighthawk-flying.png",
+  "page": "https://archive.org/details/twolittlesavages00setouoft/page/n164",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "nighthawk flying, from \u201cTwo little savages\u201d ([191)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/twolittlesavages00setouoft/page/n164_w2800.jpg"
+ },
  "noddy": {
   "picture": "~/.cache/bentfables/sources/puppets/noddy.png",
   "page": "https://commons.wikimedia.org/wiki/File:Noddy_(PSF).png",
@@ -2848,6 +4321,14 @@
   "what": "Noddy (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Noddy_%28PSF%29.png/1920px-Noddy_%28PSF%29.png"
+ },
+ "north-wind": {
+  "picture": "~/.cache/bentfables/sources/puppets/north-wind.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/God-of-wind/36608.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "God of wind",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/36608"
  },
  "nuthatch": {
   "picture": "~/.cache/bentfables/sources/puppets/nuthatch.png",
@@ -2857,6 +4338,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Nuthatch_%28PSF%29.png/960px-Nuthatch_%28PSF%29.png"
  },
+ "ocean-liner": {
+  "picture": "~/.cache/bentfables/sources/puppets/ocean-liner.png",
+  "page": "https://openclipart.org/detail/1026/ocean-liner",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "ocean liner",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1026"
+ },
  "octopus": {
   "picture": "~/.cache/bentfables/sources/puppets/octopus.png",
   "page": "https://commons.wikimedia.org/wiki/File:Octopus_(PSF).png",
@@ -2864,6 +4353,38 @@
   "what": "Octopus (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Octopus_%28PSF%29.png/1920px-Octopus_%28PSF%29.png"
+ },
+ "octopus-arms-spread": {
+  "picture": "~/.cache/bentfables/sources/puppets/octopus-arms-spread.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n501",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "octopus with spread arms, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n501_w2800.jpg"
+ },
+ "octopus-curling": {
+  "picture": "~/.cache/bentfables/sources/puppets/octopus-curling.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n502",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "octopus, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n502_w2800.jpg"
+ },
+ "octopus-round": {
+  "picture": "~/.cache/bentfables/sources/puppets/octopus-round.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n502",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "octopus, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n502_w2800.jpg"
+ },
+ "oil-lamp": {
+  "picture": "~/.cache/bentfables/sources/puppets/oil-lamp.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Oil-lamp/61689.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Oil lamp",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/61689"
  },
  "okra": {
   "picture": "~/.cache/bentfables/sources/puppets/okra.png",
@@ -2874,6 +4395,22 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Okra_%28PSF%29.png/960px-Okra_%28PSF%29.png",
   "gap": 2
  },
+ "old-boots": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-boots.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Black-boot-vector-clip-art/11642.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Black boot vector clip art",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/11642"
+ },
+ "old-key": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-key.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Key-vector-image/9170.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Key vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/9170"
+ },
  "old-man": {
   "picture": "~/.cache/bentfables/sources/puppets/inverness-cape.png",
   "page": "https://commons.wikimedia.org/wiki/File:Man_in_inverness_cape_(line_art)_(PSF_I-490001_(cropped)).png",
@@ -2881,6 +4418,22 @@
   "what": "Man in inverness cape (line art) (PSF I-490001 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Man_in_inverness_cape_%28line_art%29_%28PSF_I-490001_%28cropped%29%29.png/1280px-Man_in_inverness_cape_%28line_art%29_%28PSF_I-490001_%28cropped%29%29.png"
+ },
+ "old-man-cane": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-man-cane.png",
+  "page": "https://openclipart.org/detail/294269/old-man-with-cane",
+  "author": "Firkin (Openclipart)",
+  "what": "old man with cane",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/294269"
+ },
+ "old-man-pointing": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-man-pointing.png",
+  "page": "https://openclipart.org/detail/294266/old-man-pointing",
+  "author": "Firkin (Openclipart)",
+  "what": "old man pointing",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/294266"
  },
  "old-mill": {
   "picture": "~/.cache/bentfables/sources/puppets/old-mill.png",
@@ -2890,6 +4443,70 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/atmosphere00flamiala",
   "alpha": true
+ },
+ "old-nag-rider": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-nag-rider.png",
+  "page": "https://openclipart.org/detail/294888/man-on-old-nag",
+  "author": "Firkin (Openclipart)",
+  "what": "man on old nag",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/294888"
+ },
+ "old-telephone": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-telephone.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vintage-telephone-silhouette/71491.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vintage telephone silhouette",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/71491"
+ },
+ "old-train": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-train.png",
+  "page": "https://openclipart.org/detail/5408/19th-century-train",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "19th century train",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/5408"
+ },
+ "omnibus": {
+  "picture": "~/.cache/bentfables/sources/puppets/omnibus.png",
+  "page": "https://openclipart.org/detail/5409/horse-drawn-doubledecker",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "horse drawn doubledecker",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/5409"
+ },
+ "open-book": {
+  "picture": "~/.cache/bentfables/sources/puppets/open-book.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Blank-book-with-decorated-cover/35732.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Blank book with decorated cover",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/35732"
+ },
+ "open-car": {
+  "picture": "~/.cache/bentfables/sources/puppets/open-car.png",
+  "page": "https://openclipart.org/detail/188318/atlas-automobile",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "atlas automobile",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/188318"
+ },
+ "open-hand": {
+  "picture": "~/.cache/bentfables/sources/puppets/open-hand.png",
+  "page": "https://openclipart.org/detail/7087/hand-palm-facing-out",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "hand palm facing out",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/7087"
+ },
+ "open-mouth": {
+  "picture": "~/.cache/bentfables/sources/puppets/open-mouth.png",
+  "page": "https://openclipart.org/detail/1040/open-mouth",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "open mouth",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1040"
  },
  "opera-glasses-lady": {
   "picture": "~/.cache/bentfables/sources/puppets/opera-glasses.png",
@@ -2923,6 +4540,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Baltimore_Oriole_%28PSF%29.png/960px-Baltimore_Oriole_%28PSF%29.png"
  },
+ "ornate-mirror": {
+  "picture": "~/.cache/bentfables/sources/puppets/ornate-mirror.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vintage-mirror-frame/79413.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vintage mirror frame",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/79413"
+ },
  "osprey": {
   "picture": "~/.cache/bentfables/sources/puppets/osprey1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Osprey_1_(PSF).png",
@@ -2946,6 +4571,14 @@
   "what": "Otter (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Otter_%28PSF%29.png/1920px-Otter_%28PSF%29.png"
+ },
+ "oval-frame": {
+  "picture": "~/.cache/bentfables/sources/puppets/oval-frame.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Circular-flower-mirror-frame-vector-image/30384.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Circular flower mirror frame vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/30384"
  },
  "ovenbird": {
   "picture": "~/.cache/bentfables/sources/puppets/ovenbird.png",
@@ -3005,6 +4638,14 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Pampas_grass_2_%28PSF%29.png/1280px-Pampas_grass_2_%28PSF%29.png",
   "gap": 1
  },
+ "paperboy": {
+  "picture": "~/.cache/bentfables/sources/puppets/paperboy.png",
+  "page": "https://openclipart.org/detail/188851/paperboy",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "paperboy",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/188851"
+ },
  "parachutist": {
   "picture": "~/.cache/bentfables/sources/puppets/parachute.png",
   "page": "https://commons.wikimedia.org/wiki/File:Parachute_(PSF).png",
@@ -3029,6 +4670,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Partridge_%28PSF%29.png/1280px-Partridge_%28PSF%29.png"
  },
+ "party-mask": {
+  "picture": "~/.cache/bentfables/sources/puppets/party-mask.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/A-mask/37857.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "A mask",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/37857"
+ },
+ "passenger-liner": {
+  "picture": "~/.cache/bentfables/sources/puppets/passenger-liner.png",
+  "page": "https://openclipart.org/detail/297840/steamship-3",
+  "author": "Firkin (Openclipart)",
+  "what": "steamship 3",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/297840"
+ },
  "passionflower": {
   "picture": "~/.cache/bentfables/sources/puppets/passionflower.png",
   "page": "https://commons.wikimedia.org/wiki/File:Passionflower_(PSF).png",
@@ -3045,6 +4702,14 @@
   "what": "Peach (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Peach_%28PSF%29.png/960px-Peach_%28PSF%29.png"
+ },
+ "peach-branch": {
+  "picture": "~/.cache/bentfables/sources/puppets/peach-branch.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-peaches/4576.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector image of peaches",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/4576"
  },
  "peacock": {
   "picture": "~/.cache/bentfables/sources/puppets/peacock.png",
@@ -3159,6 +4824,32 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Phoebe_%28PSF%29.png/960px-Phoebe_%28PSF%29.png"
  },
+ "phonograph": {
+  "picture": "~/.cache/bentfables/sources/puppets/phonograph.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Victrola-IV-phonograph/78690.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Victrola IV phonograph",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/78690"
+ },
+ "photo-acorn": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-acorn.png",
+  "page": "https://pixnio.com/flora-plants/seeds/acorn-wood-nature-plant-seed-branch-orchard",
+  "author": "ulleo",
+  "what": "acorn, wood, nature, plant, seed, branch, orchard",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2017/11/10/2017-11-10-12-40-44.jpg",
+  "model": true
+ },
+ "photo-arctic-fox-dark": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-arctic-fox-dark.png",
+  "page": "https://pixnio.com/fauna-animals/foxes-and-wolves/sanak-south-fox-camp-arctic-fox",
+  "author": "Hillebrand Steve, USFWS",
+  "what": "sanak, fox, camp, Arctic, fox",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/fauna-animals/foxes-and-wolves/sanak-south-fox-camp-arctic-fox.jpg",
+  "model": true
+ },
  "photo-armadillo": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-armadillo.png",
   "page": "https://commons.wikimedia.org/wiki/File:Nine-banded_Armadillo.jpg",
@@ -3184,6 +4875,24 @@
   "what": "black bear, sitting",
   "licence": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Great_Smoky_Mountains_National_Park_GRSM3447.jpg",
+  "model": true
+ },
+ "photo-beaver": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-beaver.png",
+  "page": "https://pixnio.com/fauna-animals/beavers-pictures/wildlife-nature-rodent-beaver-water-rodent-animal-fur-daylight-wild",
+  "author": "USFWS",
+  "what": "wildlife, nature, rodent, beaver, water, rodent, animal, fur, daylight, wild",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2017/08/25/2017-08-25-05-15-22.jpg",
+  "model": true
+ },
+ "photo-brown-bear": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-brown-bear.png",
+  "page": "https://pixnio.com/media/brown-bear-fence-grizzly-mud-zoo",
+  "author": "Dany Nicolas",
+  "what": "brown bear, fence, grizzly, mud, zoo, wildlife, nature, wild, fur, outdoors",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2019/06/25/2019-06-25-14-12-37.jpg",
   "model": true
  },
  "photo-bubble": {
@@ -3240,6 +4949,24 @@
   "url": "https://commons.wikimedia.org/wiki/File:COTTON_open_boll_(48947824348).jpg",
   "model": true
  },
+ "photo-coyote": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-coyote.png",
+  "page": "https://pixnio.com/fauna-animals/foxes-and-wolves/nature-wild-wildlife-predator-wolf-fur",
+  "author": "christels",
+  "what": "nature, wild, wildlife, predator, wolf, fur",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2018/06/23/2018-06-23-21-43-22.jpg",
+  "model": true
+ },
+ "photo-coyote-howl": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-coyote-howl.png",
+  "page": "https://pixnio.com/fauna-animals/foxes-and-wolves/animal-wild-grey-wolf-forest-nature-predator-fur",
+  "author": "christels",
+  "what": "animal, wild, grey wolf, forest, nature, predator, fur",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2018/06/23/2018-06-23-21-40-23.jpg",
+  "model": true
+ },
  "photo-deer": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-deer.png",
   "page": "https://commons.wikimedia.org/wiki/File:Arboretum_megafauna_(2693555728).jpg",
@@ -3247,6 +4974,24 @@
   "what": "white-tailed buck, standing",
   "licence": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Arboretum_megafauna_(2693555728).jpg",
+  "model": true
+ },
+ "photo-deer-trot": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-deer-trot.png",
+  "page": "https://pixnio.com/fauna-animals/deers/deer-angry",
+  "author": "Holmes Ron, USFWS",
+  "what": "deer, angry",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/fauna-animals/deers/deer-angry.jpg",
+  "model": true
+ },
+ "photo-doe": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-doe.png",
+  "page": "https://pixnio.com/fauna-animals/deers/sitka-black-tailed-deer-animal-odocoileus-hemionus-sitkensis",
+  "author": "Hillebrand Steve, USFWS",
+  "what": "sitka, black, tailed, deer, animal, odocoileus hemionus sitkensis",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/fauna-animals/deers/sitka-black-tailed-deer-animal-odocoileus-hemionus-sitkensis.jpg",
   "model": true
  },
  "photo-fire-ball": {
@@ -3258,6 +5003,15 @@
   "url": "https://images.nasa.gov/details/9902614",
   "alpha": true
  },
+ "photo-fish-front": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-fish-front.png",
+  "page": "https://pixnio.com/fauna-animals/fishes/fish-water-saltwater-fish-aquarium-nature-ocean-underwater-exotic",
+  "author": "christels",
+  "what": "fish, water, saltwater fish, aquarium, nature, ocean, underwater, exotic",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2018/06/14/2018-06-14-21-52-11.jpg",
+  "model": true
+ },
  "photo-flame-blue": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-flame-blue.png",
   "page": "https://images.nasa.gov/details/9902593",
@@ -3266,6 +5020,15 @@
   "licence": "Public domain",
   "url": "https://images.nasa.gov/details/9902593",
   "alpha": true
+ },
+ "photo-ground-squirrel": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-ground-squirrel.png",
+  "page": "https://pixnio.com/fauna-animals/squirrel/ground-squirrel",
+  "author": "Hollingsworth John and Karen, USFWS",
+  "what": "ground, squirrel",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/fauna-animals/squirrel/ground-squirrel.jpg",
+  "model": true
  },
  "photo-hay-bale": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-hay-bale.png",
@@ -3310,6 +5073,15 @@
   "what": "jack-o'-lantern with a round mouth",
   "licence": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_(1794474967).jpg",
+  "model": true
+ },
+ "photo-koi-mouth": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-koi-mouth.png",
+  "page": "https://pixnio.com/fauna-animals/fishes/water-ocean-goldfish-fish-underwater",
+  "author": "ilyessuti",
+  "what": "water, ocean, goldfish, fish, underwater",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2017/12/22/2017-12-22-11-06-59.jpg",
   "model": true
  },
  "photo-lightning": {
@@ -3420,6 +5192,24 @@
   "url": "https://commons.wikimedia.org/wiki/File:Virginia_opossum_(52324481568).jpg",
   "model": true
  },
+ "photo-osprey-fish": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-osprey-fish.png",
+  "page": "https://pixnio.com/fauna-animals/birds/osprey-pictures/osprey-bird-in-flight-close-up-pandion-haliaetus",
+  "author": "Burton Robert, USFWS",
+  "what": "osprey, bird, flight, up-close, pandion haliaetus",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/fauna-animals/birds/osprey-pictures/osprey-bird-in-flight-close-up-pandion-haliaetus.jpg",
+  "model": true
+ },
+ "photo-palm-squirrel": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-palm-squirrel.png",
+  "page": "https://pixnio.com/fauna-animals/squirrel/squirrel-animal-rodent-animal-cute-fur",
+  "author": "pics_pd",
+  "what": "squirrel, animal, rodent, animal, cute, fur",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2017/06/26/2017-06-26-06-53-27.jpg",
+  "model": true
+ },
  "photo-pine-edge": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-pine-edge.png",
   "page": "https://images.nasa.gov/details/NHQ202108100009",
@@ -3482,6 +5272,15 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/wavesofseaotherw00cornrich",
   "alpha": true
+ },
+ "photo-red-fox": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-red-fox.png",
+  "page": "https://pixnio.com/fauna-animals/foxes-and-wolves/red-fox-on-road",
+  "author": "Laubenstein Ronald, USFWS",
+  "what": "red fox, road",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/fauna-animals/foxes-and-wolves/red-fox-on-road.jpg",
+  "model": true
  },
  "photo-river-wave": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-river-wave.png",
@@ -3563,6 +5362,42 @@
   "licence": "Public domain",
   "url": "https://images.nasa.gov/details/KSC-07pd2960",
   "alpha": true
+ },
+ "photo-spotted-deer-graze": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-spotted-deer-graze.png",
+  "page": "https://pixnio.com/fauna-animals/deers/fallow-deer-dama-dama",
+  "author": "Titus Tscharntke",
+  "what": "fallow, deer, dama, dama",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/fauna-animals/deers/fallow-deer-dama-dama.jpg",
+  "model": true
+ },
+ "photo-squirrel": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-squirrel.png",
+  "page": "https://pixnio.com/fauna-animals/squirrel/squirrel-fox-squirrel-tree-squirrel-rodent-wildlife-animal-cute-fur",
+  "author": "Toper Domingo",
+  "what": "squirrel, fox squirrel, tree squirrel, rodent, wildlife, animal, cute, fur",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2019/01/23/2019-01-23-09-53-09.jpg",
+  "model": true
+ },
+ "photo-squirrel-cone": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-squirrel-cone.png",
+  "page": "https://pixnio.com/fauna-animals/squirrel/squirrels-eating-tails-pinecones",
+  "author": "Jon Sullivan",
+  "what": "squirrels, eating, tails, pinecones",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/fauna-animals/squirrel/squirrels-eating-tails-pinecones.jpg",
+  "model": true
+ },
+ "photo-squirrel-front": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-squirrel-front.png",
+  "page": "https://pixnio.com/fauna-animals/squirrel/snow-squirrel-animal",
+  "author": "briannad26",
+  "what": "snow, squirrel, animal",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2017/05/31/2017-05-31-10-19-59.jpg",
+  "model": true
  },
  "photo-stone-house": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-stone-house.png",
@@ -3699,6 +5534,31 @@
   "url": "https://archive.org/details/wavesofseaotherw00cornrich",
   "alpha": true
  },
+ "photo-white-rabbit": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-white-rabbit.png",
+  "page": "https://pixnio.com/media/adorable-white-rabbit-bunny-standing",
+  "author": "Marko Milivojevic",
+  "what": "adorable, white, rabbit, bunny, standing, eat, cute, fur, domestic, furry",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2020/09/02/2020-09-02-11-03-33.jpg",
+  "model": true
+ },
+ "photographer": {
+  "picture": "~/.cache/bentfables/sources/puppets/photographer.png",
+  "page": "https://openclipart.org/detail/1032/man-with-a-camera",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "man with a camera",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1032"
+ },
+ "piano-hoist": {
+  "picture": "~/.cache/bentfables/sources/puppets/piano-hoist.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-piano-delivery/28880.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector graphics of piano delivery",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/28880"
+ },
  "picket-fence": {
   "picture": "~/.cache/bentfables/sources/puppets/picket-fence.png",
   "page": "https://commons.wikimedia.org/wiki/File:Picket_fence_(PSF).png",
@@ -3707,6 +5567,30 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Picket_fence_%28PSF%29.png/1920px-Picket_fence_%28PSF%29.png",
   "gap": 1
+ },
+ "picnic-basket": {
+  "picture": "~/.cache/bentfables/sources/puppets/picnic-basket.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Picnic-basket-vector/1399.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Picnic basket vector",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/1399"
+ },
+ "picture-frame": {
+  "picture": "~/.cache/bentfables/sources/puppets/picture-frame.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Mirror-frame/37314.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Mirror frame",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/37314"
+ },
+ "pie-slice": {
+  "picture": "~/.cache/bentfables/sources/puppets/pie-slice.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Slice-of-pie-vector-image/1409.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Slice of pie vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/1409"
  },
  "pierrot": {
   "picture": "~/.cache/bentfables/sources/puppets/pierrot.png",
@@ -3765,6 +5649,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Pixy_%28PSF%29.png/960px-Pixy_%28PSF%29.png"
  },
+ "plank-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/plank-man.png",
+  "page": "https://openclipart.org/detail/293510/man-with-plank",
+  "author": "Firkin (Openclipart)",
+  "what": "man with plank",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/293510"
+ },
  "plover": {
   "picture": "~/.cache/bentfables/sources/puppets/plover.png",
   "page": "https://commons.wikimedia.org/wiki/File:Plover_(PSF).png",
@@ -3781,6 +5673,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Plymouth_Rock_Chicken_%28PSF%29.png/960px-Plymouth_Rock_Chicken_%28PSF%29.png"
  },
+ "pocket-watch": {
+  "picture": "~/.cache/bentfables/sources/puppets/pocket-watch.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Pocket-watch-vector-graphics/12567.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Pocket watch vector graphics",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/12567"
+ },
  "pointer": {
   "picture": "~/.cache/bentfables/sources/puppets/pointer.png",
   "page": "https://commons.wikimedia.org/wiki/File:Pointer_(PSF).png",
@@ -3788,6 +5688,14 @@
   "what": "Pointer (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Pointer_%28PSF%29.png/1280px-Pointer_%28PSF%29.png"
+ },
+ "pointing-hand": {
+  "picture": "~/.cache/bentfables/sources/puppets/pointing-hand.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Pointing-hand/36152.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Pointing hand",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/36152"
  },
  "poison-ivy": {
   "picture": "~/.cache/bentfables/sources/puppets/poison-ivy.png",
@@ -3821,6 +5729,14 @@
   "what": "Pollock (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Pollock_%28PSF%29.png/1920px-Pollock_%28PSF%29.png"
+ },
+ "pondering-chef": {
+  "picture": "~/.cache/bentfables/sources/puppets/pondering-chef.png",
+  "page": "https://openclipart.org/detail/165007/pondering-chef",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "pondering chef",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/165007"
  },
  "poodle": {
   "picture": "~/.cache/bentfables/sources/puppets/poodle.png",
@@ -3862,6 +5778,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Porpoise_%28PSF%29.png/1920px-Porpoise_%28PSF%29.png"
  },
+ "portable-engine": {
+  "picture": "~/.cache/bentfables/sources/puppets/portable-engine.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Portable-steam-engine/54413.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Portable steam engine",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/54413"
+ },
  "post-beetle": {
   "picture": "~/.cache/bentfables/sources/puppets/post-beetle.png",
   "page": "https://commons.wikimedia.org/wiki/File:Post_Beetle_(PSF).png",
@@ -3869,6 +5793,14 @@
   "what": "Post Beetle (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Post_Beetle_%28PSF%29.png/1920px-Post_Beetle_%28PSF%29.png"
+ },
+ "pot-pie": {
+  "picture": "~/.cache/bentfables/sources/puppets/pot-pie.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Hot-pie-vector-illustration/18394.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Hot pie vector illustration",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/18394"
  },
  "potato-beetle": {
   "picture": "~/.cache/bentfables/sources/puppets/potato-beetle.png",
@@ -3901,6 +5833,14 @@
   "what": "Prairie Chicken 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Prairie_Chicken_1_%28PSF%29.png/1280px-Prairie_Chicken_1_%28PSF%29.png"
+ },
+ "prawn": {
+  "picture": "~/.cache/bentfables/sources/puppets/prawn.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n535",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "shrimp, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n535_w2800.jpg"
  },
  "preacher": {
   "picture": "~/.cache/bentfables/sources/puppets/frock-coat.png",
@@ -3966,6 +5906,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Pumpkin_%28PSF%29.png/1280px-Pumpkin_%28PSF%29.png"
  },
+ "pup-tent": {
+  "picture": "~/.cache/bentfables/sources/puppets/pup-tent.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Tent-sketch/57769.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Tent sketch",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/57769"
+ },
  "puppet-theater": {
   "picture": "~/.cache/bentfables/sources/puppets/puppet.png",
   "page": "https://commons.wikimedia.org/wiki/File:Puppet_(PSF).png",
@@ -4013,6 +5961,14 @@
   "what": "Raft 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Raft_1_%28PSF%29.png/1920px-Raft_1_%28PSF%29.png"
+ },
+ "rag-doll": {
+  "picture": "~/.cache/bentfables/sources/puppets/rag-doll.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Stuffed-doll-vector-illustration/8515.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Stuffed doll vector illustration",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/8515"
  },
  "ragweed": {
   "picture": "~/.cache/bentfables/sources/puppets/ragweed.png",
@@ -4071,6 +6027,14 @@
   "what": "Raven 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Raven_2_%28PSF%29.png/1280px-Raven_2_%28PSF%29.png"
+ },
+ "reaper-hourglass": {
+  "picture": "~/.cache/bentfables/sources/puppets/reaper-hourglass.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Grim-reaper-with-hourglass/36541.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Grim reaper with hourglass",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/36541"
  },
  "recorder-girl": {
   "picture": "~/.cache/bentfables/sources/puppets/recorder.png",
@@ -4137,6 +6101,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Rhinoceros_%28PSF%29.png/1920px-Rhinoceros_%28PSF%29.png"
  },
+ "rich-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/rich-man.png",
+  "page": "https://openclipart.org/detail/26610/rich-man",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "rich man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/26610"
+ },
  "rider": {
   "picture": "~/.cache/bentfables/sources/puppets/chaps.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Chaps_(PSF).jpg",
@@ -4144,6 +6116,14 @@
   "what": "Chaps (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Chaps_%28PSF%29.jpg/960px-Chaps_%28PSF%29.jpg"
+ },
+ "ring-magician": {
+  "picture": "~/.cache/bentfables/sources/puppets/ring-magician.png",
+  "page": "https://openclipart.org/detail/1264/magician-doing-a-trick",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "magician doing a trick",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1264"
  },
  "ringtail": {
   "picture": "~/.cache/bentfables/sources/puppets/ringtail.png",
@@ -4169,6 +6149,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Roadster_1924_Model%28PSF%29.png/1920px-Roadster_1924_Model%28PSF%29.png"
  },
+ "roadster-side": {
+  "picture": "~/.cache/bentfables/sources/puppets/roadster-side.png",
+  "page": "https://openclipart.org/detail/188495/chevrolet-four-ninety",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "chevrolet four ninety",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/188495"
+ },
+ "roast-turkey": {
+  "picture": "~/.cache/bentfables/sources/puppets/roast-turkey.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Roast-turkey/83074.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Roast turkey",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/83074"
+ },
  "robin": {
   "picture": "~/.cache/bentfables/sources/puppets/robin1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Robin_1_(PSF).png",
@@ -4176,6 +6172,14 @@
   "what": "Robin 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Robin_1_%28PSF%29.png/1920px-Robin_1_%28PSF%29.png"
+ },
+ "robot-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/robot-man.png",
+  "page": "https://openclipart.org/detail/1657/mechanical-man",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "mechanical man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1657"
  },
  "rock-bridge": {
   "picture": "~/.cache/bentfables/sources/puppets/rock-bridge.png",
@@ -4185,6 +6189,30 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/fencesgatesbridg00martiala",
   "alpha": true
+ },
+ "rocker-ladder-back": {
+  "picture": "~/.cache/bentfables/sources/puppets/rocker-ladder-back.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Rocking-chair-vector-image/79440.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Rocking chair vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/79440"
+ },
+ "rocker-spindle": {
+  "picture": "~/.cache/bentfables/sources/puppets/rocker-spindle.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Rocking-chair/78691.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Rocking chair",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/78691"
+ },
+ "rocketship": {
+  "picture": "~/.cache/bentfables/sources/puppets/rocketship.png",
+  "page": "https://openclipart.org/detail/2914/rocketship",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "rocketship",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/2914"
  },
  "rocking-chair": {
   "picture": "~/.cache/bentfables/sources/puppets/rocking-chair.png",
@@ -4218,6 +6246,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Rooster_2_%28PSF%29.png/1280px-Rooster_2_%28PSF%29.png"
  },
+ "rope-coil": {
+  "picture": "~/.cache/bentfables/sources/puppets/rope-coil.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Black-and-white-lineart-vector-illustration-of-rope/24541.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Black and white lineart vector illustration of rope",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/24541"
+ },
+ "rose-beetle": {
+  "picture": "~/.cache/bentfables/sources/puppets/rose-beetle.png",
+  "page": "https://archive.org/details/centurydictionar02whituoft/page/n38",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "rose beetle, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar02whituoft/page/n38_w2800.jpg"
+ },
  "rowboat": {
   "picture": "~/.cache/bentfables/sources/puppets/rowboat.png",
   "page": "https://commons.wikimedia.org/wiki/File:Rowboat_(line_art)_(PSF_R-790006_(cropped)).png",
@@ -4225,6 +6269,14 @@
   "what": "Rowboat (line art) (PSF R-790006 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rowboat_%28line_art%29_%28PSF_R-790006_%28cropped%29%29.png/1920px-Rowboat_%28line_art%29_%28PSF_R-790006_%28cropped%29%29.png"
+ },
+ "royal-crown": {
+  "picture": "~/.cache/bentfables/sources/puppets/royal-crown.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Crown-of-Scotland/37233.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Crown of Scotland",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/37233"
  },
  "royal-fern": {
   "picture": "~/.cache/bentfables/sources/puppets/royal-fern.png",
@@ -4243,6 +6295,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Ruff_%28PSF%29.png/1280px-Ruff_%28PSF%29.png"
  },
+ "running-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/running-man.png",
+  "page": "https://openclipart.org/detail/292225/running-man-2",
+  "author": "Firkin (Openclipart)",
+  "what": "running man 2",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/292225"
+ },
  "rustic-bridge": {
   "picture": "~/.cache/bentfables/sources/puppets/rustic-bridge.png",
   "page": "https://archive.org/details/fencesgatesbridg00martiala",
@@ -4251,6 +6311,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/fencesgatesbridg00martiala",
   "alpha": true
+ },
+ "sad-banker": {
+  "picture": "~/.cache/bentfables/sources/puppets/sad-banker.png",
+  "page": "https://openclipart.org/detail/188581/big-sad-man",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "big sad man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/188581"
  },
  "saddle": {
   "picture": "~/.cache/bentfables/sources/puppets/saddle.png",
@@ -4268,6 +6336,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Sailboat_rigging_%28PSF_R-780006_%28cropped%29%29.png/1920px-Sailboat_rigging_%28PSF_R-780006_%28cropped%29%29.png"
  },
+ "sailor-telescope": {
+  "picture": "~/.cache/bentfables/sources/puppets/sailor-telescope.png",
+  "page": "https://openclipart.org/detail/293191/sailor-and-telescope",
+  "author": "Firkin (Openclipart)",
+  "what": "sailor and telescope",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/293191"
+ },
  "saint-bernard": {
   "picture": "~/.cache/bentfables/sources/puppets/saint-bernard.png",
   "page": "https://commons.wikimedia.org/wiki/File:Saint_Bernard_(PSF).png",
@@ -4275,6 +6351,14 @@
   "what": "Saint Bernard (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Saint_Bernard_%28PSF%29.png/1920px-Saint_Bernard_%28PSF%29.png"
+ },
+ "salamander-side": {
+  "picture": "~/.cache/bentfables/sources/puppets/salamander-side.png",
+  "page": "https://archive.org/details/twolittlesavages00setouoft/page/n44",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "salamander, from \u201cTwo little savages\u201d ([191)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/twolittlesavages00setouoft/page/n44_w2800.jpg"
  },
  "salmon": {
   "picture": "~/.cache/bentfables/sources/puppets/salmon.png",
@@ -4308,6 +6392,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Sassafras_%28PSF%29.png/1280px-Sassafras_%28PSF%29.png",
   "gap": 1
+ },
+ "saucepan": {
+  "picture": "~/.cache/bentfables/sources/puppets/saucepan.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Simple-pot/68595.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Simple pot",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/68595"
  },
  "sawfish": {
   "picture": "~/.cache/bentfables/sources/puppets/sawfish.png",
@@ -4348,6 +6440,14 @@
   "what": "Schooner (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Schooner_%28PSF%29.png/1920px-Schooner_%28PSF%29.png"
+ },
+ "scissors": {
+  "picture": "~/.cache/bentfables/sources/puppets/scissors.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Scissors-vector-image/9184.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Scissors vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/9184"
  },
  "scissortail": {
   "picture": "~/.cache/bentfables/sources/puppets/scissortail.png",
@@ -4510,6 +6610,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Sea_Horse_2_%28PSF%29.png/960px-Sea_Horse_2_%28PSF%29.png"
  },
+ "seaplane-old": {
+  "picture": "~/.cache/bentfables/sources/puppets/seaplane-old.png",
+  "page": "https://openclipart.org/detail/293971/supermarine-channel-seaplane",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "supermarine channel seaplane",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/293971"
+ },
  "sedges": {
   "picture": "~/.cache/bentfables/sources/puppets/sedges.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sedges_(PSF_S-820008_(cropped)).png",
@@ -4543,6 +6651,14 @@
   "what": "Setter (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Setter_%28PSF%29.png/1920px-Setter_%28PSF%29.png"
+ },
+ "sewing-hands": {
+  "picture": "~/.cache/bentfables/sources/puppets/sewing-hands.png",
+  "page": "https://openclipart.org/detail/904/sewing-hands",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "sewing hands",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/904"
  },
  "shad": {
   "picture": "~/.cache/bentfables/sources/puppets/shad.png",
@@ -4600,6 +6716,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Shetland_Pony_%28PSF%29.png/1920px-Shetland_Pony_%28PSF%29.png"
  },
+ "ships-wheel": {
+  "picture": "~/.cache/bentfables/sources/puppets/ships-wheel.png",
+  "page": "https://openclipart.org/detail/7593/ships-wheel",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "ships wheel",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/7593"
+ },
+ "shop-scales": {
+  "picture": "~/.cache/bentfables/sources/puppets/shop-scales.png",
+  "page": "https://openclipart.org/detail/175956/shop-scales",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "shop scales",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/175956"
+ },
  "shorthorn": {
   "picture": "~/.cache/bentfables/sources/puppets/shorthorn.png",
   "page": "https://commons.wikimedia.org/wiki/File:Shorthorn_(PSF).png",
@@ -4632,6 +6764,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Prawn_%28PSF%29.png/1920px-Prawn_%28PSF%29.png"
  },
+ "shrugging-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/shrugging-man.png",
+  "page": "https://openclipart.org/detail/294270/man-with-arms-outstretched",
+  "author": "Firkin (Openclipart)",
+  "what": "man with arms outstretched",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/294270"
+ },
+ "side-chair": {
+  "picture": "~/.cache/bentfables/sources/puppets/side-chair.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Retro-chair/48008.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Retro chair",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/48008"
+ },
  "sign-board": {
   "picture": "~/.cache/bentfables/sources/puppets/sign-board.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sign_Board_(PSF).png",
@@ -4656,6 +6804,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Silo_%28PSF%29.png/1920px-Silo_%28PSF%29.png"
  },
+ "skater": {
+  "picture": "~/.cache/bentfables/sources/puppets/skater.png",
+  "page": "https://openclipart.org/detail/9254/old-fashioned-skater",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old fashioned skater",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/9254"
+ },
  "skeleton": {
   "picture": "~/.cache/bentfables/sources/puppets/skeleton.png",
   "page": "https://commons.wikimedia.org/wiki/File:Skeleton_Human_(PSF).png",
@@ -4663,6 +6819,14 @@
   "what": "Skeleton Human (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Skeleton_Human_%28PSF%29.png/1280px-Skeleton_Human_%28PSF%29.png"
+ },
+ "skeleton-dandy": {
+  "picture": "~/.cache/bentfables/sources/puppets/skeleton-dandy.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Skeleton-with-a-moustache/36609.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Skeleton with a moustache",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/36609"
  },
  "skillet": {
   "picture": "~/.cache/bentfables/sources/puppets/skillet.png",
@@ -4687,6 +6851,22 @@
   "what": "Skua (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Skua_%28PSF%29.png/1280px-Skua_%28PSF%29.png"
+ },
+ "skull": {
+  "picture": "~/.cache/bentfables/sources/puppets/skull.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Amud-skull-vector/1771.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Amud skull vector",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/1771"
+ },
+ "skull-cigar": {
+  "picture": "~/.cache/bentfables/sources/puppets/skull-cigar.png",
+  "page": "https://openclipart.org/detail/1066/skull-with-top-hat-and-cigar",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "skull with top hat and cigar",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1066"
  },
  "skylark": {
   "picture": "~/.cache/bentfables/sources/puppets/skylark.png",
@@ -4776,6 +6956,22 @@
   "what": "Snail (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Snail_%28PSF%29.png/1920px-Snail_%28PSF%29.png"
+ },
+ "snail-crawling": {
+  "picture": "~/.cache/bentfables/sources/puppets/snail-crawling.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n434",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "snail crawling, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n434_w2800.jpg"
+ },
+ "snail-roman": {
+  "picture": "~/.cache/bentfables/sources/puppets/snail-roman.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n435",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "snail, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n435_w2800.jpg"
  },
  "snapping-turtle": {
   "picture": "~/.cache/bentfables/sources/puppets/snapping-turtle.jpg",
@@ -4879,6 +7075,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Owl_1558_%28PSF%29.png/1920px-Owl_1558_%28PSF%29.png"
  },
+ "sofa": {
+  "picture": "~/.cache/bentfables/sources/puppets/sofa.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Fancy-sofa/79444.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Fancy sofa",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/79444"
+ },
+ "sore-back-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/sore-back-man.png",
+  "page": "https://openclipart.org/detail/184851/old-man-with-a-sore-back",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old man with a sore back",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/184851"
+ },
  "sousaphone-player": {
   "picture": "~/.cache/bentfables/sources/puppets/sousaphone.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sousaphone_(PSF).png",
@@ -4920,6 +7132,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Sparrow_Hawk_%28PSF%29.png/1920px-Sparrow_Hawk_%28PSF%29.png"
  },
+ "sparrow-singing": {
+  "picture": "~/.cache/bentfables/sources/puppets/sparrow-singing.png",
+  "page": "https://archive.org/details/livesofhuntedcon00setouoft/page/n119",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "sparrow singing, from \u201cLives of the hunted, containing a true account of the doings\u201d (1901)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/livesofhuntedcon00setouoft/page/n119_w2800.jpg"
+ },
  "sperm-whale": {
   "picture": "~/.cache/bentfables/sources/puppets/sperm-whale.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sperm_Whale_(PSF).png",
@@ -4951,6 +7171,14 @@
   "what": "Woman at spinning wheel (line art) (PSF S-870000 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Woman_at_spinning_wheel_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png/1920px-Woman_at_spinning_wheel_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png"
+ },
+ "spiny-lobster": {
+  "picture": "~/.cache/bentfables/sources/puppets/spiny-lobster.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n523",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "spiny lobster from above, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n523_w2800.jpg"
  },
  "splash-bell": {
   "picture": "~/.cache/bentfables/sources/puppets/splash-bell.png",
@@ -5140,6 +7368,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Squid_%28PSF%29.png/1920px-Squid_%28PSF%29.png"
  },
+ "squid-above": {
+  "picture": "~/.cache/bentfables/sources/puppets/squid-above.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n495",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "squid, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n495_w2800.jpg"
+ },
  "squirrel": {
   "picture": "~/.cache/bentfables/sources/puppets/squirrel.png",
   "page": "https://commons.wikimedia.org/wiki/File:Squirrel_(PSF).png",
@@ -5147,6 +7383,14 @@
   "what": "Squirrel (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Squirrel_%28PSF%29.png/1920px-Squirrel_%28PSF%29.png"
+ },
+ "squirrel-eating": {
+  "picture": "~/.cache/bentfables/sources/puppets/squirrel-eating.png",
+  "page": "https://archive.org/details/centurydictionar02whituoft/page/n87",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "red squirrel eating, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar02whituoft/page/n87_w2800.jpg"
  },
  "stag": {
   "picture": "~/.cache/bentfables/sources/puppets/stag.png",
@@ -5163,6 +7407,14 @@
   "what": "Stagecoach (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Stagecoach_%28PSF%29.png/1920px-Stagecoach_%28PSF%29.png"
+ },
+ "stake-truck": {
+  "picture": "~/.cache/bentfables/sources/puppets/stake-truck.png",
+  "page": "https://openclipart.org/detail/16322/old-heavy-truck",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old heavy truck",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/16322"
  },
  "star-shaded": {
   "picture": "~/.cache/bentfables/sources/puppets/star-shaded.png",
@@ -5197,6 +7449,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Station_Wagon_%28PSF%29.png/1920px-Station_Wagon_%28PSF%29.png"
  },
+ "steam-car": {
+  "picture": "~/.cache/bentfables/sources/puppets/steam-car.png",
+  "page": "https://openclipart.org/detail/290916/stanley-steam-car",
+  "author": "Firkin (Openclipart)",
+  "what": "stanley steam car",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/290916"
+ },
  "steamship": {
   "picture": "~/.cache/bentfables/sources/puppets/steamship.png",
   "page": "https://commons.wikimedia.org/wiki/File:Steamship_(PSF).png",
@@ -5212,6 +7472,14 @@
   "what": "Steeple and spire (line art) (PSF S-870000 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Steeple_and_spire_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png/1280px-Steeple_and_spire_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png"
+ },
+ "step-ladder": {
+  "picture": "~/.cache/bentfables/sources/puppets/step-ladder.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-a-ladder/4803.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector clip art of a ladder",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/4803"
  },
  "sternwheeler": {
   "picture": "~/.cache/bentfables/sources/puppets/sternwheeler.png",
@@ -5245,6 +7513,30 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Stoat_%28PSF%29.png/1280px-Stoat_%28PSF%29.png"
  },
+ "stock-pot": {
+  "picture": "~/.cache/bentfables/sources/puppets/stock-pot.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Iron-pot/56163.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Iron pot",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/56163"
+ },
+ "stone-bridge": {
+  "picture": "~/.cache/bentfables/sources/puppets/stone-bridge.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-of-old-stone-bridge/31562.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector illustration of old stone bridge",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/31562"
+ },
+ "stone-fireplace": {
+  "picture": "~/.cache/bentfables/sources/puppets/stone-fireplace.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Stone-fireplace/72048.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Stone fireplace",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/72048"
+ },
  "stone-wall": {
   "picture": "~/.cache/bentfables/sources/puppets/stone-wall.png",
   "page": "https://commons.wikimedia.org/wiki/File:Wall_2_(PSF).png",
@@ -5277,6 +7569,14 @@
   "what": "Stork (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Stork_%28PSF%29.png/1920px-Stork_%28PSF%29.png"
+ },
+ "street-lamp": {
+  "picture": "~/.cache/bentfables/sources/puppets/street-lamp.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Old-lamp-drawing/61710.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Old lamp drawing",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/61710"
  },
  "street-organ": {
   "picture": "~/.cache/bentfables/sources/puppets/hurdy-gurdy.png",
@@ -5336,6 +7636,30 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Sugar_Maple_%28PSF%29.png/1280px-Sugar_Maple_%28PSF%29.png",
   "gap": 1
  },
+ "suit-of-armor": {
+  "picture": "~/.cache/bentfables/sources/puppets/suit-of-armor.png",
+  "page": "https://openclipart.org/detail/15936/suit-of-armor-front",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "suit of armor front",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/15936"
+ },
+ "suitcase": {
+  "picture": "~/.cache/bentfables/sources/puppets/suitcase.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-art-deco-suitcase/31302.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector clip art of art deco suitcase",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/31302"
+ },
+ "suitcase-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/suitcase-man.png",
+  "page": "https://openclipart.org/detail/291552/man-with-suitcases",
+  "author": "Firkin (Openclipart)",
+  "what": "man with suitcases",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/291552"
+ },
  "sulky": {
   "picture": "~/.cache/bentfables/sources/puppets/sulky.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sulky_(PSF).png",
@@ -5378,6 +7702,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/atmosphere00flamiala",
   "alpha": true
+ },
+ "sun-face": {
+  "picture": "~/.cache/bentfables/sources/puppets/sun-face.png",
+  "page": "https://openclipart.org/detail/554/ornate-sun",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "ornate sun",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/554"
  },
  "sun-halo": {
   "picture": "~/.cache/bentfables/sources/puppets/sun-halo.png",
@@ -5463,6 +7795,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Swift1_%28PSF%29.png/1920px-Swift1_%28PSF%29.png"
  },
+ "swift-diving": {
+  "picture": "~/.cache/bentfables/sources/puppets/swift-diving.png",
+  "page": "https://archive.org/details/twolittlesavages00setouoft/page/n164",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "chimney swift from above, from \u201cTwo little savages\u201d ([191)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/twolittlesavages00setouoft/page/n164_w2800.jpg"
+ },
  "swift-gliding": {
   "picture": "~/.cache/bentfables/sources/puppets/swift1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Swift1_(PSF).png",
@@ -5470,6 +7810,14 @@
   "what": "Swift1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Swift1_%28PSF%29.png/1920px-Swift1_%28PSF%29.png"
+ },
+ "sword-in-anvil": {
+  "picture": "~/.cache/bentfables/sources/puppets/sword-in-anvil.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Sword-Stuck-in-the-Stone/87090.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Sword Stuck in the Stone",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/87090"
  },
  "swordfish": {
   "picture": "~/.cache/bentfables/sources/puppets/swordfish2.png",
@@ -5502,6 +7850,14 @@
   "what": "Tanager (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Tanager_%28PSF%29.png/1920px-Tanager_%28PSF%29.png"
+ },
+ "tandem-bicycle": {
+  "picture": "~/.cache/bentfables/sources/puppets/tandem-bicycle.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Antique-tandem/66950.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Antique tandem",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/66950"
  },
  "tandem-riders": {
   "picture": "~/.cache/bentfables/sources/puppets/tightrope.png",
@@ -5575,6 +7931,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Teasel_%28PSF%29.png/1920px-Teasel_%28PSF%29.png"
  },
+ "teddy-piper": {
+  "picture": "~/.cache/bentfables/sources/puppets/teddy-piper.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Teddy-bear-with-bugle-vector-image/12812.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Teddy bear with bugle vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/12812"
+ },
+ "telescope-lady": {
+  "picture": "~/.cache/bentfables/sources/puppets/telescope-lady.png",
+  "page": "https://openclipart.org/detail/292729/woman-with-telescope",
+  "author": "Firkin (Openclipart)",
+  "what": "woman with telescope",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/292729"
+ },
  "tent": {
   "picture": "~/.cache/bentfables/sources/puppets/tent.png",
   "page": "https://commons.wikimedia.org/wiki/File:Tent_(PSF).png",
@@ -5625,6 +7997,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Thrasher_%28PSF%29.png/1920px-Thrasher_%28PSF%29.png"
  },
+ "three-banded-armadillo": {
+  "picture": "~/.cache/bentfables/sources/puppets/three-banded-armadillo.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n280",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "armadillo, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n280_w2800.jpg"
+ },
  "thresher": {
   "picture": "~/.cache/bentfables/sources/puppets/flail.png",
   "page": "https://commons.wikimedia.org/wiki/File:Flail_(PSF).png",
@@ -5632,6 +8012,14 @@
   "what": "Flail (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flail_%28PSF%29.png/1280px-Flail_%28PSF%29.png"
+ },
+ "throne": {
+  "picture": "~/.cache/bentfables/sources/puppets/throne.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Ornate-walnut-chair/61795.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Ornate walnut chair",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/61795"
  },
  "thrush": {
   "picture": "~/.cache/bentfables/sources/puppets/thrush.png",
@@ -5641,6 +8029,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Thrush_%28PSF%29.png/1920px-Thrush_%28PSF%29.png"
  },
+ "thumb-hand": {
+  "picture": "~/.cache/bentfables/sources/puppets/thumb-hand.png",
+  "page": "https://openclipart.org/detail/1006/pointing-hand",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "pointing hand",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1006"
+ },
  "toad": {
   "picture": "~/.cache/bentfables/sources/puppets/toad.png",
   "page": "https://commons.wikimedia.org/wiki/File:Toad_2_(PSF).png",
@@ -5648,6 +8044,14 @@
   "what": "Toad 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Toad_2_%28PSF%29.png/1920px-Toad_2_%28PSF%29.png"
+ },
+ "toad-from-above": {
+  "picture": "~/.cache/bentfables/sources/puppets/toad-from-above.png",
+  "page": "https://archive.org/details/twolittlesavages00setouoft/page/n349",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "toad from above, from \u201cTwo little savages\u201d ([191)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/twolittlesavages00setouoft/page/n349_w2800.jpg"
  },
  "tobacco": {
   "picture": "~/.cache/bentfables/sources/puppets/tobacco.png",
@@ -5666,6 +8070,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Tomcod_%28PSF%29.png/1920px-Tomcod_%28PSF%29.png"
  },
+ "top-hat": {
+  "picture": "~/.cache/bentfables/sources/puppets/top-hat.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Top-hat-vector-illustration/16640.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Top hat vector illustration",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16640"
+ },
  "tortoise": {
   "picture": "~/.cache/bentfables/sources/puppets/tortoise.png",
   "page": "https://commons.wikimedia.org/wiki/File:Tortoise_(PSF).png",
@@ -5682,6 +8094,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Toucan_%28PSF%29.png/1920px-Toucan_%28PSF%29.png"
  },
+ "tough-guy": {
+  "picture": "~/.cache/bentfables/sources/puppets/tough-guy.png",
+  "page": "https://openclipart.org/detail/360/tough-guy",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "tough guy",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/360"
+ },
+ "touring-car": {
+  "picture": "~/.cache/bentfables/sources/puppets/touring-car.png",
+  "page": "https://openclipart.org/detail/167224/old-buick",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old buick",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/167224"
+ },
  "towhee": {
   "picture": "~/.cache/bentfables/sources/puppets/towhee.png",
   "page": "https://commons.wikimedia.org/wiki/File:Towhee_(PSF).png",
@@ -5689,6 +8117,22 @@
   "what": "Towhee (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Towhee_%28PSF%29.png/1920px-Towhee_%28PSF%29.png"
+ },
+ "toy-robot": {
+  "picture": "~/.cache/bentfables/sources/puppets/toy-robot.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/toy-robot-vector-image/7441.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "toy robot vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/7441"
+ },
+ "toy-soldier": {
+  "picture": "~/.cache/bentfables/sources/puppets/toy-soldier.png",
+  "page": "https://openclipart.org/detail/14331/toy-soldier",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "toy soldier",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/14331"
  },
  "tractor": {
   "picture": "~/.cache/bentfables/sources/puppets/tractor.png",
@@ -5795,6 +8239,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Woman_playing_trumpet_%28PSF%29.png/1920px-Woman_playing_trumpet_%28PSF%29.png"
  },
+ "trunk": {
+  "picture": "~/.cache/bentfables/sources/puppets/trunk.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Antique-suitcase-vector-image/74588.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Antique suitcase vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/74588"
+ },
  "tuba": {
   "picture": "~/.cache/bentfables/sources/puppets/trumpet.png",
   "page": "https://commons.wikimedia.org/wiki/File:Trumpet_(PSF).png",
@@ -5877,6 +8329,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Turtle_Dove_%28PSF%29.png/1920px-Turtle_Dove_%28PSF%29.png"
  },
+ "typewriter": {
+  "picture": "~/.cache/bentfables/sources/puppets/typewriter.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Classic-typewriter/73184.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Classic typewriter",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/73184"
+ },
  "tyrannosaurus": {
   "picture": "~/.cache/bentfables/sources/puppets/tyrannosaurus.png",
   "page": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_(PSF).png",
@@ -5917,6 +8377,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Unicycle_%28PSF%29.png/1280px-Unicycle_%28PSF%29.png"
  },
+ "upright-piano": {
+  "picture": "~/.cache/bentfables/sources/puppets/upright-piano.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Piano/42839.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Piano",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/42839"
+ },
  "valley-cliffs": {
   "picture": "~/.cache/bentfables/sources/puppets/valley-cliffs.png",
   "page": "https://archive.org/details/specimenbookofel00paci",
@@ -5925,6 +8393,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/specimenbookofel00paci",
   "alpha": true
+ },
+ "van-truck": {
+  "picture": "~/.cache/bentfables/sources/puppets/van-truck.png",
+  "page": "https://openclipart.org/detail/16320/old-medium-truck",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old medium truck",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/16320"
  },
  "varied-thrush": {
   "picture": "~/.cache/bentfables/sources/puppets/varied-thrush.png",
@@ -5966,6 +8442,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/details/fencesgatesbridg00martiala",
   "alpha": true
+ },
+ "vintage-cyclist": {
+  "picture": "~/.cache/bentfables/sources/puppets/vintage-cyclist.png",
+  "page": "https://openclipart.org/detail/294274/vintage-cyclist",
+  "author": "Firkin (Openclipart)",
+  "what": "vintage cyclist",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/294274"
  },
  "vireo": {
   "picture": "~/.cache/bentfables/sources/puppets/vireo.png",
@@ -6016,6 +8500,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Vulture_2_%28PSF%29.png/1920px-Vulture_2_%28PSF%29.png"
  },
+ "waffle-iron": {
+  "picture": "~/.cache/bentfables/sources/puppets/waffle-iron.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Waffle-iron-and-waffle-vector-image/5561.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Waffle iron and waffle vector image",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/5561"
+ },
  "wagon": {
   "picture": "~/.cache/bentfables/sources/puppets/wagon.png",
   "page": "https://commons.wikimedia.org/wiki/File:Wagon_(PSF).png",
@@ -6024,6 +8516,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Wagon_%28PSF%29.png/1920px-Wagon_%28PSF%29.png"
  },
+ "wagon-truck": {
+  "picture": "~/.cache/bentfables/sources/puppets/wagon-truck.png",
+  "page": "https://openclipart.org/detail/16318/old-light-truck",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old light truck",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/16318"
+ },
  "wagtail": {
   "picture": "~/.cache/bentfables/sources/puppets/wagtail.png",
   "page": "https://commons.wikimedia.org/wiki/File:Wagtail_Pied_(PSF).png",
@@ -6031,6 +8531,30 @@
   "what": "Wagtail Pied (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Wagtail_Pied_%28PSF%29.png/1280px-Wagtail_Pied_%28PSF%29.png"
+ },
+ "waiter": {
+  "picture": "~/.cache/bentfables/sources/puppets/waiter.png",
+  "page": "https://openclipart.org/detail/201546/waiter",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "waiter",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/201546"
+ },
+ "walking-gentleman": {
+  "picture": "~/.cache/bentfables/sources/puppets/walking-gentleman.png",
+  "page": "https://openclipart.org/detail/292194/gentleman-5",
+  "author": "Firkin (Openclipart)",
+  "what": "gentleman 5",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/292194"
+ },
+ "wall-telephone": {
+  "picture": "~/.cache/bentfables/sources/puppets/wall-telephone.png",
+  "page": "https://openclipart.org/detail/201543/old-telephone",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "old telephone",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/201543"
  },
  "walnut": {
   "picture": "~/.cache/bentfables/sources/puppets/walnut.png",
@@ -6106,6 +8630,14 @@
   "what": "Water spaniel (PSF-W1030004 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Water_spaniel_%28PSF-W1030004_%28cropped%29%29.png/1920px-Water_spaniel_%28PSF-W1030004_%28cropped%29%29.png"
+ },
+ "water-wheel": {
+  "picture": "~/.cache/bentfables/sources/puppets/water-wheel.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Water-wheel/64621.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Water wheel",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/64621"
  },
  "watermelon": {
   "picture": "~/.cache/bentfables/sources/puppets/watermelon.png",
@@ -6294,6 +8826,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Willet_%28line_art%29_%28PSF-W1030005_%28cropped%29%29.png/1920px-Willet_%28line_art%29_%28PSF-W1030005_%28cropped%29%29.png"
  },
+ "windmill": {
+  "picture": "~/.cache/bentfables/sources/puppets/windmill.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Windmill-vector-symbol/3469.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Windmill vector symbol",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/3469"
+ },
  "windsor-chair": {
   "picture": "~/.cache/bentfables/sources/puppets/windsor-chair.png",
   "page": "https://commons.wikimedia.org/wiki/File:Windsor_Chair_(PSF).png",
@@ -6301,6 +8841,14 @@
   "what": "Windsor Chair (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Windsor_Chair_%28PSF%29.png/1920px-Windsor_Chair_%28PSF%29.png"
+ },
+ "winged-hourglass": {
+  "picture": "~/.cache/bentfables/sources/puppets/winged-hourglass.png",
+  "page": "https://openclipart.org/detail/4398/time-flies",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "time flies",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/4398"
  },
  "winter-tree": {
   "picture": "~/.cache/bentfables/sources/puppets/winter-tree.png",
@@ -6320,6 +8868,30 @@
   "url": "https://archive.org/details/atmosphere00flamiala",
   "alpha": true
  },
+ "witch-and-cat": {
+  "picture": "~/.cache/bentfables/sources/puppets/witch-and-cat.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Very-old-witch-on-broom-vector-clip-art/15622.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Very old witch on broom vector clip art",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/15622"
+ },
+ "witch-flying": {
+  "picture": "~/.cache/bentfables/sources/puppets/witch-flying.png",
+  "page": "https://openclipart.org/detail/10372/witch-on-a-broom-stick",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "witch on a broom stick",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/10372"
+ },
+ "witch-old": {
+  "picture": "~/.cache/bentfables/sources/puppets/witch-old.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Witch-and-cat/40532.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Witch and cat",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/40532"
+ },
  "wolf": {
   "picture": "~/.cache/bentfables/sources/puppets/wolf.png",
   "page": "https://commons.wikimedia.org/wiki/File:Wolf_(PSF).png",
@@ -6327,6 +8899,14 @@
   "what": "Wolf (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Wolf_%28PSF%29.png/1920px-Wolf_%28PSF%29.png"
+ },
+ "wolf-face": {
+  "picture": "~/.cache/bentfables/sources/puppets/wolf-face.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n58",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "head of a wolf, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n58_w2800.jpg"
  },
  "wolf-standing": {
   "picture": "~/.cache/bentfables/sources/puppets/wolf3.png",
@@ -6377,6 +8957,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Man_with_ax_%28PSF%29.png/960px-Man_with_ax_%28PSF%29.png"
  },
+ "wooden-bucket": {
+  "picture": "~/.cache/bentfables/sources/puppets/wooden-bucket.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Wooden-bucket/52768.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Wooden bucket",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/52768"
+ },
+ "wooden-spoon": {
+  "picture": "~/.cache/bentfables/sources/puppets/wooden-spoon.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Cooking-spoon/50514.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Cooking spoon",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/50514"
+ },
  "woodpecker": {
   "picture": "~/.cache/bentfables/sources/puppets/woodpecker2.png",
   "page": "https://commons.wikimedia.org/wiki/File:Woodpecker_2_(PSF).png",
@@ -6408,6 +9004,14 @@
   "what": "Xylophone with girl (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Xylophone_with_girl_%28PSF%29.png/1280px-Xylophone_with_girl_%28PSF%29.png"
+ },
+ "yard-pump": {
+  "picture": "~/.cache/bentfables/sources/puppets/yard-pump.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-water-pump/16798.html",
+  "author": "publicdomainvectors.org (author not named)",
+  "what": "Vector graphics of water pump",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/download/16798"
  },
  "yellowhammer": {
   "picture": "~/.cache/bentfables/sources/puppets/yellowhammer.png",

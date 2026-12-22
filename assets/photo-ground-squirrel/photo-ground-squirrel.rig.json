@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-ground-squirrel",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        214,
+        425
+      ],
+      "at": [
+        336,
+        874
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        137,
+        203
+      ],
+      "at": [
+        290,
+        48
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

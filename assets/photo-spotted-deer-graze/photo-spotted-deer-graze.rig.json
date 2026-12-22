@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-spotted-deer-graze",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        373,
+        328
+      ],
+      "at": [
+        415,
+        514
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        99,
+        95
+      ],
+      "at": [
+        725,
+        292
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        8
+      ]
+    }
+  ]
+}

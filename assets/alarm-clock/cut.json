@@ -1,0 +1,25 @@
+{
+  "figure": "alarm-clock",
+  "source": {
+    "path": "~/.cache/bentfables/sources/alarm-clock-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Small-vintage-alarm-clock-vector-graphics/16671.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "08dd6151a28e42bd28377350c5f9dfddf73fcae00f6ed6c137bf8cc0a43934a7"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "35526378f7eaea0318fdbbe897b0d7ea9e8a5143b68db33b4d15f69bd7560c89"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gravestone-jack",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        306
+      ],
+      "at": [
+        632,
+        312
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "figure": "oil-lamp",
+  "source": {
+    "path": "~/.cache/bentfables/sources/oil-lamp-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Oil-lamp/61689.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a4b24fe89dbea3f5c31f758ee73f6577a582aadc77ba3dace20d3e60d2313822"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "fdd8f80c2659e5fa5480a65500f0a736bf70139b9964b3f77a47d53aac94cc91"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        773,
+        -10
+      ],
+      [
+        974,
+        -10
+      ],
+      [
+        974,
+        1275
+      ],
+      [
+        773,
+        1275
+      ]
+    ]
+  ]
+}

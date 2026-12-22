@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cigar-walker",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        198,
+        68
+      ],
+      "at": [
+        37,
+        513
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        190,
+        557
+      ],
+      "at": [
+        551,
+        769
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "street-lamp",
+  "source": {
+    "path": "~/.cache/bentfables/sources/street-lamp-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Old-lamp-drawing/61710.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "69208fae17aef99ee483ca7796530dab1e709e2f1d2162c6231dd90b5979c7c7"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "cbb2ab343319e0d9b3b0ed83ef8807fb466d55bd6a896948ba5e70719f095e6c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

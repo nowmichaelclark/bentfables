@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "field-gun",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        302
+      ],
+      "at": [
+        632,
+        308
+      ],
+      "z": 4
+    }
+  ]
+}

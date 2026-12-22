@@ -1,0 +1,25 @@
+{
+  "figure": "father-time",
+  "source": {
+    "path": "~/.cache/bentfables/sources/father-time-flat.png",
+    "page": "https://openclipart.org/detail/10269/father-time",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "ae93f0af296c25d895d2e0b30e502af136b350bfea9d1e9b8e14a22a30cb560c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "be2a914ca14d360cd61f3c6c34ace10f83e00cd1e32c1c23666d5d375a1298e0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

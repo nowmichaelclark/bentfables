@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thumb-hand",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        338
+      ],
+      "at": [
+        670,
+        353
+      ],
+      "z": 4
+    }
+  ]
+}

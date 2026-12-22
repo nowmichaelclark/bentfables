@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "picnic-basket",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        408
+      ],
+      "at": [
+        631,
+        414
+      ],
+      "z": 4
+    }
+  ]
+}

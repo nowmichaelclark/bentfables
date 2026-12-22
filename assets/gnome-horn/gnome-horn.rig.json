@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gnome-horn",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        132,
+        132
+      ],
+      "at": [
+        677,
+        847
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        592,
+        656
+      ],
+      "at": [
+        606,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "langoustine",
+  "parts": [
+    {
+      "name": "lclaw",
+      "file": "parts/lclaw.png",
+      "parent": "body",
+      "pin": [
+        251,
+        605
+      ],
+      "at": [
+        292,
+        292
+      ],
+      "z": -1,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "rclaw",
+      "file": "parts/rclaw.png",
+      "parent": "body",
+      "pin": [
+        38,
+        605
+      ],
+      "at": [
+        430,
+        292
+      ],
+      "z": -1,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        163,
+        72
+      ],
+      "at": [
+        361,
+        455
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        354,
+        252
+      ],
+      "at": [
+        370,
+        565
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -103,76 +103,163 @@ accordion-player cut front
 acorn item
 acrobat ground front
 airedale ground right
+alarm-clock item
 albatross ground left
+alligator ground left
+alligator-terrapin ground right
 anaconda ground right
+anchor item
 anchovy water left
+angry-man ground front
 anhinga perch left
 ant flat
 anvil item
 aphid air front
 apple item
+apple-cut item
 archer ground right
 armadillo ground left
+armchair item
+armchair-reader ground right
 aster plant
+astronaut air front-left
 autoharp item
 axe item
+axolotl water right
+bacon item
 badger ground right
 bagpiper cut front
+baker-mixing cut left
+baker-table ground front
+balance-scale item
 bald-eagle perch right
+balloon-basket hang front
+balloon-boat air
+balloon-ship air
 baltimore-oriole perch right
 banded-moth air front
 banjo-player cut front
+banquet-table item
+bare-leg sprig
 barn place
 barrel item
+barrel-drum item
+barrel-oak item
+bartender cut front
+baseball-batter ground left
+baseball-catch air right
+baseball-runner air front-left
 basket item
+basketball-player air left
 bass-player ground front
 basset-hound ground right
+bat-flying air front
+bathtub item
 batter ground right
 beagle ground right
 bear-cub ground left
 bear-cub-standing ground right
+bear-sitting-wave ground left
 bearded-goat ground right
 beaver ground right
 bedbug flat
 beech-tree plant
+beer-man cut left
 beetle flat
 belfry cut front
+bell-arch ground
 belle ground left
+bevel-gears item left
 bi-plane air left
+bill-man ground right
+binocular-man ground left
+biplane-side air left
 birch-tree plant
+bird-claw sprig
 bird-nest hang
 bird-spider flat
+birdcage-round item
+birdcage-tall item
 bison ground left
 bittern ground right
 bittersweet sprig
 black-bear ground left
 black-snake ground left
+black-snake-coiled ground right
 black-vulture perch left
 blackberry sprig
 bobcat ground right
 bobwhite ground left
+bonnet-skater ground right
+bowlegged-man ground front
 box-turtle ground right
 boxers ground right
+boy-on-wolf ground left
+bread-loaf item
+brick-chimney cut
 buck ground right
+bulb-man cut front
+bullfrog ground left
 bullhead water right
 bumblebee air front
+burying-beetle flat
+businessman ground front-left
+butcher cut front
 butterfly air front
+butterfly-dark air front
 cabbage-butterfly air front
+cake-and-pie item
 camel ground right
+campfire-wood item
+cannon wheels left
+cannon-ink item
+cannon-ornate item
+capybara ground left
+car-1915 ground front-left
+card-magician cut front-left
 carpenter-moth air front
 carriage wheels left
+carved-chair item
+cat-crouching ground right
 cat-face-black cut front
 cat-face-siamese cut front
 cat-face-tabby cut front
+cat-fluffy ground right
+cat-lying ground front-left
+cat-prowling ground right
+cat-spotted-sitting ground left
+cat-tabby-sitting ground right
+cat-tabby-standing ground right
+cat-tuxedo ground front
 caterpillar ground right
+cauldron item
+chandelier hang
+chef-tray cut front
+church-bell hang
 cicada air front
+cigar-walker ground left
 clapper-rail ground right
+clock-face item
+clock-hand-long item
+clock-hand-short item
+clock-tower ground
 cloud air front
 cloud-hollar air
+clown ground front
 cod water left
+coffee-pot item
 coiled-snake ground left
+conductor-bend air left
+conductor-high ground right
+conductor-point ground left
+conductor-reach air right
+cook-stove item
+cookie-jar item
 coral-snake flat
 corgi ground left
+corn-broom item
+corn-ear item
+cottage ground
 cotton-plant plant
 cottonmouth ground right
 cougar ground front-left
@@ -180,32 +267,45 @@ covered-wagon wheels left
 cowbird perch right
 coyote ground left
 crab flat
+crab-long-legs flat
+crab-masked flat
+crab-swimming flat
+cracked-bell hang
 crane ground left
+crane-flying air left
 crane-truck wheels right
 crate item
 crawfish flat
 cricket ground left
 crocodile ground left
+crooked-house ground
 croquet-girl ground right
 crossbill perch right
 crosscut-saw item
 crow perch left
+crow-calling perch left
 crow-face cut right
 crow-flying air front
 crow-perched perch right
+crowned-man ground front
+crowned-skull item
 cuckoo perch left
 curlew ground left
 curly-retriever ground right
 curtsy-girl ground front
 cuttlefish water front
+cuttlefish-above water front
 dace water left
 dachshund ground left
 daddy-longlegs flat
 dalmatian ground right
+dancing-skeleton air front
+dapper-man ground left
 darter water left
 deaths-head-moth air front
 deer ground left
 demijohn item
+devil-hat item front
 dirigible air left
 diver water left
 doberman ground left
@@ -219,33 +319,45 @@ dogwood sprig
 dolphin water left
 dolphin-side water left
 donkey ground right
+door-knocker hang
 dory-boat float left
 double-bass-player ground front
 dove perch left
 dovecote cut front
 dragon ground left
+dragon-kettle item
 dragonfly air front
 dragonfly-large air right
 dromedary ground left
+drum item
 drum-major ground front
+drummer-boy ground front-right
 duck ground left
 dulcimer-player cut front
+dunce-boy ground right
 dunlin ground left
+dutch-woman ground right
 eagle air front
 earthworm ground left
 eel water left
+eggs-in-bowl item
 egret ground left
+electric-fan item
 elephant ground left
 emu ground right
 english-setter ground right
 eruption-cloud air
 euphonium-player cut left
 evergreen plant
+fairy-castle ground
 falcon perch left
 fallow-deer ground left
 farmer ground right
+fat-gentleman ground left
+father-time ground right
 faun ground left
 fawn ground left
+feather item
 fence place
 fence-corner place
 fence-poles place
@@ -256,6 +368,7 @@ fern-tall plant
 fiddlehead plant
 fiddler cut right
 fiddler-crab ground front
+field-gun item
 finch perch right
 fire-engine wheels right
 firefly flat
@@ -265,10 +378,12 @@ firework-one air
 fisher ground left
 fisherman ground left
 flamingo ground right
+flat-iron-electric item
 flatcar wheels right
 flatfish water left
 flea ground left
 flicker perch left
+floating-lady ground front
 flood-gate place
 flounder water right
 flute-player cut right
@@ -276,15 +391,23 @@ fly-walking ground left
 flycatcher perch right
 flying-fish air right
 flying-squirrel air left
+flywheel-engine item
+football-runner ground left
 forest-front place
 forest-lake place
 fox ground left
+fox-face-front cut front
+fox-jumping ground left
+fox-sitting ground right
 fox-snarling ground left
 fox-terrier ground right
 foxhound ground left
 french-horn item
 frigatebird perch left
 frog ground left
+frog-mandolin ground front
+frog-seen-from-above flat
+front-door ground
 front-porch place
 fungus sprig
 gadfly flat
@@ -293,12 +416,17 @@ game-cock ground left
 gannet ground left
 garden-rake item
 garfish water left
+gate-leaf ground
+genie-lamp item
 gentleman ground front
 german-pointer ground left
 german-shepherd ground right
 geyser place
+giant-hand cut front
 giraffe ground right
+globe-man ground front-left
 gnat air front
+gnome-horn ground right
 goat ground right
 golden-retriever ground left
 goldenrod plant
@@ -311,37 +439,54 @@ goshawk perch right
 gourds item
 grackle ground left
 graduate ground right
+gramophone item
 grampus water left
+grand-gentleman ground front
+grand-piano item
 grape-branch sprig
 grapevine sprig
 grasshopper ground left
+gravestone-jack ground
 gray-wolf ground left
 grayling water left
 great-dane ground right
 great-horned-owl perch front
 grebe float left
+greek-jug item
 greyhound ground left
 griffin ground left
 grindstone ground left
+grinning-head cut front
 grizzly-bear ground right
 grosbeak perch right
 ground-hog ground right
 grouse ground right
+gruff-face cut front
 guernsey-cow ground left
 guinea-fowl ground right
 guinea-pig ground right
 guitar-player cut front
+ham item
 hammer item
 hammer-man cut front
 hammerhead water right
 hammock-reader hang
+hand-card cut front
+hand-dagger cut right
+hand-fan sprig
+hand-saw item
+hand-sign cut right
+hand-sword cut left
 handstand ground right
 hansom wheels right
 harlequin ground front
+harlequin-dancers ground left
 harmonica item
 harpist ground left
+hat-lady cut front-left
 hatchet item
 hawk perch left
+hawk-swooping air front
 hawthorn sprig
 hay-pitcher cut right
 hay-rack place
@@ -375,8 +520,12 @@ honeycomb item
 honeysuckle plant
 hoop-skirt ground front
 hornet air front
+horrified-man ground front
 horse ground left
+horse-rider-galloping ground right
 horsefly air front
+hot-air-balloon air
+hourglass item
 house-fly flat
 house-outline place
 houseboat float left
@@ -384,42 +533,74 @@ huckleberry sprig
 hummingbird air left
 hummingbird-hovering air right
 hummingbird-perched perch left
+humpty-dumpty ground front
 hurdler ground front-left
+hurry-man ground right
 husk sprig
 husky ground right
 ibis ground left
+ichneumon-wasp air front
 indigo-bunting perch left
+inkwell-quill item
+irate-gent ground right
 irish-setter ground left
 irish-terrier ground right
 irish-wolfhound ground right
+iron-bound-door ground
+iron-fence-ornate ground
 ivy sprig
+jack-lantern-goofy item
+jack-lantern-ink item
 jaguar ground left
 junco perch left
 kangaroo ground left
 kerchief-lady cut left
+kettle item
+kicking-boy ground left
 killdeer ground right
+kitten-playing ground left
+kitten-standing ground front
 kiwi ground right
 labrador ground right
+langoustine flat
+lantern item
 lapwing ground left
+laughing-banker cut front
+laughing-head cut front
+laughing-man ground front
 lava-burst place
 leaf-rake item
 lean-to place
+leaning-tower ground
+lectern item
+lighthouse ground
+limousine wheels right
 llama ground left
 load-carrier ground left
 lobster flat
+locomotive wheels right
+locust ground left
+log-cabin-ink ground
 logger ground left
 loon ground right
 lunar-rocks place
+magic-lantern item
+magician cut right
+magnifying-glass item
+mailbox ground
 manatee water right
 manta-ray water front
 mantis perch right
 marimba-players ground left
 marsh-hen ground left
 marten ground right
+mason-jar item
 mason-wasp air front
 meadowlark perch right
+meat-grinder item
 merino-sheep ground left
 mesa place
+milk-can item
 millipede flat
 mole ground left
 mole-digging ground right
@@ -437,6 +618,7 @@ motorists wheels front-right
 mourning-dove perch right
 mouse ground right
 mud-puppy water right
+muff-lady ground front
 mule ground right
 muscovy-duck ground right
 mushroom plant
@@ -446,21 +628,43 @@ music-strip item
 narwhal water right
 natterjack ground right
 newfoundland ground left
+newsboy ground left
 newt flat
 nighthawk perch left
+nighthawk-flying air left
 noddy perch left
+north-wind air left
 nuthatch perch left
+ocean-liner water front-left
 octopus water front
+octopus-arms-spread water front
+octopus-curling water front
+octopus-round water front
+oil-lamp item
 okra sprig
+old-boots item
+old-key item
 old-man cut right
+old-man-cane ground front
+old-man-pointing ground left
 old-mill place
+old-nag-rider ground right
+old-telephone item
+old-train wheels right
+omnibus wheels left
+open-book item
+open-car wheels right
+open-hand cut front
+open-mouth flat front
 opera-glasses-lady cut left
 opossum ground left
 organ-grinder ground left
 oriole perch right
+ornate-mirror item
 osprey perch left
 ostrich ground right
 otter ground right
+oval-frame item
 ovenbird perch left
 owl ground right
 owl-flying air left
@@ -468,11 +672,15 @@ ox-team ground right
 pack-mule ground front-left
 palm-tree plant
 pampas-grass plant
+paperboy ground left
 parachutist air front
 parrot perch right
 partridge ground right
+party-mask item
+passenger-liner water right
 passionflower sprig
 peach sprig
+peach-branch sprig
 peacock ground front
 peahen ground right
 pecan sprig
@@ -487,23 +695,35 @@ petrel air left
 phaeton wheels left
 pheasant perch right
 phoebe perch left
+phonograph item
+photo-acorn item
+photo-arctic-fox-dark ground left
 photo-armadillo ground left
 photo-barn place
 photo-bear ground right
+photo-beaver ground right
+photo-brown-bear ground right
 photo-bubble air
 photo-candle-flame item
 photo-cloud-big air
 photo-comet air
 photo-cotton-boll sprig
 photo-cotton-open sprig
+photo-coyote ground left
+photo-coyote-howl cut left
 photo-deer ground left
+photo-deer-trot ground left
+photo-doe ground right
 photo-fire-ball air
+photo-fish-front cut front
 photo-flame-blue item
+photo-ground-squirrel ground front-right
 photo-hay-bale item
 photo-hillside place
 photo-jack-o-lantern item
 photo-jack-smile item
 photo-jack-yell item
+photo-koi-mouth water front
 photo-lightning air
 photo-lightning-thin air
 photo-lightning-tree air
@@ -516,6 +736,8 @@ photo-mushroom plant
 photo-mushroom-round plant
 photo-oak-broken plant
 photo-opossum ground left
+photo-osprey-fish air right
+photo-palm-squirrel ground left
 photo-pine-edge place
 photo-pine-tops place
 photo-pumpkin-little item
@@ -523,6 +745,7 @@ photo-pumpkin-round item
 photo-pumpkin-straight-stem item
 photo-pumpkin-tall-stem item
 photo-rapids place
+photo-red-fox ground right
 photo-river-wave place
 photo-scarecrow ground front
 photo-sea-gale place
@@ -532,6 +755,10 @@ photo-smoke-bank place
 photo-smoke-billow air
 photo-smoke-column air
 photo-smoke-low place
+photo-spotted-deer-graze ground right
+photo-squirrel ground right
+photo-squirrel-cone ground left
+photo-squirrel-front ground front
 photo-stone-house place
 photo-stone-wall place
 photo-sun-badge air
@@ -547,7 +774,13 @@ photo-truck-studebaker wheels left
 photo-turkey ground left
 photo-turkey-walking ground right
 photo-waterfall place
+photo-white-rabbit ground left
+photographer cut front
+piano-hoist hang
 picket-fence place
+picnic-basket item
+picture-frame item
+pie-slice item
 pierrot ground front
 pig ground left
 pigeon ground right
@@ -555,23 +788,30 @@ pine-cone sprig
 pitcher ground front
 pitcher-jug item
 pixie ground front
+plank-man ground right
 plover ground left
 plymouth-rock-hen ground right
+pocket-watch item
 pointer ground right
+pointing-hand sprig
 poison-ivy sprig
 polar-bear ground left
 polecat ground left
 pollock water left
+pondering-chef ground front
 poodle ground left
 porch place
 porch-swing ground front
 porcupine ground right
 porpoise water left
+portable-engine item
 post-beetle flat
+pot-pie item
 potato-beetle flat
 potter ground left
 potter-man ground left
 prairie-chicken ground right
+prawn water front
 preacher ground front
 pronghorn ground left
 ptarmigan ground left
@@ -580,12 +820,14 @@ puffin ground right
 pug ground right
 puma ground right
 pumpkin item
+pup-tent ground
 puppet-theater item
 quail ground right
 queen cut front-right
 raccoon ground left
 raccoon-walking ground right
 raft-boys float front
+rag-doll item
 ragweed plant
 rail-gate place
 ram ground left
@@ -593,6 +835,7 @@ rattlesnake ground right
 raven perch right
 raven-branch perch right
 raven-perched perch left
+reaper-hourglass cut front
 recorder-girl cut front-right
 redbud sprig
 redstart perch right
@@ -601,32 +844,49 @@ regal-moth air front
 reindeer ground left
 retriever-duck ground left
 rhinoceros ground right
+rich-man ground left
 rider ground left
+ring-magician cut front-left
 ringtail ground right
 roach water right
 roadster wheels front-left
+roadster-side wheels left
+roast-turkey item
 robin ground right
+robot-man ground front
 rock-bridge place
+rocker-ladder-back item
+rocker-spindle item
+rocketship air front
 rocking-chair item
 roller-skate item
 rook perch right
 rooster-tall ground left
+rope-coil item
+rose-beetle flat
 rowboat float right
+royal-crown item
 royal-fern plant
 ruff-man cut front
+running-man ground right
 rustic-bridge place
+sad-banker cut front
 saddle item
 sailboat float right
+sailor-telescope ground right
 saint-bernard ground right
+salamander-side ground left
 salmon water left
 sandpiper ground right
 sapsucker perch left
 sassafras sprig
+saucepan item
 sawfish water left
 saxophone item
 scarecrow ground front
 schnauzer ground left
 schooner float right
+scissors item
 scissortail perch left
 scorpion flat
 scotch-terrier ground right
@@ -646,10 +906,12 @@ sea-storm place
 sea-swell place
 sea-turtle water left
 seahorse water left
+seaplane-old air right
 sedges plant
 see-saw ground right
 sensitive-fern plant
 setter ground left
+sewing-hands cut front
 shad water left
 shadow-man ground right
 shark water left
@@ -657,17 +919,25 @@ sheep ground right
 sheepshead water left
 sheldrake ground left
 shetland-pony ground right
+ships-wheel item front
+shop-scales item front
 shorthorn ground right
 shrew ground right
 shrike perch left
 shrimp water right
+shrugging-man ground front
+side-chair item
 sign-board place
 signpost place
 silo place
+skater ground right
 skeleton ground front
+skeleton-dandy ground left
 skillet item
 skimmer air left
 skua ground right
+skull item
+skull-cigar cut front-right
 skylark ground left
 sleigh wheels left
 slicker ground front
@@ -679,6 +949,8 @@ small-owl perch front
 smelt water left
 smoke-plume air
 snail ground right
+snail-crawling ground left
+snail-roman ground right
 snapping-turtle ground right
 snare-drum item
 snipe ground left
@@ -691,15 +963,19 @@ snowflake-6 air
 snowflake-8 air
 snowy-egret ground left
 snowy-owl ground front
+sofa item
+sore-back-man cut right
 sousaphone-player cut front
 southwester-man cut right
 soybean plant
 sparrow ground left
 sparrow-hawk perch left
+sparrow-singing ground right
 sperm-whale water left
 spider flat
 spider-web hang
 spinner ground left
+spiny-lobster flat
 splash-bell float
 splash-burst float
 splash-column float
@@ -722,23 +998,32 @@ squab ground right
 squash item
 squash-round item
 squid water right
+squid-above water front
 squirrel ground right
+squirrel-eating ground left
 stag ground right
 stagecoach wheels left
+stake-truck ground front-right
 star-shaded air
 starfish flat
 starling perch left
 station-wagon wheels right
+steam-car ground front-right
 steamship float left
 steeple cut front
+step-ladder item
 sternwheeler float right
 stile place
 stingray water left
 stoat ground right
+stock-pot item
+stone-bridge ground
+stone-fireplace ground
 stone-wall place
 stone-wall-rail place
 stook place
 stork ground right
+street-lamp hang
 street-organ wheels right
 streetcar wheels front-right
 stroller item
@@ -746,11 +1031,15 @@ sturgeon water left
 sucker-fish water left
 sugar-cane plant
 sugar-maple sprig
+suit-of-armor ground front
+suitcase item
+suitcase-man ground front-right
 sulky wheels right
 sulphur-butterfly air front
 sumac plant
 summer-tree plant
 summer-trees plant
+sun-face hang front
 sun-halo air
 sun-woodcut air
 sunfish water left
@@ -761,11 +1050,14 @@ swan float right
 swarm hang
 sweet-fern plant
 swift air left
+swift-diving air front
 swift-gliding air left
+sword-in-anvil item
 swordfish water left
 sycamore sprig
 tadpole water left
 tanager perch right
+tandem-bicycle item
 tandem-riders wheels left
 tarantula flat
 tarpon water left
@@ -775,20 +1067,31 @@ teal ground right
 teal-drake ground left
 teapot item
 teasel plant
+teddy-piper ground left
+telescope-lady ground right
 tent place
 tern ground left
 tern-standing ground left
 terrier ground right
 thistle plant
 thrasher perch left
+three-banded-armadillo ground right
 thresher ground left
+throne item
 thrush ground left
+thumb-hand cut right
 toad ground right
+toad-from-above flat
 tobacco plant
 tomcod water left
+top-hat item
 tortoise ground left
 toucan perch right
+tough-guy cut front
+touring-car wheels left
 towhee ground left
+toy-robot item
+toy-soldier ground front
 tractor wheels front-left
 trampoline item
 trellis place
@@ -802,6 +1105,7 @@ trough item
 trout water left
 trumpet-long item
 trumpeter cut right
+trunk item
 tuba item
 tuba-player cut front
 tugboat float left
@@ -812,25 +1116,34 @@ turbot water left
 turkey ground left
 turkey-buzzard perch left
 turtle-dove perch left
+typewriter item
 tyrannosaurus ground left
 ukulele-player cut front
 umbrella-lady cut front
 underwing-moth air front
 unicyclist wheels front
+upright-piano item
 valley-cliffs place
+van-truck wheels left
 varied-thrush perch right
 velvet-ant ground right
 veranda place
 vesper-sparrow perch left
 vine-gate place
+vintage-cyclist wheels left
 vireo perch left
 vizsla ground right
 volcano place
 vole ground right
 vulture perch right
 vulture-hunched ground left
+waffle-iron item
 wagon wheels right
+wagon-truck ground left
 wagtail ground right
+waiter ground front
+walking-gentleman ground front
+wall-telephone hang front
 walnut sprig
 walrus ground right
 warbler perch left
@@ -840,6 +1153,7 @@ water-drop-column float
 water-lily float right
 water-ripple float
 water-spaniel ground right
+water-wheel item
 watermelon item
 waterspout place
 wave-kuniyoshi place
@@ -863,20 +1177,29 @@ whiting water left
 widgeon ground right
 wild-boar ground left
 willet ground left
+windmill ground
 windsor-chair item
+winged-hourglass air front
 winter-tree plant
 winter-trees plant
+witch-and-cat air left
+witch-flying air left
+witch-old ground left
 wolf ground right
+wolf-face cut front
 wolf-standing ground right
 wolverine ground left
 woodchuck ground left
 woodcock ground right
 woodcock-standing ground left
 woodcutter ground front
+wooden-bucket item
+wooden-spoon item
 woodpecker perch left
 wren perch right
 wren-singing ground left
 xylophone-player cut left
+yard-pump item
 yellowhammer perch left
 yorkshire ground front-right
 zebra ground right

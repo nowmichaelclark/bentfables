@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hot-air-balloon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        380,
+        626
+      ],
+      "at": [
+        386,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

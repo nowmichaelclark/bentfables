@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wall-telephone",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        290,
+        654
+      ],
+      "at": [
+        305,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

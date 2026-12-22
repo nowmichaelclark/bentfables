@@ -1,0 +1,25 @@
+{
+  "figure": "roast-turkey",
+  "source": {
+    "path": "~/.cache/bentfables/sources/roast-turkey-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Roast-turkey/83074.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "f56407bedfb3f1eeb188a576099468dbfa9fe55502c5ea4541f9a9201c083e33"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "21c627159e1271c3100e4c4452e3e9a7219515f24b6462326be62fe53cd9fd84"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "angry-man",
+  "parts": [
+    {
+      "name": "arm_left",
+      "file": "parts/arm_left.png",
+      "parent": "body",
+      "pin": [
+        149,
+        516
+      ],
+      "at": [
+        118,
+        254
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        12
+      ]
+    },
+    {
+      "name": "arm_right",
+      "file": "parts/arm_right.png",
+      "parent": "body",
+      "pin": [
+        77,
+        513
+      ],
+      "at": [
+        574,
+        303
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        406,
+        525
+      ],
+      "at": [
+        540,
+        801
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        192,
+        373
+      ],
+      "at": [
+        343,
+        327
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        341,
+        137
+      ],
+      "at": [
+        221,
+        553
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

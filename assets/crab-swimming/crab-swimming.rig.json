@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crab-swimming",
+  "parts": [
+    {
+      "name": "llegs",
+      "file": "parts/llegs.png",
+      "parent": "body",
+      "pin": [
+        319,
+        74
+      ],
+      "at": [
+        150,
+        402
+      ],
+      "z": -1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "rlegs",
+      "file": "parts/rlegs.png",
+      "parent": "body",
+      "pin": [
+        75,
+        80
+      ],
+      "at": [
+        390,
+        397
+      ],
+      "z": -1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "lpad",
+      "file": "parts/lpad.png",
+      "parent": "body",
+      "pin": [
+        239,
+        57
+      ],
+      "at": [
+        208,
+        514
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "rpad",
+      "file": "parts/rpad.png",
+      "parent": "body",
+      "pin": [
+        21,
+        56
+      ],
+      "at": [
+        323,
+        514
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        262,
+        274
+      ],
+      "at": [
+        571,
+        305
+      ],
+      "z": 4
+    }
+  ]
+}

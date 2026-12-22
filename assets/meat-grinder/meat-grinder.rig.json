@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "meat-grinder",
+  "parts": [
+    {
+      "name": "crank",
+      "file": "parts/crank.png",
+      "parent": "body",
+      "pin": [
+        75,
+        679
+      ],
+      "at": [
+        687,
+        224
+      ],
+      "z": 3,
+      "limit": [
+        -45,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        376,
+        398
+      ],
+      "at": [
+        382,
+        859
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "owl-choir-moon",
+ "parts": [
+  {
+   "name": "hole",
+   "file": "owl-choir-moon-hole.png",
+   "pin": [
+    87,
+    54
+   ],
+   "at": [
+    560,
+    560
+   ],
+   "z": 1
+  },
+  {
+   "name": "body",
+   "file": "owl-choir-moon-body.png",
+   "pin": [
+    420,
+    424
+   ],
+   "at": [
+    430,
+    434
+   ],
+   "z": 2
+  },
+  {
+   "name": "jaw",
+   "file": "owl-choir-moon-jaw.png",
+   "pin": [
+    128,
+    20
+   ],
+   "at": [
+    580,
+    530
+   ],
+   "z": 3,
+   "parent": "body"
+  }
+ ]
+}

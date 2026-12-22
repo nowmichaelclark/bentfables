@@ -1,0 +1,82 @@
+{
+  "figure": "giant-hand",
+  "source": {
+    "path": "~/.cache/bentfables/sources/giant-hand-flat.png",
+    "page": "https://openclipart.org/detail/168136/man-stopped-by-giant-hand",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "719f2873694c15e3ac22419fd0098f729a8827e0004fbae4ae523179c5815aee"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "8c48a350f3af956efe7f339b1eb81ccd8b173ab64092c30cb0bbf06dacc36169"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        932,
+        800
+      ],
+      [
+        932,
+        701
+      ],
+      [
+        964,
+        658
+      ],
+      [
+        1096,
+        658
+      ],
+      [
+        1096,
+        1096
+      ],
+      [
+        943,
+        1096
+      ]
+    ],
+    [
+      [
+        0,
+        384
+      ],
+      [
+        318,
+        384
+      ],
+      [
+        438,
+        570
+      ],
+      [
+        548,
+        745
+      ],
+      [
+        680,
+        833
+      ],
+      [
+        680,
+        1370
+      ],
+      [
+        0,
+        1370
+      ]
+    ]
+  ]
+}

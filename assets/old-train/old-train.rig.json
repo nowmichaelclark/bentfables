@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "old-train",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        167
+      ],
+      "at": [
+        669,
+        203
+      ],
+      "z": 4
+    }
+  ]
+}

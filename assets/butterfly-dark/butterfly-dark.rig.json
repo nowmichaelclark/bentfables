@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "butterfly-dark",
+  "parts": [
+    {
+      "name": "lwing",
+      "file": "parts/lwing.png",
+      "parent": "body",
+      "pin": [
+        385,
+        267
+      ],
+      "at": [
+        86,
+        230
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "rwing",
+      "file": "parts/rwing.png",
+      "parent": "body",
+      "pin": [
+        119,
+        268
+      ],
+      "at": [
+        131,
+        230
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        105,
+        191
+      ],
+      "at": [
+        465,
+        247
+      ],
+      "z": 4
+    }
+  ]
+}

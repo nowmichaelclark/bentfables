@@ -1,0 +1,25 @@
+{
+  "figure": "old-key",
+  "source": {
+    "path": "~/.cache/bentfables/sources/old-key-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Key-vector-image/9170.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1b272eaebb15664a465f0fa0c7856b08acb7dca3e7137bb88e2cabfb56eb5092"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f694f9ebccf29d9f4fbd83ae5d693bbebda38da5d70f95404984a047dbd14da6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

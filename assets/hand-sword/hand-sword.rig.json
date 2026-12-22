@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-sword",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        321
+      ],
+      "at": [
+        670,
+        335
+      ],
+      "z": 4
+    }
+  ]
+}

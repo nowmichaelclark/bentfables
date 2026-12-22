@@ -1,0 +1,25 @@
+{
+  "figure": "wall-telephone",
+  "source": {
+    "path": "~/.cache/bentfables/sources/wall-telephone-flat.png",
+    "page": "https://openclipart.org/detail/201543/old-telephone",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "3e62ad7a3928dc16066c289caf61184f615af076f96c5ae3ecd69a988aae46b7"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5492b0107269b2026101d2fd71d077ac27007de5acf99049c73260a0d3ad6716"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flat-iron-electric",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        443
+      ],
+      "at": [
+        631,
+        450
+      ],
+      "z": 4
+    }
+  ]
+}

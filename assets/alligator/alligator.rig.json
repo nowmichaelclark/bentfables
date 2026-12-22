@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "alligator",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        46,
+        46
+      ],
+      "at": [
+        298,
+        91
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        152,
+        81
+      ],
+      "at": [
+        303,
+        108
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        145,
+        33
+      ],
+      "at": [
+        10,
+        41
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

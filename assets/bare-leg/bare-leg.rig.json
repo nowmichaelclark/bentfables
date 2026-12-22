@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bare-leg",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        351,
+        445
+      ],
+      "at": [
+        359,
+        452
+      ],
+      "z": 4
+    },
+    {
+      "name": "foot",
+      "file": "parts/foot.png",
+      "parent": "body",
+      "pin": [
+        173,
+        135
+      ],
+      "at": [
+        632,
+        821
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

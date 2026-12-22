@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "businessman",
+  "parts": [
+    {
+      "name": "hand",
+      "file": "parts/hand.png",
+      "parent": "body",
+      "pin": [
+        139,
+        289
+      ],
+      "at": [
+        98,
+        98
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        305,
+        532
+      ],
+      "at": [
+        360,
+        793
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        204,
+        435
+      ],
+      "at": [
+        339,
+        188
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

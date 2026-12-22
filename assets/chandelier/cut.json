@@ -1,0 +1,44 @@
+{
+  "figure": "chandelier",
+  "source": {
+    "path": "~/.cache/bentfables/sources/chandelier-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Indian-lamp/53465.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "142d763d079a8ea2ad0f4576fb1e71e8ff109ff125c292603931424ec77dc89f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4cbabff9b130b5e84b7b31a0d23693abed639573702edc5b31d4bbbadbc19926"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1113,
+        -13
+      ],
+      [
+        1319,
+        -13
+      ],
+      [
+        1319,
+        1282
+      ],
+      [
+        1113,
+        1282
+      ]
+    ]
+  ]
+}

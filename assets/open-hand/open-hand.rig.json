@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "open-hand",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        423,
+        626
+      ],
+      "at": [
+        438,
+        695
+      ],
+      "z": 4
+    },
+    {
+      "name": "index",
+      "file": "parts/index.png",
+      "parent": "body",
+      "pin": [
+        166,
+        432
+      ],
+      "at": [
+        402,
+        473
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "middle",
+      "file": "parts/middle.png",
+      "parent": "body",
+      "pin": [
+        77,
+        478
+      ],
+      "at": [
+        549,
+        423
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "little",
+      "file": "parts/little.png",
+      "parent": "body",
+      "pin": [
+        62,
+        306
+      ],
+      "at": [
+        794,
+        510
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "figure": "old-telephone",
+  "source": {
+    "path": "~/.cache/bentfables/sources/old-telephone-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vintage-telephone-silhouette/71491.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "f82cdedfc8612b4fc846a461ea3b0490443d07c5b9aca5f93ad95c0931be910a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "85a51f72f901b68b9d6a8b05e9b57f13ba375c1c305fb5dee021d669ad851373"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1279,
+        -16
+      ],
+      [
+        1637,
+        -16
+      ],
+      [
+        1637,
+        1101
+      ],
+      [
+        1279,
+        1101
+      ]
+    ]
+  ]
+}

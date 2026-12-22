@@ -1,0 +1,25 @@
+{
+  "figure": "open-mouth",
+  "source": {
+    "path": "~/.cache/bentfables/sources/open-mouth-flat.png",
+    "page": "https://openclipart.org/detail/1040/open-mouth",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "61c1fd672074b3ce42f8dd917519af3022f10cd0b9a5ad5bcf4cf686c18c0af6"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "45b956ffaae0673555105962d4ad69f407b51c5e6094a92577bcd6a8d7ce48c4"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "hat-lady",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hat-lady-flat.png",
+    "page": "https://openclipart.org/detail/293416/that-is-some-hat",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "391a3de82e8c1de78e059508d78b33aa396bbaa5245d31be93ab3e0762c9c9f6"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "ad3fbde8fa10c9191692523dfdb2febfc5f8d705c4821bbbc10d5f49e8d82f73"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

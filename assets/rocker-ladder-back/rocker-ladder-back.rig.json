@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rocker-ladder-back",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        399,
+        626
+      ],
+      "at": [
+        405,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "passenger-liner",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        333
+      ],
+      "at": [
+        669,
+        349
+      ],
+      "z": 4
+    }
+  ]
+}

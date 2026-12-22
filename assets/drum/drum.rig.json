@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "drum",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        523,
+        602
+      ],
+      "at": [
+        529,
+        608
+      ],
+      "z": 4
+    }
+  ]
+}

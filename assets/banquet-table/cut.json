@@ -1,0 +1,25 @@
+{
+  "figure": "banquet-table",
+  "source": {
+    "path": "~/.cache/bentfables/sources/banquet-table-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Table-spread/52747.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b252ec0082192e4e648a1307854ffb3656a30ad7f1ec3fbd390742fc96c04269"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "11378e4fbab6cdb68e2d5c012a20bf66ff37580806d8591e4d33f9a889a47b05"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

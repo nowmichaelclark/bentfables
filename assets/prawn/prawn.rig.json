@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prawn",
+  "parts": [
+    {
+      "name": "abd",
+      "file": "parts/abd.png",
+      "parent": "body",
+      "pin": [
+        161,
+        113
+      ],
+      "at": [
+        330,
+        501
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        245,
+        274
+      ],
+      "at": [
+        245,
+        274
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "abd",
+      "pin": [
+        124,
+        52
+      ],
+      "at": [
+        323,
+        459
+      ],
+      "z": 4,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

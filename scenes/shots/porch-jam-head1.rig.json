@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "porch-jam-head1",
+ "parts": [
+  {
+   "name": "head",
+   "file": "porch-jam-head1-head.png",
+   "pin": [
+    160,
+    498
+   ],
+   "at": [
+    164,
+    502
+   ],
+   "z": 0
+  }
+ ]
+}

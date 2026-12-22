@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "portable-engine",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        597
+      ],
+      "at": [
+        631,
+        603
+      ],
+      "z": 4
+    }
+  ]
+}

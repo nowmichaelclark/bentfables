@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gruff-face",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        584,
+        640
+      ],
+      "at": [
+        599,
+        685
+      ],
+      "z": 4
+    },
+    {
+      "name": "cigar",
+      "file": "parts/cigar.png",
+      "parent": "body",
+      "pin": [
+        63,
+        322
+      ],
+      "at": [
+        720,
+        966
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

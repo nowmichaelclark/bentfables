@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "salamander-side",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        75,
+        91
+      ],
+      "at": [
+        555,
+        72
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        284,
+        113
+      ],
+      "at": [
+        461,
+        158
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        161,
+        54
+      ],
+      "at": [
+        15,
+        107
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hind",
+      "file": "parts/hind.png",
+      "parent": "body",
+      "pin": [
+        66,
+        65
+      ],
+      "at": [
+        411,
+        129
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

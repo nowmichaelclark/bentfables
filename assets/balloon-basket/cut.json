@@ -1,0 +1,25 @@
+{
+  "figure": "balloon-basket",
+  "source": {
+    "path": "~/.cache/bentfables/sources/balloon-basket-flat.png",
+    "page": "https://openclipart.org/detail/123841/hot-air-balloon-basket",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "c87769f56e34b5669ede317e0abd1c76414b88b63981629ba797adddd5e9253c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "77121b7c70f37aa8e72fc3ff9d5d1a590d409da713c9f6cae30aa9a67290e32a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

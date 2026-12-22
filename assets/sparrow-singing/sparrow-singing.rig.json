@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sparrow-singing",
+  "parts": [
+    {
+      "name": "beak",
+      "file": "parts/beak.png",
+      "parent": "head",
+      "pin": [
+        25,
+        26
+      ],
+      "at": [
+        217,
+        121
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        314,
+        68
+      ],
+      "at": [
+        21,
+        174
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        217,
+        229
+      ],
+      "at": [
+        538,
+        429
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        76,
+        200
+      ],
+      "at": [
+        316,
+        59
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

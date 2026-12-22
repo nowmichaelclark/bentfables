@@ -1,0 +1,25 @@
+{
+  "figure": "barrel-oak",
+  "source": {
+    "path": "~/.cache/bentfables/sources/barrel-oak-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Barrel-drawing/53987.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "56682e3b689d121aa3fd1a0ce5f5a55e09c2987dd40a9137b8c5c4f401a00f08"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "9fda2ba163d715396dd79534bc1c8b257fea8f8a1623bbd734971f24b9fd9251"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

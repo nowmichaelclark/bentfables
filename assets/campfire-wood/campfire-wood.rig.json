@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "campfire-wood",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        610,
+        626
+      ],
+      "at": [
+        616,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

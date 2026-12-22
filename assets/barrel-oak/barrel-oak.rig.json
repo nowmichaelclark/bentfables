@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "barrel-oak",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        431,
+        626
+      ],
+      "at": [
+        437,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

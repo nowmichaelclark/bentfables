@@ -1,0 +1,25 @@
+{
+  "figure": "hand-sign",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-sign-flat.png",
+    "page": "https://openclipart.org/detail/188480/hand-with-hatchet",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "319ceee852033973c203dc1f8a68d0d02cf67d060c8e9661bfbad42072313783"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "3a67a860ef49a387a52629c3f628796e4d21009da123c84d83215e2b94878b1c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

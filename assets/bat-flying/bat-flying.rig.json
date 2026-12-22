@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bat-flying",
+  "parts": [
+    {
+      "name": "lwing",
+      "file": "parts/lwing.png",
+      "parent": "body",
+      "pin": [
+        273,
+        110
+      ],
+      "at": [
+        16,
+        100
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        14
+      ]
+    },
+    {
+      "name": "rwing",
+      "file": "parts/rwing.png",
+      "parent": "body",
+      "pin": [
+        39,
+        110
+      ],
+      "at": [
+        178,
+        106
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        109,
+        135
+      ],
+      "at": [
+        382,
+        198
+      ],
+      "z": 4
+    }
+  ]
+}

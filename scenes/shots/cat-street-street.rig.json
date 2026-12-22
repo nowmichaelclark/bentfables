@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cat-street-street",
+ "parts": [
+  {
+   "name": "street",
+   "file": "cat-street-street-street.png",
+   "pin": [
+    1440.0,
+    1738
+   ],
+   "at": [
+    1440.0,
+    2160
+   ],
+   "z": 0
+  }
+ ]
+}

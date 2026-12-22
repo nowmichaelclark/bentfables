@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pointing-hand",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        488,
+        321
+      ],
+      "at": [
+        495,
+        327
+      ],
+      "z": 4
+    },
+    {
+      "name": "finger",
+      "file": "parts/finger.png",
+      "parent": "body",
+      "pin": [
+        34,
+        27
+      ],
+      "at": [
+        802,
+        29
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

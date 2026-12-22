@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "jack-lantern-goofy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        572
+      ],
+      "at": [
+        632,
+        578
+      ],
+      "z": 4
+    }
+  ]
+}

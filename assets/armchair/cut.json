@@ -1,0 +1,25 @@
+{
+  "figure": "armchair",
+  "source": {
+    "path": "~/.cache/bentfables/sources/armchair-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Old-fashioned-chair/37021.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "401b5b13b862fdcb95dfe457b47b1bb32239dcef74b7c547e1b4d5213deff8de"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a22abb51a36bdc855b10dc36d3710ea8b9495b413780daed67b217cd1d796686"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

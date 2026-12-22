@@ -1,0 +1,25 @@
+{
+  "figure": "hand-card",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-card-flat.png",
+    "page": "https://openclipart.org/detail/184849/hand-holding-blank-card",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a3839b007c95d4bbba6115764010e5b5d4ceec1b8714cf4dccbdfe3fb3e44f9c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "02d0960e5716307121df401df6f21d0f742d6e7abb3bca827ab4a9da671fc8b8"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

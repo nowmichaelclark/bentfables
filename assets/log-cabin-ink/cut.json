@@ -1,0 +1,25 @@
+{
+  "figure": "log-cabin-ink",
+  "source": {
+    "path": "~/.cache/bentfables/sources/log-cabin-ink-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Old-cabin/43453.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "d2e7c9e33d31052d443f5acf89f49f45b64ffa66face1872ddb784b4e74ee234"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f7ba4855b8776041b2123ae48becb440597b0c6998b5e2ebf1d1ff4be122988f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

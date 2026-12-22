@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pondering-chef",
+  "parts": [
+    {
+      "name": "foot",
+      "file": "parts/foot.png",
+      "parent": "body",
+      "pin": [
+        53,
+        48
+      ],
+      "at": [
+        383,
+        1177
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        248,
+        615
+      ],
+      "at": [
+        263,
+        629
+      ],
+      "z": 4
+    }
+  ]
+}

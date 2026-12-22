@@ -1,0 +1,25 @@
+{
+  "figure": "lantern",
+  "source": {
+    "path": "~/.cache/bentfables/sources/lantern-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Lanterns-vector-image/12309.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a26e7cacb164b4ef750fd41e3d03ae759cff3e5eccd700bccc6a6d9a04e5e905"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "836d12aa7656d4d18283c2e2bdbb1ca098eade1155a0df6bfaefea19de2de971"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

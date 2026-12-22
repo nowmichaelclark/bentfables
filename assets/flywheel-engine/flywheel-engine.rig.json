@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flywheel-engine",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        605,
+        392
+      ],
+      "at": [
+        613,
+        398
+      ],
+      "z": 4
+    }
+  ]
+}

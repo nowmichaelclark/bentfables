@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roast-turkey",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        364
+      ],
+      "at": [
+        632,
+        371
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "conductor-point",
+  "parts": [
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        383,
+        93
+      ],
+      "at": [
+        38,
+        118
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        182,
+        530
+      ],
+      "at": [
+        542,
+        795
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        103,
+        177
+      ],
+      "at": [
+        129,
+        27
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

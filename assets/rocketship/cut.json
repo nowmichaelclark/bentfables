@@ -1,0 +1,25 @@
+{
+  "figure": "rocketship",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rocketship-flat.png",
+    "page": "https://openclipart.org/detail/2914/rocketship",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "d176e1c2d6b0f686d5fcf474e8a63f3e22e007cc95ee8f90fccf3a16151db3b9"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "e3c2c0a214c427f00792324ded85e6060b998b0010f1a4451fc60855eebd3926"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "balance-scale",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        186,
+        438
+      ],
+      "at": [
+        684,
+        693
+      ],
+      "z": 4
+    },
+    {
+      "name": "beam",
+      "file": "parts/beam.png",
+      "parent": "body",
+      "pin": [
+        664,
+        255
+      ],
+      "at": [
+        172,
+        6
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "pan_left",
+      "file": "parts/pan_left.png",
+      "parent": "beam",
+      "pin": [
+        128,
+        37
+      ],
+      "at": [
+        128,
+        297
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "pan_right",
+      "file": "parts/pan_right.png",
+      "parent": "beam",
+      "pin": [
+        127,
+        30
+      ],
+      "at": [
+        1145,
+        311
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

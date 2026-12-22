@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "scissors",
+  "parts": [
+    {
+      "name": "blade_bottom",
+      "file": "parts/blade_bottom.png",
+      "parent": "body",
+      "pin": [
+        510,
+        59
+      ],
+      "at": [
+        94,
+        168
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "handle_bottom",
+      "file": "parts/handle_bottom.png",
+      "parent": "body",
+      "pin": [
+        52,
+        51
+      ],
+      "at": [
+        309,
+        193
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        232,
+        142
+      ],
+      "at": [
+        656,
+        360
+      ],
+      "z": 4
+    },
+    {
+      "name": "blade_top",
+      "file": "parts/blade_top.png",
+      "parent": "body",
+      "pin": [
+        510,
+        167
+      ],
+      "at": [
+        101,
+        101
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "handle_top",
+      "file": "parts/handle_top.png",
+      "parent": "body",
+      "pin": [
+        46,
+        297
+      ],
+      "at": [
+        309,
+        85
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    }
+  ]
+}

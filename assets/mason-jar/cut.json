@@ -1,0 +1,25 @@
+{
+  "figure": "mason-jar",
+  "source": {
+    "path": "~/.cache/bentfables/sources/mason-jar-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Glass-jar/44063.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b4f2d852ee63e79c7faeaf0f74ace3408aafa3dce2b55cf480b7889e5a79552c"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d9fd69d65c92edf139b8472f9a335dd809f5ddfd639ae35c687f469e1f783238"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

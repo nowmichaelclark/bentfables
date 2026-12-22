@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lighthouse",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        275,
+        625
+      ],
+      "at": [
+        281,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

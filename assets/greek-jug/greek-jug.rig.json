@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "greek-jug",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        343,
+        626
+      ],
+      "at": [
+        349,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

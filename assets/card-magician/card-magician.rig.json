@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "card-magician",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        147,
+        136
+      ],
+      "at": [
+        763,
+        206
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        510,
+        428
+      ],
+      "at": [
+        524,
+        678
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        163,
+        320
+      ],
+      "at": [
+        442,
+        85
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

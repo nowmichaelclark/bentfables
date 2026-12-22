@@ -1,0 +1,25 @@
+{
+  "figure": "corn-ear",
+  "source": {
+    "path": "~/.cache/bentfables/sources/corn-ear-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Ear-of-corn-vector-illustration/18181.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "f1d71526bd0ad5f17f90443f4cb4b648f80fd8775a721e3bc99cea0c348343cb"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "536b1db971c10d66b23569e33cf7dcd9363736f60c14fc0a58cbce6ee2b1df71"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

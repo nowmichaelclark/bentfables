@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "beer-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        584,
+        655
+      ],
+      "at": [
+        598,
+        669
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "biplane-side",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        654,
+        326
+      ],
+      "at": [
+        668,
+        340
+      ],
+      "z": 4
+    }
+  ]
+}

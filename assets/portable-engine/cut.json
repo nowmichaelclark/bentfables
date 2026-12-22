@@ -1,0 +1,25 @@
+{
+  "figure": "portable-engine",
+  "source": {
+    "path": "~/.cache/bentfables/sources/portable-engine-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Portable-steam-engine/54413.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "7b39cdd124835ee1c1edc339501968bf105d6af1ade8c0b1ee7a193e4783eac3"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "1f3745a8ae4e7d61e255be0665d4689b3b96c97a876f29940986f2eecde10f3a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

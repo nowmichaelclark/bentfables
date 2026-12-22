@@ -1,0 +1,44 @@
+{
+  "figure": "grand-piano",
+  "source": {
+    "path": "~/.cache/bentfables/sources/grand-piano-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Piano-vector-illustration/3241.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1f8f6b49e5def207fc73025f8142079baa7a8cb0a3e79b8d05938aa98821e53f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "ea1ee0ab251ab12902e2a28c41e453ebc1dad8995e273a944fed3ddc405b8616"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1102,
+        -14
+      ],
+      [
+        1402,
+        -14
+      ],
+      [
+        1402,
+        1276
+      ],
+      [
+        1102,
+        1276
+      ]
+    ]
+  ]
+}

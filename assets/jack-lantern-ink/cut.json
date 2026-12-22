@@ -1,0 +1,25 @@
+{
+  "figure": "jack-lantern-ink",
+  "source": {
+    "path": "~/.cache/bentfables/sources/jack-lantern-ink-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Pumpkin-lantern-scanned-copy-vector-image/15115.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "15caed52c30a4935200a5956d2d61c07851d152f11f19d4c3422e89d89497a83"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "70203d0fdbc45caeff0780188b32becc2b38a568400990ae1047f2d21829661b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

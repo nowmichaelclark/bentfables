@@ -1,0 +1,25 @@
+{
+  "figure": "old-man-cane",
+  "source": {
+    "path": "~/.cache/bentfables/sources/old-man-cane-flat.png",
+    "page": "https://openclipart.org/detail/294269/old-man-with-cane",
+    "author": "Firkin (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "2599036fcd8725f4102517ae933b659e57fc83cdca944e3cdb19d43e7d908284"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "a70a7ff3c333fd7fa78424a49761aa055cec9c813021dc6375dd322f292ce6a8"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

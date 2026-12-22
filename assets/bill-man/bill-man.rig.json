@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bill-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        424,
+        656
+      ],
+      "at": [
+        543,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

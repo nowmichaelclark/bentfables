@@ -1,0 +1,25 @@
+{
+  "figure": "cookie-jar",
+  "source": {
+    "path": "~/.cache/bentfables/sources/cookie-jar-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Bread-bin-vector-clip-art/18221.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "0235e3dc730f8c1f6d6115185501df6a1e04301d0a91933c80dd3292e42017ad"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "9334b9e2d6cf423f520163a958867ec4e2bc56cbf9a657fc02375cf592c760b2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

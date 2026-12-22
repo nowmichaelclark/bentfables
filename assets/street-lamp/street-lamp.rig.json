@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "street-lamp",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        361,
+        624
+      ],
+      "at": [
+        367,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

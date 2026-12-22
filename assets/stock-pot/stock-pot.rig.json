@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stock-pot",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        324
+      ],
+      "at": [
+        632,
+        631
+      ],
+      "z": 4
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "body",
+      "pin": [
+        460,
+        393
+      ],
+      "at": [
+        617,
+        92
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

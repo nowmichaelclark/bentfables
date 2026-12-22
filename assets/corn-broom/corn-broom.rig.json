@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "corn-broom",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        192,
+        626
+      ],
+      "at": [
+        198,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

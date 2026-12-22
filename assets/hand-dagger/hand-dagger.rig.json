@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-dagger",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        534
+      ],
+      "at": [
+        670,
+        548
+      ],
+      "z": 4
+    }
+  ]
+}

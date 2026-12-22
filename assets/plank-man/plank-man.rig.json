@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "plank-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        401
+      ],
+      "at": [
+        670,
+        416
+      ],
+      "z": 4
+    }
+  ]
+}

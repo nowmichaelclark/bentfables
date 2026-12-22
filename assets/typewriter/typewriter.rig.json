@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "typewriter",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        543
+      ],
+      "at": [
+        632,
+        549
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "conductor-bend",
+  "parts": [
+    {
+      "name": "calf",
+      "file": "parts/calf.png",
+      "parent": "body",
+      "pin": [
+        58,
+        58
+      ],
+      "at": [
+        71,
+        975
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        8
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        66,
+        61
+      ],
+      "at": [
+        224,
+        820
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        183,
+        530
+      ],
+      "at": [
+        197,
+        545
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "teddy-piper",
+  "parts": [
+    {
+      "name": "leg_back",
+      "file": "parts/leg_back.png",
+      "parent": "body",
+      "pin": [
+        108,
+        117
+      ],
+      "at": [
+        689,
+        894
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        407,
+        518
+      ],
+      "at": [
+        414,
+        524
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg_front",
+      "file": "parts/leg_front.png",
+      "parent": "body",
+      "pin": [
+        321,
+        139
+      ],
+      "at": [
+        545,
+        877
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "arm_back",
+      "file": "parts/arm_back.png",
+      "parent": "body",
+      "pin": [
+        100,
+        117
+      ],
+      "at": [
+        705,
+        452
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        25
+      ]
+    }
+  ]
+}

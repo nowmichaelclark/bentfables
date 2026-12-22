@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-squirrel-cone",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        359,
+        308
+      ],
+      "at": [
+        451,
+        353
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        64,
+        355
+      ],
+      "at": [
+        657,
+        512
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        2
+      ]
+    }
+  ]
+}

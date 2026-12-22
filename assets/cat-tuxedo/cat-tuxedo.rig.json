@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-tuxedo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        484,
+        318
+      ],
+      "at": [
+        504,
+        417
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        189,
+        292
+      ],
+      "at": [
+        185,
+        207
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

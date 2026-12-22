@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "birdcage-tall",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        410,
+        631
+      ],
+      "at": [
+        414,
+        635
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sofa",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        404
+      ],
+      "at": [
+        632,
+        410
+      ],
+      "z": 4
+    }
+  ]
+}

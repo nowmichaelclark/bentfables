@@ -1,0 +1,44 @@
+{
+  "figure": "cauldron",
+  "source": {
+    "path": "~/.cache/bentfables/sources/cauldron-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Cauldron-image/67577.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "9b73faf4daa5f600ff57e6acba2e721be70bc886b0d1fea63857f33234ec18e9"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d03ed7e9faedd8f17d147e9ac76857a7c475c2c0a29a0ed332650cbe4cef139c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1279,
+        -17
+      ],
+      [
+        1680,
+        -17
+      ],
+      [
+        1680,
+        1098
+      ],
+      [
+        1279,
+        1098
+      ]
+    ]
+  ]
+}

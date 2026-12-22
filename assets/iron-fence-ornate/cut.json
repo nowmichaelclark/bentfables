@@ -1,0 +1,25 @@
+{
+  "figure": "iron-fence-ornate",
+  "source": {
+    "path": "~/.cache/bentfables/sources/iron-fence-ornate-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Iron-fence/56169.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a2c5968b9cfe5eda02f33b8e3d6e61cd3f16d693f6564253eaa0480dcdb6645d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c56effbd00d9360577cd9ee757183a97ac35b74f357528ecb910a1291cad3ad5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

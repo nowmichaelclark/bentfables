@@ -1,0 +1,25 @@
+{
+  "figure": "bathtub",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bathtub-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Antique-bathtub/56174.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "674233f407d92e0ad7e1a7f76e492ec6199f75e6df4baeb760aac1f8f9788fe8"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "9feee5e89806826abc70aafbdbb9125478deb440e6e458f7fd31a765f39e4347"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

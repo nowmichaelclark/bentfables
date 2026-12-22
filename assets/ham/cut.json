@@ -1,0 +1,25 @@
+{
+  "figure": "ham",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ham-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Boiled-turkey-vector-image/9408.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e3dd78db1468268d789675cd506383599446c124113702fb2d27a7e317aa52e8"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "82ca6f9f4ca087e03d50a977d092f3afa4b67dedd0cdd970136407a5fa45aad3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

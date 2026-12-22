@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "north-wind",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        630,
+        456
+      ],
+      "at": [
+        635,
+        461
+      ],
+      "z": 4
+    }
+  ]
+}

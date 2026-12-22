@@ -1,0 +1,25 @@
+{
+  "figure": "balloon-boat",
+  "source": {
+    "path": "~/.cache/bentfables/sources/balloon-boat-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Airship-vector-image/16674.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "eb676cab673c96de5b65bb09d02e43035cecc5f97e92d281de12c31e82c38953"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "16675239f82ea2f11cdb69d5aee38900a11d50ffe44637999eb28a9736d5d46f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

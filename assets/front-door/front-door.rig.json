@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "front-door",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        416,
+        625
+      ],
+      "at": [
+        425,
+        631
+      ],
+      "z": 4
+    },
+    {
+      "name": "door",
+      "file": "parts/door.png",
+      "parent": "body",
+      "pin": [
+        323,
+        299
+      ],
+      "at": [
+        638,
+        615
+      ],
+      "z": 5,
+      "limit": [
+        -1,
+        1
+      ]
+    }
+  ]
+}

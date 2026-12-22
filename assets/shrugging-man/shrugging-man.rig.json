@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shrugging-man",
+  "parts": [
+    {
+      "name": "arm_left",
+      "file": "parts/arm_left.png",
+      "parent": "body",
+      "pin": [
+        466,
+        68
+      ],
+      "at": [
+        88,
+        102
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "arm_right",
+      "file": "parts/arm_right.png",
+      "parent": "body",
+      "pin": [
+        68,
+        61
+      ],
+      "at": [
+        300,
+        95
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        228,
+        561
+      ],
+      "at": [
+        619,
+        765
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        120,
+        225
+      ],
+      "at": [
+        191,
+        36
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

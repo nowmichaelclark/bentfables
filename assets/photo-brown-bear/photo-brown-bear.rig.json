@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-brown-bear",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        284,
+        288
+      ],
+      "at": [
+        374,
+        398
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        149,
+        156
+      ],
+      "at": [
+        531,
+        248
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        6
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        84,
+        84
+      ],
+      "at": [
+        462,
+        378
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "capybara",
+  "parts": [
+    {
+      "name": "fore",
+      "file": "parts/fore.png",
+      "parent": "body",
+      "pin": [
+        72,
+        41
+      ],
+      "at": [
+        106,
+        262
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        210,
+        159
+      ],
+      "at": [
+        380,
+        174
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        173,
+        93
+      ],
+      "at": [
+        17,
+        154
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

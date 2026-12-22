@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stake-truck",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        303
+      ],
+      "at": [
+        670,
+        317
+      ],
+      "z": 4
+    }
+  ]
+}

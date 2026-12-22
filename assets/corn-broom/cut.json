@@ -1,0 +1,44 @@
+{
+  "figure": "corn-broom",
+  "source": {
+    "path": "~/.cache/bentfables/sources/corn-broom-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Broom-image/52767.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1f9ee28e7396824c092cbbc4d2dca3e2c869e73ec6bb38f35f701c9a91e44cba"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "1e4ac17f5057c46d6fed949f05b542735db7f55759685ae2f6a25db4c034b8a4"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        412,
+        -5
+      ],
+      [
+        490,
+        -5
+      ],
+      [
+        490,
+        1269
+      ],
+      [
+        412,
+        1269
+      ]
+    ]
+  ]
+}

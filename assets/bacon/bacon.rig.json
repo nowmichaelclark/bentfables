@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bacon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        519,
+        626
+      ],
+      "at": [
+        525,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

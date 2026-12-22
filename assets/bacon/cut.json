@@ -1,0 +1,25 @@
+{
+  "figure": "bacon",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bacon-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Bacon-vector-illustration/6540.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "63d5f262ec9806688c5d52c50f95e1f78c41b7daf1776db08b320e71f67e5157"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f1bf1343f9bd4970fcf96e3ebcecc357bf12584237b086094f736cd06bc54429"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

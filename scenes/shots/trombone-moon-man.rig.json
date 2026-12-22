@@ -1,0 +1,61 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "trombone-moon-man",
+ "parts": [
+  {
+   "name": "body",
+   "file": "trombone-moon-man-body.png",
+   "pin": [
+    167,
+    457
+   ],
+   "at": [
+    200,
+    480
+   ],
+   "z": 3
+  },
+  {
+   "name": "slide",
+   "file": "trombone-moon-man-slide.png",
+   "pin": [
+    0,
+    55
+   ],
+   "at": [
+    459,
+    217
+   ],
+   "z": 1,
+   "parent": "body"
+  },
+  {
+   "name": "mid",
+   "file": "trombone-moon-man-mid.png",
+   "pin": [
+    0,
+    55
+   ],
+   "at": [
+    459,
+    217
+   ],
+   "z": 2,
+   "parent": "body"
+  },
+  {
+   "name": "near",
+   "file": "trombone-moon-man-near.png",
+   "pin": [
+    0,
+    55
+   ],
+   "at": [
+    459,
+    217
+   ],
+   "z": 2.5,
+   "parent": "body"
+  }
+ ]
+}

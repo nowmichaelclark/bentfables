@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "humpty-dumpty",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        513,
+        544
+      ],
+      "at": [
+        521,
+        550
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "throne",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        343,
+        625
+      ],
+      "at": [
+        349,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

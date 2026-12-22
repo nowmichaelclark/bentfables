@@ -1,0 +1,25 @@
+{
+  "figure": "lighthouse",
+  "source": {
+    "path": "~/.cache/bentfables/sources/lighthouse-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Old-lighthouse/69935.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "be61e1202e6a62ee98a275a3353fa090169ae6a7cf4f4c5bb4bedaad23eddf2b"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "af9ae8a63c99b03c7b80b52b49251d8f5a45fbbc4426b098e8a958a355088b5e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "rocker-spindle",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rocker-spindle-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Rocking-chair/78691.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "88b7f379aaa203073e8c54db9df8068c6f1ba1bf2ab12a160fb91e60771978c4"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5a3f65bf090e3cc423ac5f9e856efc4ca6a6b7c6918607b6c7196427fbaf10b2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

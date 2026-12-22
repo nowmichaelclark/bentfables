@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tough-guy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        525,
+        655
+      ],
+      "at": [
+        539,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "rocker-ladder-back",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rocker-ladder-back-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Rocking-chair-vector-image/79440.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b0ea18d15598e53f5d71a71b9f156bd8fd6a1fb3913005042443b55d5221aa1c"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "82ba32b0b75907f51e5c7a4c013c092e8249553530b2aad6da5007c08dad5a07"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

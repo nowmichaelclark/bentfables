@@ -1,0 +1,25 @@
+{
+  "figure": "plank-man",
+  "source": {
+    "path": "~/.cache/bentfables/sources/plank-man-flat.png",
+    "page": "https://openclipart.org/detail/293510/man-with-plank",
+    "author": "Firkin (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "08847bd2f1bfb11728ec6764fb3d120f2ca8cbee39f1eacdfa6eb15aa09200a1"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "d9c441bdb219179fff4ebd58864fcf6a944a493cfd2e9f8adc763e99a8f4c6a5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

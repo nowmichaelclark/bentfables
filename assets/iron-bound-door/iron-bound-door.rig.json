@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "iron-bound-door",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        411,
+        625
+      ],
+      "at": [
+        417,
+        631
+      ],
+      "z": 4
+    },
+    {
+      "name": "door",
+      "file": "parts/door.png",
+      "parent": "body",
+      "pin": [
+        501,
+        458
+      ],
+      "at": [
+        645,
+        611
+      ],
+      "z": 5,
+      "limit": [
+        -1,
+        1
+      ]
+    }
+  ]
+}

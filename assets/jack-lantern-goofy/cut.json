@@ -1,0 +1,25 @@
+{
+  "figure": "jack-lantern-goofy",
+  "source": {
+    "path": "~/.cache/bentfables/sources/jack-lantern-goofy-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-jack-o-lantern-with-eyes/15239.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "5b38d37d46d431387db779eacada5ff519839d0132209a05d192a4a7510f0575"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "69ddcfa2dde25f79eaf3330d3866673e432d778dbd2a692f7ac8b29e02d4b8c3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

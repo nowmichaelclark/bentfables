@@ -1,0 +1,25 @@
+{
+  "figure": "tough-guy",
+  "source": {
+    "path": "~/.cache/bentfables/sources/tough-guy-flat.png",
+    "page": "https://openclipart.org/detail/360/tough-guy",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "ac02b3160dd0eedf740fa3eb210f9893c674123822f881f7d23c51962cb86ed1"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "a9ca646b9cdaae13be02b18430f04be91c08afcad188d0f0f83d3431647fbc80"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

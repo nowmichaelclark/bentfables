@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grand-gentleman",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        424,
+        527
+      ],
+      "at": [
+        439,
+        798
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        194,
+        275
+      ],
+      "at": [
+        406,
+        18
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

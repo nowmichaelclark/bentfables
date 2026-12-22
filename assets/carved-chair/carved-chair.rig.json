@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "carved-chair",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        449,
+        625
+      ],
+      "at": [
+        455,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

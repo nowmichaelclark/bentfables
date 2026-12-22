@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ocean-liner",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        645,
+        413
+      ],
+      "at": [
+        659,
+        429
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sword-in-anvil",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        262,
+        346
+      ],
+      "at": [
+        268,
+        911
+      ],
+      "z": 4
+    },
+    {
+      "name": "sword",
+      "file": "parts/sword.png",
+      "parent": "body",
+      "pin": [
+        116,
+        616
+      ],
+      "at": [
+        313,
+        57
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

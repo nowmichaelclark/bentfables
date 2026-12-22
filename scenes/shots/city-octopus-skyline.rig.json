@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "city-octopus-skyline",
+ "parts": [
+  {
+   "name": "city",
+   "file": "city-octopus-skyline-city.png",
+   "pin": [
+    1440.0,
+    1900
+   ],
+   "at": [
+    1440.0,
+    2160
+   ],
+   "z": 0
+  }
+ ]
+}

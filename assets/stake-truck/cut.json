@@ -1,0 +1,70 @@
+{
+  "figure": "stake-truck",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stake-truck-flat.png",
+    "page": "https://openclipart.org/detail/16322/old-heavy-truck",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "2dc9b4658d61c7d02b1993c048d62ae50bdc3a2341d805276f0b58af41e15618"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "27ef5bf80e85d3343bdd9c2e7238455e8f7fd32edb807208532c8844d0182fde"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        389,
+        498
+      ],
+      [
+        616,
+        503
+      ],
+      [
+        858,
+        516
+      ],
+      [
+        878,
+        590
+      ],
+      [
+        858,
+        630
+      ],
+      [
+        389,
+        630
+      ]
+    ],
+    [
+      [
+        1092,
+        570
+      ],
+      [
+        1340,
+        570
+      ],
+      [
+        1340,
+        630
+      ],
+      [
+        1092,
+        630
+      ]
+    ]
+  ]
+}

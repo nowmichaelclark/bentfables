@@ -1,0 +1,44 @@
+{
+  "figure": "yard-pump",
+  "source": {
+    "path": "~/.cache/bentfables/sources/yard-pump-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-water-pump/16798.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "8d5bd175b49486e387f112cd5986f311d5cd0f2fe6e71fe0294e05c201448ea0"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "bf0a03e744306e883d27a74e2f5ae53fe1dfe70ab8f54267a078e3bb4e322aef"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1143,
+        -13
+      ],
+      [
+        1291,
+        -13
+      ],
+      [
+        1291,
+        1277
+      ],
+      [
+        1143,
+        1277
+      ]
+    ]
+  ]
+}

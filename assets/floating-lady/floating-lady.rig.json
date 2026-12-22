@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "floating-lady",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        88,
+        155
+      ],
+      "at": [
+        837,
+        116
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        635,
+        571
+      ],
+      "at": [
+        649,
+        754
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        109,
+        213
+      ],
+      "at": [
+        665,
+        44
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

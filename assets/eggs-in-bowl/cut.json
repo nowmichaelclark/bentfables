@@ -1,0 +1,25 @@
+{
+  "figure": "eggs-in-bowl",
+  "source": {
+    "path": "~/.cache/bentfables/sources/eggs-in-bowl-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-eggs/5568.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "72d077766ad02f75a6e57d706766e64a30eb04b8bfa891429cb54544480262c2"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "81cb765ddb5123d38a5969fc899a9d61782ac5d99d460cd95113659e5b4e112a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

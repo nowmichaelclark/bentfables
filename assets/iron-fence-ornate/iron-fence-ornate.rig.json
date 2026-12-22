@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "iron-fence-ornate",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        631,
+        441
+      ],
+      "at": [
+        635,
+        447
+      ],
+      "z": 4
+    }
+  ]
+}

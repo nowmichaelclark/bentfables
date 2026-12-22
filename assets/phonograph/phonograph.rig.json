@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "phonograph",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        438
+      ],
+      "at": [
+        632,
+        444
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fox-jumping",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        50,
+        55
+      ],
+      "at": [
+        422,
+        439
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "forefar",
+      "file": "parts/forefar.png",
+      "parent": "body",
+      "pin": [
+        33,
+        27
+      ],
+      "at": [
+        130,
+        369
+      ],
+      "z": 2,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "hindfar",
+      "file": "parts/hindfar.png",
+      "parent": "body",
+      "pin": [
+        64,
+        50
+      ],
+      "at": [
+        399,
+        551
+      ],
+      "z": 2,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "fore",
+      "file": "parts/fore.png",
+      "parent": "body",
+      "pin": [
+        66,
+        44
+      ],
+      "at": [
+        64,
+        328
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "hind",
+      "file": "parts/hind.png",
+      "parent": "body",
+      "pin": [
+        54,
+        53
+      ],
+      "at": [
+        259,
+        528
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        221,
+        291
+      ],
+      "at": [
+        318,
+        444
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        167,
+        190
+      ],
+      "at": [
+        85,
+        55
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

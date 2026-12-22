@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "water-wheel",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        505,
+        514
+      ],
+      "at": [
+        511,
+        520
+      ],
+      "z": 4
+    }
+  ]
+}

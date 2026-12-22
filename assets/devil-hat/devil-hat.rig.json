@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "devil-hat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        640,
+        656
+      ],
+      "at": [
+        654,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

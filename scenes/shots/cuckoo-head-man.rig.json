@@ -1,0 +1,33 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cuckoo-head-man",
+ "parts": [
+  {
+   "name": "body",
+   "file": "cuckoo-head-man-body.png",
+   "pin": [
+    451,
+    687
+   ],
+   "at": [
+    480,
+    900
+   ],
+   "z": 3
+  },
+  {
+   "name": "lid",
+   "file": "cuckoo-head-man-lid.png",
+   "pin": [
+    416,
+    196
+   ],
+   "at": [
+    655,
+    21
+   ],
+   "z": 4,
+   "parent": "body"
+  }
+ ]
+}

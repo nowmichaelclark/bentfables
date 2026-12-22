@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "magnifying-glass",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        279,
+        627
+      ],
+      "at": [
+        285,
+        633
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "reaper-hourglass",
+  "source": {
+    "path": "~/.cache/bentfables/sources/reaper-hourglass-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Grim-reaper-with-hourglass/36541.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "6f19724f7e835da9bdad0cc2017c710f2f1ab308c91ea3645c3408acb67a5d25"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a87dc4ea9ce30b9cf89b1aaecfd0332dad6d936d8dd7a53379f22773f9acefad"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

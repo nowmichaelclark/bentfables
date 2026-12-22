@@ -1,0 +1,25 @@
+{
+  "figure": "ornate-mirror",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ornate-mirror-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vintage-mirror-frame/79413.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "9abe46617775306023710127c6b9d448e4f14f45b85d464d1b00b0ff25e723d1"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3e214d59b2fb34617db363c37b3e0d43fba921ab76c3ab44defffa77a400f7a5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

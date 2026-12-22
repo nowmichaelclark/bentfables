@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hawk-swooping",
+  "parts": [
+    {
+      "name": "lwing",
+      "file": "parts/lwing.png",
+      "parent": "body",
+      "pin": [
+        383,
+        84
+      ],
+      "at": [
+        27,
+        224
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "rwing",
+      "file": "parts/rwing.png",
+      "parent": "body",
+      "pin": [
+        86,
+        218
+      ],
+      "at": [
+        182,
+        159
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        152,
+        189
+      ],
+      "at": [
+        524,
+        262
+      ],
+      "z": 4
+    }
+  ]
+}

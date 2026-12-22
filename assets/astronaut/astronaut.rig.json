@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "astronaut",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        296,
+        239
+      ],
+      "at": [
+        218,
+        300
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        322,
+        136
+      ],
+      "at": [
+        256,
+        767
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        316,
+        386
+      ],
+      "at": [
+        697,
+        400
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        428,
+        105
+      ],
+      "at": [
+        61,
+        608
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

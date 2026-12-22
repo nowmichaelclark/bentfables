@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hurry-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        555,
+        441
+      ],
+      "at": [
+        569,
+        884
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        348,
+        637
+      ],
+      "at": [
+        879,
+        208
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

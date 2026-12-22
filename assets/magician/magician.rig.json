@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "magician",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        134,
+        154
+      ],
+      "at": [
+        656,
+        212
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        351,
+        476
+      ],
+      "at": [
+        365,
+        740
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm_low",
+      "file": "parts/arm_low.png",
+      "parent": "body",
+      "pin": [
+        95,
+        125
+      ],
+      "at": [
+        475,
+        614
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        178,
+        274
+      ],
+      "at": [
+        462,
+        24
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

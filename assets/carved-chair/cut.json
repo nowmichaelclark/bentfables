@@ -1,0 +1,25 @@
+{
+  "figure": "carved-chair",
+  "source": {
+    "path": "~/.cache/bentfables/sources/carved-chair-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Old-chair/48028.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "41c1e35d6abb6f379ca83268f2488bc2cce6c3c498568dee9bd9a37ece7e34b2"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5f76f2cecafe2313d905bf1330affd1ecdb96bd6125a74d893c22a2bad14b37a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

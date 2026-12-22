@@ -1,0 +1,25 @@
+{
+  "figure": "stone-bridge",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stone-bridge-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-of-old-stone-bridge/31562.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "329752f10ec9215c1c9c1f42218f5d4132485a73b60b760921382f850358d935"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6aeefdac08a2ce4d0e5f69407538fc0cb92a03693d7256e5935c97ea522cc711"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

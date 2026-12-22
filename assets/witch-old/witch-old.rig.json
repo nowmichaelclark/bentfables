@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "witch-old",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        332,
+        624
+      ],
+      "at": [
+        341,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

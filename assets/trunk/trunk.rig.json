@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trunk",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        609,
+        185
+      ],
+      "at": [
+        616,
+        418
+      ],
+      "z": 4
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "body",
+      "pin": [
+        1158,
+        232
+      ],
+      "at": [
+        1157,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -1,
+        30
+      ]
+    }
+  ]
+}

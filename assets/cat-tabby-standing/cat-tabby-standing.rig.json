@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-tabby-standing",
+  "parts": [
+    {
+      "name": "fore",
+      "file": "parts/fore.png",
+      "parent": "body",
+      "pin": [
+        77,
+        76
+      ],
+      "at": [
+        592,
+        437
+      ],
+      "z": 2,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "hind",
+      "file": "parts/hind.png",
+      "parent": "body",
+      "pin": [
+        90,
+        100
+      ],
+      "at": [
+        143,
+        442
+      ],
+      "z": 2,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        50,
+        409
+      ],
+      "at": [
+        53,
+        123
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        450,
+        247
+      ],
+      "at": [
+        464,
+        547
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        114,
+        219
+      ],
+      "at": [
+        757,
+        185
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

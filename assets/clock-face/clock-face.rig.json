@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clock-face",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        490,
+        625
+      ],
+      "at": [
+        496,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

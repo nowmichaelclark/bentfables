@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fox-sitting",
+  "parts": [
+    {
+      "name": "jaw",
+      "file": "parts/jaw.png",
+      "parent": "head",
+      "pin": [
+        43,
+        43
+      ],
+      "at": [
+        170,
+        226
+      ],
+      "z": -1,
+      "limit": [
+        -4,
+        12
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        283,
+        131
+      ],
+      "at": [
+        10,
+        593
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        256,
+        324
+      ],
+      "at": [
+        543,
+        460
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        92,
+        214
+      ],
+      "at": [
+        386,
+        92
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

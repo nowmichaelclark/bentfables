@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "binocular-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        495,
+        654
+      ],
+      "at": [
+        509,
+        668
+      ],
+      "z": 4
+    },
+    {
+      "name": "foot",
+      "file": "parts/foot.png",
+      "parent": "body",
+      "pin": [
+        253,
+        120
+      ],
+      "at": [
+        434,
+        1157
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

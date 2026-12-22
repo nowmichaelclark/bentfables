@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "genie-lamp",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        404,
+        631
+      ],
+      "at": [
+        455,
+        635
+      ],
+      "z": 4
+    }
+  ]
+}

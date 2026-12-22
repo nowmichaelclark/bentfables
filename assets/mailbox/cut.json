@@ -1,0 +1,62 @@
+{
+  "figure": "mailbox",
+  "source": {
+    "path": "~/.cache/bentfables/sources/mailbox-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Mailbox-image/61453.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1eeff8dbe2c3cbbb300d9a27f5fd77f6087328baa61884f22de95123ce1b75b6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "dda1d9153378ba593d0a003d117ff5246d55c11f16641cffc116324381533333"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        -3,
+        430
+      ],
+      [
+        239,
+        430
+      ],
+      [
+        239,
+        597
+      ],
+      [
+        -3,
+        597
+      ]
+    ],
+    [
+      [
+        268,
+        -3
+      ],
+      [
+        350,
+        -3
+      ],
+      [
+        350,
+        590
+      ],
+      [
+        268,
+        590
+      ]
+    ]
+  ]
+}

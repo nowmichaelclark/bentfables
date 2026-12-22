@@ -1,0 +1,25 @@
+{
+  "figure": "biplane-side",
+  "source": {
+    "path": "~/.cache/bentfables/sources/biplane-side-flat.png",
+    "page": "https://openclipart.org/detail/293969/vickers-vimy-biplane",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "3783423f9bc22b01b87c0b8fe274d2069277f4822a7f9e47ad154eefaa740a48"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5da7e8a5d9e6b610bbb527c92c929cf632728f53283c53420a54d738c1b95e5f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "saucepan",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        472
+      ],
+      "at": [
+        632,
+        478
+      ],
+      "z": 4
+    }
+  ]
+}

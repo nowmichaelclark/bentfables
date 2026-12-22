@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clock-tower",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        205,
+        625
+      ],
+      "at": [
+        212,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

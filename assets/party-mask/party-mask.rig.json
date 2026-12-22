@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "party-mask",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        621,
+        433
+      ],
+      "at": [
+        627,
+        439
+      ],
+      "z": 4
+    }
+  ]
+}

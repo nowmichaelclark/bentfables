@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "peach-branch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        580
+      ],
+      "at": [
+        632,
+        587
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "octopus-curling",
+  "parts": [
+    {
+      "name": "left",
+      "file": "parts/left.png",
+      "parent": "body",
+      "pin": [
+        390,
+        479
+      ],
+      "at": [
+        4,
+        99
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "right",
+      "file": "parts/right.png",
+      "parent": "body",
+      "pin": [
+        79,
+        495
+      ],
+      "at": [
+        145,
+        99
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        75,
+        104
+      ],
+      "at": [
+        500,
+        526
+      ],
+      "z": 4
+    },
+    {
+      "name": "mantle",
+      "file": "parts/mantle.png",
+      "parent": "body",
+      "pin": [
+        80,
+        75
+      ],
+      "at": [
+        69,
+        201
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

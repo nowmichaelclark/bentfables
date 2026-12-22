@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frog-mandolin",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        531,
+        655
+      ],
+      "at": [
+        545,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cake-and-pie",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        280
+      ],
+      "at": [
+        632,
+        286
+      ],
+      "z": 4
+    }
+  ]
+}

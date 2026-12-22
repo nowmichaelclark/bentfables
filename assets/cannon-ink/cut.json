@@ -1,0 +1,25 @@
+{
+  "figure": "cannon-ink",
+  "source": {
+    "path": "~/.cache/bentfables/sources/cannon-ink-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Medieval-cannon/46988.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1c7acbf49f9d098760564676d38c91b9de555f8556d0b4debb1a56668b23c4e0"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "b8fdd34f71c92a5c0157838ee9c6405e444e12253bdce1fe0d1361f619227e95"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

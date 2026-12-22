@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rag-doll",
+  "parts": [
+    {
+      "name": "leg_left",
+      "file": "parts/leg_left.png",
+      "parent": "body",
+      "pin": [
+        293,
+        146
+      ],
+      "at": [
+        154,
+        468
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        12
+      ]
+    },
+    {
+      "name": "leg_right",
+      "file": "parts/leg_right.png",
+      "parent": "body",
+      "pin": [
+        136,
+        136
+      ],
+      "at": [
+        419,
+        468
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        270,
+        310
+      ],
+      "at": [
+        506,
+        643
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        254,
+        452
+      ],
+      "at": [
+        227,
+        125
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm_left",
+      "file": "parts/arm_left.png",
+      "parent": "body",
+      "pin": [
+        290,
+        119
+      ],
+      "at": [
+        60,
+        203
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        40
+      ]
+    },
+    {
+      "name": "arm_right",
+      "file": "parts/arm_right.png",
+      "parent": "body",
+      "pin": [
+        100,
+        123
+      ],
+      "at": [
+        424,
+        187
+      ],
+      "z": 5,
+      "limit": [
+        -35,
+        25
+      ]
+    }
+  ]
+}

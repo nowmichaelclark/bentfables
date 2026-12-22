@@ -1,0 +1,25 @@
+{
+  "figure": "anchor",
+  "source": {
+    "path": "~/.cache/bentfables/sources/anchor-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Anchor-drawing/56844.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b7a6823002a71339bea4b5140a5234c523e4461d4e2d3e804bd18b6492439197"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2f9766d13bcbac985e80066445b7ab9c3a3b157c44e014cba20b1d3b6366740f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

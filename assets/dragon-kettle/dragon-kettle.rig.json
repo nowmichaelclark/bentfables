@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dragon-kettle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        460,
+        625
+      ],
+      "at": [
+        467,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "conductor-reach",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        68,
+        318
+      ],
+      "at": [
+        207,
+        110
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        219,
+        550
+      ],
+      "at": [
+        235,
+        772
+      ],
+      "z": 4
+    },
+    {
+      "name": "hand",
+      "file": "parts/hand.png",
+      "parent": "body",
+      "pin": [
+        41,
+        40
+      ],
+      "at": [
+        295,
+        438
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

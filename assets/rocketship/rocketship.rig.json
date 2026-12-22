@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rocketship",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        316,
+        654
+      ],
+      "at": [
+        330,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

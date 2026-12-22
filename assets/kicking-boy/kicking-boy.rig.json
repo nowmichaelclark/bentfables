@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "kicking-boy",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        403,
+        123
+      ],
+      "at": [
+        179,
+        290
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        365,
+        438
+      ],
+      "at": [
+        731,
+        887
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        299,
+        533
+      ],
+      "at": [
+        389,
+        98
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}
