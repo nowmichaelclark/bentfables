@@ -39,11 +39,11 @@
    "name": "houseboat",
    "rig": "../assets/houseboat/houseboat.rig.json",
    "at": [
-    523.28,
+    2356.72,
     664.59
    ],
    "scale": [
-    1.9672,
+    -1.9672,
     1.9672
    ],
    "z": -7

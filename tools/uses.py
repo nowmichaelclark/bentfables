@@ -123,7 +123,7 @@ def check_scene(path, figures, grounds):
         if kind in ("float", "water") and lane and water is None:
             say(way[0][0], "this background has no water")
         faces = faces.removeprefix("front-")
-        if faces in ("left", "right") and kind in ("ground", "wheels", "air", "water"):
+        if faces in ("left", "right") and kind in ("ground", "wheels", "air", "water", "float"):
             for sign in (1, -1):
                 far = sum(d for d, _, b in steps if d * sign > 0 and
                           (b[2] > 0) == ((sign > 0) == (faces == "left")))

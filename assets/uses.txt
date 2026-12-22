@@ -4,6 +4,7 @@
 # A figure: NAME KIND [FACES]. FACES is the side it looks to: left, right or front.
 # front-left and front-right are seen at an angle. Only a front figure can come
 # straight toward the camera (it grows). The others move to the side they face.
+# A boat faces the way it goes, not the way the rower looks.
 #   ground  whole, stands or walks on the ground
 #   wheels  a vehicle: drives across only where the background has a lane
 #   cut     cut off (at the waist, or a roof top): hide the cut edge behind a
@@ -124,7 +125,7 @@ cuckoo perch left
 curlew ground left
 curly-retriever ground right
 curtsy-girl ground front
-cuttlefish water right
+cuttlefish water front
 dace water left
 dachshund ground left
 daddy-longlegs flat
@@ -140,11 +141,11 @@ doe ground left
 doe-side ground left
 dogcart wheels left
 dogfish water left
-dogwood ground right
+dogwood sprig
 dolphin water left
 dolphin-side water left
 donkey ground right
-dory-boat float right
+dory-boat float left
 dove perch left
 dovecote cut front
 dragon ground left
@@ -257,7 +258,7 @@ hay-rack place
 haycock place
 haystack place
 hellbender water left
-hemlock ground right
+hemlock sprig
 hen ground left
 hereford ground right
 hermit-crab ground left
@@ -309,7 +310,7 @@ lobster flat
 logger ground left
 loon ground right
 manatee water right
-manta-ray water right
+manta-ray water front
 mantis perch right
 marimba-players ground left
 marsh-hen ground left
@@ -355,7 +356,7 @@ ovenbird perch left
 owl ground right
 ox-team ground right
 pack-mule ground front-left
-palm-tree ground right
+palm-tree plant
 pampas-grass plant
 parachutist air front
 parrot perch right
@@ -492,7 +493,7 @@ shrew ground right
 shrike perch left
 shrimp water right
 sign-board place
-signpost ground right
+signpost place
 silo place
 skeleton ground front
 skillet item
@@ -523,7 +524,7 @@ spider-web hang
 spinner ground left
 split-rail-fence place
 spoonbill ground left
-spotted-ray water right
+spotted-ray water front
 spotted-sandpiper ground left
 spotted-thrush ground left
 springer-spaniel ground right
@@ -541,7 +542,7 @@ station-wagon wheels right
 steamship float left
 steeple cut front
 stile place
-stingray water right
+stingray water left
 stoat ground right
 stone-wall place
 stook place
@@ -564,7 +565,7 @@ sweet-fern plant
 swift air left
 swift-gliding air left
 swordfish water left
-sycamore ground right
+sycamore sprig
 tadpole water left
 tanager perch right
 tandem-riders wheels left
@@ -614,7 +615,7 @@ tyrannosaurus ground left
 ukulele-player cut front
 umbrella-lady cut front
 underwing-moth air front
-unicyclist wheels right
+unicyclist wheels front
 varied-thrush perch right
 velvet-ant ground right
 veranda place
