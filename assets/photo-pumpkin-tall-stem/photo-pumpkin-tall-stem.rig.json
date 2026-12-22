@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-pumpkin-tall-stem",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        329,
+        339
+      ],
+      "at": [
+        357,
+        357
+      ],
+      "z": 4
+    }
+  ]
+}

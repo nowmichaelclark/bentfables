@@ -1,0 +1,23 @@
+{
+  "figure": "photo-pumpkin-straight-stem",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-pumpkin-straight-stem-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+    "author": "poppet with a camera (original picture), modification: Mielon",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "0bd7cb20f20b9530b8e8ff855a26e69a8820e33f441d0c99998c43d93a2d890e"
+  },
+  "options": {
+    "jointed": "237d423fe7590e2f2a515704caf26a1298c4ccc28dc15e91eb7c4019ea338790"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

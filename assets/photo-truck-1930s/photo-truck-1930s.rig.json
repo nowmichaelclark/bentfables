@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-truck-1930s",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        829,
+        370
+      ],
+      "at": [
+        869,
+        409
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        144,
+        144
+      ],
+      "at": [
+        242,
+        592
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        134,
+        133
+      ],
+      "at": [
+        1291,
+        576
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

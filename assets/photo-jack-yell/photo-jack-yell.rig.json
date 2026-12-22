@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-jack-yell",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        572,
+        536
+      ],
+      "at": [
+        615,
+        580
+      ],
+      "z": 4
+    }
+  ]
+}

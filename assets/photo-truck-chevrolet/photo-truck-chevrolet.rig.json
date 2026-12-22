@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-truck-chevrolet",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        782,
+        324
+      ],
+      "at": [
+        819,
+        343
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        98,
+        97
+      ],
+      "at": [
+        188,
+        484
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        129,
+        128
+      ],
+      "at": [
+        1118,
+        518
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

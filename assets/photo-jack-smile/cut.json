@@ -1,0 +1,23 @@
+{
+  "figure": "photo-jack-smile",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-jack-smile-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_lantern.jpg",
+    "author": "Toyah",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0ce1aa1983a40fb87ebf07e2b575317d8e2def413bbe43b84781221af7c7abfc"
+  },
+  "options": {
+    "jointed": "10e520a5f0d71e599aa8040101483ab9257a71e1ae49b81afdaf8c423e571cca"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

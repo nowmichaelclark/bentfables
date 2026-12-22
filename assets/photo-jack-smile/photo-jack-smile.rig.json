@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-jack-smile",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        696,
+        784
+      ],
+      "at": [
+        759,
+        784
+      ],
+      "z": 4
+    }
+  ]
+}

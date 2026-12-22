@@ -1,0 +1,68 @@
+{
+  "figure": "photo-truck-model-a",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-truck-model-a-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Bill's_pick-up_(210890054).jpg",
+    "author": "liz west from Boxborough, MA, USA",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "4b3ddb37ed1b6edfe377e79d62197bca64307d95acba063470f484613074d372"
+  },
+  "options": {
+    "jointed": "a8f21c9638bece81bedb56e75fb330a86d46c73c91b558c3347d8b60a60eefb9"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        996,
+        287
+      ],
+      [
+        1007,
+        133
+      ],
+      [
+        1060,
+        120
+      ],
+      [
+        1218,
+        140
+      ],
+      [
+        1218,
+        301
+      ]
+    ],
+    [
+      [
+        1264,
+        202
+      ],
+      [
+        1397,
+        202
+      ],
+      [
+        1397,
+        269
+      ],
+      [
+        1329,
+        294
+      ],
+      [
+        1264,
+        292
+      ]
+    ]
+  ]
+}

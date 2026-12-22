@@ -2800,6 +2800,24 @@
   "url": "https://commons.wikimedia.org/wiki/File:2014-365-305_Have_a_Nice_Day_(Hee_Hee)_(15698221482).jpg",
   "model": true
  },
+ "photo-jack-smile": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-jack-smile.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_lantern.jpg",
+  "author": "Toyah",
+  "what": "jack-o'-lantern with a simple smile",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_lantern.jpg",
+  "model": true
+ },
+ "photo-jack-yell": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-jack-yell.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_(1794474967).jpg",
+  "author": "bill_comstock",
+  "what": "jack-o'-lantern with a round mouth",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_(1794474967).jpg",
+  "model": true
+ },
  "photo-log-house": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-log-house.png",
   "page": "https://commons.wikimedia.org/wiki/File:Summerville-Couey-House-ga.jpg",
@@ -2836,6 +2854,42 @@
   "url": "https://commons.wikimedia.org/wiki/File:Virginia_opossum_(52324481568).jpg",
   "model": true
  },
+ "photo-pumpkin-little": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-little.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+  "author": "poppet with a camera (original picture), modification: Mielon",
+  "what": "small pumpkin with a thin stem, side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+  "model": true
+ },
+ "photo-pumpkin-round": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-round.png",
+  "page": "https://commons.wikimedia.org/wiki/File:K%C3%BCrbis_(21637290786).jpg",
+  "author": "Tim Reckmann from Hamm, Deutschland",
+  "what": "round pumpkin, side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:K%C3%BCrbis_(21637290786).jpg",
+  "model": true
+ },
+ "photo-pumpkin-straight-stem": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-straight-stem.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+  "author": "poppet with a camera (original picture), modification: Mielon",
+  "what": "pumpkin with a straight stem, side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+  "model": true
+ },
+ "photo-pumpkin-tall-stem": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-tall-stem.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+  "author": "poppet with a camera (original picture), modification: Mielon",
+  "what": "pumpkin with a curved stem, side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+  "model": true
+ },
  "photo-scarecrow": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-scarecrow.png",
   "page": "https://commons.wikimedia.org/wiki/File:Scarecrow,_Farm_Museum_at_Humpback_Rocks_Visitor_Center,_Blue_Ridge_Parkway.jpg",
@@ -2863,6 +2917,15 @@
   "url": "https://commons.wikimedia.org/wiki/File:Vintage_McCormick_Farmall_tractor_(5044986185).jpg",
   "model": true
  },
+ "photo-tractor-fordson": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-tractor-fordson.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Fordson_model_F_-_side.jpg",
+  "author": "Michal Ma\u0148as",
+  "what": "old Fordson tractor, side view",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fordson_model_F_-_side.jpg",
+  "model": true
+ },
  "photo-tree": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-tree.png",
   "page": "https://commons.wikimedia.org/wiki/File:Breda_Galderse_Heide_2024-10-05-2_(cropped).jpg",
@@ -2870,6 +2933,42 @@
   "what": "single tree in October, standing in water",
   "licence": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Breda_Galderse_Heide_2024-10-05-2_(cropped).jpg",
+  "model": true
+ },
+ "photo-truck-1930s": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-truck-1930s.png",
+  "page": "https://commons.wikimedia.org/wiki/File:-i---i-_(5769644608).jpg",
+  "author": "Luiz Pantoja from S\u00e3o Paulo",
+  "what": "1930s pickup truck, side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-i---i-_(5769644608).jpg",
+  "model": true
+ },
+ "photo-truck-chevrolet": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-truck-chevrolet.png",
+  "page": "https://commons.wikimedia.org/wiki/File:1947_Chevrolet_Advance-Design_Pickup,_Annandale,_MN_(43217294612).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "what": "1947 Chevrolet pickup truck, side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1947_Chevrolet_Advance-Design_Pickup,_Annandale,_MN_(43217294612).jpg",
+  "model": true
+ },
+ "photo-truck-model-a": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-truck-model-a.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Bill's_pick-up_(210890054).jpg",
+  "author": "liz west from Boxborough, MA, USA",
+  "what": "Ford Model A pickup truck, near side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bill's_pick-up_(210890054).jpg",
+  "model": true
+ },
+ "photo-truck-studebaker": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-truck-studebaker.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Studebaker_(2796603493).jpg",
+  "author": "JOHN LLOYD from Concrete, Washington, United States",
+  "what": "old Studebaker pickup truck, near side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Studebaker_(2796603493).jpg",
   "model": true
  },
  "photo-turkey": {

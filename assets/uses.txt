@@ -39,6 +39,7 @@ bg-ga-swamp background none - 1720 : dark water between cypresses, for boats and
 bg-ga-woods background none 1560 - : a leafy floor between the trees, for animals and walkers
 bg-georgia-woods background none 1600 1750 : a creek with stones and leaf banks
 farm-hills background across 1500 - : drawn open hills
+farm-yard background across 1640 - : a drawn yard to lay before a far view
 
 accordion-player cut front
 acorn item
@@ -385,14 +386,25 @@ photo-cotton-open sprig
 photo-deer ground left
 photo-hay-bale item
 photo-jack-o-lantern item
+photo-jack-smile item
+photo-jack-yell item
 photo-log-house place
 photo-mushroom plant
 photo-mushroom-round plant
 photo-opossum ground left
+photo-pumpkin-little item
+photo-pumpkin-round item
+photo-pumpkin-straight-stem item
+photo-pumpkin-tall-stem item
 photo-scarecrow ground front
 photo-tractor wheels front-right
 photo-tractor-farmall wheels front-right
+photo-tractor-fordson wheels right
 photo-tree plant
+photo-truck-1930s wheels left
+photo-truck-chevrolet wheels left
+photo-truck-model-a wheels right
+photo-truck-studebaker wheels left
 photo-turkey ground left
 photo-turkey-walking ground right
 picket-fence place

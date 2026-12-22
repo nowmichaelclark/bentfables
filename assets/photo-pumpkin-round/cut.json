@@ -1,0 +1,23 @@
+{
+  "figure": "photo-pumpkin-round",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-pumpkin-round-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:K%C3%BCrbis_(21637290786).jpg",
+    "author": "Tim Reckmann from Hamm, Deutschland",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "a5b1858088961c2d5b5b0a8316514403e985aa552c5a538708cff2403abd1d27"
+  },
+  "options": {
+    "jointed": "ba3083dce8cb5b6c15c358e458fb1f79d71e72351f5627e634f1eb605a81a609"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

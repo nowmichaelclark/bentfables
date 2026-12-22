@@ -1,0 +1,23 @@
+{
+  "figure": "photo-tractor-fordson",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-tractor-fordson-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Fordson_model_F_-_side.jpg",
+    "author": "Michal Ma\u0148as",
+    "licence": "CC BY 4.0",
+    "not_ai": true,
+    "sha256": "95dd5eb12842f37a1bac88957259c1aa09f893108beebb08a94da0fff9b97409"
+  },
+  "options": {
+    "jointed": "81f32589f0c280ccf7d51b0835f99584f85b571eb217751965d92313aed9c1a7"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

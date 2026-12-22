@@ -1,0 +1,23 @@
+{
+  "figure": "photo-jack-yell",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-jack-yell-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_(1794474967).jpg",
+    "author": "bill_comstock",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "ba951f8c761bbaf558a0ce10861bf4439fb4b2e751c35e6e5b2b44fe3457e73e"
+  },
+  "options": {
+    "jointed": "beeb0d5431422f6ffd6338f04122c91396105532aec03c1155636cb2dbfd3fbf"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}
