@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-jack-o-lantern",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        356,
+        304
+      ],
+      "at": [
+        506,
+        415
+      ],
+      "z": 4
+    }
+  ]
+}

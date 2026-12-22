@@ -1,0 +1,23 @@
+{
+  "figure": "photo-cotton-open",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-cotton-open-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:COTTON_open_boll_(48947824348).jpg",
+    "author": "Alabama Extension",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "542a02c92dae8179d08f5adc9c707c9e0ba0a4de4a0356a8dc68cec55c1e9dd4"
+  },
+  "options": {
+    "jointed": "4be53a749cbe899ec4f69ffffa1dc24d039b9eaab97feafc6aee5829788aff94"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

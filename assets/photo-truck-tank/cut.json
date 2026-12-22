@@ -1,0 +1,68 @@
+{
+  "figure": "photo-truck-tank",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-truck-tank-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:OLD_WATER_TRUCK,_Near_Cottonwood_Spring,_Carrizo_Plain_Nat_Mon_-03_(4089821587).jpg",
+    "author": "ALAN SCHMIERER",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "33f3cf4639e25effaea7009f6d41bc54b1decef9174e5a236617c9455e1d04de"
+  },
+  "options": {
+    "jointed": "af15db4f73408d4c10fb3fb29a735df935872a7b1991fd2b48fa79d89cae7187"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1680,
+        218
+      ],
+      [
+        1834,
+        218
+      ],
+      [
+        1834,
+        763
+      ],
+      [
+        1598,
+        763
+      ],
+      [
+        1616,
+        654
+      ],
+      [
+        1680,
+        581
+      ]
+    ],
+    [
+      [
+        -9,
+        490
+      ],
+      [
+        85,
+        490
+      ],
+      [
+        85,
+        567
+      ],
+      [
+        -9,
+        567
+      ]
+    ]
+  ]
+}

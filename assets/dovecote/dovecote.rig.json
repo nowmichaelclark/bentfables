@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dovecote",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        299,
+        366
+      ],
+      "at": [
+        367,
+        466
+      ],
+      "z": 4
+    }
+  ]
+}

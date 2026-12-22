@@ -536,6 +536,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Curlew_%28PSF%29.png/1920px-Curlew_%28PSF%29.png"
  },
+ "curly-retriever": {
+  "picture": "~/.cache/bentfables/sources/puppets/retriever-dog.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Retriever_Dog_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Retriever Dog (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Retriever_Dog_%28PSF%29.png/1920px-Retriever_Dog_%28PSF%29.png"
+ },
  "curtsy-girl": {
   "picture": "~/.cache/bentfables/sources/puppets/curtsy.png",
   "page": "https://commons.wikimedia.org/wiki/File:Curtsy_(PSF).png",
@@ -640,6 +648,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Doe_2_%28PSF%29.png/1920px-Doe_2_%28PSF%29.png"
  },
+ "dogcart": {
+  "picture": "~/.cache/bentfables/sources/puppets/dogcart.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Dogcart_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Dogcart (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Dogcart_%28PSF%29.png/1920px-Dogcart_%28PSF%29.png"
+ },
  "dogfish": {
   "picture": "~/.cache/bentfables/sources/puppets/dogfish.png",
   "page": "https://commons.wikimedia.org/wiki/File:Dogfish_(PSF).png",
@@ -687,6 +703,14 @@
   "what": "Dove (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Dove_%28PSF%29.png/1920px-Dove_%28PSF%29.png"
+ },
+ "dovecote": {
+  "picture": "~/.cache/bentfables/sources/puppets/dovecote.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Dovecote_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Dovecote (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Dovecote_%28PSF%29.png/1920px-Dovecote_%28PSF%29.png"
  },
  "dragon": {
   "picture": "~/.cache/bentfables/sources/puppets/dragon.png",
@@ -897,6 +921,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Flamingo_%28PSF%29.png/1920px-Flamingo_%28PSF%29.png"
  },
+ "flea": {
+  "picture": "~/.cache/bentfables/sources/puppets/flea.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Flea_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Flea (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Flea_%28PSF%29.png/960px-Flea_%28PSF%29.png"
+ },
  "flounder": {
   "picture": "~/.cache/bentfables/sources/puppets/flounder.png",
   "page": "https://commons.wikimedia.org/wiki/File:Flounder_(PSF).png",
@@ -1097,6 +1129,15 @@
   "what": "Grackle (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Grackle_%28PSF%29.png/1920px-Grackle_%28PSF%29.png"
+ },
+ "grape-branch": {
+  "picture": "~/.cache/bentfables/sources/puppets/grape-branch.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Grapevine_964_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Grapevine 964 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Grapevine_964_%28PSF%29.png/1280px-Grapevine_964_%28PSF%29.png",
+  "gap": 1
  },
  "grasshopper": {
   "picture": "~/.cache/bentfables/sources/puppets/grasshopper.png",
@@ -1509,6 +1550,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Killdeer_%28PSF%29.png/1920px-Killdeer_%28PSF%29.png"
  },
+ "lapwing": {
+  "picture": "~/.cache/bentfables/sources/puppets/lapwing.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Lapwing_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Lapwing (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Lapwing_%28PSF%29.png/1280px-Lapwing_%28PSF%29.png"
+ },
  "llama": {
   "picture": "~/.cache/bentfables/sources/puppets/llama.png",
   "page": "https://commons.wikimedia.org/wiki/File:LLama_(PSF).png",
@@ -1839,6 +1888,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Peacock_%28PSF%29.png/1920px-Peacock_%28PSF%29.png"
  },
+ "peahen": {
+  "picture": "~/.cache/bentfables/sources/puppets/peahen.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Peahen_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Peahen (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Peahen_%28PSF%29.png/1920px-Peahen_%28PSF%29.png"
+ },
  "pecan": {
   "picture": "~/.cache/bentfables/sources/puppets/pecan.png",
   "page": "https://commons.wikimedia.org/wiki/File:Pecan_(PSF).png",
@@ -1888,6 +1945,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Peregrine_falcon_%28PSF%29.png/1280px-Peregrine_falcon_%28PSF%29.png"
  },
+ "petrel": {
+  "picture": "~/.cache/bentfables/sources/puppets/petrel.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Petrel_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Petrel (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Petrel_%28PSF%29.png/1920px-Petrel_%28PSF%29.png"
+ },
  "phaeton": {
   "picture": "~/.cache/bentfables/sources/puppets/phaeton.png",
   "page": "https://commons.wikimedia.org/wiki/File:Phaeton_(PSF).png",
@@ -1911,6 +1976,240 @@
   "what": "Phoebe (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Phoebe_%28PSF%29.png/960px-Phoebe_%28PSF%29.png"
+ },
+ "photo-armadillo": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-armadillo.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Nine-banded_Armadillo.jpg",
+  "author": "http://www.birdphotos.com",
+  "what": "nine-banded armadillo, side view",
+  "licence": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Nine-banded_Armadillo.jpg",
+  "model": true
+ },
+ "photo-barn": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-barn.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Barn_in_Hyde_Farm_Park,_Cobb_County_GA.jpg",
+  "author": "John Phelan",
+  "what": "old wooden barn, Cobb County, Georgia",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barn_in_Hyde_Farm_Park,_Cobb_County_GA.jpg",
+  "model": true
+ },
+ "photo-bear": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-bear.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Smoky_Mountains_National_Park_GRSM3447.jpg",
+  "author": "National Park Service Digital Image Archives",
+  "what": "black bear, sitting",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Great_Smoky_Mountains_National_Park_GRSM3447.jpg",
+  "model": true
+ },
+ "photo-cotton-boll": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-cotton-boll.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Cotton_boll_opening_following_defoliation_during_the_2010_crop_year._(24821524380).jpg",
+  "author": "USDA NRCS Texas",
+  "what": "open cotton boll against the sky",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Cotton_boll_opening_following_defoliation_during_the_2010_crop_year._(24821524380).jpg",
+  "model": true
+ },
+ "photo-cotton-open": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-cotton-open.png",
+  "page": "https://commons.wikimedia.org/wiki/File:COTTON_open_boll_(48947824348).jpg",
+  "author": "Alabama Extension",
+  "what": "open cotton boll, front view",
+  "licence": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:COTTON_open_boll_(48947824348).jpg",
+  "model": true
+ },
+ "photo-deer": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-deer.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Arboretum_megafauna_(2693555728).jpg",
+  "author": "John Benson from Madison WI",
+  "what": "white-tailed buck, standing",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Arboretum_megafauna_(2693555728).jpg",
+  "model": true
+ },
+ "photo-deer-grass": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-deer-grass.png",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Crown_Head%22_(51382475495).jpg",
+  "author": "yrj\u00f6 jyske from Finland",
+  "what": "white-tailed buck in grass",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%22Crown_Head%22_(51382475495).jpg",
+  "model": true
+ },
+ "photo-hay-bale": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-hay-bale.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Hay_Rolls_(41577912950).jpg",
+  "author": "WTF Colorado",
+  "what": "round hay bale in stubble",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hay_Rolls_(41577912950).jpg",
+  "model": true
+ },
+ "photo-jack-o-lantern": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-jack-o-lantern.png",
+  "page": "https://commons.wikimedia.org/wiki/File:2014-365-305_Have_a_Nice_Day_(Hee_Hee)_(15698221482).jpg",
+  "author": "cogdogblog",
+  "what": "carved pumpkin on a log",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2014-365-305_Have_a_Nice_Day_(Hee_Hee)_(15698221482).jpg",
+  "model": true
+ },
+ "photo-log-house": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-log-house.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Summerville-Couey-House-ga.jpg",
+  "author": "Brian Stansberry",
+  "what": "log house, Summerville, Georgia",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Summerville-Couey-House-ga.jpg",
+  "model": true
+ },
+ "photo-mushroom": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-mushroom.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Yellow_Speckles_(9295758657).jpg",
+  "author": "Nicholas A. Tonelli from Northeast Pennsylvania, USA",
+  "what": "spotted mushroom",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Yellow_Speckles_(9295758657).jpg",
+  "model": true
+ },
+ "photo-mushroom-round": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-mushroom-round.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Algerine_Swamp_Natural_Area_(4)_(14515662160).jpg",
+  "author": "Nicholas A. Tonelli from Northeast Pennsylvania, USA",
+  "what": "round spotted mushroom",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Algerine_Swamp_Natural_Area_(4)_(14515662160).jpg",
+  "model": true
+ },
+ "photo-opossum": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-opossum.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Virginia_opossum_(52324481568).jpg",
+  "author": "U.S. Fish and Wildlife Service - Midwest Region",
+  "what": "opossum in snow, side view",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Virginia_opossum_(52324481568).jpg",
+  "model": true
+ },
+ "photo-pumpkin": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "author": "Maja Dumat from Deutschland (Germany)",
+  "what": "five small pumpkins and squash on a plain table",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "model": true
+ },
+ "photo-pumpkin-small": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-small.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "author": "Maja Dumat from Deutschland (Germany)",
+  "what": "five small pumpkins and squash on a plain table",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "model": true
+ },
+ "photo-pumpkin-striped": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-striped.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "author": "Maja Dumat from Deutschland (Germany)",
+  "what": "five small pumpkins and squash on a plain table",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "model": true
+ },
+ "photo-pumpkin-white": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-white.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "author": "Maja Dumat from Deutschland (Germany)",
+  "what": "five small pumpkins and squash on a plain table",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "model": true
+ },
+ "photo-scarecrow": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-scarecrow.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Scarecrow,_Farm_Museum_at_Humpback_Rocks_Visitor_Center,_Blue_Ridge_Parkway.jpg",
+  "author": "Ser Amantio di Nicolao",
+  "what": "scarecrow in a farm garden",
+  "licence": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Scarecrow,_Farm_Museum_at_Humpback_Rocks_Visitor_Center,_Blue_Ridge_Parkway.jpg",
+  "model": true
+ },
+ "photo-squash": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-squash.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "author": "Maja Dumat from Deutschland (Germany)",
+  "what": "five small pumpkins and squash on a plain table",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+  "model": true
+ },
+ "photo-tractor": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-tractor.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Allis_Chalmers_WC_(1948)_at_a_US_tractor_show.jpg",
+  "author": "mydogivana",
+  "what": "old Allis Chalmers tractor",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Allis_Chalmers_WC_(1948)_at_a_US_tractor_show.jpg",
+  "model": true
+ },
+ "photo-tractor-farmall": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-tractor-farmall.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Vintage_McCormick_Farmall_tractor_(5044986185).jpg",
+  "author": "sv1ambo",
+  "what": "old McCormick Farmall tractor",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vintage_McCormick_Farmall_tractor_(5044986185).jpg",
+  "model": true
+ },
+ "photo-tree": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-tree.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Breda_Galderse_Heide_2024-10-05-2_(cropped).jpg",
+  "author": "Ren\u00e9e Kools",
+  "what": "single tree in October, standing in water",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Breda_Galderse_Heide_2024-10-05-2_(cropped).jpg",
+  "model": true
+ },
+ "photo-truck": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-truck.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Reo_Speedwagon_D19XA_pickup_truck_(3661099261).jpg",
+  "author": "dave_7 from Lethbridge, Canada",
+  "what": "old pickup truck",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Reo_Speedwagon_D19XA_pickup_truck_(3661099261).jpg",
+  "model": true
+ },
+ "photo-truck-tank": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-truck-tank.png",
+  "page": "https://commons.wikimedia.org/wiki/File:OLD_WATER_TRUCK,_Near_Cottonwood_Spring,_Carrizo_Plain_Nat_Mon_-03_(4089821587).jpg",
+  "author": "ALAN SCHMIERER",
+  "what": "old water truck",
+  "licence": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:OLD_WATER_TRUCK,_Near_Cottonwood_Spring,_Carrizo_Plain_Nat_Mon_-03_(4089821587).jpg",
+  "model": true
+ },
+ "photo-turkey": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-turkey.png",
+  "page": "https://commons.wikimedia.org/wiki/File:49_365_Wild_Turkey_(5456814525).jpg",
+  "author": "Camera Eye Photography from Oshawa, Canada",
+  "what": "wild turkey, side view",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:49_365_Wild_Turkey_(5456814525).jpg",
+  "model": true
+ },
+ "photo-turkey-walking": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-turkey-walking.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Wild_Turkey_(Meleagris_gallopavo)_(14443528863).jpg",
+  "author": "Andrew C",
+  "what": "wild turkey, walking",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Wild_Turkey_(Meleagris_gallopavo)_(14443528863).jpg",
+  "model": true
  },
  "pig": {
   "picture": "~/.cache/bentfables/sources/puppets/pig.png",
@@ -1994,6 +2293,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Polecat_%28PSF%29.png/1920px-Polecat_%28PSF%29.png"
  },
+ "poodle": {
+  "picture": "~/.cache/bentfables/sources/puppets/poodle.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Poodle_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Poodle (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Poodle_%28PSF%29.png/1280px-Poodle_%28PSF%29.png"
+ },
  "porch": {
   "picture": "~/.cache/bentfables/sources/puppets/porch.png",
   "page": "https://commons.wikimedia.org/wiki/File:Porch_(PSF).png",
@@ -2009,6 +2316,14 @@
   "what": "Glider Swing (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Glider_Swing_%28PSF%29.png/1920px-Glider_Swing_%28PSF%29.png"
+ },
+ "porcupine": {
+  "picture": "~/.cache/bentfables/sources/puppets/porcupine.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Porcupine_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Porcupine (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Porcupine_%28PSF%29.png/1920px-Porcupine_%28PSF%29.png"
  },
  "porpoise": {
   "picture": "~/.cache/bentfables/sources/puppets/porpoise.png",
@@ -2162,6 +2477,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Redbud_%28PSF%29.png/1280px-Redbud_%28PSF%29.png",
   "gap": 1
+ },
+ "redstart": {
+  "picture": "~/.cache/bentfables/sources/puppets/redstart.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Redstart_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Redstart (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Redstart_%28PSF%29.png/960px-Redstart_%28PSF%29.png"
  },
  "redwing": {
   "picture": "~/.cache/bentfables/sources/puppets/redwing.png",
@@ -3204,6 +3527,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Varied_Thrush_%28PSF%29.png/960px-Varied_Thrush_%28PSF%29.png"
  },
+ "veranda": {
+  "picture": "~/.cache/bentfables/sources/puppets/veranda.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Veranda_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Veranda (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Veranda_%28PSF%29.png/1920px-Veranda_%28PSF%29.png"
+ },
  "vizsla": {
   "picture": "~/.cache/bentfables/sources/puppets/vizsla.png",
   "page": "https://commons.wikimedia.org/wiki/File:Vizsla_-Dog_(PSF).png",
@@ -3412,6 +3743,14 @@
   "what": "Wolf 3 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Wolf_3_%28PSF%29.png/1920px-Wolf_3_%28PSF%29.png"
+ },
+ "wolverine": {
+  "picture": "~/.cache/bentfables/sources/puppets/wolverine.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Wolverine_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Wolverine (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Wolverine_%28PSF%29.png/1920px-Wolverine_%28PSF%29.png"
  },
  "woodchuck": {
   "picture": "~/.cache/bentfables/sources/puppets/woodchuck.png",

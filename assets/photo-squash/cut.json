@@ -1,0 +1,80 @@
+{
+  "figure": "photo-squash",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-squash-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+    "author": "Maja Dumat from Deutschland (Germany)",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "1febee0baaa51a3d838b72de8e4ede77672f3e9b609620c08b05e8df37dc8a93"
+  },
+  "options": {
+    "jointed": "646d69e2ce9f163d01419ee1a4935eca0d5c512b3a4298cfed7989b32abcb39d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        357,
+        682
+      ],
+      [
+        397,
+        596
+      ],
+      [
+        434,
+        575
+      ],
+      [
+        483,
+        526
+      ],
+      [
+        543,
+        475
+      ],
+      [
+        596,
+        453
+      ],
+      [
+        669,
+        453
+      ],
+      [
+        669,
+        682
+      ]
+    ],
+    [
+      [
+        66,
+        682
+      ],
+      [
+        79,
+        636
+      ],
+      [
+        126,
+        626
+      ],
+      [
+        199,
+        626
+      ],
+      [
+        225,
+        682
+      ]
+    ]
+  ]
+}

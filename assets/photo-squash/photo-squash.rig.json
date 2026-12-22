@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-squash",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        288,
+        305
+      ],
+      "at": [
+        336,
+        335
+      ],
+      "z": 4
+    }
+  ]
+}

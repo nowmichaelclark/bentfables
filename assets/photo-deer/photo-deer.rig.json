@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-deer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        387,
+        235
+      ],
+      "at": [
+        576,
+        677
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        52,
+        48
+      ],
+      "at": [
+        227,
+        360
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "hind_shin",
+      "file": "parts/hind_shin.png",
+      "parent": "body",
+      "pin": [
+        95,
+        59
+      ],
+      "at": [
+        680,
+        457
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        184,
+        393
+      ],
+      "at": [
+        51,
+        19
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

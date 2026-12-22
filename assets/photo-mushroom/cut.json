@@ -1,0 +1,42 @@
+{
+  "figure": "photo-mushroom",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-mushroom-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Yellow_Speckles_(9295758657).jpg",
+    "author": "Nicholas A. Tonelli from Northeast Pennsylvania, USA",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "e968e091752ac0ec38ad8db85de452b188a82ccf133f259ece242597c6a48d8b"
+  },
+  "options": {
+    "jointed": "f3fe1ae168d2ce4df8e7a2ef71d5809b74bf09061c6b46cf3227de04814eb0c2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        735,
+        1374
+      ],
+      [
+        1029,
+        1345
+      ],
+      [
+        1029,
+        1558
+      ],
+      [
+        735,
+        1558
+      ]
+    ]
+  ]
+}

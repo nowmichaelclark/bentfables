@@ -1,0 +1,23 @@
+{
+  "figure": "photo-pumpkin-small",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-pumpkin-small-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+    "author": "Maja Dumat from Deutschland (Germany)",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "6e21c66f222eb9f1fab858b831bdb3bdce96d2601938c732bd31880b40f13ac3"
+  },
+  "options": {
+    "jointed": "acc5970bb6f1cde3e745c544d6bed9a44d786477d437ef5cd2fda60d551f721d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

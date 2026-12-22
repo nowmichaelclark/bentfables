@@ -1,0 +1,90 @@
+{
+  "figure": "photo-tractor",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-tractor-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Allis_Chalmers_WC_(1948)_at_a_US_tractor_show.jpg",
+    "author": "mydogivana",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "463e4a5a26d7eeb694edf0cc204ffa1fe984b440f65fdd0d39d175ce9ed8e42b"
+  },
+  "options": {
+    "jointed": "850982d94582c47a76e1750ecb679fac7d2b472a5426b3b79eb7355e0d716ea9"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1546,
+        -10
+      ],
+      [
+        1939,
+        -10
+      ],
+      [
+        1939,
+        701
+      ],
+      [
+        1699,
+        701
+      ],
+      [
+        1682,
+        336
+      ],
+      [
+        1632,
+        250
+      ],
+      [
+        1546,
+        246
+      ]
+    ],
+    [
+      [
+        -10,
+        576
+      ],
+      [
+        77,
+        576
+      ],
+      [
+        77,
+        806
+      ],
+      [
+        -10,
+        806
+      ]
+    ],
+    [
+      [
+        922,
+        38
+      ],
+      [
+        1018,
+        38
+      ],
+      [
+        1018,
+        223
+      ],
+      [
+        941,
+        227
+      ]
+    ]
+  ]
+}

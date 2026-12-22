@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "petrel",
+  "parts": [
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        174,
+        551
+      ],
+      "at": [
+        175,
+        19
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        285,
+        130
+      ],
+      "at": [
+        470,
+        692
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        51,
+        55
+      ],
+      "at": [
+        410,
+        67
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        109,
+        537
+      ],
+      "at": [
+        319,
+        62
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

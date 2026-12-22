@@ -1,0 +1,8 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "farm-yard",
+  "parts": [
+    { "name": "yard", "shape": { "kind": "rect", "size": [2880, 520] },
+      "grey": 0.66, "pin": [0, 0] }
+  ]
+}

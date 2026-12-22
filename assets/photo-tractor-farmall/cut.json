@@ -1,0 +1,23 @@
+{
+  "figure": "photo-tractor-farmall",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-tractor-farmall-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Vintage_McCormick_Farmall_tractor_(5044986185).jpg",
+    "author": "sv1ambo",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "107a3d3e4c6b660e6a80ebde1587b4e73391647f68ba4d40c8260ed3823772c2"
+  },
+  "options": {
+    "jointed": "0b08c43a51ce37a8412daa3425854a69efbc7aabc8331db14ba6326a66cd60d1"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

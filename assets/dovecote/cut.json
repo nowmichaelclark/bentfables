@@ -1,0 +1,52 @@
+{
+  "figure": "dovecote",
+  "source": {
+    "path": "~/.cache/bentfables/sources/dovecote-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Dovecote_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "935e8f2cd785d4b68e143e373f0d85b06a960009e84bbccfd9ad4239201d28dd"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "630b52481d67cfc53faa4be860480a5ccabd38a1ef744be9cab1d55ea044ad9e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        566,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        403
+      ],
+      [
+        653,
+        403
+      ],
+      [
+        629,
+        240
+      ],
+      [
+        566,
+        192
+      ]
+    ]
+  ]
+}

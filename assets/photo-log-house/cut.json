@@ -1,0 +1,42 @@
+{
+  "figure": "photo-log-house",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-log-house-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Summerville-Couey-House-ga.jpg",
+    "author": "Brian Stansberry",
+    "licence": "CC BY 4.0",
+    "not_ai": true,
+    "sha256": "9c8a9067c27ba579530e4605627432fe803c23c2762e39ab21e28887325387cc"
+  },
+  "options": {
+    "jointed": "331564173c2161a0283135303fd72464cba26ee5432547f35134a41cd1367632"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        140,
+        458
+      ],
+      [
+        214,
+        458
+      ],
+      [
+        214,
+        654
+      ],
+      [
+        140,
+        654
+      ]
+    ]
+  ]
+}

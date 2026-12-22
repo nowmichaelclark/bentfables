@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grape-branch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        441,
+        370
+      ],
+      "at": [
+        443,
+        372
+      ],
+      "z": 4
+    },
+    {
+      "name": "grapes",
+      "file": "parts/grapes.png",
+      "parent": "body",
+      "pin": [
+        70,
+        24
+      ],
+      "at": [
+        484,
+        202
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "vine",
+      "file": "parts/vine.png",
+      "parent": "body",
+      "pin": [
+        140,
+        26
+      ],
+      "at": [
+        735,
+        395
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

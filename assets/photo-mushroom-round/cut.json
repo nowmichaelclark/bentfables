@@ -1,0 +1,60 @@
+{
+  "figure": "photo-mushroom-round",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-mushroom-round-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Algerine_Swamp_Natural_Area_(4)_(14515662160).jpg",
+    "author": "Nicholas A. Tonelli from Northeast Pennsylvania, USA",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "8dd3acf6798e3d6485c054ef75d4cfd861e161a85057271ac85e300bc3ab696d"
+  },
+  "options": {
+    "jointed": "fa9d54944d1eeb68705e1cafe797027f4eb9421f251d281322f38816f87bce4a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        502,
+        1651
+      ],
+      [
+        991,
+        1667
+      ],
+      [
+        991,
+        1863
+      ],
+      [
+        502,
+        1863
+      ]
+    ],
+    [
+      [
+        943,
+        1341
+      ],
+      [
+        1030,
+        1341
+      ],
+      [
+        1030,
+        1440
+      ],
+      [
+        938,
+        1440
+      ]
+    ]
+  ]
+}

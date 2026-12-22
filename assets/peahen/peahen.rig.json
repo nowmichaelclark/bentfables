@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "peahen",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        347,
+        333
+      ],
+      "at": [
+        539,
+        590
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        188,
+        82
+      ],
+      "at": [
+        19,
+        300
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        62,
+        270
+      ],
+      "at": [
+        610,
+        31
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

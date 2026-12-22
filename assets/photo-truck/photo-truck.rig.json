@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-truck",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        540,
+        213
+      ],
+      "at": [
+        613,
+        263
+      ],
+      "z": 4
+    }
+  ]
+}

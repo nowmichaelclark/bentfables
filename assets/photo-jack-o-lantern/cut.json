@@ -1,0 +1,23 @@
+{
+  "figure": "photo-jack-o-lantern",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-jack-o-lantern-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:2014-365-305_Have_a_Nice_Day_(Hee_Hee)_(15698221482).jpg",
+    "author": "cogdogblog",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "e116d9273f2b4a8e6741310916a367fe63d1af12b1dcddf2bf1fa4b176fc13f2"
+  },
+  "options": {
+    "jointed": "dbb6e15955d9267c9d56493abdc1d4033f8231be2a64c02a2e28eafb50c15c41"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

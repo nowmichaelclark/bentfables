@@ -1,0 +1,86 @@
+{
+  "figure": "veranda",
+  "source": {
+    "path": "~/.cache/bentfables/sources/veranda-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Veranda_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d6be198e147a660319ac70f53069b273e7dae433763114cb1b58f7b079983a4e"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "4624a9251fdb72093bbf0673c9b4dd79353b4d1ef04a0b14c6270ca711e157ca"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        461,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        173
+      ],
+      [
+        768,
+        173
+      ],
+      [
+        763,
+        275
+      ],
+      [
+        566,
+        229
+      ],
+      [
+        566,
+        179
+      ],
+      [
+        516,
+        179
+      ],
+      [
+        516,
+        217
+      ],
+      [
+        461,
+        204
+      ]
+    ],
+    [
+      [
+        691,
+        530
+      ],
+      [
+        960,
+        530
+      ],
+      [
+        960,
+        624
+      ],
+      [
+        691,
+        624
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-barn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        671,
+        365
+      ],
+      "at": [
+        710,
+        449
+      ],
+      "z": 4
+    }
+  ]
+}

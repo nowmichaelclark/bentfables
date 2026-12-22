@@ -1,0 +1,23 @@
+{
+  "figure": "photo-pumpkin-striped",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-pumpkin-striped-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
+    "author": "Maja Dumat from Deutschland (Germany)",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "d4504d2996ffa702c54521835e7785c009e8e3d7d9ac0b31ca09b5637a3f6241"
+  },
+  "options": {
+    "jointed": "332f87efd809a8a2cca263950680c596e6a2ea16fa3bf4b2ae11cccf348cf858"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

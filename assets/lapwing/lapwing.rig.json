@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lapwing",
+  "parts": [
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        123,
+        66
+      ],
+      "at": [
+        347,
+        474
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        417,
+        254
+      ],
+      "at": [
+        514,
+        471
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        196,
+        223
+      ],
+      "at": [
+        124,
+        23
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}
