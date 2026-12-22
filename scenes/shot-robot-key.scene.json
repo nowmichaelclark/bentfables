@@ -6,7 +6,7 @@
  "paper": {"grey": 0.15, "grain": 0.05},
  "music": {"seed": 308, "request": "bpm=120"},
  "cast": [
-  {"name": "background", "rig": "../assets/bg-main-street-night/bg-main-street-night.rig.json", "at": [-432.0, -372.0], "turn": 0, "scale": [1.3, 1.3], "z": -50},
+  {"name": "background", "rig": "../assets/bg-city-dusk/bg-city-dusk.rig.json", "at": [-360.0, -318.0], "turn": 0, "scale": [1.25, 1.25], "z": -50},
   {"name": "toy-robot", "rig": "../assets/toy-robot/toy-robot.rig.json", "at": [1005.71, 900.63], "turn": 6.3, "scale": [0.68548, 0.68548], "z": 2},
   {"name": "old-key", "rig": "../assets/old-key/old-key.rig.json", "at": [2985.1, 1107.11], "turn": 0, "scale": [1.24169, 1.24169], "z": 1},
   {"name": "photo-ground-squirrel", "rig": "../assets/photo-ground-squirrel/photo-ground-squirrel.rig.json", "at": [4559.85, 435.01], "turn": 0.0, "scale": [-1.15, 1.15], "z": 4},

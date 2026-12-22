@@ -220,7 +220,7 @@ def high_striker():
 
 @shot
 def robot_key():
-    s=Shot('robot-key',8,.15,(308,120));b=.5;s.bg('main-street-night',quiet=False,depth=.4,scale=1.3)
+    s=Shot('robot-key',8,.15,(308,120));b=.5;s.bg('city-dusk',quiet=False,depth=.4,scale=1.25)
     ST=[b*(1+i) for i in range(5)];die=b*6;key=b*8.2;go=b*11;fly=b*13.4;foot=lambda t:sum(ss(q-.28,q,t) for q in ST)
     z=lambda t:.34+.133*foot(t)
     def rb(t):
@@ -338,7 +338,7 @@ def skate_stack():
         s.put('persimmon' if 0 else 'photo-pumpkin-little',0,2160,250,(.5,1),f=(lambda q:lambda t:dict(x=1150+V*1.0*(t-q),turn=300*(t-q),y=0,sy=1-.3*dec(t,q,5)))(q),z=2,rate=30)
     for i in range(3):s.put('hay-rack' if 0 else 'photo-cotton-open',0,2420,620,'mid',f=(lambda i:lambda t:dict(x=-900+((V*1.7*t+i*1500)%4500),turn=i*60))(i),z=9,rate=30)
     snow(s,20,b*4,99,900,(170,330),(1,9),1700,9,(-2200,2600))
-    s.cam=lambda t:(1440,mix(1200,1080,ss(b*2,b*4,t))-60*ss(b*3.6,b*5,t),mix(1.12,.92,ss(b*2,b*5,t)));s.save()
+    s.cam=lambda t:(1440,mix(1200,1080,ss(b*2,b*4,t))-50*ss(b*3.6,b*5,t),mix(1.12,.87,ss(b*2,b*5,t)));s.save()
 
 @shot
 def stroller_chase():
