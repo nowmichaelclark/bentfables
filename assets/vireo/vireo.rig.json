@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "vireo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        300,
+        242
+      ],
+      "at": [
+        412,
+        307
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        67,
+        91
+      ],
+      "at": [
+        589,
+        134
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        204,
+        134
+      ],
+      "at": [
+        104,
+        69
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

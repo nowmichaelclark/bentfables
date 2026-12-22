@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sleigh",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        476,
+        274
+      ],
+      "at": [
+        483,
+        276
+      ],
+      "z": 4
+    }
+  ]
+}

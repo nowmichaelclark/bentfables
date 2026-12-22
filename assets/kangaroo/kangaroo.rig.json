@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "kangaroo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        404,
+        382
+      ],
+      "at": [
+        523,
+        570
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        146,
+        227
+      ],
+      "at": [
+        44,
+        69
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

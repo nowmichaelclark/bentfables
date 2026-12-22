@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "indigo-bunting",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        284,
+        346
+      ],
+      "at": [
+        500,
+        484
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        62,
+        61
+      ],
+      "at": [
+        514,
+        457
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        184,
+        173
+      ],
+      "at": [
+        120,
+        35
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

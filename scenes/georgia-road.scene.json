@@ -86,11 +86,11 @@
    "name": "dragonfly-large",
    "rig": "../assets/dragonfly-large/dragonfly-large.rig.json",
    "at": [
-    1240.63,
+    1639.37,
     618.62
    ],
    "scale": [
-    0.3886,
+    -0.3886,
     0.3886
    ],
    "z": 9

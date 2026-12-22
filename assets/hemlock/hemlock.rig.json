@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hemlock",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        431,
+        529
+      ],
+      "at": [
+        486,
+        538
+      ],
+      "z": 4
+    },
+    {
+      "name": "conel",
+      "file": "parts/conel.png",
+      "parent": "body",
+      "pin": [
+        102,
+        32
+      ],
+      "at": [
+        60,
+        469
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "coner",
+      "file": "parts/coner.png",
+      "parent": "body",
+      "pin": [
+        78,
+        40
+      ],
+      "at": [
+        742,
+        469
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

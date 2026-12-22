@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dogwood",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        400,
+        326
+      ],
+      "at": [
+        449,
+        442
+      ],
+      "z": 4
+    },
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "parent": "body",
+      "pin": [
+        178,
+        239
+      ],
+      "at": [
+        733,
+        439
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

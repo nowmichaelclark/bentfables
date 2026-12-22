@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bearded-goat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        348,
+        311
+      ],
+      "at": [
+        417,
+        402
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        49,
+        113
+      ],
+      "at": [
+        70,
+        60
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        155,
+        147
+      ],
+      "at": [
+        649,
+        262
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

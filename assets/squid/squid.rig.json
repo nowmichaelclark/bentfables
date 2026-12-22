@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "squid",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        222
+      ],
+      "at": [
+        480,
+        234
+      ],
+      "z": 4
+    }
+  ]
+}

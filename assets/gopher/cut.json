@@ -1,0 +1,136 @@
+{
+  "figure": "gopher",
+  "source": {
+    "path": "~/.cache/bentfables/sources/gopher-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Gopher_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "cf9cc31b0105962c459c76952ad0b046900233e08b55675a637e659e02a03422"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "fe490014e8bdce6cfe18a007902238870267f6dc81cdfa3a73ef0df2a9cc0781"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        876,
+        48
+      ],
+      [
+        960,
+        48
+      ],
+      [
+        960,
+        230
+      ],
+      [
+        893,
+        230
+      ],
+      [
+        878,
+        115
+      ]
+    ],
+    [
+      [
+        331,
+        485
+      ],
+      [
+        408,
+        429
+      ],
+      [
+        576,
+        424
+      ],
+      [
+        614,
+        470
+      ],
+      [
+        614,
+        499
+      ],
+      [
+        432,
+        504
+      ]
+    ],
+    [
+      [
+        456,
+        503
+      ],
+      [
+        624,
+        499
+      ],
+      [
+        624,
+        547
+      ],
+      [
+        466,
+        547
+      ]
+    ],
+    [
+      [
+        67,
+        501
+      ],
+      [
+        197,
+        461
+      ],
+      [
+        230,
+        494
+      ],
+      [
+        259,
+        514
+      ],
+      [
+        259,
+        547
+      ],
+      [
+        58,
+        547
+      ]
+    ],
+    [
+      [
+        680,
+        422
+      ],
+      [
+        712,
+        415
+      ],
+      [
+        728,
+        468
+      ],
+      [
+        684,
+        478
+      ]
+    ]
+  ]
+}

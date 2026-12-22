@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hippopotamus",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        343,
+        302
+      ],
+      "at": [
+        348,
+        310
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        179,
+        200
+      ],
+      "at": [
+        662,
+        222
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

@@ -18,17 +18,24 @@
    "z": -10
   },
   {
-   "name": "phaeton",
-   "rig": "../assets/phaeton/phaeton.rig.json",
+   "name": "motorists",
+   "rig": "../assets/motorists/motorists.rig.json",
    "at": [
-    684.72,
-    1141.68
+    1560,
+    1135
    ],
-   "scale": [
-    1.5735,
-    1.5735
+   "scale": 1,
+   "z": 4
+  },
+  {
+   "name": "motorcycle",
+   "rig": "../assets/motorcycle/motorcycle.rig.json",
+   "at": [
+    1560,
+    1135
    ],
-   "z": 1
+   "scale": 1,
+   "z": 4
   },
   {
    "name": "english-setter",
@@ -41,20 +48,20 @@
     -0.7209,
     0.7209
    ],
-   "z": 4
+   "z": 3
   },
   {
-   "name": "motorcycle",
-   "rig": "../assets/motorcycle/motorcycle.rig.json",
+   "name": "turkey",
+   "rig": "../assets/turkey/turkey.rig.json",
    "at": [
-    997.14,
-    1062.64
+    1208.6,
+    1359.03
    ],
    "scale": [
-    1.0989,
-    1.0989
+    0.2429,
+    0.2429
    ],
-   "z": 5
+   "z": 2
   },
   {
    "name": "goldenrod",
@@ -1046,26 +1053,58 @@
  "keys": [
   {
    "t": 0,
-   "who": "phaeton",
+   "who": "motorists",
    "move": [
-    2500,
-    0
+    -53.63,
+    18.16
    ],
+   "scale": 0.07778,
    "ease": "inout"
   },
   {
    "t": 0,
-   "who": "phaeton",
-   "part": "wheel_front",
-   "turn": 0,
+   "who": "motorists",
+   "part": "body",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "motorists",
+   "part": "head",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "motorists",
+   "part": "head_far",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "motorcycle",
+   "move": [
+    2.58,
+    9.05
+   ],
+   "scale": 0.0735,
    "ease": "inout"
   },
   {
    "t": 0,
-   "who": "phaeton",
-   "part": "wheel_back",
-   "turn": 0,
-   "ease": "inout"
+   "who": "motorcycle",
+   "part": "body",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "motorcycle",
+   "part": "head",
+   "show": false,
+   "ease": "step"
   },
   {
    "t": 0,
@@ -1078,9 +1117,9 @@
   },
   {
    "t": 0,
-   "who": "motorcycle",
+   "who": "turkey",
    "move": [
-    2300,
+    1900,
     0
    ],
    "ease": "inout"
@@ -1420,6 +1459,43 @@
    "ease": "inout"
   },
   {
+   "t": 0.1,
+   "who": "turkey",
+   "move": [
+    1900,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 0.1,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0.1,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0.1,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0.1,
+   "who": "turkey",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
    "t": 0.208,
    "who": "leaf22",
    "move": [
@@ -1427,6 +1503,20 @@
     729.73
    ],
    "turn": 290.22,
+   "ease": "inout"
+  },
+  {
+   "t": 0.225,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
+   "ease": "inout"
+  },
+  {
+   "t": 0.287,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 6,
    "ease": "inout"
   },
   {
@@ -1440,41 +1530,34 @@
    "ease": "inout"
   },
   {
-   "t": 0.5,
-   "who": "phaeton",
+   "t": 0.345,
+   "who": "turkey",
    "move": [
-    2500,
-    0
+    1727.27,
+    -8
    ],
-   "ease": "step"
+   "ease": "linear"
   },
   {
-   "t": 0.5,
-   "who": "phaeton",
+   "t": 0.35,
+   "who": "turkey",
    "part": "head",
-   "turn": 0,
+   "turn": 6,
    "ease": "inout"
   },
   {
-   "t": 0.5,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 0,
+   "t": 0.475,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
    "ease": "inout"
   },
   {
-   "t": 0.5,
-   "who": "phaeton",
-   "part": "wheel_front",
-   "turn": 0,
-   "ease": "step"
-  },
-  {
-   "t": 0.5,
-   "who": "phaeton",
-   "part": "wheel_back",
-   "turn": 0,
-   "ease": "step"
+   "t": 0.475,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
   },
   {
    "t": 0.506,
@@ -1497,6 +1580,46 @@
    "ease": "inout"
   },
   {
+   "t": 0.591,
+   "who": "turkey",
+   "move": [
+    1554.55,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 0.6,
+   "who": "motorists",
+   "move": [
+    -53.63,
+    18.16
+   ],
+   "scale": 0.07778,
+   "ease": "linear"
+  },
+  {
+   "t": 0.6,
+   "who": "motorists",
+   "part": "body",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.6,
+   "who": "motorists",
+   "part": "head",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.6,
+   "who": "motorists",
+   "part": "head_far",
+   "show": true,
+   "ease": "step"
+  },
+  {
    "t": 0.626,
    "who": "leaf8",
    "move": [
@@ -1517,17 +1640,10 @@
    "ease": "inout"
   },
   {
-   "t": 0.65,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 0.65,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
+   "t": 0.662,
+   "who": "turkey",
+   "part": "tail",
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -1551,6 +1667,30 @@
    "ease": "inout"
   },
   {
+   "t": 0.725,
+   "who": "motorists",
+   "move": [
+    -54.54,
+    18.47
+   ],
+   "scale": 0.07911,
+   "ease": "linear"
+  },
+  {
+   "t": 0.725,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
+   "ease": "inout"
+  },
+  {
+   "t": 0.725,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
    "t": 0.747,
    "who": "leaf4",
    "move": [
@@ -1561,13 +1701,20 @@
    "ease": "inout"
   },
   {
-   "t": 0.804,
-   "who": "phaeton",
+   "t": 0.836,
+   "who": "turkey",
    "move": [
-    2321.43,
-    -6
+    1381.82,
+    -8
    ],
    "ease": "linear"
+  },
+  {
+   "t": 0.85,
+   "who": "turkey",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
   },
   {
    "t": 0.85,
@@ -1575,6 +1722,16 @@
    "part": "top",
    "turn": 4,
    "ease": "inout"
+  },
+  {
+   "t": 0.851,
+   "who": "motorists",
+   "move": [
+    -55.49,
+    18.79
+   ],
+   "scale": 0.08048,
+   "ease": "linear"
   },
   {
    "t": 0.899,
@@ -1597,18 +1754,28 @@
    "ease": "step"
   },
   {
-   "t": 0.95,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
+   "t": 0.975,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
    "ease": "inout"
   },
   {
-   "t": 0.95,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
+   "t": 0.975,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
    "ease": "inout"
+  },
+  {
+   "t": 0.976,
+   "who": "motorists",
+   "move": [
+    -56.47,
+    19.12
+   ],
+   "scale": 0.0819,
+   "ease": "linear"
   },
   {
    "t": 1.0,
@@ -1628,12 +1795,29 @@
    "ease": "inout"
   },
   {
-   "t": 1.107,
-   "who": "phaeton",
+   "t": 1.038,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 1.082,
+   "who": "turkey",
    "move": [
-    2142.86,
+    1209.09,
     0
    ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.102,
+   "who": "motorists",
+   "move": [
+    -57.49,
+    19.47
+   ],
+   "scale": 0.08337,
    "ease": "linear"
   },
   {
@@ -1647,6 +1831,30 @@
    "ease": "inout"
   },
   {
+   "t": 1.225,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
+   "ease": "inout"
+  },
+  {
+   "t": 1.225,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 1.227,
+   "who": "motorists",
+   "move": [
+    -58.54,
+    19.82
+   ],
+   "scale": 0.0849,
+   "ease": "linear"
+  },
+  {
    "t": 1.235,
    "who": "leaf0",
    "move": [
@@ -1657,18 +1865,30 @@
    "ease": "inout"
   },
   {
-   "t": 1.25,
-   "who": "phaeton",
+   "t": 1.327,
+   "who": "turkey",
+   "move": [
+    1036.36,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 1.35,
+   "who": "turkey",
    "part": "head",
-   "turn": 4,
+   "turn": 6,
    "ease": "inout"
   },
   {
-   "t": 1.25,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
+   "t": 1.353,
+   "who": "motorists",
+   "move": [
+    -59.63,
+    20.19
+   ],
+   "scale": 0.08648,
+   "ease": "linear"
   },
   {
    "t": 1.355,
@@ -1711,13 +1931,11 @@
    "ease": "inout"
   },
   {
-   "t": 1.411,
-   "who": "phaeton",
-   "move": [
-    1964.29,
-    -6
-   ],
-   "ease": "linear"
+   "t": 1.413,
+   "who": "turkey",
+   "part": "tail",
+   "turn": -6,
+   "ease": "inout"
   },
   {
    "t": 1.432,
@@ -1730,55 +1948,37 @@
    "ease": "inout"
   },
   {
-   "t": 1.5,
-   "who": "english-setter",
+   "t": 1.475,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
+   "ease": "inout"
+  },
+  {
+   "t": 1.475,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 1.478,
+   "who": "motorists",
    "move": [
-    2600,
+    -60.77,
+    20.58
+   ],
+   "scale": 0.08813,
+   "ease": "linear"
+  },
+  {
+   "t": 1.573,
+   "who": "turkey",
+   "move": [
+    863.64,
     0
    ],
-   "ease": "step"
-  },
-  {
-   "t": 1.5,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 1.5,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 1.5,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 1.5,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 1.55,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 1.55,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
+   "ease": "linear"
   },
   {
    "t": 1.591,
@@ -1791,11 +1991,14 @@
    "ease": "inout"
   },
   {
-   "t": 1.613,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
+   "t": 1.603,
+   "who": "motorists",
+   "move": [
+    -61.94,
+    20.98
+   ],
+   "scale": 0.08984,
+   "ease": "linear"
   },
   {
    "t": 1.622,
@@ -1808,36 +2011,28 @@
    "ease": "inout"
   },
   {
-   "t": 1.669,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
+   "t": 1.725,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
    "ease": "inout"
   },
   {
-   "t": 1.714,
-   "who": "phaeton",
-   "move": [
-    1785.71,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 1.725,
-   "who": "english-setter",
-   "move": [
-    2475.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 1.725,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
    "ease": "inout"
+  },
+  {
+   "t": 1.729,
+   "who": "motorists",
+   "move": [
+    -63.17,
+    21.39
+   ],
+   "scale": 0.09161,
+   "ease": "linear"
   },
   {
    "t": 1.747,
@@ -1850,32 +2045,37 @@
    "ease": "inout"
   },
   {
-   "t": 1.838,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
+   "t": 1.788,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 6,
    "ease": "inout"
   },
   {
-   "t": 1.838,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
+   "t": 1.818,
+   "who": "turkey",
+   "move": [
+    690.91,
+    -8
+   ],
+   "ease": "linear"
   },
   {
    "t": 1.85,
-   "who": "phaeton",
+   "who": "turkey",
    "part": "head",
-   "turn": 4,
+   "turn": -6,
    "ease": "inout"
   },
   {
-   "t": 1.85,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
+   "t": 1.854,
+   "who": "motorists",
+   "move": [
+    -64.44,
+    21.82
+   ],
+   "scale": 0.09346,
+   "ease": "linear"
   },
   {
    "t": 1.916,
@@ -1898,43 +2098,37 @@
    "ease": "inout"
   },
   {
-   "t": 1.95,
-   "who": "english-setter",
+   "t": 1.975,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
+   "ease": "inout"
+  },
+  {
+   "t": 1.975,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 1.98,
+   "who": "motorists",
    "move": [
-    2350.0,
+    -65.77,
+    22.27
+   ],
+   "scale": 0.09538,
+   "ease": "linear"
+  },
+  {
+   "t": 2.064,
+   "who": "turkey",
+   "move": [
+    518.18,
     0
    ],
    "ease": "linear"
-  },
-  {
-   "t": 2.006,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
-  },
-  {
-   "t": 2.018,
-   "who": "phaeton",
-   "move": [
-    1607.14,
-    -6
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 2.062,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 2.062,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
   },
   {
    "t": 2.084,
@@ -1955,6 +2149,16 @@
    ],
    "turn": 264.04,
    "ease": "inout"
+  },
+  {
+   "t": 2.105,
+   "who": "motorists",
+   "move": [
+    -67.15,
+    22.74
+   ],
+   "scale": 0.09739,
+   "ease": "linear"
   },
   {
    "t": 2.106,
@@ -1997,34 +2201,35 @@
    "ease": "step"
   },
   {
-   "t": 2.15,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 2.15,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 2.175,
-   "who": "english-setter",
-   "move": [
-    2225.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 2.175,
-   "who": "english-setter",
-   "part": "head",
+   "t": 2.163,
+   "who": "turkey",
+   "part": "tail",
    "turn": -6,
    "ease": "inout"
+  },
+  {
+   "t": 2.225,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
+   "ease": "inout"
+  },
+  {
+   "t": 2.225,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 2.231,
+   "who": "motorists",
+   "move": [
+    -68.59,
+    23.23
+   ],
+   "scale": 0.09948,
+   "ease": "linear"
   },
   {
    "t": 2.282,
@@ -2037,25 +2242,11 @@
    "ease": "inout"
   },
   {
-   "t": 2.288,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 2.288,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 2.321,
-   "who": "phaeton",
+   "t": 2.309,
+   "who": "turkey",
    "move": [
-    1428.57,
-    0
+    345.45,
+    -8
    ],
    "ease": "linear"
   },
@@ -2070,34 +2261,21 @@
    "ease": "inout"
   },
   {
-   "t": 2.344,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
-  },
-  {
-   "t": 2.4,
-   "who": "english-setter",
-   "move": [
-    2100.0,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 2.45,
-   "who": "phaeton",
+   "t": 2.35,
+   "who": "turkey",
    "part": "head",
-   "turn": 4,
+   "turn": 6,
    "ease": "inout"
   },
   {
-   "t": 2.45,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
+   "t": 2.356,
+   "who": "motorists",
+   "move": [
+    -70.09,
+    23.74
+   ],
+   "scale": 0.10166,
+   "ease": "linear"
   },
   {
    "t": 2.459,
@@ -2110,17 +2288,34 @@
    "ease": "inout"
   },
   {
-   "t": 2.513,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
+   "t": 2.475,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
    "ease": "inout"
   },
   {
-   "t": 2.513,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
+   "t": 2.475,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 2.481,
+   "who": "motorists",
+   "move": [
+    -71.67,
+    24.27
+   ],
+   "scale": 0.10394,
+   "ease": "linear"
+  },
+  {
+   "t": 2.538,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 6,
    "ease": "inout"
   },
   {
@@ -2131,6 +2326,25 @@
    "ease": "inout"
   },
   {
+   "t": 2.555,
+   "who": "turkey",
+   "move": [
+    172.73,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.607,
+   "who": "motorists",
+   "move": [
+    -73.31,
+    24.83
+   ],
+   "scale": 0.10632,
+   "ease": "linear"
+  },
+  {
    "t": 2.622,
    "who": "leaf1",
    "move": [
@@ -2138,31 +2352,6 @@
     919.87
    ],
    "turn": 287.05,
-   "ease": "inout"
-  },
-  {
-   "t": 2.625,
-   "who": "phaeton",
-   "move": [
-    1250.0,
-    -6
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 2.625,
-   "who": "english-setter",
-   "move": [
-    1975.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 2.625,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
    "ease": "inout"
   },
   {
@@ -2176,39 +2365,28 @@
    "ease": "inout"
   },
   {
-   "t": 2.681,
-   "who": "english-setter",
-   "part": "tail",
+   "t": 2.725,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
+   "ease": "inout"
+  },
+  {
+   "t": 2.725,
+   "who": "turkey",
+   "part": "leg_far",
    "turn": -8,
    "ease": "inout"
   },
   {
-   "t": 2.738,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 2.738,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 2.75,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 2.75,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
+   "t": 2.732,
+   "who": "motorists",
+   "move": [
+    -75.03,
+    25.41
+   ],
+   "scale": 0.10882,
+   "ease": "linear"
   },
   {
    "t": 2.786,
@@ -2219,6 +2397,15 @@
    ],
    "turn": 144.44,
    "ease": "inout"
+  },
+  {
+   "t": 2.8,
+   "who": "turkey",
+   "move": [
+    0.0,
+    -8
+   ],
+   "ease": "linear"
   },
   {
    "t": 2.802,
@@ -2262,11 +2449,19 @@
   },
   {
    "t": 2.85,
-   "who": "english-setter",
+   "who": "turkey",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.858,
+   "who": "motorists",
    "move": [
-    1850.0,
-    0
+    -76.83,
+    26.02
    ],
+   "scale": 0.11143,
    "ease": "linear"
   },
   {
@@ -2280,26 +2475,10 @@
    "ease": "inout"
   },
   {
-   "t": 2.929,
-   "who": "phaeton",
-   "move": [
-    1071.43,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 2.963,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 2.963,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
+   "t": 2.913,
+   "who": "turkey",
+   "part": "tail",
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -2313,6 +2492,30 @@
    "ease": "inout"
   },
   {
+   "t": 2.975,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
+   "ease": "inout"
+  },
+  {
+   "t": 2.975,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 2.983,
+   "who": "motorists",
+   "move": [
+    -78.73,
+    26.66
+   ],
+   "scale": 0.11418,
+   "ease": "linear"
+  },
+  {
    "t": 3.0,
    "who": "goldenrod",
    "part": "top",
@@ -2320,11 +2523,13 @@
    "ease": "inout"
   },
   {
-   "t": 3.019,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
+   "t": 3.045,
+   "who": "turkey",
+   "move": [
+    -172.73,
+    0
+   ],
+   "ease": "linear"
   },
   {
    "t": 3.048,
@@ -2334,36 +2539,6 @@
     687.64
    ],
    "turn": 117.54,
-   "ease": "inout"
-  },
-  {
-   "t": 3.05,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 3.05,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 3.075,
-   "who": "english-setter",
-   "move": [
-    1725.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 3.075,
-   "who": "english-setter",
-   "part": "head",
-   "turn": -6,
    "ease": "inout"
   },
   {
@@ -2377,6 +2552,16 @@
    "ease": "step"
   },
   {
+   "t": 3.108,
+   "who": "motorists",
+   "move": [
+    -80.72,
+    27.33
+   ],
+   "scale": 0.11706,
+   "ease": "linear"
+  },
+  {
    "t": 3.171,
    "who": "leaf21",
    "move": [
@@ -2387,34 +2572,42 @@
    "ease": "inout"
   },
   {
-   "t": 3.188,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 3.188,
-   "who": "english-setter",
+   "t": 3.225,
+   "who": "turkey",
    "part": "leg",
-   "turn": 5,
+   "turn": 9,
    "ease": "inout"
   },
   {
-   "t": 3.232,
-   "who": "phaeton",
+   "t": 3.225,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.234,
+   "who": "motorists",
    "move": [
-    892.86,
-    -6
+    -82.81,
+    28.04
    ],
+   "scale": 0.1201,
    "ease": "linear"
   },
   {
-   "t": 3.3,
-   "who": "english-setter",
+   "t": 3.288,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.291,
+   "who": "turkey",
    "move": [
-    1600.0,
-    0
+    -345.45,
+    -8
    ],
    "ease": "linear"
   },
@@ -2440,37 +2633,33 @@
   },
   {
    "t": 3.35,
-   "who": "phaeton",
+   "who": "turkey",
    "part": "head",
-   "turn": -4,
+   "turn": 6,
    "ease": "inout"
   },
   {
-   "t": 3.35,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
+   "t": 3.359,
+   "who": "motorists",
+   "move": [
+    -85.01,
+    28.79
+   ],
+   "scale": 0.12329,
+   "ease": "linear"
   },
   {
-   "t": 3.356,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
-  },
-  {
-   "t": 3.413,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 3.413,
-   "who": "english-setter",
+   "t": 3.475,
+   "who": "turkey",
    "part": "leg",
-   "turn": -5,
+   "turn": -9,
+   "ease": "inout"
+  },
+  {
+   "t": 3.475,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
    "ease": "inout"
   },
   {
@@ -2482,6 +2671,16 @@
    ],
    "turn": 250.62,
    "ease": "inout"
+  },
+  {
+   "t": 3.485,
+   "who": "motorists",
+   "move": [
+    -87.33,
+    29.58
+   ],
+   "scale": 0.12666,
+   "ease": "linear"
   },
   {
    "t": 3.486,
@@ -2504,26 +2703,10 @@
    "ease": "inout"
   },
   {
-   "t": 3.525,
-   "who": "english-setter",
-   "move": [
-    1475.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 3.525,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
-   "ease": "inout"
-  },
-  {
    "t": 3.536,
-   "who": "phaeton",
+   "who": "turkey",
    "move": [
-    714.29,
+    -518.18,
     0
    ],
    "ease": "linear"
@@ -2549,31 +2732,20 @@
    "ease": "inout"
   },
   {
-   "t": 3.638,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
+   "t": 3.61,
+   "who": "motorists",
+   "move": [
+    -89.79,
+    30.41
+   ],
+   "scale": 0.13022,
+   "ease": "linear"
   },
   {
-   "t": 3.638,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 3.65,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 3.65,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
+   "t": 3.663,
+   "who": "turkey",
+   "part": "tail",
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -2587,19 +2759,27 @@
    "ease": "inout"
   },
   {
-   "t": 3.694,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
+   "t": 3.725,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
    "ease": "inout"
   },
   {
-   "t": 3.75,
-   "who": "english-setter",
+   "t": 3.725,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.736,
+   "who": "motorists",
    "move": [
-    1350.0,
-    0
+    -92.38,
+    31.28
    ],
+   "scale": 0.13398,
    "ease": "linear"
   },
   {
@@ -2613,6 +2793,15 @@
    "ease": "inout"
   },
   {
+   "t": 3.782,
+   "who": "turkey",
+   "move": [
+    -690.91,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
    "t": 3.804,
    "who": "leaf25",
    "move": [
@@ -2623,27 +2812,21 @@
    "ease": "inout"
   },
   {
-   "t": 3.839,
-   "who": "phaeton",
+   "t": 3.85,
+   "who": "turkey",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 3.861,
+   "who": "motorists",
    "move": [
-    535.71,
-    -6
+    -95.13,
+    32.22
    ],
+   "scale": 0.13797,
    "ease": "linear"
-  },
-  {
-   "t": 3.863,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 3.863,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
   },
   {
    "t": 3.883,
@@ -2656,41 +2839,37 @@
    "ease": "inout"
   },
   {
-   "t": 3.95,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 3.95,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
+   "t": 3.975,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
    "ease": "inout"
   },
   {
    "t": 3.975,
-   "who": "english-setter",
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.986,
+   "who": "motorists",
    "move": [
-    1225.0,
-    -8
+    -98.05,
+    33.2
    ],
+   "scale": 0.1422,
    "ease": "linear"
   },
   {
-   "t": 3.975,
-   "who": "english-setter",
-   "part": "head",
-   "turn": -6,
-   "ease": "inout"
-  },
-  {
-   "t": 4.031,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
+   "t": 4.027,
+   "who": "turkey",
+   "move": [
+    -863.64,
+    0
+   ],
+   "ease": "linear"
   },
   {
    "t": 4.032,
@@ -2703,26 +2882,20 @@
    "ease": "inout"
   },
   {
-   "t": 4.088,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
+   "t": 4.037,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 6,
    "ease": "inout"
   },
   {
-   "t": 4.088,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 4.143,
-   "who": "phaeton",
+   "t": 4.112,
+   "who": "motorists",
    "move": [
-    357.14,
-    0
+    -101.15,
+    34.26
    ],
+   "scale": 0.1467,
    "ease": "linear"
   },
   {
@@ -2756,27 +2929,28 @@
    "ease": "inout"
   },
   {
-   "t": 4.2,
-   "who": "english-setter",
+   "t": 4.225,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
+   "ease": "inout"
+  },
+  {
+   "t": 4.225,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 4.237,
+   "who": "motorists",
    "move": [
-    1100.0,
-    0
+    -104.46,
+    35.37
    ],
+   "scale": 0.1515,
    "ease": "linear"
-  },
-  {
-   "t": 4.25,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 4.25,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
   },
   {
    "t": 4.25,
@@ -2796,17 +2970,19 @@
    "ease": "inout"
   },
   {
-   "t": 4.312,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
+   "t": 4.273,
+   "who": "turkey",
+   "move": [
+    -1036.36,
+    -8
+   ],
+   "ease": "linear"
   },
   {
-   "t": 4.312,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
+   "t": 4.35,
+   "who": "turkey",
+   "part": "head",
+   "turn": 6,
    "ease": "inout"
   },
   {
@@ -2820,36 +2996,21 @@
    "ease": "inout"
   },
   {
-   "t": 4.369,
-   "who": "english-setter",
+   "t": 4.363,
+   "who": "motorists",
+   "move": [
+    -107.99,
+    36.57
+   ],
+   "scale": 0.15662,
+   "ease": "linear"
+  },
+  {
+   "t": 4.412,
+   "who": "turkey",
    "part": "tail",
-   "turn": 8,
+   "turn": -6,
    "ease": "inout"
-  },
-  {
-   "t": 4.425,
-   "who": "english-setter",
-   "move": [
-    975.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 4.425,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
-   "ease": "inout"
-  },
-  {
-   "t": 4.446,
-   "who": "phaeton",
-   "move": [
-    178.57,
-    -6
-   ],
-   "ease": "linear"
   },
   {
    "t": 4.473,
@@ -2862,6 +3023,30 @@
    "ease": "inout"
   },
   {
+   "t": 4.475,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
+   "ease": "inout"
+  },
+  {
+   "t": 4.475,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 4.488,
+   "who": "motorists",
+   "move": [
+    -111.76,
+    37.85
+   ],
+   "scale": 0.16209,
+   "ease": "linear"
+  },
+  {
    "t": 4.507,
    "who": "leaf25",
    "move": [
@@ -2872,46 +3057,35 @@
    "ease": "inout"
   },
   {
-   "t": 4.537,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 4.537,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 4.55,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 4.55,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 4.65,
-   "who": "english-setter",
+   "t": 4.518,
+   "who": "turkey",
    "move": [
-    850.0,
+    -1209.09,
     0
    ],
    "ease": "linear"
   },
   {
-   "t": 4.706,
-   "who": "english-setter",
-   "part": "tail",
+   "t": 4.614,
+   "who": "motorists",
+   "move": [
+    -115.81,
+    39.22
+   ],
+   "scale": 0.16797,
+   "ease": "linear"
+  },
+  {
+   "t": 4.725,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 9,
+   "ease": "inout"
+  },
+  {
+   "t": 4.725,
+   "who": "turkey",
+   "part": "leg_far",
    "turn": -8,
    "ease": "inout"
   },
@@ -2926,26 +3100,29 @@
    "ease": "inout"
   },
   {
-   "t": 4.75,
-   "who": "phaeton",
+   "t": 4.739,
+   "who": "motorists",
    "move": [
-    0.0,
-    0
+    -120.17,
+    40.7
+   ],
+   "scale": 0.17428,
+   "ease": "linear"
+  },
+  {
+   "t": 4.764,
+   "who": "turkey",
+   "move": [
+    -1381.82,
+    -8
    ],
    "ease": "linear"
   },
   {
-   "t": 4.762,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 4.762,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
+   "t": 4.787,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 6,
    "ease": "inout"
   },
   {
@@ -2960,16 +3137,9 @@
   },
   {
    "t": 4.85,
-   "who": "phaeton",
+   "who": "turkey",
    "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 4.85,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -2983,20 +3153,14 @@
    "ease": "inout"
   },
   {
-   "t": 4.875,
-   "who": "english-setter",
+   "t": 4.864,
+   "who": "motorists",
    "move": [
-    725.0,
-    -8
+    -124.86,
+    42.29
    ],
+   "scale": 0.18109,
    "ease": "linear"
-  },
-  {
-   "t": 4.875,
-   "who": "english-setter",
-   "part": "head",
-   "turn": -6,
-   "ease": "inout"
   },
   {
    "t": 4.952,
@@ -3009,18 +3173,28 @@
    "ease": "step"
   },
   {
-   "t": 4.987,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
+   "t": 4.975,
+   "who": "turkey",
+   "part": "leg",
+   "turn": -9,
    "ease": "inout"
   },
   {
-   "t": 4.987,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
+   "t": 4.975,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 8,
    "ease": "inout"
+  },
+  {
+   "t": 4.99,
+   "who": "motorists",
+   "move": [
+    -129.94,
+    44.0
+   ],
+   "scale": 0.18846,
+   "ease": "linear"
   },
   {
    "t": 4.994,
@@ -3040,42 +3214,29 @@
    "ease": "inout"
   },
   {
-   "t": 5.044,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
-  },
-  {
-   "t": 5.054,
-   "who": "phaeton",
+   "t": 5.009,
+   "who": "turkey",
    "move": [
-    -178.57,
-    -6
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 5.1,
-   "who": "english-setter",
-   "move": [
-    600.0,
+    -1554.55,
     0
    ],
    "ease": "linear"
   },
   {
-   "t": 5.15,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
+   "t": 5.115,
+   "who": "motorists",
+   "move": [
+    -135.45,
+    45.87
+   ],
+   "scale": 0.19644,
+   "ease": "linear"
   },
   {
-   "t": 5.15,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
+   "t": 5.162,
+   "who": "turkey",
+   "part": "tail",
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -3109,64 +3270,54 @@
    "ease": "inout"
   },
   {
-   "t": 5.212,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 5.212,
-   "who": "english-setter",
+   "t": 5.225,
+   "who": "turkey",
    "part": "leg",
-   "turn": -5,
+   "turn": 9,
    "ease": "inout"
   },
   {
-   "t": 5.325,
-   "who": "english-setter",
+   "t": 5.225,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 5.241,
+   "who": "motorists",
    "move": [
-    475.0,
+    -141.44,
+    47.9
+   ],
+   "scale": 0.20514,
+   "ease": "linear"
+  },
+  {
+   "t": 5.255,
+   "who": "turkey",
+   "move": [
+    -1727.27,
     -8
    ],
    "ease": "linear"
   },
   {
-   "t": 5.325,
-   "who": "english-setter",
+   "t": 5.35,
+   "who": "turkey",
    "part": "head",
    "turn": 6,
    "ease": "inout"
   },
   {
-   "t": 5.357,
-   "who": "phaeton",
+   "t": 5.366,
+   "who": "motorists",
    "move": [
-    -357.14,
-    0
+    -147.99,
+    50.12
    ],
+   "scale": 0.21463,
    "ease": "linear"
-  },
-  {
-   "t": 5.381,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
-  },
-  {
-   "t": 5.437,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 5.437,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
   },
   {
    "t": 5.442,
@@ -3179,17 +3330,50 @@
    "ease": "inout"
   },
   {
-   "t": 5.45,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
+   "t": 5.492,
+   "who": "motorists",
+   "move": [
+    -155.18,
+    52.55
+   ],
+   "scale": 0.22506,
+   "ease": "linear"
+  },
+  {
+   "t": 5.5,
+   "who": "turkey",
+   "move": [
+    -1900.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.5,
+   "who": "turkey",
+   "part": "leg",
+   "turn": 0,
    "ease": "inout"
   },
   {
-   "t": 5.45,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
+   "t": 5.5,
+   "who": "turkey",
+   "part": "leg_far",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "turkey",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "turkey",
+   "part": "head",
+   "turn": 0,
    "ease": "inout"
   },
   {
@@ -3203,12 +3387,13 @@
    "ease": "inout"
   },
   {
-   "t": 5.55,
-   "who": "english-setter",
+   "t": 5.617,
+   "who": "motorists",
    "move": [
-    350.0,
-    0
+    -163.09,
+    55.23
    ],
+   "scale": 0.23654,
    "ease": "linear"
   },
   {
@@ -3222,64 +3407,24 @@
    "ease": "inout"
   },
   {
-   "t": 5.661,
-   "who": "phaeton",
+   "t": 5.742,
+   "who": "motorists",
    "move": [
-    -535.71,
-    -6
+    -171.87,
+    58.2
    ],
+   "scale": 0.24926,
    "ease": "linear"
   },
   {
-   "t": 5.662,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 5.662,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 5.719,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
-  },
-  {
-   "t": 5.75,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 5.75,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 5.775,
-   "who": "english-setter",
+   "t": 5.868,
+   "who": "motorists",
    "move": [
-    225.0,
-    -8
+    -181.63,
+    61.51
    ],
+   "scale": 0.26343,
    "ease": "linear"
-  },
-  {
-   "t": 5.775,
-   "who": "english-setter",
-   "part": "head",
-   "turn": -6,
-   "ease": "inout"
   },
   {
    "t": 5.881,
@@ -3289,20 +3434,6 @@
     255.23
    ],
    "turn": 250.66,
-   "ease": "inout"
-  },
-  {
-   "t": 5.887,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 5.887,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
    "ease": "inout"
   },
   {
@@ -3333,57 +3464,24 @@
    "ease": "inout"
   },
   {
-   "t": 5.964,
-   "who": "phaeton",
+   "t": 5.993,
+   "who": "motorists",
    "move": [
-    -714.29,
-    0
+    -192.58,
+    65.22
    ],
+   "scale": 0.2793,
    "ease": "linear"
   },
   {
-   "t": 6.0,
-   "who": "english-setter",
+   "t": 6.119,
+   "who": "motorists",
    "move": [
-    100.0,
-    0
+    -204.92,
+    69.4
    ],
+   "scale": 0.29721,
    "ease": "linear"
-  },
-  {
-   "t": 6.05,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 6.05,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 6.056,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
-  },
-  {
-   "t": 6.112,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 6.112,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
   },
   {
    "t": 6.147,
@@ -3406,57 +3504,14 @@
    "ease": "inout"
   },
   {
-   "t": 6.225,
-   "who": "english-setter",
+   "t": 6.244,
+   "who": "motorists",
    "move": [
-    -25.0,
-    -8
+    -218.96,
+    74.15
    ],
+   "scale": 0.31757,
    "ease": "linear"
-  },
-  {
-   "t": 6.225,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
-   "ease": "inout"
-  },
-  {
-   "t": 6.268,
-   "who": "phaeton",
-   "move": [
-    -892.86,
-    -6
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 6.337,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 6.337,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 6.35,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 6.35,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
   },
   {
    "t": 6.358,
@@ -3469,19 +3524,23 @@
    "ease": "inout"
   },
   {
-   "t": 6.394,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
+   "t": 6.369,
+   "who": "motorists",
+   "move": [
+    -235.07,
+    79.61
+   ],
+   "scale": 0.34093,
+   "ease": "linear"
   },
   {
-   "t": 6.45,
-   "who": "english-setter",
+   "t": 6.495,
+   "who": "motorists",
    "move": [
-    -150.0,
-    0
+    -253.73,
+    85.93
    ],
+   "scale": 0.36799,
    "ease": "linear"
   },
   {
@@ -3493,29 +3552,6 @@
    ],
    "turn": 357.74,
    "ease": "inout"
-  },
-  {
-   "t": 6.562,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 6.562,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 6.571,
-   "who": "phaeton",
-   "move": [
-    -1071.43,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 6.612,
@@ -3538,41 +3574,24 @@
    "ease": "inout"
   },
   {
-   "t": 6.65,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 6.65,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 6.675,
-   "who": "english-setter",
+   "t": 6.62,
+   "who": "motorists",
    "move": [
-    -275.0,
-    -8
+    -275.61,
+    93.34
    ],
+   "scale": 0.39973,
    "ease": "linear"
   },
   {
-   "t": 6.675,
-   "who": "english-setter",
-   "part": "head",
-   "turn": -6,
-   "ease": "inout"
-  },
-  {
-   "t": 6.731,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
+   "t": 6.746,
+   "who": "motorists",
+   "move": [
+    -301.62,
+    102.15
+   ],
+   "scale": 0.43745,
+   "ease": "linear"
   },
   {
    "t": 6.768,
@@ -3585,26 +3604,13 @@
    "ease": "step"
   },
   {
-   "t": 6.787,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 6.787,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 6.875,
-   "who": "phaeton",
+   "t": 6.871,
+   "who": "motorists",
    "move": [
-    -1250.0,
-    -6
+    -333.06,
+    112.79
    ],
+   "scale": 0.48304,
    "ease": "linear"
   },
   {
@@ -3618,47 +3624,20 @@
    "ease": "inout"
   },
   {
-   "t": 6.9,
-   "who": "english-setter",
+   "t": 6.997,
+   "who": "motorists",
    "move": [
-    -400.0,
-    0
+    -371.8,
+    125.91
    ],
+   "scale": 0.53923,
    "ease": "linear"
-  },
-  {
-   "t": 6.95,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 6.95,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
   },
   {
    "t": 7.0,
    "who": "goldenrod",
    "part": "top",
    "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 7.012,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 7.012,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
    "ease": "inout"
   },
   {
@@ -3672,35 +3651,13 @@
    "ease": "inout"
   },
   {
-   "t": 7.069,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
-  },
-  {
-   "t": 7.125,
-   "who": "english-setter",
+   "t": 7.122,
+   "who": "motorists",
    "move": [
-    -525.0,
-    -8
+    -420.75,
+    142.49
    ],
-   "ease": "linear"
-  },
-  {
-   "t": 7.125,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
-   "ease": "inout"
-  },
-  {
-   "t": 7.179,
-   "who": "phaeton",
-   "move": [
-    -1428.57,
-    0
-   ],
+   "scale": 0.61022,
    "ease": "linear"
   },
   {
@@ -3714,32 +3671,14 @@
    "ease": "inout"
   },
   {
-   "t": 7.237,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 7.237,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 7.25,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 7.25,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
+   "t": 7.247,
+   "who": "motorists",
+   "move": [
+    -484.54,
+    164.09
+   ],
+   "scale": 0.70274,
+   "ease": "linear"
   },
   {
    "t": 7.318,
@@ -3762,42 +3701,13 @@
    "ease": "inout"
   },
   {
-   "t": 7.35,
-   "who": "english-setter",
+   "t": 7.373,
+   "who": "motorists",
    "move": [
-    -650.0,
-    0
+    -571.13,
+    193.41
    ],
-   "ease": "linear"
-  },
-  {
-   "t": 7.406,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
-  },
-  {
-   "t": 7.462,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 7.462,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 7.482,
-   "who": "phaeton",
-   "move": [
-    -1607.14,
-    -6
-   ],
+   "scale": 0.82832,
    "ease": "linear"
   },
   {
@@ -3811,18 +3721,14 @@
    "ease": "inout"
   },
   {
-   "t": 7.55,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 7.55,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
+   "t": 7.498,
+   "who": "motorists",
+   "move": [
+    -695.39,
+    235.5
+   ],
+   "scale": 1.00855,
+   "ease": "linear"
   },
   {
    "t": 7.565,
@@ -3835,20 +3741,14 @@
    "ease": "inout"
   },
   {
-   "t": 7.575,
-   "who": "english-setter",
+   "t": 7.624,
+   "who": "motorists",
    "move": [
-    -775.0,
-    -8
+    -888.77,
+    300.98
    ],
+   "scale": 1.28901,
    "ease": "linear"
-  },
-  {
-   "t": 7.575,
-   "who": "english-setter",
-   "part": "head",
-   "turn": -6,
-   "ease": "inout"
   },
   {
    "t": 7.65,
@@ -3858,25 +3758,14 @@
    "ease": "inout"
   },
   {
-   "t": 7.687,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 7.687,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 7.744,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
+   "t": 7.749,
+   "who": "motorists",
+   "move": [
+    -1231.14,
+    416.93
+   ],
+   "scale": 1.78556,
+   "ease": "linear"
   },
   {
    "t": 7.765,
@@ -3889,36 +3778,14 @@
    "ease": "inout"
   },
   {
-   "t": 7.786,
-   "who": "phaeton",
+   "t": 7.875,
+   "who": "motorists",
    "move": [
-    -1785.71,
-    0
+    -2002.56,
+    678.17
    ],
+   "scale": 2.90436,
    "ease": "linear"
-  },
-  {
-   "t": 7.8,
-   "who": "english-setter",
-   "move": [
-    -900.0,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 7.85,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 7.85,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
   },
   {
    "t": 7.905,
@@ -3931,18 +3798,35 @@
    "ease": "inout"
   },
   {
-   "t": 7.912,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
+   "t": 8.0,
+   "who": "motorists",
+   "move": [
+    -5362.78,
+    1816.11
+   ],
+   "scale": 7.77778,
+   "ease": "linear"
   },
   {
-   "t": 7.912,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
+   "t": 8,
+   "who": "motorists",
+   "part": "body",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 8,
+   "who": "motorists",
+   "part": "head",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 8,
+   "who": "motorists",
+   "part": "head_far",
+   "show": false,
+   "ease": "step"
   },
   {
    "t": 8.021,
@@ -3955,22 +3839,6 @@
    "ease": "inout"
   },
   {
-   "t": 8.025,
-   "who": "english-setter",
-   "move": [
-    -1025.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 8.025,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
-   "ease": "inout"
-  },
-  {
    "t": 8.047,
    "who": "leaf5",
    "move": [
@@ -3979,50 +3847,6 @@
    ],
    "turn": 73.37,
    "ease": "step"
-  },
-  {
-   "t": 8.081,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
-  },
-  {
-   "t": 8.089,
-   "who": "phaeton",
-   "move": [
-    -1964.29,
-    -6
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 8.137,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 8.137,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 8.15,
-   "who": "phaeton",
-   "part": "head",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 8.15,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
   },
   {
    "t": 8.201,
@@ -4055,59 +3879,6 @@
    "ease": "inout"
   },
   {
-   "t": 8.25,
-   "who": "english-setter",
-   "move": [
-    -1150.0,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 8.362,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 8.362,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 8.393,
-   "who": "phaeton",
-   "move": [
-    -2142.86,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 8.419,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
-  },
-  {
-   "t": 8.45,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
-   "t": 8.45,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 4,
-   "ease": "inout"
-  },
-  {
    "t": 8.468,
    "who": "leaf13",
    "move": [
@@ -4115,22 +3886,6 @@
     1227.42
    ],
    "turn": -35.3,
-   "ease": "inout"
-  },
-  {
-   "t": 8.475,
-   "who": "english-setter",
-   "move": [
-    -1275.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 8.475,
-   "who": "english-setter",
-   "part": "head",
-   "turn": -6,
    "ease": "inout"
   },
   {
@@ -4144,57 +3899,38 @@
    "ease": "inout"
   },
   {
-   "t": 8.587,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 8.587,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 8.696,
-   "who": "phaeton",
+   "t": 8.6,
+   "who": "motorcycle",
    "move": [
-    -2321.43,
-    -6
+    2.58,
+    9.05
    ],
+   "scale": 0.0735,
    "ease": "linear"
   },
   {
-   "t": 8.7,
-   "who": "english-setter",
-   "move": [
-    -1400.0,
-    0
-   ],
-   "ease": "linear"
+   "t": 8.6,
+   "who": "motorcycle",
+   "part": "body",
+   "show": true,
+   "ease": "step"
   },
   {
-   "t": 8.75,
-   "who": "phaeton",
+   "t": 8.6,
+   "who": "motorcycle",
    "part": "head",
-   "turn": -4,
-   "ease": "inout"
+   "show": true,
+   "ease": "step"
   },
   {
-   "t": 8.75,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": -4,
-   "ease": "inout"
-  },
-  {
-   "t": 8.756,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
+   "t": 8.724,
+   "who": "motorcycle",
+   "move": [
+    2.63,
+    9.23
+   ],
+   "scale": 0.07499,
+   "ease": "linear"
   },
   {
    "t": 8.769,
@@ -4217,18 +3953,14 @@
    "ease": "step"
   },
   {
-   "t": 8.812,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 8.812,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
-   "ease": "inout"
+   "t": 8.848,
+   "who": "motorcycle",
+   "move": [
+    2.68,
+    9.42
+   ],
+   "scale": 0.07654,
+   "ease": "linear"
   },
   {
    "t": 8.856,
@@ -4251,56 +3983,13 @@
    "ease": "inout"
   },
   {
-   "t": 8.925,
-   "who": "english-setter",
+   "t": 8.972,
+   "who": "motorcycle",
    "move": [
-    -1525.0,
-    -8
+    2.74,
+    9.62
    ],
-   "ease": "linear"
-  },
-  {
-   "t": 8.925,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
-   "ease": "inout"
-  },
-  {
-   "t": 9.0,
-   "who": "phaeton",
-   "move": [
-    -2500.0,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 9,
-   "who": "phaeton",
-   "part": "head",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 9,
-   "who": "phaeton",
-   "part": "head_back",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 9,
-   "who": "phaeton",
-   "part": "wheel_front",
-   "turn": -1800,
-   "ease": "linear"
-  },
-  {
-   "t": 9,
-   "who": "phaeton",
-   "part": "wheel_back",
-   "turn": -1800,
+   "scale": 0.07815,
    "ease": "linear"
   },
   {
@@ -4311,25 +4000,14 @@
    "ease": "inout"
   },
   {
-   "t": 9.037,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 9.037,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 9.094,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
-   "ease": "inout"
+   "t": 9.096,
+   "who": "motorcycle",
+   "move": [
+    2.8,
+    9.83
+   ],
+   "scale": 0.07983,
+   "ease": "linear"
   },
   {
    "t": 9.144,
@@ -4342,15 +4020,6 @@
    "ease": "step"
   },
   {
-   "t": 9.15,
-   "who": "english-setter",
-   "move": [
-    -1650.0,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 9.171,
    "who": "leaf13",
    "move": [
@@ -4361,6 +4030,53 @@
    "ease": "inout"
   },
   {
+   "t": 9.2,
+   "who": "english-setter",
+   "move": [
+    2600,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 9.2,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "english-setter",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 9.22,
+   "who": "motorcycle",
+   "move": [
+    2.86,
+    10.05
+   ],
+   "scale": 0.08158,
+   "ease": "linear"
+  },
+  {
    "t": 9.255,
    "who": "leaf27",
    "move": [
@@ -4368,20 +4084,6 @@
     1531.37
    ],
    "turn": 362.53,
-   "ease": "inout"
-  },
-  {
-   "t": 9.262,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 5,
-   "ease": "inout"
-  },
-  {
-   "t": 9.262,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": -5,
    "ease": "inout"
   },
   {
@@ -4395,6 +4097,23 @@
    "ease": "step"
   },
   {
+   "t": 9.312,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.344,
+   "who": "motorcycle",
+   "move": [
+    2.93,
+    10.27
+   ],
+   "scale": 0.08341,
+   "ease": "linear"
+  },
+  {
    "t": 9.35,
    "who": "pampas-grass",
    "part": "top",
@@ -4402,19 +4121,10 @@
    "ease": "inout"
   },
   {
-   "t": 9.375,
+   "t": 9.369,
    "who": "english-setter",
-   "move": [
-    -1775.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 9.375,
-   "who": "english-setter",
-   "part": "head",
-   "turn": -6,
+   "part": "tail",
+   "turn": 8,
    "ease": "inout"
   },
   {
@@ -4428,11 +4138,20 @@
    "ease": "step"
   },
   {
-   "t": 9.431,
+   "t": 9.425,
    "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
+   "part": "head",
+   "turn": 6,
    "ease": "inout"
+  },
+  {
+   "t": 9.429,
+   "who": "english-setter",
+   "move": [
+    2421.43,
+    -8
+   ],
+   "ease": "linear"
   },
   {
    "t": 9.447,
@@ -4445,18 +4164,14 @@
    "ease": "inout"
   },
   {
-   "t": 9.487,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 9.487,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 5,
-   "ease": "inout"
+   "t": 9.468,
+   "who": "motorcycle",
+   "move": [
+    2.99,
+    10.51
+   ],
+   "scale": 0.08533,
+   "ease": "linear"
   },
   {
    "t": 9.491,
@@ -4479,12 +4194,27 @@
    "ease": "inout"
   },
   {
-   "t": 9.6,
+   "t": 9.537,
    "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.537,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 9.592,
+   "who": "motorcycle",
    "move": [
-    -1900.0,
-    0
+    3.06,
+    10.75
    ],
+   "scale": 0.08734,
    "ease": "linear"
   },
   {
@@ -4498,24 +4228,43 @@
    "ease": "inout"
   },
   {
-   "t": 9.712,
+   "t": 9.657,
+   "who": "english-setter",
+   "move": [
+    2242.86,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9.706,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 9.716,
+   "who": "motorcycle",
+   "move": [
+    3.14,
+    11.01
+   ],
+   "scale": 0.08944,
+   "ease": "linear"
+  },
+  {
+   "t": 9.762,
    "who": "english-setter",
    "part": "hind_leg",
    "turn": 5,
    "ease": "inout"
   },
   {
-   "t": 9.712,
+   "t": 9.762,
    "who": "english-setter",
    "part": "leg",
    "turn": -5,
-   "ease": "inout"
-  },
-  {
-   "t": 9.769,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 8,
    "ease": "inout"
   },
   {
@@ -4539,20 +4288,14 @@
    "ease": "inout"
   },
   {
-   "t": 9.825,
-   "who": "english-setter",
+   "t": 9.84,
+   "who": "motorcycle",
    "move": [
-    -2025.0,
-    -8
+    3.21,
+    11.29
    ],
+   "scale": 0.09165,
    "ease": "linear"
-  },
-  {
-   "t": 9.825,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 6,
-   "ease": "inout"
   },
   {
    "t": 9.847,
@@ -4575,6 +4318,22 @@
    "ease": "inout"
   },
   {
+   "t": 9.875,
+   "who": "english-setter",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 9.886,
+   "who": "english-setter",
+   "move": [
+    2064.29,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
    "t": 9.93,
    "who": "leaf27",
    "move": [
@@ -4585,14 +4344,24 @@
    "ease": "inout"
   },
   {
-   "t": 9.937,
+   "t": 9.964,
+   "who": "motorcycle",
+   "move": [
+    3.3,
+    11.57
+   ],
+   "scale": 0.09397,
+   "ease": "linear"
+  },
+  {
+   "t": 9.987,
    "who": "english-setter",
    "part": "hind_leg",
    "turn": -5,
    "ease": "inout"
   },
   {
-   "t": 9.937,
+   "t": 9.987,
    "who": "english-setter",
    "part": "leg",
    "turn": 5,
@@ -4609,22 +4378,11 @@
    "ease": "inout"
   },
   {
-   "t": 10,
-   "who": "motorcycle",
-   "move": [
-    2300,
-    0
-   ],
-   "ease": "step"
-  },
-  {
-   "t": 10.05,
+   "t": 10.044,
    "who": "english-setter",
-   "move": [
-    -2150.0,
-    0
-   ],
-   "ease": "linear"
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
   },
   {
    "t": 10.086,
@@ -4637,11 +4395,23 @@
    "ease": "inout"
   },
   {
-   "t": 10.106,
+   "t": 10.088,
+   "who": "motorcycle",
+   "move": [
+    3.38,
+    11.87
+   ],
+   "scale": 0.09641,
+   "ease": "linear"
+  },
+  {
+   "t": 10.114,
    "who": "english-setter",
-   "part": "tail",
-   "turn": -8,
-   "ease": "inout"
+   "move": [
+    1885.71,
+    0
+   ],
+   "ease": "linear"
   },
   {
    "t": 10.119,
@@ -4654,15 +4424,6 @@
    "ease": "inout"
   },
   {
-   "t": 10.125,
-   "who": "motorcycle",
-   "move": [
-    2172.22,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 10.158,
    "who": "leaf16",
    "move": [
@@ -4673,14 +4434,24 @@
    "ease": "inout"
   },
   {
-   "t": 10.162,
+   "t": 10.212,
+   "who": "motorcycle",
+   "move": [
+    3.47,
+    12.19
+   ],
+   "scale": 0.09898,
+   "ease": "linear"
+  },
+  {
+   "t": 10.212,
    "who": "english-setter",
    "part": "hind_leg",
    "turn": 5,
    "ease": "inout"
   },
   {
-   "t": 10.162,
+   "t": 10.212,
    "who": "english-setter",
    "part": "leg",
    "turn": -5,
@@ -4697,28 +4468,10 @@
    "ease": "inout"
   },
   {
-   "t": 10.25,
-   "who": "motorcycle",
-   "move": [
-    2044.44,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 10.275,
-   "who": "english-setter",
-   "move": [
-    -2275.0,
-    -8
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 10.275,
+   "t": 10.325,
    "who": "english-setter",
    "part": "head",
-   "turn": -6,
+   "turn": 6,
    "ease": "inout"
   },
   {
@@ -4732,6 +4485,25 @@
    "ease": "step"
   },
   {
+   "t": 10.336,
+   "who": "motorcycle",
+   "move": [
+    3.57,
+    12.52
+   ],
+   "scale": 0.10169,
+   "ease": "linear"
+  },
+  {
+   "t": 10.343,
+   "who": "english-setter",
+   "move": [
+    1707.14,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
    "t": 10.351,
    "who": "leaf17",
    "move": [
@@ -4742,27 +4514,35 @@
    "ease": "inout"
   },
   {
-   "t": 10.375,
-   "who": "motorcycle",
-   "move": [
-    1916.67,
-    -5
-   ],
-   "ease": "linear"
+   "t": 10.381,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
   },
   {
-   "t": 10.387,
+   "t": 10.437,
    "who": "english-setter",
    "part": "hind_leg",
    "turn": -5,
    "ease": "inout"
   },
   {
-   "t": 10.387,
+   "t": 10.437,
    "who": "english-setter",
    "part": "leg",
    "turn": 5,
    "ease": "inout"
+  },
+  {
+   "t": 10.46,
+   "who": "motorcycle",
+   "move": [
+    3.67,
+    12.87
+   ],
+   "scale": 0.10456,
+   "ease": "linear"
   },
   {
    "t": 10.46,
@@ -4785,52 +4565,6 @@
    "ease": "inout"
   },
   {
-   "t": 10.5,
-   "who": "english-setter",
-   "move": [
-    -2400.0,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 10.5,
-   "who": "english-setter",
-   "part": "hind_leg",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 10.5,
-   "who": "english-setter",
-   "part": "leg",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 10.5,
-   "who": "english-setter",
-   "part": "tail",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 10.5,
-   "who": "english-setter",
-   "part": "head",
-   "turn": 0,
-   "ease": "inout"
-  },
-  {
-   "t": 10.5,
-   "who": "motorcycle",
-   "move": [
-    1788.89,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 10.562,
    "who": "leaf6",
    "move": [
@@ -4839,6 +4573,15 @@
    ],
    "turn": 357.71,
    "ease": "inout"
+  },
+  {
+   "t": 10.571,
+   "who": "english-setter",
+   "move": [
+    1528.57,
+    0
+   ],
+   "ease": "linear"
   },
   {
    "t": 10.578,
@@ -4851,6 +4594,16 @@
    "ease": "inout"
   },
   {
+   "t": 10.584,
+   "who": "motorcycle",
+   "move": [
+    3.77,
+    13.25
+   ],
+   "scale": 0.10759,
+   "ease": "linear"
+  },
+  {
    "t": 10.604,
    "who": "leaf27",
    "move": [
@@ -4861,13 +4614,18 @@
    "ease": "inout"
   },
   {
-   "t": 10.625,
-   "who": "motorcycle",
-   "move": [
-    1661.11,
-    -5
-   ],
-   "ease": "linear"
+   "t": 10.662,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.662,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
   },
   {
    "t": 10.666,
@@ -4890,13 +4648,21 @@
    "ease": "step"
   },
   {
-   "t": 10.75,
+   "t": 10.708,
    "who": "motorcycle",
    "move": [
-    1533.33,
-    0
+    3.89,
+    13.64
    ],
+   "scale": 0.1108,
    "ease": "linear"
+  },
+  {
+   "t": 10.719,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
   },
   {
    "t": 10.757,
@@ -4906,6 +4672,13 @@
     712.26
    ],
    "turn": 192.01,
+   "ease": "inout"
+  },
+  {
+   "t": 10.775,
+   "who": "english-setter",
+   "part": "head",
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -4919,6 +4692,15 @@
    "ease": "inout"
   },
   {
+   "t": 10.8,
+   "who": "english-setter",
+   "move": [
+    1350.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
    "t": 10.809,
    "who": "leaf16",
    "move": [
@@ -4929,13 +4711,28 @@
    "ease": "inout"
   },
   {
-   "t": 10.875,
+   "t": 10.832,
    "who": "motorcycle",
    "move": [
-    1405.56,
-    -5
+    4.01,
+    14.06
    ],
+   "scale": 0.11421,
    "ease": "linear"
+  },
+  {
+   "t": 10.887,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 10.887,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
   },
   {
    "t": 10.9,
@@ -4958,6 +4755,16 @@
    "ease": "inout"
   },
   {
+   "t": 10.956,
+   "who": "motorcycle",
+   "move": [
+    4.13,
+    14.51
+   ],
+   "scale": 0.11783,
+   "ease": "linear"
+  },
+  {
    "t": 10.988,
    "who": "leaf11",
    "move": [
@@ -4969,25 +4776,32 @@
   },
   {
    "t": 11.0,
-   "who": "motorcycle",
-   "move": [
-    1277.78,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 11.0,
    "who": "goldenrod",
    "part": "top",
    "turn": -4,
    "ease": "inout"
   },
   {
+   "t": 11.029,
+   "who": "english-setter",
+   "move": [
+    1171.43,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
    "t": 11.05,
    "who": "pampas-grass",
    "part": "top",
    "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 11.056,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
    "ease": "inout"
   },
   {
@@ -5001,13 +4815,28 @@
    "ease": "inout"
   },
   {
-   "t": 11.125,
+   "t": 11.08,
    "who": "motorcycle",
    "move": [
-    1150.0,
-    -5
+    4.27,
+    14.98
    ],
+   "scale": 0.1217,
    "ease": "linear"
+  },
+  {
+   "t": 11.112,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.112,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
   },
   {
    "t": 11.131,
@@ -5030,11 +4859,28 @@
    "ease": "inout"
   },
   {
-   "t": 11.25,
+   "t": 11.204,
    "who": "motorcycle",
    "move": [
-    1022.22,
-    0
+    4.41,
+    15.49
+   ],
+   "scale": 0.12582,
+   "ease": "linear"
+  },
+  {
+   "t": 11.225,
+   "who": "english-setter",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.257,
+   "who": "english-setter",
+   "move": [
+    992.86,
+    -8
    ],
    "ease": "linear"
   },
@@ -5069,6 +4915,30 @@
    "ease": "step"
   },
   {
+   "t": 11.328,
+   "who": "motorcycle",
+   "move": [
+    4.57,
+    16.04
+   ],
+   "scale": 0.13023,
+   "ease": "linear"
+  },
+  {
+   "t": 11.337,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.337,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
    "t": 11.344,
    "who": "leaf19",
    "move": [
@@ -5077,15 +4947,6 @@
    ],
    "turn": 216.95,
    "ease": "inout"
-  },
-  {
-   "t": 11.375,
-   "who": "motorcycle",
-   "move": [
-    894.44,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 11.393,
@@ -5098,6 +4959,13 @@
    "ease": "inout"
   },
   {
+   "t": 11.394,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
    "t": 11.429,
    "who": "leaf10",
    "move": [
@@ -5106,6 +4974,16 @@
    ],
    "turn": 309.88,
    "ease": "inout"
+  },
+  {
+   "t": 11.452,
+   "who": "motorcycle",
+   "move": [
+    4.73,
+    16.62
+   ],
+   "scale": 0.13497,
+   "ease": "linear"
   },
   {
    "t": 11.46,
@@ -5138,12 +5016,36 @@
    "ease": "step"
   },
   {
-   "t": 11.5,
-   "who": "motorcycle",
+   "t": 11.486,
+   "who": "english-setter",
    "move": [
-    766.67,
+    814.29,
     0
    ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.562,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.562,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.576,
+   "who": "motorcycle",
+   "move": [
+    4.91,
+    17.25
+   ],
+   "scale": 0.14006,
    "ease": "linear"
   },
   {
@@ -5155,15 +5057,6 @@
    ],
    "turn": 124.91,
    "ease": "inout"
-  },
-  {
-   "t": 11.625,
-   "who": "motorcycle",
-   "move": [
-    638.89,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 11.647,
@@ -5186,13 +5079,37 @@
    "ease": "inout"
   },
   {
-   "t": 11.75,
+   "t": 11.675,
+   "who": "english-setter",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 11.7,
    "who": "motorcycle",
    "move": [
-    511.11,
-    0
+    5.1,
+    17.92
+   ],
+   "scale": 0.14555,
+   "ease": "linear"
+  },
+  {
+   "t": 11.714,
+   "who": "english-setter",
+   "move": [
+    635.71,
+    -8
    ],
    "ease": "linear"
+  },
+  {
+   "t": 11.731,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
   },
   {
    "t": 11.785,
@@ -5202,6 +5119,20 @@
     1617.68
    ],
    "turn": -43.86,
+   "ease": "inout"
+  },
+  {
+   "t": 11.787,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 11.787,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
    "ease": "inout"
   },
   {
@@ -5215,6 +5146,16 @@
    "ease": "inout"
   },
   {
+   "t": 11.824,
+   "who": "motorcycle",
+   "move": [
+    5.31,
+    18.65
+   ],
+   "scale": 0.15149,
+   "ease": "linear"
+  },
+  {
    "t": 11.854,
    "who": "leaf28",
    "move": [
@@ -5225,12 +5166,22 @@
    "ease": "inout"
   },
   {
-   "t": 11.875,
+   "t": 11.943,
+   "who": "english-setter",
+   "move": [
+    457.14,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 11.948,
    "who": "motorcycle",
    "move": [
-    383.33,
-    -5
+    5.54,
+    19.45
    ],
+   "scale": 0.15794,
    "ease": "linear"
   },
   {
@@ -5254,13 +5205,18 @@
    "ease": "inout"
   },
   {
-   "t": 12.0,
-   "who": "motorcycle",
-   "move": [
-    255.56,
-    0
-   ],
-   "ease": "linear"
+   "t": 12.012,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.012,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
   },
   {
    "t": 12.022,
@@ -5281,6 +5237,23 @@
    ],
    "turn": 198.39,
    "ease": "step"
+  },
+  {
+   "t": 12.069,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 12.072,
+   "who": "motorcycle",
+   "move": [
+    5.78,
+    20.31
+   ],
+   "scale": 0.16496,
+   "ease": "linear"
   },
   {
    "t": 12.095,
@@ -5314,12 +5287,10 @@
   },
   {
    "t": 12.125,
-   "who": "motorcycle",
-   "move": [
-    127.78,
-    -5
-   ],
-   "ease": "linear"
+   "who": "english-setter",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
   },
   {
    "t": 12.134,
@@ -5332,6 +5303,25 @@
    "ease": "inout"
   },
   {
+   "t": 12.171,
+   "who": "english-setter",
+   "move": [
+    278.57,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.196,
+   "who": "motorcycle",
+   "move": [
+    6.05,
+    21.26
+   ],
+   "scale": 0.17263,
+   "ease": "linear"
+  },
+  {
    "t": 12.225,
    "who": "leaf2",
    "move": [
@@ -5342,13 +5332,18 @@
    "ease": "inout"
   },
   {
-   "t": 12.25,
-   "who": "motorcycle",
-   "move": [
-    0.0,
-    0
-   ],
-   "ease": "linear"
+   "t": 12.237,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.237,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
   },
   {
    "t": 12.306,
@@ -5361,6 +5356,16 @@
    "ease": "inout"
   },
   {
+   "t": 12.32,
+   "who": "motorcycle",
+   "move": [
+    6.35,
+    22.29
+   ],
+   "scale": 0.18105,
+   "ease": "linear"
+  },
+  {
    "t": 12.344,
    "who": "leaf18",
    "move": [
@@ -5369,15 +5374,6 @@
    ],
    "turn": 237.99,
    "ease": "inout"
-  },
-  {
-   "t": 12.375,
-   "who": "motorcycle",
-   "move": [
-    -127.78,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 12.379,
@@ -5390,6 +5386,46 @@
    "ease": "inout"
   },
   {
+   "t": 12.4,
+   "who": "english-setter",
+   "move": [
+    100.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.406,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 12.444,
+   "who": "motorcycle",
+   "move": [
+    6.67,
+    23.44
+   ],
+   "scale": 0.19033,
+   "ease": "linear"
+  },
+  {
+   "t": 12.462,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.462,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
    "t": 12.475,
    "who": "leaf29",
    "move": [
@@ -5398,15 +5434,6 @@
    ],
    "turn": 37.77,
    "ease": "inout"
-  },
-  {
-   "t": 12.5,
-   "who": "motorcycle",
-   "move": [
-    -255.56,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 12.502,
@@ -5429,6 +5456,23 @@
    "ease": "inout"
   },
   {
+   "t": 12.568,
+   "who": "motorcycle",
+   "move": [
+    7.04,
+    24.7
+   ],
+   "scale": 0.20061,
+   "ease": "linear"
+  },
+  {
+   "t": 12.575,
+   "who": "english-setter",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
    "t": 12.587,
    "who": "leaf14",
    "move": [
@@ -5439,11 +5483,11 @@
    "ease": "step"
   },
   {
-   "t": 12.625,
-   "who": "motorcycle",
+   "t": 12.629,
+   "who": "english-setter",
    "move": [
-    -383.33,
-    -5
+    -78.57,
+    -8
    ],
    "ease": "linear"
   },
@@ -5456,6 +5500,30 @@
    ],
    "turn": 201.2,
    "ease": "inout"
+  },
+  {
+   "t": 12.687,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.687,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.692,
+   "who": "motorcycle",
+   "move": [
+    7.44,
+    26.11
+   ],
+   "scale": 0.21207,
+   "ease": "linear"
   },
   {
    "t": 12.7,
@@ -5478,13 +5546,11 @@
    "ease": "inout"
   },
   {
-   "t": 12.75,
-   "who": "motorcycle",
-   "move": [
-    -511.11,
-    0
-   ],
-   "ease": "linear"
+   "t": 12.744,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
   },
   {
    "t": 12.75,
@@ -5544,12 +5610,46 @@
    "ease": "inout"
   },
   {
-   "t": 12.875,
+   "t": 12.816,
    "who": "motorcycle",
    "move": [
-    -638.89,
-    -5
+    7.89,
+    27.7
    ],
+   "scale": 0.22492,
+   "ease": "linear"
+  },
+  {
+   "t": 12.857,
+   "who": "english-setter",
+   "move": [
+    -257.14,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.912,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.912,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 12.94,
+   "who": "motorcycle",
+   "move": [
+    8.4,
+    29.48
+   ],
+   "scale": 0.23943,
    "ease": "linear"
   },
   {
@@ -5574,19 +5674,27 @@
   },
   {
    "t": 13.0,
-   "who": "motorcycle",
-   "move": [
-    -766.67,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
-   "t": 13.0,
    "who": "goldenrod",
    "part": "top",
    "turn": 4,
    "ease": "inout"
+  },
+  {
+   "t": 13.025,
+   "who": "english-setter",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.064,
+   "who": "motorcycle",
+   "move": [
+    8.98,
+    31.51
+   ],
+   "scale": 0.25593,
+   "ease": "linear"
   },
   {
    "t": 13.065,
@@ -5599,6 +5707,22 @@
    "ease": "inout"
   },
   {
+   "t": 13.081,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 13.086,
+   "who": "english-setter",
+   "move": [
+    -435.71,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
    "t": 13.101,
    "who": "leaf5",
    "move": [
@@ -5609,13 +5733,18 @@
    "ease": "inout"
   },
   {
-   "t": 13.125,
-   "who": "motorcycle",
-   "move": [
-    -894.44,
-    -5
-   ],
-   "ease": "linear"
+   "t": 13.137,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.137,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
   },
   {
    "t": 13.146,
@@ -5626,6 +5755,16 @@
    ],
    "turn": 159.17,
    "ease": "inout"
+  },
+  {
+   "t": 13.188,
+   "who": "motorcycle",
+   "move": [
+    9.64,
+    33.85
+   ],
+   "scale": 0.27489,
+   "ease": "linear"
   },
   {
    "t": 13.209,
@@ -5648,15 +5787,6 @@
    "ease": "inout"
   },
   {
-   "t": 13.25,
-   "who": "motorcycle",
-   "move": [
-    -1022.22,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 13.291,
    "who": "leaf14",
    "move": [
@@ -5665,6 +5795,25 @@
    ],
    "turn": 254.61,
    "ease": "inout"
+  },
+  {
+   "t": 13.312,
+   "who": "motorcycle",
+   "move": [
+    10.41,
+    36.55
+   ],
+   "scale": 0.29687,
+   "ease": "linear"
+  },
+  {
+   "t": 13.314,
+   "who": "english-setter",
+   "move": [
+    -614.29,
+    0
+   ],
+   "ease": "linear"
   },
   {
    "t": 13.326,
@@ -5677,13 +5826,18 @@
    "ease": "inout"
   },
   {
-   "t": 13.375,
-   "who": "motorcycle",
-   "move": [
-    -1150.0,
-    -5
-   ],
-   "ease": "linear"
+   "t": 13.362,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.362,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
   },
   {
    "t": 13.378,
@@ -5693,6 +5847,13 @@
     1487.72
    ],
    "turn": 116.93,
+   "ease": "inout"
+  },
+  {
+   "t": 13.419,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 8,
    "ease": "inout"
   },
   {
@@ -5706,6 +5867,16 @@
    "ease": "inout"
   },
   {
+   "t": 13.436,
+   "who": "motorcycle",
+   "move": [
+    11.32,
+    39.73
+   ],
+   "scale": 0.32267,
+   "ease": "linear"
+  },
+  {
    "t": 13.444,
    "who": "leaf10",
    "move": [
@@ -5713,6 +5884,13 @@
     2136.78
    ],
    "turn": 185.99,
+   "ease": "inout"
+  },
+  {
+   "t": 13.475,
+   "who": "english-setter",
+   "part": "head",
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -5746,13 +5924,37 @@
    "ease": "inout"
   },
   {
-   "t": 13.5,
-   "who": "motorcycle",
+   "t": 13.543,
+   "who": "english-setter",
    "move": [
-    -1277.78,
-    0
+    -792.86,
+    -8
    ],
    "ease": "linear"
+  },
+  {
+   "t": 13.56,
+   "who": "motorcycle",
+   "move": [
+    12.39,
+    43.51
+   ],
+   "scale": 0.35339,
+   "ease": "linear"
+  },
+  {
+   "t": 13.587,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.587,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
   },
   {
    "t": 13.624,
@@ -5765,12 +5967,13 @@
    "ease": "inout"
   },
   {
-   "t": 13.625,
+   "t": 13.684,
    "who": "motorcycle",
    "move": [
-    -1405.56,
-    -5
+    13.7,
+    48.09
    ],
+   "scale": 0.39056,
    "ease": "linear"
   },
   {
@@ -5784,10 +5987,17 @@
    "ease": "inout"
   },
   {
-   "t": 13.75,
-   "who": "motorcycle",
+   "t": 13.756,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 13.771,
+   "who": "english-setter",
    "move": [
-    -1533.33,
+    -971.43,
     0
    ],
    "ease": "linear"
@@ -5803,6 +6013,30 @@
    "ease": "inout"
   },
   {
+   "t": 13.808,
+   "who": "motorcycle",
+   "move": [
+    15.31,
+    53.75
+   ],
+   "scale": 0.43649,
+   "ease": "linear"
+  },
+  {
+   "t": 13.812,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 13.812,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
    "t": 13.818,
    "who": "leaf29",
    "move": [
@@ -5813,15 +6047,6 @@
    "ease": "inout"
   },
   {
-   "t": 13.875,
-   "who": "motorcycle",
-   "move": [
-    -1661.11,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 13.887,
    "who": "leaf28",
    "move": [
@@ -5830,6 +6055,23 @@
    ],
    "turn": 253.64,
    "ease": "inout"
+  },
+  {
+   "t": 13.925,
+   "who": "english-setter",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.932,
+   "who": "motorcycle",
+   "move": [
+    17.35,
+    60.91
+   ],
+   "scale": 0.49465,
+   "ease": "linear"
   },
   {
    "t": 13.994,
@@ -5853,11 +6095,35 @@
   },
   {
    "t": 14.0,
+   "who": "english-setter",
+   "move": [
+    -1150.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.037,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 14.037,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 14.056,
    "who": "motorcycle",
    "move": [
-    -1788.89,
-    0
+    20.01,
+    70.27
    ],
+   "scale": 0.57069,
    "ease": "linear"
   },
   {
@@ -5871,13 +6137,11 @@
    "ease": "inout"
   },
   {
-   "t": 14.125,
-   "who": "motorcycle",
-   "move": [
-    -1916.67,
-    -5
-   ],
-   "ease": "linear"
+   "t": 14.094,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
   },
   {
    "t": 14.14,
@@ -5888,6 +6152,16 @@
    ],
    "turn": 259.86,
    "ease": "inout"
+  },
+  {
+   "t": 14.18,
+   "who": "motorcycle",
+   "move": [
+    23.65,
+    83.04
+   ],
+   "scale": 0.67435,
+   "ease": "linear"
   },
   {
    "t": 14.199,
@@ -5910,13 +6184,27 @@
    "ease": "inout"
   },
   {
-   "t": 14.25,
-   "who": "motorcycle",
+   "t": 14.229,
+   "who": "english-setter",
    "move": [
-    -2044.44,
+    -1328.57,
     0
    ],
    "ease": "linear"
+  },
+  {
+   "t": 14.262,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 14.262,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
   },
   {
    "t": 14.283,
@@ -5929,13 +6217,38 @@
    "ease": "inout"
   },
   {
-   "t": 14.375,
+   "t": 14.304,
    "who": "motorcycle",
    "move": [
-    -2172.22,
-    -5
+    28.9,
+    101.47
    ],
+   "scale": 0.82404,
    "ease": "linear"
+  },
+  {
+   "t": 14.375,
+   "who": "english-setter",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.428,
+   "who": "motorcycle",
+   "move": [
+    37.14,
+    130.42
+   ],
+   "scale": 1.05914,
+   "ease": "linear"
+  },
+  {
+   "t": 14.431,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
   },
   {
    "t": 14.449,
@@ -5955,6 +6268,29 @@
    "ease": "inout"
   },
   {
+   "t": 14.457,
+   "who": "english-setter",
+   "move": [
+    -1507.14,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.487,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 14.487,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
    "t": 14.49,
    "who": "leaf29",
    "move": [
@@ -5965,15 +6301,6 @@
    "ease": "inout"
   },
   {
-   "t": 14.5,
-   "who": "motorcycle",
-   "move": [
-    -2300.0,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 14.509,
    "who": "leaf18",
    "move": [
@@ -5982,6 +6309,16 @@
    ],
    "turn": 107.17,
    "ease": "inout"
+  },
+  {
+   "t": 14.552,
+   "who": "motorcycle",
+   "move": [
+    51.97,
+    182.48
+   ],
+   "scale": 1.48194,
+   "ease": "linear"
   },
   {
    "t": 14.564,
@@ -6004,6 +6341,25 @@
    "ease": "inout"
   },
   {
+   "t": 14.676,
+   "who": "motorcycle",
+   "move": [
+    86.5,
+    303.72
+   ],
+   "scale": 2.46659,
+   "ease": "linear"
+  },
+  {
+   "t": 14.686,
+   "who": "english-setter",
+   "move": [
+    -1685.71,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
    "t": 14.698,
    "who": "leaf14",
    "move": [
@@ -6014,6 +6370,20 @@
    "ease": "inout"
   },
   {
+   "t": 14.712,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 14.712,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
    "t": 14.735,
    "who": "leaf19",
    "move": [
@@ -6021,6 +6391,44 @@
     1983.63
    ],
    "turn": 122.93,
+   "ease": "inout"
+  },
+  {
+   "t": 14.769,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 14.8,
+   "who": "motorcycle",
+   "move": [
+    257.78,
+    905.09
+   ],
+   "scale": 7.35043,
+   "ease": "linear"
+  },
+  {
+   "t": 14.8,
+   "who": "motorcycle",
+   "part": "body",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 14.8,
+   "who": "motorcycle",
+   "part": "head",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 14.825,
+   "who": "english-setter",
+   "part": "head",
+   "turn": 6,
    "ease": "inout"
   },
   {
@@ -6041,6 +6449,29 @@
     1855.33
    ],
    "turn": 277.11,
+   "ease": "inout"
+  },
+  {
+   "t": 14.914,
+   "who": "english-setter",
+   "move": [
+    -1864.29,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 14.937,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 14.937,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
    "ease": "inout"
   },
   {
@@ -6071,6 +6502,22 @@
    "ease": "inout"
   },
   {
+   "t": 15.106,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 15.143,
+   "who": "english-setter",
+   "move": [
+    -2042.86,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
    "t": 15.161,
    "who": "leaf29",
    "move": [
@@ -6078,6 +6525,20 @@
     2084.07
    ],
    "turn": 63.77,
+   "ease": "inout"
+  },
+  {
+   "t": 15.162,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 15.162,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": -5,
    "ease": "inout"
   },
   {
@@ -6111,6 +6572,13 @@
    "ease": "inout"
   },
   {
+   "t": 15.275,
+   "who": "english-setter",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
    "t": 15.338,
    "who": "leaf7",
    "move": [
@@ -6118,6 +6586,29 @@
     1762.56
    ],
    "turn": 186.37,
+   "ease": "inout"
+  },
+  {
+   "t": 15.371,
+   "who": "english-setter",
+   "move": [
+    -2221.43,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.387,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 15.387,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 5,
    "ease": "inout"
   },
   {
@@ -6138,6 +6629,50 @@
     2231.58
    ],
    "turn": 235.11,
+   "ease": "inout"
+  },
+  {
+   "t": 15.444,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 15.6,
+   "who": "english-setter",
+   "move": [
+    -2400.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.6,
+   "who": "english-setter",
+   "part": "hind_leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15.6,
+   "who": "english-setter",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15.6,
+   "who": "english-setter",
+   "part": "tail",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 15.6,
+   "who": "english-setter",
+   "part": "head",
+   "turn": 0,
    "ease": "inout"
   },
   {

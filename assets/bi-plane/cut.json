@@ -1,0 +1,104 @@
+{
+  "figure": "bi-plane",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bi-plane-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Bi-plane_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "106508982e0ec3f347b692c0306f742978d639cd8a944f8be3ac0066265c7cc7"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "3e8581d84e87b8735dd2dae5d6aee8c84d0f69220241ad09ed2604a7e5cd6c91"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        331
+      ],
+      [
+        158,
+        341
+      ],
+      [
+        154,
+        384
+      ],
+      [
+        187,
+        427
+      ],
+      [
+        202,
+        466
+      ],
+      [
+        0,
+        466
+      ]
+    ],
+    [
+      [
+        235,
+        403
+      ],
+      [
+        355,
+        408
+      ],
+      [
+        365,
+        432
+      ],
+      [
+        384,
+        466
+      ],
+      [
+        206,
+        466
+      ]
+    ],
+    [
+      [
+        442,
+        350
+      ],
+      [
+        614,
+        341
+      ],
+      [
+        691,
+        363
+      ],
+      [
+        960,
+        357
+      ],
+      [
+        960,
+        466
+      ],
+      [
+        422,
+        466
+      ],
+      [
+        437,
+        403
+      ]
+    ]
+  ]
+}

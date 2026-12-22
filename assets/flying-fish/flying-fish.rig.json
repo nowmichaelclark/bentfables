@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flying-fish",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        388,
+        116
+      ],
+      "at": [
+        564,
+        230
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        183,
+        85
+      ],
+      "at": [
+        11,
+        112
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        446,
+        153
+      ],
+      "at": [
+        510,
+        52
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        172,
+        51
+      ],
+      "at": [
+        330,
+        160
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "harmonica",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        470,
+        123
+      ],
+      "at": [
+        485,
+        159
+      ],
+      "z": 4
+    }
+  ]
+}

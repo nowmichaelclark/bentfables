@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gannet",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        410,
+        314
+      ],
+      "at": [
+        542,
+        468
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        271,
+        163
+      ],
+      "at": [
+        144,
+        9
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

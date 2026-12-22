@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sycamore",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        104,
+        183
+      ],
+      "at": [
+        831,
+        763
+      ],
+      "z": 4
+    },
+    {
+      "name": "leaves",
+      "file": "parts/leaves.png",
+      "parent": "body",
+      "pin": [
+        828,
+        540
+      ],
+      "at": [
+        101,
+        -40
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

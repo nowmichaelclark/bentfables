@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "raven-perched",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        408,
+        346
+      ],
+      "at": [
+        536,
+        445
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        260,
+        154
+      ],
+      "at": [
+        141,
+        55
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

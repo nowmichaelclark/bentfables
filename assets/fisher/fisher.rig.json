@@ -20,7 +20,7 @@
       "file": "parts/tail.png",
       "parent": "body",
       "pin": [
-        64,
+        65,
         63
       ],
       "at": [

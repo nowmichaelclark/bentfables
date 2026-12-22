@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gorilla",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        468,
+        585
+      ],
+      "at": [
+        475,
+        724
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        228,
+        312
+      ],
+      "at": [
+        223,
+        173
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

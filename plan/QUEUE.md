@@ -21,7 +21,7 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 | # | Row | Status |
 |---|---|---|
 | B-028 | Try the app: Scene > New, add the kurd-man, puppet him, save (B-024 to B-027) | **ready** |
-| B-040 | Look at the 573 Georgia puppets and fall props, and say which ones feel right | **ready** |
+| B-040 | Look at the 629 Georgia puppets and fall props, and say which ones feel right | **ready** |
 
 ## Build
 

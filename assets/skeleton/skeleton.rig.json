@@ -1,0 +1,181 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skeleton",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        247,
+        480
+      ],
+      "at": [
+        517,
+        854
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        127,
+        323
+      ],
+      "at": [
+        241,
+        2
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm_l",
+      "file": "parts/arm_l.png",
+      "parent": "body",
+      "pin": [
+        112,
+        48
+      ],
+      "at": [
+        18,
+        173
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "arm_r",
+      "file": "parts/arm_r.png",
+      "parent": "body",
+      "pin": [
+        38,
+        64
+      ],
+      "at": [
+        443,
+        185
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_l",
+      "file": "parts/leg_l.png",
+      "parent": "body",
+      "pin": [
+        86,
+        58
+      ],
+      "at": [
+        80,
+        843
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_r",
+      "file": "parts/leg_r.png",
+      "parent": "body",
+      "pin": [
+        59,
+        56
+      ],
+      "at": [
+        371,
+        852
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "fore_l",
+      "file": "parts/fore_l.png",
+      "parent": "arm_l",
+      "pin": [
+        218,
+        53
+      ],
+      "at": [
+        50,
+        473
+      ],
+      "z": 7,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "fore_r",
+      "file": "parts/fore_r.png",
+      "parent": "arm_r",
+      "pin": [
+        172,
+        51
+      ],
+      "at": [
+        191,
+        478
+      ],
+      "z": 7,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "shin_l",
+      "file": "parts/shin_l.png",
+      "parent": "leg_l",
+      "pin": [
+        172,
+        75
+      ],
+      "at": [
+        132,
+        706
+      ],
+      "z": 7,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "shin_r",
+      "file": "parts/shin_r.png",
+      "parent": "leg_r",
+      "pin": [
+        252,
+        63
+      ],
+      "at": [
+        128,
+        661
+      ],
+      "z": 7,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "autoharp",
+  "source": {
+    "path": "~/.cache/bentfables/sources/autoharp-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Autoharp_Illustration_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "c084a98951c9a6c4c7193aaf0857344141fe5f346256837453e42c179cde7aec"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "aacd5c5cc5402bfa19fad46817670f91c2eb33b1028e9acef47f0170dc215a4b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

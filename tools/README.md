@@ -28,3 +28,7 @@
   from one short text file (`joint`, `assets/puppets.spec.txt`), draws
   the grid to read the points from (`look`), and poses each puppet at its
   limits to find loose parts (`check`). Its doc comment has the format.
+- `uses.py`: checks that each figure and background has a line in
+  `assets/uses.txt`, which says how it can be used (for example `cut`,
+  `perch`, or a road that goes `away`). Give it scene files, and it lists
+  the places where a scene breaks those lines. `uses.py cut` lists one kind.

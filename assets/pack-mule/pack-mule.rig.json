@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pack-mule",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        455,
+        529
+      ],
+      "at": [
+        490,
+        582
+      ],
+      "z": 4
+    }
+  ]
+}

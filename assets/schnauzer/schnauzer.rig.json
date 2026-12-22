@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "schnauzer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        378,
+        380
+      ],
+      "at": [
+        565,
+        541
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        254,
+        221
+      ],
+      "at": [
+        79,
+        74
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

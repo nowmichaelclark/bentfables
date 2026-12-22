@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "vole",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        361,
+        219
+      ],
+      "at": [
+        476,
+        247
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        36,
+        37
+      ],
+      "at": [
+        22,
+        354
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

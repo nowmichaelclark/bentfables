@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gopher",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        469,
+        270
+      ],
+      "at": [
+        470,
+        271
+      ],
+      "z": 4
+    }
+  ]
+}
