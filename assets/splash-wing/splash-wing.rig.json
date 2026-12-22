@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "splash-wing",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        245,
+        238
+      ],
+      "at": [
+        485,
+        268
+      ],
+      "z": 4
+    }
+  ]
+}

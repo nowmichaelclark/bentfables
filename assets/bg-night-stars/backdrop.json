@@ -1,0 +1,24 @@
+{
+  "name": "bg-night-stars",
+  "source": {
+    "path": "~/.cache/bentfables/sources/night-stars.jpg",
+    "page": "https://pixnio.com/nature-landscapes/night/cosmos-galaxy-wallpaper-night-silhouette-sky-stars-tree",
+    "author": "unknown (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "c926789f82eec3019479458b0aff9161a8fd7c3d8078954b2a78d9423a66885b"
+  },
+  "crop": [
+    186,
+    0,
+    3214,
+    2271
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

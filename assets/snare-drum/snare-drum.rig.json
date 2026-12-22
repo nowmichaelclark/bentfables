@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snare-drum",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        419,
+        441
+      ],
+      "at": [
+        441,
+        450
+      ],
+      "z": 4
+    }
+  ]
+}

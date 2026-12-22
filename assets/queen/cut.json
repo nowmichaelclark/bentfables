@@ -1,0 +1,25 @@
+{
+  "figure": "queen",
+  "source": {
+    "path": "~/.cache/bentfables/sources/queen-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Veil_-_Front_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "7561f1ae4460f3dffe7a582ae8a623aa1bd13f9a1b1f8c372f732fd8182653fb"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "eedce2730bac3e02e3112fddf828a071363484703879657f742691b5e93c9e8d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

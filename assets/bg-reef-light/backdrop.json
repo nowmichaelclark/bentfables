@@ -1,0 +1,24 @@
+{
+  "name": "bg-reef-light",
+  "source": {
+    "path": "~/.cache/bentfables/sources/reef-light.jpg",
+    "page": "https://pixnio.com/nature-landscapes/underwater/ecosystem-deep-underwater-water-ocean-sea-reef-coral",
+    "author": "unknown (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0a8e57a27bb7eff90d8b43153f56e9aff46a9931525ef03b2ffbe243cabeb5cd"
+  },
+  "crop": [
+    1,
+    0,
+    2461,
+    1845
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

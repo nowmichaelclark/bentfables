@@ -1,0 +1,25 @@
+{
+  "figure": "valley-cliffs",
+  "source": {
+    "path": "~/.cache/bentfables/sources/valley-cliffs-flat.png",
+    "page": "https://archive.org/details/specimenbookofel00paci",
+    "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "6fbb4426303a5dcf06ebcbabf8c49750f752a599a86ecc658b2e3ba700b74120"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "028e9d8d3183baad35e721049e37b879424797e1aeb45dfd4339c16f9a410112"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

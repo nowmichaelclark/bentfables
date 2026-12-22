@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sulphur-butterfly",
+  "parts": [
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "parent": "body",
+      "pin": [
+        397,
+        207
+      ],
+      "at": [
+        127,
+        183
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "parent": "body",
+      "pin": [
+        76,
+        209
+      ],
+      "at": [
+        167,
+        183
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        145,
+        213
+      ],
+      "at": [
+        448,
+        262
+      ],
+      "z": 4
+    }
+  ]
+}

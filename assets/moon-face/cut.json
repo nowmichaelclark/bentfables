@@ -1,0 +1,25 @@
+{
+  "figure": "moon-face",
+  "source": {
+    "path": "~/.cache/bentfables/sources/moon-face-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/359076",
+    "author": "Juan Llorens",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "06db38d08ba6d6c7381c2bd0bdf24e20bbff54a8506f5fda753129553549ece1"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "835cf91cf919b9c4733a3946902206cfa8016d83a2383de865e8ff8524f328d5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

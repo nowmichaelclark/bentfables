@@ -1,0 +1,25 @@
+{
+  "figure": "geyser",
+  "source": {
+    "path": "~/.cache/bentfables/sources/geyser-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/43320",
+    "author": "C. G. W. Lock and others (The Wonder Book of Volcanoes and Earthquakes)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "8b80d913e265d1ec368c7c47f065b2a4255ef97d34db56a74da640ca7f3763ab"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5ca6fb2e89d7441ff7841e9519bfe9534c121b45ccf2476d005c4dbff91e50d7"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

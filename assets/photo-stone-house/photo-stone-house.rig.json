@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-stone-house",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        496,
+        580
+      ],
+      "at": [
+        502,
+        586
+      ],
+      "z": 4
+    }
+  ]
+}

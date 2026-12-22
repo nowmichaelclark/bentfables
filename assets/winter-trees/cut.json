@@ -1,0 +1,25 @@
+{
+  "figure": "winter-trees",
+  "source": {
+    "path": "~/.cache/bentfables/sources/winter-trees-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "61fe1f8fc805aefc69d2a88f0d65f39ac0e1687e3a9c81c5a9883fcd43d71637"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c1f651fb53b7ee0ccfe5490a3ca42c95e928077596231b557ef74c90a3a6eae6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

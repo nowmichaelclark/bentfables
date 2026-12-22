@@ -1,0 +1,25 @@
+{
+  "figure": "lunar-rocks",
+  "source": {
+    "path": "~/.cache/bentfables/sources/lunar-rocks-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3748f8d1cce189e79474ed3b673da9f92e54f610d159f6dc4b03c7cf7611bd23"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "dbdd70b6b4949961c1bdc3f08935030699467d631f4fbcd142ec7a34ed3ef10c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

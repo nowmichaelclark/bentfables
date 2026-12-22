@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "geyser",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        199,
+        650
+      ],
+      "at": [
+        205,
+        656
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "splash-fan",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        189,
+        131
+      ],
+      "at": [
+        346,
+        354
+      ],
+      "z": 4
+    }
+  ]
+}

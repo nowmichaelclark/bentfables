@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-comet",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        651,
+        263
+      ],
+      "at": [
+        657,
+        270
+      ],
+      "z": 4
+    }
+  ]
+}

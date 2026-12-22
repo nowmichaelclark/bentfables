@@ -1,0 +1,25 @@
+{
+  "figure": "photo-bubble",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-bubble-flat.png",
+    "page": "https://images.nasa.gov/details/iss043e030316",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "bf7e5a34598e8633f62818905ecfce75cdbad1a07f8cf054ad61c00780a0380e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "808fbfbfa3df9db1a781f7346ba48596b60a27292b951bb7463ae86a303579f3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

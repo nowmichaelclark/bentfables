@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mesa",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1235,
+        581
+      ],
+      "at": [
+        1241,
+        587
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-stone-wall",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1018,
+        167
+      ],
+      "at": [
+        1024,
+        173
+      ],
+      "z": 4
+    }
+  ]
+}

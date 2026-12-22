@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sea-hollar",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1038,
+        266
+      ],
+      "at": [
+        1044,
+        272
+      ],
+      "z": 4
+    }
+  ]
+}

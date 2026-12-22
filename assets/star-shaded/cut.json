@@ -1,0 +1,25 @@
+{
+  "figure": "star-shaded",
+  "source": {
+    "path": "~/.cache/bentfables/sources/star-shaded-flat.png",
+    "page": "https://archive.org/details/americanspecimen00amer",
+    "author": "American Type Founders Co. (American Specimen Book, 1912)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "52805474d69035a4819183aa1bc5e8d9239e97e44e246324ba5f4e897560d210"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5d79fc9774ed8d8cf0c1a618b7e63039c48d09149cad4d219671dce3a8220576"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

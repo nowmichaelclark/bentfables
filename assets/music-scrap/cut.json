@@ -1,0 +1,25 @@
+{
+  "figure": "music-scrap",
+  "source": {
+    "path": "~/.cache/bentfables/sources/music-scrap-flat.png",
+    "page": "https://archive.org/details/americanspecimen00amer",
+    "author": "American Type Founders Co. (American Specimen Book, 1912)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3f6426ba5f5e3f67f8b98d0b0e9d8d085dc435678967a24ba5db4c8ad897c9bb"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0f4141236e125525c71cfd4d89ffb0ea7ff5cbc2bc19bf129c461963c99a7890"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

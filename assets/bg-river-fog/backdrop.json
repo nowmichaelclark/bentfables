@@ -1,0 +1,24 @@
+{
+  "name": "bg-river-fog",
+  "source": {
+    "path": "~/.cache/bentfables/sources/river-fog.jpg",
+    "page": "https://www.loc.gov/item/2015634485/",
+    "author": "Carol M. Highsmith (Library of Congress: no known restrictions on publication)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "fc9169e7880f1472eff8a05650cbad84d5e1ae154d2e8d95c2abb26f36f27fa3"
+  },
+  "crop": [
+    178,
+    0,
+    3022,
+    2133
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

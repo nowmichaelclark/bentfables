@@ -1,0 +1,24 @@
+{
+  "name": "bg-leaves-ground",
+  "source": {
+    "path": "~/.cache/bentfables/sources/leaves-ground.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20251101_Autumn_Leaves.jpg",
+    "author": "Bacon9000",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "976fe6073d58221ae6f472fc21fdafc54201950a8271f216d0b88e5df26d4ca0"
+  },
+  "crop": [
+    0,
+    5,
+    3400,
+    2555
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "splash-jet",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        283,
+        271
+      ],
+      "at": [
+        289,
+        600
+      ],
+      "z": 4
+    }
+  ]
+}

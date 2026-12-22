@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "volcano",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        576,
+        153
+      ],
+      "at": [
+        582,
+        159
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "bg-cloth-check",
+  "source": {
+    "path": "~/.cache/bentfables/sources/cloth-check.jpg",
+    "page": "https://pixnio.com/textures-and-patterns/textile-cloth/blanket-design-geometric-pink-material-cotton-fabric-textile",
+    "author": "Kenken (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "e0d0c08091842d66a498a73ae5efb4328f706abe606d7de7278c34415a1f5657"
+  },
+  "crop": [
+    110,
+    0,
+    1810,
+    1275
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

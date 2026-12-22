@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "handstand",
+  "parts": [
+    {
+      "name": "shin_far",
+      "file": "parts/shin_far.png",
+      "parent": "hips",
+      "pin": [
+        51,
+        52
+      ],
+      "at": [
+        570,
+        218
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        214,
+        409
+      ],
+      "at": [
+        291,
+        875
+      ],
+      "z": 4
+    },
+    {
+      "name": "hips",
+      "file": "parts/hips.png",
+      "parent": "body",
+      "pin": [
+        92,
+        475
+      ],
+      "at": [
+        129,
+        36
+      ],
+      "z": 5,
+      "limit": [
+        -16,
+        10
+      ]
+    },
+    {
+      "name": "shin",
+      "file": "parts/shin.png",
+      "parent": "hips",
+      "pin": [
+        52,
+        52
+      ],
+      "at": [
+        443,
+        211
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

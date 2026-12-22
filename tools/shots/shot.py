@@ -45,6 +45,12 @@ class Shot:
         s.cast.append(dict(name=name,rig=p));m=s.cast[-1];m['_']=(x,y,k,v,f or (lambda t:{}),parts,flip,depth,rate or s.rate);m['z']=z;return name
     def bg(s,which,quiet=True,depth=.35,scale=1.12,grow=None):
         s.put(f'../assets/bg-{which}/'+('bg-quiet' if quiet else 'bg-'+which)+'.rig.json',1440,1080,scale,pivot=None,z=-50,depth=depth);m=s.cast[-1];q=list(m['_']);q[3]=(1440,1080);m['_']=tuple(q);m['name']='background'
+    def scroll(s,which,v,quiet=False,depth=.5,scale=1.12,y=0,z=-50,rig=None):
+        """A background that runs past: mirrored copies side by side, so no seam shows. v is stage px a second (+ goes right)."""
+        w=2880*scale;n=math.ceil((abs(v)*s.L*1+3600/.8)/w)+1
+        for i in range(n):
+            q=(i-1 if v<0 else 1-i)*(w-3)
+            s.bg(which,quiet,depth,scale);m=s.cast[-1];m['name']=f'background{i or ""}';a=list(m['_']);a[0]=1440+q;a[1]=1080+y;a[4]=lambda t:dict(x=v*t);a[6]=bool(i%2);a[8]=30;m['_']=tuple(a);m['z']=z
     def rig(s,name,parts,z=0,depth=1,x=0,y=0,f=None,pf={},rate=None,pivot=(0,0)):
         """A figure of plain paper shapes. parts: (name, shape, grey, at, pin, z[, parent])."""
         out=[]

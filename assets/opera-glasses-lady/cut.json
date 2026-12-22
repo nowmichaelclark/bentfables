@@ -1,0 +1,25 @@
+{
+  "figure": "opera-glasses-lady",
+  "source": {
+    "path": "~/.cache/bentfables/sources/opera-glasses-lady-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Woman_using_opera_glasses_(PSF_O-640000_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "343b8f3f44b0ef2a98448f5d74568eb4f614369562010bb5dc79a2f4495aef81"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "b3d9e0ff4aad6116d0d054f845ac7752cd78bd1c5a44c950148ee227af79559c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

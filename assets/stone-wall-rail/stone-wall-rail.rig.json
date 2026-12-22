@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stone-wall-rail",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        587,
+        350
+      ],
+      "at": [
+        593,
+        356
+      ],
+      "z": 4
+    }
+  ]
+}

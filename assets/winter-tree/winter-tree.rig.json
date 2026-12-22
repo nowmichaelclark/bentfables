@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "winter-tree",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        342,
+        513
+      ],
+      "at": [
+        350,
+        520
+      ],
+      "z": 4
+    }
+  ]
+}

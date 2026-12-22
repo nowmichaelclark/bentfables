@@ -1,0 +1,25 @@
+{
+  "figure": "photo-moon-half",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-moon-half-flat.png",
+    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000866",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "30e08631c83c2e9c7b1bb3bb91af93a55fbe94479d70b995607dea5c941f40b6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "85272c51b9edfd2a0a50cd6eccc7567cca1996db12f09636575928e29195e608"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

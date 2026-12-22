@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "splash-burst",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        211,
+        208
+      ],
+      "at": [
+        246,
+        376
+      ],
+      "z": 4
+    }
+  ]
+}

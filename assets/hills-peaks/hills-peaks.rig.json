@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hills-peaks",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1393,
+        145
+      ],
+      "at": [
+        1399,
+        151
+      ],
+      "z": 4
+    }
+  ]
+}

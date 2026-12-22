@@ -1,0 +1,25 @@
+{
+  "figure": "sea-cliff",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sea-cliff-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/47626",
+    "author": "Louis Figuier (The Ocean World)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "235c89565ba81e8c9637371dc8c9c7f039afde43753c4d0261048785f91b66ad"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "dd38af0ffb9c538bfd90464f483ebf55e90fc1d3e698924c63407ec67377aba7"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

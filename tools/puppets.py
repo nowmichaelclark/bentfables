@@ -105,7 +105,10 @@ def add(list_path, only):
             bad += 1
             continue
         if not v.get("model"):
-            mask, how = silhouette(img, v.get("gap", 4))
+            if v.get("alpha"):  # the picture is cut already
+                mask, how = img.getchannel("A").point(lambda a: 255 if a > 127 else 0), "alpha"
+            else:
+                mask, how = silhouette(img, v.get("gap", 4))
             mask.save(d / "mask.png", optimize=True)
             cut = json.loads((d / "cut.json").read_text())
             # No fringe step: the white at the edge is the drawing's own paper.

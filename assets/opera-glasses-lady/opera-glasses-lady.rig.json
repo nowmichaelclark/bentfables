@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "opera-glasses-lady",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        424,
+        462
+      ],
+      "at": [
+        476,
+        484
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "volcano",
+  "source": {
+    "path": "~/.cache/bentfables/sources/volcano-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/43320",
+    "author": "C. G. W. Lock and others (The Wonder Book of Volcanoes and Earthquakes)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "4281abf5805cf52ff33181fb3b306960d702ec7a5d1c8527f2f065daee2b0a4e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2194f8cd5d13328505cbfb11364c5bafb794fa4c2db83de2a03ff989b5998ef0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

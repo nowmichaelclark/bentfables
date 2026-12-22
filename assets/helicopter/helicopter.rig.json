@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "helicopter",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        434,
+        230
+      ],
+      "at": [
+        474,
+        408
+      ],
+      "z": 4
+    },
+    {
+      "name": "rotor",
+      "file": "parts/rotor.png",
+      "parent": "body",
+      "pin": [
+        351,
+        179
+      ],
+      "at": [
+        558,
+        6
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

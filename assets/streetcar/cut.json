@@ -1,0 +1,114 @@
+{
+  "figure": "streetcar",
+  "source": {
+    "path": "~/.cache/bentfables/sources/streetcar-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Streetcar_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "867c474fcd8b20572554de3d23d79f714b14bc9ae8c3baf85573fda9a0823090"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5e0cf3730af954a5ee83b1f081f23a1c9afd0a6f4326ba8d21ca40b3dece8b14"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        48
+      ],
+      [
+        835,
+        86
+      ],
+      [
+        576,
+        82
+      ],
+      [
+        384,
+        139
+      ],
+      [
+        250,
+        175
+      ],
+      [
+        163,
+        91
+      ],
+      [
+        96,
+        125
+      ],
+      [
+        115,
+        355
+      ],
+      [
+        0,
+        355
+      ]
+    ],
+    [
+      [
+        0,
+        365
+      ],
+      [
+        130,
+        382
+      ],
+      [
+        240,
+        422
+      ],
+      [
+        422,
+        472
+      ],
+      [
+        614,
+        483
+      ],
+      [
+        739,
+        518
+      ],
+      [
+        936,
+        466
+      ],
+      [
+        960,
+        461
+      ],
+      [
+        960,
+        576
+      ],
+      [
+        0,
+        576
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-face-siamese",
+  "parts": [
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "parent": "body",
+      "pin": [
+        140,
+        200
+      ],
+      "at": [
+        106,
+        86
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "parent": "body",
+      "pin": [
+        121,
+        203
+      ],
+      "at": [
+        531,
+        94
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        319,
+        343
+      ],
+      "at": [
+        395,
+        499
+      ],
+      "z": 4
+    }
+  ]
+}

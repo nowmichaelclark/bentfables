@@ -1,0 +1,25 @@
+{
+  "figure": "sea-storm",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sea-storm-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "fb43539be4aca55e7d84ac26cb8052150eba4124c402856ebc62a3e84e4ea591"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "49364fef7cc0c64eb36a130135016d1946aff23ca4dcb271188c42e7e53033e2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "forest-lake",
+  "source": {
+    "path": "~/.cache/bentfables/sources/forest-lake-flat.png",
+    "page": "https://archive.org/details/specimenbookofel00paci",
+    "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "63332b1e91e383c9c309a1dbe2df4e52f1de1c1e03a251d6f8338bb4e822e685"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f198c8ec7c056b026da62b74fa843d5a1e403536b0bd4c2fd0d1732552a6ca8c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "rock-bridge",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rock-bridge-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "08b5cbe43c24fea343be25a19f02a976f5d3a93406286cf10115adb08c927e36"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6d5e38e2f0e2a6fbfc8cb561dd21931e8cd1fc3694109832bf773ea80c2703f7"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

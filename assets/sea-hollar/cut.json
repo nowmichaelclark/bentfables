@@ -1,0 +1,25 @@
+{
+  "figure": "sea-hollar",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sea-hollar-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/361510",
+    "author": "Wenceslaus Hollar",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "2b34ce2ac606e7214ede5a0ba7eb4f18801a220c1358bb2b7c40e4ae34159958"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d539bf0a6ca5d0dbb4561621884dd31b47ece9183b05625ac5b6fbd76c4b429f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

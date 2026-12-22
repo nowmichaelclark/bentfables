@@ -74,25 +74,6 @@ def whack_gopher():
     s.cam=lambda t:(1440,1080+22*shake(t),mix(1,1.07,ss(6.4,7.2,t)));s.save()
 
 @shot
-def whale_sloop():
-    s=Shot('whale-sloop',10,.2,(52,66))
-    wave=lambda w,a,n:poly(*[(x,a*abs(sin(x/w*pi))) for x in range(0,6000,30)],(6000,n),(0,n))
-    s.put('moon' if os.path.exists(R+'assets/moon/mask.png') else 'photo-pumpkin-little',2180,620,760,'mid',z=-58,depth=.05)
-    r=random.Random(5)
-    s.rig('stars',[(f's{i}',ell(q,q),.9,(r.uniform(0,3800),r.uniform(0,1000)),(0,0),0) for i in range(60) for q in [r.uniform(6,16)]],z=-59,x=-460,y=-60,depth=.05)
-    rise=lambda t:ss(3.2,5.6,t)
-    def boat(t):
-        r_=rise(t);sw=1-r_;return dict(x=260-260*ss(0,3.4,t),y=min(26*sin(t*1.7)*sw+14*sin(t*1.1)*r_,1062-1560*r_+14*sin(t*1.1)*r_),turn=5*sin(t*1.7+.6)*sw+7*spring(t-3.5,.9,1)+2*sin(t*1.1)*r_)
-    s.put('sloop',1500,1600,900,(.5,.97),f=boat,z=-3,rate=30)
-    s.put('sperm-whale',1480,1585,900,(.47,.06),f=lambda t:dict(x=0,y=1000*(1-rise(t))-560*rise(t)+14*sin(t*1.1)*rise(t),turn=mix(-7,0,rise(t))+2*sin(t*1.1)*rise(t)),parts=dict(tail=lambda t:7*sin(t*2.2),jaw=lambda t:2+4*sin(t*1.4),fin=lambda t:5*sin(t*2.2)),z=-4,rate=30)
-    for i,(y,g,w,a) in enumerate(((1390,.36,420,50),(1590,.28,520,70),(1850,.18,640,90))):
-        s.rig(f'sea{i}',[('w',wave(w,a,1500),g,(0,0),(0,0),0)],z=(-20,-1,5)[i],x=-1500,y=y,depth=(.7,1,1.25)[i],f=(lambda i:lambda t:dict(x=(-1)**i*(70+40*i)*t*.7,y=18*sin(t*1.7+i)+(-40*sin(pi*rise(t)) if i else 0)))(i))
-    for i in range(34):  # the spout, as paper dots
-        t0=6.3+.045*i+(.9 if i>16 else 0);a=math.radians(-90+(-1)**i*(4+(i*7)%22));v=1000+(i*131)%420;w=70-(i*17)%34
-        s.rig(f'spout{i}',[('d',ell(w,w),.95,(0,0),(w/2,w/2),0)],z=-5,x=330,y=1060,f=(lambda t0,a,v:lambda t:(lambda u:dict(x=v*cos(a)*u,y=v*sin(a)*u+950*u*u,show=0<=t-t0<1.5))(max(0,t-t0)))(t0,a,v),rate=30)
-    s.cam=lambda t:(1440,mix(1180,1080,rise(t)),mix(1.3,1,ss(2.8,5.2,t)));s.save()
-
-@shot
 def owl_choir():
     s=Shot('owl-choir',10,.13,(6,96));b=60/96
     r=random.Random(2)

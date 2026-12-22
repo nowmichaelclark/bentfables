@@ -39,6 +39,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Albatross_2_%28PSF%29.png/1920px-Albatross_2_%28PSF%29.png"
  },
+ "anaconda": {
+  "picture": "~/.cache/bentfables/sources/puppets/anaconda.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Anaconda_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Anaconda (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Anaconda_%28PSF%29.png/1920px-Anaconda_%28PSF%29.png"
+ },
  "anchovy": {
   "picture": "~/.cache/bentfables/sources/puppets/anchovy.png",
   "page": "https://commons.wikimedia.org/wiki/File:Anchovy_(PSF).png",
@@ -241,6 +249,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Cub_%28PSF%29.png/1920px-Cub_%28PSF%29.png"
  },
+ "bear-cub-standing": {
+  "picture": "~/.cache/bentfables/sources/puppets/bear-cub-standing.png",
+  "page": "https://archive.org/details/livesofhuntedcon00setouoft/page/n189",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "bear cub on its hind legs, from \u201cLives of the hunted, containing a true account of the doings\u201d (1901)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/livesofhuntedcon00setouoft/page/n189_w2800.jpg"
+ },
  "bearded-goat": {
   "picture": "~/.cache/bentfables/sources/puppets/bearded-goat.png",
   "page": "https://commons.wikimedia.org/wiki/File:Bearded_goat_(PSF).png",
@@ -323,6 +339,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Nest_-_Bird_%28PSF%29.png/960px-Nest_-_Bird_%28PSF%29.png",
   "gap": 1
+ },
+ "bird-spider": {
+  "picture": "~/.cache/bentfables/sources/puppets/bird-spider.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n586",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "bird spider, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n586_w2800.jpg"
  },
  "bison": {
   "picture": "~/.cache/bentfables/sources/puppets/bison.png",
@@ -448,6 +472,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Butterfly_%28PSF%29.jpg/960px-Butterfly_%28PSF%29.jpg"
  },
+ "cabbage-butterfly": {
+  "picture": "~/.cache/bentfables/sources/puppets/cabbage-butterfly.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n771",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "cabbage butterfly, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n771_w2800.jpg"
+ },
  "camel": {
   "picture": "~/.cache/bentfables/sources/puppets/camel.png",
   "page": "https://commons.wikimedia.org/wiki/File:Bactrian_Camel_(PSF).png",
@@ -456,6 +488,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Bactrian_Camel_%28PSF%29.png/1920px-Bactrian_Camel_%28PSF%29.png"
  },
+ "carpenter-moth": {
+  "picture": "~/.cache/bentfables/sources/puppets/carpenter-moth.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n855",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "carpenter moth, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n855_w2800.jpg"
+ },
  "carriage": {
   "picture": "~/.cache/bentfables/sources/puppets/victoria.png",
   "page": "https://commons.wikimedia.org/wiki/File:Victoria_(PSF).png",
@@ -463,6 +503,30 @@
   "what": "Victoria (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Victoria_%28PSF%29.png/1920px-Victoria_%28PSF%29.png"
+ },
+ "cat-face-black": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-face-black.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n12",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "face of a black cat, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n12_w2800.jpg"
+ },
+ "cat-face-siamese": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-face-siamese.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n58",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "face of a Siamese cat, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n58_w2800.jpg"
+ },
+ "cat-face-tabby": {
+  "picture": "~/.cache/bentfables/sources/puppets/cat-face-tabby.png",
+  "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n6",
+  "author": "Weir, Harrison, 1824-1906",
+  "what": "face of a tabby cat, from \u201cOur cats and all about them\u201d (1889)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n6_w2800.jpg"
  },
  "caterpillar": {
   "picture": "~/.cache/bentfables/sources/puppets/silkworm.png",
@@ -495,6 +559,15 @@
   "what": "Cumulus cloud (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Cumulus_cloud_%28PSF%29.png/1920px-Cumulus_cloud_%28PSF%29.png"
+ },
+ "cloud-hollar": {
+  "picture": "~/.cache/bentfables/sources/puppets/cloud-hollar.png",
+  "page": "https://www.metmuseum.org/art/collection/search/361510",
+  "author": "Wenceslaus Hollar",
+  "what": "clouds",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/361510",
+  "alpha": true
  },
  "cod": {
   "picture": "~/.cache/bentfables/sources/puppets/cod.jpg",
@@ -546,6 +619,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Water_moccasin_%28PSF-W1030004_%28cropped%29%29.png/1920px-Water_moccasin_%28PSF-W1030004_%28cropped%29%29.png"
  },
+ "cougar": {
+  "picture": "~/.cache/bentfables/sources/puppets/cougar.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Cougar_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Cougar (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Cougar_%28PSF%29.png/1920px-Cougar_%28PSF%29.png"
+ },
  "covered-wagon": {
   "picture": "~/.cache/bentfables/sources/puppets/covered-wagon.png",
   "page": "https://commons.wikimedia.org/wiki/File:Covered_Wagon_(PSF).png",
@@ -585,6 +666,14 @@
   "what": "Crane 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Crane_1_%28PSF%29.png/1920px-Crane_1_%28PSF%29.png"
+ },
+ "crane-truck": {
+  "picture": "~/.cache/bentfables/sources/puppets/crane2.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Crane_2_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Crane 2 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Crane_2_%28PSF%29.png/1920px-Crane_2_%28PSF%29.png"
  },
  "crate": {
   "picture": "~/.cache/bentfables/sources/puppets/crate.png",
@@ -649,6 +738,22 @@
   "what": "Crow 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Crow_1_%28PSF%29.png/1920px-Crow_1_%28PSF%29.png"
+ },
+ "crow-face": {
+  "picture": "~/.cache/bentfables/sources/puppets/crow-face.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n64",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "head of a crow, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n64_w2800.jpg"
+ },
+ "crow-flying": {
+  "picture": "~/.cache/bentfables/sources/puppets/crow-flying.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n67",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "crow flying, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n67_w2800.jpg"
  },
  "crow-perched": {
   "picture": "~/.cache/bentfables/sources/puppets/crow2.png",
@@ -738,6 +843,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Darter_%28PSF%29.png/1920px-Darter_%28PSF%29.png"
  },
+ "deaths-head-moth": {
+  "picture": "~/.cache/bentfables/sources/puppets/deaths-head-moth.png",
+  "page": "https://archive.org/details/centurydictionar02whituoft/page/n608",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "death's-head moth, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar02whituoft/page/n608_w2800.jpg"
+ },
  "deer": {
   "picture": "~/.cache/bentfables/sources/puppets/deer.png",
   "page": "https://commons.wikimedia.org/wiki/File:Deer_(PSF).png",
@@ -802,6 +915,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Doe_2_%28PSF%29.png/1920px-Doe_2_%28PSF%29.png"
  },
+ "dog-black-sitting": {
+  "picture": "~/.cache/bentfables/sources/puppets/dog-black-sitting.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n154",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "black dog sitting, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n154_w2800.jpg"
+ },
  "dogcart": {
   "picture": "~/.cache/bentfables/sources/puppets/dogcart.png",
   "page": "https://commons.wikimedia.org/wiki/File:Dogcart_(PSF).png",
@@ -858,6 +979,14 @@
   "what": "Dory - boat (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Dory_-_boat_%28PSF%29.png/1920px-Dory_-_boat_%28PSF%29.png"
+ },
+ "double-bass-player": {
+  "picture": "~/.cache/bentfables/sources/puppets/double-bass.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Double_Bass_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Double Bass (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Double_Bass_%28PSF%29.png/1280px-Double_Bass_%28PSF%29.png"
  },
  "dove": {
   "picture": "~/.cache/bentfables/sources/puppets/dove.png",
@@ -995,6 +1124,23 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/English_setter_%28PSF%29.png/1920px-English_setter_%28PSF%29.png"
  },
+ "eruption-cloud": {
+  "picture": "~/.cache/bentfables/sources/puppets/eruption-cloud.png",
+  "page": "https://www.metmuseum.org/art/collection/search/359884",
+  "author": "Edward Savage",
+  "what": "cloud and fire of a volcano",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/359884",
+  "alpha": true
+ },
+ "euphonium-player": {
+  "picture": "~/.cache/bentfables/sources/puppets/euphonium-player.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Euphonium_-_Male_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Euphonium - Male (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Euphonium_-_Male_%28PSF%29.png/1280px-Euphonium_-_Male_%28PSF%29.png"
+ },
  "evergreen": {
   "picture": "~/.cache/bentfables/sources/puppets/evergreen.png",
   "page": "https://commons.wikimedia.org/wiki/File:Evergreen_(PSF).png",
@@ -1051,6 +1197,33 @@
   "what": "Fence (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Fence_%28PSF%29.png/1920px-Fence_%28PSF%29.png"
+ },
+ "fence-corner": {
+  "picture": "~/.cache/bentfables/sources/puppets/fence-corner.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "corner of a rail fence with stakes",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
+ },
+ "fence-poles": {
+  "picture": "~/.cache/bentfables/sources/puppets/fence-poles.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "pole fence",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
+ },
+ "fence-wire": {
+  "picture": "~/.cache/bentfables/sources/puppets/fence-wire.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "barbed wire fence",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
  },
  "fencers": {
   "picture": "~/.cache/bentfables/sources/puppets/fencer.png",
@@ -1135,6 +1308,24 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Fagot_%28PSF%29.png/1280px-Fagot_%28PSF%29.png"
  },
+ "firework-arcs": {
+  "picture": "~/.cache/bentfables/sources/puppets/firework-arcs.png",
+  "page": "https://www.metmuseum.org/art/collection/search/681648",
+  "author": "Anonymous",
+  "what": "arcs of rocket fireworks",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/681648",
+  "alpha": true
+ },
+ "firework-one": {
+  "picture": "~/.cache/bentfables/sources/puppets/firework-one.png",
+  "page": "https://www.metmuseum.org/art/collection/search/341706",
+  "author": "Georg Carl Hornung",
+  "what": "rocket firework",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/341706",
+  "alpha": true
+ },
  "fisher": {
   "picture": "~/.cache/bentfables/sources/puppets/fisher.png",
   "page": "https://commons.wikimedia.org/wiki/File:Fisher_(PSF).png",
@@ -1191,6 +1382,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Flickers_%28PSF%29.png/1920px-Flickers_%28PSF%29.png"
  },
+ "flood-gate": {
+  "picture": "~/.cache/bentfables/sources/puppets/flood-gate.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "wooden gate between two posts",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
+ },
  "flounder": {
   "picture": "~/.cache/bentfables/sources/puppets/flounder.png",
   "page": "https://commons.wikimedia.org/wiki/File:Flounder_(PSF).png",
@@ -1198,6 +1398,14 @@
   "what": "Flounder (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Flounder_%28PSF%29.png/1920px-Flounder_%28PSF%29.png"
+ },
+ "flute-player": {
+  "picture": "~/.cache/bentfables/sources/puppets/flute.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Flute_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Flute (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Flute_%28PSF%29.png/1920px-Flute_%28PSF%29.png"
  },
  "fly-walking": {
   "picture": "~/.cache/bentfables/sources/puppets/housefly.png",
@@ -1230,6 +1438,24 @@
   "what": "Flying Squirrel (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flying_Squirrel_%28PSF%29.png/1280px-Flying_Squirrel_%28PSF%29.png"
+ },
+ "forest-front": {
+  "picture": "~/.cache/bentfables/sources/puppets/forest-front.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "fir woods on a snowy slope",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
+ "forest-lake": {
+  "picture": "~/.cache/bentfables/sources/puppets/forest-lake.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "wooded hills around a lake",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
  },
  "fox": {
   "picture": "~/.cache/bentfables/sources/puppets/fox.png",
@@ -1367,6 +1593,23 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/German_short-haired_pointer_%28PSF_G-390001_%28cropped%29%29.png/1920px-German_short-haired_pointer_%28PSF_G-390001_%28cropped%29%29.png"
  },
+ "german-shepherd": {
+  "picture": "~/.cache/bentfables/sources/puppets/german-shepherd.png",
+  "page": "https://commons.wikimedia.org/wiki/File:German_Shepherd_dog_(line_art)_(PSF_G-390001_(cropped)).png",
+  "author": "Pearson Scott Foresman",
+  "what": "German Shepherd dog (line art) (PSF G-390001 (cropped))",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/German_Shepherd_dog_%28line_art%29_%28PSF_G-390001_%28cropped%29%29.png/1920px-German_Shepherd_dog_%28line_art%29_%28PSF_G-390001_%28cropped%29%29.png"
+ },
+ "geyser": {
+  "picture": "~/.cache/bentfables/sources/puppets/geyser.png",
+  "page": "https://www.gutenberg.org/ebooks/43320",
+  "author": "C. G. W. Lock and others (The Wonder Book of Volcanoes and Earthquakes)",
+  "what": "jet of a geyser",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/43320",
+  "alpha": true
+ },
  "giraffe": {
   "picture": "~/.cache/bentfables/sources/puppets/giraffe.png",
   "page": "https://commons.wikimedia.org/wiki/File:Giraffe_(PSF).png",
@@ -1471,6 +1714,14 @@
   "what": "Grackle (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Grackle_%28PSF%29.png/1920px-Grackle_%28PSF%29.png"
+ },
+ "graduate": {
+  "picture": "~/.cache/bentfables/sources/puppets/gown.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Gown_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Gown (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Gown_%28PSF%29.png/960px-Gown_%28PSF%29.png"
  },
  "grampus": {
   "picture": "~/.cache/bentfables/sources/puppets/grampus.png",
@@ -1666,6 +1917,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Woman_reading_in_hammock_%28line_art%29_%28PSF_H-420005_%28cropped%29%29.png/1920px-Woman_reading_in_hammock_%28line_art%29_%28PSF_H-420005_%28cropped%29%29.png"
  },
+ "handstand": {
+  "picture": "~/.cache/bentfables/sources/puppets/handstand.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Handstand_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Handstand (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Handstand_%28PSF%29.png/1280px-Handstand_%28PSF%29.png"
+ },
  "hansom": {
   "picture": "~/.cache/bentfables/sources/puppets/hansom.png",
   "page": "https://commons.wikimedia.org/wiki/File:Hansom_(PSF).png",
@@ -1754,6 +2013,14 @@
   "what": "Barrow (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Barrow_%28PSF%29.png/1920px-Barrow_%28PSF%29.png"
+ },
+ "helicopter": {
+  "picture": "~/.cache/bentfables/sources/puppets/helicopter.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Helicopter_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Helicopter (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Helicopter_%28PSF%29.png/1920px-Helicopter_%28PSF%29.png"
  },
  "hellbender": {
   "picture": "~/.cache/bentfables/sources/puppets/hellbender.png",
@@ -1846,6 +2113,41 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hickory_2_%28PSF%29.png/960px-Hickory_2_%28PSF%29.png",
   "gap": 1
  },
+ "hiker": {
+  "picture": "~/.cache/bentfables/sources/puppets/knapsack.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Knapsack_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Knapsack (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Knapsack_%28PSF%29.png/1280px-Knapsack_%28PSF%29.png"
+ },
+ "hills-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/hills-long.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "long range of hills",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
+ "hills-peaks": {
+  "picture": "~/.cache/bentfables/sources/puppets/hills-peaks.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "range of hills with snowy peaks",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
+ "hills-snow": {
+  "picture": "~/.cache/bentfables/sources/puppets/hills-snow.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "range of hills with snow",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
  "hippopotamus": {
   "picture": "~/.cache/bentfables/sources/puppets/hippopotamus.png",
   "page": "https://commons.wikimedia.org/wiki/File:Hippopotamus_(PSF).png",
@@ -1861,6 +2163,14 @@
   "what": "Hives (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Hives_%28PSF%29.png/1920px-Hives_%28PSF%29.png"
+ },
+ "hockey": {
+  "picture": "~/.cache/bentfables/sources/puppets/hockey.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Two_men_playing_hockey_(line_art)_(PSF_H-440003_(cropped)).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Two men playing hockey (line art) (PSF H-440003 (cropped))",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Two_men_playing_hockey_%28line_art%29_%28PSF_H-440003_%28cropped%29%29.png/1920px-Two_men_playing_hockey_%28line_art%29_%28PSF_H-440003_%28cropped%29%29.png"
  },
  "hog": {
   "picture": "~/.cache/bentfables/sources/puppets/hog.png",
@@ -2105,6 +2415,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Kangaroo_%28PSF%29.png/1920px-Kangaroo_%28PSF%29.png"
  },
+ "kerchief-lady": {
+  "picture": "~/.cache/bentfables/sources/puppets/kerchief.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerchief_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Kerchief (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Kerchief_%28PSF%29.png/1920px-Kerchief_%28PSF%29.png"
+ },
  "killdeer": {
   "picture": "~/.cache/bentfables/sources/puppets/killdeer.png",
   "page": "https://commons.wikimedia.org/wiki/File:Killdeer_(PSF).png",
@@ -2112,6 +2430,14 @@
   "what": "Killdeer (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Killdeer_%28PSF%29.png/1920px-Killdeer_%28PSF%29.png"
+ },
+ "kiwi": {
+  "picture": "~/.cache/bentfables/sources/puppets/kiwi.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Kiwi_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Kiwi (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Kiwi_%28PSF%29.png/1920px-Kiwi_%28PSF%29.png"
  },
  "labrador": {
   "picture": "~/.cache/bentfables/sources/puppets/labrador.png",
@@ -2128,6 +2454,15 @@
   "what": "Lapwing (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Lapwing_%28PSF%29.png/1280px-Lapwing_%28PSF%29.png"
+ },
+ "lava-burst": {
+  "picture": "~/.cache/bentfables/sources/puppets/lava-burst.png",
+  "page": "https://www.metmuseum.org/art/collection/search/631849",
+  "author": "Louis Boily",
+  "what": "lava fountain",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/631849",
+  "alpha": true
  },
  "leaf-rake": {
   "picture": "~/.cache/bentfables/sources/puppets/leaf-rake.png",
@@ -2154,6 +2489,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/LLama_%28PSF%29.png/1920px-LLama_%28PSF%29.png"
  },
+ "load-carrier": {
+  "picture": "~/.cache/bentfables/sources/puppets/tumpline.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Tumpline_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Tumpline (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Tumpline_%28PSF%29.png/1280px-Tumpline_%28PSF%29.png"
+ },
  "lobster": {
   "picture": "~/.cache/bentfables/sources/puppets/lobster.png",
   "page": "https://commons.wikimedia.org/wiki/File:Lobster_(PSF).png",
@@ -2177,6 +2520,15 @@
   "what": "Loon (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Loon_%28PSF%29.png/1920px-Loon_%28PSF%29.png"
+ },
+ "lunar-rocks": {
+  "picture": "~/.cache/bentfables/sources/puppets/lunar-rocks.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "rock needles, a landscape on the moon",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
  },
  "manatee": {
   "picture": "~/.cache/bentfables/sources/puppets/manatee.png",
@@ -2250,6 +2602,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Merino_sheep_%28line_art%29_%28PSF_M-580001_%28cropped%29%29.png/1920px-Merino_sheep_%28line_art%29_%28PSF_M-580001_%28cropped%29%29.png"
  },
+ "mesa": {
+  "picture": "~/.cache/bentfables/sources/puppets/mesa.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "mountain over a dry plain",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
  "millipede": {
   "picture": "~/.cache/bentfables/sources/puppets/millipede.png",
   "page": "https://commons.wikimedia.org/wiki/File:Millipede_(PSF).png",
@@ -2281,6 +2642,24 @@
   "what": "Moon (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Moon_%28PSF%29.png/960px-Moon_%28PSF%29.png"
+ },
+ "moon-face": {
+  "picture": "~/.cache/bentfables/sources/puppets/moon-face.png",
+  "page": "https://www.metmuseum.org/art/collection/search/359076",
+  "author": "Juan Llorens",
+  "what": "moon with a face",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/359076",
+  "alpha": true
+ },
+ "moon-face-crescent": {
+  "picture": "~/.cache/bentfables/sources/puppets/moon-face-crescent.png",
+  "page": "https://www.metmuseum.org/art/collection/search/359076",
+  "author": "Juan Llorens",
+  "what": "crescent moon with a face",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/359076",
+  "alpha": true
  },
  "moose": {
   "picture": "~/.cache/bentfables/sources/puppets/moose.png",
@@ -2395,6 +2774,33 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Mushroom_%28PSF%29.png/1280px-Mushroom_%28PSF%29.png"
  },
+ "music-scrap": {
+  "picture": "~/.cache/bentfables/sources/puppets/music-scrap.png",
+  "page": "https://archive.org/details/americanspecimen00amer",
+  "author": "American Type Founders Co. (American Specimen Book, 1912)",
+  "what": "scrap of sheet music",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/americanspecimen00amer",
+  "alpha": true
+ },
+ "music-scrap-two": {
+  "picture": "~/.cache/bentfables/sources/puppets/music-scrap-two.png",
+  "page": "https://archive.org/details/americanspecimen00amer",
+  "author": "American Type Founders Co. (American Specimen Book, 1912)",
+  "what": "scrap of sheet music",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/americanspecimen00amer",
+  "alpha": true
+ },
+ "music-strip": {
+  "picture": "~/.cache/bentfables/sources/puppets/music-strip.png",
+  "page": "https://archive.org/details/americanspecimen00amer",
+  "author": "American Type Founders Co. (American Specimen Book, 1912)",
+  "what": "strip of sheet music",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/americanspecimen00amer",
+  "alpha": true
+ },
  "narwhal": {
   "picture": "~/.cache/bentfables/sources/puppets/narwhal.png",
   "page": "https://commons.wikimedia.org/wiki/File:Narwhal_(PSF).png",
@@ -2476,6 +2882,23 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Man_in_inverness_cape_%28line_art%29_%28PSF_I-490001_%28cropped%29%29.png/1280px-Man_in_inverness_cape_%28line_art%29_%28PSF_I-490001_%28cropped%29%29.png"
  },
+ "old-mill": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-mill.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "old water mill",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "opera-glasses-lady": {
+  "picture": "~/.cache/bentfables/sources/puppets/opera-glasses.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_using_opera_glasses_(PSF_O-640000_(cropped)).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Woman using opera glasses (PSF O-640000 (cropped))",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Woman_using_opera_glasses_%28PSF_O-640000_%28cropped%29%29.png/1280px-Woman_using_opera_glasses_%28PSF_O-640000_%28cropped%29%29.png"
+ },
  "opossum": {
   "picture": "~/.cache/bentfables/sources/puppets/opossum.png",
   "page": "https://commons.wikimedia.org/wiki/File:Opossum_(PSF).png",
@@ -2539,6 +2962,14 @@
   "what": "Owl (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Owl_%28PSF%29.png/1920px-Owl_%28PSF%29.png"
+ },
+ "owl-flying": {
+  "picture": "~/.cache/bentfables/sources/puppets/owl-flying.png",
+  "page": "https://archive.org/details/wildanimalsihave00seto/page/n75",
+  "author": "Seton, Ernest Thompson, 1860-1946",
+  "what": "owl flying, from \u201cWild animals I have known\u201d (c189)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/wildanimalsihave00seto/page/n75_w2800.jpg"
  },
  "ox-team": {
   "picture": "~/.cache/bentfables/sources/puppets/prairie-schooner.png",
@@ -2755,6 +3186,42 @@
   "url": "https://commons.wikimedia.org/wiki/File:Great_Smoky_Mountains_National_Park_GRSM3447.jpg",
   "model": true
  },
+ "photo-bubble": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-bubble.png",
+  "page": "https://images.nasa.gov/details/iss043e030316",
+  "author": "NASA",
+  "what": "water bubble",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/iss043e030316",
+  "alpha": true
+ },
+ "photo-candle-flame": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-candle-flame.png",
+  "page": "https://images.nasa.gov/details/GRC-1998-C-00485",
+  "author": "NASA",
+  "what": "candle flame",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/GRC-1998-C-00485",
+  "alpha": true
+ },
+ "photo-cloud-big": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-cloud-big.png",
+  "page": "https://images.nasa.gov/details/SSC20210116_GR0080",
+  "author": "NASA/Michael Badon",
+  "what": "cumulus cloud",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/SSC20210116_GR0080",
+  "alpha": true
+ },
+ "photo-comet": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-comet.png",
+  "page": "https://www.metmuseum.org/art/collection/search/371126",
+  "author": "Johann Adam Seupel",
+  "what": "comet of 1680",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/371126",
+  "alpha": true
+ },
  "photo-cotton-boll": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-cotton-boll.png",
   "page": "https://commons.wikimedia.org/wiki/File:Cotton_boll_opening_following_defoliation_during_the_2010_crop_year._(24821524380).jpg",
@@ -2782,6 +3249,24 @@
   "url": "https://commons.wikimedia.org/wiki/File:Arboretum_megafauna_(2693555728).jpg",
   "model": true
  },
+ "photo-fire-ball": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-fire-ball.png",
+  "page": "https://images.nasa.gov/details/9902614",
+  "author": "NASA",
+  "what": "flame in a microgravity test",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/9902614",
+  "alpha": true
+ },
+ "photo-flame-blue": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-flame-blue.png",
+  "page": "https://images.nasa.gov/details/9902593",
+  "author": "NASA",
+  "what": "gas flame",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/9902593",
+  "alpha": true
+ },
  "photo-hay-bale": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-hay-bale.png",
   "page": "https://commons.wikimedia.org/wiki/File:Hay_Rolls_(41577912950).jpg",
@@ -2790,6 +3275,15 @@
   "licence": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Hay_Rolls_(41577912950).jpg",
   "model": true
+ },
+ "photo-hillside": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-hillside.png",
+  "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+  "what": "steep hillside with bushes",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "alpha": true
  },
  "photo-jack-o-lantern": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-jack-o-lantern.png",
@@ -2818,6 +3312,33 @@
   "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_(1794474967).jpg",
   "model": true
  },
+ "photo-lightning": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-lightning.png",
+  "page": "https://images.nasa.gov/details/KSC-20220610-PH-NAS01_0007",
+  "author": "NASA",
+  "what": "lightning",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-20220610-PH-NAS01_0007",
+  "alpha": true
+ },
+ "photo-lightning-thin": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-lightning-thin.png",
+  "page": "https://www.metmuseum.org/art/collection/search/287289",
+  "author": "Charles Moussette",
+  "what": "lightning in a thunderstorm, 1886",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/287289",
+  "alpha": true
+ },
+ "photo-lightning-tree": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-lightning-tree.png",
+  "page": "https://images.nasa.gov/details/KSC-20220912-PH-NAS01_0002",
+  "author": "NASA",
+  "what": "lightning",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-20220912-PH-NAS01_0002",
+  "alpha": true
+ },
  "photo-log-house": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-log-house.png",
   "page": "https://commons.wikimedia.org/wiki/File:Summerville-Couey-House-ga.jpg",
@@ -2826,6 +3347,42 @@
   "licence": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Summerville-Couey-House-ga.jpg",
   "model": true
+ },
+ "photo-moon-crescent": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-moon-crescent.png",
+  "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000871",
+  "author": "NASA",
+  "what": "waning crescent moon",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000871",
+  "alpha": true
+ },
+ "photo-moon-full": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-moon-full.png",
+  "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000868",
+  "author": "NASA",
+  "what": "full moon",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000868",
+  "alpha": true
+ },
+ "photo-moon-gibbous": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-moon-gibbous.png",
+  "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000867",
+  "author": "NASA",
+  "what": "waxing gibbous moon",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000867",
+  "alpha": true
+ },
+ "photo-moon-half": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-moon-half.png",
+  "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000866",
+  "author": "NASA",
+  "what": "first quarter moon",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000866",
+  "alpha": true
  },
  "photo-mushroom": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-mushroom.png",
@@ -2845,6 +3402,15 @@
   "url": "https://commons.wikimedia.org/wiki/File:Algerine_Swamp_Natural_Area_(4)_(14515662160).jpg",
   "model": true
  },
+ "photo-oak-broken": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-oak-broken.png",
+  "page": "https://www.metmuseum.org/art/collection/search/301892",
+  "author": "Alfred Capel Cure",
+  "what": "oak struck by lightning",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/301892",
+  "alpha": true
+ },
  "photo-opossum": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-opossum.png",
   "page": "https://commons.wikimedia.org/wiki/File:Virginia_opossum_(52324481568).jpg",
@@ -2853,6 +3419,24 @@
   "licence": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Virginia_opossum_(52324481568).jpg",
   "model": true
+ },
+ "photo-pine-edge": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pine-edge.png",
+  "page": "https://images.nasa.gov/details/NHQ202108100009",
+  "author": "NASA/Bill Ingalls",
+  "what": "pine tops at night",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/NHQ202108100009",
+  "alpha": true
+ },
+ "photo-pine-tops": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-pine-tops.png",
+  "page": "https://images.nasa.gov/details/NHQ202508030001",
+  "author": "NASA/Bill Ingalls",
+  "what": "pine tops at night",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/NHQ202508030001",
+  "alpha": true
  },
  "photo-pumpkin-little": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-little.png",
@@ -2890,6 +3474,24 @@
   "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
   "model": true
  },
+ "photo-rapids": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-rapids.png",
+  "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+  "what": "waves in the rapids",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "alpha": true
+ },
+ "photo-river-wave": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-river-wave.png",
+  "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+  "what": "standing waves in a river",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "alpha": true
+ },
  "photo-scarecrow": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-scarecrow.png",
   "page": "https://commons.wikimedia.org/wiki/File:Scarecrow,_Farm_Museum_at_Humpback_Rocks_Visitor_Center,_Blue_Ridge_Parkway.jpg",
@@ -2898,6 +3500,105 @@
   "licence": "CC0",
   "url": "https://commons.wikimedia.org/wiki/File:Scarecrow,_Farm_Museum_at_Humpback_Rocks_Visitor_Center,_Blue_Ridge_Parkway.jpg",
   "model": true
+ },
+ "photo-sea-gale": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-sea-gale.png",
+  "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+  "what": "sea in a gale",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "alpha": true
+ },
+ "photo-sea-swell": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-sea-swell.png",
+  "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+  "what": "heavy swell in the North Atlantic",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "alpha": true
+ },
+ "photo-sea-waves": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-sea-waves.png",
+  "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+  "what": "waves in the North Atlantic",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "alpha": true
+ },
+ "photo-smoke-bank": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-smoke-bank.png",
+  "page": "https://images.nasa.gov/details/KSC-07pp2291",
+  "author": "NASA",
+  "what": "bank of smoke of a rocket launch",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-07pp2291",
+  "alpha": true
+ },
+ "photo-smoke-billow": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-smoke-billow.png",
+  "page": "https://images.nasa.gov/details/41d-03085",
+  "author": "NASA",
+  "what": "smoke cloud of a rocket launch",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/41d-03085",
+  "alpha": true
+ },
+ "photo-smoke-column": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-smoke-column.png",
+  "page": "https://images.nasa.gov/details/KSC01pp0824",
+  "author": "NASA",
+  "what": "smoke column of a rocket launch",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC01pp0824",
+  "alpha": true
+ },
+ "photo-smoke-low": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-smoke-low.png",
+  "page": "https://images.nasa.gov/details/KSC-07pd2960",
+  "author": "NASA",
+  "what": "low bank of smoke of a rocket launch",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-07pd2960",
+  "alpha": true
+ },
+ "photo-stone-house": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-stone-house.png",
+  "page": "https://www.metmuseum.org/art/collection/search/269773",
+  "author": "Unknown",
+  "what": "end of a stone house with a chimney",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/269773",
+  "alpha": true
+ },
+ "photo-stone-wall": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-stone-wall.png",
+  "page": "https://www.metmuseum.org/art/collection/search/269773",
+  "author": "Unknown",
+  "what": "rough field wall",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/269773",
+  "alpha": true
+ },
+ "photo-sun-badge": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-sun-badge.png",
+  "page": "https://www.metmuseum.org/art/collection/search/469969",
+  "author": "Unknown",
+  "what": "sun with a human face, a badge of the 15th century",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/469969",
+  "alpha": true
+ },
+ "photo-sun-disk": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-sun-disk.png",
+  "page": "https://images.nasa.gov/details/PIA09320",
+  "author": "NASA/JPL-Caltech/NRL/GSFC",
+  "what": "the sun",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/PIA09320",
+  "alpha": true
  },
  "photo-tractor": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-tractor.png",
@@ -2988,6 +3689,15 @@
   "licence": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Wild_Turkey_(Meleagris_gallopavo)_(14443528863).jpg",
   "model": true
+ },
+ "photo-waterfall": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-waterfall.png",
+  "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+  "what": "waterfall",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "alpha": true
  },
  "picket-fence": {
   "picture": "~/.cache/bentfables/sources/puppets/picket-fence.png",
@@ -3224,6 +3934,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Pterodactyl_%28PSF%29.png/1920px-Pterodactyl_%28PSF%29.png"
  },
+ "puffin": {
+  "picture": "~/.cache/bentfables/sources/puppets/puffin.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Puffin_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Puffin (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Puffin_%28PSF%29.png/1280px-Puffin_%28PSF%29.png"
+ },
  "pug": {
   "picture": "~/.cache/bentfables/sources/puppets/pug.png",
   "page": "https://commons.wikimedia.org/wiki/File:Pug_(PSF).png",
@@ -3248,6 +3966,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Pumpkin_%28PSF%29.png/1280px-Pumpkin_%28PSF%29.png"
  },
+ "puppet-theater": {
+  "picture": "~/.cache/bentfables/sources/puppets/puppet.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Puppet_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Puppet (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Puppet_%28PSF%29.png/1280px-Puppet_%28PSF%29.png"
+ },
  "quail": {
   "picture": "~/.cache/bentfables/sources/puppets/quail1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Quail_1_(PSF).png",
@@ -3255,6 +3981,14 @@
   "what": "Quail 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Quail_1_%28PSF%29.png/1280px-Quail_1_%28PSF%29.png"
+ },
+ "queen": {
+  "picture": "~/.cache/bentfables/sources/puppets/veil.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Veil_-_Front_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Veil - Front (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Veil_-_Front_%28PSF%29.png/1280px-Veil_-_Front_%28PSF%29.png"
  },
  "raccoon": {
   "picture": "~/.cache/bentfables/sources/puppets/raccoon2.png",
@@ -3288,6 +4022,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Ragweed_%28PSF%29.png/960px-Ragweed_%28PSF%29.png",
   "gap": 1
+ },
+ "rail-gate": {
+  "picture": "~/.cache/bentfables/sources/puppets/rail-gate.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "light rail gate",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
  },
  "ram": {
   "picture": "~/.cache/bentfables/sources/puppets/ram.png",
@@ -3328,6 +4071,14 @@
   "what": "Raven 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Raven_2_%28PSF%29.png/1280px-Raven_2_%28PSF%29.png"
+ },
+ "recorder-girl": {
+  "picture": "~/.cache/bentfables/sources/puppets/recorder.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Recorder_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Recorder (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Recorder_%28PSF%29.png/1920px-Recorder_%28PSF%29.png"
  },
  "redbud": {
   "picture": "~/.cache/bentfables/sources/puppets/redbud.png",
@@ -3426,6 +4177,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Robin_1_%28PSF%29.png/1920px-Robin_1_%28PSF%29.png"
  },
+ "rock-bridge": {
+  "picture": "~/.cache/bentfables/sources/puppets/rock-bridge.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "bridge of rocks",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
+ },
  "rocking-chair": {
   "picture": "~/.cache/bentfables/sources/puppets/rocking-chair.png",
   "page": "https://commons.wikimedia.org/wiki/File:Rocking_Chair_(PSF).png",
@@ -3474,6 +4234,23 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Royal_Fern_%28PSF%29.png/1920px-Royal_Fern_%28PSF%29.png",
   "gap": 2
+ },
+ "ruff-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/ruff.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Ruff_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Ruff (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Ruff_%28PSF%29.png/1280px-Ruff_%28PSF%29.png"
+ },
+ "rustic-bridge": {
+  "picture": "~/.cache/bentfables/sources/puppets/rustic-bridge.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "rustic wooden bridge",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
  },
  "saddle": {
   "picture": "~/.cache/bentfables/sources/puppets/saddle.png",
@@ -3604,6 +4381,42 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Screech_owl_%28PSF%29.png/960px-Screech_owl_%28PSF%29.png"
  },
+ "scroll-flourish": {
+  "picture": "~/.cache/bentfables/sources/puppets/scroll-flourish.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "scroll with pen flourishes",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
+ "scroll-frame": {
+  "picture": "~/.cache/bentfables/sources/puppets/scroll-frame.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "long name plate",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
+ "scroll-leaves": {
+  "picture": "~/.cache/bentfables/sources/puppets/scroll-leaves.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "ribbon with leaves",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
+ "scroll-ribbon": {
+  "picture": "~/.cache/bentfables/sources/puppets/scroll-ribbon.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "ribbon banner",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
  "scuba-diver": {
   "picture": "~/.cache/bentfables/sources/puppets/scuba.png",
   "page": "https://commons.wikimedia.org/wiki/File:SCUBA_(PSF).png",
@@ -3635,6 +4448,51 @@
   "what": "Scup (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Scup_%28PSF%29.png/1920px-Scup_%28PSF%29.png"
+ },
+ "sea-cliff": {
+  "picture": "~/.cache/bentfables/sources/puppets/sea-cliff.png",
+  "page": "https://www.gutenberg.org/ebooks/47626",
+  "author": "Louis Figuier (The Ocean World)",
+  "what": "sea cliff with a lighthouse",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/47626",
+  "alpha": true
+ },
+ "sea-hollar": {
+  "picture": "~/.cache/bentfables/sources/puppets/sea-hollar.png",
+  "page": "https://www.metmuseum.org/art/collection/search/361510",
+  "author": "Wenceslaus Hollar",
+  "what": "rough sea",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/361510",
+  "alpha": true
+ },
+ "sea-rocks": {
+  "picture": "~/.cache/bentfables/sources/puppets/sea-rocks.png",
+  "page": "https://www.gutenberg.org/ebooks/47626",
+  "author": "Louis Figuier (The Ocean World)",
+  "what": "rocks in the surf",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/47626",
+  "alpha": true
+ },
+ "sea-storm": {
+  "picture": "~/.cache/bentfables/sources/puppets/sea-storm.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "storm waves",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "sea-swell": {
+  "picture": "~/.cache/bentfables/sources/puppets/sea-swell.png",
+  "page": "https://www.metmuseum.org/art/collection/search/361765",
+  "author": "Wenceslaus Hollar",
+  "what": "rough sea",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/361765",
+  "alpha": true
  },
  "sea-turtle": {
   "picture": "~/.cache/bentfables/sources/puppets/turtle.png",
@@ -3902,6 +4760,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Smelt_%28PSF%29.png/1920px-Smelt_%28PSF%29.png"
  },
+ "smoke-plume": {
+  "picture": "~/.cache/bentfables/sources/puppets/smoke-plume.png",
+  "page": "https://www.gutenberg.org/ebooks/43320",
+  "author": "C. G. W. Lock and others (The Wonder Book of Volcanoes and Earthquakes)",
+  "what": "smoke of a volcano",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/43320",
+  "alpha": true
+ },
  "snail": {
   "picture": "~/.cache/bentfables/sources/puppets/snail.png",
   "page": "https://commons.wikimedia.org/wiki/File:Snail_(PSF).png",
@@ -3918,6 +4785,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Chelydra_serpentinaHolbrookV1P23A_flipped.jpg/960px-Chelydra_serpentinaHolbrookV1P23A_flipped.jpg"
  },
+ "snare-drum": {
+  "picture": "~/.cache/bentfables/sources/puppets/snare-drum.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Snare_drum_(line_art)_(PSF_S-860001_(cropped)).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Snare drum (line art) (PSF S-860001 (cropped))",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Snare_drum_%28line_art%29_%28PSF_S-860001_%28cropped%29%29.png/1280px-Snare_drum_%28line_art%29_%28PSF_S-860001_%28cropped%29%29.png"
+ },
  "snipe": {
   "picture": "~/.cache/bentfables/sources/puppets/snipe.png",
   "page": "https://commons.wikimedia.org/wiki/File:Snipe_(PSF).png",
@@ -3933,6 +4808,60 @@
   "what": "Snow bunting (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Snow_bunting_%28PSF%29.png/1920px-Snow_bunting_%28PSF%29.png"
+ },
+ "snowflake-1": {
+  "picture": "~/.cache/bentfables/sources/puppets/snowflake-1.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "snow crystal",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "snowflake-3": {
+  "picture": "~/.cache/bentfables/sources/puppets/snowflake-3.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "snow crystal",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "snowflake-4": {
+  "picture": "~/.cache/bentfables/sources/puppets/snowflake-4.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "snow crystal",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "snowflake-5": {
+  "picture": "~/.cache/bentfables/sources/puppets/snowflake-5.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "snow crystal",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "snowflake-6": {
+  "picture": "~/.cache/bentfables/sources/puppets/snowflake-6.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "snow crystal",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "snowflake-8": {
+  "picture": "~/.cache/bentfables/sources/puppets/snowflake-8.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "snow crystal",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
  },
  "snowy-egret": {
   "picture": "~/.cache/bentfables/sources/puppets/egret2.png",
@@ -3957,6 +4886,14 @@
   "what": "Sousaphone (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Sousaphone_%28PSF%29.png/1280px-Sousaphone_%28PSF%29.png"
+ },
+ "southwester-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/southwester.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Southwester_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Southwester (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Southwester_%28PSF%29.png/960px-Southwester_%28PSF%29.png"
  },
  "soybean": {
   "picture": "~/.cache/bentfables/sources/puppets/soybean.png",
@@ -4014,6 +4951,105 @@
   "what": "Woman at spinning wheel (line art) (PSF S-870000 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Woman_at_spinning_wheel_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png/1920px-Woman_at_spinning_wheel_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png"
+ },
+ "splash-bell": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-bell.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "bell splash of a ball",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-burst": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-burst.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "splash of a drop",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-column": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-column.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "column splash",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-crown": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-crown.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "crown splash of a drop",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-dome": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-dome.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "dome splash of a drop",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-fan": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-fan.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "fan splash of a ball",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-jet": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-jet.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "jet splash",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-open-crown": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-open-crown.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "open crown splash",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-ring": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-ring.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "ring splash",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-swoop": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-swoop.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "one-sided splash",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
+ "splash-wing": {
+  "picture": "~/.cache/bentfables/sources/puppets/splash-wing.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "one-sided splash",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
  },
  "split-rail-fence": {
   "picture": "~/.cache/bentfables/sources/puppets/rail1.png",
@@ -4128,6 +5164,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Stagecoach_%28PSF%29.png/1920px-Stagecoach_%28PSF%29.png"
  },
+ "star-shaded": {
+  "picture": "~/.cache/bentfables/sources/puppets/star-shaded.png",
+  "page": "https://archive.org/details/americanspecimen00amer",
+  "author": "American Type Founders Co. (American Specimen Book, 1912)",
+  "what": "shaded star",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/americanspecimen00amer",
+  "alpha": true
+ },
  "starfish": {
   "picture": "~/.cache/bentfables/sources/puppets/starfish.png",
   "page": "https://commons.wikimedia.org/wiki/File:Starfish_(PSF).png",
@@ -4168,6 +5213,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Steeple_and_spire_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png/1280px-Steeple_and_spire_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png"
  },
+ "sternwheeler": {
+  "picture": "~/.cache/bentfables/sources/puppets/sternwheeler.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Stern-Wheeler_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Stern-Wheeler (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Stern-Wheeler_%28PSF%29.png/1920px-Stern-Wheeler_%28PSF%29.png"
+ },
  "stile": {
   "picture": "~/.cache/bentfables/sources/puppets/stile.png",
   "page": "https://commons.wikimedia.org/wiki/File:Stile_(PSF).png",
@@ -4200,6 +5253,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Wall_2_%28PSF%29.png/1920px-Wall_2_%28PSF%29.png"
  },
+ "stone-wall-rail": {
+  "picture": "~/.cache/bentfables/sources/puppets/stone-wall-rail.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "stone wall with a rail",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
+ },
  "stook": {
   "picture": "~/.cache/bentfables/sources/puppets/stook.png",
   "page": "https://commons.wikimedia.org/wiki/File:Stook_(PSF).png",
@@ -4223,6 +5285,14 @@
   "what": "Hurdy-gurdy (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Hurdy-gurdy_%28PSF%29.png/1280px-Hurdy-gurdy_%28PSF%29.png"
+ },
+ "streetcar": {
+  "picture": "~/.cache/bentfables/sources/puppets/streetcar.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Streetcar_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Streetcar (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Streetcar_%28PSF%29.png/1920px-Streetcar_%28PSF%29.png"
  },
  "stroller": {
   "picture": "~/.cache/bentfables/sources/puppets/stroller.png",
@@ -4274,6 +5344,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Sulky_%28PSF%29.png/1920px-Sulky_%28PSF%29.png"
  },
+ "sulphur-butterfly": {
+  "picture": "~/.cache/bentfables/sources/puppets/sulphur-butterfly.png",
+  "page": "https://archive.org/details/centurydictionar02whituoft/page/n231",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "sulphur butterfly, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar02whituoft/page/n231_w2800.jpg"
+ },
  "sumac": {
   "picture": "~/.cache/bentfables/sources/puppets/sumac.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sumac_(PSF).png",
@@ -4282,6 +5360,42 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Sumac_%28PSF%29.png/1280px-Sumac_%28PSF%29.png",
   "gap": 1
+ },
+ "summer-tree": {
+  "picture": "~/.cache/bentfables/sources/puppets/summer-tree.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "tree beside a stream",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "summer-trees": {
+  "picture": "~/.cache/bentfables/sources/puppets/summer-trees.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "group of trees",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "sun-halo": {
+  "picture": "~/.cache/bentfables/sources/puppets/sun-halo.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "sun with a halo",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "sun-woodcut": {
+  "picture": "~/.cache/bentfables/sources/puppets/sun-woodcut.png",
+  "page": "https://www.metmuseum.org/art/collection/search/359076",
+  "author": "Juan Llorens",
+  "what": "sun with a face",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/359076",
+  "alpha": true
  },
  "sunfish": {
   "picture": "~/.cache/bentfables/sources/puppets/sunfish.png",
@@ -4560,6 +5674,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Tortoise_%28PSF%29.png/1920px-Tortoise_%28PSF%29.png"
  },
+ "toucan": {
+  "picture": "~/.cache/bentfables/sources/puppets/toucan.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Toucan_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Toucan (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Toucan_%28PSF%29.png/1920px-Toucan_%28PSF%29.png"
+ },
  "towhee": {
   "picture": "~/.cache/bentfables/sources/puppets/towhee.png",
   "page": "https://commons.wikimedia.org/wiki/File:Towhee_(PSF).png",
@@ -4625,6 +5747,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Tripletail_%28PSF%29.png/1280px-Tripletail_%28PSF%29.png"
  },
+ "trombone-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/trombone.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Trombone_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Trombone (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Trombone_%28PSF%29.png/1920px-Trombone_%28PSF%29.png"
+ },
  "trombonist": {
   "picture": "~/.cache/bentfables/sources/puppets/trombonist.png",
   "page": "https://commons.wikimedia.org/wiki/File:Trombone_2_(PSF).png",
@@ -4656,6 +5786,14 @@
   "what": "Trumpet 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Trumpet_2_%28PSF%29.png/1920px-Trumpet_2_%28PSF%29.png"
+ },
+ "trumpeter": {
+  "picture": "~/.cache/bentfables/sources/puppets/trumpeter.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_playing_trumpet_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Woman playing trumpet (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Woman_playing_trumpet_%28PSF%29.png/1920px-Woman_playing_trumpet_%28PSF%29.png"
  },
  "tuba": {
   "picture": "~/.cache/bentfables/sources/puppets/trumpet.png",
@@ -4779,6 +5917,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Unicycle_%28PSF%29.png/1280px-Unicycle_%28PSF%29.png"
  },
+ "valley-cliffs": {
+  "picture": "~/.cache/bentfables/sources/puppets/valley-cliffs.png",
+  "page": "https://archive.org/details/specimenbookofel00paci",
+  "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+  "what": "valley between cliffs",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
  "varied-thrush": {
   "picture": "~/.cache/bentfables/sources/puppets/varied-thrush.png",
   "page": "https://commons.wikimedia.org/wiki/File:Varied_Thrush_(PSF).png",
@@ -4811,6 +5958,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Vesper_Sparrow_%28PSF%29.png/960px-Vesper_Sparrow_%28PSF%29.png"
  },
+ "vine-gate": {
+  "picture": "~/.cache/bentfables/sources/puppets/vine-gate.png",
+  "page": "https://archive.org/details/fencesgatesbridg00martiala",
+  "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+  "what": "garden gate with vines",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/fencesgatesbridg00martiala",
+  "alpha": true
+ },
  "vireo": {
   "picture": "~/.cache/bentfables/sources/puppets/vireo.png",
   "page": "https://commons.wikimedia.org/wiki/File:Vireo_(PSF).png",
@@ -4826,6 +5982,15 @@
   "what": "Vizsla -Dog (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Vizsla_-Dog_%28PSF%29.png/1920px-Vizsla_-Dog_%28PSF%29.png"
+ },
+ "volcano": {
+  "picture": "~/.cache/bentfables/sources/puppets/volcano.png",
+  "page": "https://www.gutenberg.org/ebooks/43320",
+  "author": "C. G. W. Lock and others (The Wonder Book of Volcanoes and Earthquakes)",
+  "what": "volcano island",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/43320",
+  "alpha": true
  },
  "vole": {
   "picture": "~/.cache/bentfables/sources/puppets/vole.png",
@@ -4892,6 +6057,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Warbler_%28PSF%29.png/1280px-Warbler_%28PSF%29.png"
  },
+ "washboard": {
+  "picture": "~/.cache/bentfables/sources/puppets/washboard.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Washboard_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Washboard (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Washboard_%28PSF%29.png/960px-Washboard_%28PSF%29.png"
+ },
  "wasp-nest": {
   "picture": "~/.cache/bentfables/sources/puppets/wasp-nest.png",
   "page": "https://commons.wikimedia.org/wiki/File:Nest_-_Wasp_(PSF).png",
@@ -4900,6 +6073,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Nest_-_Wasp_%28PSF%29.png/1920px-Nest_-_Wasp_%28PSF%29.png"
  },
+ "water-drop-column": {
+  "picture": "~/.cache/bentfables/sources/puppets/water-drop-column.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "drop on a column",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
  "water-lily": {
   "picture": "~/.cache/bentfables/sources/puppets/water-lily.png",
   "page": "https://commons.wikimedia.org/wiki/File:Water_Lily_(PSF).png",
@@ -4907,6 +6089,15 @@
   "what": "Water Lily (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Water_Lily_%28PSF%29.png/1920px-Water_Lily_%28PSF%29.png"
+ },
+ "water-ripple": {
+  "picture": "~/.cache/bentfables/sources/puppets/water-ripple.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "ripple ring",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
  },
  "water-spaniel": {
   "picture": "~/.cache/bentfables/sources/puppets/water-spaniel.png",
@@ -4923,6 +6114,24 @@
   "what": "Watermelon (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Watermelon_%28PSF%29.png/1280px-Watermelon_%28PSF%29.png"
+ },
+ "waterspout": {
+  "picture": "~/.cache/bentfables/sources/puppets/waterspout.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "waterspout at sea",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "wave-kuniyoshi": {
+  "picture": "~/.cache/bentfables/sources/puppets/wave-kuniyoshi.png",
+  "page": "https://www.metmuseum.org/art/collection/search/45287",
+  "author": "Utagawa Kuniyoshi",
+  "what": "great wave",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/45287",
+  "alpha": true
  },
  "waxwing": {
   "picture": "~/.cache/bentfables/sources/puppets/waxwing.png",
@@ -4955,6 +6164,14 @@
   "what": "Observation Balloon (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Observation_Balloon_%28PSF%29.png/960px-Observation_Balloon_%28PSF%29.png"
+ },
+ "weathercock": {
+  "picture": "~/.cache/bentfables/sources/puppets/weathercock.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Weathercock_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Weathercock (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Weathercock_%28PSF%29.png/960px-Weathercock_%28PSF%29.png"
  },
  "weaver": {
   "picture": "~/.cache/bentfables/sources/puppets/loom.png",
@@ -5084,6 +6301,24 @@
   "what": "Windsor Chair (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Windsor_Chair_%28PSF%29.png/1920px-Windsor_Chair_%28PSF%29.png"
+ },
+ "winter-tree": {
+  "picture": "~/.cache/bentfables/sources/puppets/winter-tree.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "bare tree",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
+ },
+ "winter-trees": {
+  "picture": "~/.cache/bentfables/sources/puppets/winter-trees.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "bare trees",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
  },
  "wolf": {
   "picture": "~/.cache/bentfables/sources/puppets/wolf.png",

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "star-shaded",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        315,
+        311
+      ],
+      "at": [
+        321,
+        317
+      ],
+      "z": 4
+    }
+  ]
+}

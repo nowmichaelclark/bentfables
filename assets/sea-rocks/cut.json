@@ -1,0 +1,25 @@
+{
+  "figure": "sea-rocks",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sea-rocks-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/47626",
+    "author": "Louis Figuier (The Ocean World)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ed17317f673ee5269e29d94d36bcb6cef26306a1dd01e7ba5aa3873fc8141086"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d14d25d03e6f474283cdacaf14d8c5afa0ae57f99d7365cf64338da0fbdfbf1d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

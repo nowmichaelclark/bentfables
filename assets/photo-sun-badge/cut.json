@@ -1,0 +1,25 @@
+{
+  "figure": "photo-sun-badge",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-sun-badge-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/469969",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e43f0d2551e7dca7e1ad556d69841061934f3e950942308e5d060b568b9954bd"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "932cf191d87846242a5a53f766da4746fb7d01dc87139220411537ec86c17f92"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

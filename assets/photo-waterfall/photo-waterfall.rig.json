@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-waterfall",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        503,
+        572
+      ],
+      "at": [
+        509,
+        579
+      ],
+      "z": 4
+    }
+  ]
+}

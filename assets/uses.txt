@@ -38,6 +38,64 @@ bg-ga-road background away 1500 - : a dirt road that goes away from us, walkers 
 bg-ga-swamp background none - 1720 : dark water between cypresses, for boats and wading birds
 bg-ga-woods background none 1560 - : a leafy floor between the trees, for animals and walkers
 bg-georgia-woods background none 1600 1750 : a creek with stones and leaf banks
+bg-sky-dusk background none - - : a dark cloud on a soft evening sky, no ground
+bg-sky-cloud background none - - : white clouds on a deep sky over far hills
+bg-sky-sunset background none - - : a dark sunset over mountain ridges, add your own ground
+bg-field-storm background none 1500 - : tall grass below storm clouds, a line of trees on the left
+bg-field-clouds background none 1550 - : a flat grass plain below a big evening sky
+bg-night-stars background none 1950 - : the Milky Way and a bare tree on a black hill
+bg-night-lake background none 1900 1560 : a starry sky above a lake with a stony shore
+bg-beach-waves background none 1500 900 : the sea with small waves, sand at the front
+bg-sand-surf background none 1300 600 : wet sand with the edge of a wave, seen from high up
+bg-marsh background none - 1200 : a calm marsh with grass, for boats and wading birds
+bg-pond-fall background none - 1550 : a pond with fall trees behind it
+bg-lily-pads background none - 400 : lily pads close up, for frogs and dragonflies
+bg-river-fog background none - 1500 : a river from high up below low clouds
+bg-hay-fog background none 1450 - : round hay bales in a foggy valley with a barn
+bg-ridge-fog background none 1950 - : bare trees and a mountain ridge in fog
+bg-corn-stalks background across 1980 - : a wall of dry corn stalks with grass before it
+bg-corn-field background across 2000 - : a road along a corn field: the lane goes from side to side
+bg-pumpkin-patch background none 1450 - : a pumpkin field below a wooded hill
+bg-orchard background none 1750 - : fruit trees with grass below big clouds
+bg-hay-field background none 1450 - : square hay bales on a flat field with far hills
+bg-trail-leaves background none 1500 - : a leafy floor in open woods
+bg-creek background none 2000 1500 : a small river with stones and an old stone bridge
+bg-reef-light background none 2050 300 : a rock with a sea fan, light from the surface above
+bg-deep-water background none - 0 : sunlight from the surface in dark water, with one small jellyfish
+bg-night-path background away 1500 - : a dark path between trees that goes away from us
+bg-palmetto-woods background none 1800 - : dark southern woods with a palmetto and two trunks
+bg-main-street background across 1950 - : shops on a main street, with a wide road before them
+bg-storefronts background across 2020 - : two shop fronts from the side, with a narrow road
+bg-gas-road background across 2080 - : an old filling station, with a thin strip of ground
+bg-depot background across 1650 - : a brick depot behind two railway tracks: trains go along the tracks
+bg-stage background none 1850 - : a dark stage with open curtains and a star cloth
+bg-city-dusk background away - - : the Atlanta skyline at dusk above a motorway with light trails
+bg-porch background none 1600 - : a white porch with rocking chairs, it goes away from us
+bg-kitchen background none 1950 - : an old kitchen with a stove and a checked floor
+bg-parlor background none 1850 - : a parlor with wallpaper, a fireplace and a round table
+bg-attic-room background none 1850 - : a dark room below the roof, with a piano
+bg-schoolroom background none 2050 - : an old schoolroom with desks at the front
+bg-graveyard background none 2000 - : white trees and tall gravestones behind an iron fence
+bg-rail-fence background none 1950 - : split-rail fences before a farmhouse
+bg-covered-bridge background none 1800 - : an old covered bridge in the woods
+bg-boards background none - - : light upright boards, flat: a wall or a table from above
+bg-boards-slant background none - - : worn boards at a slant, seen from above
+bg-brick-wall background none - - : a plain brick wall, seen straight on
+bg-pebbles background none - - : small light pebbles, seen from above
+bg-cloth-check background none - - : a light checked cloth close up, seen from above
+bg-cloth-stripes background none - - : a dark striped cloth, seen from above (busy: use the quiet copy)
+bg-old-paper background none - - : a light plain wall like old paper, for titles
+bg-moss background none - - : moss close up, for insects
+bg-leaves-ground background none - - : fallen maple leaves, seen from above
+bg-marsh-night background none - 1200 : a calm marsh with grass, for boats and wading birds, at night
+bg-corn-stalks-night background across 1980 - : a wall of dry corn stalks with grass before it, at night
+bg-pumpkin-patch-night background none 1450 - : a pumpkin field below a wooded hill, at night
+bg-main-street-night background across 1950 - : shops on a main street, with a wide road before them, at night
+bg-porch-night background none 1600 - : a white porch with rocking chairs, it goes away from us, at night
+bg-parlor-night background none 1850 - : a parlor with wallpaper, a fireplace and a round table, at night
+bg-graveyard-night background none 2000 - : white trees and tall gravestones behind an iron fence, at night
+bg-rail-fence-night background none 1950 - : split-rail fences before a farmhouse, at night
+bg-covered-bridge-night background none 1800 - : an old covered bridge in the woods, at night
 farm-hills background across 1500 - : drawn open hills
 farm-yard background across 1640 - : a drawn yard to lay before a far view
 
@@ -46,6 +104,7 @@ acorn item
 acrobat ground front
 airedale ground right
 albatross ground left
+anaconda ground right
 anchovy water left
 anhinga perch left
 ant flat
@@ -71,6 +130,7 @@ basset-hound ground right
 batter ground right
 beagle ground right
 bear-cub ground left
+bear-cub-standing ground right
 bearded-goat ground right
 beaver ground right
 bedbug flat
@@ -81,6 +141,7 @@ belle ground left
 bi-plane air left
 birch-tree plant
 bird-nest hang
+bird-spider flat
 bison ground left
 bittern ground right
 bittersweet sprig
@@ -96,23 +157,31 @@ buck ground right
 bullhead water right
 bumblebee air front
 butterfly air front
+cabbage-butterfly air front
 camel ground right
+carpenter-moth air front
 carriage wheels left
+cat-face-black cut front
+cat-face-siamese cut front
+cat-face-tabby cut front
 caterpillar ground right
 cicada air front
 clapper-rail ground right
 cloud air front
+cloud-hollar air
 cod water left
 coiled-snake ground left
 coral-snake flat
 corgi ground left
 cotton-plant plant
 cottonmouth ground right
+cougar ground front-left
 covered-wagon wheels left
 cowbird perch right
 coyote ground left
 crab flat
 crane ground left
+crane-truck wheels right
 crate item
 crawfish flat
 cricket ground left
@@ -121,6 +190,8 @@ croquet-girl ground right
 crossbill perch right
 crosscut-saw item
 crow perch left
+crow-face cut right
+crow-flying air front
 crow-perched perch right
 cuckoo perch left
 curlew ground left
@@ -132,6 +203,7 @@ dachshund ground left
 daddy-longlegs flat
 dalmatian ground right
 darter water left
+deaths-head-moth air front
 deer ground left
 demijohn item
 dirigible air left
@@ -140,6 +212,7 @@ doberman ground left
 dodo ground left
 doe ground left
 doe-side ground left
+dog-black-sitting ground front
 dogcart wheels left
 dogfish water left
 dogwood sprig
@@ -147,6 +220,7 @@ dolphin water left
 dolphin-side water left
 donkey ground right
 dory-boat float left
+double-bass-player ground front
 dove perch left
 dovecote cut front
 dragon ground left
@@ -164,6 +238,8 @@ egret ground left
 elephant ground left
 emu ground right
 english-setter ground right
+eruption-cloud air
+euphonium-player cut left
 evergreen plant
 falcon perch left
 fallow-deer ground left
@@ -171,6 +247,9 @@ farmer ground right
 faun ground left
 fawn ground left
 fence place
+fence-corner place
+fence-poles place
+fence-wire place
 fencers ground right
 fern plant
 fern-tall plant
@@ -181,6 +260,8 @@ finch perch right
 fire-engine wheels right
 firefly flat
 firewood item
+firework-arcs air
+firework-one air
 fisher ground left
 fisherman ground left
 flamingo ground right
@@ -188,11 +269,15 @@ flatcar wheels right
 flatfish water left
 flea ground left
 flicker perch left
+flood-gate place
 flounder water right
+flute-player cut right
 fly-walking ground left
 flycatcher perch right
 flying-fish air right
 flying-squirrel air left
+forest-front place
+forest-lake place
 fox ground left
 fox-snarling ground left
 fox-terrier ground right
@@ -210,6 +295,8 @@ garden-rake item
 garfish water left
 gentleman ground front
 german-pointer ground left
+german-shepherd ground right
+geyser place
 giraffe ground right
 gnat air front
 goat ground right
@@ -223,6 +310,7 @@ gorilla ground left
 goshawk perch right
 gourds item
 grackle ground left
+graduate ground right
 grampus water left
 grape-branch sprig
 grapevine sprig
@@ -247,6 +335,7 @@ hammer item
 hammer-man cut front
 hammerhead water right
 hammock-reader hang
+handstand ground right
 hansom wheels right
 harlequin ground front
 harmonica item
@@ -258,6 +347,7 @@ hay-pitcher cut right
 hay-rack place
 haycock place
 haystack place
+helicopter air right
 hellbender water left
 hemlock sprig
 hen ground left
@@ -269,8 +359,13 @@ heron ground right
 herring water left
 hickory sprig
 hickory-nuts sprig
+hiker cut left
+hills-long place
+hills-peaks place
+hills-snow place
 hippopotamus ground right
 hives item
+hockey ground front-left
 hog ground left
 holly sprig
 holstein ground right
@@ -301,15 +396,20 @@ ivy sprig
 jaguar ground left
 junco perch left
 kangaroo ground left
+kerchief-lady cut left
 killdeer ground right
+kiwi ground right
 labrador ground right
 lapwing ground left
+lava-burst place
 leaf-rake item
 lean-to place
 llama ground left
+load-carrier ground left
 lobster flat
 logger ground left
 loon ground right
+lunar-rocks place
 manatee water right
 manta-ray water front
 mantis perch right
@@ -319,10 +419,13 @@ marten ground right
 mason-wasp air front
 meadowlark perch right
 merino-sheep ground left
+mesa place
 millipede flat
 mole ground left
 mole-digging ground right
 moon air front
+moon-face air
+moon-face-crescent air
 moose ground left
 morel plant
 morning-glory sprig
@@ -337,6 +440,9 @@ mud-puppy water right
 mule ground right
 muscovy-duck ground right
 mushroom plant
+music-scrap item
+music-scrap-two item
+music-strip item
 narwhal water right
 natterjack ground right
 newfoundland ground left
@@ -347,6 +453,8 @@ nuthatch perch left
 octopus water front
 okra sprig
 old-man cut right
+old-mill place
+opera-glasses-lady cut left
 opossum ground left
 organ-grinder ground left
 oriole perch right
@@ -355,6 +463,7 @@ ostrich ground right
 otter ground right
 ovenbird perch left
 owl ground right
+owl-flying air left
 ox-team ground right
 pack-mule ground front-left
 palm-tree plant
@@ -381,22 +490,52 @@ phoebe perch left
 photo-armadillo ground left
 photo-barn place
 photo-bear ground right
+photo-bubble air
+photo-candle-flame item
+photo-cloud-big air
+photo-comet air
 photo-cotton-boll sprig
 photo-cotton-open sprig
 photo-deer ground left
+photo-fire-ball air
+photo-flame-blue item
 photo-hay-bale item
+photo-hillside place
 photo-jack-o-lantern item
 photo-jack-smile item
 photo-jack-yell item
+photo-lightning air
+photo-lightning-thin air
+photo-lightning-tree air
 photo-log-house place
+photo-moon-crescent air
+photo-moon-full air
+photo-moon-gibbous air
+photo-moon-half air
 photo-mushroom plant
 photo-mushroom-round plant
+photo-oak-broken plant
 photo-opossum ground left
+photo-pine-edge place
+photo-pine-tops place
 photo-pumpkin-little item
 photo-pumpkin-round item
 photo-pumpkin-straight-stem item
 photo-pumpkin-tall-stem item
+photo-rapids place
+photo-river-wave place
 photo-scarecrow ground front
+photo-sea-gale place
+photo-sea-swell place
+photo-sea-waves place
+photo-smoke-bank place
+photo-smoke-billow air
+photo-smoke-column air
+photo-smoke-low place
+photo-stone-house place
+photo-stone-wall place
+photo-sun-badge air
+photo-sun-disk air
 photo-tractor wheels front-right
 photo-tractor-farmall wheels front-right
 photo-tractor-fordson wheels right
@@ -407,6 +546,7 @@ photo-truck-model-a wheels right
 photo-truck-studebaker wheels left
 photo-turkey ground left
 photo-turkey-walking ground right
+photo-waterfall place
 picket-fence place
 pierrot ground front
 pig ground left
@@ -436,19 +576,24 @@ preacher ground front
 pronghorn ground left
 ptarmigan ground left
 pterodactyl air left
+puffin ground right
 pug ground right
 puma ground right
 pumpkin item
+puppet-theater item
 quail ground right
+queen cut front-right
 raccoon ground left
 raccoon-walking ground right
 raft-boys float front
 ragweed plant
+rail-gate place
 ram ground left
 rattlesnake ground right
 raven perch right
 raven-branch perch right
 raven-perched perch left
+recorder-girl cut front-right
 redbud sprig
 redstart perch right
 redwing ground left
@@ -461,12 +606,15 @@ ringtail ground right
 roach water right
 roadster wheels front-left
 robin ground right
+rock-bridge place
 rocking-chair item
 roller-skate item
 rook perch right
 rooster-tall ground left
 rowboat float right
 royal-fern plant
+ruff-man cut front
+rustic-bridge place
 saddle item
 sailboat float right
 saint-bernard ground right
@@ -483,10 +631,19 @@ scissortail perch left
 scorpion flat
 scotch-terrier ground right
 screech-owl perch front
+scroll-flourish item
+scroll-frame item
+scroll-leaves item
+scroll-ribbon item
 scuba-diver water left
 sculler float front-left
 sculpin water left
 scup water right
+sea-cliff place
+sea-hollar place
+sea-rocks place
+sea-storm place
+sea-swell place
 sea-turtle water left
 seahorse water left
 sedges plant
@@ -520,13 +677,22 @@ sloth hang
 slug ground right
 small-owl perch front
 smelt water left
+smoke-plume air
 snail ground right
 snapping-turtle ground right
+snare-drum item
 snipe ground left
 snow-bunting ground right
+snowflake-1 air
+snowflake-3 air
+snowflake-4 air
+snowflake-5 air
+snowflake-6 air
+snowflake-8 air
 snowy-egret ground left
 snowy-owl ground front
 sousaphone-player cut front
+southwester-man cut right
 soybean plant
 sparrow ground left
 sparrow-hawk perch left
@@ -534,6 +700,17 @@ sperm-whale water left
 spider flat
 spider-web hang
 spinner ground left
+splash-bell float
+splash-burst float
+splash-column float
+splash-crown float
+splash-dome float
+splash-fan float
+splash-jet float
+splash-open-crown float
+splash-ring float
+splash-swoop float
+splash-wing float
 split-rail-fence place
 spoonbill ground left
 spotted-ray water front
@@ -548,25 +725,34 @@ squid water right
 squirrel ground right
 stag ground right
 stagecoach wheels left
+star-shaded air
 starfish flat
 starling perch left
 station-wagon wheels right
 steamship float left
 steeple cut front
+sternwheeler float right
 stile place
 stingray water left
 stoat ground right
 stone-wall place
+stone-wall-rail place
 stook place
 stork ground right
 street-organ wheels right
+streetcar wheels front-right
 stroller item
 sturgeon water left
 sucker-fish water left
 sugar-cane plant
 sugar-maple sprig
 sulky wheels right
+sulphur-butterfly air front
 sumac plant
+summer-tree plant
+summer-trees plant
+sun-halo air
+sun-woodcut air
 sunfish water left
 sunflower plant
 surrey wheels left
@@ -601,6 +787,7 @@ toad ground right
 tobacco plant
 tomcod water left
 tortoise ground left
+toucan perch right
 towhee ground left
 tractor wheels front-left
 trampoline item
@@ -609,10 +796,12 @@ triceratops ground left
 tricycle wheels front-right
 tricycle-rider wheels left
 tripletail water right
+trombone-man cut right
 trombonist cut right
 trough item
 trout water left
 trumpet-long item
+trumpeter cut right
 tuba item
 tuba-player cut front
 tugboat float left
@@ -628,12 +817,15 @@ ukulele-player cut front
 umbrella-lady cut front
 underwing-moth air front
 unicyclist wheels front
+valley-cliffs place
 varied-thrush perch right
 velvet-ant ground right
 veranda place
 vesper-sparrow perch left
+vine-gate place
 vireo perch left
 vizsla ground right
+volcano place
 vole ground right
 vulture perch right
 vulture-hunched ground left
@@ -642,14 +834,20 @@ wagtail ground right
 walnut sprig
 walrus ground right
 warbler perch left
+washboard item
 wasp-nest hang
+water-drop-column float
 water-lily float right
+water-ripple float
 water-spaniel ground right
 watermelon item
+waterspout place
+wave-kuniyoshi place
 waxwing perch left
 weakfish water left
 weasel ground left
 weather-balloon air front
+weathercock item
 weaver ground left
 weeping-willow plant
 weimaraner ground left
@@ -666,6 +864,8 @@ widgeon ground right
 wild-boar ground left
 willet ground left
 windsor-chair item
+winter-tree plant
+winter-trees plant
 wolf ground right
 wolf-standing ground right
 wolverine ground left

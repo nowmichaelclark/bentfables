@@ -1,0 +1,25 @@
+{
+  "figure": "firework-arcs",
+  "source": {
+    "path": "~/.cache/bentfables/sources/firework-arcs-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/681648",
+    "author": "Anonymous",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "208ec946bdf487a9ac3528ec737c6c1ac4b83cb9c0b8d3806b211970963b4a1a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "86042aeb36e5dc61cf6cf919b63a42ebc0e2b0735e92074f0ec7ac426b084401"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

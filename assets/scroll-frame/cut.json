@@ -1,0 +1,25 @@
+{
+  "figure": "scroll-frame",
+  "source": {
+    "path": "~/.cache/bentfables/sources/scroll-frame-flat.png",
+    "page": "https://archive.org/details/specimenbookofel00paci",
+    "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "5be71bb985211a1e55fea59179c1be8d6ee00552c887a33a41c0ef03fe3cabac"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6a895169446d99e2806bddd00b2a3f6571cf102d834be0d0524ecc6d25b45b87"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

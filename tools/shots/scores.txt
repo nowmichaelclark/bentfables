@@ -7,7 +7,7 @@
 #   idea      2 = a turn or a joke that a viewer tells a friend about
 #   finish    2 = no fault that a viewer can see
 # 9 or 10 = ready to publish. 6 = a good test. Under 6 = make it again.
-whale-sloop | wide, night | 1 1.5 1 1.5 1 | 6
+whale-sloop | wide, night | 2 2 1.5 1.5 1 | 8
 teapot-boil | close-up | 1 1 1.5 1.5 1 | 6
 skeleton-dance | wide, night | 1.5 1 1.5 1 1 | 6
 moth-kaleidoscope | overhead, pattern | 1.5 1.5 1 1 1 | 6

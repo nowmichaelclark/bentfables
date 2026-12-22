@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-sea-gale",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1027,
+        427
+      ],
+      "at": [
+        1033,
+        433
+      ],
+      "z": 4
+    }
+  ]
+}

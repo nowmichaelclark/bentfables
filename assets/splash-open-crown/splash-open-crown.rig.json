@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "splash-open-crown",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        214,
+        186
+      ],
+      "at": [
+        300,
+        258
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "moon-face-crescent",
+  "source": {
+    "path": "~/.cache/bentfables/sources/moon-face-crescent-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/359076",
+    "author": "Juan Llorens",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a63d97f8cec71fb1913b607d8555f83ddb435fb232c077d26c07a67c27733542"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "b9d2516f290c3680c78008430b1e8e9b45be2e3b144922b268b38e82da639082"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

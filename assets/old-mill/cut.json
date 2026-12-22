@@ -1,0 +1,25 @@
+{
+  "figure": "old-mill",
+  "source": {
+    "path": "~/.cache/bentfables/sources/old-mill-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "09a45bbbf85661d4238f8c9092a764885b40a1a28351f4095ace4a6b700238c0"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "9c2ee6a15f451400695cbb2da6d3d9228a2b9b0a8b161e7b4501e80779a3d2ec"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

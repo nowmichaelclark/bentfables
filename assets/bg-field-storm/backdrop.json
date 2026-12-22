@@ -1,0 +1,24 @@
+{
+  "name": "bg-field-storm",
+  "source": {
+    "path": "~/.cache/bentfables/sources/field-storm.jpg",
+    "page": "https://www.loc.gov/item/2015634172/",
+    "author": "Carol M. Highsmith (Library of Congress: no known restrictions on publication)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "c29d0a1c885e95991835d4abe0e3e9fc2606b6f8ff97e36b2a5c6a79d2bf6305"
+  },
+  "crop": [
+    188,
+    0,
+    3012,
+    2118
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

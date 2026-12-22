@@ -1,0 +1,25 @@
+{
+  "figure": "vine-gate",
+  "source": {
+    "path": "~/.cache/bentfables/sources/vine-gate-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "75a47ae111d2d75052cfb6f085cc9880445b808f5085baef43001dd55ceb35f8"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d2ee82a1995396d2e541c837c408fea45831ba322756e2b72d8587e466ba950b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

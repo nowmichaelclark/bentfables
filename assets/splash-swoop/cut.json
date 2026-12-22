@@ -1,0 +1,25 @@
+{
+  "figure": "splash-swoop",
+  "source": {
+    "path": "~/.cache/bentfables/sources/splash-swoop-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "e7493b6809f6a17b27b79e31bd5b605de2dd9a6dfec77d2f55842fd7781cda51"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "40a2c2cdf6ae7923a7c6389642dcaf7553984ed1d68b34704f80cec883a50856"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

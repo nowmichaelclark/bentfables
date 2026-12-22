@@ -1,0 +1,25 @@
+{
+  "figure": "lava-burst",
+  "source": {
+    "path": "~/.cache/bentfables/sources/lava-burst-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/631849",
+    "author": "Louis Boily",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "ef0e49eaa88402a891b2b02491ef608e5af79e299eea9a5ce4c3632b311710b0"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "e3a631d72ba4c9c81fd4da2c01d8423a2b62604b844016146ecc034f13d2f380"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

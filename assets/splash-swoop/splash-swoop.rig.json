@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "splash-swoop",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        270,
+        246
+      ],
+      "at": [
+        377,
+        309
+      ],
+      "z": 4
+    }
+  ]
+}

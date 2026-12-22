@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-lightning-thin",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        204,
+        428
+      ],
+      "at": [
+        210,
+        434
+      ],
+      "z": 4
+    }
+  ]
+}

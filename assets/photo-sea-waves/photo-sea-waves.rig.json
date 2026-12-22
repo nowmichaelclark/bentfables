@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-sea-waves",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        923,
+        493
+      ],
+      "at": [
+        929,
+        500
+      ],
+      "z": 4
+    }
+  ]
+}

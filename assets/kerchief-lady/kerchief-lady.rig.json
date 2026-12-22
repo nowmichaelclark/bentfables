@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "kerchief-lady",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        476,
+        514
+      ],
+      "at": [
+        483,
+        523
+      ],
+      "z": 4
+    }
+  ]
+}

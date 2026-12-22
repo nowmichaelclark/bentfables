@@ -1,0 +1,25 @@
+{
+  "figure": "waterspout",
+  "source": {
+    "path": "~/.cache/bentfables/sources/waterspout-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "834f4fa58117f30432f0a02df3e56ec709d32edf2b4b1a1d0c77fbbd303ce421"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "ef872ffad3f29c088633c3727288e6212f6ce4e57405333d3cbd827d580cd0fd"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

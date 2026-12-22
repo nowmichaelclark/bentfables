@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "forest-lake",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1098,
+        504
+      ],
+      "at": [
+        1104,
+        511
+      ],
+      "z": 4
+    }
+  ]
+}

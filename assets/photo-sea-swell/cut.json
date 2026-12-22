@@ -1,0 +1,25 @@
+{
+  "figure": "photo-sea-swell",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-sea-swell-flat.png",
+    "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+    "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0ae25e6bd48169aa083f273929b30c983aa9ee18ad7cc6fd03c0ad971d25376e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c9596bb04aa4db2f66629e6c66cc0fc5680926c591c1a37cd7ef41a37f7ee457"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

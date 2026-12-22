@@ -1,0 +1,25 @@
+{
+  "figure": "photo-oak-broken",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-oak-broken-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/301892",
+    "author": "Alfred Capel Cure",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "87ba694dabd4c29f71a1854dd2fa647142bd88d4766a2e27daa81a98313f5638"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "208d0bd55c13af6e5e2cb7b74b93bf0412813abb02b2f4994cde43a4957dd37a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "photo-lightning",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-lightning-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-20220610-PH-NAS01_0007",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ae670e9f7f1df5ee4db98c435beb9c73bbe062f2b37765a87d39b4d94554c8bd"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "15a37456530a21f5685b27eadee53a7e2b430c356e490712a79991a56195111a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

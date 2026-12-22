@@ -1,0 +1,25 @@
+{
+  "figure": "cloud-hollar",
+  "source": {
+    "path": "~/.cache/bentfables/sources/cloud-hollar-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/361510",
+    "author": "Wenceslaus Hollar",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "8073478d1e37134098e9f0cb111888e93874eca48ff2a4902ced745ff799feea"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "e8fecae5ec801bfd6b14ae24228d2ffd9fc0948e38ace67b3d6bf1212fb4f9f2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

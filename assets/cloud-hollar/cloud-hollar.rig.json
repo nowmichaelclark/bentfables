@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cloud-hollar",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        383,
+        129
+      ],
+      "at": [
+        389,
+        135
+      ],
+      "z": 4
+    }
+  ]
+}

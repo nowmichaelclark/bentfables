@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "splash-dome",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        319,
+        319
+      ],
+      "at": [
+        326,
+        522
+      ],
+      "z": 4
+    }
+  ]
+}

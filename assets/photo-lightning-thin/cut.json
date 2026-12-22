@@ -1,0 +1,25 @@
+{
+  "figure": "photo-lightning-thin",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-lightning-thin-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/287289",
+    "author": "Charles Moussette",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "75271f11908a46c006e6a6e930433b0397856f98bb6ba5886076587eff5ca9b9"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c0aca840080a5ff84dd1c4f00652492abb97abccbbc96b0ba9153afc35e3fd38"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

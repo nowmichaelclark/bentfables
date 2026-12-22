@@ -1,0 +1,25 @@
+{
+  "figure": "rail-gate",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rail-gate-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "85a970424a9fc2858d3399164a8aba068cf2c4238cee16c2a396d858cbc85201"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "481186c712ecbe8528249e0dc1315583e9098610326e91f1ea190205ddcc37bf"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

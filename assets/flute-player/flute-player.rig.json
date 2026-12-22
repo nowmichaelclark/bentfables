@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flute-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        475,
+        480
+      ],
+      "at": [
+        484,
+        494
+      ],
+      "z": 4
+    }
+  ]
+}

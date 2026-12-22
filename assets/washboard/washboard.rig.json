@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "washboard",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        460,
+        817
+      ],
+      "at": [
+        500,
+        820
+      ],
+      "z": 4
+    }
+  ]
+}

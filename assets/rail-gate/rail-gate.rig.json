@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rail-gate",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        587,
+        433
+      ],
+      "at": [
+        598,
+        443
+      ],
+      "z": 4
+    }
+  ]
+}

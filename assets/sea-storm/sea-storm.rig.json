@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sea-storm",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        990,
+        294
+      ],
+      "at": [
+        996,
+        300
+      ],
+      "z": 4
+    }
+  ]
+}

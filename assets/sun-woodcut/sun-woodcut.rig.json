@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sun-woodcut",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        443,
+        439
+      ],
+      "at": [
+        449,
+        446
+      ],
+      "z": 4
+    }
+  ]
+}

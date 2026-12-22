@@ -1,0 +1,25 @@
+{
+  "figure": "scroll-flourish",
+  "source": {
+    "path": "~/.cache/bentfables/sources/scroll-flourish-flat.png",
+    "page": "https://archive.org/details/specimenbookofel00paci",
+    "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "99accf27fd95f4f891d55afa2ee07aa18dca0707c17b16a1dd07788488b24017"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a906a911bbfba884bd00df4eab5a7f3ff30234578543a9a0cd887844e93c42ba"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

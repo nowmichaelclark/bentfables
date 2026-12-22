@@ -1,0 +1,25 @@
+{
+  "figure": "photo-moon-full",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-moon-full-flat.png",
+    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000868",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "19175f3480ead0dca6716e821d6e30eb6f5be685e2b01a0f7b359d5c1623e806"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "66c2f2e837205122d255a625156b2e136d638ed2bc978bf7b318b5389879c9d6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

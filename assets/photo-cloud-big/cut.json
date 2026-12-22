@@ -1,0 +1,25 @@
+{
+  "figure": "photo-cloud-big",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-cloud-big-flat.png",
+    "page": "https://images.nasa.gov/details/SSC20210116_GR0080",
+    "author": "NASA/Michael Badon",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "18de7d36cd3f73e318711f56124de75c4460849d39f146ea8f7ccf3f6d0a1e63"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "55a2bba57882f358240dc0732f98aaad114fde2b3ef689f8d186d7b7c0d7b6a0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

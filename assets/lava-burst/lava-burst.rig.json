@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lava-burst",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        431,
+        581
+      ],
+      "at": [
+        437,
+        587
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "toucan",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        173,
+        80
+      ],
+      "at": [
+        47,
+        453
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        244,
+        381
+      ],
+      "at": [
+        372,
+        490
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        128,
+        225
+      ],
+      "at": [
+        366,
+        117
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trumpeter",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        453,
+        276
+      ],
+      "at": [
+        453,
+        276
+      ],
+      "z": 4
+    }
+  ]
+}

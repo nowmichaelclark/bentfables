@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "eruption-cloud",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        594,
+        719
+      ],
+      "at": [
+        600,
+        725
+      ],
+      "z": 4
+    }
+  ]
+}

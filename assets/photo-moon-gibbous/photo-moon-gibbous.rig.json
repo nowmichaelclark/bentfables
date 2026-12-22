@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-moon-gibbous",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        390,
+        488
+      ],
+      "at": [
+        396,
+        494
+      ],
+      "z": 4
+    }
+  ]
+}

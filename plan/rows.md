@@ -11,10 +11,10 @@ with squash, stretch and move keys (B-025), and looks at the paper
 patches under the cut parts (B-026). He says how it feels. A `/tune`
 or a `/build` session turns his words into rows.
 
-## B-040 Mikey: look at the 640 Georgia puppets and fall props
+## B-040 Mikey: look at the 783 Georgia puppets and fall props
 
 Mikey asked for about 100 puppets that feel at home in Georgia. There are
-640 in `assets/`, from public domain drawings on Wikimedia Commons. Their
+783 in `assets/`, from public domain drawings on Wikimedia Commons. Their
 joints are in `assets/puppets.spec.txt`, and `tools/puppets.py` makes them
 again. Mikey adds a few to a scene with Cast > Add a puppet and moves
 them. He says which ones feel right and which ones look too crisp on a

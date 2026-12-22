@@ -1,0 +1,24 @@
+{
+  "name": "bg-night-lake",
+  "source": {
+    "path": "~/.cache/bentfables/sources/night-lake.jpg",
+    "page": "https://pixnio.com/nature-landscapes/sunset/sea-water-dusk-sky-lake-sunset-beach-landscape-moonlight",
+    "author": "unknown (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "48702a352b563b741e7e4adc37e1f632cc3f9826563a5987ded8d7a3881a4fcb"
+  },
+  "crop": [
+    190,
+    1,
+    3210,
+    2266
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

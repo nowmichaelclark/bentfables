@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "carpenter-moth",
+  "parts": [
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "parent": "body",
+      "pin": [
+        374,
+        129
+      ],
+      "at": [
+        89,
+        164
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "parent": "body",
+      "pin": [
+        87,
+        127
+      ],
+      "at": [
+        195,
+        164
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        144,
+        196
+      ],
+      "at": [
+        455,
+        216
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "fence-wire",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fence-wire-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "eac1b406e93713ecd2cd529390c65e08fad6541ca4762bb15e655db8dd8b55c8"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a3f05c7f1340fdc50e4c17c35da7434b6bb365b08450c114aaf12e78f1209097"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

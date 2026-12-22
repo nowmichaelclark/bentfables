@@ -1,0 +1,25 @@
+{
+  "figure": "flute-player",
+  "source": {
+    "path": "~/.cache/bentfables/sources/flute-player-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Flute_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "13a9625caa4477d96d2597cd94272127f8a66e4c2359481ce379d4d55868b614"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "4c02909aa0a145a814286ad472b0435dbd22e9112e6bf1272ae2d11c34786c78"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

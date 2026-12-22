@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "load-carrier",
+  "parts": [
+    {
+      "name": "shin_far",
+      "file": "parts/shin_far.png",
+      "parent": "body",
+      "pin": [
+        87,
+        88
+      ],
+      "at": [
+        553,
+        852
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        454,
+        681
+      ],
+      "at": [
+        491,
+        698
+      ],
+      "z": 4
+    },
+    {
+      "name": "shin",
+      "file": "parts/shin.png",
+      "parent": "body",
+      "pin": [
+        72,
+        75
+      ],
+      "at": [
+        304,
+        876
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "photo-smoke-billow",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-smoke-billow-flat.png",
+    "page": "https://images.nasa.gov/details/41d-03085",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "4174ff3271cbba93f51249fc38d0276c872927041a057df57075b5771977dae2"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "56c3f708c433e1f69482dc84f8bc834c62aecad2f7749f2db6460e044160d0f2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

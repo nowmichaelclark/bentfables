@@ -1,0 +1,25 @@
+{
+  "figure": "photo-smoke-low",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-smoke-low-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-07pd2960",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "44f5a4a5f97df11bd8507eec969e8248e3b657075e4d6ec73775a544afe3924b"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f75c3a2158d8f3b4d7de841a351fabe6eff719d3d230f47fe7bd10024fc0de5c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,24 @@
+{
+  "name": "bg-pond-fall",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pond-fall.jpg",
+    "page": "https://www.loc.gov/item/2012630729/",
+    "author": "Carol M. Highsmith (Library of Congress: no known restrictions on publication)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0141076ae7c79109ef3eb6eed3f7e9b649dd90ec9d80f16275fc64f8d750d597"
+  },
+  "crop": [
+    262,
+    0,
+    2938,
+    2007
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

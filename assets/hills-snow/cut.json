@@ -1,0 +1,25 @@
+{
+  "figure": "hills-snow",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hills-snow-flat.png",
+    "page": "https://archive.org/details/specimenbookofel00paci",
+    "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ad6945c9c1db9663e21be554332c5e74983c3c800ac9a04dc357fe1ba8824157"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "77224d5190fec6cfee40111342ceebcf1799fee52c177ae95db6d55e4170ee65"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

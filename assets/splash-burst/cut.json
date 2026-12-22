@@ -1,0 +1,25 @@
+{
+  "figure": "splash-burst",
+  "source": {
+    "path": "~/.cache/bentfables/sources/splash-burst-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "a9785221192bd21e1428a098ef7d42ec4c74ee436ae36033d97c794bec008149"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6c85e2cbc0e6b03801d2ccd08fcced9b76ccb56a119b3f0f3346ecc963ab3077"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hockey",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        407,
+        332
+      ],
+      "at": [
+        535,
+        334
+      ],
+      "z": 4
+    }
+  ]
+}

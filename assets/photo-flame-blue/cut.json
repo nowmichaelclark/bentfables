@@ -1,0 +1,25 @@
+{
+  "figure": "photo-flame-blue",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-flame-blue-flat.png",
+    "page": "https://images.nasa.gov/details/9902593",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "379893bf768827a76cca2ccbb69395a82e59c0e03a5f0c261ccdc003bf9e275e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f4c1b477ca4adfd3a5d02b21906cf76c7235ac28b9f8825b0821075a95f8218a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

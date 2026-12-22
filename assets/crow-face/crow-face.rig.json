@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crow-face",
+  "parts": [
+    {
+      "name": "jaw",
+      "file": "parts/jaw.png",
+      "parent": "body",
+      "pin": [
+        59,
+        99
+      ],
+      "at": [
+        651,
+        387
+      ],
+      "z": 3,
+      "limit": [
+        0,
+        13
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        556,
+        310
+      ],
+      "at": [
+        571,
+        325
+      ],
+      "z": 4
+    }
+  ]
+}

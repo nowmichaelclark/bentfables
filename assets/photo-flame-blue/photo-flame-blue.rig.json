@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-flame-blue",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        260,
+        606
+      ],
+      "at": [
+        266,
+        612
+      ],
+      "z": 4
+    }
+  ]
+}

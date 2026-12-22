@@ -1,0 +1,25 @@
+{
+  "figure": "hills-long",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hills-long-flat.png",
+    "page": "https://archive.org/details/specimenbookofel00paci",
+    "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "7eb759c3c051ccd8678b99cd96f1b15e3d5345e02128184dff969f3196367d36"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6c103973b34321d8d8bd31f97c99716f09f1b8c221c900dd763c4c96e4f1bc69"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "music-strip",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1206,
+        464
+      ],
+      "at": [
+        1212,
+        470
+      ],
+      "z": 4
+    }
+  ]
+}

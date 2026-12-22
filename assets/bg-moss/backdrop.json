@@ -1,0 +1,24 @@
+{
+  "name": "bg-moss",
+  "source": {
+    "path": "~/.cache/bentfables/sources/moss.jpg",
+    "page": "https://pixnio.com/flora-plants/moss-green-plants-lichen-grass-plants-close",
+    "author": "Tom & Anna (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "df7540c5d83c52f440fec93566981adec5ee73c1e7718e20945034ed5b9216f5"
+  },
+  "crop": [
+    196,
+    1,
+    3204,
+    2257
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

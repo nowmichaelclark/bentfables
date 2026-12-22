@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fence-corner",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        382,
+        590
+      ],
+      "at": [
+        389,
+        597
+      ],
+      "z": 4
+    }
+  ]
+}

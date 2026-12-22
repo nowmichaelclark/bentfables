@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "valley-cliffs",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1305,
+        611
+      ],
+      "at": [
+        1311,
+        617
+      ],
+      "z": 4
+    }
+  ]
+}

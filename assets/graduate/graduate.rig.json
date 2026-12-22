@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "graduate",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        341,
+        990
+      ],
+      "at": [
+        421,
+        1335
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        144,
+        312
+      ],
+      "at": [
+        294,
+        39
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        97,
+        204
+      ],
+      "at": [
+        606,
+        567
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

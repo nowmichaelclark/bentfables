@@ -1,0 +1,25 @@
+{
+  "figure": "fence-poles",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fence-poles-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f0e27b656f28ed27484723a2658cc03b4b46add0f4a84cf6f995d30378cb08ce"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "ecb125e84a8d20f7661768a5c14d3c5ecb44db2666a448eb232d813b54118c16"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

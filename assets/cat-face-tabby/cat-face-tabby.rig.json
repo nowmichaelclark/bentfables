@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-face-tabby",
+  "parts": [
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "parent": "body",
+      "pin": [
+        92,
+        133
+      ],
+      "at": [
+        198,
+        76
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "parent": "body",
+      "pin": [
+        95,
+        144
+      ],
+      "at": [
+        515,
+        93
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        319,
+        245
+      ],
+      "at": [
+        322,
+        333
+      ],
+      "z": 4
+    }
+  ]
+}
