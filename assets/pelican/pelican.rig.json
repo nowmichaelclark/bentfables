@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pelican",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        68,
+        67
+      ],
+      "at": [
+        502,
+        507
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        589,
+        269
+      ],
+      "at": [
+        807,
+        760
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        213,
+        69
+      ],
+      "at": [
+        3,
+        234
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        254,
+        552
+      ],
+      "at": [
+        1035,
+        75
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

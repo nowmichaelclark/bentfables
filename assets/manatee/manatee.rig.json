@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "manatee",
+  "parts": [
+    {
+      "name": "flipper_far",
+      "file": "parts/flipper_far.png",
+      "parent": "body",
+      "pin": [
+        185,
+        80
+      ],
+      "at": [
+        911,
+        432
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        523,
+        634
+      ],
+      "at": [
+        999,
+        648
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        236,
+        147
+      ],
+      "at": [
+        204,
+        1234
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "flipper",
+      "file": "parts/flipper.png",
+      "parent": "body",
+      "pin": [
+        186,
+        109
+      ],
+      "at": [
+        378,
+        380
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        15
+      ]
+    }
+  ]
+}

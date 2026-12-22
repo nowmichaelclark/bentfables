@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "osprey",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        128,
+        128
+      ],
+      "at": [
+        1128,
+        865
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        840,
+        601
+      ],
+      "at": [
+        1075,
+        696
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        404,
+        212
+      ],
+      "at": [
+        202,
+        131
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}
