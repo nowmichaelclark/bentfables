@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pecan",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        261,
+        373
+      ],
+      "at": [
+        261,
+        401
+      ],
+      "z": 4
+    },
+    {
+      "name": "leafr",
+      "file": "parts/leafr.png",
+      "parent": "body",
+      "pin": [
+        26,
+        221
+      ],
+      "at": [
+        458,
+        390
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "catkins",
+      "file": "parts/catkins.png",
+      "parent": "body",
+      "pin": [
+        94,
+        33
+      ],
+      "at": [
+        346,
+        634
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "varied-thrush",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        315,
+        401
+      ],
+      "at": [
+        575,
+        616
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        277,
+        71
+      ],
+      "at": [
+        33,
+        438
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        146,
+        229
+      ],
+      "at": [
+        482,
+        30
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

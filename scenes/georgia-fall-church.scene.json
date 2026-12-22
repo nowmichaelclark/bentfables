@@ -1,0 +1,5326 @@
+{
+ "format": "bentfables-scene 1",
+ "length": 16,
+ "drawn_fps": 30,
+ "seed": 1,
+ "paper": {
+  "grey": 0.92,
+  "grain": 0.05
+ },
+ "cast": [
+  {
+   "name": "background",
+   "rig": "../assets/bg-ga-church/bg-quiet.rig.json",
+   "at": [
+    0,
+    0
+   ],
+   "z": -10
+  },
+  {
+   "name": "old-man",
+   "rig": "../assets/old-man/old-man.rig.json",
+   "at": [
+    -1.33,
+    972.54
+   ],
+   "scale": [
+    1.105,
+    1.105
+   ],
+   "z": 3
+  },
+  {
+   "name": "umbrella-lady",
+   "rig": "../assets/umbrella-lady/umbrella-lady.rig.json",
+   "at": [
+    1825.52,
+    978.86
+   ],
+   "scale": [
+    1.1123,
+    1.1123
+   ],
+   "z": 4
+  },
+  {
+   "name": "newfoundland",
+   "rig": "../assets/newfoundland/newfoundland.rig.json",
+   "at": [
+    1142.41,
+    1570.0
+   ],
+   "scale": [
+    0.6265,
+    0.6265
+   ],
+   "z": 5
+  },
+  {
+   "name": "basket",
+   "rig": "../assets/basket/basket.rig.json",
+   "at": [
+    842.32,
+    1769.39
+   ],
+   "scale": [
+    0.3492,
+    0.3492
+   ],
+   "z": 4
+  },
+  {
+   "name": "pumpkin",
+   "rig": "../assets/pumpkin/pumpkin.rig.json",
+   "at": [
+    1592.06,
+    1803.67
+   ],
+   "scale": [
+    0.3517,
+    0.3517
+   ],
+   "z": 5
+  },
+  {
+   "name": "pumpkin2",
+   "rig": "../assets/pumpkin/pumpkin.rig.json",
+   "at": [
+    1872.44,
+    1910.57
+   ],
+   "scale": [
+    0.2462,
+    0.2462
+   ],
+   "z": 6
+  },
+  {
+   "name": "crow",
+   "rig": "../assets/crow/crow.rig.json",
+   "at": [
+    1268.3,
+    542.88
+   ],
+   "scale": [
+    0.1747,
+    0.1747
+   ],
+   "z": -1
+  },
+  {
+   "name": "lying0",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    1368.38,
+    1937.13
+   ],
+   "turn": 7,
+   "scale": 0.2733,
+   "z": 4
+  },
+  {
+   "name": "lying1",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    2377.82,
+    1772.74
+   ],
+   "turn": 334,
+   "scale": 0.1975,
+   "z": 2
+  },
+  {
+   "name": "lying2",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    1481.18,
+    2044.78
+   ],
+   "turn": 167,
+   "scale": 0.2498,
+   "z": 5
+  },
+  {
+   "name": "lying3",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
+   "at": [
+    2889.81,
+    1714.24
+   ],
+   "turn": 22,
+   "scale": 0.1187,
+   "z": 1
+  },
+  {
+   "name": "lying4",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    1725.44,
+    1869.18
+   ],
+   "turn": 195,
+   "scale": 0.3061,
+   "z": 3
+  },
+  {
+   "name": "lying5",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
+   "at": [
+    716.47,
+    1869.57
+   ],
+   "turn": 89,
+   "scale": 0.1686,
+   "z": 3
+  },
+  {
+   "name": "lying6",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
+   "at": [
+    1013.26,
+    1988.64
+   ],
+   "turn": 233,
+   "scale": 0.2068,
+   "z": 4
+  },
+  {
+   "name": "lying7",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    2809.39,
+    2025.53
+   ],
+   "turn": 314,
+   "scale": 0.3973,
+   "z": 5
+  },
+  {
+   "name": "lying8",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    -48.0,
+    1848.86
+   ],
+   "turn": 68,
+   "scale": 0.2026,
+   "z": 3
+  },
+  {
+   "name": "lying9",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    1527.58,
+    1767.73
+   ],
+   "turn": 122,
+   "scale": 0.1794,
+   "z": 2
+  },
+  {
+   "name": "lying10",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    1273.84,
+    1821.46
+   ],
+   "turn": 240,
+   "scale": 0.1916,
+   "z": 2
+  },
+  {
+   "name": "lying11",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    901.08,
+    1709.25
+   ],
+   "turn": 256,
+   "scale": 0.1466,
+   "z": 1
+  },
+  {
+   "name": "lying12",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    2810.56,
+    1750.39
+   ],
+   "turn": 122,
+   "scale": 0.2369,
+   "z": 1
+  },
+  {
+   "name": "lying13",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    831.45,
+    1696.62
+   ],
+   "turn": 310,
+   "scale": 0.1625,
+   "z": 1
+  },
+  {
+   "name": "lying14",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    2675.83,
+    1976.05
+   ],
+   "turn": 41,
+   "scale": 0.2536,
+   "z": 4
+  },
+  {
+   "name": "lying15",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    2738.87,
+    1747.36
+   ],
+   "turn": 307,
+   "scale": 0.1619,
+   "z": 1
+  },
+  {
+   "name": "lying16",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    1246.99,
+    1747.35
+   ],
+   "turn": 97,
+   "scale": 0.1438,
+   "z": 1
+  },
+  {
+   "name": "lying17",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    2812.64,
+    2106.46
+   ],
+   "turn": 228,
+   "scale": 0.3513,
+   "z": 6
+  },
+  {
+   "name": "lying18",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    364.8,
+    1790.47
+   ],
+   "turn": 267,
+   "scale": 0.189,
+   "z": 2
+  },
+  {
+   "name": "lying19",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    730.4,
+    1760.31
+   ],
+   "turn": 154,
+   "scale": 0.1484,
+   "z": 2
+  },
+  {
+   "name": "lying20",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
+   "at": [
+    2731.36,
+    1754.22
+   ],
+   "turn": 89,
+   "scale": 0.1316,
+   "z": 1
+  },
+  {
+   "name": "lying21",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    2227.63,
+    2029.88
+   ],
+   "turn": 167,
+   "scale": 0.316,
+   "z": 5
+  },
+  {
+   "name": "lying22",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    1552.76,
+    1875.62
+   ],
+   "turn": 22,
+   "scale": 0.1895,
+   "z": 3
+  },
+  {
+   "name": "lying23",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    658.16,
+    1829.25
+   ],
+   "turn": 134,
+   "scale": 0.2054,
+   "z": 2
+  },
+  {
+   "name": "lying24",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    408.37,
+    1881.63
+   ],
+   "turn": 253,
+   "scale": 0.2158,
+   "z": 3
+  },
+  {
+   "name": "lying25",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    2119.51,
+    1983.01
+   ],
+   "turn": 139,
+   "scale": 0.3725,
+   "z": 4
+  },
+  {
+   "name": "lying26",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    1419.64,
+    1914.05
+   ],
+   "turn": 85,
+   "scale": 0.2288,
+   "z": 3
+  },
+  {
+   "name": "lying27",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    2598.05,
+    1900.22
+   ],
+   "turn": 69,
+   "scale": 0.2563,
+   "z": 3
+  },
+  {
+   "name": "lying28",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    973.72,
+    1869.2
+   ],
+   "turn": 198,
+   "scale": 0.2108,
+   "z": 3
+  },
+  {
+   "name": "lying29",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    1593.81,
+    1900.45
+   ],
+   "turn": 50,
+   "scale": 0.3244,
+   "z": 3
+  },
+  {
+   "name": "lying30",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    2394.04,
+    2115.91
+   ],
+   "turn": 1,
+   "scale": 0.3556,
+   "z": 6
+  },
+  {
+   "name": "lying31",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    89.7,
+    1877.36
+   ],
+   "turn": 47,
+   "scale": 0.1902,
+   "z": 3
+  },
+  {
+   "name": "lying32",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    1284.07,
+    1748.41
+   ],
+   "turn": 248,
+   "scale": 0.1623,
+   "z": 1
+  },
+  {
+   "name": "lying33",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    2232.82,
+    1742.68
+   ],
+   "turn": 228,
+   "scale": 0.1837,
+   "z": 1
+  },
+  {
+   "name": "lying34",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    2597.91,
+    1834.45
+   ],
+   "turn": 357,
+   "scale": 0.2076,
+   "z": 2
+  },
+  {
+   "name": "lying35",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    1862.61,
+    1886.21
+   ],
+   "turn": 267,
+   "scale": 0.2295,
+   "z": 3
+  },
+  {
+   "name": "lying36",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    896.26,
+    1749.13
+   ],
+   "turn": 16,
+   "scale": 0.2362,
+   "z": 1
+  },
+  {
+   "name": "lying37",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
+   "at": [
+    2617.82,
+    1989.16
+   ],
+   "turn": 294,
+   "scale": 0.2069,
+   "z": 4
+  },
+  {
+   "name": "lying38",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    13.71,
+    2053.24
+   ],
+   "turn": 59,
+   "scale": 0.3268,
+   "z": 5
+  },
+  {
+   "name": "lying39",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    2459.6,
+    2113.06
+   ],
+   "turn": 126,
+   "scale": 0.3543,
+   "z": 6
+  },
+  {
+   "name": "lying40",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    76.86,
+    2003.21
+   ],
+   "turn": 281,
+   "scale": 0.235,
+   "z": 5
+  },
+  {
+   "name": "lying41",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    2844.71,
+    2025.08
+   ],
+   "turn": 146,
+   "scale": 0.2428,
+   "z": 5
+  },
+  {
+   "name": "lying42",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    358.17,
+    1753.19
+   ],
+   "turn": 304,
+   "scale": 0.1885,
+   "z": 1
+  },
+  {
+   "name": "lying43",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    2858.13,
+    1860.3
+   ],
+   "turn": 93,
+   "scale": 0.301,
+   "z": 3
+  },
+  {
+   "name": "lying44",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    1203.17,
+    1715.89
+   ],
+   "turn": 49,
+   "scale": 0.2168,
+   "z": 1
+  },
+  {
+   "name": "lying45",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    2567.1,
+    1987.97
+   ],
+   "turn": 237,
+   "scale": 0.2726,
+   "z": 4
+  },
+  {
+   "name": "lying46",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
+   "at": [
+    2388.92,
+    2068.43
+   ],
+   "turn": 216,
+   "scale": 0.2323,
+   "z": 5
+  },
+  {
+   "name": "lying47",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
+   "at": [
+    1584.34,
+    1881.43
+   ],
+   "turn": 136,
+   "scale": 0.1724,
+   "z": 3
+  },
+  {
+   "name": "lying48",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    1796.71,
+    1948.89
+   ],
+   "turn": 321,
+   "scale": 0.2157,
+   "z": 4
+  },
+  {
+   "name": "lying49",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    1744.93,
+    1683.49
+   ],
+   "turn": 195,
+   "scale": 0.1564,
+   "z": 1
+  },
+  {
+   "name": "lying50",
+   "rig": "../assets/leaves-tulip-poplar/pile/t1.rig.json",
+   "at": [
+    531.23,
+    2072.1
+   ],
+   "turn": 216,
+   "scale": 0.2335,
+   "z": 5
+  },
+  {
+   "name": "lying51",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    970.09,
+    2038.7
+   ],
+   "turn": 184,
+   "scale": 0.2477,
+   "z": 5
+  },
+  {
+   "name": "lying52",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    1801.37,
+    1885.59
+   ],
+   "turn": 144,
+   "scale": 0.3157,
+   "z": 3
+  },
+  {
+   "name": "lying53",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    1439.26,
+    1890.01
+   ],
+   "turn": 259,
+   "scale": 0.2311,
+   "z": 3
+  },
+  {
+   "name": "lying54",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    1247.27,
+    2088.62
+   ],
+   "turn": 174,
+   "scale": 0.3431,
+   "z": 6
+  },
+  {
+   "name": "lying55",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    1368.49,
+    1837.04
+   ],
+   "turn": 228,
+   "scale": 0.2087,
+   "z": 2
+  },
+  {
+   "name": "lying56",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    1360.54,
+    2063.97
+   ],
+   "turn": 353,
+   "scale": 0.2889,
+   "z": 5
+  },
+  {
+   "name": "lying57",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    2311.25,
+    1922.91
+   ],
+   "turn": 207,
+   "scale": 0.245,
+   "z": 4
+  },
+  {
+   "name": "lying58",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    2795.59,
+    2089.89
+   ],
+   "turn": 212,
+   "scale": 0.4348,
+   "z": 6
+  },
+  {
+   "name": "lying59",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    1702.78,
+    2004.3
+   ],
+   "turn": 156,
+   "scale": 0.2354,
+   "z": 5
+  },
+  {
+   "name": "lying60",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    1868.31,
+    1687.34
+   ],
+   "turn": 37,
+   "scale": 0.1453,
+   "z": 1
+  },
+  {
+   "name": "lying61",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    1046.99,
+    2013.2
+   ],
+   "turn": 310,
+   "scale": 0.2686,
+   "z": 5
+  },
+  {
+   "name": "lying62",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    850.86,
+    1763.86
+   ],
+   "turn": 284,
+   "scale": 0.2448,
+   "z": 2
+  },
+  {
+   "name": "lying63",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    590.83,
+    2035.76
+   ],
+   "turn": 37,
+   "scale": 0.2466,
+   "z": 5
+  },
+  {
+   "name": "lying64",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    1625.81,
+    2108.01
+   ],
+   "turn": 224,
+   "scale": 0.4454,
+   "z": 6
+  },
+  {
+   "name": "lying65",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    -12.5,
+    2091.71
+   ],
+   "turn": 103,
+   "scale": 0.3001,
+   "z": 6
+  },
+  {
+   "name": "lying66",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    504.73,
+    1832.7
+   ],
+   "turn": 288,
+   "scale": 0.1961,
+   "z": 2
+  },
+  {
+   "name": "lying67",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    2515.92,
+    2023.82
+   ],
+   "turn": 336,
+   "scale": 0.2878,
+   "z": 5
+  },
+  {
+   "name": "lying68",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    48.19,
+    1991.53
+   ],
+   "turn": 187,
+   "scale": 0.2309,
+   "z": 4
+  },
+  {
+   "name": "lying69",
+   "rig": "../assets/leaves-scarlet-oak/pile/o3.rig.json",
+   "at": [
+    900.7,
+    2066.88
+   ],
+   "turn": 326,
+   "scale": 0.3331,
+   "z": 5
+  },
+  {
+   "name": "lying70",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    287.55,
+    1757.14
+   ],
+   "turn": 176,
+   "scale": 0.2408,
+   "z": 1
+  },
+  {
+   "name": "lying71",
+   "rig": "../assets/leaves-maple/pile/m2.rig.json",
+   "at": [
+    2079.82,
+    2129.93
+   ],
+   "turn": 274,
+   "scale": 0.2802,
+   "z": 6
+  },
+  {
+   "name": "lying72",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    201.09,
+    1910.0
+   ],
+   "turn": 224,
+   "scale": 0.2396,
+   "z": 3
+  },
+  {
+   "name": "lying73",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    116.58,
+    1940.05
+   ],
+   "turn": 227,
+   "scale": 0.2523,
+   "z": 4
+  },
+  {
+   "name": "lying74",
+   "rig": "../assets/leaves-sweetgum/pile/g1.rig.json",
+   "at": [
+    1276.78,
+    1997.92
+   ],
+   "turn": 226,
+   "scale": 0.2624,
+   "z": 4
+  },
+  {
+   "name": "lying75",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    987.21,
+    2123.71
+   ],
+   "turn": 216,
+   "scale": 0.4545,
+   "z": 6
+  },
+  {
+   "name": "lying76",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    2768.72,
+    2050.04
+   ],
+   "turn": 262,
+   "scale": 0.2989,
+   "z": 5
+  },
+  {
+   "name": "lying77",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    227.22,
+    1886.28
+   ],
+   "turn": 328,
+   "scale": 0.3161,
+   "z": 3
+  },
+  {
+   "name": "lying78",
+   "rig": "../assets/leaves-scarlet-oak/pile/o1.rig.json",
+   "at": [
+    1834.56,
+    1748.65
+   ],
+   "turn": 97,
+   "scale": 0.2359,
+   "z": 1
+  },
+  {
+   "name": "lying79",
+   "rig": "../assets/leaves-scarlet-oak/pile/o2.rig.json",
+   "at": [
+    1594.99,
+    1936.51
+   ],
+   "turn": 25,
+   "scale": 0.2508,
+   "z": 4
+  },
+  {
+   "name": "leaf0",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    2682.14,
+    -160
+   ],
+   "scale": 0.3787,
+   "z": 8
+  },
+  {
+   "name": "leaf1",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    986.28,
+    -160
+   ],
+   "scale": 0.4716,
+   "z": 8
+  },
+  {
+   "name": "leaf2",
+   "rig": "../assets/leaves-scarlet-oak/props/o2.rig.json",
+   "at": [
+    1383.02,
+    -160
+   ],
+   "scale": 0.1072,
+   "z": 8
+  },
+  {
+   "name": "leaf3",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1534.36,
+    -160
+   ],
+   "scale": 0.2693,
+   "z": 8
+  },
+  {
+   "name": "leaf4",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1230.6,
+    -160
+   ],
+   "scale": 0.3659,
+   "z": 8
+  },
+  {
+   "name": "leaf5",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1116.08,
+    -160
+   ],
+   "scale": 0.3516,
+   "z": 8
+  },
+  {
+   "name": "leaf6",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    876.96,
+    -160
+   ],
+   "scale": 0.4004,
+   "z": 8
+  },
+  {
+   "name": "leaf7",
+   "rig": "../assets/leaves-scarlet-oak/props/o3.rig.json",
+   "at": [
+    507.46,
+    -160
+   ],
+   "scale": 0.1184,
+   "z": 8
+  },
+  {
+   "name": "leaf8",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    1422.39,
+    -160
+   ],
+   "scale": 0.4611,
+   "z": 8
+  },
+  {
+   "name": "leaf9",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    1919.09,
+    -160
+   ],
+   "scale": 0.244,
+   "z": 8
+  },
+  {
+   "name": "leaf10",
+   "rig": "../assets/leaves-birch/props/b5.rig.json",
+   "at": [
+    283.14,
+    -160
+   ],
+   "scale": 0.476,
+   "z": 8
+  },
+  {
+   "name": "leaf11",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    1891.28,
+    -160
+   ],
+   "scale": 0.3514,
+   "z": 8
+  },
+  {
+   "name": "leaf12",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    769.31,
+    -160
+   ],
+   "scale": 0.3098,
+   "z": 8
+  },
+  {
+   "name": "leaf13",
+   "rig": "../assets/leaves-birch/props/b3.rig.json",
+   "at": [
+    1228.7,
+    -160
+   ],
+   "scale": 0.4383,
+   "z": 8
+  },
+  {
+   "name": "leaf14",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1198.82,
+    -160
+   ],
+   "scale": 0.3221,
+   "z": 8
+  },
+  {
+   "name": "leaf15",
+   "rig": "../assets/leaves-scarlet-oak/props/o2.rig.json",
+   "at": [
+    1714.74,
+    -160
+   ],
+   "scale": 0.1023,
+   "z": 8
+  },
+  {
+   "name": "leaf16",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    2173.28,
+    -160
+   ],
+   "scale": 0.4514,
+   "z": 8
+  },
+  {
+   "name": "leaf17",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    745.95,
+    -160
+   ],
+   "scale": 0.1221,
+   "z": 8
+  },
+  {
+   "name": "leaf18",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    1668.51,
+    -160
+   ],
+   "scale": 0.4408,
+   "z": 8
+  },
+  {
+   "name": "leaf19",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    2394.87,
+    -160
+   ],
+   "scale": 0.0823,
+   "z": 8
+  },
+  {
+   "name": "leaf20",
+   "rig": "../assets/leaves-scarlet-oak/props/o3.rig.json",
+   "at": [
+    719.3,
+    -160
+   ],
+   "scale": 0.0758,
+   "z": 8
+  },
+  {
+   "name": "leaf21",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    1823.55,
+    -160
+   ],
+   "scale": 0.3564,
+   "z": 8
+  },
+  {
+   "name": "leaf22",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    2063.62,
+    -160
+   ],
+   "scale": 0.2611,
+   "z": 8
+  },
+  {
+   "name": "leaf23",
+   "rig": "../assets/leaves-birch/props/b2.rig.json",
+   "at": [
+    2595.22,
+    -160
+   ],
+   "scale": 0.4279,
+   "z": 8
+  },
+  {
+   "name": "leaf24",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1292.72,
+    -160
+   ],
+   "scale": 0.3713,
+   "z": 8
+  },
+  {
+   "name": "leaf25",
+   "rig": "../assets/leaves-scarlet-oak/props/o3.rig.json",
+   "at": [
+    2004.2,
+    -160
+   ],
+   "scale": 0.0864,
+   "z": 8
+  },
+  {
+   "name": "leaf26",
+   "rig": "../assets/leaves-birch/props/b4.rig.json",
+   "at": [
+    1261.35,
+    -160
+   ],
+   "scale": 0.5403,
+   "z": 8
+  },
+  {
+   "name": "leaf27",
+   "rig": "../assets/leaves-birch/props/b6.rig.json",
+   "at": [
+    790.86,
+    -160
+   ],
+   "scale": 0.2791,
+   "z": 8
+  },
+  {
+   "name": "leaf28",
+   "rig": "../assets/leaves-maple/props/m1.rig.json",
+   "at": [
+    1391.42,
+    -160
+   ],
+   "scale": 0.1253,
+   "z": 8
+  },
+  {
+   "name": "leaf29",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    2163.4,
+    -160
+   ],
+   "scale": 0.0845,
+   "z": 8
+  },
+  {
+   "name": "leaf30",
+   "rig": "../assets/leaves-maple/props/m2.rig.json",
+   "at": [
+    2421.32,
+    -160
+   ],
+   "scale": 0.1012,
+   "z": 8
+  },
+  {
+   "name": "leaf31",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1741.17,
+    -160
+   ],
+   "scale": 0.3247,
+   "z": 8
+  },
+  {
+   "name": "leaf32",
+   "rig": "../assets/leaves-birch/props/b1.rig.json",
+   "at": [
+    1640.85,
+    -160
+   ],
+   "scale": 0.4191,
+   "z": 8
+  },
+  {
+   "name": "leaf33",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    1499.7,
+    -160
+   ],
+   "scale": 0.2222,
+   "z": 8
+  },
+  {
+   "name": "leaf34",
+   "rig": "../assets/leaves-scarlet-oak/props/o2.rig.json",
+   "at": [
+    2392.08,
+    -160
+   ],
+   "scale": 0.0835,
+   "z": 8
+  },
+  {
+   "name": "leaf35",
+   "rig": "../assets/leaves-birch/props/b7.rig.json",
+   "at": [
+    1749.13,
+    -160
+   ],
+   "scale": 0.3271,
+   "z": 8
+  }
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "who": "old-man",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "newfoundland",
+   "move": [
+    2100,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "crow",
+   "move": [
+    1900,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf0",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 129.77,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf1",
+   "move": [
+    90.36,
+    502.22
+   ],
+   "turn": 212.09,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf2",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 243.74,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf3",
+   "move": [
+    126.43,
+    248.13
+   ],
+   "turn": 192.92,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf4",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 301.89,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf5",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 165.54,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf6",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 228.67,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf7",
+   "move": [
+    36.56,
+    556.56
+   ],
+   "turn": 129.22,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf8",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 178.07,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf9",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 331.11,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf10",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 45.59,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf11",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 269.77,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf12",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 128.0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf13",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 26.44,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf14",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 165.16,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf15",
+   "move": [
+    -225.49,
+    562.26
+   ],
+   "turn": 139.0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf16",
+   "move": [
+    -214.7,
+    584.16
+   ],
+   "turn": -24.78,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf17",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 106.72,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf18",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 262.67,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf19",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 92.4,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf20",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 129.78,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf21",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 248.63,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf22",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 99.92,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf23",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 344.77,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf24",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 19.31,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf25",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 37.0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf26",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 241.29,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf27",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 232.86,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf28",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 134.37,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf29",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 230.59,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf30",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 54.22,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf31",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 304.51,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf32",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 97.91,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf33",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 45.21,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf34",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 317.16,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "leaf35",
+   "move": [
+    0,
+    0
+   ],
+   "turn": 195.04,
+   "ease": "inout"
+  },
+  {
+   "t": 0.358,
+   "who": "leaf15",
+   "move": [
+    62.99,
+    843.38
+   ],
+   "turn": 226.0,
+   "ease": "inout"
+  },
+  {
+   "t": 0.388,
+   "who": "leaf7",
+   "move": [
+    -199.06,
+    834.85
+   ],
+   "turn": 57.37,
+   "ease": "inout"
+  },
+  {
+   "t": 0.463,
+   "who": "leaf3",
+   "move": [
+    -213.09,
+    496.26
+   ],
+   "turn": 103.73,
+   "ease": "inout"
+  },
+  {
+   "t": 0.588,
+   "who": "leaf1",
+   "move": [
+    -234.81,
+    753.32
+   ],
+   "turn": 119.68,
+   "ease": "inout"
+  },
+  {
+   "t": 0.641,
+   "who": "leaf16",
+   "move": [
+    28.98,
+    876.24
+   ],
+   "turn": 53.84,
+   "ease": "inout"
+  },
+  {
+   "t": 0.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 0.8,
+   "who": "old-man",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 0.988,
+   "who": "leaf27",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 190.73,
+   "ease": "step"
+  },
+  {
+   "t": 1.028,
+   "who": "leaf15",
+   "move": [
+    -290.49,
+    1124.51
+   ],
+   "turn": 145.68,
+   "ease": "inout"
+  },
+  {
+   "t": 1.049,
+   "who": "leaf7",
+   "move": [
+    -28.44,
+    1113.13
+   ],
+   "turn": 150.4,
+   "ease": "inout"
+  },
+  {
+   "t": 1.132,
+   "who": "leaf3",
+   "move": [
+    68.65,
+    744.39
+   ],
+   "turn": 224.33,
+   "ease": "inout"
+  },
+  {
+   "t": 1.264,
+   "who": "leaf1",
+   "move": [
+    32.58,
+    1004.43
+   ],
+   "turn": 192.56,
+   "ease": "inout"
+  },
+  {
+   "t": 1.35,
+   "who": "leaf0",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 94.63,
+   "ease": "step"
+  },
+  {
+   "t": 1.379,
+   "who": "leaf16",
+   "move": [
+    -288.98,
+    1168.32
+   ],
+   "turn": -41.19,
+   "ease": "inout"
+  },
+  {
+   "t": 1.668,
+   "who": "leaf2",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 218.9,
+   "ease": "step"
+  },
+  {
+   "t": 1.699,
+   "who": "leaf15",
+   "move": [
+    -2.01,
+    1405.64
+   ],
+   "turn": 215.27,
+   "ease": "inout"
+  },
+  {
+   "t": 1.699,
+   "who": "leaf22",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 157.75,
+   "ease": "step"
+  },
+  {
+   "t": 1.702,
+   "who": "leaf27",
+   "move": [
+    145.87,
+    248.03
+   ],
+   "turn": 279.93,
+   "ease": "inout"
+  },
+  {
+   "t": 1.71,
+   "who": "leaf7",
+   "move": [
+    -264.06,
+    1391.41
+   ],
+   "turn": 42.86,
+   "ease": "inout"
+  },
+  {
+   "t": 1.802,
+   "who": "leaf3",
+   "move": [
+    -270.87,
+    992.52
+   ],
+   "turn": 126.44,
+   "ease": "inout"
+  },
+  {
+   "t": 1.94,
+   "who": "leaf1",
+   "move": [
+    -292.58,
+    1255.54
+   ],
+   "turn": 99.49,
+   "ease": "inout"
+  },
+  {
+   "t": 2,
+   "who": "newfoundland",
+   "move": [
+    2100,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 2,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 2.008,
+   "who": "leaf26",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 218.61,
+   "ease": "step"
+  },
+  {
+   "t": 2.031,
+   "who": "leaf0",
+   "move": [
+    121.12,
+    249.53
+   ],
+   "turn": 192.28,
+   "ease": "inout"
+  },
+  {
+   "t": 2.117,
+   "who": "leaf16",
+   "move": [
+    -45.3,
+    1460.41
+   ],
+   "turn": 45.76,
+   "ease": "inout"
+  },
+  {
+   "t": 2.175,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.232,
+   "who": "leaf28",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 201.07,
+   "ease": "step"
+  },
+  {
+   "t": 2.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 2.343,
+   "who": "leaf2",
+   "move": [
+    68.66,
+    302.49
+   ],
+   "turn": 295.59,
+   "ease": "inout"
+  },
+  {
+   "t": 2.35,
+   "who": "newfoundland",
+   "move": [
+    1980.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.35,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 2.369,
+   "who": "leaf15",
+   "move": [
+    -355.49,
+    1686.77
+   ],
+   "turn": 105.37,
+   "ease": "inout"
+  },
+  {
+   "t": 2.372,
+   "who": "leaf7",
+   "move": [
+    -93.44,
+    1669.69
+   ],
+   "turn": 169.11,
+   "ease": "inout"
+  },
+  {
+   "t": 2.4,
+   "who": "old-man",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 2.412,
+   "who": "leaf22",
+   "move": [
+    -160.37,
+    357.52
+   ],
+   "turn": 53.17,
+   "ease": "inout"
+  },
+  {
+   "t": 2.416,
+   "who": "leaf27",
+   "move": [
+    -232.54,
+    496.06
+   ],
+   "turn": 200.98,
+   "ease": "inout"
+  },
+  {
+   "t": 2.421,
+   "who": "leaf30",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 121.65,
+   "ease": "step"
+  },
+  {
+   "t": 2.442,
+   "who": "leaf35",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 226.4,
+   "ease": "step"
+  },
+  {
+   "t": 2.472,
+   "who": "leaf3",
+   "move": [
+    10.87,
+    1240.66
+   ],
+   "turn": 185.28,
+   "ease": "inout"
+  },
+  {
+   "t": 2.486,
+   "who": "leaf12",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 91.73,
+   "ease": "step"
+  },
+  {
+   "t": 2.525,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.615,
+   "who": "leaf1",
+   "move": [
+    -25.19,
+    1506.65
+   ],
+   "turn": 207.59,
+   "ease": "inout"
+  },
+  {
+   "t": 2.692,
+   "who": "leaf26",
+   "move": [
+    121.0,
+    322.19
+   ],
+   "turn": 290.52,
+   "ease": "inout"
+  },
+  {
+   "t": 2.7,
+   "who": "newfoundland",
+   "move": [
+    1860.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 2.712,
+   "who": "leaf0",
+   "move": [
+    -218.62,
+    499.07
+   ],
+   "turn": 89.98,
+   "ease": "inout"
+  },
+  {
+   "t": 2.855,
+   "who": "leaf16",
+   "move": [
+    -363.27,
+    1752.49
+   ],
+   "turn": -14.91,
+   "ease": "inout"
+  },
+  {
+   "t": 2.875,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.947,
+   "who": "leaf28",
+   "move": [
+    -211.87,
+    229.68
+   ],
+   "turn": 73.48,
+   "ease": "inout"
+  },
+  {
+   "t": 3.018,
+   "who": "leaf2",
+   "move": [
+    -180.09,
+    604.98
+   ],
+   "turn": 200.03,
+   "ease": "inout"
+  },
+  {
+   "t": 3.033,
+   "who": "leaf7",
+   "move": [
+    -329.06,
+    1947.97
+   ],
+   "turn": 49.17,
+   "ease": "inout"
+  },
+  {
+   "t": 3.039,
+   "who": "leaf15",
+   "move": [
+    -67.01,
+    1967.9
+   ],
+   "turn": 188.65,
+   "ease": "inout"
+  },
+  {
+   "t": 3.05,
+   "who": "newfoundland",
+   "move": [
+    1740.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.05,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.104,
+   "who": "leaf35",
+   "move": [
+    -128.7,
+    306.75
+   ],
+   "turn": 171.54,
+   "ease": "inout"
+  },
+  {
+   "t": 3.124,
+   "who": "leaf22",
+   "move": [
+    30.37,
+    715.04
+   ],
+   "turn": 160.8,
+   "ease": "inout"
+  },
+  {
+   "t": 3.13,
+   "who": "leaf27",
+   "move": [
+    88.1,
+    744.09
+   ],
+   "turn": 283.98,
+   "ease": "inout"
+  },
+  {
+   "t": 3.142,
+   "who": "leaf3",
+   "move": [
+    -328.65,
+    1488.79
+   ],
+   "turn": 120.54,
+   "ease": "inout"
+  },
+  {
+   "t": 3.15,
+   "who": "leaf12",
+   "move": [
+    101.32,
+    307.83
+   ],
+   "turn": 162.68,
+   "ease": "inout"
+  },
+  {
+   "t": 3.162,
+   "who": "leaf30",
+   "move": [
+    -192.35,
+    330.94
+   ],
+   "turn": 19.19,
+   "ease": "inout"
+  },
+  {
+   "t": 3.225,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.291,
+   "who": "leaf1",
+   "move": [
+    -350.36,
+    1757.76
+   ],
+   "turn": 104.75,
+   "ease": "inout"
+  },
+  {
+   "t": 3.375,
+   "who": "leaf26",
+   "move": [
+    -232.43,
+    644.37
+   ],
+   "turn": 192.99,
+   "ease": "inout"
+  },
+  {
+   "t": 3.394,
+   "who": "leaf0",
+   "move": [
+    56.12,
+    748.6
+   ],
+   "turn": 187.94,
+   "ease": "inout"
+  },
+  {
+   "t": 3.4,
+   "who": "newfoundland",
+   "move": [
+    1620.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.494,
+   "who": "leaf10",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 92.76,
+   "ease": "step"
+  },
+  {
+   "t": 3.575,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.594,
+   "who": "leaf16",
+   "move": [
+    -119.59,
+    2044.57
+   ],
+   "turn": 34.91,
+   "ease": "inout"
+  },
+  {
+   "t": 3.663,
+   "who": "leaf28",
+   "move": [
+    125.21,
+    459.36
+   ],
+   "turn": 195.39,
+   "ease": "inout"
+  },
+  {
+   "t": 3.694,
+   "who": "leaf2",
+   "move": [
+    -5.62,
+    907.46
+   ],
+   "turn": 292.59,
+   "ease": "inout"
+  },
+  {
+   "t": 3.694,
+   "who": "leaf7",
+   "move": [
+    -158.44,
+    2226.26
+   ],
+   "turn": 144.77,
+   "ease": "inout"
+  },
+  {
+   "t": 3.709,
+   "who": "leaf15",
+   "move": [
+    -420.49,
+    2249.02
+   ],
+   "turn": 138.81,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 3.75,
+   "who": "newfoundland",
+   "move": [
+    1500.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 3.75,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 3.766,
+   "who": "leaf35",
+   "move": [
+    17.27,
+    613.49
+   ],
+   "turn": 256.69,
+   "ease": "inout"
+  },
+  {
+   "t": 3.811,
+   "who": "leaf3",
+   "move": [
+    -46.91,
+    1736.92
+   ],
+   "turn": 216.03,
+   "ease": "inout"
+  },
+  {
+   "t": 3.814,
+   "who": "leaf12",
+   "move": [
+    -212.74,
+    615.67
+   ],
+   "turn": 63.13,
+   "ease": "inout"
+  },
+  {
+   "t": 3.836,
+   "who": "leaf22",
+   "move": [
+    -247.04,
+    1072.56
+   ],
+   "turn": 62.38,
+   "ease": "inout"
+  },
+  {
+   "t": 3.841,
+   "who": "leaf8",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 230.75,
+   "ease": "step"
+  },
+  {
+   "t": 3.843,
+   "who": "leaf27",
+   "move": [
+    -290.32,
+    992.12
+   ],
+   "turn": 185.13,
+   "ease": "inout"
+  },
+  {
+   "t": 3.903,
+   "who": "leaf30",
+   "move": [
+    62.35,
+    661.89
+   ],
+   "turn": 93.75,
+   "ease": "inout"
+  },
+  {
+   "t": 3.925,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.967,
+   "who": "leaf1",
+   "move": [
+    -82.97,
+    2008.86
+   ],
+   "turn": 213.9,
+   "ease": "inout"
+  },
+  {
+   "t": 4.0,
+   "who": "old-man",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.059,
+   "who": "leaf26",
+   "move": [
+    46.71,
+    966.56
+   ],
+   "turn": 308.03,
+   "ease": "inout"
+  },
+  {
+   "t": 4.075,
+   "who": "leaf0",
+   "move": [
+    -283.62,
+    998.13
+   ],
+   "turn": 105.88,
+   "ease": "inout"
+  },
+  {
+   "t": 4.1,
+   "who": "newfoundland",
+   "move": [
+    1380.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.207,
+   "who": "leaf20",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 72.04,
+   "ease": "step"
+  },
+  {
+   "t": 4.228,
+   "who": "leaf10",
+   "move": [
+    -144.91,
+    281.54
+   ],
+   "turn": -1.43,
+   "ease": "inout"
+  },
+  {
+   "t": 4.275,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 4.369,
+   "who": "leaf2",
+   "move": [
+    -254.38,
+    1209.95
+   ],
+   "turn": 203.79,
+   "ease": "inout"
+  },
+  {
+   "t": 4.378,
+   "who": "leaf28",
+   "move": [
+    -269.65,
+    689.04
+   ],
+   "turn": 102.92,
+   "ease": "inout"
+  },
+  {
+   "t": 4.428,
+   "who": "leaf35",
+   "move": [
+    -202.99,
+    920.24
+   ],
+   "turn": 140.01,
+   "ease": "inout"
+  },
+  {
+   "t": 4.45,
+   "who": "newfoundland",
+   "move": [
+    1260.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.45,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 4.478,
+   "who": "leaf12",
+   "move": [
+    27.03,
+    923.5
+   ],
+   "turn": 182.94,
+   "ease": "inout"
+  },
+  {
+   "t": 4.481,
+   "who": "leaf3",
+   "move": [
+    -386.43,
+    1985.05
+   ],
+   "turn": 122.65,
+   "ease": "inout"
+  },
+  {
+   "t": 4.548,
+   "who": "leaf22",
+   "move": [
+    -56.3,
+    1430.09
+   ],
+   "turn": 164.42,
+   "ease": "inout"
+  },
+  {
+   "t": 4.557,
+   "who": "leaf27",
+   "move": [
+    30.32,
+    1240.15
+   ],
+   "turn": 267.33,
+   "ease": "inout"
+  },
+  {
+   "t": 4.58,
+   "who": "leaf8",
+   "move": [
+    -225.32,
+    284.66
+   ],
+   "turn": 129.93,
+   "ease": "inout"
+  },
+  {
+   "t": 4.625,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 4.643,
+   "who": "leaf1",
+   "move": [
+    -408.14,
+    2259.97
+   ],
+   "turn": 126.48,
+   "ease": "inout"
+  },
+  {
+   "t": 4.644,
+   "who": "leaf30",
+   "move": [
+    -279.02,
+    992.83
+   ],
+   "turn": 25.87,
+   "ease": "inout"
+  },
+  {
+   "t": 4.742,
+   "who": "leaf26",
+   "move": [
+    -306.71,
+    1288.74
+   ],
+   "turn": 213.72,
+   "ease": "inout"
+  },
+  {
+   "t": 4.756,
+   "who": "leaf0",
+   "move": [
+    -8.88,
+    1247.67
+   ],
+   "turn": 187.74,
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "newfoundland",
+   "move": [
+    1140.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 4.861,
+   "who": "leaf20",
+   "move": [
+    138.07,
+    297.7
+   ],
+   "turn": 190.17,
+   "ease": "inout"
+  },
+  {
+   "t": 4.887,
+   "who": "leaf5",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 218.84,
+   "ease": "step"
+  },
+  {
+   "t": 4.963,
+   "who": "leaf10",
+   "move": [
+    33.48,
+    563.09
+   ],
+   "turn": 99.63,
+   "ease": "inout"
+  },
+  {
+   "t": 4.975,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 5.044,
+   "who": "leaf2",
+   "move": [
+    -79.91,
+    1512.44
+   ],
+   "turn": 274.64,
+   "ease": "inout"
+  },
+  {
+   "t": 5.09,
+   "who": "leaf35",
+   "move": [
+    -57.01,
+    1226.98
+   ],
+   "turn": 256.61,
+   "ease": "inout"
+  },
+  {
+   "t": 5.094,
+   "who": "leaf28",
+   "move": [
+    67.43,
+    918.72
+   ],
+   "turn": 176.18,
+   "ease": "inout"
+  },
+  {
+   "t": 5.142,
+   "who": "leaf12",
+   "move": [
+    -287.03,
+    1231.33
+   ],
+   "turn": 78.58,
+   "ease": "inout"
+  },
+  {
+   "t": 5.15,
+   "who": "newfoundland",
+   "move": [
+    1020.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.15,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 5.151,
+   "who": "leaf3",
+   "move": [
+    -104.69,
+    2233.18
+   ],
+   "turn": 187.32,
+   "ease": "inout"
+  },
+  {
+   "t": 5.151,
+   "who": "leaf14",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 219.94,
+   "ease": "step"
+  },
+  {
+   "t": 5.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 5.26,
+   "who": "leaf22",
+   "move": [
+    -333.7,
+    1787.61
+   ],
+   "turn": 48.0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.271,
+   "who": "leaf27",
+   "move": [
+    -348.1,
+    1488.18
+   ],
+   "turn": 170.58,
+   "ease": "inout"
+  },
+  {
+   "t": 5.319,
+   "who": "leaf8",
+   "move": [
+    113.89,
+    569.32
+   ],
+   "turn": 245.72,
+   "ease": "inout"
+  },
+  {
+   "t": 5.325,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 5.371,
+   "who": "leaf19",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 23.52,
+   "ease": "step"
+  },
+  {
+   "t": 5.384,
+   "who": "leaf30",
+   "move": [
+    -24.31,
+    1323.78
+   ],
+   "turn": 93.0,
+   "ease": "inout"
+  },
+  {
+   "t": 5.425,
+   "who": "leaf26",
+   "move": [
+    -27.57,
+    1610.93
+   ],
+   "turn": 290.03,
+   "ease": "inout"
+  },
+  {
+   "t": 5.437,
+   "who": "leaf0",
+   "move": [
+    -348.62,
+    1497.2
+   ],
+   "turn": 85.18,
+   "ease": "inout"
+  },
+  {
+   "t": 5.5,
+   "who": "newfoundland",
+   "move": [
+    900.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.515,
+   "who": "leaf20",
+   "move": [
+    -249.5,
+    595.4
+   ],
+   "turn": 69.67,
+   "ease": "inout"
+  },
+  {
+   "t": 5.578,
+   "who": "leaf5",
+   "move": [
+    -167.03,
+    279.71
+   ],
+   "turn": 138.59,
+   "ease": "inout"
+  },
+  {
+   "t": 5.6,
+   "who": "old-man",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 5.675,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 5.697,
+   "who": "leaf10",
+   "move": [
+    -219.19,
+    844.63
+   ],
+   "turn": -11.69,
+   "ease": "inout"
+  },
+  {
+   "t": 5.719,
+   "who": "leaf2",
+   "move": [
+    -328.66,
+    1814.93
+   ],
+   "turn": 205.97,
+   "ease": "inout"
+  },
+  {
+   "t": 5.729,
+   "who": "leaf17",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 154.33,
+   "ease": "step"
+  },
+  {
+   "t": 5.753,
+   "who": "leaf35",
+   "move": [
+    -277.27,
+    1533.73
+   ],
+   "turn": 141.56,
+   "ease": "inout"
+  },
+  {
+   "t": 5.802,
+   "who": "leaf14",
+   "move": [
+    -171.53,
+    282.77
+   ],
+   "turn": 130.22,
+   "ease": "inout"
+  },
+  {
+   "t": 5.806,
+   "who": "leaf12",
+   "move": [
+    -47.26,
+    1539.17
+   ],
+   "turn": 168.33,
+   "ease": "inout"
+  },
+  {
+   "t": 5.809,
+   "who": "leaf28",
+   "move": [
+    -327.43,
+    1148.4
+   ],
+   "turn": 80.37,
+   "ease": "inout"
+  },
+  {
+   "t": 5.85,
+   "who": "newfoundland",
+   "move": [
+    780.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 5.85,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 5.972,
+   "who": "leaf22",
+   "move": [
+    -142.96,
+    2145.13
+   ],
+   "turn": 162.25,
+   "ease": "inout"
+  },
+  {
+   "t": 5.985,
+   "who": "leaf27",
+   "move": [
+    -27.46,
+    1736.21
+   ],
+   "turn": 274.38,
+   "ease": "inout"
+  },
+  {
+   "t": 6,
+   "who": "crow",
+   "move": [
+    1900,
+    0
+   ],
+   "ease": "step"
+  },
+  {
+   "t": 6.025,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.058,
+   "who": "leaf8",
+   "move": [
+    -299.61,
+    853.98
+   ],
+   "turn": 130.25,
+   "ease": "inout"
+  },
+  {
+   "t": 6.059,
+   "who": "leaf19",
+   "move": [
+    144.96,
+    251.26
+   ],
+   "turn": 149.6,
+   "ease": "inout"
+  },
+  {
+   "t": 6.109,
+   "who": "leaf26",
+   "move": [
+    -381.0,
+    1933.11
+   ],
+   "turn": 203.66,
+   "ease": "inout"
+  },
+  {
+   "t": 6.111,
+   "who": "leaf21",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 284.39,
+   "ease": "step"
+  },
+  {
+   "t": 6.119,
+   "who": "leaf0",
+   "move": [
+    -73.88,
+    1746.73
+   ],
+   "turn": 158.19,
+   "ease": "inout"
+  },
+  {
+   "t": 6.125,
+   "who": "leaf30",
+   "move": [
+    -365.69,
+    1654.72
+   ],
+   "turn": 1.64,
+   "ease": "inout"
+  },
+  {
+   "t": 6.169,
+   "who": "leaf20",
+   "move": [
+    63.78,
+    893.1
+   ],
+   "turn": 182.65,
+   "ease": "inout"
+  },
+  {
+   "t": 6.2,
+   "who": "newfoundland",
+   "move": [
+    660.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.238,
+   "who": "leaf18",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 318.89,
+   "ease": "step"
+  },
+  {
+   "t": 6.267,
+   "who": "leaf4",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 275.65,
+   "ease": "step"
+  },
+  {
+   "t": 6.269,
+   "who": "leaf5",
+   "move": [
+    55.6,
+    559.41
+   ],
+   "turn": 198.2,
+   "ease": "inout"
+  },
+  {
+   "t": 6.351,
+   "who": "leaf34",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 294.96,
+   "ease": "step"
+  },
+  {
+   "t": 6.375,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.395,
+   "who": "leaf2",
+   "move": [
+    -154.19,
+    2117.42
+   ],
+   "turn": 312.18,
+   "ease": "inout"
+  },
+  {
+   "t": 6.415,
+   "who": "leaf35",
+   "move": [
+    -131.3,
+    1840.47
+   ],
+   "turn": 216.8,
+   "ease": "inout"
+  },
+  {
+   "t": 6.431,
+   "who": "leaf10",
+   "move": [
+    -40.81,
+    1126.17
+   ],
+   "turn": 101.56,
+   "ease": "inout"
+  },
+  {
+   "t": 6.442,
+   "who": "leaf17",
+   "move": [
+    -196.6,
+    240.66
+   ],
+   "turn": 47.78,
+   "ease": "inout"
+  },
+  {
+   "t": 6.452,
+   "who": "leaf14",
+   "move": [
+    60.1,
+    565.55
+   ],
+   "turn": 218.0,
+   "ease": "inout"
+  },
+  {
+   "t": 6.47,
+   "who": "leaf12",
+   "move": [
+    -361.32,
+    1847.0
+   ],
+   "turn": 93.81,
+   "ease": "inout"
+  },
+  {
+   "t": 6.5,
+   "who": "crow",
+   "move": [
+    1628.57,
+    -70
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.525,
+   "who": "leaf28",
+   "move": [
+    9.65,
+    1378.08
+   ],
+   "turn": 159.65,
+   "ease": "inout"
+  },
+  {
+   "t": 6.55,
+   "who": "newfoundland",
+   "move": [
+    540.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.55,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 6.699,
+   "who": "leaf27",
+   "move": [
+    -405.87,
+    1984.24
+   ],
+   "turn": 176.83,
+   "ease": "inout"
+  },
+  {
+   "t": 6.725,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.747,
+   "who": "leaf19",
+   "move": [
+    -231.62,
+    502.51
+   ],
+   "turn": 39.49,
+   "ease": "inout"
+  },
+  {
+   "t": 6.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 6.792,
+   "who": "leaf26",
+   "move": [
+    -101.86,
+    2255.3
+   ],
+   "turn": 284.34,
+   "ease": "inout"
+  },
+  {
+   "t": 6.797,
+   "who": "leaf8",
+   "move": [
+    39.61,
+    1138.64
+   ],
+   "turn": 205.53,
+   "ease": "inout"
+  },
+  {
+   "t": 6.8,
+   "who": "leaf0",
+   "move": [
+    -413.62,
+    1996.27
+   ],
+   "turn": 69.32,
+   "ease": "inout"
+  },
+  {
+   "t": 6.8,
+   "who": "leaf21",
+   "move": [
+    -201.45,
+    273.1
+   ],
+   "turn": 204.11,
+   "ease": "inout"
+  },
+  {
+   "t": 6.823,
+   "who": "leaf20",
+   "move": [
+    -323.78,
+    1190.8
+   ],
+   "turn": 72.85,
+   "ease": "inout"
+  },
+  {
+   "t": 6.866,
+   "who": "leaf30",
+   "move": [
+    -110.98,
+    1985.66
+   ],
+   "turn": 74.69,
+   "ease": "inout"
+  },
+  {
+   "t": 6.9,
+   "who": "newfoundland",
+   "move": [
+    420.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 6.924,
+   "who": "leaf18",
+   "move": [
+    -127.64,
+    280.54
+   ],
+   "turn": 240.56,
+   "ease": "inout"
+  },
+  {
+   "t": 6.946,
+   "who": "leaf4",
+   "move": [
+    58.99,
+    356.46
+   ],
+   "turn": 341.15,
+   "ease": "inout"
+  },
+  {
+   "t": 6.961,
+   "who": "leaf5",
+   "move": [
+    -241.31,
+    839.12
+   ],
+   "turn": 140.98,
+   "ease": "inout"
+  },
+  {
+   "t": 7.0,
+   "who": "crow",
+   "move": [
+    1357.14,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.059,
+   "who": "leaf34",
+   "move": [
+    155.13,
+    219.76
+   ],
+   "turn": 348.57,
+   "ease": "inout"
+  },
+  {
+   "t": 7.068,
+   "who": "leaf33",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 10.1,
+   "ease": "step"
+  },
+  {
+   "t": 7.075,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 7.077,
+   "who": "leaf35",
+   "move": [
+    -351.56,
+    2147.22
+   ],
+   "turn": 158.67,
+   "ease": "inout"
+  },
+  {
+   "t": 7.102,
+   "who": "leaf14",
+   "move": [
+    -245.81,
+    848.32
+   ],
+   "turn": 122.62,
+   "ease": "inout"
+  },
+  {
+   "t": 7.134,
+   "who": "leaf12",
+   "move": [
+    -121.54,
+    2154.83
+   ],
+   "turn": 156.52,
+   "ease": "inout"
+  },
+  {
+   "t": 7.156,
+   "who": "leaf17",
+   "move": [
+    109.93,
+    481.32
+   ],
+   "turn": 161.62,
+   "ease": "inout"
+  },
+  {
+   "t": 7.166,
+   "who": "leaf10",
+   "move": [
+    -293.48,
+    1407.72
+   ],
+   "turn": -16.33,
+   "ease": "inout"
+  },
+  {
+   "t": 7.2,
+   "who": "old-man",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.24,
+   "who": "leaf28",
+   "move": [
+    -385.21,
+    1607.76
+   ],
+   "turn": 108.7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.25,
+   "who": "newfoundland",
+   "move": [
+    300.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.25,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.275,
+   "who": "leaf6",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 292.45,
+   "ease": "step"
+  },
+  {
+   "t": 7.413,
+   "who": "leaf27",
+   "move": [
+    -85.24,
+    2232.27
+   ],
+   "turn": 276.23,
+   "ease": "inout"
+  },
+  {
+   "t": 7.425,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 7.435,
+   "who": "leaf19",
+   "move": [
+    87.18,
+    753.77
+   ],
+   "turn": 162.11,
+   "ease": "inout"
+  },
+  {
+   "t": 7.477,
+   "who": "leaf20",
+   "move": [
+    -10.5,
+    1488.5
+   ],
+   "turn": 186.25,
+   "ease": "inout"
+  },
+  {
+   "t": 7.488,
+   "who": "leaf21",
+   "move": [
+    103.95,
+    546.19
+   ],
+   "turn": 314.6,
+   "ease": "inout"
+  },
+  {
+   "t": 7.488,
+   "who": "leaf31",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 235.89,
+   "ease": "step"
+  },
+  {
+   "t": 7.5,
+   "who": "crow",
+   "move": [
+    1085.71,
+    -70
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.536,
+   "who": "leaf8",
+   "move": [
+    -373.89,
+    1423.3
+   ],
+   "turn": 125.99,
+   "ease": "inout"
+  },
+  {
+   "t": 7.6,
+   "who": "newfoundland",
+   "move": [
+    180.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.61,
+   "who": "leaf18",
+   "move": [
+    16.22,
+    561.07
+   ],
+   "turn": 319.33,
+   "ease": "inout"
+  },
+  {
+   "t": 7.626,
+   "who": "leaf4",
+   "move": [
+    -188.99,
+    712.92
+   ],
+   "turn": 281.15,
+   "ease": "inout"
+  },
+  {
+   "t": 7.652,
+   "who": "leaf5",
+   "move": [
+    -18.69,
+    1118.82
+   ],
+   "turn": 186.21,
+   "ease": "inout"
+  },
+  {
+   "t": 7.752,
+   "who": "leaf14",
+   "move": [
+    -14.19,
+    1131.09
+   ],
+   "turn": 196.5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.767,
+   "who": "leaf34",
+   "move": [
+    -241.8,
+    439.52
+   ],
+   "turn": 276.2,
+   "ease": "inout"
+  },
+  {
+   "t": 7.768,
+   "who": "leaf33",
+   "move": [
+    70.04,
+    221.4
+   ],
+   "turn": 112.84,
+   "ease": "inout"
+  },
+  {
+   "t": 7.775,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 7.87,
+   "who": "leaf17",
+   "move": [
+    -254.38,
+    721.98
+   ],
+   "turn": 56.85,
+   "ease": "inout"
+  },
+  {
+   "t": 7.9,
+   "who": "leaf10",
+   "move": [
+    -115.09,
+    1689.26
+   ],
+   "turn": 76.5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.95,
+   "who": "newfoundland",
+   "move": [
+    60.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 7.95,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": 5,
+   "ease": "inout"
+  },
+  {
+   "t": 7.956,
+   "who": "leaf28",
+   "move": [
+    -48.13,
+    1837.44
+   ],
+   "turn": 159.7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.966,
+   "who": "leaf6",
+   "move": [
+    -184.72,
+    303.23
+   ],
+   "turn": 201.38,
+   "ease": "inout"
+  },
+  {
+   "t": 8.0,
+   "who": "crow",
+   "move": [
+    814.29,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.123,
+   "who": "leaf19",
+   "move": [
+    -289.4,
+    1005.03
+   ],
+   "turn": 37.62,
+   "ease": "inout"
+  },
+  {
+   "t": 8.125,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.131,
+   "who": "leaf20",
+   "move": [
+    -398.07,
+    1786.21
+   ],
+   "turn": 83.63,
+   "ease": "inout"
+  },
+  {
+   "t": 8.177,
+   "who": "leaf21",
+   "move": [
+    -266.45,
+    819.29
+   ],
+   "turn": 181.61,
+   "ease": "inout"
+  },
+  {
+   "t": 8.187,
+   "who": "leaf31",
+   "move": [
+    143.82,
+    280.08
+   ],
+   "turn": 363.14,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 8.276,
+   "who": "leaf8",
+   "move": [
+    -34.68,
+    1707.96
+   ],
+   "turn": 213.9,
+   "ease": "inout"
+  },
+  {
+   "t": 8.297,
+   "who": "leaf18",
+   "move": [
+    -201.93,
+    841.61
+   ],
+   "turn": 234.59,
+   "ease": "inout"
+  },
+  {
+   "t": 8.3,
+   "who": "newfoundland",
+   "move": [
+    -60.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.306,
+   "who": "leaf4",
+   "move": [
+    -27.68,
+    1069.38
+   ],
+   "turn": 343.58,
+   "ease": "inout"
+  },
+  {
+   "t": 8.343,
+   "who": "leaf5",
+   "move": [
+    -315.6,
+    1398.53
+   ],
+   "turn": 131.64,
+   "ease": "inout"
+  },
+  {
+   "t": 8.403,
+   "who": "leaf14",
+   "move": [
+    -320.1,
+    1413.86
+   ],
+   "turn": 120.18,
+   "ease": "inout"
+  },
+  {
+   "t": 8.467,
+   "who": "leaf33",
+   "move": [
+    -156.7,
+    442.8
+   ],
+   "turn": 0.42,
+   "ease": "inout"
+  },
+  {
+   "t": 8.474,
+   "who": "leaf34",
+   "move": [
+    97.36,
+    659.27
+   ],
+   "turn": 339.67,
+   "ease": "inout"
+  },
+  {
+   "t": 8.475,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.5,
+   "who": "crow",
+   "move": [
+    542.86,
+    -70
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.583,
+   "who": "leaf17",
+   "move": [
+    52.16,
+    962.63
+   ],
+   "turn": 141.46,
+   "ease": "inout"
+  },
+  {
+   "t": 8.634,
+   "who": "leaf10",
+   "move": [
+    -367.76,
+    1970.8
+   ],
+   "turn": -0.19,
+   "ease": "inout"
+  },
+  {
+   "t": 8.65,
+   "who": "newfoundland",
+   "move": [
+    -180.0,
+    -8
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 8.65,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": -5,
+   "ease": "inout"
+  },
+  {
+   "t": 8.657,
+   "who": "leaf6",
+   "move": [
+    73.29,
+    606.46
+   ],
+   "turn": 251.64,
+   "ease": "inout"
+  },
+  {
+   "t": 8.671,
+   "who": "leaf28",
+   "move": [
+    -442.98,
+    2067.12
+   ],
+   "turn": 101.5,
+   "ease": "inout"
+  },
+  {
+   "t": 8.785,
+   "who": "leaf20",
+   "move": [
+    -84.79,
+    2083.91
+   ],
+   "turn": 189.58,
+   "ease": "inout"
+  },
+  {
+   "t": 8.8,
+   "who": "old-man",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 8.81,
+   "who": "leaf19",
+   "move": [
+    29.4,
+    1256.29
+   ],
+   "turn": 124.65,
+   "ease": "inout"
+  },
+  {
+   "t": 8.825,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.866,
+   "who": "leaf21",
+   "move": [
+    38.95,
+    1092.38
+   ],
+   "turn": 299.94,
+   "ease": "inout"
+  },
+  {
+   "t": 8.887,
+   "who": "leaf31",
+   "move": [
+    -241.32,
+    560.16
+   ],
+   "turn": 264.22,
+   "ease": "inout"
+  },
+  {
+   "t": 8.983,
+   "who": "leaf18",
+   "move": [
+    -58.07,
+    1122.14
+   ],
+   "turn": 306.82,
+   "ease": "inout"
+  },
+  {
+   "t": 8.985,
+   "who": "leaf4",
+   "move": [
+    -275.65,
+    1425.84
+   ],
+   "turn": 248.8,
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "newfoundland",
+   "move": [
+    -300.0,
+    0
+   ],
+   "ease": "linear"
+  },
+  {
+   "t": 9,
+   "who": "newfoundland",
+   "part": "leg",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 9,
+   "who": "newfoundland",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 9.0,
+   "who": "crow",
+   "move": [
+    271.43,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.015,
+   "who": "leaf8",
+   "move": [
+    -448.18,
+    1992.62
+   ],
+   "turn": 111.14,
+   "ease": "inout"
+  },
+  {
+   "t": 9.035,
+   "who": "leaf5",
+   "move": [
+    -92.97,
+    1678.24
+   ],
+   "turn": 231.02,
+   "ease": "inout"
+  },
+  {
+   "t": 9.043,
+   "who": "leaf24",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 83.78,
+   "ease": "step"
+  },
+  {
+   "t": 9.053,
+   "who": "leaf14",
+   "move": [
+    -88.47,
+    1696.64
+   ],
+   "turn": 208.55,
+   "ease": "inout"
+  },
+  {
+   "t": 9.166,
+   "who": "leaf33",
+   "move": [
+    12.26,
+    664.21
+   ],
+   "turn": 100.58,
+   "ease": "inout"
+  },
+  {
+   "t": 9.182,
+   "who": "leaf34",
+   "move": [
+    -299.58,
+    879.03
+   ],
+   "turn": 250.79,
+   "ease": "inout"
+  },
+  {
+   "t": 9.297,
+   "who": "leaf17",
+   "move": [
+    -312.16,
+    1203.29
+   ],
+   "turn": 83.9,
+   "ease": "inout"
+  },
+  {
+   "t": 9.313,
+   "who": "leaf23",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 316.6,
+   "ease": "step"
+  },
+  {
+   "t": 9.348,
+   "who": "leaf6",
+   "move": [
+    -259.01,
+    909.69
+   ],
+   "turn": 205.84,
+   "ease": "inout"
+  },
+  {
+   "t": 9.498,
+   "who": "leaf19",
+   "move": [
+    -347.18,
+    1507.54
+   ],
+   "turn": 40.03,
+   "ease": "inout"
+  },
+  {
+   "t": 9.5,
+   "who": "crow",
+   "move": [
+    0.0,
+    -70
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.536,
+   "who": "leaf29",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 279.28,
+   "ease": "step"
+  },
+  {
+   "t": 9.555,
+   "who": "leaf21",
+   "move": [
+    -331.45,
+    1365.48
+   ],
+   "turn": 188.63,
+   "ease": "inout"
+  },
+  {
+   "t": 9.587,
+   "who": "leaf31",
+   "move": [
+    78.82,
+    840.24
+   ],
+   "turn": 354.09,
+   "ease": "inout"
+  },
+  {
+   "t": 9.665,
+   "who": "leaf4",
+   "move": [
+    -114.35,
+    1782.3
+   ],
+   "turn": 353.09,
+   "ease": "inout"
+  },
+  {
+   "t": 9.669,
+   "who": "leaf18",
+   "move": [
+    -276.22,
+    1402.68
+   ],
+   "turn": 222.98,
+   "ease": "inout"
+  },
+  {
+   "t": 9.703,
+   "who": "leaf14",
+   "move": [
+    -394.38,
+    1979.41
+   ],
+   "turn": 130.06,
+   "ease": "inout"
+  },
+  {
+   "t": 9.705,
+   "who": "leaf24",
+   "move": [
+    -188.43,
+    280.16
+   ],
+   "turn": -27.21,
+   "ease": "inout"
+  },
+  {
+   "t": 9.726,
+   "who": "leaf5",
+   "move": [
+    -389.88,
+    1957.94
+   ],
+   "turn": 130.12,
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 9.823,
+   "who": "leaf11",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 246.2,
+   "ease": "step"
+  },
+  {
+   "t": 9.865,
+   "who": "leaf33",
+   "move": [
+    -214.48,
+    885.61
+   ],
+   "turn": 10.59,
+   "ease": "inout"
+  },
+  {
+   "t": 9.89,
+   "who": "leaf34",
+   "move": [
+    39.58,
+    1098.79
+   ],
+   "turn": 352.1,
+   "ease": "inout"
+  },
+  {
+   "t": 10.0,
+   "who": "crow",
+   "move": [
+    -271.43,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.011,
+   "who": "leaf17",
+   "move": [
+    -5.62,
+    1443.95
+   ],
+   "turn": 150.83,
+   "ease": "inout"
+  },
+  {
+   "t": 10.038,
+   "who": "leaf6",
+   "move": [
+    -0.99,
+    1212.92
+   ],
+   "turn": 251.69,
+   "ease": "inout"
+  },
+  {
+   "t": 10.046,
+   "who": "leaf23",
+   "move": [
+    144.36,
+    311.19
+   ],
+   "turn": 371.57,
+   "ease": "inout"
+  },
+  {
+   "t": 10.186,
+   "who": "leaf19",
+   "move": [
+    -28.38,
+    1758.8
+   ],
+   "turn": 120.88,
+   "ease": "inout"
+  },
+  {
+   "t": 10.22,
+   "who": "leaf29",
+   "move": [
+    -174.21,
+    236.16
+   ],
+   "turn": 165.39,
+   "ease": "inout"
+  },
+  {
+   "t": 10.244,
+   "who": "leaf21",
+   "move": [
+    -26.05,
+    1638.57
+   ],
+   "turn": 292.11,
+   "ease": "inout"
+  },
+  {
+   "t": 10.286,
+   "who": "leaf31",
+   "move": [
+    -306.32,
+    1120.31
+   ],
+   "turn": 254.59,
+   "ease": "inout"
+  },
+  {
+   "t": 10.344,
+   "who": "leaf4",
+   "move": [
+    -362.32,
+    2138.76
+   ],
+   "turn": 236.81,
+   "ease": "inout"
+  },
+  {
+   "t": 10.356,
+   "who": "leaf18",
+   "move": [
+    -132.36,
+    1683.22
+   ],
+   "turn": 302.11,
+   "ease": "inout"
+  },
+  {
+   "t": 10.368,
+   "who": "leaf24",
+   "move": [
+    90.93,
+    560.31
+   ],
+   "turn": 66.8,
+   "ease": "inout"
+  },
+  {
+   "t": 10.4,
+   "who": "old-man",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 10.5,
+   "who": "crow",
+   "move": [
+    -542.86,
+    -70
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.565,
+   "who": "leaf33",
+   "move": [
+    -45.52,
+    1107.01
+   ],
+   "turn": 109.44,
+   "ease": "inout"
+  },
+  {
+   "t": 10.569,
+   "who": "leaf11",
+   "move": [
+    100.18,
+    370.35
+   ],
+   "turn": 309.57,
+   "ease": "inout"
+  },
+  {
+   "t": 10.598,
+   "who": "leaf34",
+   "move": [
+    -357.36,
+    1318.55
+   ],
+   "turn": 257.54,
+   "ease": "inout"
+  },
+  {
+   "t": 10.725,
+   "who": "leaf17",
+   "move": [
+    -369.93,
+    1684.61
+   ],
+   "turn": 50.58,
+   "ease": "inout"
+  },
+  {
+   "t": 10.729,
+   "who": "leaf6",
+   "move": [
+    -333.29,
+    1516.15
+   ],
+   "turn": 198.13,
+   "ease": "inout"
+  },
+  {
+   "t": 10.778,
+   "who": "leaf23",
+   "move": [
+    -255.79,
+    622.38
+   ],
+   "turn": 312.66,
+   "ease": "inout"
+  },
+  {
+   "t": 10.874,
+   "who": "leaf19",
+   "move": [
+    -404.96,
+    2010.06
+   ],
+   "turn": 52.16,
+   "ease": "inout"
+  },
+  {
+   "t": 10.904,
+   "who": "leaf29",
+   "move": [
+    87.54,
+    472.32
+   ],
+   "turn": 299.44,
+   "ease": "inout"
+  },
+  {
+   "t": 10.933,
+   "who": "leaf21",
+   "move": [
+    -396.45,
+    1911.67
+   ],
+   "turn": 209.86,
+   "ease": "inout"
+  },
+  {
+   "t": 10.986,
+   "who": "leaf31",
+   "move": [
+    13.82,
+    1400.39
+   ],
+   "turn": 348.71,
+   "ease": "inout"
+  },
+  {
+   "t": 11.0,
+   "who": "crow",
+   "move": [
+    -814.29,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.03,
+   "who": "leaf24",
+   "move": [
+    -253.43,
+    840.47
+   ],
+   "turn": -16.22,
+   "ease": "inout"
+  },
+  {
+   "t": 11.042,
+   "who": "leaf18",
+   "move": [
+    -350.5,
+    1963.75
+   ],
+   "turn": 203.13,
+   "ease": "inout"
+  },
+  {
+   "t": 11.201,
+   "who": "leaf25",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 88.33,
+   "ease": "step"
+  },
+  {
+   "t": 11.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 11.264,
+   "who": "leaf33",
+   "move": [
+    -272.26,
+    1328.41
+   ],
+   "turn": 1.38,
+   "ease": "inout"
+  },
+  {
+   "t": 11.305,
+   "who": "leaf34",
+   "move": [
+    -18.2,
+    1538.31
+   ],
+   "turn": 339.45,
+   "ease": "inout"
+  },
+  {
+   "t": 11.316,
+   "who": "leaf11",
+   "move": [
+    -230.18,
+    740.7
+   ],
+   "turn": 245.34,
+   "ease": "inout"
+  },
+  {
+   "t": 11.42,
+   "who": "leaf6",
+   "move": [
+    -75.28,
+    1819.38
+   ],
+   "turn": 249.41,
+   "ease": "inout"
+  },
+  {
+   "t": 11.438,
+   "who": "leaf17",
+   "move": [
+    -63.4,
+    1925.27
+   ],
+   "turn": 144.71,
+   "ease": "inout"
+  },
+  {
+   "t": 11.5,
+   "who": "crow",
+   "move": [
+    -1085.71,
+    -70
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.51,
+   "who": "leaf23",
+   "move": [
+    70.08,
+    933.57
+   ],
+   "turn": 387.84,
+   "ease": "inout"
+  },
+  {
+   "t": 11.562,
+   "who": "leaf19",
+   "move": [
+    -86.15,
+    2261.32
+   ],
+   "turn": 147.57,
+   "ease": "inout"
+  },
+  {
+   "t": 11.588,
+   "who": "leaf29",
+   "move": [
+    -231.99,
+    708.48
+   ],
+   "turn": 174.56,
+   "ease": "inout"
+  },
+  {
+   "t": 11.622,
+   "who": "leaf21",
+   "move": [
+    -91.05,
+    2184.76
+   ],
+   "turn": 291.8,
+   "ease": "inout"
+  },
+  {
+   "t": 11.686,
+   "who": "leaf31",
+   "move": [
+    -371.32,
+    1680.47
+   ],
+   "turn": 272.64,
+   "ease": "inout"
+  },
+  {
+   "t": 11.692,
+   "who": "leaf24",
+   "move": [
+    25.93,
+    1120.63
+   ],
+   "turn": 69.4,
+   "ease": "inout"
+  },
+  {
+   "t": 11.905,
+   "who": "leaf25",
+   "move": [
+    -220.61,
+    280.11
+   ],
+   "turn": 1.33,
+   "ease": "inout"
+  },
+  {
+   "t": 11.963,
+   "who": "leaf33",
+   "move": [
+    -103.3,
+    1549.81
+   ],
+   "turn": 67.55,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "old-man",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 12.0,
+   "who": "crow",
+   "move": [
+    -1357.14,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.013,
+   "who": "leaf34",
+   "move": [
+    -415.13,
+    1758.06
+   ],
+   "turn": 254.67,
+   "ease": "inout"
+  },
+  {
+   "t": 12.062,
+   "who": "leaf11",
+   "move": [
+    13.52,
+    1111.05
+   ],
+   "turn": 337.21,
+   "ease": "inout"
+  },
+  {
+   "t": 12.111,
+   "who": "leaf6",
+   "move": [
+    -407.58,
+    2122.6
+   ],
+   "turn": 201.34,
+   "ease": "inout"
+  },
+  {
+   "t": 12.152,
+   "who": "leaf17",
+   "move": [
+    -427.71,
+    2165.93
+   ],
+   "turn": 50.4,
+   "ease": "inout"
+  },
+  {
+   "t": 12.242,
+   "who": "leaf23",
+   "move": [
+    -330.08,
+    1244.76
+   ],
+   "turn": 316.18,
+   "ease": "inout"
+  },
+  {
+   "t": 12.272,
+   "who": "leaf29",
+   "move": [
+    29.77,
+    944.64
+   ],
+   "turn": 256.7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.355,
+   "who": "leaf24",
+   "move": [
+    -318.43,
+    1400.79
+   ],
+   "turn": -34.76,
+   "ease": "inout"
+  },
+  {
+   "t": 12.385,
+   "who": "leaf31",
+   "move": [
+    -51.18,
+    1960.55
+   ],
+   "turn": 351.51,
+   "ease": "inout"
+  },
+  {
+   "t": 12.453,
+   "who": "leaf32",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 53.45,
+   "ease": "step"
+  },
+  {
+   "t": 12.5,
+   "who": "crow",
+   "move": [
+    -1628.57,
+    -70
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.542,
+   "who": "leaf9",
+   "move": [
+    -0.0,
+    0.0
+   ],
+   "turn": 265.43,
+   "ease": "step"
+  },
+  {
+   "t": 12.608,
+   "who": "leaf25",
+   "move": [
+    123.11,
+    560.22
+   ],
+   "turn": 78.39,
+   "ease": "inout"
+  },
+  {
+   "t": 12.662,
+   "who": "leaf33",
+   "move": [
+    -330.04,
+    1771.22
+   ],
+   "turn": 21.84,
+   "ease": "inout"
+  },
+  {
+   "t": 12.721,
+   "who": "leaf34",
+   "move": [
+    -75.98,
+    1977.82
+   ],
+   "turn": 353.82,
+   "ease": "inout"
+  },
+  {
+   "t": 12.75,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 3,
+   "ease": "inout"
+  },
+  {
+   "t": 12.808,
+   "who": "leaf11",
+   "move": [
+    -316.85,
+    1481.4
+   ],
+   "turn": 202.88,
+   "ease": "inout"
+  },
+  {
+   "t": 12.863,
+   "who": "leaf13",
+   "move": [
+    0.0,
+    0.0
+   ],
+   "turn": 73.0,
+   "ease": "step"
+  },
+  {
+   "t": 12.956,
+   "who": "leaf29",
+   "move": [
+    -289.77,
+    1180.8
+   ],
+   "turn": 194.86,
+   "ease": "inout"
+  },
+  {
+   "t": 12.974,
+   "who": "leaf23",
+   "move": [
+    -4.21,
+    1555.95
+   ],
+   "turn": 381.9,
+   "ease": "inout"
+  },
+  {
+   "t": 13.0,
+   "who": "crow",
+   "move": [
+    -1900.0,
+    0
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.017,
+   "who": "leaf24",
+   "move": [
+    -39.07,
+    1680.94
+   ],
+   "turn": 53.91,
+   "ease": "inout"
+  },
+  {
+   "t": 13.085,
+   "who": "leaf31",
+   "move": [
+    -436.32,
+    2240.63
+   ],
+   "turn": 266.52,
+   "ease": "inout"
+  },
+  {
+   "t": 13.12,
+   "who": "leaf32",
+   "move": [
+    74.29,
+    216.92
+   ],
+   "turn": 154.43,
+   "ease": "inout"
+  },
+  {
+   "t": 13.206,
+   "who": "leaf9",
+   "move": [
+    118.49,
+    261.95
+   ],
+   "turn": 387.18,
+   "ease": "inout"
+  },
+  {
+   "t": 13.312,
+   "who": "leaf25",
+   "move": [
+    -285.61,
+    840.33
+   ],
+   "turn": 8.66,
+   "ease": "inout"
+  },
+  {
+   "t": 13.362,
+   "who": "leaf33",
+   "move": [
+    -161.07,
+    1992.62
+   ],
+   "turn": 82.84,
+   "ease": "inout"
+  },
+  {
+   "t": 13.554,
+   "who": "leaf11",
+   "move": [
+    -73.15,
+    1851.75
+   ],
+   "turn": 312.48,
+   "ease": "inout"
+  },
+  {
+   "t": 13.58,
+   "who": "leaf13",
+   "move": [
+    -221.05,
+    373.83
+   ],
+   "turn": -41.29,
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "old-man",
+   "part": "head",
+   "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 13.639,
+   "who": "leaf29",
+   "move": [
+    -28.01,
+    1416.97
+   ],
+   "turn": 267.66,
+   "ease": "inout"
+  },
+  {
+   "t": 13.679,
+   "who": "leaf24",
+   "move": [
+    -383.43,
+    1961.1
+   ],
+   "turn": -7.46,
+   "ease": "inout"
+  },
+  {
+   "t": 13.707,
+   "who": "leaf23",
+   "move": [
+    -404.36,
+    1867.13
+   ],
+   "turn": 291.94,
+   "ease": "inout"
+  },
+  {
+   "t": 13.787,
+   "who": "leaf32",
+   "move": [
+    -160.96,
+    433.85
+   ],
+   "turn": 35.85,
+   "ease": "inout"
+  },
+  {
+   "t": 13.869,
+   "who": "leaf9",
+   "move": [
+    -215.99,
+    523.9
+   ],
+   "turn": 304.73,
+   "ease": "inout"
+  },
+  {
+   "t": 14.016,
+   "who": "leaf25",
+   "move": [
+    58.11,
+    1120.44
+   ],
+   "turn": 62.8,
+   "ease": "inout"
+  },
+  {
+   "t": 14.25,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": -3,
+   "ease": "inout"
+  },
+  {
+   "t": 14.297,
+   "who": "leaf13",
+   "move": [
+    91.05,
+    747.66
+   ],
+   "turn": 72.45,
+   "ease": "inout"
+  },
+  {
+   "t": 14.3,
+   "who": "leaf11",
+   "move": [
+    -403.52,
+    2222.1
+   ],
+   "turn": 216.57,
+   "ease": "inout"
+  },
+  {
+   "t": 14.323,
+   "who": "leaf29",
+   "move": [
+    -347.54,
+    1653.13
+   ],
+   "turn": 186.84,
+   "ease": "inout"
+  },
+  {
+   "t": 14.342,
+   "who": "leaf24",
+   "move": [
+    -104.07,
+    2241.26
+   ],
+   "turn": 75.51,
+   "ease": "inout"
+  },
+  {
+   "t": 14.439,
+   "who": "leaf23",
+   "move": [
+    -78.49,
+    2178.32
+   ],
+   "turn": 403.16,
+   "ease": "inout"
+  },
+  {
+   "t": 14.453,
+   "who": "leaf32",
+   "move": [
+    16.51,
+    650.77
+   ],
+   "turn": 136.39,
+   "ease": "inout"
+  },
+  {
+   "t": 14.532,
+   "who": "leaf9",
+   "move": [
+    53.49,
+    785.85
+   ],
+   "turn": 400.68,
+   "ease": "inout"
+  },
+  {
+   "t": 14.72,
+   "who": "leaf25",
+   "move": [
+    -350.61,
+    1400.55
+   ],
+   "turn": -29.46,
+   "ease": "inout"
+  },
+  {
+   "t": 15.007,
+   "who": "leaf29",
+   "move": [
+    -85.79,
+    1889.29
+   ],
+   "turn": 272.97,
+   "ease": "inout"
+  },
+  {
+   "t": 15.014,
+   "who": "leaf13",
+   "move": [
+    -307.71,
+    1121.49
+   ],
+   "turn": -29.79,
+   "ease": "inout"
+  },
+  {
+   "t": 15.12,
+   "who": "leaf32",
+   "move": [
+    -218.73,
+    867.69
+   ],
+   "turn": 77.74,
+   "ease": "inout"
+  },
+  {
+   "t": 15.195,
+   "who": "leaf9",
+   "move": [
+    -280.99,
+    1047.8
+   ],
+   "turn": 264.58,
+   "ease": "inout"
+  },
+  {
+   "t": 15.2,
+   "who": "old-man",
+   "part": "head",
+   "turn": -6,
+   "ease": "inout"
+  },
+  {
+   "t": 15.424,
+   "who": "leaf25",
+   "move": [
+    -6.89,
+    1680.66
+   ],
+   "turn": 87.87,
+   "ease": "inout"
+  },
+  {
+   "t": 15.691,
+   "who": "leaf29",
+   "move": [
+    -405.32,
+    2125.45
+   ],
+   "turn": 180.85,
+   "ease": "inout"
+  },
+  {
+   "t": 15.731,
+   "who": "leaf13",
+   "move": [
+    4.38,
+    1495.32
+   ],
+   "turn": 59.43,
+   "ease": "inout"
+  },
+  {
+   "t": 15.787,
+   "who": "leaf32",
+   "move": [
+    -41.27,
+    1084.61
+   ],
+   "turn": 128.57,
+   "ease": "inout"
+  },
+  {
+   "t": 15.858,
+   "who": "leaf9",
+   "move": [
+    -11.51,
+    1309.75
+   ],
+   "turn": 372.87,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "old-man",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "umbrella-lady",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  }
+ ],
+ "music": {
+  "seed": 35,
+  "request": "bpm=72"
+ }
+}

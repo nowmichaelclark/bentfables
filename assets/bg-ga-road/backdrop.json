@@ -1,0 +1,24 @@
+{
+  "name": "bg-ga-road",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ga-road.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lee_Road_in_the_Sheffield_Wildlife_Management_Area,_Paulding_County_GA.jpg",
+    "author": "John Phelan",
+    "licence": "CC BY 4.0",
+    "not_ai": true,
+    "sha256": "9da63bcbf4fdd2cc35a2916a0ac1d17c31607008d0e3e878b286a5c65538c210"
+  },
+  "crop": [
+    0,
+    0,
+    3840,
+    2880
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

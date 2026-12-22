@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pegasus",
+  "parts": [
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        189,
+        184
+      ],
+      "at": [
+        76,
+        208
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        301,
+        297
+      ],
+      "at": [
+        424,
+        449
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        45,
+        195
+      ],
+      "at": [
+        568,
+        239
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        95,
+        63
+      ],
+      "at": [
+        535,
+        371
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        108,
+        196
+      ],
+      "at": [
+        242,
+        69
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        219,
+        132
+      ],
+      "at": [
+        167,
+        40
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        57,
+        55
+      ],
+      "at": [
+        213,
+        371
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

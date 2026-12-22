@@ -1,0 +1,24 @@
+{
+  "name": "bg-ga-cotton",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ga-cotton.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cotton_field,_Cliff_Nelson_Rd_@_Taylorsville_Macedona_Rd,_Bartow_County,_Oct_2017.jpg",
+    "author": "Thomson200",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "60c9f03975b780063a76824c1ac579c61e0095dac1099837cfd2e077fd2b8f99"
+  },
+  "crop": [
+    107,
+    0,
+    1813,
+    1279
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

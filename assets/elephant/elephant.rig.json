@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "elephant",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        69,
+        72
+      ],
+      "at": [
+        82,
+        359
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        334,
+        356
+      ],
+      "at": [
+        602,
+        376
+      ],
+      "z": 4
+    },
+    {
+      "name": "trunk",
+      "file": "parts/trunk.png",
+      "parent": "head",
+      "pin": [
+        101,
+        51
+      ],
+      "at": [
+        117,
+        327
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        39,
+        38
+      ],
+      "at": [
+        642,
+        292
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        331,
+        168
+      ],
+      "at": [
+        68,
+        167
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        80,
+        69
+      ],
+      "at": [
+        265,
+        393
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

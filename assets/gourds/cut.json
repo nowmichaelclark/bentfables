@@ -1,0 +1,25 @@
+{
+  "figure": "gourds",
+  "source": {
+    "path": "~/.cache/bentfables/sources/gourds-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Gourds_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "62b34b4ac829927203d4b3d8adf05abcea158ca5aebe4cb4c8d53606b95a5baf"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "9e0c92b7cc11a924d78dc14a546280ac745eaf7ffe97b2cef844ef0bfb9c5887"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

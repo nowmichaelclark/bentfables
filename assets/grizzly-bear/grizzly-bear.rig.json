@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grizzly-bear",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        355,
+        300
+      ],
+      "at": [
+        389,
+        322
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        145,
+        143
+      ],
+      "at": [
+        672,
+        321
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        78,
+        77
+      ],
+      "at": [
+        432,
+        400
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

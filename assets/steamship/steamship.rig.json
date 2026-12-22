@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "steamship",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        455,
+        243
+      ],
+      "at": [
+        487,
+        243
+      ],
+      "z": 4
+    }
+  ]
+}

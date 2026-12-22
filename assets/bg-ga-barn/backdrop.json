@@ -1,0 +1,24 @@
+{
+  "name": "bg-ga-barn",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ga-barn.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Harmony_Community,_Putnam_County,_Georgia...._Though_the_home_of_white_operators_range_from_shacks_._._._-_NARA_-_521297.jpg",
+    "author": "Irving Rusinow (1914–1990)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "1427ff3d040d422c842266f78227c2e8a4651ebf7510a06059f7da3aa9f7b17c"
+  },
+  "crop": [
+    40,
+    60,
+    1880,
+    1440
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

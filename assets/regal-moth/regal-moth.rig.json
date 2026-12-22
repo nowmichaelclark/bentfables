@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "regal-moth",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        60,
+        196
+      ],
+      "at": [
+        480,
+        307
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        83,
+        207
+      ],
+      "at": [
+        103,
+        100
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        422,
+        204
+      ],
+      "at": [
+        7,
+        100
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

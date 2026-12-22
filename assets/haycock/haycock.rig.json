@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "haycock",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        394,
+        272
+      ],
+      "at": [
+        468,
+        285
+      ],
+      "z": 4
+    }
+  ]
+}

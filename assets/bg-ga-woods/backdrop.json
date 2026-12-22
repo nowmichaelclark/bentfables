@@ -1,0 +1,24 @@
+{
+  "name": "bg-ga-woods",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ga-woods.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cooper_Branch_1,_Bartow_County_GA_Nov_2021_1.jpg",
+    "author": "Thomson200",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "2393d4a44ba7d0df50dd18a3c259d06076fcccf79b8ab1b0c80b4e9f10f4afb7"
+  },
+  "crop": [
+    480,
+    0,
+    3360,
+    2160
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

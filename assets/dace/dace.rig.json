@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dace",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        349,
+        147
+      ],
+      "at": [
+        416,
+        205
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        50,
+        71
+      ],
+      "at": [
+        687,
+        177
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "bg-ga-cabin",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ga-cabin.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Marthacabin.JPG",
+    "author": "Cculber007 at en.wikipedia",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "aeba330d9ceea93298599c6769e93e837818c7c698ab8dbeba22aea3ea2af6b8"
+  },
+  "crop": [
+    0,
+    4,
+    1920,
+    1444
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

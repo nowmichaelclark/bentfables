@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gourds",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        470,
+        448
+      ],
+      "at": [
+        474,
+        472
+      ],
+      "z": 4
+    }
+  ]
+}

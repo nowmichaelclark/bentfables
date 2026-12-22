@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "poison-ivy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        222,
+        228
+      ],
+      "at": [
+        241,
+        242
+      ],
+      "z": 4
+    }
+  ]
+}

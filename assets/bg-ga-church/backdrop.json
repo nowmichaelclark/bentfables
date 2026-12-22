@@ -1,0 +1,24 @@
+{
+  "name": "bg-ga-church",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ga-church.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mount_Carmel_Baptist_Church,_Cherokee_County_GA.jpg",
+    "author": "John Phelan",
+    "licence": "CC BY 4.0",
+    "not_ai": true,
+    "sha256": "43bb395ae4ce643182a72071a9b369d2b7f597558dd2b2d0f1309207c6b3e747"
+  },
+  "crop": [
+    0,
+    0,
+    3840,
+    2880
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

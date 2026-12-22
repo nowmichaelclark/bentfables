@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dodo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        426,
+        435
+      ],
+      "at": [
+        485,
+        669
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        70,
+        163
+      ],
+      "at": [
+        704,
+        256
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        206,
+        240
+      ],
+      "at": [
+        195,
+        35
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

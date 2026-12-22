@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tulip-tree",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        470,
+        465
+      ],
+      "at": [
+        474,
+        708
+      ],
+      "z": 4
+    },
+    {
+      "name": "leafr",
+      "file": "parts/leafr.png",
+      "parent": "body",
+      "pin": [
+        24,
+        301
+      ],
+      "at": [
+        526,
+        79
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leafl",
+      "file": "parts/leafl.png",
+      "parent": "body",
+      "pin": [
+        258,
+        129
+      ],
+      "at": [
+        286,
+        11
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

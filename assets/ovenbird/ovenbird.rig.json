@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ovenbird",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        350,
+        480
+      ],
+      "at": [
+        411,
+        721
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        98,
+        110
+      ],
+      "at": [
+        664,
+        676
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        218,
+        229
+      ],
+      "at": [
+        165,
+        42
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}
