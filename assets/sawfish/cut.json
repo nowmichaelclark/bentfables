@@ -1,0 +1,126 @@
+{
+  "figure": "sawfish",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sawfish-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Sawfish_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "cbab6c41094062a72a3198ffd8d95e62cf8fe16df6bb843e3e8eba908eebbfd6"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pin": [
+        758,
+        84
+      ],
+      "polygon": [
+        [
+          758,
+          60
+        ],
+        [
+          943,
+          22
+        ],
+        [
+          874,
+          137
+        ],
+        [
+          758,
+          108
+        ],
+        [
+          752,
+          107
+        ],
+        [
+          746,
+          104
+        ],
+        [
+          741,
+          100
+        ],
+        [
+          738,
+          96
+        ],
+        [
+          735,
+          90
+        ],
+        [
+          734,
+          84
+        ],
+        [
+          735,
+          77
+        ],
+        [
+          738,
+          72
+        ],
+        [
+          741,
+          67
+        ],
+        [
+          746,
+          63
+        ],
+        [
+          752,
+          60
+        ]
+      ],
+      "z": 5
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        117
+      ],
+      [
+        403,
+        117
+      ],
+      [
+        420,
+        149
+      ],
+      [
+        470,
+        163
+      ],
+      [
+        960,
+        163
+      ],
+      [
+        960,
+        394
+      ],
+      [
+        0,
+        394
+      ]
+    ]
+  ]
+}

@@ -202,6 +202,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Victoria_%28PSF%29.png/1920px-Victoria_%28PSF%29.png"
  },
+ "caterpillar": {
+  "picture": "~/.cache/bentfables/sources/puppets/silkworm.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Silkworm_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Silkworm (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Silkworm_%28PSF%29.png/1920px-Silkworm_%28PSF%29.png"
+ },
  "cicada": {
   "picture": "~/.cache/bentfables/sources/puppets/cicada.png",
   "page": "https://commons.wikimedia.org/wiki/File:Seventeen-year_old_cicada_(PSF).png",
@@ -209,6 +217,14 @@
   "what": "Seventeen-year old cicada (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Seventeen-year_old_cicada_%28PSF%29.png/1280px-Seventeen-year_old_cicada_%28PSF%29.png"
+ },
+ "clapper-rail": {
+  "picture": "~/.cache/bentfables/sources/puppets/rail-bird.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Rail_-_Bird_1_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Rail - Bird 1 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Rail_-_Bird_1_%28PSF%29.png/1920px-Rail_-_Bird_1_%28PSF%29.png"
  },
  "cod": {
   "picture": "~/.cache/bentfables/sources/puppets/cod.jpg",
@@ -363,6 +379,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Deer_%28PSF%29.png/1920px-Deer_%28PSF%29.png"
  },
+ "doberman": {
+  "picture": "~/.cache/bentfables/sources/puppets/doberman.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Doberman_Pinscher_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Doberman Pinscher (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Doberman_Pinscher_%28PSF%29.png/1920px-Doberman_Pinscher_%28PSF%29.png"
+ },
  "doe": {
   "picture": "~/.cache/bentfables/sources/puppets/doe1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Doe_1_(PSF).png",
@@ -426,6 +450,14 @@
   "what": "Dragonfly (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Dragonfly_%28PSF%29.png/1920px-Dragonfly_%28PSF%29.png"
+ },
+ "dragonfly-large": {
+  "picture": "~/.cache/bentfables/sources/puppets/dragonfly3.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Dragonfly_3_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Dragonfly 3 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Dragonfly_3_%28PSF%29.png/1920px-Dragonfly_3_%28PSF%29.png"
  },
  "drum-major": {
   "picture": "~/.cache/bentfables/sources/puppets/drum-major.png",
@@ -611,6 +643,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Stoop_%28PSF%29.png/1920px-Stoop_%28PSF%29.png"
  },
+ "garfish": {
+  "picture": "~/.cache/bentfables/sources/puppets/garfish.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Garfish_(Atlantic_Needlefish)_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Garfish (Atlantic Needlefish) (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Garfish_%28Atlantic_Needlefish%29_%28PSF%29.png/1920px-Garfish_%28Atlantic_Needlefish%29_%28PSF%29.png"
+ },
  "gentleman": {
   "picture": "~/.cache/bentfables/sources/puppets/prince-albert-coat.png",
   "page": "https://commons.wikimedia.org/wiki/File:Prince_Albert_Coat_(PSF).png",
@@ -691,6 +731,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Grebe_%28PSF%29.png/1920px-Grebe_%28PSF%29.png"
  },
+ "greyhound": {
+  "picture": "~/.cache/bentfables/sources/puppets/greyhound.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Greyhound_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Greyhound (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Greyhound_%28PSF%29.png/1920px-Greyhound_%28PSF%29.png"
+ },
  "grosbeak": {
   "picture": "~/.cache/bentfables/sources/puppets/grosbeak.png",
   "page": "https://commons.wikimedia.org/wiki/File:Grossbeak_(PSF).png",
@@ -714,6 +762,14 @@
   "what": "Guinea Fowl (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Guinea_Fowl_%28PSF%29.png/1920px-Guinea_Fowl_%28PSF%29.png"
+ },
+ "guinea-pig": {
+  "picture": "~/.cache/bentfables/sources/puppets/guinea-pig.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Guinea_Pig_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Guinea Pig (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Guinea_Pig_%28PSF%29.png/1280px-Guinea_Pig_%28PSF%29.png"
  },
  "guitar-player": {
   "picture": "~/.cache/bentfables/sources/puppets/guitar.png",
@@ -779,6 +835,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Barrow_%28PSF%29.png/1920px-Barrow_%28PSF%29.png"
  },
+ "hellbender": {
+  "picture": "~/.cache/bentfables/sources/puppets/hellbender.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Hellbender_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Hellbender (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Hellbender_%28PSF%29.png/1920px-Hellbender_%28PSF%29.png"
+ },
  "hereford": {
   "picture": "~/.cache/bentfables/sources/puppets/hereford.png",
   "page": "https://commons.wikimedia.org/wiki/File:Hereford_(PSF).png",
@@ -786,6 +850,14 @@
   "what": "Hereford (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Hereford_%28PSF%29.png/1920px-Hereford_%28PSF%29.png"
+ },
+ "hermit-crab": {
+  "picture": "~/.cache/bentfables/sources/puppets/hermit-crab.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Hermitcrab1_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Hermitcrab1 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Hermitcrab1_%28PSF%29.png/1280px-Hermitcrab1_%28PSF%29.png"
  },
  "heron": {
   "picture": "~/.cache/bentfables/sources/puppets/heron.png",
@@ -843,6 +915,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Horse_%28PSF%29.png/1920px-Horse_%28PSF%29.png"
  },
+ "horsefly": {
+  "picture": "~/.cache/bentfables/sources/puppets/horsefly.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Horsefly_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Horsefly (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Horsefly_%28PSF%29.png/960px-Horsefly_%28PSF%29.png"
+ },
  "houseboat": {
   "picture": "~/.cache/bentfables/sources/puppets/houseboat.png",
   "page": "https://commons.wikimedia.org/wiki/File:Houseboat_(PSF).png",
@@ -883,6 +963,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Ibis_%28PSF%29.png/1920px-Ibis_%28PSF%29.png"
  },
+ "irish-setter": {
+  "picture": "~/.cache/bentfables/sources/puppets/irish-setter.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Irish_Setter_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Irish Setter (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Irish_Setter_%28PSF%29.png/1920px-Irish_Setter_%28PSF%29.png"
+ },
  "killdeer": {
   "picture": "~/.cache/bentfables/sources/puppets/killdeer.png",
   "page": "https://commons.wikimedia.org/wiki/File:Killdeer_(PSF).png",
@@ -922,6 +1010,14 @@
   "what": "Rail - Bird 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Rail_-_Bird_2_%28PSF%29.png/1280px-Rail_-_Bird_2_%28PSF%29.png"
+ },
+ "marten": {
+  "picture": "~/.cache/bentfables/sources/puppets/marten.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Marten_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Marten (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Marten_%28PSF%29.png/1920px-Marten_%28PSF%29.png"
  },
  "mason-wasp": {
   "picture": "~/.cache/bentfables/sources/puppets/mason-wasp.png",
@@ -1283,6 +1379,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Raven_1_%28PSF%29.png/1920px-Raven_1_%28PSF%29.png"
  },
+ "raven-branch": {
+  "picture": "~/.cache/bentfables/sources/puppets/raven2.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Raven_on_a_branch_(line_art)_(PSF_R750001_(cropped)).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Raven on a branch (line art) (PSF R750001 (cropped))",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Raven_on_a_branch_%28line_art%29_%28PSF_R750001_%28cropped%29%29.png/1920px-Raven_on_a_branch_%28line_art%29_%28PSF_R750001_%28cropped%29%29.png"
+ },
  "ringtail": {
   "picture": "~/.cache/bentfables/sources/puppets/ringtail.png",
   "page": "https://commons.wikimedia.org/wiki/File:Ringtail_Cat_(PSF).png",
@@ -1298,6 +1402,14 @@
   "what": "Roach (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Roach_%28PSF%29.png/1920px-Roach_%28PSF%29.png"
+ },
+ "roadster": {
+  "picture": "~/.cache/bentfables/sources/puppets/roadster.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Roadster_1924_Model(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Roadster 1924 Model(PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Roadster_1924_Model%28PSF%29.png/1920px-Roadster_1924_Model%28PSF%29.png"
  },
  "robin": {
   "picture": "~/.cache/bentfables/sources/puppets/robin1.png",
@@ -1323,6 +1435,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Rowboat_%28line_art%29_%28PSF_R-790006_%28cropped%29%29.png/1920px-Rowboat_%28line_art%29_%28PSF_R-790006_%28cropped%29%29.png"
  },
+ "saint-bernard": {
+  "picture": "~/.cache/bentfables/sources/puppets/saint-bernard.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint_Bernard_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Saint Bernard (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Saint_Bernard_%28PSF%29.png/1920px-Saint_Bernard_%28PSF%29.png"
+ },
+ "salmon": {
+  "picture": "~/.cache/bentfables/sources/puppets/salmon.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Salmon_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Salmon (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Salmon_%28PSF%29.png/1920px-Salmon_%28PSF%29.png"
+ },
  "sandpiper": {
   "picture": "~/.cache/bentfables/sources/puppets/sandpiper.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sandpiper_(PSF).png",
@@ -1338,6 +1466,14 @@
   "what": "Sapsucker (line art) (PSF S-800013 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Sapsucker_%28line_art%29_%28PSF_S-800013_%28cropped%29%29.png/1920px-Sapsucker_%28line_art%29_%28PSF_S-800013_%28cropped%29%29.png"
+ },
+ "sawfish": {
+  "picture": "~/.cache/bentfables/sources/puppets/sawfish.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Sawfish_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Sawfish (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Sawfish_%28PSF%29.png/1920px-Sawfish_%28PSF%29.png"
  },
  "scarecrow": {
   "picture": "~/.cache/bentfables/sources/puppets/scarecrow.png",
@@ -1418,6 +1554,14 @@
   "what": "Sheep (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Sheep_%28PSF%29.png/1280px-Sheep_%28PSF%29.png"
+ },
+ "sheep-standing": {
+  "picture": "~/.cache/bentfables/sources/puppets/sheep2.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Sheep_2_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Sheep 2 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Sheep_2_%28PSF%29.png/1280px-Sheep_2_%28PSF%29.png"
  },
  "sheldrake": {
   "picture": "~/.cache/bentfables/sources/puppets/sheldrake.png",
@@ -1522,6 +1666,14 @@
   "what": "Egret 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Egret_2_%28PSF%29.png/1280px-Egret_2_%28PSF%29.png"
+ },
+ "snowy-owl": {
+  "picture": "~/.cache/bentfables/sources/puppets/owl4.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Owl_1558_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Owl 1558 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Owl_1558_%28PSF%29.png/1920px-Owl_1558_%28PSF%29.png"
  },
  "sparrow": {
   "picture": "~/.cache/bentfables/sources/puppets/sparrow.png",
@@ -1699,6 +1851,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Swift1_%28PSF%29.png/1920px-Swift1_%28PSF%29.png"
  },
+ "swordfish": {
+  "picture": "~/.cache/bentfables/sources/puppets/swordfish2.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Swordfish_2_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Swordfish 2 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Swordfish_2_%28PSF%29.png/1920px-Swordfish_2_%28PSF%29.png"
+ },
  "tadpole": {
   "picture": "~/.cache/bentfables/sources/puppets/tadpole.png",
   "page": "https://commons.wikimedia.org/wiki/File:Tadpole_(PSF).png",
@@ -1787,6 +1947,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Tortoise_%28PSF%29.png/1920px-Tortoise_%28PSF%29.png"
  },
+ "towhee": {
+  "picture": "~/.cache/bentfables/sources/puppets/towhee.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Towhee_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Towhee (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Towhee_%28PSF%29.png/1920px-Towhee_%28PSF%29.png"
+ },
  "tractor": {
   "picture": "~/.cache/bentfables/sources/puppets/tractor.png",
   "page": "https://commons.wikimedia.org/wiki/File:Tractor_(PSF).png",
@@ -1851,6 +2019,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Turkey_Buzzard_%28PSF%29.png/1920px-Turkey_Buzzard_%28PSF%29.png"
  },
+ "turtle-dove": {
+  "picture": "~/.cache/bentfables/sources/puppets/turtle-dove.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Turtle_Dove_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Turtle Dove (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Turtle_Dove_%28PSF%29.png/1920px-Turtle_Dove_%28PSF%29.png"
+ },
  "ukulele-player": {
   "picture": "~/.cache/bentfables/sources/puppets/ukulele-player.png",
   "page": "https://commons.wikimedia.org/wiki/File:Woman_playing_ukulele_(line_art)_(PSF_U-980001_(cropped)).png",
@@ -1858,6 +2034,14 @@
   "what": "Woman playing ukulele (line art) (PSF U-980001 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Woman_playing_ukulele_%28line_art%29_%28PSF_U-980001_%28cropped%29%29.png/1920px-Woman_playing_ukulele_%28line_art%29_%28PSF_U-980001_%28cropped%29%29.png"
+ },
+ "underwing-moth": {
+  "picture": "~/.cache/bentfables/sources/puppets/underwing-moth.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Underwing_Moth_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Underwing Moth (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Underwing_Moth_%28PSF%29.png/1280px-Underwing_Moth_%28PSF%29.png"
  },
  "unicyclist": {
   "picture": "~/.cache/bentfables/sources/puppets/unicycle.png",
@@ -1914,6 +2098,14 @@
   "what": "Weakfish (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Weakfish_%28PSF%29.png/1920px-Weakfish_%28PSF%29.png"
+ },
+ "weasel": {
+  "picture": "~/.cache/bentfables/sources/puppets/ermine.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Ermine_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Ermine (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Ermine_%28PSF%29.png/1920px-Ermine_%28PSF%29.png"
  },
  "weimaraner": {
   "picture": "~/.cache/bentfables/sources/puppets/weimaraner.png",

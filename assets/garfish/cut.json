@@ -1,0 +1,95 @@
+{
+  "figure": "garfish",
+  "source": {
+    "path": "~/.cache/bentfables/sources/garfish-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Garfish_(Atlantic_Needlefish)_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "e47fcff3ffa774afa873d2aed8caa2d9618021ac14d51264c5790e57767ed386"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pin": [
+        204,
+        285
+      ],
+      "polygon": [
+        [
+          204,
+          252
+        ],
+        [
+          84,
+          131
+        ],
+        [
+          65,
+          415
+        ],
+        [
+          204,
+          319
+        ],
+        [
+          212,
+          318
+        ],
+        [
+          220,
+          314
+        ],
+        [
+          227,
+          309
+        ],
+        [
+          233,
+          302
+        ],
+        [
+          236,
+          294
+        ],
+        [
+          237,
+          285
+        ],
+        [
+          236,
+          276
+        ],
+        [
+          233,
+          268
+        ],
+        [
+          227,
+          261
+        ],
+        [
+          220,
+          256
+        ],
+        [
+          212,
+          253
+        ]
+      ],
+      "z": 5
+    }
+  ],
+  "trim": null
+}

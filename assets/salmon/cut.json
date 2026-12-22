@@ -1,0 +1,174 @@
+{
+  "figure": "salmon",
+  "source": {
+    "path": "~/.cache/bentfables/sources/salmon-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Salmon_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "91b29578b8e5fc016bee82e9ccd1c3019fd5460f93ade9f94b45815b483dd240"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pin": [
+        797,
+        141
+      ],
+      "polygon": [
+        [
+          797,
+          104
+        ],
+        [
+          955,
+          21
+        ],
+        [
+          911,
+          143
+        ],
+        [
+          969,
+          262
+        ],
+        [
+          797,
+          178
+        ],
+        [
+          787,
+          176
+        ],
+        [
+          778,
+          173
+        ],
+        [
+          771,
+          167
+        ],
+        [
+          765,
+          159
+        ],
+        [
+          761,
+          150
+        ],
+        [
+          760,
+          141
+        ],
+        [
+          761,
+          131
+        ],
+        [
+          765,
+          122
+        ],
+        [
+          771,
+          115
+        ],
+        [
+          778,
+          109
+        ],
+        [
+          787,
+          105
+        ]
+      ],
+      "z": 5
+    },
+    {
+      "name": "fin",
+      "parent": "body",
+      "pin": [
+        459,
+        241
+      ],
+      "polygon": [
+        [
+          482,
+          240
+        ],
+        [
+          546,
+          323
+        ],
+        [
+          503,
+          343
+        ],
+        [
+          439,
+          296
+        ],
+        [
+          437,
+          242
+        ],
+        [
+          437,
+          236
+        ],
+        [
+          439,
+          231
+        ],
+        [
+          443,
+          226
+        ],
+        [
+          447,
+          222
+        ],
+        [
+          453,
+          219
+        ],
+        [
+          458,
+          218
+        ],
+        [
+          464,
+          219
+        ],
+        [
+          470,
+          221
+        ],
+        [
+          475,
+          224
+        ],
+        [
+          478,
+          229
+        ],
+        [
+          481,
+          234
+        ]
+      ],
+      "z": 3
+    }
+  ],
+  "trim": null
+}

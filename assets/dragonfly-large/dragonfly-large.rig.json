@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dragonfly-large",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        215,
+        217
+      ],
+      "at": [
+        429,
+        465
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing_1",
+      "file": "parts/wing_1.png",
+      "parent": "body",
+      "pin": [
+        195,
+        317
+      ],
+      "at": [
+        257,
+        118
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "wing_2",
+      "file": "parts/wing_2.png",
+      "parent": "body",
+      "pin": [
+        293,
+        260
+      ],
+      "at": [
+        243,
+        157
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "wing_3",
+      "file": "parts/wing_3.png",
+      "parent": "body",
+      "pin": [
+        25,
+        25
+      ],
+      "at": [
+        315,
+        179
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "wing_4",
+      "file": "parts/wing_4.png",
+      "parent": "body",
+      "pin": [
+        95,
+        21
+      ],
+      "at": [
+        284,
+        224
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

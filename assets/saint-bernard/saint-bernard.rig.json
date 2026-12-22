@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "saint-bernard",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        396,
+        333
+      ],
+      "at": [
+        485,
+        454
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        68,
+        70
+      ],
+      "at": [
+        578,
+        388
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        44,
+        48
+      ],
+      "at": [
+        -3,
+        541
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        118,
+        184
+      ],
+      "at": [
+        671,
+        66
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        83,
+        34
+      ],
+      "at": [
+        8,
+        297
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        4
+      ]
+    }
+  ]
+}

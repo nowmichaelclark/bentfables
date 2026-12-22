@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "raven-branch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        432,
+        287
+      ],
+      "at": [
+        491,
+        343
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        179,
+        84
+      ],
+      "at": [
+        164,
+        415
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        101,
+        128
+      ],
+      "at": [
+        603,
+        72
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

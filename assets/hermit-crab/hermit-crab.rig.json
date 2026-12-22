@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-crab",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        470,
+        370
+      ],
+      "at": [
+        477,
+        373
+      ],
+      "z": 4
+    },
+    {
+      "name": "claw",
+      "file": "parts/claw.png",
+      "parent": "body",
+      "pin": [
+        56,
+        47
+      ],
+      "at": [
+        292,
+        527
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "claw_far",
+      "file": "parts/claw_far.png",
+      "parent": "body",
+      "pin": [
+        61,
+        51
+      ],
+      "at": [
+        113,
+        530
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

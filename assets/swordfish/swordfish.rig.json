@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "swordfish",
+  "parts": [
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        38,
+        38
+      ],
+      "at": [
+        433,
+        261
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        452,
+        157
+      ],
+      "at": [
+        471,
+        170
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        33,
+        126
+      ],
+      "at": [
+        797,
+        189
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

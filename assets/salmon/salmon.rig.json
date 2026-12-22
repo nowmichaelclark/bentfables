@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "salmon",
+  "parts": [
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        29,
+        30
+      ],
+      "at": [
+        446,
+        239
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        448,
+        143
+      ],
+      "at": [
+        461,
+        145
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        43,
+        96
+      ],
+      "at": [
+        784,
+        139
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

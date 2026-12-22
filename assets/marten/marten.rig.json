@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "marten",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        274,
+        172
+      ],
+      "at": [
+        504,
+        233
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        238,
+        50
+      ],
+      "at": [
+        53,
+        184
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        58,
+        98
+      ],
+      "at": [
+        476,
+        170
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

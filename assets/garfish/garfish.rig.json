@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "garfish",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        472,
+        201
+      ],
+      "at": [
+        482,
+        217
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        127,
+        140
+      ],
+      "at": [
+        194,
+        269
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hellbender",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        266,
+        189
+      ],
+      "at": [
+        422,
+        224
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        68,
+        62
+      ],
+      "at": [
+        511,
+        80
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        59,
+        46
+      ],
+      "at": [
+        66,
+        359
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        103,
+        62
+      ],
+      "at": [
+        -25,
+        311
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}
