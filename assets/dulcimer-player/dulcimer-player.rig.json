@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dulcimer-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        476,
+        371
+      ],
+      "at": [
+        478,
+        651
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        228,
+        284
+      ],
+      "at": [
+        488,
+        24
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hand",
+      "file": "parts/hand.png",
+      "parent": "body",
+      "pin": [
+        68,
+        68
+      ],
+      "at": [
+        217,
+        319
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "hand_far",
+      "file": "parts/hand_far.png",
+      "parent": "body",
+      "pin": [
+        225,
+        62
+      ],
+      "at": [
+        713,
+        320
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

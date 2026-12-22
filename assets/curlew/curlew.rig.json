@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "curlew",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        67,
+        29
+      ],
+      "at": [
+        314,
+        286
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        318,
+        162
+      ],
+      "at": [
+        626,
+        351
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        120,
+        29
+      ],
+      "at": [
+        256,
+        291
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        299,
+        127
+      ],
+      "at": [
+        60,
+        -6
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

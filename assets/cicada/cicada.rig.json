@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cicada",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        177,
+        167
+      ],
+      "at": [
+        408,
+        241
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        35,
+        174
+      ],
+      "at": [
+        327,
+        128
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        371,
+        153
+      ],
+      "at": [
+        232,
+        128
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

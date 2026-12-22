@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "faun",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        288,
+        531
+      ],
+      "at": [
+        651,
+        776
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        322,
+        80
+      ],
+      "at": [
+        179,
+        686
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        143,
+        40
+      ],
+      "at": [
+        426,
+        662
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        33,
+        66
+      ],
+      "at": [
+        464,
+        394
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        191,
+        300
+      ],
+      "at": [
+        187,
+        89
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        459,
+        78
+      ],
+      "at": [
+        126,
+        204
+      ],
+      "z": 6,
+      "limit": [
+        -14,
+        10
+      ]
+    }
+  ]
+}

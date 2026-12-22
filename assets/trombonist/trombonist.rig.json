@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trombonist",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        283,
+        253
+      ],
+      "at": [
+        309,
+        265
+      ],
+      "z": 4
+    },
+    {
+      "name": "slide",
+      "file": "parts/slide.png",
+      "parent": "body",
+      "pin": [
+        52,
+        51
+      ],
+      "at": [
+        459,
+        221
+      ],
+      "z": 6,
+      "limit": [
+        -2,
+        2
+      ]
+    }
+  ]
+}

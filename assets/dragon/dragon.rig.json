@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dragon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        422,
+        293
+      ],
+      "at": [
+        530,
+        294
+      ],
+      "z": 4
+    },
+    {
+      "name": "head_side",
+      "file": "parts/head_side.png",
+      "parent": "body",
+      "pin": [
+        207,
+        50
+      ],
+      "at": [
+        122,
+        154
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        40,
+        135
+      ],
+      "at": [
+        522,
+        411
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "figure": "trombonist",
+  "source": {
+    "path": "~/.cache/bentfables/sources/trombonist-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Trombone_2_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "524c6b860fff1dbfcf8b21f7540b6ea4cc263c8956382825fb1283bf162c6084"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "slide",
+      "parent": "body",
+      "pin": [
+        485,
+        233
+      ],
+      "polygon": [
+        [
+          485,
+          187
+        ],
+        [
+          967,
+          206
+        ],
+        [
+          966,
+          292
+        ],
+        [
+          485,
+          278
+        ],
+        [
+          473,
+          277
+        ],
+        [
+          462,
+          272
+        ],
+        [
+          453,
+          265
+        ],
+        [
+          445,
+          256
+        ],
+        [
+          441,
+          245
+        ],
+        [
+          439,
+          233
+        ],
+        [
+          441,
+          221
+        ],
+        [
+          445,
+          210
+        ],
+        [
+          453,
+          201
+        ],
+        [
+          462,
+          193
+        ],
+        [
+          473,
+          189
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

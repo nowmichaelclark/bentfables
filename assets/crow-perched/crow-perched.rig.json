@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crow-perched",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        435,
+        505
+      ],
+      "at": [
+        473,
+        788
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        155,
+        204
+      ],
+      "at": [
+        231,
+        11
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}
