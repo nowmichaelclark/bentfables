@@ -342,14 +342,6 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Blackberry_%28PSF%29.png/1280px-Blackberry_%28PSF%29.png",
   "gap": 1
  },
- "blackbird": {
-  "picture": "~/.cache/bentfables/sources/puppets/blackbird.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Blackbird_(PSF).png",
-  "author": "Pearson Scott Foresman",
-  "what": "Blackbird (PSF)",
-  "licence": "Public domain",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Blackbird_%28PSF%29.png/1920px-Blackbird_%28PSF%29.png"
- },
  "bobcat": {
   "picture": "~/.cache/bentfables/sources/puppets/lynx.png",
   "page": "https://commons.wikimedia.org/wiki/File:Lynx_(PSF).png",
@@ -2514,15 +2506,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:Arboretum_megafauna_(2693555728).jpg",
   "model": true
  },
- "photo-deer-grass": {
-  "picture": "~/.cache/bentfables/sources/puppets/photo-deer-grass.png",
-  "page": "https://commons.wikimedia.org/wiki/File:%22Crown_Head%22_(51382475495).jpg",
-  "author": "yrj\u00f6 jyske from Finland",
-  "what": "white-tailed buck in grass",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:%22Crown_Head%22_(51382475495).jpg",
-  "model": true
- },
  "photo-hay-bale": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-hay-bale.png",
   "page": "https://commons.wikimedia.org/wiki/File:Hay_Rolls_(41577912950).jpg",
@@ -2577,42 +2560,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:Virginia_opossum_(52324481568).jpg",
   "model": true
  },
- "photo-pumpkin": {
-  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "author": "Maja Dumat from Deutschland (Germany)",
-  "what": "five small pumpkins and squash on a plain table",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "model": true
- },
- "photo-pumpkin-small": {
-  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-small.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "author": "Maja Dumat from Deutschland (Germany)",
-  "what": "five small pumpkins and squash on a plain table",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "model": true
- },
- "photo-pumpkin-striped": {
-  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-striped.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "author": "Maja Dumat from Deutschland (Germany)",
-  "what": "five small pumpkins and squash on a plain table",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "model": true
- },
- "photo-pumpkin-white": {
-  "picture": "~/.cache/bentfables/sources/puppets/photo-pumpkin-white.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "author": "Maja Dumat from Deutschland (Germany)",
-  "what": "five small pumpkins and squash on a plain table",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "model": true
- },
  "photo-scarecrow": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-scarecrow.png",
   "page": "https://commons.wikimedia.org/wiki/File:Scarecrow,_Farm_Museum_at_Humpback_Rocks_Visitor_Center,_Blue_Ridge_Parkway.jpg",
@@ -2620,15 +2567,6 @@
   "what": "scarecrow in a farm garden",
   "licence": "CC0",
   "url": "https://commons.wikimedia.org/wiki/File:Scarecrow,_Farm_Museum_at_Humpback_Rocks_Visitor_Center,_Blue_Ridge_Parkway.jpg",
-  "model": true
- },
- "photo-squash": {
-  "picture": "~/.cache/bentfables/sources/puppets/photo-squash.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
-  "author": "Maja Dumat from Deutschland (Germany)",
-  "what": "five small pumpkins and squash on a plain table",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Bunte_K%C3%BCrbisvielfalt_(44743190241).jpg",
   "model": true
  },
  "photo-tractor": {
@@ -2656,24 +2594,6 @@
   "what": "single tree in October, standing in water",
   "licence": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Breda_Galderse_Heide_2024-10-05-2_(cropped).jpg",
-  "model": true
- },
- "photo-truck": {
-  "picture": "~/.cache/bentfables/sources/puppets/photo-truck.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Reo_Speedwagon_D19XA_pickup_truck_(3661099261).jpg",
-  "author": "dave_7 from Lethbridge, Canada",
-  "what": "old pickup truck",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Reo_Speedwagon_D19XA_pickup_truck_(3661099261).jpg",
-  "model": true
- },
- "photo-truck-tank": {
-  "picture": "~/.cache/bentfables/sources/puppets/photo-truck-tank.png",
-  "page": "https://commons.wikimedia.org/wiki/File:OLD_WATER_TRUCK,_Near_Cottonwood_Spring,_Carrizo_Plain_Nat_Mon_-03_(4089821587).jpg",
-  "author": "ALAN SCHMIERER",
-  "what": "old water truck",
-  "licence": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:OLD_WATER_TRUCK,_Near_Cottonwood_Spring,_Carrizo_Plain_Nat_Mon_-03_(4089821587).jpg",
   "model": true
  },
  "photo-turkey": {
@@ -4508,14 +4428,6 @@
   "what": "Loom (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Loom_%28PSF%29.png/1920px-Loom_%28PSF%29.png"
- },
- "web": {
-  "picture": "~/.cache/bentfables/sources/puppets/web.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Web_(PSF).png",
-  "author": "Pearson Scott Foresman",
-  "what": "Web (PSF)",
-  "licence": "Public domain",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Web_%28PSF%29.png/1920px-Web_%28PSF%29.png"
  },
  "weeping-willow": {
   "picture": "~/.cache/bentfables/sources/puppets/weeping-willow.png",

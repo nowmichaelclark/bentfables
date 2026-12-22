@@ -105,67 +105,41 @@
    "z": 5
   },
   {
-   "name": "photo-pumpkin",
-   "rig": "../assets/photo-pumpkin/photo-pumpkin.rig.json",
+   "name": "jack2",
+   "rig": "../assets/photo-jack-o-lantern/photo-jack-o-lantern.rig.json",
    "at": [
-    2478.05,
-    1801.53
+    2918.53,
+    1793.61
    ],
    "scale": [
-    0.5598,
-    0.5598
+    -0.4508,
+    0.4508
    ],
    "z": 6
   },
   {
-   "name": "photo-pumpkin-white",
-   "rig": "../assets/photo-pumpkin-white/photo-pumpkin-white.rig.json",
+   "name": "jack3",
+   "rig": "../assets/photo-jack-o-lantern/photo-jack-o-lantern.rig.json",
    "at": [
-    1889.9,
-    1868.12
+    348.4,
+    1812.42
    ],
    "scale": [
-    0.4563,
-    0.4563
-   ],
-   "z": 6
-  },
-  {
-   "name": "photo-pumpkin-striped",
-   "rig": "../assets/photo-pumpkin-striped/photo-pumpkin-striped.rig.json",
-   "at": [
-    404.48,
-    1833.43
-   ],
-   "scale": [
-    0.4602,
-    0.4602
+    0.4174,
+    0.4174
    ],
    "z": 5
   },
   {
-   "name": "photo-squash",
-   "rig": "../assets/photo-squash/photo-squash.rig.json",
+   "name": "photo-tractor",
+   "rig": "../assets/photo-tractor/photo-tractor.rig.json",
    "at": [
-    673.44,
-    1923.6
+    813.94,
+    1470.0
    ],
    "scale": [
-    0.3167,
-    0.3167
-   ],
-   "z": 6
-  },
-  {
-   "name": "photo-truck",
-   "rig": "../assets/photo-truck/photo-truck.rig.json",
-   "at": [
-    747.46,
-    1366.58
-   ],
-   "scale": [
-    1.1325,
-    1.1325
+    0.3219,
+    0.3219
    ],
    "z": -2
   },
@@ -2497,15 +2471,6 @@
   },
   {
    "t": 0,
-   "who": "photo-truck",
-   "move": [
-    2300,
-    0
-   ],
-   "ease": "inout"
-  },
-  {
-   "t": 0,
    "who": "photo-turkey-walking",
    "move": [
     -2000,
@@ -3077,15 +3042,6 @@
    "ease": "inout"
   },
   {
-   "t": 1,
-   "who": "photo-truck",
-   "move": [
-    2300,
-    0
-   ],
-   "ease": "step"
-  },
-  {
    "t": 1.023,
    "who": "leaf37",
    "move": [
@@ -3126,15 +3082,6 @@
    "ease": "inout"
   },
   {
-   "t": 1.149,
-   "who": "photo-truck",
-   "move": [
-    2202.13,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 1.161,
    "who": "leaf23",
    "move": [
@@ -3172,15 +3119,6 @@
    "ease": "step"
   },
   {
-   "t": 1.298,
-   "who": "photo-truck",
-   "move": [
-    2104.26,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 1.366,
    "who": "leaf0",
    "move": [
@@ -3189,15 +3127,6 @@
    ],
    "turn": 369.59,
    "ease": "inout"
-  },
-  {
-   "t": 1.447,
-   "who": "photo-truck",
-   "move": [
-    2006.38,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 1.477,
@@ -3240,15 +3169,6 @@
    "ease": "inout"
   },
   {
-   "t": 1.596,
-   "who": "photo-truck",
-   "move": [
-    1908.51,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 1.679,
    "who": "leaf33",
    "move": [
@@ -3267,15 +3187,6 @@
    ],
    "turn": 114.91,
    "ease": "inout"
-  },
-  {
-   "t": 1.745,
-   "who": "photo-truck",
-   "move": [
-    1810.64,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 1.745,
@@ -3306,15 +3217,6 @@
    ],
    "turn": 344.64,
    "ease": "inout"
-  },
-  {
-   "t": 1.894,
-   "who": "photo-truck",
-   "move": [
-    1712.77,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 1.901,
@@ -3367,15 +3269,6 @@
    "ease": "inout"
   },
   {
-   "t": 2.043,
-   "who": "photo-truck",
-   "move": [
-    1614.89,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 2.045,
    "who": "leaf0",
    "move": [
@@ -3394,15 +3287,6 @@
    ],
    "turn": 216.11,
    "ease": "step"
-  },
-  {
-   "t": 2.191,
-   "who": "photo-truck",
-   "move": [
-    1517.02,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 2.196,
@@ -3455,15 +3339,6 @@
    "ease": "step"
   },
   {
-   "t": 2.34,
-   "who": "photo-truck",
-   "move": [
-    1419.15,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 2.366,
    "who": "leaf37",
    "move": [
@@ -3504,15 +3379,6 @@
    "ease": "inout"
   },
   {
-   "t": 2.489,
-   "who": "photo-truck",
-   "move": [
-    1321.28,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 2.508,
    "who": "leaf3",
    "move": [
@@ -3551,15 +3417,6 @@
    ],
    "turn": 2.91,
    "ease": "inout"
-  },
-  {
-   "t": 2.638,
-   "who": "photo-truck",
-   "move": [
-    1223.4,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 2.639,
@@ -3622,15 +3479,6 @@
    "ease": "inout"
   },
   {
-   "t": 2.787,
-   "who": "photo-truck",
-   "move": [
-    1125.53,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 2.894,
    "who": "leaf36",
    "move": [
@@ -3659,15 +3507,6 @@
    ],
    "turn": -53.56,
    "ease": "inout"
-  },
-  {
-   "t": 2.936,
-   "who": "photo-truck",
-   "move": [
-    1027.66,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 2.973,
@@ -3731,15 +3570,6 @@
    "ease": "inout"
   },
   {
-   "t": 3.085,
-   "who": "photo-truck",
-   "move": [
-    929.79,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 3.15,
    "who": "leaf16",
    "move": [
@@ -3768,15 +3598,6 @@
    ],
    "turn": 356.76,
    "ease": "inout"
-  },
-  {
-   "t": 3.234,
-   "who": "photo-truck",
-   "move": [
-    831.91,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 3.267,
@@ -3829,15 +3650,6 @@
    "ease": "inout"
   },
   {
-   "t": 3.383,
-   "who": "photo-truck",
-   "move": [
-    734.04,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 3.404,
    "who": "leaf0",
    "move": [
@@ -3866,15 +3678,6 @@
    ],
    "turn": 291.6,
    "ease": "inout"
-  },
-  {
-   "t": 3.532,
-   "who": "photo-truck",
-   "move": [
-    636.17,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 3.586,
@@ -3917,15 +3720,6 @@
    "ease": "inout"
   },
   {
-   "t": 3.681,
-   "who": "photo-truck",
-   "move": [
-    538.3,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 3.709,
    "who": "leaf37",
    "move": [
@@ -3961,15 +3755,6 @@
    ],
    "turn": 97.07,
    "ease": "inout"
-  },
-  {
-   "t": 3.83,
-   "who": "photo-truck",
-   "move": [
-    440.43,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 3.851,
@@ -4022,15 +3807,6 @@
    "ease": "inout"
   },
   {
-   "t": 3.979,
-   "who": "photo-truck",
-   "move": [
-    342.55,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 3.997,
    "who": "leaf8",
    "move": [
@@ -4061,15 +3837,6 @@
    "ease": "inout"
   },
   {
-   "t": 4.128,
-   "who": "photo-truck",
-   "move": [
-    244.68,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 4.176,
    "who": "leaf14",
    "move": [
@@ -4078,15 +3845,6 @@
    ],
    "turn": 203.85,
    "ease": "inout"
-  },
-  {
-   "t": 4.277,
-   "who": "photo-truck",
-   "move": [
-    146.81,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 4.278,
@@ -4139,15 +3897,6 @@
    "ease": "inout"
   },
   {
-   "t": 4.426,
-   "who": "photo-truck",
-   "move": [
-    48.94,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 4.46,
    "who": "leaf33",
    "move": [
@@ -4186,15 +3935,6 @@
    ],
    "turn": 42.83,
    "ease": "inout"
-  },
-  {
-   "t": 4.574,
-   "who": "photo-truck",
-   "move": [
-    -48.94,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 4.587,
@@ -4257,15 +3997,6 @@
    "ease": "inout"
   },
   {
-   "t": 4.723,
-   "who": "photo-truck",
-   "move": [
-    -146.81,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 4.785,
    "who": "leaf1",
    "move": [
@@ -4284,15 +4015,6 @@
    ],
    "turn": 256.54,
    "ease": "inout"
-  },
-  {
-   "t": 4.872,
-   "who": "photo-truck",
-   "move": [
-    -244.68,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 4.908,
@@ -4336,15 +4058,6 @@
    "ease": "inout"
   },
   {
-   "t": 5.021,
-   "who": "photo-truck",
-   "move": [
-    -342.55,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 5.053,
    "who": "leaf37",
    "move": [
@@ -4373,15 +4086,6 @@
    ],
    "turn": 89.77,
    "ease": "inout"
-  },
-  {
-   "t": 5.17,
-   "who": "photo-truck",
-   "move": [
-    -440.43,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 5.254,
@@ -4434,15 +4138,6 @@
    "ease": "inout"
   },
   {
-   "t": 5.319,
-   "who": "photo-truck",
-   "move": [
-    -538.3,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 5.347,
    "who": "leaf8",
    "move": [
@@ -4473,15 +4168,6 @@
    "ease": "inout"
   },
   {
-   "t": 5.468,
-   "who": "photo-truck",
-   "move": [
-    -636.17,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 5.514,
    "who": "leaf32",
    "move": [
@@ -4490,15 +4176,6 @@
    ],
    "turn": 317.8,
    "ease": "inout"
-  },
-  {
-   "t": 5.617,
-   "who": "photo-truck",
-   "move": [
-    -734.04,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 5.641,
@@ -4531,15 +4208,6 @@
    "ease": "inout"
   },
   {
-   "t": 5.766,
-   "who": "photo-truck",
-   "move": [
-    -831.91,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 5.78,
    "who": "leaf4",
    "move": [
@@ -4558,15 +4226,6 @@
    ],
    "turn": 196.65,
    "ease": "inout"
-  },
-  {
-   "t": 5.915,
-   "who": "photo-truck",
-   "move": [
-    -929.79,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 5.933,
@@ -4666,15 +4325,6 @@
    "ease": "inout"
   },
   {
-   "t": 6.064,
-   "who": "photo-truck",
-   "move": [
-    -1027.66,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 6.091,
    "who": "leaf13",
    "move": [
@@ -4710,15 +4360,6 @@
    "part": "leg",
    "turn": 9,
    "ease": "inout"
-  },
-  {
-   "t": 6.213,
-   "who": "photo-truck",
-   "move": [
-    -1125.53,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 6.25,
@@ -4771,15 +4412,6 @@
    "ease": "inout"
   },
   {
-   "t": 6.362,
-   "who": "photo-truck",
-   "move": [
-    -1223.4,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 6.373,
    "who": "leaf14",
    "move": [
@@ -4788,15 +4420,6 @@
    ],
    "turn": 280.99,
    "ease": "inout"
-  },
-  {
-   "t": 6.511,
-   "who": "photo-truck",
-   "move": [
-    -1321.28,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 6.525,
@@ -4841,15 +4464,6 @@
    ],
    "turn": 71.12,
    "ease": "step"
-  },
-  {
-   "t": 6.66,
-   "who": "photo-truck",
-   "move": [
-    -1419.15,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 6.665,
@@ -4908,15 +4522,6 @@
    "ease": "inout"
   },
   {
-   "t": 6.809,
-   "who": "photo-truck",
-   "move": [
-    -1517.02,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 6.812,
    "who": "leaf1",
    "move": [
@@ -4959,15 +4564,6 @@
    "part": "leg_far",
    "turn": -9,
    "ease": "inout"
-  },
-  {
-   "t": 6.957,
-   "who": "photo-truck",
-   "move": [
-    -1614.89,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 7.0,
@@ -5047,15 +4643,6 @@
    "ease": "inout"
   },
   {
-   "t": 7.106,
-   "who": "photo-truck",
-   "move": [
-    -1712.77,
-    -5
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 7.225,
    "who": "photo-turkey-walking",
    "part": "leg",
@@ -5068,15 +4655,6 @@
    "part": "leg_far",
    "turn": 9,
    "ease": "inout"
-  },
-  {
-   "t": 7.255,
-   "who": "photo-truck",
-   "move": [
-    -1810.64,
-    0
-   ],
-   "ease": "linear"
   },
   {
    "t": 7.308,
@@ -5114,15 +4692,6 @@
    ],
    "turn": 80.3,
    "ease": "inout"
-  },
-  {
-   "t": 7.404,
-   "who": "photo-truck",
-   "move": [
-    -1908.51,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 7.419,
@@ -5174,15 +4743,6 @@
    "ease": "inout"
   },
   {
-   "t": 7.553,
-   "who": "photo-truck",
-   "move": [
-    -2006.38,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 7.561,
    "who": "leaf10",
    "move": [
@@ -5215,15 +4775,6 @@
    ],
    "turn": 133.55,
    "ease": "inout"
-  },
-  {
-   "t": 7.702,
-   "who": "photo-truck",
-   "move": [
-    -2104.26,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 7.725,
@@ -5279,15 +4830,6 @@
    "ease": "inout"
   },
   {
-   "t": 7.851,
-   "who": "photo-truck",
-   "move": [
-    -2202.13,
-    0
-   ],
-   "ease": "linear"
-  },
-  {
    "t": 7.925,
    "who": "photo-turkey-walking",
    "part": "leg",
@@ -5310,15 +4852,6 @@
    ],
    "turn": 63.31,
    "ease": "inout"
-  },
-  {
-   "t": 8.0,
-   "who": "photo-truck",
-   "move": [
-    -2300.0,
-    -5
-   ],
-   "ease": "linear"
   },
   {
    "t": 8.049,
