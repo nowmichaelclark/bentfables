@@ -10,13 +10,13 @@ def sq(v,k=.6):return dict(sy=1-v,sx=1+k*v)
 def dust(s,x,y,t0,h=420,z=8,d=.75,dx=500):
     for sd in(-1,1):s.put('photo-cloud-big',x,y,h,'mid',f=(lambda sd:lambda t:(lambda u:dict(x=sd*dx*(.35+u),y=-90*u,s=.35+.75*u**.5*(1-.5*u*u),turn=sd*30*u,show=0<=u<1))((t-t0)/d))(sd),z=z,flip=sd<0,rate=30)
 def puff(s,x,y,t0,h=260,z=8,d=.8,dx=0,dy=-120,g=1.6):
-    s.put('photo-smoke-low',x,y,h,'mid',f=lambda t:(lambda u:dict(x=dx*u,y=dy*u,s=.35+g*u,show=0<=u<1))((t-t0)/d),z=z,rate=30)
+    s.put('photo-cloud-big',x,y,h*1.5,'mid',f=lambda t:(lambda u:dict(x=dx*u,y=dy*u,s=(.35+g*.6*u)*(1-.6*u**4),turn=25*u,show=0<=u<1))((t-t0)/d),z=z,rate=30)
 SF=['snowflake-3','snowflake-4','snowflake-5','snowflake-6','snowflake-8']
 def snow(s,n,t0=0,t1=99,v=700,h=(60,190),z=(-3,9),dx=-200,seed=1,x=(-200,3300)):
     r=random.Random(seed)
     for i in range(n):
         a,p,H,w=r.uniform(*x),r.uniform(0,1),r.uniform(*h),r.uniform(-90,90);P=2600/(v*(.6+H/300))
-        s.put(SF[i%5],a,-200,H,'mid',f=lambda t,p=p,P=P,w=w,H=H,i=i:(lambda q:dict(x=dx*q+60*sin(t*2+i),y=2560*q,turn=w*t,show=t0+p*P<t<t1 and (t-t0-p*P)%P<P-.07))(((t-t0-p*P)%P)/P if t>t0+p*P else 0),z=z[i%2],rate=30)
+        s.put(SF[(0,2,3)[i%3]],a,-200,H,'mid',f=lambda t,p=p,P=P,w=w,H=H,i=i:(lambda q:dict(x=dx*q+60*sin(t*2+i),y=2560*q,turn=w*t,show=t0+p*P<t<t1 and (t-t0-p*P)%P<P-.07))(((t-t0-p*P)%P)/P if t>t0+p*P else 0),z=z[i%2],rate=30)
 
 @shot
 def snow_gears():
@@ -43,7 +43,7 @@ def snow_gears():
     def toad(t):
         u=lin(jam-.5,jam,t);w=lin(6.3,6.45,t);return dict(x=mix(300,0,u),y=mix(1900,0,u),s=mix(1.9,1,u)*(1-.14*land(t,jam,5,2.4))-.0,turn=-10*(1-u)+4*sin(t*3)*(t>jam+.6),sx=1+.06*sin(t*9)*(t>jam+.5),show=t>jam-.5)
     s.put('toad-from-above',*C,1150,'mid',f=toad,parts=dict(lfore=lambda t:6*sin(t*4),rfore=lambda t:-6*sin(t*4)),z=6,rate=30)
-    lf=5.95;s.put('snowflake-6',C[0]-10,C[1]+40,760,'mid',f=lambda t:(lambda u:dict(s=mix(3.6,1,u*u)*(1+.1*spring(t-lf,3,5)),turn=300*(1-u)+(0 if t<lf else 420*(t-lf)**1.3),show=t>lf-.45))(lin(lf-.45,lf,t)),z=7,rate=30)
+    lf=5.95;s.put('snowflake-6',C[0]-10,C[1]+20,1300,'mid',f=lambda t:(lambda u:dict(s=mix(2.6,1,u*u)*(1+.1*spring(t-lf,3,5)),turn=300*(1-u)+(0 if t<lf else 420*(t-lf)**1.3),show=t>lf-.45))(lin(lf-.45,lf,t)),z=7,rate=30)
     for q,(bk,hh,tt) in enumerate(((6.45,470,-12),)):s.put('frog-seen-from-above',C[0],C[1]+40,hh,'mid',f=(lambda bk,tt:lambda t:(lambda u:dict(x=mix(1900,0,u),y=mix(-1300,0,u),s=(1+.6*sin(pi*u))*(1-.14*land(t,bk)),turn=mix(-400,tt,u)+(420*(max(0,t-lf)**1.3-(bk-lf)**1.3) if t>bk else 0),show=t>bk-.5))(lin(bk-.5,bk,t)))(bk,tt),z=8,rate=30)
     s.cam=lambda t:(1440+14*dec(t,jam,5)*sin(t*70),1080,mix(1.0,1.12,ss(2,5,t))-.1*ss(jam,jam+.4,t));s.save()
 
@@ -320,7 +320,7 @@ def skate_stack():
     # who stands on what: feet height over the ground when at rest
     cast=[('polar-bear',1560,1330,760,-1,dict(head=lambda t:4*sin(t*6))),('goat' if 0 else 'llama',1600,1330-690,640,0,{}),('goose',1560,640-590,560,1,dict(head=lambda t:9*sin(t*9))),]
     seat=1430;hs=[760,620,520]
-    names=[('polar-bear',760,dict(head=lambda t:4*sin(t*6))),('ram',560,{}),('goose',430,dict(head=lambda t:9*sin(t*9),tail=lambda t:6*sin(t*14)))]
+    names=[('polar-bear',760,dict(head=lambda t:4*sin(t*6))),('ram',560,{}),('goose',520,dict(head=lambda t:9*sin(t*9),tail=lambda t:6*sin(t*14)))]
     base=0
     for i,(n,h,pt) in enumerate(names):
         t0=0 if i==0 else B[i-1]+.72;hgt=seat-base;base+=h*.86
@@ -331,13 +331,13 @@ def skate_stack():
             elif i:o['sy']=1-.25*land(t,t0,6,2.6);o['sx']=1+.15*land(t,t0,6,2.6)
             q=t-B[3]-.05
             if q>0 and i<2:o.update(x=(1300 if i else 1900)*q,y=-1500*q+(1500 if i else 1900)*q*q,turn=(500 if i else 380)*q)
-            if q>0 and i==2:v=lin(0,.85,q);o.update(y=mix(0,base-430*.86,v)+arc(v,500)+(sk(t)['y'] if v>=1 else 0),turn=8*sin(t*6),x=lag['x'],**sq(.25*land(t,B[3]+.9,6,2.6)))
+            if q>0 and i==2:v=lin(0,.85,q);o.update(y=mix(0,base-520*.86-400,v)+arc(v,500)+(sk(t)['y'] if v>=1 else 0),turn=8*sin(t*6),x=lag['x'],**sq(.25*land(t,B[3]+.9,6,2.6)))
             return o
         s.put(n,1500,hgt,h,f=f,parts=pt,z=4+i,rate=30)
     for q in B:   # the bumps in the road
         s.put('persimmon' if 0 else 'photo-pumpkin-little',0,2160,250,(.5,1),f=(lambda q:lambda t:dict(x=1150+V*1.0*(t-q),turn=300*(t-q),y=0,sy=1-.3*dec(t,q,5)))(q),z=2,rate=30)
     for i in range(3):s.put('hay-rack' if 0 else 'photo-cotton-open',0,2420,620,'mid',f=(lambda i:lambda t:dict(x=-900+((V*1.7*t+i*1500)%4500),turn=i*60))(i),z=9,rate=30)
-    snow(s,26,b*4,99,900,(70,200),(1,9),1700,9,(-2200,2600))
+    snow(s,20,b*4,99,900,(170,330),(1,9),1700,9,(-2200,2600))
     s.cam=lambda t:(1440,mix(1200,1080,ss(b*2,b*4,t))-60*ss(b*3.6,b*5,t),mix(1.12,.92,ss(b*2,b*5,t)));s.save()
 
 @shot
