@@ -1,0 +1,186 @@
+{
+  "figure": "millipede",
+  "source": {
+    "path": "~/.cache/bentfables/sources/millipede-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Millipede_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "be5c7d95dc8a050d00364c80c659e01a684778bc9f149610fffe80fa5e4c95e5"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        154,
+        67
+      ],
+      "polygon": [
+        [
+          134,
+          10
+        ],
+        [
+          28,
+          44
+        ],
+        [
+          0,
+          173
+        ],
+        [
+          25,
+          284
+        ],
+        [
+          138,
+          281
+        ],
+        [
+          120,
+          167
+        ],
+        [
+          173,
+          125
+        ],
+        [
+          187,
+          118
+        ],
+        [
+          199,
+          107
+        ],
+        [
+          208,
+          94
+        ],
+        [
+          213,
+          79
+        ],
+        [
+          214,
+          64
+        ],
+        [
+          211,
+          48
+        ],
+        [
+          204,
+          34
+        ],
+        [
+          194,
+          22
+        ],
+        [
+          181,
+          13
+        ],
+        [
+          166,
+          8
+        ],
+        [
+          150,
+          7
+        ]
+      ],
+      "z": 6
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pin": [
+        720,
+        194
+      ],
+      "polygon": [
+        [
+          720,
+          274
+        ],
+        [
+          850,
+          293
+        ],
+        [
+          967,
+          175
+        ],
+        [
+          935,
+          109
+        ],
+        [
+          845,
+          159
+        ],
+        [
+          720,
+          115
+        ],
+        [
+          700,
+          118
+        ],
+        [
+          680,
+          126
+        ],
+        [
+          664,
+          138
+        ],
+        [
+          651,
+          155
+        ],
+        [
+          643,
+          174
+        ],
+        [
+          641,
+          194
+        ],
+        [
+          643,
+          215
+        ],
+        [
+          651,
+          234
+        ],
+        [
+          664,
+          250
+        ],
+        [
+          680,
+          263
+        ],
+        [
+          700,
+          271
+        ]
+      ],
+      "z": 5
+    }
+  ],
+  "trim": null
+}

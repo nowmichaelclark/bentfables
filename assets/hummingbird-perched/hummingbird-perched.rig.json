@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hummingbird-perched",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        256,
+        301
+      ],
+      "at": [
+        545,
+        480
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        101,
+        101
+      ],
+      "at": [
+        457,
+        438
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        388,
+        187
+      ],
+      "at": [
+        126,
+        39
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

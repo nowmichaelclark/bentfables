@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sparrow-hawk",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        290,
+        381
+      ],
+      "at": [
+        353,
+        488
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        88,
+        87
+      ],
+      "at": [
+        571,
+        690
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        184,
+        154
+      ],
+      "at": [
+        134,
+        49
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

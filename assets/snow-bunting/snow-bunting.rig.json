@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snow-bunting",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        269,
+        215
+      ],
+      "at": [
+        607,
+        294
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        331,
+        106
+      ],
+      "at": [
+        20,
+        307
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        90,
+        39
+      ],
+      "at": [
+        209,
+        413
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        104,
+        136
+      ],
+      "at": [
+        437,
+        60
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mason-wasp",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        233,
+        271
+      ],
+      "at": [
+        448,
+        377
+      ],
+      "z": 4
+    },
+    {
+      "name": "abdomen",
+      "file": "parts/abdomen.png",
+      "parent": "body",
+      "pin": [
+        68,
+        66
+      ],
+      "at": [
+        265,
+        345
+      ],
+      "z": 4,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        34,
+        75
+      ],
+      "at": [
+        327,
+        187
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        408,
+        86
+      ],
+      "at": [
+        198,
+        187
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        75,
+        204
+      ],
+      "at": [
+        265,
+        100
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

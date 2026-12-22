@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "moth",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        101,
+        204
+      ],
+      "at": [
+        534,
+        346
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        75,
+        182
+      ],
+      "at": [
+        133,
+        110
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        410,
+        197
+      ],
+      "at": [
+        9,
+        110
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        165,
+        192
+      ],
+      "at": [
+        71,
+        62
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

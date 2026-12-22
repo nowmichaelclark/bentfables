@@ -1,0 +1,163 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tarantula",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        373,
+        547
+      ],
+      "at": [
+        506,
+        595
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg_1",
+      "file": "parts/leg_1.png",
+      "parent": "body",
+      "pin": [
+        184,
+        606
+      ],
+      "at": [
+        261,
+        576
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_2",
+      "file": "parts/leg_2.png",
+      "parent": "body",
+      "pin": [
+        65,
+        606
+      ],
+      "at": [
+        448,
+        566
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_6",
+      "file": "parts/leg_6.png",
+      "parent": "body",
+      "pin": [
+        290,
+        61
+      ],
+      "at": [
+        239,
+        876
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_8",
+      "file": "parts/leg_8.png",
+      "parent": "body",
+      "pin": [
+        69,
+        58
+      ],
+      "at": [
+        453,
+        874
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_3",
+      "file": "parts/leg_3.png",
+      "parent": "body",
+      "pin": [
+        339,
+        444
+      ],
+      "at": [
+        251,
+        662
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_4",
+      "file": "parts/leg_4.png",
+      "parent": "body",
+      "pin": [
+        43,
+        408
+      ],
+      "at": [
+        472,
+        650
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_5",
+      "file": "parts/leg_5.png",
+      "parent": "body",
+      "pin": [
+        346,
+        65
+      ],
+      "at": [
+        232,
+        818
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_7",
+      "file": "parts/leg_7.png",
+      "parent": "body",
+      "pin": [
+        66,
+        77
+      ],
+      "at": [
+        486,
+        809
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

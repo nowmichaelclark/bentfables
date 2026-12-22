@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spotted-sandpiper",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        257,
+        35
+      ],
+      "at": [
+        395,
+        625
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        325,
+        324
+      ],
+      "at": [
+        619,
+        337
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        191,
+        29
+      ],
+      "at": [
+        445,
+        611
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        327,
+        117
+      ],
+      "at": [
+        49,
+        484
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snowy-egret",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        99,
+        43
+      ],
+      "at": [
+        480,
+        403
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        400,
+        358
+      ],
+      "at": [
+        552,
+        481
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        314,
+        30
+      ],
+      "at": [
+        340,
+        398
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        196,
+        269
+      ],
+      "at": [
+        63,
+        178
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}
