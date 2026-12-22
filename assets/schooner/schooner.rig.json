@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "schooner",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        433,
+        285
+      ],
+      "at": [
+        500,
+        334
+      ],
+      "z": 4
+    }
+  ]
+}

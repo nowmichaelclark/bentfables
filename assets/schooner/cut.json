@@ -1,0 +1,64 @@
+{
+  "figure": "schooner",
+  "source": {
+    "path": "~/.cache/bentfables/sources/schooner-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Schooner_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "902d5ea6162932d730efa63513e4bbd7c4a296039e21d5aaa69cfc71a3ea6102"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "8e97ce8bcc42f395579571a9fa4b3a6cd3caf2478deeda3109df74cd0ee9ed74"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        566
+      ],
+      [
+        96,
+        566
+      ],
+      [
+        154,
+        605
+      ],
+      [
+        288,
+        614
+      ],
+      [
+        672,
+        586
+      ],
+      [
+        715,
+        566
+      ],
+      [
+        922,
+        538
+      ],
+      [
+        922,
+        720
+      ],
+      [
+        0,
+        720
+      ]
+    ]
+  ]
+}

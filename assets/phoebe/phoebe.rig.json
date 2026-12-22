@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "phoebe",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        386,
+        600
+      ],
+      "at": [
+        492,
+        861
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        283,
+        121
+      ],
+      "at": [
+        547,
+        1054
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        384,
+        277
+      ],
+      "at": [
+        278,
+        46
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

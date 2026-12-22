@@ -24,11 +24,11 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        361,
+        284,
         188
       ],
       "at": [
-        470,
+        393,
         196
       ],
       "z": 4
@@ -38,8 +38,8 @@
       "file": "parts/leg.png",
       "parent": "body",
       "pin": [
-        41,
-        40
+        38,
+        41
       ],
       "at": [
         214,

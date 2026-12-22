@@ -1,0 +1,82 @@
+{
+  "figure": "tent",
+  "source": {
+    "path": "~/.cache/bentfables/sources/tent-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Tent_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "1a018e432937bff4beded9238d604c547ec664a246484dc4f8995b03eac3228f"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 1",
+    "fringe": false,
+    "jointed": "7540864ae0840654392763ca30251cf638435a8210951f6312037b27eb95c907"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        86
+      ],
+      [
+        192,
+        86
+      ],
+      [
+        192,
+        154
+      ],
+      [
+        219,
+        192
+      ],
+      [
+        188,
+        278
+      ],
+      [
+        123,
+        442
+      ],
+      [
+        65,
+        571
+      ],
+      [
+        0,
+        586
+      ]
+    ],
+    [
+      [
+        768,
+        288
+      ],
+      [
+        960,
+        288
+      ],
+      [
+        960,
+        470
+      ],
+      [
+        888,
+        456
+      ],
+      [
+        797,
+        370
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "soybean",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        22,
+        56
+      ],
+      "at": [
+        428,
+        1011
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        418,
+        928
+      ],
+      "at": [
+        19,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

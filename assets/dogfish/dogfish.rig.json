@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dogfish",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        336,
+        91
+      ],
+      "at": [
+        402,
+        122
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        28,
+        80
+      ],
+      "at": [
+        664,
+        115
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        45,
+        48
+      ],
+      "at": [
+        212,
+        130
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

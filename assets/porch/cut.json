@@ -1,0 +1,25 @@
+{
+  "figure": "porch",
+  "source": {
+    "path": "~/.cache/bentfables/sources/porch-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Porch_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f0351ad649691c75c629160fbbf3168c345f31d05c490dbe00adeb03e2712908"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "7f39d9cc3d4f31c0af0a5459bdbdc0bad67f4e3406a926d3ab5f07f1b69041c6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

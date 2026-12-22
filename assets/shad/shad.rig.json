@@ -7,7 +7,7 @@
       "file": "parts/fin.png",
       "parent": "body",
       "pin": [
-        36,
+        38,
         36
       ],
       "at": [
@@ -24,12 +24,12 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        467,
-        167
+        385,
+        165
       ],
       "at": [
-        472,
-        176
+        390,
+        174
       ],
       "z": 4
     },

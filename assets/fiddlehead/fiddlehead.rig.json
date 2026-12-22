@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fiddlehead",
+  "parts": [
+    {
+      "name": "left",
+      "file": "parts/left.png",
+      "parent": "body",
+      "pin": [
+        275,
+        612
+      ],
+      "at": [
+        162,
+        423
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "right",
+      "file": "parts/right.png",
+      "parent": "body",
+      "pin": [
+        39,
+        450
+      ],
+      "at": [
+        395,
+        375
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "tall",
+      "file": "parts/tall.png",
+      "parent": "body",
+      "pin": [
+        137,
+        538
+      ],
+      "at": [
+        299,
+        121
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        287,
+        313
+      ],
+      "at": [
+        492,
+        730
+      ],
+      "z": 4
+    }
+  ]
+}

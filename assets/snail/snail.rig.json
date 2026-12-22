@@ -6,12 +6,12 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        657,
-        418
+        641,
+        417
       ],
       "at": [
-        777,
-        425
+        761,
+        424
       ],
       "z": 4
     },
@@ -20,7 +20,7 @@
       "file": "parts/head.png",
       "parent": "body",
       "pin": [
-        110,
+        111,
         277
       ],
       "at": [

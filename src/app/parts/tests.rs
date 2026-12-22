@@ -73,3 +73,16 @@ fn a_rename_and_a_delete_keep_the_tree() {
     parts.step_z(-1.0);
     assert_eq!((parts.list[0].z, parts.list[1].z), (2.0, 0.0));
 }
+
+#[test]
+fn a_moved_outline_drops_its_hole() {
+    let cut = json!([
+        {"name": "body", "polygon": "rest", "z": 0},
+        {"name": "leg", "parent": "body", "pin": [1, 1], "polygon": [[0, 0], [5, 0], [0, 5]],
+         "hole": [[0, 1], [5, 1], [0, 5]], "z": 1}
+    ]);
+    let mut parts = Parts::from_cut(&json!({ "parts": cut }));
+    assert_eq!(parts.to_json(), cut);
+    parts.list[1].outline = Outline::Points(vec![(0.0, 0.0), (6.0, 0.0), (0.0, 5.0)]);
+    assert!(parts.to_json()[1].get("hole").is_none());
+}

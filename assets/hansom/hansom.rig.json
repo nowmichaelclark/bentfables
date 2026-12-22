@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hansom",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        432,
+        263
+      ],
+      "at": [
+        455,
+        287
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        59,
+        119
+      ],
+      "at": [
+        807,
+        245
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "driver_head",
+      "file": "parts/driver_head.png",
+      "parent": "body",
+      "pin": [
+        36,
+        76
+      ],
+      "at": [
+        49,
+        86
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "wheel",
+      "file": "parts/wheel.png",
+      "parent": "body",
+      "pin": [
+        131,
+        130
+      ],
+      "at": [
+        195,
+        392
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

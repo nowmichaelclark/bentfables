@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sailboat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        465,
+        467
+      ],
+      "at": [
+        485,
+        485
+      ],
+      "z": 4
+    }
+  ]
+}

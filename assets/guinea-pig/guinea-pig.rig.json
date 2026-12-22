@@ -7,7 +7,7 @@
       "file": "parts/leg_far.png",
       "parent": "body",
       "pin": [
-        51,
+        55,
         44
       ],
       "at": [
@@ -24,11 +24,11 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        360,
+        339,
         209
       ],
       "at": [
-        385,
+        364,
         261
       ],
       "z": 4
@@ -38,8 +38,8 @@
       "file": "parts/leg.png",
       "parent": "body",
       "pin": [
-        46,
-        46
+        53,
+        47
       ],
       "at": [
         503,
@@ -57,7 +57,7 @@
       "parent": "body",
       "pin": [
         112,
-        117
+        135
       ],
       "at": [
         647,

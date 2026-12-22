@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shadow-man",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        88,
+        81
+      ],
+      "at": [
+        299,
+        1180
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        119,
+        85
+      ],
+      "at": [
+        501,
+        1151
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        307,
+        593
+      ],
+      "at": [
+        440,
+        1045
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        161,
+        369
+      ],
+      "at": [
+        385,
+        23
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

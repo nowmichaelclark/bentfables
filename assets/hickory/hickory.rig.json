@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hickory",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        220,
+        290
+      ],
+      "at": [
+        560,
+        668
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        407,
+        379
+      ],
+      "at": [
+        97,
+        6
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leaves",
+      "file": "parts/leaves.png",
+      "parent": "body",
+      "pin": [
+        389,
+        76
+      ],
+      "at": [
+        63,
+        85
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

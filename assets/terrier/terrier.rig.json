@@ -6,12 +6,12 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        342,
-        281
+        334,
+        271
       ],
       "at": [
-        467,
-        281
+        459,
+        271
       ],
       "z": 4
     },
@@ -38,7 +38,7 @@
       "file": "parts/leg.png",
       "parent": "body",
       "pin": [
-        78,
+        90,
         73
       ],
       "at": [

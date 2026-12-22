@@ -478,14 +478,14 @@
    "t": 1.5,
    "who": "sea-turtle",
    "part": "flipper_left",
-   "turn": -18,
+   "turn": -10,
    "ease": "inout"
   },
   {
    "t": 1.5,
    "who": "sea-turtle",
    "part": "flipper_right",
-   "turn": -18,
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -765,7 +765,7 @@
    "t": 2.5,
    "who": "sea-turtle",
    "part": "back_flipper",
-   "turn": -12,
+   "turn": -9,
    "ease": "inout"
   },
   {
@@ -1013,14 +1013,14 @@
    "t": 3.5,
    "who": "sea-turtle",
    "part": "flipper_left",
-   "turn": -18,
+   "turn": -10,
    "ease": "inout"
   },
   {
    "t": 3.5,
    "who": "sea-turtle",
    "part": "flipper_right",
-   "turn": -18,
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -1229,7 +1229,7 @@
    "t": 4.5,
    "who": "sea-turtle",
    "part": "back_flipper",
-   "turn": -12,
+   "turn": -9,
    "ease": "inout"
   },
   {
@@ -1386,14 +1386,14 @@
    "t": 5.5,
    "who": "sea-turtle",
    "part": "flipper_left",
-   "turn": -18,
+   "turn": -10,
    "ease": "inout"
   },
   {
    "t": 5.5,
    "who": "sea-turtle",
    "part": "flipper_right",
-   "turn": -18,
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -1564,7 +1564,7 @@
    "t": 6.5,
    "who": "sea-turtle",
    "part": "back_flipper",
-   "turn": -12,
+   "turn": -9,
    "ease": "inout"
   },
   {
@@ -1712,14 +1712,14 @@
    "t": 7.5,
    "who": "sea-turtle",
    "part": "flipper_left",
-   "turn": -18,
+   "turn": -10,
    "ease": "inout"
   },
   {
    "t": 7.5,
    "who": "sea-turtle",
    "part": "flipper_right",
-   "turn": -18,
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -1897,7 +1897,7 @@
    "t": 8.5,
    "who": "sea-turtle",
    "part": "back_flipper",
-   "turn": -12,
+   "turn": -9,
    "ease": "inout"
   },
   {
@@ -2086,14 +2086,14 @@
    "t": 9.5,
    "who": "sea-turtle",
    "part": "flipper_left",
-   "turn": -18,
+   "turn": -10,
    "ease": "inout"
   },
   {
    "t": 9.5,
    "who": "sea-turtle",
    "part": "flipper_right",
-   "turn": -18,
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -2333,7 +2333,7 @@
    "t": 10.5,
    "who": "sea-turtle",
    "part": "back_flipper",
-   "turn": -12,
+   "turn": -9,
    "ease": "inout"
   },
   {
@@ -2501,14 +2501,14 @@
    "t": 11.5,
    "who": "sea-turtle",
    "part": "flipper_left",
-   "turn": -18,
+   "turn": -10,
    "ease": "inout"
   },
   {
    "t": 11.5,
    "who": "sea-turtle",
    "part": "flipper_right",
-   "turn": -18,
+   "turn": -6,
    "ease": "inout"
   },
   {
@@ -2695,7 +2695,7 @@
    "t": 12.5,
    "who": "sea-turtle",
    "part": "back_flipper",
-   "turn": -12,
+   "turn": -9,
    "ease": "inout"
   },
   {
@@ -2843,14 +2843,14 @@
    "t": 13.5,
    "who": "sea-turtle",
    "part": "flipper_left",
-   "turn": -18,
+   "turn": -10,
    "ease": "inout"
   },
   {
    "t": 13.5,
    "who": "sea-turtle",
    "part": "flipper_right",
-   "turn": -18,
+   "turn": -6,
    "ease": "inout"
   },
   {

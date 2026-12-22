@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "goldenrod",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        83,
+        77
+      ],
+      "at": [
+        506,
+        1092
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        423,
+        984
+      ],
+      "at": [
+        23,
+        7
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

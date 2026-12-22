@@ -38,7 +38,7 @@
       "file": "parts/wing.png",
       "parent": "body",
       "pin": [
-        81,
+        90,
         461
       ],
       "at": [

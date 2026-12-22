@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prairie-chicken",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        54,
+        37
+      ],
+      "at": [
+        322,
+        438
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        43,
+        43
+      ],
+      "at": [
+        457,
+        443
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        412,
+        232
+      ],
+      "at": [
+        416,
+        442
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        89,
+        230
+      ],
+      "at": [
+        740,
+        20
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

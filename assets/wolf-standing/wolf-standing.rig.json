@@ -7,11 +7,11 @@
       "file": "parts/body.png",
       "pin": [
         472,
-        408
+        386
       ],
       "at": [
         481,
-        560
+        582
       ],
       "z": 4
     },
@@ -20,12 +20,12 @@
       "file": "parts/leg_far.png",
       "parent": "body",
       "pin": [
-        64,
+        67,
         59
       ],
       "at": [
         765,
-        539
+        495
       ],
       "z": 5,
       "limit": [
@@ -43,7 +43,7 @@
       ],
       "at": [
         75,
-        530
+        486
       ],
       "z": 5,
       "limit": [
@@ -56,12 +56,12 @@
       "file": "parts/head.png",
       "parent": "body",
       "pin": [
-        187,
+        192,
         342
       ],
       "at": [
         725,
-        194
+        150
       ],
       "z": 6,
       "limit": [
@@ -74,12 +74,12 @@
       "file": "parts/leg.png",
       "parent": "body",
       "pin": [
-        66,
+        67,
         65
       ],
       "at": [
         646,
-        544
+        500
       ],
       "z": 6,
       "limit": [

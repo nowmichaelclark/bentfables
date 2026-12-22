@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "redbud",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        291,
+        308
+      ],
+      "at": [
+        605,
+        333
+      ],
+      "z": 4
+    },
+    {
+      "name": "pod",
+      "file": "parts/pod.png",
+      "parent": "body",
+      "pin": [
+        30,
+        19
+      ],
+      "at": [
+        485,
+        162
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "barrel",
+  "source": {
+    "path": "~/.cache/bentfables/sources/barrel-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Barrel_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f12a6b66acb97293c050cc90afbb898c1bd313c04c8b559658863399b444fd02"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "87be62b6dce772ce54024c3603bac44d38c8492e37c8c79e8367062887c75360"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

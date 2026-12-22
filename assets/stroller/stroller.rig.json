@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stroller",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        470,
+        590
+      ],
+      "at": [
+        486,
+        599
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        97,
+        105
+      ],
+      "at": [
+        579,
+        1088
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        96,
+        105
+      ],
+      "at": [
+        226,
+        1013
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

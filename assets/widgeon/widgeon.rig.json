@@ -7,12 +7,12 @@
       "file": "parts/legs.png",
       "parent": "body",
       "pin": [
-        74,
+        79,
         73
       ],
       "at": [
         478,
-        346
+        352
       ],
       "z": 3,
       "limit": [
@@ -25,11 +25,11 @@
       "file": "parts/body.png",
       "pin": [
         415,
-        180
+        182
       ],
       "at": [
         415,
-        400
+        396
       ],
       "z": 4
     },
@@ -38,12 +38,12 @@
       "file": "parts/head.png",
       "parent": "body",
       "pin": [
-        77,
+        80,
         231
       ],
       "at": [
         745,
-        15
+        21
       ],
       "z": 6,
       "limit": [

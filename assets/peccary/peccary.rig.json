@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "peccary",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        61,
+        52
+      ],
+      "at": [
+        479,
+        350
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        48,
+        59
+      ],
+      "at": [
+        45,
+        336
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        405,
+        201
+      ],
+      "at": [
+        425,
+        201
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        136,
+        171
+      ],
+      "at": [
+        729,
+        206
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        55,
+        55
+      ],
+      "at": [
+        575,
+        365
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        78,
+        63
+      ],
+      "at": [
+        182,
+        379
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

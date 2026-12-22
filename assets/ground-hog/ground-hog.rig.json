@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ground-hog",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        311,
+        196
+      ],
+      "at": [
+        568,
+        201
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        269,
+        64
+      ],
+      "at": [
+        19,
+        228
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        95,
+        109
+      ],
+      "at": [
+        497,
+        115
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

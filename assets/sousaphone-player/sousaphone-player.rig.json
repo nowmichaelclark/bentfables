@@ -3,15 +3,33 @@
   "name": "sousaphone-player",
   "parts": [
     {
+      "name": "bell",
+      "file": "parts/bell.png",
+      "parent": "body",
+      "pin": [
+        95,
+        365
+      ],
+      "at": [
+        512,
+        -104
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        447,
-        540
+        389,
+        308
       ],
       "at": [
-        461,
-        571
+        403,
+        803
       ],
       "z": 4
     },
@@ -20,35 +38,17 @@
       "file": "parts/head.png",
       "parent": "body",
       "pin": [
-        101,
+        104,
         230
       ],
       "at": [
         455,
-        550
+        86
       ],
       "z": 6,
       "limit": [
         -3,
         3
-      ]
-    },
-    {
-      "name": "bell",
-      "file": "parts/bell.png",
-      "parent": "body",
-      "pin": [
-        104,
-        341
-      ],
-      "at": [
-        600,
-        336
-      ],
-      "z": 7,
-      "limit": [
-        -4,
-        4
       ]
     }
   ]

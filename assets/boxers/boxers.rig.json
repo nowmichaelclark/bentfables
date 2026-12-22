@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "boxers",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        192,
+        75
+      ],
+      "at": [
+        73,
+        597
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        72,
+        72
+      ],
+      "at": [
+        570,
+        614
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        317,
+        501
+      ],
+      "at": [
+        438,
+        504
+      ],
+      "z": 4
+    }
+  ]
+}

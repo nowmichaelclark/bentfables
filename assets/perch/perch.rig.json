@@ -7,7 +7,7 @@
       "file": "parts/back_fin.png",
       "parent": "body",
       "pin": [
-        159,
+        160,
         170
       ],
       "at": [
@@ -25,8 +25,8 @@
       "file": "parts/rear_fin.png",
       "parent": "body",
       "pin": [
-        95,
-        96
+        96,
+        97
       ],
       "at": [
         1195,
@@ -42,11 +42,11 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        742,
+        762,
         367
       ],
       "at": [
-        742,
+        762,
         399
       ],
       "z": 4
@@ -75,7 +75,7 @@
       "parent": "body",
       "pin": [
         54,
-        137
+        138
       ],
       "at": [
         538,
@@ -92,8 +92,8 @@
       "file": "parts/belly_fin.png",
       "parent": "body",
       "pin": [
-        54,
-        58
+        56,
+        57
       ],
       "at": [
         624,
@@ -102,7 +102,7 @@
       "z": 6,
       "limit": [
         -15,
-        15
+        8
       ]
     }
   ]

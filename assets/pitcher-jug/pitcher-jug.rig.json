@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pitcher-jug",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        472,
+        529
+      ],
+      "at": [
+        476,
+        529
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dunlin",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        198,
+        31
+      ],
+      "at": [
+        285,
+        337
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        96,
+        31
+      ],
+      "at": [
+        333,
+        334
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        369,
+        172
+      ],
+      "at": [
+        590,
+        313
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        265,
+        166
+      ],
+      "at": [
+        96,
+        56
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

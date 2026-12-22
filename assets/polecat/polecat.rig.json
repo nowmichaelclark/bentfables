@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "polecat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        426,
+        240
+      ],
+      "at": [
+        527,
+        260
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        248,
+        141
+      ],
+      "at": [
+        151,
+        126
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

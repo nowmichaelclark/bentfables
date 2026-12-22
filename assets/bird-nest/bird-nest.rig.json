@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bird-nest",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        408,
+        388
+      ],
+      "at": [
+        469,
+        449
+      ],
+      "z": 4
+    }
+  ]
+}

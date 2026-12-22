@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fox-snarling",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        271,
+        233
+      ],
+      "at": [
+        472,
+        261
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        49,
+        58
+      ],
+      "at": [
+        524,
+        56
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        169,
+        143
+      ],
+      "at": [
+        29,
+        116
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

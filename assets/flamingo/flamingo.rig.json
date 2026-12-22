@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flamingo",
+  "parts": [
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        51,
+        47
+      ],
+      "at": [
+        433,
+        288
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        362,
+        219
+      ],
+      "at": [
+        380,
+        243
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        47,
+        55
+      ],
+      "at": [
+        644,
+        394
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

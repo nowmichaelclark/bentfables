@@ -287,13 +287,27 @@ pub(super) fn cmd_parts(figure_dir: &Path) -> Result<(), String> {
             planes[i] = Some(polygon_plane(&pil_points(&raw_pts[i]), w, h));
         }
     }
+    // What each part takes from the rest part: its `hole`, or its polygon.
+    // With a hole that ends at the joint's cut line, the rest part keeps its
+    // own paper under the part's round end, so no gap opens when it turns.
+    let mut holes: Vec<Option<Plane>> = (0..all.len()).map(|_| None).collect();
+    for &i in &cut_idx {
+        if !is_rest(i) && all[i]["hole"].is_array() {
+            let pts = points(&all[i]["hole"], names[i])?;
+            holes[i] = Some(polygon_plane(&pil_points(&pts), w, h));
+        }
+    }
     // The part's own polygon mask in a window of the picture.
     let plain = |i: usize, win: Rect| -> Img {
         if let Some(p) = &planes[i] {
             return p.sample(win);
         }
         let mut out = Img::filled(win.2 - win.0, win.3 - win.1, 1, 255);
-        for p in planes.iter().flatten() {
+        for p in holes
+            .iter()
+            .zip(&planes)
+            .filter_map(|(h, p)| h.as_ref().or(p.as_ref()))
+        {
             for (o, &v) in out.data.iter_mut().zip(&p.sample(win).data) {
                 *o = (*o).min(255 - v);
             }

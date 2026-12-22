@@ -1,0 +1,25 @@
+{
+  "figure": "pitcher-jug",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pitcher-jug-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Pitcher_Jug_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "794fd83975a9bf20a7d1f92a64b8b8a4ce23848a3c021be795a4ec945e032ca4"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "37c8bb8fad648ff586405714f1615c2a1e3bc81e97cfeea5956772c685329a20"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -10,7 +10,8 @@
   },
   "options": {
     "mask": "fill from the edge, gap 4",
-    "fringe": false
+    "fringe": false,
+    "jointed": "b567d810e8f161e443a88e8db57c59fbbb5663b7c1cec5b65a500ed83d27aca7"
   },
   "parts": [
     {

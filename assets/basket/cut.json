@@ -1,0 +1,72 @@
+{
+  "figure": "basket",
+  "source": {
+    "path": "~/.cache/bentfables/sources/basket-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Basket_493_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "fdd152da6135107c485b60d627a9bd536dfd35a269a95811e7edbd43a32b24f1"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "258ec649e840e7a9af3e5adac4052496e61b149f80e439f3ef5418ce033255dd"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        180,
+        355
+      ],
+      [
+        180,
+        173
+      ],
+      [
+        202,
+        115
+      ],
+      [
+        250,
+        79
+      ],
+      [
+        720,
+        96
+      ],
+      [
+        768,
+        120
+      ],
+      [
+        785,
+        173
+      ],
+      [
+        785,
+        370
+      ],
+      [
+        672,
+        357
+      ],
+      [
+        259,
+        331
+      ],
+      [
+        202,
+        348
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "belfry",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        439,
+        611
+      ],
+      "at": [
+        480,
+        687
+      ],
+      "z": 4
+    },
+    {
+      "name": "bell",
+      "file": "parts/bell.png",
+      "parent": "body",
+      "pin": [
+        79,
+        41
+      ],
+      "at": [
+        590,
+        740
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

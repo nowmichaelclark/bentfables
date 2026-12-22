@@ -5409,14 +5409,14 @@
    "t": 13,
    "who": "surrey",
    "part": "wheel_front",
-   "turn": -2160,
+   "turn": -180,
    "ease": "linear"
   },
   {
    "t": 13,
    "who": "surrey",
    "part": "wheel_back",
-   "turn": -2160,
+   "turn": -180,
    "ease": "linear"
   },
   {
@@ -5946,14 +5946,14 @@
    "t": 15.5,
    "who": "roadster",
    "part": "wheel_front",
-   "turn": -2520,
+   "turn": -180,
    "ease": "linear"
   },
   {
    "t": 15.5,
    "who": "roadster",
    "part": "wheel_back",
-   "turn": -2520,
+   "turn": -180,
    "ease": "linear"
   },
   {

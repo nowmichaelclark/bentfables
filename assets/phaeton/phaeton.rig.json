@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "phaeton",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        245
+      ],
+      "at": [
+        480,
+        262
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        30,
+        61
+      ],
+      "at": [
+        638,
+        86
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head_back",
+      "file": "parts/head_back.png",
+      "parent": "body",
+      "pin": [
+        27,
+        50
+      ],
+      "at": [
+        876,
+        109
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        91,
+        90
+      ],
+      "at": [
+        612,
+        390
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        108,
+        107
+      ],
+      "at": [
+        846,
+        372
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

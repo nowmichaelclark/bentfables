@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crane",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        182,
+        52
+      ],
+      "at": [
+        256,
+        364
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        47,
+        46
+      ],
+      "at": [
+        379,
+        369
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        342,
+        239
+      ],
+      "at": [
+        544,
+        650
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        140,
+        335
+      ],
+      "at": [
+        48,
+        11
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

@@ -20,8 +20,8 @@
       "file": "parts/wing_left.png",
       "parent": "body",
       "pin": [
-        258,
-        55
+        268,
+        56
       ],
       "at": [
         425,
@@ -39,7 +39,7 @@
       "parent": "body",
       "pin": [
         32,
-        31
+        50
       ],
       "at": [
         505,

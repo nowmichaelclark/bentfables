@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-thrush",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        289,
+        305
+      ],
+      "at": [
+        452,
+        394
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        69,
+        70
+      ],
+      "at": [
+        447,
+        213
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        206,
+        143
+      ],
+      "at": [
+        77,
+        79
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

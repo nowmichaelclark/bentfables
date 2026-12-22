@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "morel",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        456,
+        590
+      ],
+      "at": [
+        471,
+        642
+      ],
+      "z": 4
+    }
+  ]
+}

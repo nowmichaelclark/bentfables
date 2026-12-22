@@ -6,7 +6,7 @@ Run it with the shared venv (Pillow and NumPy) after `cargo build --release`:
     PY=~/.cache/bentfables/venv/bin/python
     $PY -I tools/puppets.py add   LIST.json [NAME...] # new figures and their masks
     $PY -I tools/puppets.py look  OUT.png FIGURE...   # the grid to read points from
-    $PY -I tools/puppets.py joint SPEC [FIGURE...]    # cut.json, parts, rig, limits
+    $PY -I tools/puppets.py joint SPEC [FIGURE...]    # cut.json, parts, rig, limits (after `add`)
     $PY -I tools/puppets.py check OUT.png FIGURE...   # poses at the limits, and faults
 
 A LIST is {"fox": {"picture": FILE, "page": URL, "author": TEXT, "what": TEXT,
@@ -25,8 +25,8 @@ A SPEC file has blocks like this one:
 A part line is: name, parent, z, lowest and highest limit, then the two ends
 A and B of the joint's cut, then the outline from B round the part and back
 to A. Points are in thousandths of the picture's width. The pin is in the
-middle of A and B. The part gets a round end there, as wide as the cut, so
-it turns in a round socket and no gap opens. The body is the rest of the
+middle of A and B. The part gets a round end there, as wide as the cut. The
+body keeps its own paper up to the cut line, under that end, so no gap opens. The body is the rest of the
 figure, at z 4. `wheel name parent z : x,y r` is a round part that turns on its
 middle, with `r` a little bigger than the rim. A `trim` line cuts a region away (a branch, a caption).
 `clear : x,y x,y` opens a closed gap, such as the paper between two legs: the
@@ -34,6 +34,7 @@ white goes out from each point up to the ink. `fill : points` keeps a region
 of the drawing's own paper, where the ink of the outline is open.
 """
 
+import hashlib
 import json
 import math
 import subprocess
@@ -326,25 +327,138 @@ def tighten(mask, poly):
     return [[x * k, y * k] for x, y in simple(border(region), 0.7)]
 
 
+def raster(poly, size, k):
+    page = Image.new("L", size, 0)
+    ImageDraw.Draw(page).polygon([(x / k, y / k) for x, y in poly], fill=255)
+    return np.asarray(page) > 0
+
+
+def grown(region, px):
+    """A true/false region, px wider (or narrower, below 0)."""
+    a = np.pad(region if px > 0 else ~region, 1)
+    for step in range(abs(px)):
+        b = a.copy()
+        b[1:] |= a[:-1]
+        b[:-1] |= a[1:]
+        c = a if step % 2 else b  # turn about, so a corner stays round
+        b[:, 1:] |= c[:, :-1]
+        b[:, :-1] |= c[:, 1:]
+        a = b
+    a = a[1:-1, 1:-1]
+    return a if px >= 0 else ~a
+
+
+def mend(mask, parts, spec):
+    """Two repairs of the joints, so nothing breaks when a part turns.
+    1. A thin sliver of the body beside a cut goes to the part: it would stay
+       behind as a spike.
+    2. Under a head the body keeps a strip of its own paper where the head
+       touches it past the ends of the cut: a crack would open there."""
+    k = max(1, max(mask.size) // 700)
+    size = (mask.width // k, mask.height // k)
+    paper = np.asarray(mask.resize(size, Image.Resampling.BOX, (0, 0, size[0] * k, size[1] * k))) > 100
+    yy, xx = np.mgrid[:size[1], :size[0]]
+    own = {p["name"]: raster(p.get("hole", p["polygon"]), size, k) for p in parts[1:]}
+    s = mask.width / 1000 / k
+    for p, given in zip(parts[1:], spec["parts"]):
+        if "wheel" in given or p["parent"] != "body":
+            continue
+        (ax, ay), (bx, by) = ((x * s, y * s) for x, y in given["cut"])
+        cx, cy, r = (ax + bx) / 2, (ay + by) / 2, math.dist((ax, ay), (bx, by)) / 2
+        if r < 3:
+            continue
+        hole = own[p["name"]] & paper
+        if not hole.any():
+            continue
+        away = np.hypot(xx - cx, yy - cy)
+        # The part's side of the cut line.
+        nx, ny = by - ay, ax - bx
+        hy, hx = np.nonzero(hole)
+        flip = 1 if ((hx - cx) * nx + (hy - cy) * ny).mean() > 0 else -1
+        beside = flip * ((xx - cx) * nx + (yy - cy) * ny) > 0
+        rest = paper.copy()
+        for o in own.values():
+            rest &= ~o
+        thin = max(1, round(0.13 * r))
+        fat = grown(grown(rest, -thin), thin + 1)
+        sliver = rest & ~fat & beside & (away < 1.7 * r)
+        if sliver.any():
+            near = grown(own[p["name"]], 2)
+            sliver = joined(sliver | (near & paper & own[p["name"]]), hole) & sliver
+            sliver = grown(sliver, 1)
+            own[p["name"]] = own[p["name"]] | sliver
+            whole = raster(p["polygon"], size, k) | sliver
+            p["polygon"] = ring_of(whole | clear_edge(whole, paper & ~own[p["name"]] & ~whole), k)
+        if p["name"].startswith("head"):
+            most = max(abs(v) for v in given["limit"])
+            rest &= ~own[p["name"]]
+            rest &= grown(grown(rest, -2), 3)  # not from the film at an edge
+            need = np.clip(away * math.sin(math.radians(most)) * 1.15 + 1, 0, 0.45 * r)
+            strip = np.zeros(paper.shape, bool)
+            for step in range(1, int(need.max()) + 1):
+                strip |= grown(rest, step) & (need >= step)
+            strip &= own[p["name"]] & (away > 0.85 * r)
+            left = own[p["name"]] & ~strip
+            if left.any():
+                own[p["name"]] = left
+        p["hole"] = ring_of(own[p["name"]] | clear_edge(own[p["name"]], paper & ~own[p["name"]]), k)
+
+
+def clear_edge(region, other):
+    """The clear paper round a region: a tight edge leaves a film behind."""
+    return grown(region, 5) & ~grown(other, 2)
+
+
+def joined(region, seed):
+    """The pieces of a region that touch the seed."""
+    now = region & grown(seed, 2)
+    while True:
+        more = grown(now, 1) & region
+        if (more == now).all():
+            return now
+        now = more
+
+
+def ring_of(region, k):
+    big = np.zeros(region.shape, bool)
+    for y, x in groups(region)[0]:
+        big[y, x] = True
+    return [[x * k, y * k] for x, y in simple(border(big), 0.7)]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def joint(spec_path, only):
     bad = 0
     for name, spec in read_spec(spec_path).items():
         if only and name not in only:
             continue
         d = fig_dir(name)
+        # This step cuts into the mask, so a second run would cut twice.
+        done = json.loads((d / "cut.json").read_text()).get("options", {}).get("jointed")
+        if done == sha(d / "mask.png"):
+            print(f"{name}: the mask has its joints already: run `add` again before `joint`")
+            bad += 1
+            continue
         k = Image.open(d / "mask.png").width / 1000
         px = lambda ps: [[round(x * k), round(y * k)] for x, y in ps]
-        # A round socket needs no big pad, and a pad takes in thin rims of the limbs.
+        # The round ends need no big pad, and a pad takes in thin rims of the limbs.
         parts = [{"name": "body", "polygon": "rest", "z": BODY_Z, "pad_px": 2}]
         for p in spec["parts"]:
             if "wheel" in p:
                 pin, r = p["wheel"]
                 poly = [(pin[0] + r * math.cos(a * math.pi / 24), pin[1] + r * math.sin(a * math.pi / 24))
                         for a in range(48)]
+                hole = None
             else:
                 poly, pin = outline(p["cut"], p["out"])
+                hole = px(poly[:-11])  # without the round end
             parts.append({"name": p["name"], "parent": p["parent"], "pin": px([pin])[0],
-                          "polygon": px(poly), "z": p["z"]})
+                          "polygon": px(poly), "hole": hole, "z": p["z"]})
+            if hole is None:
+                del parts[-1]["hole"]
         if spec["fill"]:
             mask = Image.open(d / "mask.png").convert("L")
             for t in spec["fill"]:
@@ -360,14 +474,18 @@ def joint(spec_path, only):
             if "wheel" in given:
                 continue
             p["polygon"] = tighten(mask, p["polygon"])
+            p["hole"] = tighten(mask, p["hole"])
+        mend(mask, parts, spec)
         cut = json.loads((d / "cut.json").read_text())
         cut["parts"] = parts
         cut["trim"] = [px(t) for t in spec["trim"]] or None
         (d / "cut.json").write_text(json.dumps(cut, indent=2) + "\n")
         lost = drop_strays(d / "mask.png", cut["trim"] or [],
-                           [p["polygon"] for p in parts if p["polygon"] != "rest"])
+                           [p.get("hole", p["polygon"]) for p in parts if p["polygon"] != "rest"])
         if lost > 0.01:
             print(f"{name}: dropped {100 * lost:.1f}% loose bits of the body: see if a part is short")
+        cut.setdefault("options", {})["jointed"] = sha(d / "mask.png")
+        (d / "cut.json").write_text(json.dumps(cut, indent=2) + "\n")
         for old in (d / "parts").glob("*.png"):
             if old.stem not in {p["name"] for p in parts}:
                 old.unlink()  # a part of an earlier run of this tool

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "huckleberry",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        40,
+        67
+      ],
+      "at": [
+        343,
+        1251
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        324,
+        1163
+      ],
+      "at": [
+        33,
+        6
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

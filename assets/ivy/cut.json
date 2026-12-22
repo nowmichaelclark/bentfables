@@ -1,0 +1,62 @@
+{
+  "figure": "ivy",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ivy-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Ivy_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "6f906cb7d09c14ade27c3c51bdeb2218952cbffc0f48ad54c141af81b7248c2c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "9f566efb6f4fde0c8daa2625b7adf893df8288a3b478086b27138aee5005ccd0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        420
+      ],
+      [
+        960,
+        420
+      ],
+      [
+        960,
+        979
+      ],
+      [
+        0,
+        979
+      ]
+    ],
+    [
+      [
+        411,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        422
+      ],
+      [
+        411,
+        422
+      ]
+    ]
+  ]
+}

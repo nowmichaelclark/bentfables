@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "potato-beetle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        176,
+        203
+      ],
+      "at": [
+        693,
+        666
+      ],
+      "z": 4
+    },
+    {
+      "name": "legs_left",
+      "file": "parts/legs_left.png",
+      "parent": "body",
+      "pin": [
+        96,
+        77
+      ],
+      "at": [
+        76,
+        231
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "legs_right",
+      "file": "parts/legs_right.png",
+      "parent": "body",
+      "pin": [
+        71,
+        70
+      ],
+      "at": [
+        282,
+        231
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}
