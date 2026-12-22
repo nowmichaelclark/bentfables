@@ -1,0 +1,43 @@
+# Scores of the shots (D40). Claude gives them from still frames; Mikey's word wins.
+# NAME | VIEW | PICTURES FRAME MOTION IDEA FINISH | TOTAL
+# Each mark is 0, 0.5, 1, 1.5 or 2:
+#   pictures  2 = all cut from real pictures, in layers; 1 = some drawn shapes; 0 = mostly drawn
+#   frame     2 = a frame to hang on a wall: clear subject, depth, light against dark
+#   motion    2 = weight, timing and small second movements; nothing slides or floats
+#   idea      2 = a turn or a joke that a viewer tells a friend about
+#   finish    2 = no fault that a viewer can see
+# 9 or 10 = ready to publish. 6 = a good test. Under 6 = make it again.
+whale-sloop | wide, night | 1 1.5 1 1.5 1 | 6
+teapot-boil | close-up | 1 1 1.5 1.5 1 | 6
+skeleton-dance | wide, night | 1.5 1 1.5 1 1 | 6
+moth-kaleidoscope | overhead, pattern | 1.5 1.5 1 1 1 | 6
+fall-wreath | overhead | 1.5 1.5 1 1 1 | 6
+tuba-blast | medium | 1 1.5 1 1 1 | 5.5
+porch-jam | medium, with cuts | 1.5 1.5 1 .5 1 | 5.5
+pig-trampoline | wide, comedy | 1.5 1 1 1.5 .5 | 5.5
+whack-gopher | medium, comedy | .5 1 1 1.5 1 | 5
+waggle-dance | overhead, macro | 1 1.5 1 .5 1 | 5
+truck-ride | tracking shot | 1 1 1 1 1 | 5
+spider-hound | close-up, comedy | 1 1 1 1.5 .5 | 5
+scarecrow-crows | medium, comedy | 1 1 1 1.5 .5 | 5
+owl-moth | close-up, night | 1 1 1 1 1 | 5
+owl-choir | medium, comedy | 1 1 1 1.5 .5 | 5
+octopus-juggle | medium | .5 1 1 1.5 1 | 5
+hummingbird-flower | close-up | 1 1.5 1 .5 1 | 5
+frog-tongue | close-up | 1 1 1 1.5 .5 | 5
+bear-hive | medium, push in | 1.5 1 .5 1.5 .5 | 5
+ant-haul | overhead | 1 1 1 1 1 | 5
+turtle-above | overhead | 1 1 1 .5 1 | 4.5
+jack-night | low angle, night | 1 1 1 1 .5 | 4.5
+hammock-nap | medium | 1.5 1 .5 .5 1 | 4.5
+creek-catfish | under water | 1 1 1 1 .5 | 4.5
+crawfish-duel | overhead | .5 1 1 1 1 | 4.5
+biplane-loop | wide, in the air | 1.5 1 1 .5 .5 | 4.5
+woodpecker-peck | close-up | .5 1 1 .5 1 | 4
+rain-umbrella | medium | 1 1 .5 .5 1 | 4
+grebe-lake | wide | 1 1 1 .5 .5 | 4
+chimney-swifts | wide, dusk | .5 1 1 1 .5 | 4
+caterpillar-munch | macro | .5 1 1 1 .5 | 4
+snake-strike | medium | .5 1 .5 1 .5 | 3.5
+glider-night | follow shot, night | .5 1 1 .5 .5 | 3.5
+dolphin-leap | wide | .5 1 1 .5 .5 | 3.5
