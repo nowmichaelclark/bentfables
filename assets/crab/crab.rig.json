@@ -1,0 +1,199 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crab",
+  "parts": [
+    {
+      "name": "leg_left_3",
+      "file": "parts/leg_left_3.png",
+      "parent": "body",
+      "pin": [
+        599,
+        87
+      ],
+      "at": [
+        179,
+        511
+      ],
+      "z": 2,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_right_3",
+      "file": "parts/leg_right_3.png",
+      "parent": "body",
+      "pin": [
+        44,
+        86
+      ],
+      "at": [
+        601,
+        511
+      ],
+      "z": 2,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "claw_left",
+      "file": "parts/claw_left.png",
+      "parent": "body",
+      "pin": [
+        66,
+        324
+      ],
+      "at": [
+        16,
+        166
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "leg_left_1",
+      "file": "parts/leg_left_1.png",
+      "parent": "body",
+      "pin": [
+        489,
+        437
+      ],
+      "at": [
+        35,
+        305
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_left_2",
+      "file": "parts/leg_left_2.png",
+      "parent": "body",
+      "pin": [
+        624,
+        231
+      ],
+      "at": [
+        102,
+        434
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_left_4",
+      "file": "parts/leg_left_4.png",
+      "parent": "body",
+      "pin": [
+        452,
+        70
+      ],
+      "at": [
+        236,
+        578
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "claw_right",
+      "file": "parts/claw_right.png",
+      "parent": "body",
+      "pin": [
+        298,
+        338
+      ],
+      "at": [
+        764,
+        166
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "leg_right_1",
+      "file": "parts/leg_right_1.png",
+      "parent": "body",
+      "pin": [
+        64,
+        453
+      ],
+      "at": [
+        745,
+        305
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_right_2",
+      "file": "parts/leg_right_2.png",
+      "parent": "body",
+      "pin": [
+        51,
+        264
+      ],
+      "at": [
+        678,
+        434
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_right_4",
+      "file": "parts/leg_right_4.png",
+      "parent": "body",
+      "pin": [
+        50,
+        70
+      ],
+      "at": [
+        544,
+        578
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        381,
+        306
+      ],
+      "at": [
+        951,
+        582
+      ],
+      "z": 4
+    }
+  ]
+}

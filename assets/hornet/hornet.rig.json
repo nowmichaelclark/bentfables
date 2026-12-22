@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hornet",
+  "parts": [
+    {
+      "name": "leg_left",
+      "file": "parts/leg_left.png",
+      "parent": "abdomen",
+      "pin": [
+        156,
+        38
+      ],
+      "at": [
+        36,
+        149
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "leg_right",
+      "file": "parts/leg_right.png",
+      "parent": "abdomen",
+      "pin": [
+        40,
+        48
+      ],
+      "at": [
+        240,
+        149
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        332,
+        268
+      ],
+      "at": [
+        647,
+        326
+      ],
+      "z": 4
+    },
+    {
+      "name": "abdomen",
+      "file": "parts/abdomen.png",
+      "parent": "body",
+      "pin": [
+        138,
+        63
+      ],
+      "at": [
+        325,
+        422
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "parent": "body",
+      "pin": [
+        533,
+        191
+      ],
+      "at": [
+        235,
+        320
+      ],
+      "z": 5,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "parent": "body",
+      "pin": [
+        64,
+        211
+      ],
+      "at": [
+        415,
+        320
+      ],
+      "z": 5,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        213,
+        198
+      ],
+      "at": [
+        325,
+        147
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

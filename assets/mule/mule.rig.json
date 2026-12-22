@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mule",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        178,
+        84
+      ],
+      "at": [
+        9,
+        611
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        30
+      ]
+    },
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        99,
+        97
+      ],
+      "at": [
+        292,
+        866
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        127,
+        94
+      ],
+      "at": [
+        998,
+        890
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        642,
+        491
+      ],
+      "at": [
+        892,
+        715
+      ],
+      "z": 4
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        82,
+        84
+      ],
+      "at": [
+        113,
+        851
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        83,
+        82
+      ],
+      "at": [
+        825,
+        928
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        207,
+        365
+      ],
+      "at": [
+        1276,
+        208
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

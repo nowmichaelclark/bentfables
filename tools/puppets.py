@@ -28,6 +28,8 @@ to A. Points are in thousandths of the picture's width. The pin is in the
 middle of A and B. The part gets a round end there, as wide as the cut, so
 it turns in a round socket and no gap opens. The body is the rest of the
 figure, at z 4. A `trim` line cuts a region away (a branch, a caption).
+`clear : x,y x,y` opens a closed gap, such as the paper between two legs: the
+white goes out from each point up to the ink.
 """
 
 import json
@@ -121,7 +123,7 @@ def read_spec(path):
         if not line:
             continue
         if line.startswith("@"):
-            cur = figures.setdefault(line[1:].strip(), {"parts": [], "trim": []})
+            cur = figures.setdefault(line[1:].strip(), {"parts": [], "trim": [], "clear": []})
             continue
         if cur is None:
             sys.exit(f"{path}:{n}: a line before the first @figure")
@@ -129,6 +131,8 @@ def read_spec(path):
         head = f[0].split()
         if head == ["trim"] and len(f) == 2:
             cur["trim"].append(pts(f[1]))
+        elif head == ["clear"] and len(f) == 2:
+            cur["clear"] += pts(f[1])
         elif len(head) == 5 and len(f) == 3 and len(pts(f[1])) == 2:
             lo, hi = int(head[3]), int(head[4])
             if lo > hi:
@@ -219,6 +223,101 @@ def outline(cut, out):
     return [cut[1], *out, cut[0], *arc], (px, py)
 
 
+def clear(name, mask_path, seeds):
+    """Opens a closed gap, such as the paper between two legs: from each seed
+    the white goes out of the mask, up to the ink. Returns faults."""
+    flat = Path("~/.cache/bentfables/sources").expanduser() / f"{name}-flat.png"
+    mask, faults = Image.open(mask_path).convert("L"), []
+    grey = Image.open(flat).convert("L")
+    w = min(1200, grey.width)
+    grey = grey.resize((w, round(grey.height * w / grey.width)), Image.Resampling.BOX)
+    ink = grey.point(lambda v: 255 if v < 170 else 0)
+    wall = ink.filter(ImageFilter.MaxFilter(3))
+    for x, y in seeds:
+        at = (round(x * w / 1000), round(y * w / 1000))
+        if wall.getpixel(at) == 255:
+            faults.append(f"the clear point {x:g},{y:g} is on ink")
+        elif wall.getpixel(at) == 0:
+            ImageDraw.floodfill(wall, at, 128)
+    gone = wall.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(3))
+    gone = np.where((np.asarray(gone) > 0) & (np.asarray(ink) == 0), 255, 0).astype(np.uint8)
+    gone = Image.fromarray(gone).resize(mask.size, Image.Resampling.BICUBIC)
+    out = np.where(np.asarray(gone) > 127, 0, np.asarray(mask)).astype(np.uint8)
+    Image.fromarray(out).save(mask_path, optimize=True)
+    return faults
+
+
+def border(region):
+    """The outer edge of a true/false region as a ring of (x, y) corners."""
+    pad, step = np.pad(region, 1), {}
+    for (dy, dx), (y0, x0), (y1, x1) in (((-1, 0), (0, 0), (0, 1)), ((0, 1), (0, 1), (1, 1)),
+                                         ((1, 0), (1, 1), (1, 0)), ((0, -1), (1, 0), (0, 0))):
+        edge = pad & ~np.roll(pad, (-dy, -dx), (0, 1))
+        for y, x in np.argwhere(edge):
+            step.setdefault((int(x) + x0 - 1, int(y) + y0 - 1), []).append(
+                (int(x) + x1 - 1, int(y) + y1 - 1))
+    rings = []
+    while step:
+        first = at = min(step)
+        ring = []
+        while at in step:
+            ring.append(at)
+            nexts = step[at]
+            at = nexts.pop()
+            if not nexts:
+                del step[ring[-1]]
+            if at == first:
+                break
+        rings.append(ring)
+    return max(rings, key=len)
+
+
+def simple(line, slack):
+    """Fewer points for a line, none more than `slack` from it."""
+    keep, todo = {0, len(line) - 1}, [(0, len(line) - 1)]
+    pts = np.array(line, float)
+    while todo:
+        a, b = todo.pop()
+        if b - a < 2:
+            continue
+        d, v = pts[b] - pts[a], pts[a + 1:b] - pts[a]
+        n = math.hypot(*d)
+        far = abs(d[0] * v[:, 1] - d[1] * v[:, 0]) / n if n else np.hypot(v[:, 0], v[:, 1])
+        i = int(far.argmax())
+        if far[i] > slack:
+            m = a + 1 + i
+            keep.add(m)
+            todo += [(a, m), (m, b)]
+    return [line[i] for i in sorted(keep)]
+
+
+def tighten(mask, poly):
+    """An outline that also holds scraps of a neighbour shrinks to its own
+    biggest piece. Without scraps it stays as it is."""
+    k = max(1, max(mask.size) // 700)
+    size = (mask.width // k, mask.height // k)
+    small = np.asarray(mask.resize(size, Image.Resampling.BOX, (0, 0, size[0] * k, size[1] * k)))
+    inside = Image.new("L", size, 0)
+    ImageDraw.Draw(inside).polygon([(x / k, y / k) for x, y in poly], fill=255)
+    found = groups((small > 30) & (np.asarray(inside) > 0))
+    if len(found) < 2:
+        return poly
+    own = np.zeros(small.shape, np.uint8)
+    for y, x in found[0]:
+        own[y, x] = 255
+    # Clear paper stays round the piece: a tight edge leaves a film on the body.
+    wide = 2 * max(3, round(GROW * size[0] / 1000)) + 1
+    own = np.asarray(Image.fromarray(own).filter(ImageFilter.MaxFilter(wide))) > 0
+    for piece in found[1:]:
+        for y, x in piece:
+            own[y, x] = False
+    own &= np.asarray(inside) > 0
+    region = np.zeros(own.shape, bool)
+    for y, x in groups(own)[0]:
+        region[y, x] = True
+    return [[x * k, y * k] for x, y in simple(border(region), 0.7)]
+
+
 def joint(spec_path, only):
     bad = 0
     for name, spec in read_spec(spec_path).items():
@@ -227,11 +326,20 @@ def joint(spec_path, only):
         d = fig_dir(name)
         k = Image.open(d / "mask.png").width / 1000
         px = lambda ps: [[round(x * k), round(y * k)] for x, y in ps]
-        parts = [{"name": "body", "polygon": "rest", "z": BODY_Z}]
+        # A round socket needs no big pad, and a pad takes in thin rims of the limbs.
+        parts = [{"name": "body", "polygon": "rest", "z": BODY_Z, "pad_px": 2}]
         for p in spec["parts"]:
             poly, pin = outline(p["cut"], p["out"])
             parts.append({"name": p["name"], "parent": p["parent"], "pin": px([pin])[0],
                           "polygon": px(poly), "z": p["z"]})
+        if spec["clear"]:
+            for fault in clear(name, d / "mask.png", spec["clear"]):
+                print(f"{name}: {fault}")
+        mask = Image.open(d / "mask.png").convert("L")
+        for t in spec["trim"]:
+            ImageDraw.Draw(mask).polygon([tuple(q) for q in px(t)], fill=0)
+        for p in parts[1:]:
+            p["polygon"] = tighten(mask, p["polygon"])
         cut = json.loads((d / "cut.json").read_text())
         cut["parts"] = parts
         cut["trim"] = [px(t) for t in spec["trim"]] or None

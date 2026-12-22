@@ -1,0 +1,111 @@
+{
+  "figure": "accordion-player",
+  "source": {
+    "path": "~/.cache/bentfables/sources/accordion-player-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Accordion_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "753f5dd608371110a1337900bf8c5cf19e5e6091091913448f596fd2117910b9"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        525,
+        461
+      ],
+      "polygon": [
+        [
+          602,
+          461
+        ],
+        [
+          683,
+          336
+        ],
+        [
+          669,
+          121
+        ],
+        [
+          541,
+          21
+        ],
+        [
+          411,
+          63
+        ],
+        [
+          328,
+          190
+        ],
+        [
+          367,
+          378
+        ],
+        [
+          448,
+          461
+        ],
+        [
+          451,
+          481
+        ],
+        [
+          458,
+          499
+        ],
+        [
+          470,
+          515
+        ],
+        [
+          486,
+          527
+        ],
+        [
+          505,
+          535
+        ],
+        [
+          525,
+          538
+        ],
+        [
+          545,
+          535
+        ],
+        [
+          563,
+          527
+        ],
+        [
+          579,
+          515
+        ],
+        [
+          591,
+          499
+        ],
+        [
+          599,
+          481
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

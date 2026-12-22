@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "raven",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        384,
+        180
+      ],
+      "at": [
+        90,
+        838
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        630,
+        482
+      ],
+      "at": [
+        972,
+        575
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        169,
+        288
+      ],
+      "at": [
+        992,
+        195
+      ],
+      "z": 6,
+      "limit": [
+        -14,
+        10
+      ]
+    }
+  ]
+}

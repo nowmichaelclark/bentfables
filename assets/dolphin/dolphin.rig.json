@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dolphin",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "rear",
+      "pin": [
+        65,
+        62
+      ],
+      "at": [
+        400,
+        320
+      ],
+      "z": 2,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "rear",
+      "file": "parts/rear.png",
+      "parent": "body",
+      "pin": [
+        128,
+        115
+      ],
+      "at": [
+        1014,
+        286
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        502,
+        401
+      ],
+      "at": [
+        712,
+        503
+      ],
+      "z": 4
+    },
+    {
+      "name": "flipper",
+      "file": "parts/flipper.png",
+      "parent": "body",
+      "pin": [
+        80,
+        89
+      ],
+      "at": [
+        330,
+        496
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

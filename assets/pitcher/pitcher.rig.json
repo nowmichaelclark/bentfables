@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pitcher",
+  "parts": [
+    {
+      "name": "back_arm",
+      "file": "parts/back_arm.png",
+      "parent": "body",
+      "pin": [
+        172,
+        66
+      ],
+      "at": [
+        174,
+        828
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        412,
+        935
+      ],
+      "at": [
+        766,
+        1278
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        180,
+        389
+      ],
+      "at": [
+        203,
+        54
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "raised_foot",
+      "file": "parts/raised_foot.png",
+      "parent": "body",
+      "pin": [
+        194,
+        92
+      ],
+      "at": [
+        568,
+        822
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "glove_arm",
+      "file": "parts/glove_arm.png",
+      "parent": "body",
+      "pin": [
+        486,
+        90
+      ],
+      "at": [
+        408,
+        239
+      ],
+      "z": 7,
+      "limit": [
+        -10,
+        6
+      ]
+    }
+  ]
+}

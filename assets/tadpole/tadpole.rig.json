@@ -43,11 +43,11 @@
       "file": "parts/body.png",
       "pin": [
         427,
-        190
+        180
       ],
       "at": [
         509,
-        983
+        973
       ],
       "z": 4
     },
@@ -56,7 +56,7 @@
       "file": "parts/front_leg.png",
       "parent": "body",
       "pin": [
-        136,
+        129,
         63
       ],
       "at": [
@@ -74,7 +74,7 @@
       "file": "parts/hind_leg.png",
       "parent": "body",
       "pin": [
-        341,
+        298,
         71
       ],
       "at": [

@@ -16,7 +16,8 @@
     {
       "name": "body",
       "polygon": "rest",
-      "z": 4
+      "z": 4,
+      "pad_px": 2
     },
     {
       "name": "head",

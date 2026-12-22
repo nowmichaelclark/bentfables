@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "turkey",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        248,
+        69
+      ],
+      "at": [
+        905,
+        864
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        711,
+        497
+      ],
+      "at": [
+        824,
+        833
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        273,
+        67
+      ],
+      "at": [
+        804,
+        854
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "beard",
+      "file": "parts/beard.png",
+      "parent": "body",
+      "pin": [
+        121,
+        47
+      ],
+      "at": [
+        314,
+        485
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        20
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        136,
+        135
+      ],
+      "at": [
+        1289,
+        730
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        288,
+        379
+      ],
+      "at": [
+        175,
+        43
+      ],
+      "z": 6,
+      "limit": [
+        -14,
+        12
+      ]
+    }
+  ]
+}

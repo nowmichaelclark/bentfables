@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dolphin-side",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        57,
+        73
+      ],
+      "at": [
+        1560,
+        406
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        771,
+        236
+      ],
+      "at": [
+        838,
+        381
+      ],
+      "z": 4
+    },
+    {
+      "name": "flipper",
+      "file": "parts/flipper.png",
+      "parent": "body",
+      "pin": [
+        68,
+        71
+      ],
+      "at": [
+        485,
+        383
+      ],
+      "z": 6,
+      "limit": [
+        -20,
+        20
+      ]
+    }
+  ]
+}
