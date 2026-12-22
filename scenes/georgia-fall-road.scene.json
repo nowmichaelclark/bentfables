@@ -18,8 +18,8 @@
    "z": -10
   },
   {
-   "name": "motorists",
-   "rig": "../assets/motorists/motorists.rig.json",
+   "name": "slicker",
+   "rig": "../assets/slicker/slicker.rig.json",
    "at": [
     1560,
     1135
@@ -28,14 +28,14 @@
    "z": 4
   },
   {
-   "name": "motorcycle",
-   "rig": "../assets/motorcycle/motorcycle.rig.json",
+   "name": "slicker-child",
+   "rig": "../assets/slicker-child/slicker-child.rig.json",
    "at": [
     1560,
     1135
    ],
    "scale": 1,
-   "z": 4
+   "z": 5
   },
   {
    "name": "english-setter",
@@ -1053,58 +1053,121 @@
  "keys": [
   {
    "t": 0,
-   "who": "motorists",
+   "who": "slicker",
    "move": [
-    -53.63,
-    18.16
+    -77.19,
+    -58.57
    ],
-   "scale": 0.07778,
+   "scale": 0.14011,
    "ease": "inout"
   },
   {
    "t": 0,
-   "who": "motorists",
+   "who": "slicker",
+   "part": "leg_far",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "slicker",
+   "part": "leg",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "slicker",
    "part": "body",
    "show": false,
    "ease": "step"
   },
   {
    "t": 0,
-   "who": "motorists",
+   "who": "slicker",
+   "part": "arm",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "slicker",
    "part": "head",
    "show": false,
    "ease": "step"
   },
   {
    "t": 0,
-   "who": "motorists",
-   "part": "head_far",
+   "who": "slicker",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "slicker-child",
+   "move": [
+    -46.13,
+    -53.67
+   ],
+   "scale": 0.13929,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "slicker-child",
+   "part": "leg_far",
    "show": false,
    "ease": "step"
   },
   {
    "t": 0,
-   "who": "motorcycle",
-   "move": [
-    2.58,
-    9.05
-   ],
-   "scale": 0.0735,
-   "ease": "inout"
+   "who": "slicker-child",
+   "part": "leg",
+   "show": false,
+   "ease": "step"
   },
   {
    "t": 0,
-   "who": "motorcycle",
+   "who": "slicker-child",
    "part": "body",
    "show": false,
    "ease": "step"
   },
   {
    "t": 0,
-   "who": "motorcycle",
+   "who": "slicker-child",
+   "part": "arm",
+   "show": false,
+   "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "slicker-child",
    "part": "head",
    "show": false,
    "ease": "step"
+  },
+  {
+   "t": 0,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 0,
+   "ease": "inout"
   },
   {
    "t": 0,
@@ -1513,6 +1576,13 @@
    "ease": "inout"
   },
   {
+   "t": 0.275,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
    "t": 0.287,
    "who": "turkey",
    "part": "tail",
@@ -1546,6 +1616,140 @@
    "ease": "inout"
   },
   {
+   "t": 0.4,
+   "who": "slicker",
+   "move": [
+    -77.19,
+    -58.57
+   ],
+   "scale": 0.14011,
+   "ease": "linear"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker",
+   "part": "leg_far",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker",
+   "part": "leg",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker",
+   "part": "body",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker",
+   "part": "arm",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker",
+   "part": "head",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker-child",
+   "move": [
+    -46.13,
+    -53.67
+   ],
+   "scale": 0.13929,
+   "ease": "linear"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker-child",
+   "part": "leg",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker-child",
+   "part": "body",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker-child",
+   "part": "arm",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker-child",
+   "part": "head",
+   "show": true,
+   "ease": "step"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.4,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
    "t": 0.475,
    "who": "turkey",
    "part": "leg",
@@ -1570,6 +1774,26 @@
    "ease": "inout"
   },
   {
+   "t": 0.525,
+   "who": "slicker",
+   "move": [
+    -77.74,
+    -60.87
+   ],
+   "scale": 0.14111,
+   "ease": "linear"
+  },
+  {
+   "t": 0.525,
+   "who": "slicker-child",
+   "move": [
+    -46.45,
+    -55.94
+   ],
+   "scale": 0.14028,
+   "ease": "linear"
+  },
+  {
    "t": 0.534,
    "who": "leaf0",
    "move": [
@@ -1580,6 +1804,20 @@
    "ease": "inout"
   },
   {
+   "t": 0.55,
+   "who": "slicker",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 0.55,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
    "t": 0.591,
    "who": "turkey",
    "move": [
@@ -1587,37 +1825,6 @@
     0
    ],
    "ease": "linear"
-  },
-  {
-   "t": 0.6,
-   "who": "motorists",
-   "move": [
-    -53.63,
-    18.16
-   ],
-   "scale": 0.07778,
-   "ease": "linear"
-  },
-  {
-   "t": 0.6,
-   "who": "motorists",
-   "part": "body",
-   "show": true,
-   "ease": "step"
-  },
-  {
-   "t": 0.6,
-   "who": "motorists",
-   "part": "head",
-   "show": true,
-   "ease": "step"
-  },
-  {
-   "t": 0.6,
-   "who": "motorists",
-   "part": "head_far",
-   "show": true,
-   "ease": "step"
   },
   {
    "t": 0.626,
@@ -1638,6 +1845,26 @@
    ],
    "turn": 153.09,
    "ease": "inout"
+  },
+  {
+   "t": 0.65,
+   "who": "slicker",
+   "move": [
+    -78.29,
+    -62.28
+   ],
+   "scale": 0.14212,
+   "ease": "linear"
+  },
+  {
+   "t": 0.65,
+   "who": "slicker-child",
+   "move": [
+    -46.79,
+    -57.31
+   ],
+   "scale": 0.14128,
+   "ease": "linear"
   },
   {
    "t": 0.662,
@@ -1668,16 +1895,6 @@
   },
   {
    "t": 0.725,
-   "who": "motorists",
-   "move": [
-    -54.54,
-    18.47
-   ],
-   "scale": 0.07911,
-   "ease": "linear"
-  },
-  {
-   "t": 0.725,
    "who": "turkey",
    "part": "leg",
    "turn": 9,
@@ -1698,6 +1915,40 @@
     599.7
    ],
    "turn": 187.43,
+   "ease": "inout"
+  },
+  {
+   "t": 0.775,
+   "who": "slicker",
+   "move": [
+    -78.86,
+    -62.29
+   ],
+   "scale": 0.14314,
+   "ease": "linear"
+  },
+  {
+   "t": 0.775,
+   "who": "slicker-child",
+   "move": [
+    -47.12,
+    -57.29
+   ],
+   "scale": 0.1423,
+   "ease": "linear"
+  },
+  {
+   "t": 0.825,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 0.825,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
    "ease": "inout"
   },
   {
@@ -1724,16 +1975,6 @@
    "ease": "inout"
   },
   {
-   "t": 0.851,
-   "who": "motorists",
-   "move": [
-    -55.49,
-    18.79
-   ],
-   "scale": 0.08048,
-   "ease": "linear"
-  },
-  {
    "t": 0.899,
    "who": "leaf22",
    "move": [
@@ -1744,6 +1985,26 @@
    "ease": "inout"
   },
   {
+   "t": 0.9,
+   "who": "slicker",
+   "move": [
+    -79.43,
+    -61.1
+   ],
+   "scale": 0.14418,
+   "ease": "linear"
+  },
+  {
+   "t": 0.9,
+   "who": "slicker-child",
+   "move": [
+    -47.47,
+    -56.06
+   ],
+   "scale": 0.14333,
+   "ease": "linear"
+  },
+  {
    "t": 0.909,
    "who": "leaf23",
    "move": [
@@ -1752,6 +2013,50 @@
    ],
    "turn": 55.6,
    "ease": "step"
+  },
+  {
+   "t": 0.95,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.95,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.95,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 0.95,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 0.975,
@@ -1768,21 +2073,31 @@
    "ease": "inout"
   },
   {
-   "t": 0.976,
-   "who": "motorists",
-   "move": [
-    -56.47,
-    19.12
-   ],
-   "scale": 0.0819,
-   "ease": "linear"
-  },
-  {
    "t": 1.0,
    "who": "goldenrod",
    "part": "top",
    "turn": 4,
    "ease": "inout"
+  },
+  {
+   "t": 1.025,
+   "who": "slicker",
+   "move": [
+    -80.01,
+    -61.94
+   ],
+   "scale": 0.14524,
+   "ease": "linear"
+  },
+  {
+   "t": 1.025,
+   "who": "slicker-child",
+   "move": [
+    -47.81,
+    -56.87
+   ],
+   "scale": 0.14438,
+   "ease": "linear"
   },
   {
    "t": 1.035,
@@ -1811,13 +2126,23 @@
    "ease": "linear"
   },
   {
-   "t": 1.102,
-   "who": "motorists",
+   "t": 1.15,
+   "who": "slicker",
    "move": [
-    -57.49,
-    19.47
+    -80.6,
+    -63.87
    ],
-   "scale": 0.08337,
+   "scale": 0.14631,
+   "ease": "linear"
+  },
+  {
+   "t": 1.15,
+   "who": "slicker-child",
+   "move": [
+    -48.17,
+    -58.76
+   ],
+   "scale": 0.14544,
    "ease": "linear"
   },
   {
@@ -1845,16 +2170,6 @@
    "ease": "inout"
   },
   {
-   "t": 1.227,
-   "who": "motorists",
-   "move": [
-    -58.54,
-    19.82
-   ],
-   "scale": 0.0849,
-   "ease": "linear"
-  },
-  {
    "t": 1.235,
    "who": "leaf0",
    "move": [
@@ -1863,6 +2178,26 @@
    ],
    "turn": 368.77,
    "ease": "inout"
+  },
+  {
+   "t": 1.275,
+   "who": "slicker",
+   "move": [
+    -81.2,
+    -64.5
+   ],
+   "scale": 0.14739,
+   "ease": "linear"
+  },
+  {
+   "t": 1.275,
+   "who": "slicker-child",
+   "move": [
+    -48.52,
+    -59.35
+   ],
+   "scale": 0.14652,
+   "ease": "linear"
   },
   {
    "t": 1.327,
@@ -1879,16 +2214,6 @@
    "part": "head",
    "turn": 6,
    "ease": "inout"
-  },
-  {
-   "t": 1.353,
-   "who": "motorists",
-   "move": [
-    -59.63,
-    20.19
-   ],
-   "scale": 0.08648,
-   "ease": "linear"
   },
   {
    "t": 1.355,
@@ -1911,6 +2236,20 @@
    "ease": "inout"
   },
   {
+   "t": 1.375,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.375,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
    "t": 1.384,
    "who": "leaf12",
    "move": [
@@ -1919,6 +2258,26 @@
    ],
    "turn": 128.54,
    "ease": "inout"
+  },
+  {
+   "t": 1.4,
+   "who": "slicker",
+   "move": [
+    -81.81,
+    -63.71
+   ],
+   "scale": 0.1485,
+   "ease": "linear"
+  },
+  {
+   "t": 1.4,
+   "who": "slicker-child",
+   "move": [
+    -48.89,
+    -58.52
+   ],
+   "scale": 0.14762,
+   "ease": "linear"
   },
   {
    "t": 1.403,
@@ -1962,13 +2321,67 @@
    "ease": "inout"
   },
   {
-   "t": 1.478,
-   "who": "motorists",
-   "move": [
-    -60.77,
-    20.58
+   "t": 1.5,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
    ],
-   "scale": 0.08813,
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.5,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 1.525,
+   "who": "slicker",
+   "move": [
+    -82.42,
+    -62.97
+   ],
+   "scale": 0.14962,
+   "ease": "linear"
+  },
+  {
+   "t": 1.525,
+   "who": "slicker-child",
+   "move": [
+    -49.25,
+    -57.75
+   ],
+   "scale": 0.14873,
    "ease": "linear"
   },
   {
@@ -1991,16 +2404,6 @@
    "ease": "inout"
   },
   {
-   "t": 1.603,
-   "who": "motorists",
-   "move": [
-    -61.94,
-    20.98
-   ],
-   "scale": 0.08984,
-   "ease": "linear"
-  },
-  {
    "t": 1.622,
    "who": "leaf23",
    "move": [
@@ -2008,6 +2411,40 @@
     229.21
    ],
    "turn": 157.76,
+   "ease": "inout"
+  },
+  {
+   "t": 1.65,
+   "who": "slicker",
+   "move": [
+    -83.05,
+    -65.34
+   ],
+   "scale": 0.15075,
+   "ease": "linear"
+  },
+  {
+   "t": 1.65,
+   "who": "slicker",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 1.65,
+   "who": "slicker-child",
+   "move": [
+    -49.63,
+    -60.07
+   ],
+   "scale": 0.14986,
+   "ease": "linear"
+  },
+  {
+   "t": 1.65,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": -4,
    "ease": "inout"
   },
   {
@@ -2025,16 +2462,6 @@
    "ease": "inout"
   },
   {
-   "t": 1.729,
-   "who": "motorists",
-   "move": [
-    -63.17,
-    21.39
-   ],
-   "scale": 0.09161,
-   "ease": "linear"
-  },
-  {
    "t": 1.747,
    "who": "leaf21",
    "move": [
@@ -2043,6 +2470,26 @@
    ],
    "turn": 176.9,
    "ease": "inout"
+  },
+  {
+   "t": 1.775,
+   "who": "slicker",
+   "move": [
+    -83.68,
+    -66.59
+   ],
+   "scale": 0.1519,
+   "ease": "linear"
+  },
+  {
+   "t": 1.775,
+   "who": "slicker-child",
+   "move": [
+    -50.01,
+    -61.29
+   ],
+   "scale": 0.15101,
+   "ease": "linear"
   },
   {
    "t": 1.788,
@@ -2068,13 +2515,23 @@
    "ease": "inout"
   },
   {
-   "t": 1.854,
-   "who": "motorists",
+   "t": 1.9,
+   "who": "slicker",
    "move": [
-    -64.44,
-    21.82
+    -84.33,
+    -66.34
    ],
-   "scale": 0.09346,
+   "scale": 0.15308,
+   "ease": "linear"
+  },
+  {
+   "t": 1.9,
+   "who": "slicker-child",
+   "move": [
+    -50.39,
+    -61.0
+   ],
+   "scale": 0.15217,
    "ease": "linear"
   },
   {
@@ -2085,6 +2542,20 @@
     689.9
    ],
    "turn": 242.72,
+   "ease": "inout"
+  },
+  {
+   "t": 1.925,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 1.925,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
    "ease": "inout"
   },
   {
@@ -2112,14 +2583,68 @@
    "ease": "inout"
   },
   {
-   "t": 1.98,
-   "who": "motorists",
+   "t": 2.025,
+   "who": "slicker",
    "move": [
-    -65.77,
-    22.27
+    -84.98,
+    -64.93
    ],
-   "scale": 0.09538,
+   "scale": 0.15426,
    "ease": "linear"
+  },
+  {
+   "t": 2.025,
+   "who": "slicker-child",
+   "move": [
+    -50.79,
+    -59.54
+   ],
+   "scale": 0.15335,
+   "ease": "linear"
+  },
+  {
+   "t": 2.05,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 2.05,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 2.05,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 2.05,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 2.064,
@@ -2149,16 +2674,6 @@
    ],
    "turn": 264.04,
    "ease": "inout"
-  },
-  {
-   "t": 2.105,
-   "who": "motorists",
-   "move": [
-    -67.15,
-    22.74
-   ],
-   "scale": 0.09739,
-   "ease": "linear"
   },
   {
    "t": 2.106,
@@ -2201,6 +2716,26 @@
    "ease": "step"
   },
   {
+   "t": 2.15,
+   "who": "slicker",
+   "move": [
+    -85.65,
+    -66.7
+   ],
+   "scale": 0.15547,
+   "ease": "linear"
+  },
+  {
+   "t": 2.15,
+   "who": "slicker-child",
+   "move": [
+    -51.18,
+    -61.27
+   ],
+   "scale": 0.15455,
+   "ease": "linear"
+  },
+  {
    "t": 2.163,
    "who": "turkey",
    "part": "tail",
@@ -2222,13 +2757,23 @@
    "ease": "inout"
   },
   {
-   "t": 2.231,
-   "who": "motorists",
+   "t": 2.275,
+   "who": "slicker",
    "move": [
-    -68.59,
-    23.23
+    -86.33,
+    -68.57
    ],
-   "scale": 0.09948,
+   "scale": 0.1567,
+   "ease": "linear"
+  },
+  {
+   "t": 2.275,
+   "who": "slicker-child",
+   "move": [
+    -51.59,
+    -63.09
+   ],
+   "scale": 0.15577,
    "ease": "linear"
   },
   {
@@ -2268,13 +2813,23 @@
    "ease": "inout"
   },
   {
-   "t": 2.356,
-   "who": "motorists",
+   "t": 2.4,
+   "who": "slicker",
    "move": [
-    -70.09,
-    23.74
+    -87.01,
+    -68.95
    ],
-   "scale": 0.10166,
+   "scale": 0.15795,
+   "ease": "linear"
+  },
+  {
+   "t": 2.4,
+   "who": "slicker-child",
+   "move": [
+    -52.0,
+    -63.43
+   ],
+   "scale": 0.15701,
    "ease": "linear"
   },
   {
@@ -2285,6 +2840,20 @@
     1544.22
    ],
    "turn": 94.37,
+   "ease": "inout"
+  },
+  {
+   "t": 2.475,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 2.475,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
    "ease": "inout"
   },
   {
@@ -2302,13 +2871,23 @@
    "ease": "inout"
   },
   {
-   "t": 2.481,
-   "who": "motorists",
+   "t": 2.525,
+   "who": "slicker",
    "move": [
-    -71.67,
-    24.27
+    -87.71,
+    -67.9
    ],
-   "scale": 0.10394,
+   "scale": 0.15921,
+   "ease": "linear"
+  },
+  {
+   "t": 2.525,
+   "who": "slicker-child",
+   "move": [
+    -52.41,
+    -62.34
+   ],
+   "scale": 0.15827,
    "ease": "linear"
   },
   {
@@ -2335,14 +2914,48 @@
    "ease": "linear"
   },
   {
-   "t": 2.607,
-   "who": "motorists",
-   "move": [
-    -73.31,
-    24.83
+   "t": 2.6,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
    ],
-   "scale": 0.10632,
-   "ease": "linear"
+   "ease": "inout"
+  },
+  {
+   "t": 2.6,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 2.6,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 2.6,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
   },
   {
    "t": 2.622,
@@ -2365,6 +2978,26 @@
    "ease": "inout"
   },
   {
+   "t": 2.65,
+   "who": "slicker",
+   "move": [
+    -88.42,
+    -68.01
+   ],
+   "scale": 0.1605,
+   "ease": "linear"
+  },
+  {
+   "t": 2.65,
+   "who": "slicker-child",
+   "move": [
+    -52.84,
+    -62.4
+   ],
+   "scale": 0.15955,
+   "ease": "linear"
+  },
+  {
    "t": 2.725,
    "who": "turkey",
    "part": "leg",
@@ -2379,13 +3012,37 @@
    "ease": "inout"
   },
   {
-   "t": 2.732,
-   "who": "motorists",
+   "t": 2.75,
+   "who": "slicker",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.75,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 2.775,
+   "who": "slicker",
    "move": [
-    -75.03,
-    25.41
+    -89.14,
+    -70.41
    ],
-   "scale": 0.10882,
+   "scale": 0.16181,
+   "ease": "linear"
+  },
+  {
+   "t": 2.775,
+   "who": "slicker-child",
+   "move": [
+    -53.27,
+    -64.76
+   ],
+   "scale": 0.16085,
    "ease": "linear"
   },
   {
@@ -2455,16 +3112,6 @@
    "ease": "inout"
   },
   {
-   "t": 2.858,
-   "who": "motorists",
-   "move": [
-    -76.83,
-    26.02
-   ],
-   "scale": 0.11143,
-   "ease": "linear"
-  },
-  {
    "t": 2.859,
    "who": "leaf8",
    "move": [
@@ -2473,6 +3120,26 @@
    ],
    "turn": 328.61,
    "ease": "inout"
+  },
+  {
+   "t": 2.9,
+   "who": "slicker",
+   "move": [
+    -89.87,
+    -71.48
+   ],
+   "scale": 0.16314,
+   "ease": "linear"
+  },
+  {
+   "t": 2.9,
+   "who": "slicker-child",
+   "move": [
+    -53.71,
+    -65.79
+   ],
+   "scale": 0.16217,
+   "ease": "linear"
   },
   {
    "t": 2.913,
@@ -2506,20 +3173,44 @@
    "ease": "inout"
   },
   {
-   "t": 2.983,
-   "who": "motorists",
-   "move": [
-    -78.73,
-    26.66
-   ],
-   "scale": 0.11418,
-   "ease": "linear"
-  },
-  {
    "t": 3.0,
    "who": "goldenrod",
    "part": "top",
    "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.025,
+   "who": "slicker",
+   "move": [
+    -90.62,
+    -70.95
+   ],
+   "scale": 0.16449,
+   "ease": "linear"
+  },
+  {
+   "t": 3.025,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.025,
+   "who": "slicker-child",
+   "move": [
+    -54.15,
+    -65.21
+   ],
+   "scale": 0.16352,
+   "ease": "linear"
+  },
+  {
+   "t": 3.025,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
    "ease": "inout"
   },
   {
@@ -2552,14 +3243,68 @@
    "ease": "step"
   },
   {
-   "t": 3.108,
-   "who": "motorists",
+   "t": 3.15,
+   "who": "slicker",
    "move": [
-    -80.72,
-    27.33
+    -91.37,
+    -69.33
    ],
-   "scale": 0.11706,
+   "scale": 0.16586,
    "ease": "linear"
+  },
+  {
+   "t": 3.15,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.15,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.15,
+   "who": "slicker-child",
+   "move": [
+    -54.6,
+    -63.53
+   ],
+   "scale": 0.16488,
+   "ease": "linear"
+  },
+  {
+   "t": 3.15,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.15,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 3.171,
@@ -2586,13 +3331,23 @@
    "ease": "inout"
   },
   {
-   "t": 3.234,
-   "who": "motorists",
+   "t": 3.275,
+   "who": "slicker",
    "move": [
-    -82.81,
-    28.04
+    -92.14,
+    -72.15
    ],
-   "scale": 0.1201,
+   "scale": 0.16726,
+   "ease": "linear"
+  },
+  {
+   "t": 3.275,
+   "who": "slicker-child",
+   "move": [
+    -55.06,
+    -66.31
+   ],
+   "scale": 0.16627,
    "ease": "linear"
   },
   {
@@ -2639,13 +3394,23 @@
    "ease": "inout"
   },
   {
-   "t": 3.359,
-   "who": "motorists",
+   "t": 3.4,
+   "who": "slicker",
    "move": [
-    -85.01,
-    28.79
+    -92.93,
+    -73.91
    ],
-   "scale": 0.12329,
+   "scale": 0.16868,
+   "ease": "linear"
+  },
+  {
+   "t": 3.4,
+   "who": "slicker-child",
+   "move": [
+    -55.53,
+    -68.02
+   ],
+   "scale": 0.16768,
    "ease": "linear"
   },
   {
@@ -2673,16 +3438,6 @@
    "ease": "inout"
   },
   {
-   "t": 3.485,
-   "who": "motorists",
-   "move": [
-    -87.33,
-    29.58
-   ],
-   "scale": 0.12666,
-   "ease": "linear"
-  },
-  {
    "t": 3.486,
    "who": "leaf4",
    "move": [
@@ -2701,6 +3456,26 @@
    ],
    "turn": 213.93,
    "ease": "inout"
+  },
+  {
+   "t": 3.525,
+   "who": "slicker",
+   "move": [
+    -93.72,
+    -74.03
+   ],
+   "scale": 0.17013,
+   "ease": "linear"
+  },
+  {
+   "t": 3.525,
+   "who": "slicker-child",
+   "move": [
+    -56.01,
+    -68.09
+   ],
+   "scale": 0.16912,
+   "ease": "linear"
   },
   {
    "t": 3.536,
@@ -2732,13 +3507,37 @@
    "ease": "inout"
   },
   {
-   "t": 3.61,
-   "who": "motorists",
+   "t": 3.575,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.575,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 3.65,
+   "who": "slicker",
    "move": [
-    -89.79,
-    30.41
+    -94.53,
+    -72.71
    ],
-   "scale": 0.13022,
+   "scale": 0.1716,
+   "ease": "linear"
+  },
+  {
+   "t": 3.65,
+   "who": "slicker-child",
+   "move": [
+    -56.49,
+    -66.72
+   ],
+   "scale": 0.17058,
    "ease": "linear"
   },
   {
@@ -2759,6 +3558,50 @@
    "ease": "inout"
   },
   {
+   "t": 3.7,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.7,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.7,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 3.7,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
    "t": 3.725,
    "who": "turkey",
    "part": "leg",
@@ -2773,16 +3616,6 @@
    "ease": "inout"
   },
   {
-   "t": 3.736,
-   "who": "motorists",
-   "move": [
-    -92.38,
-    31.28
-   ],
-   "scale": 0.13398,
-   "ease": "linear"
-  },
-  {
    "t": 3.76,
    "who": "leaf23",
    "move": [
@@ -2791,6 +3624,26 @@
    ],
    "turn": 67.28,
    "ease": "inout"
+  },
+  {
+   "t": 3.775,
+   "who": "slicker",
+   "move": [
+    -95.36,
+    -73.82
+   ],
+   "scale": 0.17309,
+   "ease": "linear"
+  },
+  {
+   "t": 3.775,
+   "who": "slicker-child",
+   "move": [
+    -56.98,
+    -67.77
+   ],
+   "scale": 0.17207,
+   "ease": "linear"
   },
   {
    "t": 3.782,
@@ -2813,20 +3666,24 @@
   },
   {
    "t": 3.85,
+   "who": "slicker",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.85,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 3.85,
    "who": "turkey",
    "part": "head",
    "turn": -6,
    "ease": "inout"
-  },
-  {
-   "t": 3.861,
-   "who": "motorists",
-   "move": [
-    -95.13,
-    32.22
-   ],
-   "scale": 0.13797,
-   "ease": "linear"
   },
   {
    "t": 3.883,
@@ -2837,6 +3694,26 @@
    ],
    "turn": 125.24,
    "ease": "inout"
+  },
+  {
+   "t": 3.9,
+   "who": "slicker",
+   "move": [
+    -96.19,
+    -76.23
+   ],
+   "scale": 0.17461,
+   "ease": "linear"
+  },
+  {
+   "t": 3.9,
+   "who": "slicker-child",
+   "move": [
+    -57.48,
+    -70.13
+   ],
+   "scale": 0.17358,
+   "ease": "linear"
   },
   {
    "t": 3.975,
@@ -2853,13 +3730,23 @@
    "ease": "inout"
   },
   {
-   "t": 3.986,
-   "who": "motorists",
+   "t": 4.025,
+   "who": "slicker",
    "move": [
-    -98.05,
-    33.2
+    -97.05,
+    -77.08
    ],
-   "scale": 0.1422,
+   "scale": 0.17616,
+   "ease": "linear"
+  },
+  {
+   "t": 4.025,
+   "who": "slicker-child",
+   "move": [
+    -57.99,
+    -70.93
+   ],
+   "scale": 0.17512,
    "ease": "linear"
   },
   {
@@ -2889,13 +3776,37 @@
    "ease": "inout"
   },
   {
-   "t": 4.112,
-   "who": "motorists",
+   "t": 4.125,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.125,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.15,
+   "who": "slicker",
    "move": [
-    -101.15,
-    34.26
+    -97.92,
+    -76.25
    ],
-   "scale": 0.1467,
+   "scale": 0.17774,
+   "ease": "linear"
+  },
+  {
+   "t": 4.15,
+   "who": "slicker-child",
+   "move": [
+    -58.51,
+    -70.05
+   ],
+   "scale": 0.17669,
    "ease": "linear"
   },
   {
@@ -2943,14 +3854,48 @@
    "ease": "inout"
   },
   {
-   "t": 4.237,
-   "who": "motorists",
-   "move": [
-    -104.46,
-    35.37
+   "t": 4.25,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
    ],
-   "scale": 0.1515,
-   "ease": "linear"
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.25,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 4.25,
@@ -2979,6 +3924,26 @@
    "ease": "linear"
   },
   {
+   "t": 4.275,
+   "who": "slicker",
+   "move": [
+    -98.8,
+    -75.48
+   ],
+   "scale": 0.17935,
+   "ease": "linear"
+  },
+  {
+   "t": 4.275,
+   "who": "slicker-child",
+   "move": [
+    -59.04,
+    -69.22
+   ],
+   "scale": 0.17829,
+   "ease": "linear"
+  },
+  {
    "t": 4.35,
    "who": "turkey",
    "part": "head",
@@ -2996,13 +3961,23 @@
    "ease": "inout"
   },
   {
-   "t": 4.363,
-   "who": "motorists",
+   "t": 4.4,
+   "who": "slicker",
    "move": [
-    -107.99,
-    36.57
+    -99.7,
+    -78.44
    ],
-   "scale": 0.15662,
+   "scale": 0.18098,
+   "ease": "linear"
+  },
+  {
+   "t": 4.4,
+   "who": "slicker-child",
+   "move": [
+    -59.58,
+    -72.12
+   ],
+   "scale": 0.17991,
    "ease": "linear"
   },
   {
@@ -3037,16 +4012,6 @@
    "ease": "inout"
   },
   {
-   "t": 4.488,
-   "who": "motorists",
-   "move": [
-    -111.76,
-    37.85
-   ],
-   "scale": 0.16209,
-   "ease": "linear"
-  },
-  {
    "t": 4.507,
    "who": "leaf25",
    "move": [
@@ -3066,14 +4031,58 @@
    "ease": "linear"
   },
   {
-   "t": 4.614,
-   "who": "motorists",
+   "t": 4.525,
+   "who": "slicker",
    "move": [
-    -115.81,
-    39.22
+    -100.62,
+    -80.07
    ],
-   "scale": 0.16797,
+   "scale": 0.18264,
    "ease": "linear"
+  },
+  {
+   "t": 4.525,
+   "who": "slicker-child",
+   "move": [
+    -60.13,
+    -73.69
+   ],
+   "scale": 0.18157,
+   "ease": "linear"
+  },
+  {
+   "t": 4.65,
+   "who": "slicker",
+   "move": [
+    -101.55,
+    -79.9
+   ],
+   "scale": 0.18434,
+   "ease": "linear"
+  },
+  {
+   "t": 4.65,
+   "who": "slicker-child",
+   "move": [
+    -60.69,
+    -73.46
+   ],
+   "scale": 0.18325,
+   "ease": "linear"
+  },
+  {
+   "t": 4.675,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 4.675,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
   },
   {
    "t": 4.725,
@@ -3100,16 +4109,6 @@
    "ease": "inout"
   },
   {
-   "t": 4.739,
-   "who": "motorists",
-   "move": [
-    -120.17,
-    40.7
-   ],
-   "scale": 0.17428,
-   "ease": "linear"
-  },
-  {
    "t": 4.764,
    "who": "turkey",
    "move": [
@@ -3119,10 +4118,74 @@
    "ease": "linear"
   },
   {
+   "t": 4.775,
+   "who": "slicker",
+   "move": [
+    -102.5,
+    -78.31
+   ],
+   "scale": 0.18607,
+   "ease": "linear"
+  },
+  {
+   "t": 4.775,
+   "who": "slicker-child",
+   "move": [
+    -61.26,
+    -71.82
+   ],
+   "scale": 0.18497,
+   "ease": "linear"
+  },
+  {
    "t": 4.787,
    "who": "turkey",
    "part": "tail",
    "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 4.8,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
    "ease": "inout"
   },
   {
@@ -3153,14 +4216,38 @@
    "ease": "inout"
   },
   {
-   "t": 4.864,
-   "who": "motorists",
+   "t": 4.9,
+   "who": "slicker",
    "move": [
-    -124.86,
-    42.29
+    -103.47,
+    -80.58
    ],
-   "scale": 0.18109,
+   "scale": 0.18783,
    "ease": "linear"
+  },
+  {
+   "t": 4.9,
+   "who": "slicker-child",
+   "move": [
+    -61.83,
+    -74.02
+   ],
+   "scale": 0.18672,
+   "ease": "linear"
+  },
+  {
+   "t": 4.95,
+   "who": "slicker",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 4.95,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
   },
   {
    "t": 4.952,
@@ -3185,16 +4272,6 @@
    "part": "leg_far",
    "turn": 8,
    "ease": "inout"
-  },
-  {
-   "t": 4.99,
-   "who": "motorists",
-   "move": [
-    -129.94,
-    44.0
-   ],
-   "scale": 0.18846,
-   "ease": "linear"
   },
   {
    "t": 4.994,
@@ -3223,13 +4300,43 @@
    "ease": "linear"
   },
   {
-   "t": 5.115,
-   "who": "motorists",
+   "t": 5.025,
+   "who": "slicker",
    "move": [
-    -135.45,
-    45.87
+    -104.46,
+    -82.97
    ],
-   "scale": 0.19644,
+   "scale": 0.18962,
+   "ease": "linear"
+  },
+  {
+   "t": 5.025,
+   "who": "slicker-child",
+   "move": [
+    -62.43,
+    -76.35
+   ],
+   "scale": 0.1885,
+   "ease": "linear"
+  },
+  {
+   "t": 5.15,
+   "who": "slicker",
+   "move": [
+    -105.47,
+    -83.58
+   ],
+   "scale": 0.19145,
+   "ease": "linear"
+  },
+  {
+   "t": 5.15,
+   "who": "slicker-child",
+   "move": [
+    -63.03,
+    -76.89
+   ],
+   "scale": 0.19032,
    "ease": "linear"
   },
   {
@@ -3271,6 +4378,20 @@
   },
   {
    "t": 5.225,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.225,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.225,
    "who": "turkey",
    "part": "leg",
    "turn": 9,
@@ -3284,16 +4405,6 @@
    "ease": "inout"
   },
   {
-   "t": 5.241,
-   "who": "motorists",
-   "move": [
-    -141.44,
-    47.9
-   ],
-   "scale": 0.20514,
-   "ease": "linear"
-  },
-  {
    "t": 5.255,
    "who": "turkey",
    "move": [
@@ -3303,6 +4414,70 @@
    "ease": "linear"
   },
   {
+   "t": 5.275,
+   "who": "slicker",
+   "move": [
+    -106.5,
+    -82.44
+   ],
+   "scale": 0.19331,
+   "ease": "linear"
+  },
+  {
+   "t": 5.275,
+   "who": "slicker-child",
+   "move": [
+    -63.64,
+    -75.69
+   ],
+   "scale": 0.19217,
+   "ease": "linear"
+  },
+  {
+   "t": 5.35,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.35,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.35,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.35,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
    "t": 5.35,
    "who": "turkey",
    "part": "head",
@@ -3310,13 +4485,23 @@
    "ease": "inout"
   },
   {
-   "t": 5.366,
-   "who": "motorists",
+   "t": 5.4,
+   "who": "slicker",
    "move": [
-    -147.99,
-    50.12
+    -107.54,
+    -82.72
    ],
-   "scale": 0.21463,
+   "scale": 0.19521,
+   "ease": "linear"
+  },
+  {
+   "t": 5.4,
+   "who": "slicker-child",
+   "move": [
+    -64.27,
+    -75.9
+   ],
+   "scale": 0.19406,
    "ease": "linear"
   },
   {
@@ -3328,16 +4513,6 @@
    ],
    "turn": 299.44,
    "ease": "inout"
-  },
-  {
-   "t": 5.492,
-   "who": "motorists",
-   "move": [
-    -155.18,
-    52.55
-   ],
-   "scale": 0.22506,
-   "ease": "linear"
   },
   {
    "t": 5.5,
@@ -3377,6 +4552,26 @@
    "ease": "inout"
   },
   {
+   "t": 5.525,
+   "who": "slicker",
+   "move": [
+    -108.61,
+    -85.79
+   ],
+   "scale": 0.19715,
+   "ease": "linear"
+  },
+  {
+   "t": 5.525,
+   "who": "slicker-child",
+   "move": [
+    -64.9,
+    -78.91
+   ],
+   "scale": 0.19599,
+   "ease": "linear"
+  },
+  {
    "t": 5.528,
    "who": "leaf20",
    "move": [
@@ -3387,13 +4582,23 @@
    "ease": "inout"
   },
   {
-   "t": 5.617,
-   "who": "motorists",
+   "t": 5.65,
+   "who": "slicker",
    "move": [
-    -163.09,
-    55.23
+    -109.7,
+    -87.26
    ],
-   "scale": 0.23654,
+   "scale": 0.19913,
+   "ease": "linear"
+  },
+  {
+   "t": 5.65,
+   "who": "slicker-child",
+   "move": [
+    -65.56,
+    -80.3
+   ],
+   "scale": 0.19795,
    "ease": "linear"
   },
   {
@@ -3407,24 +4612,38 @@
    "ease": "inout"
   },
   {
-   "t": 5.742,
-   "who": "motorists",
+   "t": 5.775,
+   "who": "slicker",
    "move": [
-    -171.87,
-    58.2
+    -110.81,
+    -86.77
    ],
-   "scale": 0.24926,
+   "scale": 0.20115,
    "ease": "linear"
   },
   {
-   "t": 5.868,
-   "who": "motorists",
+   "t": 5.775,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 5.775,
+   "who": "slicker-child",
    "move": [
-    -181.63,
-    61.51
+    -66.22,
+    -79.74
    ],
-   "scale": 0.26343,
+   "scale": 0.19996,
    "ease": "linear"
+  },
+  {
+   "t": 5.775,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
   },
   {
    "t": 5.881,
@@ -3447,6 +4666,70 @@
    "ease": "inout"
   },
   {
+   "t": 5.9,
+   "who": "slicker",
+   "move": [
+    -111.95,
+    -84.94
+   ],
+   "scale": 0.20321,
+   "ease": "linear"
+  },
+  {
+   "t": 5.9,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.9,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.9,
+   "who": "slicker-child",
+   "move": [
+    -66.9,
+    -77.84
+   ],
+   "scale": 0.20201,
+   "ease": "linear"
+  },
+  {
+   "t": 5.9,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 5.9,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
    "t": 5.912,
    "who": "leaf25",
    "move": [
@@ -3464,24 +4747,38 @@
    "ease": "inout"
   },
   {
-   "t": 5.993,
-   "who": "motorists",
+   "t": 6.025,
+   "who": "slicker",
    "move": [
-    -192.58,
-    65.22
+    -113.1,
+    -88.56
    ],
-   "scale": 0.2793,
+   "scale": 0.20531,
    "ease": "linear"
   },
   {
-   "t": 6.119,
-   "who": "motorists",
+   "t": 6.025,
+   "who": "slicker-child",
    "move": [
-    -204.92,
-    69.4
+    -67.59,
+    -81.39
    ],
-   "scale": 0.29721,
+   "scale": 0.20409,
    "ease": "linear"
+  },
+  {
+   "t": 6.05,
+   "who": "slicker",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 6.05,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
   },
   {
    "t": 6.147,
@@ -3494,6 +4791,26 @@
    "ease": "inout"
   },
   {
+   "t": 6.15,
+   "who": "slicker",
+   "move": [
+    -114.28,
+    -90.9
+   ],
+   "scale": 0.20745,
+   "ease": "linear"
+  },
+  {
+   "t": 6.15,
+   "who": "slicker-child",
+   "move": [
+    -68.3,
+    -83.66
+   ],
+   "scale": 0.20623,
+   "ease": "linear"
+  },
+  {
    "t": 6.207,
    "who": "leaf20",
    "move": [
@@ -3504,14 +4821,38 @@
    "ease": "inout"
   },
   {
-   "t": 6.244,
-   "who": "motorists",
+   "t": 6.275,
+   "who": "slicker",
    "move": [
-    -218.96,
-    74.15
+    -115.49,
+    -91.23
    ],
-   "scale": 0.31757,
+   "scale": 0.20964,
    "ease": "linear"
+  },
+  {
+   "t": 6.275,
+   "who": "slicker-child",
+   "move": [
+    -69.02,
+    -83.9
+   ],
+   "scale": 0.2084,
+   "ease": "linear"
+  },
+  {
+   "t": 6.325,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.325,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
   },
   {
    "t": 6.358,
@@ -3524,23 +4865,87 @@
    "ease": "inout"
   },
   {
-   "t": 6.369,
-   "who": "motorists",
+   "t": 6.4,
+   "who": "slicker",
    "move": [
-    -235.07,
-    79.61
+    -116.72,
+    -89.78
    ],
-   "scale": 0.34093,
+   "scale": 0.21188,
    "ease": "linear"
   },
   {
-   "t": 6.495,
-   "who": "motorists",
+   "t": 6.4,
+   "who": "slicker-child",
    "move": [
-    -253.73,
-    85.93
+    -69.75,
+    -82.38
    ],
-   "scale": 0.36799,
+   "scale": 0.21063,
+   "ease": "linear"
+  },
+  {
+   "t": 6.45,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.45,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 6.525,
+   "who": "slicker",
+   "move": [
+    -117.98,
+    -91.33
+   ],
+   "scale": 0.21416,
+   "ease": "linear"
+  },
+  {
+   "t": 6.525,
+   "who": "slicker-child",
+   "move": [
+    -70.51,
+    -83.85
+   ],
+   "scale": 0.2129,
    "ease": "linear"
   },
   {
@@ -3574,23 +4979,23 @@
    "ease": "inout"
   },
   {
-   "t": 6.62,
-   "who": "motorists",
+   "t": 6.65,
+   "who": "slicker",
    "move": [
-    -275.61,
-    93.34
+    -119.27,
+    -94.51
    ],
-   "scale": 0.39973,
+   "scale": 0.2165,
    "ease": "linear"
   },
   {
-   "t": 6.746,
-   "who": "motorists",
+   "t": 6.65,
+   "who": "slicker-child",
    "move": [
-    -301.62,
-    102.15
+    -71.27,
+    -86.95
    ],
-   "scale": 0.43745,
+   "scale": 0.21522,
    "ease": "linear"
   },
   {
@@ -3604,14 +5009,38 @@
    "ease": "step"
   },
   {
-   "t": 6.871,
-   "who": "motorists",
+   "t": 6.775,
+   "who": "slicker",
    "move": [
-    -333.06,
-    112.79
+    -120.58,
+    -95.78
    ],
-   "scale": 0.48304,
+   "scale": 0.21889,
    "ease": "linear"
+  },
+  {
+   "t": 6.775,
+   "who": "slicker-child",
+   "move": [
+    -72.06,
+    -88.13
+   ],
+   "scale": 0.21759,
+   "ease": "linear"
+  },
+  {
+   "t": 6.875,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 6.875,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
   },
   {
    "t": 6.886,
@@ -3624,14 +5053,68 @@
    "ease": "inout"
   },
   {
-   "t": 6.997,
-   "who": "motorists",
+   "t": 6.9,
+   "who": "slicker",
    "move": [
-    -371.8,
-    125.91
+    -121.93,
+    -94.95
    ],
-   "scale": 0.53923,
+   "scale": 0.22133,
    "ease": "linear"
+  },
+  {
+   "t": 6.9,
+   "who": "slicker-child",
+   "move": [
+    -72.86,
+    -87.22
+   ],
+   "scale": 0.22002,
+   "ease": "linear"
+  },
+  {
+   "t": 7.0,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.0,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.0,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.0,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
   },
   {
    "t": 7.0,
@@ -3639,6 +5122,26 @@
    "part": "top",
    "turn": -4,
    "ease": "inout"
+  },
+  {
+   "t": 7.025,
+   "who": "slicker",
+   "move": [
+    -123.3,
+    -94.2
+   ],
+   "scale": 0.22382,
+   "ease": "linear"
+  },
+  {
+   "t": 7.025,
+   "who": "slicker-child",
+   "move": [
+    -73.68,
+    -86.39
+   ],
+   "scale": 0.2225,
+   "ease": "linear"
   },
   {
    "t": 7.061,
@@ -3651,14 +5154,38 @@
    "ease": "inout"
   },
   {
-   "t": 7.122,
-   "who": "motorists",
+   "t": 7.15,
+   "who": "slicker",
    "move": [
-    -420.75,
-    142.49
+    -124.71,
+    -98.11
    ],
-   "scale": 0.61022,
+   "scale": 0.22637,
    "ease": "linear"
+  },
+  {
+   "t": 7.15,
+   "who": "slicker",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 7.15,
+   "who": "slicker-child",
+   "move": [
+    -74.52,
+    -90.21
+   ],
+   "scale": 0.22503,
+   "ease": "linear"
+  },
+  {
+   "t": 7.15,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
   },
   {
    "t": 7.23,
@@ -3671,13 +5198,23 @@
    "ease": "inout"
   },
   {
-   "t": 7.247,
-   "who": "motorists",
+   "t": 7.275,
+   "who": "slicker",
    "move": [
-    -484.54,
-    164.09
+    -126.15,
+    -100.39
    ],
-   "scale": 0.70274,
+   "scale": 0.22898,
+   "ease": "linear"
+  },
+  {
+   "t": 7.275,
+   "who": "slicker-child",
+   "move": [
+    -75.38,
+    -92.39
+   ],
+   "scale": 0.22763,
    "ease": "linear"
   },
   {
@@ -3701,14 +5238,38 @@
    "ease": "inout"
   },
   {
-   "t": 7.373,
-   "who": "motorists",
+   "t": 7.4,
+   "who": "slicker",
    "move": [
-    -571.13,
-    193.41
+    -127.62,
+    -100.4
    ],
-   "scale": 0.82832,
+   "scale": 0.23165,
    "ease": "linear"
+  },
+  {
+   "t": 7.4,
+   "who": "slicker-child",
+   "move": [
+    -76.26,
+    -92.31
+   ],
+   "scale": 0.23029,
+   "ease": "linear"
+  },
+  {
+   "t": 7.425,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 7.425,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
   },
   {
    "t": 7.484,
@@ -3721,14 +5282,68 @@
    "ease": "inout"
   },
   {
-   "t": 7.498,
-   "who": "motorists",
+   "t": 7.525,
+   "who": "slicker",
    "move": [
-    -695.39,
-    235.5
+    -129.12,
+    -98.65
    ],
-   "scale": 1.00855,
+   "scale": 0.23439,
    "ease": "linear"
+  },
+  {
+   "t": 7.525,
+   "who": "slicker-child",
+   "move": [
+    -77.16,
+    -90.47
+   ],
+   "scale": 0.233,
+   "ease": "linear"
+  },
+  {
+   "t": 7.55,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.55,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.55,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 7.55,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 7.565,
@@ -3741,13 +5356,23 @@
    "ease": "inout"
   },
   {
-   "t": 7.624,
-   "who": "motorists",
+   "t": 7.65,
+   "who": "slicker",
    "move": [
-    -888.77,
-    300.98
+    -130.67,
+    -101.76
    ],
-   "scale": 1.28901,
+   "scale": 0.23719,
+   "ease": "linear"
+  },
+  {
+   "t": 7.65,
+   "who": "slicker-child",
+   "move": [
+    -78.08,
+    -93.47
+   ],
+   "scale": 0.23579,
    "ease": "linear"
   },
   {
@@ -3756,16 +5381,6 @@
    "part": "top",
    "turn": 4,
    "ease": "inout"
-  },
-  {
-   "t": 7.749,
-   "who": "motorists",
-   "move": [
-    -1231.14,
-    416.93
-   ],
-   "scale": 1.78556,
-   "ease": "linear"
   },
   {
    "t": 7.765,
@@ -3778,13 +5393,43 @@
    "ease": "inout"
   },
   {
-   "t": 7.875,
-   "who": "motorists",
+   "t": 7.775,
+   "who": "slicker",
    "move": [
-    -2002.56,
-    678.17
+    -132.25,
+    -105.04
    ],
-   "scale": 2.90436,
+   "scale": 0.24006,
+   "ease": "linear"
+  },
+  {
+   "t": 7.775,
+   "who": "slicker-child",
+   "move": [
+    -79.03,
+    -96.66
+   ],
+   "scale": 0.23864,
+   "ease": "linear"
+  },
+  {
+   "t": 7.9,
+   "who": "slicker",
+   "move": [
+    -133.87,
+    -106.08
+   ],
+   "scale": 0.24299,
+   "ease": "linear"
+  },
+  {
+   "t": 7.9,
+   "who": "slicker-child",
+   "move": [
+    -80.0,
+    -97.59
+   ],
+   "scale": 0.24156,
    "ease": "linear"
   },
   {
@@ -3798,35 +5443,18 @@
    "ease": "inout"
   },
   {
-   "t": 8.0,
-   "who": "motorists",
-   "move": [
-    -5362.78,
-    1816.11
-   ],
-   "scale": 7.77778,
-   "ease": "linear"
+   "t": 7.975,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
   },
   {
-   "t": 8,
-   "who": "motorists",
-   "part": "body",
-   "show": false,
-   "ease": "step"
-  },
-  {
-   "t": 8,
-   "who": "motorists",
-   "part": "head",
-   "show": false,
-   "ease": "step"
-  },
-  {
-   "t": 8,
-   "who": "motorists",
-   "part": "head_far",
-   "show": false,
-   "ease": "step"
+   "t": 7.975,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
   },
   {
    "t": 8.021,
@@ -3839,6 +5467,26 @@
    "ease": "inout"
   },
   {
+   "t": 8.025,
+   "who": "slicker",
+   "move": [
+    -135.52,
+    -104.91
+   ],
+   "scale": 0.246,
+   "ease": "linear"
+  },
+  {
+   "t": 8.025,
+   "who": "slicker-child",
+   "move": [
+    -80.99,
+    -96.32
+   ],
+   "scale": 0.24455,
+   "ease": "linear"
+  },
+  {
    "t": 8.047,
    "who": "leaf5",
    "move": [
@@ -3847,6 +5495,70 @@
    ],
    "turn": 73.37,
    "ease": "step"
+  },
+  {
+   "t": 8.1,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.1,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.1,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.1,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.15,
+   "who": "slicker",
+   "move": [
+    -137.22,
+    -105.55
+   ],
+   "scale": 0.24909,
+   "ease": "linear"
+  },
+  {
+   "t": 8.15,
+   "who": "slicker-child",
+   "move": [
+    -82.0,
+    -96.85
+   ],
+   "scale": 0.24762,
+   "ease": "linear"
   },
   {
    "t": 8.201,
@@ -3879,6 +5591,60 @@
    "ease": "inout"
   },
   {
+   "t": 8.25,
+   "who": "slicker",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.25,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 8.275,
+   "who": "slicker",
+   "move": [
+    -138.97,
+    -109.77
+   ],
+   "scale": 0.25226,
+   "ease": "linear"
+  },
+  {
+   "t": 8.275,
+   "who": "slicker-child",
+   "move": [
+    -83.04,
+    -100.96
+   ],
+   "scale": 0.25076,
+   "ease": "linear"
+  },
+  {
+   "t": 8.4,
+   "who": "slicker",
+   "move": [
+    -140.76,
+    -111.96
+   ],
+   "scale": 0.2555,
+   "ease": "linear"
+  },
+  {
+   "t": 8.4,
+   "who": "slicker-child",
+   "move": [
+    -84.11,
+    -103.03
+   ],
+   "scale": 0.25399,
+   "ease": "linear"
+  },
+  {
    "t": 8.468,
    "who": "leaf13",
    "move": [
@@ -3886,6 +5652,40 @@
     1227.42
    ],
    "turn": -35.3,
+   "ease": "inout"
+  },
+  {
+   "t": 8.525,
+   "who": "slicker",
+   "move": [
+    -142.59,
+    -111.65
+   ],
+   "scale": 0.25883,
+   "ease": "linear"
+  },
+  {
+   "t": 8.525,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 8.525,
+   "who": "slicker-child",
+   "move": [
+    -85.21,
+    -102.61
+   ],
+   "scale": 0.2573,
+   "ease": "linear"
+  },
+  {
+   "t": 8.525,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
    "ease": "inout"
   },
   {
@@ -3899,38 +5699,68 @@
    "ease": "inout"
   },
   {
-   "t": 8.6,
-   "who": "motorcycle",
+   "t": 8.65,
+   "who": "slicker",
    "move": [
-    2.58,
-    9.05
+    -144.47,
+    -109.62
    ],
-   "scale": 0.0735,
+   "scale": 0.26225,
    "ease": "linear"
   },
   {
-   "t": 8.6,
-   "who": "motorcycle",
-   "part": "body",
-   "show": true,
-   "ease": "step"
-  },
-  {
-   "t": 8.6,
-   "who": "motorcycle",
-   "part": "head",
-   "show": true,
-   "ease": "step"
-  },
-  {
-   "t": 8.724,
-   "who": "motorcycle",
-   "move": [
-    2.63,
-    9.23
+   "t": 8.65,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
    ],
-   "scale": 0.07499,
+   "ease": "inout"
+  },
+  {
+   "t": 8.65,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.65,
+   "who": "slicker-child",
+   "move": [
+    -86.34,
+    -100.46
+   ],
+   "scale": 0.2607,
    "ease": "linear"
+  },
+  {
+   "t": 8.65,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 8.65,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 8.769,
@@ -3944,6 +5774,26 @@
   },
   {
    "t": 8.775,
+   "who": "slicker",
+   "move": [
+    -146.41,
+    -114.64
+   ],
+   "scale": 0.26576,
+   "ease": "linear"
+  },
+  {
+   "t": 8.775,
+   "who": "slicker-child",
+   "move": [
+    -87.49,
+    -105.35
+   ],
+   "scale": 0.26419,
+   "ease": "linear"
+  },
+  {
+   "t": 8.775,
    "who": "leaf26",
    "move": [
     0.0,
@@ -3951,16 +5801,6 @@
    ],
    "turn": 175.03,
    "ease": "step"
-  },
-  {
-   "t": 8.848,
-   "who": "motorcycle",
-   "move": [
-    2.68,
-    9.42
-   ],
-   "scale": 0.07654,
-   "ease": "linear"
   },
   {
    "t": 8.856,
@@ -3973,6 +5813,26 @@
    "ease": "inout"
   },
   {
+   "t": 8.9,
+   "who": "slicker",
+   "move": [
+    -148.39,
+    -118.03
+   ],
+   "scale": 0.26937,
+   "ease": "linear"
+  },
+  {
+   "t": 8.9,
+   "who": "slicker-child",
+   "move": [
+    -88.68,
+    -108.62
+   ],
+   "scale": 0.26777,
+   "ease": "linear"
+  },
+  {
    "t": 8.918,
    "who": "leaf17",
    "move": [
@@ -3983,16 +5843,6 @@
    "ease": "inout"
   },
   {
-   "t": 8.972,
-   "who": "motorcycle",
-   "move": [
-    2.74,
-    9.62
-   ],
-   "scale": 0.07815,
-   "ease": "linear"
-  },
-  {
    "t": 9.0,
    "who": "goldenrod",
    "part": "top",
@@ -4000,14 +5850,38 @@
    "ease": "inout"
   },
   {
-   "t": 9.096,
-   "who": "motorcycle",
+   "t": 9.025,
+   "who": "slicker",
    "move": [
-    2.8,
-    9.83
+    -150.43,
+    -118.83
    ],
-   "scale": 0.07983,
+   "scale": 0.27307,
    "ease": "linear"
+  },
+  {
+   "t": 9.025,
+   "who": "slicker-child",
+   "move": [
+    -89.9,
+    -109.29
+   ],
+   "scale": 0.27146,
+   "ease": "linear"
+  },
+  {
+   "t": 9.075,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.075,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
   },
   {
    "t": 9.144,
@@ -4020,6 +5894,26 @@
    "ease": "step"
   },
   {
+   "t": 9.15,
+   "who": "slicker",
+   "move": [
+    -152.53,
+    -117.32
+   ],
+   "scale": 0.27688,
+   "ease": "linear"
+  },
+  {
+   "t": 9.15,
+   "who": "slicker-child",
+   "move": [
+    -91.15,
+    -107.65
+   ],
+   "scale": 0.27524,
+   "ease": "linear"
+  },
+  {
    "t": 9.171,
    "who": "leaf13",
    "move": [
@@ -4027,6 +5921,50 @@
     1472.9
    ],
    "turn": 39.02,
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.2,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
    "ease": "inout"
   },
   {
@@ -4067,16 +6005,6 @@
    "ease": "inout"
   },
   {
-   "t": 9.22,
-   "who": "motorcycle",
-   "move": [
-    2.86,
-    10.05
-   ],
-   "scale": 0.08158,
-   "ease": "linear"
-  },
-  {
    "t": 9.255,
    "who": "leaf27",
    "move": [
@@ -4085,6 +6013,26 @@
    ],
    "turn": 362.53,
    "ease": "inout"
+  },
+  {
+   "t": 9.275,
+   "who": "slicker",
+   "move": [
+    -154.69,
+    -119.75
+   ],
+   "scale": 0.28079,
+   "ease": "linear"
+  },
+  {
+   "t": 9.275,
+   "who": "slicker-child",
+   "move": [
+    -92.44,
+    -109.94
+   ],
+   "scale": 0.27913,
+   "ease": "linear"
   },
   {
    "t": 9.309,
@@ -4104,14 +6052,18 @@
    "ease": "inout"
   },
   {
-   "t": 9.344,
-   "who": "motorcycle",
-   "move": [
-    2.93,
-    10.27
-   ],
-   "scale": 0.08341,
-   "ease": "linear"
+   "t": 9.35,
+   "who": "slicker",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 9.35,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
   },
   {
    "t": 9.35,
@@ -4126,6 +6078,26 @@
    "part": "tail",
    "turn": 8,
    "ease": "inout"
+  },
+  {
+   "t": 9.4,
+   "who": "slicker",
+   "move": [
+    -156.91,
+    -124.34
+   ],
+   "scale": 0.28482,
+   "ease": "linear"
+  },
+  {
+   "t": 9.4,
+   "who": "slicker-child",
+   "move": [
+    -93.77,
+    -114.39
+   ],
+   "scale": 0.28314,
+   "ease": "linear"
   },
   {
    "t": 9.414,
@@ -4164,16 +6136,6 @@
    "ease": "inout"
   },
   {
-   "t": 9.468,
-   "who": "motorcycle",
-   "move": [
-    2.99,
-    10.51
-   ],
-   "scale": 0.08533,
-   "ease": "linear"
-  },
-  {
    "t": 9.491,
    "who": "leaf5",
    "move": [
@@ -4194,6 +6156,26 @@
    "ease": "inout"
   },
   {
+   "t": 9.525,
+   "who": "slicker",
+   "move": [
+    -159.19,
+    -126.44
+   ],
+   "scale": 0.28897,
+   "ease": "linear"
+  },
+  {
+   "t": 9.525,
+   "who": "slicker-child",
+   "move": [
+    -95.13,
+    -116.35
+   ],
+   "scale": 0.28726,
+   "ease": "linear"
+  },
+  {
    "t": 9.537,
    "who": "english-setter",
    "part": "hind_leg",
@@ -4208,14 +6190,18 @@
    "ease": "inout"
   },
   {
-   "t": 9.592,
-   "who": "motorcycle",
-   "move": [
-    3.06,
-    10.75
-   ],
-   "scale": 0.08734,
-   "ease": "linear"
+   "t": 9.625,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 9.625,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
   },
   {
    "t": 9.635,
@@ -4226,6 +6212,26 @@
    ],
    "turn": 52.71,
    "ease": "inout"
+  },
+  {
+   "t": 9.65,
+   "who": "slicker",
+   "move": [
+    -161.54,
+    -125.8
+   ],
+   "scale": 0.29323,
+   "ease": "linear"
+  },
+  {
+   "t": 9.65,
+   "who": "slicker-child",
+   "move": [
+    -96.54,
+    -115.56
+   ],
+   "scale": 0.2915,
+   "ease": "linear"
   },
   {
    "t": 9.657,
@@ -4244,14 +6250,48 @@
    "ease": "inout"
   },
   {
-   "t": 9.716,
-   "who": "motorcycle",
-   "move": [
-    3.14,
-    11.01
+   "t": 9.75,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
    ],
-   "scale": 0.08944,
-   "ease": "linear"
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 9.75,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 9.762,
@@ -4266,6 +6306,26 @@
    "part": "leg",
    "turn": -5,
    "ease": "inout"
+  },
+  {
+   "t": 9.775,
+   "who": "slicker",
+   "move": [
+    -163.96,
+    -125.27
+   ],
+   "scale": 0.29763,
+   "ease": "linear"
+  },
+  {
+   "t": 9.775,
+   "who": "slicker-child",
+   "move": [
+    -97.98,
+    -114.87
+   ],
+   "scale": 0.29587,
+   "ease": "linear"
   },
   {
    "t": 9.788,
@@ -4286,16 +6346,6 @@
    ],
    "turn": 300.8,
    "ease": "inout"
-  },
-  {
-   "t": 9.84,
-   "who": "motorcycle",
-   "move": [
-    3.21,
-    11.29
-   ],
-   "scale": 0.09165,
-   "ease": "linear"
   },
   {
    "t": 9.847,
@@ -4334,6 +6384,26 @@
    "ease": "linear"
   },
   {
+   "t": 9.9,
+   "who": "slicker",
+   "move": [
+    -166.46,
+    -130.96
+   ],
+   "scale": 0.30216,
+   "ease": "linear"
+  },
+  {
+   "t": 9.9,
+   "who": "slicker-child",
+   "move": [
+    -99.47,
+    -120.4
+   ],
+   "scale": 0.30037,
+   "ease": "linear"
+  },
+  {
    "t": 9.93,
    "who": "leaf27",
    "move": [
@@ -4342,16 +6412,6 @@
    ],
    "turn": 249.01,
    "ease": "inout"
-  },
-  {
-   "t": 9.964,
-   "who": "motorcycle",
-   "move": [
-    3.3,
-    11.57
-   ],
-   "scale": 0.09397,
-   "ease": "linear"
   },
   {
    "t": 9.987,
@@ -4378,6 +6438,26 @@
    "ease": "inout"
   },
   {
+   "t": 10.025,
+   "who": "slicker",
+   "move": [
+    -169.03,
+    -134.51
+   ],
+   "scale": 0.30683,
+   "ease": "linear"
+  },
+  {
+   "t": 10.025,
+   "who": "slicker-child",
+   "move": [
+    -101.01,
+    -123.8
+   ],
+   "scale": 0.30501,
+   "ease": "linear"
+  },
+  {
    "t": 10.044,
    "who": "english-setter",
    "part": "tail",
@@ -4393,16 +6473,6 @@
    ],
    "turn": 297.16,
    "ease": "inout"
-  },
-  {
-   "t": 10.088,
-   "who": "motorcycle",
-   "move": [
-    3.38,
-    11.87
-   ],
-   "scale": 0.09641,
-   "ease": "linear"
   },
   {
    "t": 10.114,
@@ -4424,6 +6494,26 @@
    "ease": "inout"
   },
   {
+   "t": 10.15,
+   "who": "slicker",
+   "move": [
+    -171.68,
+    -135.07
+   ],
+   "scale": 0.31164,
+   "ease": "linear"
+  },
+  {
+   "t": 10.15,
+   "who": "slicker-child",
+   "move": [
+    -102.6,
+    -124.18
+   ],
+   "scale": 0.3098,
+   "ease": "linear"
+  },
+  {
    "t": 10.158,
    "who": "leaf16",
    "move": [
@@ -4434,14 +6524,18 @@
    "ease": "inout"
   },
   {
-   "t": 10.212,
-   "who": "motorcycle",
-   "move": [
-    3.47,
-    12.19
-   ],
-   "scale": 0.09898,
-   "ease": "linear"
+   "t": 10.175,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.175,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
   },
   {
    "t": 10.212,
@@ -4468,6 +6562,70 @@
    "ease": "inout"
   },
   {
+   "t": 10.275,
+   "who": "slicker",
+   "move": [
+    -174.42,
+    -133.26
+   ],
+   "scale": 0.31661,
+   "ease": "linear"
+  },
+  {
+   "t": 10.275,
+   "who": "slicker-child",
+   "move": [
+    -104.23,
+    -122.2
+   ],
+   "scale": 0.31474,
+   "ease": "linear"
+  },
+  {
+   "t": 10.3,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.3,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.3,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.3,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
    "t": 10.325,
    "who": "english-setter",
    "part": "head",
@@ -4483,16 +6641,6 @@
    ],
    "turn": -46.85,
    "ease": "step"
-  },
-  {
-   "t": 10.336,
-   "who": "motorcycle",
-   "move": [
-    3.57,
-    12.52
-   ],
-   "scale": 0.10169,
-   "ease": "linear"
   },
   {
    "t": 10.343,
@@ -4521,6 +6669,26 @@
    "ease": "inout"
   },
   {
+   "t": 10.4,
+   "who": "slicker",
+   "move": [
+    -177.25,
+    -138.03
+   ],
+   "scale": 0.32174,
+   "ease": "linear"
+  },
+  {
+   "t": 10.4,
+   "who": "slicker-child",
+   "move": [
+    -105.92,
+    -126.8
+   ],
+   "scale": 0.31984,
+   "ease": "linear"
+  },
+  {
    "t": 10.437,
    "who": "english-setter",
    "part": "hind_leg",
@@ -4535,14 +6703,18 @@
    "ease": "inout"
   },
   {
-   "t": 10.46,
-   "who": "motorcycle",
-   "move": [
-    3.67,
-    12.87
-   ],
-   "scale": 0.10456,
-   "ease": "linear"
+   "t": 10.45,
+   "who": "slicker",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 10.45,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
   },
   {
    "t": 10.46,
@@ -4563,6 +6735,26 @@
    ],
    "turn": 201.28,
    "ease": "inout"
+  },
+  {
+   "t": 10.525,
+   "who": "slicker",
+   "move": [
+    -180.17,
+    -143.1
+   ],
+   "scale": 0.32704,
+   "ease": "linear"
+  },
+  {
+   "t": 10.525,
+   "who": "slicker-child",
+   "move": [
+    -107.67,
+    -131.68
+   ],
+   "scale": 0.32511,
+   "ease": "linear"
   },
   {
    "t": 10.562,
@@ -4594,16 +6786,6 @@
    "ease": "inout"
   },
   {
-   "t": 10.584,
-   "who": "motorcycle",
-   "move": [
-    3.77,
-    13.25
-   ],
-   "scale": 0.10759,
-   "ease": "linear"
-  },
-  {
    "t": 10.604,
    "who": "leaf27",
    "move": [
@@ -4612,6 +6794,26 @@
    ],
    "turn": 360.75,
    "ease": "inout"
+  },
+  {
+   "t": 10.65,
+   "who": "slicker",
+   "move": [
+    -183.18,
+    -145.16
+   ],
+   "scale": 0.33252,
+   "ease": "linear"
+  },
+  {
+   "t": 10.65,
+   "who": "slicker-child",
+   "move": [
+    -109.47,
+    -133.55
+   ],
+   "scale": 0.33055,
+   "ease": "linear"
   },
   {
    "t": 10.662,
@@ -4648,20 +6850,24 @@
    "ease": "step"
   },
   {
-   "t": 10.708,
-   "who": "motorcycle",
-   "move": [
-    3.89,
-    13.64
-   ],
-   "scale": 0.1108,
-   "ease": "linear"
-  },
-  {
    "t": 10.719,
    "who": "english-setter",
    "part": "tail",
    "turn": 8,
+   "ease": "inout"
+  },
+  {
+   "t": 10.725,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 10.725,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
    "ease": "inout"
   },
   {
@@ -4673,6 +6879,26 @@
    ],
    "turn": 192.01,
    "ease": "inout"
+  },
+  {
+   "t": 10.775,
+   "who": "slicker",
+   "move": [
+    -186.3,
+    -144.22
+   ],
+   "scale": 0.33818,
+   "ease": "linear"
+  },
+  {
+   "t": 10.775,
+   "who": "slicker-child",
+   "move": [
+    -111.33,
+    -132.41
+   ],
+   "scale": 0.33618,
+   "ease": "linear"
   },
   {
    "t": 10.775,
@@ -4711,14 +6937,48 @@
    "ease": "inout"
   },
   {
-   "t": 10.832,
-   "who": "motorcycle",
-   "move": [
-    4.01,
-    14.06
+   "t": 10.85,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
    ],
-   "scale": 0.11421,
-   "ease": "linear"
+   "ease": "inout"
+  },
+  {
+   "t": 10.85,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.85,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 10.85,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 10.887,
@@ -4733,6 +6993,26 @@
    "part": "leg",
    "turn": 5,
    "ease": "inout"
+  },
+  {
+   "t": 10.9,
+   "who": "slicker",
+   "move": [
+    -189.53,
+    -145.78
+   ],
+   "scale": 0.34404,
+   "ease": "linear"
+  },
+  {
+   "t": 10.9,
+   "who": "slicker-child",
+   "move": [
+    -113.26,
+    -133.77
+   ],
+   "scale": 0.34201,
+   "ease": "linear"
   },
   {
    "t": 10.9,
@@ -4755,16 +7035,6 @@
    "ease": "inout"
   },
   {
-   "t": 10.956,
-   "who": "motorcycle",
-   "move": [
-    4.13,
-    14.51
-   ],
-   "scale": 0.11783,
-   "ease": "linear"
-  },
-  {
    "t": 10.988,
    "who": "leaf11",
    "move": [
@@ -4780,6 +7050,26 @@
    "part": "top",
    "turn": -4,
    "ease": "inout"
+  },
+  {
+   "t": 11.025,
+   "who": "slicker",
+   "move": [
+    -192.87,
+    -152.35
+   ],
+   "scale": 0.35011,
+   "ease": "linear"
+  },
+  {
+   "t": 11.025,
+   "who": "slicker-child",
+   "move": [
+    -115.26,
+    -140.12
+   ],
+   "scale": 0.34804,
+   "ease": "linear"
   },
   {
    "t": 11.029,
@@ -4815,16 +7105,6 @@
    "ease": "inout"
   },
   {
-   "t": 11.08,
-   "who": "motorcycle",
-   "move": [
-    4.27,
-    14.98
-   ],
-   "scale": 0.1217,
-   "ease": "linear"
-  },
-  {
    "t": 11.112,
    "who": "english-setter",
    "part": "hind_leg",
@@ -4849,6 +7129,26 @@
    "ease": "inout"
   },
   {
+   "t": 11.15,
+   "who": "slicker",
+   "move": [
+    -196.34,
+    -156.17
+   ],
+   "scale": 0.35639,
+   "ease": "linear"
+  },
+  {
+   "t": 11.15,
+   "who": "slicker-child",
+   "move": [
+    -117.33,
+    -143.72
+   ],
+   "scale": 0.35429,
+   "ease": "linear"
+  },
+  {
    "t": 11.177,
    "who": "leaf28",
    "move": [
@@ -4857,16 +7157,6 @@
    ],
    "turn": 296.71,
    "ease": "inout"
-  },
-  {
-   "t": 11.204,
-   "who": "motorcycle",
-   "move": [
-    4.41,
-    15.49
-   ],
-   "scale": 0.12582,
-   "ease": "linear"
   },
   {
    "t": 11.225,
@@ -4883,6 +7173,40 @@
     -8
    ],
    "ease": "linear"
+  },
+  {
+   "t": 11.275,
+   "who": "slicker",
+   "move": [
+    -199.92,
+    -156.54
+   ],
+   "scale": 0.3629,
+   "ease": "linear"
+  },
+  {
+   "t": 11.275,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.275,
+   "who": "slicker-child",
+   "move": [
+    -119.47,
+    -143.86
+   ],
+   "scale": 0.36076,
+   "ease": "linear"
+  },
+  {
+   "t": 11.275,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
   },
   {
    "t": 11.278,
@@ -4913,16 +7237,6 @@
    ],
    "turn": 210.13,
    "ease": "step"
-  },
-  {
-   "t": 11.328,
-   "who": "motorcycle",
-   "move": [
-    4.57,
-    16.04
-   ],
-   "scale": 0.13023,
-   "ease": "linear"
   },
   {
    "t": 11.337,
@@ -4966,6 +7280,70 @@
    "ease": "inout"
   },
   {
+   "t": 11.4,
+   "who": "slicker",
+   "move": [
+    -203.65,
+    -154.51
+   ],
+   "scale": 0.36966,
+   "ease": "linear"
+  },
+  {
+   "t": 11.4,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "slicker-child",
+   "move": [
+    -121.7,
+    -141.6
+   ],
+   "scale": 0.36748,
+   "ease": "linear"
+  },
+  {
+   "t": 11.4,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.4,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
    "t": 11.429,
    "who": "leaf10",
    "move": [
@@ -4974,16 +7352,6 @@
    ],
    "turn": 309.88,
    "ease": "inout"
-  },
-  {
-   "t": 11.452,
-   "who": "motorcycle",
-   "move": [
-    4.73,
-    16.62
-   ],
-   "scale": 0.13497,
-   "ease": "linear"
   },
   {
    "t": 11.46,
@@ -5025,6 +7393,40 @@
    "ease": "linear"
   },
   {
+   "t": 11.525,
+   "who": "slicker",
+   "move": [
+    -207.51,
+    -162.48
+   ],
+   "scale": 0.37667,
+   "ease": "linear"
+  },
+  {
+   "t": 11.525,
+   "who": "slicker-child",
+   "move": [
+    -124.0,
+    -149.32
+   ],
+   "scale": 0.37445,
+   "ease": "linear"
+  },
+  {
+   "t": 11.55,
+   "who": "slicker",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 11.55,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
    "t": 11.562,
    "who": "english-setter",
    "part": "hind_leg",
@@ -5037,16 +7439,6 @@
    "part": "leg",
    "turn": -5,
    "ease": "inout"
-  },
-  {
-   "t": 11.576,
-   "who": "motorcycle",
-   "move": [
-    4.91,
-    17.25
-   ],
-   "scale": 0.14006,
-   "ease": "linear"
   },
   {
    "t": 11.622,
@@ -5069,6 +7461,26 @@
    "ease": "inout"
   },
   {
+   "t": 11.65,
+   "who": "slicker",
+   "move": [
+    -211.52,
+    -168.25
+   ],
+   "scale": 0.38396,
+   "ease": "linear"
+  },
+  {
+   "t": 11.65,
+   "who": "slicker-child",
+   "move": [
+    -126.4,
+    -154.84
+   ],
+   "scale": 0.38169,
+   "ease": "linear"
+  },
+  {
    "t": 11.657,
    "who": "leaf5",
    "move": [
@@ -5086,16 +7498,6 @@
    "ease": "inout"
   },
   {
-   "t": 11.7,
-   "who": "motorcycle",
-   "move": [
-    5.1,
-    17.92
-   ],
-   "scale": 0.14555,
-   "ease": "linear"
-  },
-  {
    "t": 11.714,
    "who": "english-setter",
    "move": [
@@ -5110,6 +7512,26 @@
    "part": "tail",
    "turn": -8,
    "ease": "inout"
+  },
+  {
+   "t": 11.775,
+   "who": "slicker",
+   "move": [
+    -215.69,
+    -170.38
+   ],
+   "scale": 0.39153,
+   "ease": "linear"
+  },
+  {
+   "t": 11.775,
+   "who": "slicker-child",
+   "move": [
+    -128.9,
+    -156.7
+   ],
+   "scale": 0.38922,
+   "ease": "linear"
   },
   {
    "t": 11.785,
@@ -5146,14 +7568,18 @@
    "ease": "inout"
   },
   {
-   "t": 11.824,
-   "who": "motorcycle",
-   "move": [
-    5.31,
-    18.65
-   ],
-   "scale": 0.15149,
-   "ease": "linear"
+   "t": 11.825,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 11.825,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
   },
   {
    "t": 11.854,
@@ -5166,6 +7592,26 @@
    "ease": "inout"
   },
   {
+   "t": 11.9,
+   "who": "slicker",
+   "move": [
+    -220.03,
+    -169.24
+   ],
+   "scale": 0.3994,
+   "ease": "linear"
+  },
+  {
+   "t": 11.9,
+   "who": "slicker-child",
+   "move": [
+    -131.49,
+    -155.29
+   ],
+   "scale": 0.39704,
+   "ease": "linear"
+  },
+  {
    "t": 11.943,
    "who": "english-setter",
    "move": [
@@ -5175,14 +7621,48 @@
    "ease": "linear"
   },
   {
-   "t": 11.948,
-   "who": "motorcycle",
-   "move": [
-    5.54,
-    19.45
+   "t": 11.95,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
    ],
-   "scale": 0.15794,
-   "ease": "linear"
+   "ease": "inout"
+  },
+  {
+   "t": 11.95,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.95,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 11.95,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 11.984,
@@ -5229,6 +7709,26 @@
    "ease": "inout"
   },
   {
+   "t": 12.025,
+   "who": "slicker",
+   "move": [
+    -224.55,
+    -173.83
+   ],
+   "scale": 0.4076,
+   "ease": "linear"
+  },
+  {
+   "t": 12.025,
+   "who": "slicker-child",
+   "move": [
+    -134.19,
+    -159.59
+   ],
+   "scale": 0.40519,
+   "ease": "linear"
+  },
+  {
    "t": 12.042,
    "who": "leaf9",
    "move": [
@@ -5244,16 +7744,6 @@
    "part": "tail",
    "turn": 8,
    "ease": "inout"
-  },
-  {
-   "t": 12.072,
-   "who": "motorcycle",
-   "move": [
-    5.78,
-    20.31
-   ],
-   "scale": 0.16496,
-   "ease": "linear"
   },
   {
    "t": 12.095,
@@ -5303,22 +7793,32 @@
    "ease": "inout"
   },
   {
+   "t": 12.15,
+   "who": "slicker",
+   "move": [
+    -229.25,
+    -181.67
+   ],
+   "scale": 0.41615,
+   "ease": "linear"
+  },
+  {
+   "t": 12.15,
+   "who": "slicker-child",
+   "move": [
+    -137.0,
+    -167.13
+   ],
+   "scale": 0.41369,
+   "ease": "linear"
+  },
+  {
    "t": 12.171,
    "who": "english-setter",
    "move": [
     278.57,
     -8
    ],
-   "ease": "linear"
-  },
-  {
-   "t": 12.196,
-   "who": "motorcycle",
-   "move": [
-    6.05,
-    21.26
-   ],
-   "scale": 0.17263,
    "ease": "linear"
   },
   {
@@ -5346,6 +7846,26 @@
    "ease": "inout"
   },
   {
+   "t": 12.275,
+   "who": "slicker",
+   "move": [
+    -234.16,
+    -185.99
+   ],
+   "scale": 0.42505,
+   "ease": "linear"
+  },
+  {
+   "t": 12.275,
+   "who": "slicker-child",
+   "move": [
+    -139.93,
+    -171.14
+   ],
+   "scale": 0.42254,
+   "ease": "linear"
+  },
+  {
    "t": 12.306,
    "who": "leaf11",
    "move": [
@@ -5354,16 +7874,6 @@
    ],
    "turn": 66.94,
    "ease": "inout"
-  },
-  {
-   "t": 12.32,
-   "who": "motorcycle",
-   "move": [
-    6.35,
-    22.29
-   ],
-   "scale": 0.18105,
-   "ease": "linear"
   },
   {
    "t": 12.344,
@@ -5376,6 +7886,20 @@
    "ease": "inout"
   },
   {
+   "t": 12.375,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.375,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
    "t": 12.379,
    "who": "leaf5",
    "move": [
@@ -5384,6 +7908,26 @@
    ],
    "turn": 80.8,
    "ease": "inout"
+  },
+  {
+   "t": 12.4,
+   "who": "slicker",
+   "move": [
+    -239.28,
+    -186.35
+   ],
+   "scale": 0.43435,
+   "ease": "linear"
+  },
+  {
+   "t": 12.4,
+   "who": "slicker-child",
+   "move": [
+    -142.99,
+    -171.17
+   ],
+   "scale": 0.43179,
+   "ease": "linear"
   },
   {
    "t": 12.4,
@@ -5400,16 +7944,6 @@
    "part": "tail",
    "turn": -8,
    "ease": "inout"
-  },
-  {
-   "t": 12.444,
-   "who": "motorcycle",
-   "move": [
-    6.67,
-    23.44
-   ],
-   "scale": 0.19033,
-   "ease": "linear"
   },
   {
    "t": 12.462,
@@ -5436,6 +7970,50 @@
    "ease": "inout"
   },
   {
+   "t": 12.5,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.5,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.5,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 12.5,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
    "t": 12.502,
    "who": "leaf17",
    "move": [
@@ -5446,6 +8024,26 @@
    "ease": "inout"
   },
   {
+   "t": 12.525,
+   "who": "slicker",
+   "move": [
+    -244.64,
+    -186.9
+   ],
+   "scale": 0.44407,
+   "ease": "linear"
+  },
+  {
+   "t": 12.525,
+   "who": "slicker-child",
+   "move": [
+    -146.19,
+    -171.39
+   ],
+   "scale": 0.44144,
+   "ease": "linear"
+  },
+  {
    "t": 12.532,
    "who": "leaf28",
    "move": [
@@ -5454,16 +8052,6 @@
    ],
    "turn": 256.48,
    "ease": "inout"
-  },
-  {
-   "t": 12.568,
-   "who": "motorcycle",
-   "move": [
-    7.04,
-    24.7
-   ],
-   "scale": 0.20061,
-   "ease": "linear"
   },
   {
    "t": 12.575,
@@ -5492,6 +8080,40 @@
    "ease": "linear"
   },
   {
+   "t": 12.65,
+   "who": "slicker",
+   "move": [
+    -250.23,
+    -196.87
+   ],
+   "scale": 0.45422,
+   "ease": "linear"
+  },
+  {
+   "t": 12.65,
+   "who": "slicker",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 12.65,
+   "who": "slicker-child",
+   "move": [
+    -149.54,
+    -181.0
+   ],
+   "scale": 0.45154,
+   "ease": "linear"
+  },
+  {
+   "t": 12.65,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
    "t": 12.655,
    "who": "leaf7",
    "move": [
@@ -5514,16 +8136,6 @@
    "part": "leg",
    "turn": 5,
    "ease": "inout"
-  },
-  {
-   "t": 12.692,
-   "who": "motorcycle",
-   "move": [
-    7.44,
-    26.11
-   ],
-   "scale": 0.21207,
-   "ease": "linear"
   },
   {
    "t": 12.7,
@@ -5590,6 +8202,26 @@
    "ease": "inout"
   },
   {
+   "t": 12.775,
+   "who": "slicker",
+   "move": [
+    -256.09,
+    -203.79
+   ],
+   "scale": 0.46486,
+   "ease": "linear"
+  },
+  {
+   "t": 12.775,
+   "who": "slicker-child",
+   "move": [
+    -153.04,
+    -187.56
+   ],
+   "scale": 0.46211,
+   "ease": "linear"
+  },
+  {
    "t": 12.796,
    "who": "leaf15",
    "move": [
@@ -5610,22 +8242,32 @@
    "ease": "inout"
   },
   {
-   "t": 12.816,
-   "who": "motorcycle",
-   "move": [
-    7.89,
-    27.7
-   ],
-   "scale": 0.22492,
-   "ease": "linear"
-  },
-  {
    "t": 12.857,
    "who": "english-setter",
    "move": [
     -257.14,
     0
    ],
+   "ease": "linear"
+  },
+  {
+   "t": 12.9,
+   "who": "slicker",
+   "move": [
+    -262.23,
+    -206.3
+   ],
+   "scale": 0.476,
+   "ease": "linear"
+  },
+  {
+   "t": 12.9,
+   "who": "slicker-child",
+   "move": [
+    -156.7,
+    -189.68
+   ],
+   "scale": 0.47319,
    "ease": "linear"
   },
   {
@@ -5643,14 +8285,18 @@
    "ease": "inout"
   },
   {
-   "t": 12.94,
-   "who": "motorcycle",
-   "move": [
-    8.4,
-    29.48
-   ],
-   "scale": 0.23943,
-   "ease": "linear"
+   "t": 12.925,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 12.925,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
   },
   {
    "t": 12.965,
@@ -5681,20 +8327,74 @@
   },
   {
    "t": 13.025,
+   "who": "slicker",
+   "move": [
+    -268.67,
+    -205.27
+   ],
+   "scale": 0.48769,
+   "ease": "linear"
+  },
+  {
+   "t": 13.025,
+   "who": "slicker-child",
+   "move": [
+    -160.55,
+    -188.23
+   ],
+   "scale": 0.48481,
+   "ease": "linear"
+  },
+  {
+   "t": 13.025,
    "who": "english-setter",
    "part": "head",
    "turn": 6,
    "ease": "inout"
   },
   {
-   "t": 13.064,
-   "who": "motorcycle",
-   "move": [
-    8.98,
-    31.51
+   "t": 13.05,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
    ],
-   "scale": 0.25593,
-   "ease": "linear"
+   "ease": "inout"
+  },
+  {
+   "t": 13.05,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.05,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.05,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 13.065,
@@ -5757,13 +8457,23 @@
    "ease": "inout"
   },
   {
-   "t": 13.188,
-   "who": "motorcycle",
+   "t": 13.15,
+   "who": "slicker",
    "move": [
-    9.64,
-    33.85
+    -275.43,
+    -214.5
    ],
-   "scale": 0.27489,
+   "scale": 0.49997,
+   "ease": "linear"
+  },
+  {
+   "t": 13.15,
+   "who": "slicker-child",
+   "move": [
+    -164.6,
+    -197.04
+   ],
+   "scale": 0.49702,
    "ease": "linear"
   },
   {
@@ -5787,6 +8497,26 @@
    "ease": "inout"
   },
   {
+   "t": 13.275,
+   "who": "slicker",
+   "move": [
+    -282.55,
+    -224.42
+   ],
+   "scale": 0.51289,
+   "ease": "linear"
+  },
+  {
+   "t": 13.275,
+   "who": "slicker-child",
+   "move": [
+    -168.85,
+    -206.51
+   ],
+   "scale": 0.50986,
+   "ease": "linear"
+  },
+  {
    "t": 13.291,
    "who": "leaf14",
    "move": [
@@ -5795,16 +8525,6 @@
    ],
    "turn": 254.61,
    "ease": "inout"
-  },
-  {
-   "t": 13.312,
-   "who": "motorcycle",
-   "move": [
-    10.41,
-    36.55
-   ],
-   "scale": 0.29687,
-   "ease": "linear"
   },
   {
    "t": 13.314,
@@ -5850,6 +8570,26 @@
    "ease": "inout"
   },
   {
+   "t": 13.4,
+   "who": "slicker",
+   "move": [
+    -290.04,
+    -229.84
+   ],
+   "scale": 0.52649,
+   "ease": "linear"
+  },
+  {
+   "t": 13.4,
+   "who": "slicker-child",
+   "move": [
+    -173.32,
+    -211.45
+   ],
+   "scale": 0.52338,
+   "ease": "linear"
+  },
+  {
    "t": 13.419,
    "who": "english-setter",
    "part": "tail",
@@ -5867,16 +8607,6 @@
    "ease": "inout"
   },
   {
-   "t": 13.436,
-   "who": "motorcycle",
-   "move": [
-    11.32,
-    39.73
-   ],
-   "scale": 0.32267,
-   "ease": "linear"
-  },
-  {
    "t": 13.444,
    "who": "leaf10",
    "move": [
@@ -5884,6 +8614,20 @@
     2136.78
    ],
    "turn": 185.99,
+   "ease": "inout"
+  },
+  {
+   "t": 13.475,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 13.475,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
    "ease": "inout"
   },
   {
@@ -5924,22 +8668,32 @@
    "ease": "inout"
   },
   {
+   "t": 13.525,
+   "who": "slicker",
+   "move": [
+    -297.94,
+    -230.64
+   ],
+   "scale": 0.54083,
+   "ease": "linear"
+  },
+  {
+   "t": 13.525,
+   "who": "slicker-child",
+   "move": [
+    -178.05,
+    -211.75
+   ],
+   "scale": 0.53763,
+   "ease": "linear"
+  },
+  {
    "t": 13.543,
    "who": "english-setter",
    "move": [
     -792.86,
     -8
    ],
-   "ease": "linear"
-  },
-  {
-   "t": 13.56,
-   "who": "motorcycle",
-   "move": [
-    12.39,
-    43.51
-   ],
-   "scale": 0.35339,
    "ease": "linear"
   },
   {
@@ -5957,6 +8711,50 @@
    "ease": "inout"
   },
   {
+   "t": 13.6,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 13.6,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
    "t": 13.624,
    "who": "leaf11",
    "move": [
@@ -5967,13 +8765,23 @@
    "ease": "inout"
   },
   {
-   "t": 13.684,
-   "who": "motorcycle",
+   "t": 13.65,
+   "who": "slicker",
    "move": [
-    13.7,
-    48.09
+    -306.28,
+    -235.58
    ],
-   "scale": 0.39056,
+   "scale": 0.55597,
+   "ease": "linear"
+  },
+  {
+   "t": 13.65,
+   "who": "slicker-child",
+   "move": [
+    -183.03,
+    -216.17
+   ],
+   "scale": 0.55269,
    "ease": "linear"
   },
   {
@@ -5984,6 +8792,20 @@
     921.54
    ],
    "turn": 108.79,
+   "ease": "inout"
+  },
+  {
+   "t": 13.75,
+   "who": "slicker",
+   "part": "head",
+   "turn": 4,
+   "ease": "inout"
+  },
+  {
+   "t": 13.75,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 4,
    "ease": "inout"
   },
   {
@@ -6003,6 +8825,26 @@
    "ease": "linear"
   },
   {
+   "t": 13.775,
+   "who": "slicker",
+   "move": [
+    -315.11,
+    -248.9
+   ],
+   "scale": 0.57199,
+   "ease": "linear"
+  },
+  {
+   "t": 13.775,
+   "who": "slicker-child",
+   "move": [
+    -188.3,
+    -228.93
+   ],
+   "scale": 0.56861,
+   "ease": "linear"
+  },
+  {
    "t": 13.787,
    "who": "leaf18",
    "move": [
@@ -6011,16 +8853,6 @@
    ],
    "turn": 215.52,
    "ease": "inout"
-  },
-  {
-   "t": 13.808,
-   "who": "motorcycle",
-   "move": [
-    15.31,
-    53.75
-   ],
-   "scale": 0.43649,
-   "ease": "linear"
   },
   {
    "t": 13.812,
@@ -6057,21 +8889,31 @@
    "ease": "inout"
   },
   {
+   "t": 13.9,
+   "who": "slicker",
+   "move": [
+    -324.45,
+    -258.07
+   ],
+   "scale": 0.58895,
+   "ease": "linear"
+  },
+  {
+   "t": 13.9,
+   "who": "slicker-child",
+   "move": [
+    -193.89,
+    -237.5
+   ],
+   "scale": 0.58547,
+   "ease": "linear"
+  },
+  {
    "t": 13.925,
    "who": "english-setter",
    "part": "head",
    "turn": 6,
    "ease": "inout"
-  },
-  {
-   "t": 13.932,
-   "who": "motorcycle",
-   "move": [
-    17.35,
-    60.91
-   ],
-   "scale": 0.49465,
-   "ease": "linear"
   },
   {
    "t": 13.994,
@@ -6103,6 +8945,40 @@
    "ease": "linear"
   },
   {
+   "t": 14.025,
+   "who": "slicker",
+   "move": [
+    -334.37,
+    -261.81
+   ],
+   "scale": 0.60695,
+   "ease": "linear"
+  },
+  {
+   "t": 14.025,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 14.025,
+   "who": "slicker-child",
+   "move": [
+    -199.82,
+    -240.61
+   ],
+   "scale": 0.60337,
+   "ease": "linear"
+  },
+  {
+   "t": 14.025,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
    "t": 14.037,
    "who": "english-setter",
    "part": "hind_leg",
@@ -6115,16 +8991,6 @@
    "part": "leg",
    "turn": 5,
    "ease": "inout"
-  },
-  {
-   "t": 14.056,
-   "who": "motorcycle",
-   "move": [
-    20.01,
-    70.27
-   ],
-   "scale": 0.57069,
-   "ease": "linear"
   },
   {
    "t": 14.057,
@@ -6154,14 +9020,68 @@
    "ease": "inout"
   },
   {
-   "t": 14.18,
-   "who": "motorcycle",
+   "t": 14.15,
+   "who": "slicker",
    "move": [
-    23.65,
-    83.04
+    -344.91,
+    -261.7
    ],
-   "scale": 0.67435,
+   "scale": 0.62609,
    "ease": "linear"
+  },
+  {
+   "t": 14.15,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.15,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.15,
+   "who": "slicker-child",
+   "move": [
+    -206.12,
+    -239.83
+   ],
+   "scale": 0.62239,
+   "ease": "linear"
+  },
+  {
+   "t": 14.15,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.15,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
   },
   {
    "t": 14.199,
@@ -6207,6 +9127,26 @@
    "ease": "inout"
   },
   {
+   "t": 14.275,
+   "who": "slicker",
+   "move": [
+    -356.14,
+    -278.86
+   ],
+   "scale": 0.64648,
+   "ease": "linear"
+  },
+  {
+   "t": 14.275,
+   "who": "slicker-child",
+   "move": [
+    -212.83,
+    -256.28
+   ],
+   "scale": 0.64266,
+   "ease": "linear"
+  },
+  {
    "t": 14.283,
    "who": "leaf11",
    "move": [
@@ -6217,16 +9157,6 @@
    "ease": "inout"
   },
   {
-   "t": 14.304,
-   "who": "motorcycle",
-   "move": [
-    28.9,
-    101.47
-   ],
-   "scale": 0.82404,
-   "ease": "linear"
-  },
-  {
    "t": 14.375,
    "who": "english-setter",
    "part": "head",
@@ -6234,13 +9164,23 @@
    "ease": "inout"
   },
   {
-   "t": 14.428,
-   "who": "motorcycle",
+   "t": 14.4,
+   "who": "slicker",
    "move": [
-    37.14,
-    130.42
+    -368.13,
+    -292.81
    ],
-   "scale": 1.05914,
+   "scale": 0.66823,
+   "ease": "linear"
+  },
+  {
+   "t": 14.4,
+   "who": "slicker-child",
+   "move": [
+    -219.99,
+    -269.47
+   ],
+   "scale": 0.66429,
    "ease": "linear"
   },
   {
@@ -6311,13 +9251,23 @@
    "ease": "inout"
   },
   {
-   "t": 14.552,
-   "who": "motorcycle",
+   "t": 14.525,
+   "who": "slicker",
    "move": [
-    51.97,
-    182.48
+    -380.95,
+    -300.91
    ],
-   "scale": 1.48194,
+   "scale": 0.69151,
+   "ease": "linear"
+  },
+  {
+   "t": 14.525,
+   "who": "slicker-child",
+   "move": [
+    -227.65,
+    -276.76
+   ],
+   "scale": 0.68742,
    "ease": "linear"
   },
   {
@@ -6331,6 +9281,40 @@
    "ease": "inout"
   },
   {
+   "t": 14.575,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 14.575,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 14.65,
+   "who": "slicker",
+   "move": [
+    -394.69,
+    -303.59
+   ],
+   "scale": 0.71646,
+   "ease": "linear"
+  },
+  {
+   "t": 14.65,
+   "who": "slicker-child",
+   "move": [
+    -235.86,
+    -278.56
+   ],
+   "scale": 0.71222,
+   "ease": "linear"
+  },
+  {
    "t": 14.668,
    "who": "leaf7",
    "move": [
@@ -6339,16 +9323,6 @@
    ],
    "turn": 280.33,
    "ease": "inout"
-  },
-  {
-   "t": 14.676,
-   "who": "motorcycle",
-   "move": [
-    86.5,
-    303.72
-   ],
-   "scale": 2.46659,
-   "ease": "linear"
   },
   {
    "t": 14.686,
@@ -6367,6 +9341,50 @@
     1096.85
    ],
    "turn": 278.72,
+   "ease": "inout"
+  },
+  {
+   "t": 14.7,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.7,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.7,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 14.7,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
    "ease": "inout"
   },
   {
@@ -6401,34 +9419,44 @@
    "ease": "inout"
   },
   {
-   "t": 14.8,
-   "who": "motorcycle",
+   "t": 14.775,
+   "who": "slicker",
    "move": [
-    257.78,
-    905.09
+    -409.47,
+    -316.98
    ],
-   "scale": 7.35043,
+   "scale": 0.74328,
    "ease": "linear"
   },
   {
-   "t": 14.8,
-   "who": "motorcycle",
-   "part": "body",
-   "show": false,
-   "ease": "step"
-  },
-  {
-   "t": 14.8,
-   "who": "motorcycle",
-   "part": "head",
-   "show": false,
-   "ease": "step"
+   "t": 14.775,
+   "who": "slicker-child",
+   "move": [
+    -244.69,
+    -291.02
+   ],
+   "scale": 0.73888,
+   "ease": "linear"
   },
   {
    "t": 14.825,
    "who": "english-setter",
    "part": "head",
    "turn": 6,
+   "ease": "inout"
+  },
+  {
+   "t": 14.85,
+   "who": "slicker",
+   "part": "head",
+   "turn": -4,
+   "ease": "inout"
+  },
+  {
+   "t": 14.85,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": -4,
    "ease": "inout"
   },
   {
@@ -6440,6 +9468,26 @@
    ],
    "turn": 378.69,
    "ease": "inout"
+  },
+  {
+   "t": 14.9,
+   "who": "slicker",
+   "move": [
+    -425.39,
+    -337.1
+   ],
+   "scale": 0.77218,
+   "ease": "linear"
+  },
+  {
+   "t": 14.9,
+   "who": "slicker-child",
+   "move": [
+    -254.21,
+    -310.13
+   ],
+   "scale": 0.76762,
+   "ease": "linear"
   },
   {
    "t": 14.901,
@@ -6502,10 +9550,44 @@
    "ease": "inout"
   },
   {
+   "t": 15.025,
+   "who": "slicker",
+   "move": [
+    -442.61,
+    -351.55
+   ],
+   "scale": 0.80343,
+   "ease": "linear"
+  },
+  {
+   "t": 15.025,
+   "who": "slicker-child",
+   "move": [
+    -264.5,
+    -323.49
+   ],
+   "scale": 0.79868,
+   "ease": "linear"
+  },
+  {
    "t": 15.106,
    "who": "english-setter",
    "part": "tail",
    "turn": -8,
+   "ease": "inout"
+  },
+  {
+   "t": 15.125,
+   "who": "slicker",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 15.125,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 7,
    "ease": "inout"
   },
   {
@@ -6515,6 +9597,26 @@
     -2042.86,
     0
    ],
+   "ease": "linear"
+  },
+  {
+   "t": 15.15,
+   "who": "slicker",
+   "move": [
+    -461.27,
+    -359.22
+   ],
+   "scale": 0.8373,
+   "ease": "linear"
+  },
+  {
+   "t": 15.15,
+   "who": "slicker-child",
+   "move": [
+    -275.65,
+    -329.98
+   ],
+   "scale": 0.83236,
    "ease": "linear"
   },
   {
@@ -6572,6 +9674,70 @@
    "ease": "inout"
   },
   {
+   "t": 15.25,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 15.25,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 15.25,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 15.25,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 15.275,
+   "who": "slicker",
+   "move": [
+    -481.58,
+    -367.93
+   ],
+   "scale": 0.87417,
+   "ease": "linear"
+  },
+  {
+   "t": 15.275,
+   "who": "slicker-child",
+   "move": [
+    -287.78,
+    -337.4
+   ],
+   "scale": 0.869,
+   "ease": "linear"
+  },
+  {
    "t": 15.275,
    "who": "english-setter",
    "part": "head",
@@ -6612,6 +9778,26 @@
    "ease": "inout"
   },
   {
+   "t": 15.4,
+   "who": "slicker",
+   "move": [
+    -503.76,
+    -396.32
+   ],
+   "scale": 0.91442,
+   "ease": "linear"
+  },
+  {
+   "t": 15.4,
+   "who": "slicker-child",
+   "move": [
+    -301.04,
+    -364.38
+   ],
+   "scale": 0.90902,
+   "ease": "linear"
+  },
+  {
    "t": 15.402,
    "who": "leaf14",
    "move": [
@@ -6637,6 +9823,26 @@
    "part": "tail",
    "turn": 8,
    "ease": "inout"
+  },
+  {
+   "t": 15.525,
+   "who": "slicker",
+   "move": [
+    -528.07,
+    -420.23
+   ],
+   "scale": 0.95857,
+   "ease": "linear"
+  },
+  {
+   "t": 15.525,
+   "who": "slicker-child",
+   "move": [
+    -315.57,
+    -386.75
+   ],
+   "scale": 0.95291,
+   "ease": "linear"
   },
   {
    "t": 15.6,
@@ -6686,6 +9892,26 @@
    "ease": "inout"
   },
   {
+   "t": 15.65,
+   "who": "slicker",
+   "move": [
+    -554.86,
+    -436.53
+   ],
+   "scale": 1.00719,
+   "ease": "linear"
+  },
+  {
+   "t": 15.65,
+   "who": "slicker-child",
+   "move": [
+    -331.58,
+    -401.35
+   ],
+   "scale": 1.00124,
+   "ease": "linear"
+  },
+  {
    "t": 15.661,
    "who": "leaf9",
    "move": [
@@ -6694,6 +9920,104 @@
    ],
    "turn": 105.76,
    "ease": "inout"
+  },
+  {
+   "t": 15.675,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 7,
+   "ease": "inout"
+  },
+  {
+   "t": 15.675,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": -7,
+   "ease": "inout"
+  },
+  {
+   "t": 15.775,
+   "who": "slicker",
+   "move": [
+    -584.51,
+    -446.57
+   ],
+   "scale": 1.06101,
+   "ease": "linear"
+  },
+  {
+   "t": 15.775,
+   "who": "slicker-child",
+   "move": [
+    -349.3,
+    -409.51
+   ],
+   "scale": 1.05474,
+   "ease": "linear"
+  },
+  {
+   "t": 15.8,
+   "who": "slicker",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 15.8,
+   "who": "slicker",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 15.8,
+   "who": "slicker-child",
+   "part": "leg",
+   "turn": 0,
+   "scale": [
+    1,
+    0.9
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 15.8,
+   "who": "slicker-child",
+   "part": "leg_far",
+   "turn": 0,
+   "scale": [
+    1,
+    1
+   ],
+   "ease": "inout"
+  },
+  {
+   "t": 15.9,
+   "who": "slicker",
+   "move": [
+    -617.51,
+    -480.89
+   ],
+   "scale": 1.12091,
+   "ease": "linear"
+  },
+  {
+   "t": 15.9,
+   "who": "slicker-child",
+   "move": [
+    -369.01,
+    -441.74
+   ],
+   "scale": 1.11429,
+   "ease": "linear"
   },
   {
    "t": 15.931,
@@ -6713,6 +10037,34 @@
     2151.59
    ],
    "turn": 123.62,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "slicker",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "slicker",
+   "part": "arm",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "slicker-child",
+   "part": "head",
+   "turn": 0,
+   "ease": "inout"
+  },
+  {
+   "t": 16,
+   "who": "slicker-child",
+   "part": "arm",
+   "turn": 0,
    "ease": "inout"
   },
   {

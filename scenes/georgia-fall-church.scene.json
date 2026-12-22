@@ -6190,14 +6190,14 @@
    "t": 14,
    "who": "phaeton",
    "part": "wheel_front",
-   "turn": -2520,
+   "turn": -180,
    "ease": "linear"
   },
   {
    "t": 14,
    "who": "phaeton",
    "part": "wheel_back",
-   "turn": -2520,
+   "turn": -180,
    "ease": "linear"
   },
   {

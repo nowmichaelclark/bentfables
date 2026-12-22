@@ -2,6 +2,8 @@
 # tools/puppets.py scene FILE.scene.json checks a scene against these lines.
 #
 # A figure: NAME KIND [FACES]. FACES is the side it looks to: left, right or front.
+# front-left and front-right are seen at an angle. Only a front figure can come
+# straight toward the camera (it grows). The others move to the side they face.
 #   ground  whole, stands or walks on the ground
 #   wheels  a vehicle: drives across only where the background has a lane
 #   cut     cut off (at the waist, or a roof top): hide the cut edge behind a
@@ -19,7 +21,7 @@
 #
 # A background: NAME background LANE LAND WATER : note. LANE is how vehicles can go:
 #   across  from side to side
-#   away    only toward us or away from us: make them grow or shrink
+#   away    only straight toward us, so only a vehicle that is front
 #   none    no room for a vehicle
 # LAND and WATER are the highest y of the feet or the hull (0 to 2160), or - for none.
 
@@ -87,7 +89,7 @@ blackberry sprig
 bobcat ground right
 bobwhite ground left
 box-turtle ground right
-boxers ground front
+boxers ground right
 buck ground right
 bullhead water right
 bumblebee air front
@@ -167,7 +169,7 @@ farmer ground right
 faun ground left
 fawn ground left
 fence place
-fencers ground front
+fencers ground right
 fern plant
 fern-tall plant
 fiddlehead plant
@@ -178,7 +180,7 @@ fire-engine wheels right
 firefly flat
 firewood item
 fisher ground left
-fisherman ground front
+fisherman ground left
 flamingo ground right
 flatcar wheels right
 flatfish water left
@@ -212,7 +214,7 @@ goat ground right
 golden-retriever ground left
 goldenrod plant
 goldfinch perch left
-golfer ground front
+golfer ground left
 goose ground left
 gopher ground right
 gorilla ground left
@@ -280,12 +282,12 @@ horse ground left
 horsefly air front
 house-fly flat
 house-outline place
-houseboat float front
+houseboat float left
 huckleberry sprig
 hummingbird air left
 hummingbird-hovering air right
 hummingbird-perched perch left
-hurdler ground front
+hurdler ground front-left
 husk sprig
 husky ground right
 ibis ground left
@@ -304,12 +306,12 @@ leaf-rake item
 lean-to place
 llama ground left
 lobster flat
-logger ground front
+logger ground left
 loon ground right
 manatee water right
 manta-ray water right
 mantis perch right
-marimba-players ground front
+marimba-players ground left
 marsh-hen ground left
 marten ground right
 mason-wasp air front
@@ -325,8 +327,8 @@ morning-glory sprig
 mosquito air front
 moth air front
 motorboat float right
-motorcycle wheels front
-motorists wheels front
+motorcycle wheels front-left
+motorists wheels front-right
 mourning-dove perch right
 mouse ground right
 mud-puppy water right
@@ -344,15 +346,15 @@ octopus water front
 okra sprig
 old-man cut right
 opossum ground left
-organ-grinder ground front
+organ-grinder ground left
 oriole perch right
 osprey perch left
 ostrich ground right
 otter ground right
 ovenbird perch left
-owl ground front
+owl ground right
 ox-team ground right
-pack-mule ground front
+pack-mule ground front-left
 palm-tree ground right
 pampas-grass plant
 parachutist air front
@@ -387,8 +389,8 @@ photo-mushroom plant
 photo-mushroom-round plant
 photo-opossum ground left
 photo-scarecrow ground front
-photo-tractor wheels right
-photo-tractor-farmall wheels front
+photo-tractor wheels front-right
+photo-tractor-farmall wheels front-right
 photo-tree plant
 photo-turkey ground left
 photo-turkey-walking ground right
@@ -444,16 +446,16 @@ rhinoceros ground right
 rider ground left
 ringtail ground right
 roach water right
-roadster wheels left
+roadster wheels front-left
 robin ground right
 rocking-chair item
 roller-skate item
 rook perch right
 rooster-tall ground left
-rowboat float front
+rowboat float right
 royal-fern plant
 saddle item
-sailboat float front
+sailboat float right
 saint-bernard ground right
 salmon water left
 sandpiper ground right
@@ -469,13 +471,13 @@ scorpion flat
 scotch-terrier ground right
 screech-owl perch front
 scuba-diver water left
-sculler float front
+sculler float front-left
 sculpin water left
 scup water right
 sea-turtle water left
 seahorse water left
 sedges plant
-see-saw ground front
+see-saw ground right
 sensitive-fern plant
 setter ground left
 shad water left
@@ -587,11 +589,11 @@ tobacco plant
 tomcod water left
 tortoise ground left
 towhee ground left
-tractor wheels left
+tractor wheels front-left
 trampoline item
 trellis place
 triceratops ground left
-tricycle wheels right
+tricycle wheels front-right
 tricycle-rider wheels left
 tripletail water right
 trombonist cut right
@@ -600,7 +602,7 @@ trout water left
 trumpet-long item
 tuba item
 tuba-player cut front
-tugboat float front
+tugboat float left
 tulip-tree sprig
 tuna water left
 tupelo sprig
@@ -622,7 +624,7 @@ vizsla ground right
 vole ground right
 vulture perch right
 vulture-hunched ground left
-wagon wheels front
+wagon wheels right
 wagtail ground right
 walnut sprig
 walrus ground right
@@ -663,6 +665,6 @@ wren perch right
 wren-singing ground left
 xylophone-player cut left
 yellowhammer perch left
-yorkshire ground front
+yorkshire ground front-right
 zebra ground right
 zebu ground right

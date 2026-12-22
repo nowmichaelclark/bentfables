@@ -6,7 +6,8 @@
     $PY -I tools/uses.py SCENE.scene.json...    # the scenes ($PY: puppets.py)
 
 A scene has a problem when it shows the edge of a cut figure, drives a vehicle
-across a road that goes away from us, puts feet above the land or a boat above
+across a road that goes away from us, brings a figure toward the camera that
+is not drawn from the front, puts feet above the land or a boat above
 the water, or moves a figure backwards. The numbers are the rest pose with the
 move and scale keys of the whole figure.
 """
@@ -31,7 +32,7 @@ def read():
             sys.exit(f"uses.txt:{n}: {f[0]} is here twice")
         if len(f) == 5 and f[1] == "background" and f[2] in ("across", "away", "none"):
             grounds[f[0]] = (f[2], *(None if v == "-" else int(v) for v in f[3:]))
-        elif len(f) in (2, 3) and f[1] in KINDS and f[-1] in (*KINDS, "left", "right", "front"):
+        elif len(f) in (2, 3) and f[1] in KINDS and f[-1] in (*KINDS, "left", "right", "front", "front-left", "front-right"):
             figures[f[0]] = (f[1], f[2] if len(f) == 3 else "")
         else:
             sys.exit(f"uses.txt:{n}: cannot read this line")
@@ -111,15 +112,17 @@ def check_scene(path, figures, grounds):
         run = way[-1][1][0] - way[0][1][0]
         steps = [(b[1][0] - a[1][0], a, b) for a, b in zip(way, way[1:])]
         if kind == "wheels" and lane not in (None, "across") and abs(run) > 600:
-            sizes = [abs(s) for _, _, s in way]
-            if lane == "none" or max(sizes) < 1.5 * min(sizes):
-                say(way[0][0], "it drives across, but this background has "
-                    + ("no lane" if lane == "none" else "a road that goes away from us"))
+            say(way[0][0], "it drives across, but this background has "
+                + ("no lane" if lane == "none" else "a road that goes away from us"))
+        sizes = [abs(s) for _, _, s in way]
+        if faces and faces != "front" and max(sizes) > 1.5 * min(sizes):
+            say(way[0][0], f"it comes toward us or goes away, but it is drawn facing {faces}")
         line = {"ground": land, "wheels": land, "plant": land, "float": water}.get(kind)
         if line and seen and max(b[3] for _, b, _ in seen) < line - 60:
             say(seen[0][0], f"it is above the {'water' if kind == 'float' else 'land'} (y {line})")
         if kind in ("float", "water") and lane and water is None:
             say(way[0][0], "this background has no water")
+        faces = faces.removeprefix("front-")
         if faces in ("left", "right") and kind in ("ground", "wheels", "air", "water"):
             for sign in (1, -1):
                 far = sum(d for d, _, b in steps if d * sign > 0 and
