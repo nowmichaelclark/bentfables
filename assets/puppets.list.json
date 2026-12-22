@@ -1051,14 +1051,6 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Killdeer_%28PSF%29.png/1920px-Killdeer_%28PSF%29.png"
  },
- "leopard-frog": {
-  "picture": "~/.cache/bentfables/sources/puppets/frog1.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Frog_1_(PSF).png",
-  "author": "Pearson Scott Foresman",
-  "what": "Frog 1 (PSF)",
-  "licence": "Public domain",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Frog_1_%28PSF%29.png/1920px-Frog_1_%28PSF%29.png"
- },
  "logger": {
   "picture": "~/.cache/bentfables/sources/puppets/dog1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Dog_1_(PSF).png",
@@ -1283,14 +1275,6 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Prairie_schooner_%28PSF%29.png/1920px-Prairie_schooner_%28PSF%29.png"
  },
- "panther": {
-  "picture": "~/.cache/bentfables/sources/puppets/puma2.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Puma_2_(PSF).png",
-  "author": "Pearson Scott Foresman",
-  "what": "Puma 2 (PSF)",
-  "licence": "Public domain",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Puma_2_%28PSF%29.png/1280px-Puma_2_%28PSF%29.png"
- },
  "partridge": {
   "picture": "~/.cache/bentfables/sources/puppets/partridge.png",
   "page": "https://commons.wikimedia.org/wiki/File:Partridge_(PSF).png",
@@ -1466,14 +1450,6 @@
   "what": "Ram (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Ram_%28PSF%29.png/1920px-Ram_%28PSF%29.png"
- },
- "ram-curly": {
-  "picture": "~/.cache/bentfables/sources/puppets/ram2.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Ram_(line_art)_(PSF_R750005_(cropped)).png",
-  "author": "Pearson Scott Foresman",
-  "what": "Ram (line art) (PSF R750005 (cropped))",
-  "licence": "Public domain",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Ram_%28line_art%29_%28PSF_R750005_%28cropped%29%29.png/1920px-Ram_%28line_art%29_%28PSF_R750005_%28cropped%29%29.png"
  },
  "rattlesnake": {
   "picture": "~/.cache/bentfables/sources/puppets/rattlesnake.png",
@@ -1715,14 +1691,6 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Sheep_%28PSF%29.png/1280px-Sheep_%28PSF%29.png"
  },
- "sheep-standing": {
-  "picture": "~/.cache/bentfables/sources/puppets/sheep2.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Sheep_2_(PSF).png",
-  "author": "Pearson Scott Foresman",
-  "what": "Sheep 2 (PSF)",
-  "licence": "Public domain",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Sheep_2_%28PSF%29.png/1280px-Sheep_2_%28PSF%29.png"
- },
  "sheldrake": {
   "picture": "~/.cache/bentfables/sources/puppets/sheldrake.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sheldrake_(PSF).png",
@@ -1883,14 +1851,6 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Woman_at_spinning_wheel_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png/1920px-Woman_at_spinning_wheel_%28line_art%29_%28PSF_S-870000_%28cropped%29%29.png"
  },
- "spinning-wheel": {
-  "picture": "~/.cache/bentfables/sources/puppets/spinning-wheel.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Spinning_Wheel_(PSF).png",
-  "author": "Pearson Scott Foresman",
-  "what": "Spinning Wheel (PSF)",
-  "licence": "Public domain",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Spinning_Wheel_%28PSF%29.png/1280px-Spinning_Wheel_%28PSF%29.png"
- },
  "split-rail-fence": {
   "picture": "~/.cache/bentfables/sources/puppets/rail1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Rail_1_(PSF).png",
@@ -2026,14 +1986,6 @@
   "what": "Swan (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Swan_%28PSF%29.png/1920px-Swan_%28PSF%29.png"
- },
- "swan-swimming": {
-  "picture": "~/.cache/bentfables/sources/puppets/swan2.png",
-  "page": "https://commons.wikimedia.org/wiki/File:Swan_2_(PSF).png",
-  "author": "Pearson Scott Foresman",
-  "what": "Swan 2 (PSF)",
-  "licence": "Public domain",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Swan_2_%28PSF%29.png/1920px-Swan_2_%28PSF%29.png"
  },
  "swift": {
   "picture": "~/.cache/bentfables/sources/puppets/swift1.png",
