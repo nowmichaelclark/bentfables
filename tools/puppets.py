@@ -10,11 +10,11 @@ Run it with the shared venv (Pillow and NumPy) after `cargo build --release`:
     $PY -I tools/puppets.py check OUT.png FIGURE...   # poses at the limits, and faults
 
 A LIST is {"fox": {"picture": FILE, "page": URL, "author": TEXT, "what": TEXT,
-"licence": TEXT, "gap": 4, "model": false}}. An ink drawing has white fur or
+"licence": TEXT, "model": false}}. An ink drawing has white fur or
 feathers on white paper, and the model (BiRefNet) takes them for background. So
 `add` uses the picture's own clear background. A picture without one is
-filled from its edge up to the ink. `gap` is the widest gap in the outline to
-close, in px of a copy 960 px wide. `"model": true` is for painted plates.
+filled from its edge up to the ink. `gap` closes gaps in the outline, in px of
+a copy 960 px wide (default 4: more fills the space between legs). `"model": true` is for painted plates.
 
 A SPEC file has blocks like this one:
 
@@ -52,11 +52,21 @@ def fig_dir(name):
 def silhouette(img, gap):
     """The mask of an ink drawing: its own alpha, or a fill from the edge."""
     alpha = img.convert("RGBA").getchannel("A")
-    if np.mean(np.asarray(alpha) < 10) > 0.05:
+    see, grey = np.asarray(alpha), np.asarray(img.convert("LA"))[..., 0]
+    # Some files have clear paper inside the figure too: only the ink is there.
+    if np.mean(see < 10) > 0.05 and np.mean(grey[see > 200] > 200) > 0.2:
         return alpha.point(lambda v: 255 if v > 127 else 0), "alpha"
     w = min(960, img.width)
-    grey = img.convert("L").resize((w, round(img.height * w / img.width)), Image.Resampling.BOX)
+    white = Image.new("RGBA", img.size, "white")
+    white.alpha_composite(img.convert("RGBA"))
+    grey = white.convert("L").resize((w, round(img.height * w / img.width)), Image.Resampling.BOX)
     ink = grey.point(lambda v: 255 if v < 170 else 0)
+    big = Image.fromarray(filled(ink, gap)).resize(img.size, Image.Resampling.BICUBIC)
+    return big.point(lambda v: 255 if v > 127 else 0), f"fill from the edge, gap {gap}"
+
+
+def filled(ink, gap):
+    """Where the white of the page's edge cannot reach past the ink."""
     wall = ink.filter(ImageFilter.MaxFilter(2 * gap + 1)) if gap else ink
     page = Image.new("L", (wall.width + 2, wall.height + 2), 0)
     page.paste(wall, (1, 1))
@@ -65,9 +75,7 @@ def silhouette(img, gap):
     out = out.point(lambda v: 255 if v == 128 else 0)
     if gap:
         out = out.filter(ImageFilter.MaxFilter(2 * gap + 1))
-    fig = np.where((np.asarray(out) > 0) & (np.asarray(ink) == 0), 0, 255).astype(np.uint8)
-    big = Image.fromarray(fig).resize(img.size, Image.Resampling.BICUBIC)
-    return big.point(lambda v: 255 if v > 127 else 0), f"fill from the edge, gap {gap}"
+    return np.where((np.asarray(out) > 0) & (np.asarray(ink) == 0), 0, 255).astype(np.uint8)
 
 
 def add(list_path, only):
@@ -156,12 +164,26 @@ def pieces(alpha):
     return 1 - sizes[0] / sum(sizes) if sizes else 1.0
 
 
-def drop_strays(mask_path, trims):
-    """Takes the trims and each loose piece (grass, a caption) off the mask."""
+def drop_strays(mask_path, trims, limbs):
+    """Takes the trims and each loose piece (grass, a caption) off the mask.
+    Then it does so for the body alone, without the other parts: a thin edge
+    of a leg must not stay behind. Returns the share that this took."""
     mask = Image.open(mask_path).convert("L")
     draw = ImageDraw.Draw(mask)
     for t in trims:
         draw.polygon([tuple(p) for p in t], fill=0)
+    whole = keep_biggest(mask)
+    body = whole.copy()
+    draw = ImageDraw.Draw(body)
+    for poly in limbs:
+        draw.polygon([tuple(p) for p in poly], fill=0)
+    lost = np.where(np.asarray(keep_biggest(body)) < np.asarray(body), 255, 0)
+    whole = np.asarray(whole)
+    Image.fromarray(np.where(lost, 0, whole).astype(np.uint8)).save(mask_path, optimize=True)
+    return np.count_nonzero(lost) / np.count_nonzero(whole)
+
+
+def keep_biggest(mask):
     k = max(1, max(mask.size) // 480)
     small = np.asarray(mask.resize((mask.width // k + 1, mask.height // k + 1),
                                    Image.Resampling.BOX, (0, 0, *mask.size)))
@@ -170,7 +192,7 @@ def drop_strays(mask_path, trims):
         keep[y, x] = 255
     keep = Image.fromarray(keep).filter(ImageFilter.MaxFilter(3))
     keep = keep.resize(mask.size, Image.Resampling.NEAREST)
-    Image.fromarray(np.minimum(np.asarray(mask), np.asarray(keep))).save(mask_path, optimize=True)
+    return Image.fromarray(np.minimum(np.asarray(mask), np.asarray(keep)))
 
 
 def outline(cut, out):
@@ -214,7 +236,10 @@ def joint(spec_path, only):
         cut["parts"] = parts
         cut["trim"] = [px(t) for t in spec["trim"]] or None
         (d / "cut.json").write_text(json.dumps(cut, indent=2) + "\n")
-        drop_strays(d / "mask.png", cut["trim"] or [])
+        lost = drop_strays(d / "mask.png", cut["trim"] or [],
+                           [p["polygon"] for p in parts if p["polygon"] != "rest"])
+        if lost > 0.01:
+            print(f"{name}: dropped {100 * lost:.1f}% loose bits of the body: see if a part is short")
         for old in (d / "parts").glob("*.png"):
             if old.stem not in {p["name"] for p in parts}:
                 old.unlink()  # a part of an earlier run of this tool
