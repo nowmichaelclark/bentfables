@@ -474,11 +474,11 @@ def gramophone_gulp():
 @shot
 def typewriter_bugs():
     s=Shot('typewriter-bugs',10.8,.9,(26,120));s.bg('parlor',quiet=True,depth=.4,scale=1.3);b=.25
-    pg=flat('open-book').crop((96,20,590,850));ty=lambda t:.8<t<5.8
+    pg=flat('open-book').crop((96,20,590,470));ty=lambda t:.8<t<5.8
     lift=lambda t:.64*sum(ss(.8+5*b*(j+1)-.12,.8+5*b*(j+1)+.05,t) for j in range(4))
     hop=lambda t:(abs(sin(pi*(t-.8)/b)) if ty(t) else 0);X,Y=1440,2150;py=lambda t:800-235*lift(t)-60*ss(6.0,6.2,t)
     s.put('typewriter',X,Y,1200,f=lambda t:dict(y=-16*hop(t),sy=1-.018*hop(t)-.025*pulse(t,6.05,4),turn=.5*sin(t*25)*ty(t)),z=5,rate=30)
-    pic(s,'page',[('p',pg,(247,0),0)],x=X-10,y=0,h=1500,pivot='top',f=lambda t:dict(y=py(t),x=10*sin(t*24)*ty(t)),z=2,rate=30)
+    pic(s,'page',[('p',pg,(247,0),0)],x=X-10,y=0,h=813,pivot='top',f=lambda t:dict(y=py(t),x=10*sin(t*24)*ty(t)),z=2,rate=30)
     B=[n for n in ('burying-beetle','rose-beetle','ichneumon-wasp','honeybee') if os.path.isdir(A+n)];r=random.Random(9)
     for i in range(20):
         a=.8+(i+.5)*b;c,rw=i%5,i//5;n=B[(i*7+rw)%len(B)];go=6.5+r.uniform(0,1.3);an=r.uniform(-160,-20);v=r.uniform(900,1500)
