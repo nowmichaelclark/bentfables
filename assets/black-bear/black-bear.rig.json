@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "black-bear",
+  "parts": [
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        217,
+        68
+      ],
+      "at": [
+        220,
+        361
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        392,
+        307
+      ],
+      "at": [
+        503,
+        332
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        94,
+        71
+      ],
+      "at": [
+        357,
+        383
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        173,
+        77
+      ],
+      "at": [
+        585,
+        397
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        143,
+        102
+      ],
+      "at": [
+        55,
+        289
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        10
+      ]
+    }
+  ]
+}

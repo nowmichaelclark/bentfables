@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bass-player",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        132,
+        201
+      ],
+      "at": [
+        261,
+        239
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        312,
+        725
+      ],
+      "at": [
+        545,
+        748
+      ],
+      "z": 4
+    },
+    {
+      "name": "bow_hand",
+      "file": "parts/bow_hand.png",
+      "parent": "body",
+      "pin": [
+        60,
+        37
+      ],
+      "at": [
+        72,
+        594
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        4
+      ]
+    }
+  ]
+}

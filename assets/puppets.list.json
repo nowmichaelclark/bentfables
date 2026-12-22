@@ -31,6 +31,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Banjo_%28PSF%29.png/1920px-Banjo_%28PSF%29.png"
  },
+ "bass-player": {
+  "picture": "~/.cache/bentfables/sources/puppets/bass-player.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Woman_playing_double_bass_(line_art)_(PSF-D270001_(cropped)).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Woman playing double bass (line art) (PSF-D270001 (cropped))",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Woman_playing_double_bass_%28line_art%29_%28PSF-D270001_%28cropped%29%29.png/1280px-Woman_playing_double_bass_%28line_art%29_%28PSF-D270001_%28cropped%29%29.png"
+ },
  "basset-hound": {
   "picture": "~/.cache/bentfables/sources/puppets/basset-hound.png",
   "page": "https://commons.wikimedia.org/wiki/File:Basset_Hound_(PSF).png",
@@ -79,6 +87,14 @@
   "what": "Bittern (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Bittern_%28PSF%29.png/1920px-Bittern_%28PSF%29.png"
+ },
+ "black-bear": {
+  "picture": "~/.cache/bentfables/sources/puppets/black-bear.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_bear_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Black bear (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Black_bear_%28PSF%29.png/1920px-Black_bear_%28PSF%29.png"
  },
  "black-snake": {
   "picture": "~/.cache/bentfables/sources/puppets/black-snake.png",
@@ -186,6 +202,14 @@
   "what": "Crow 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Crow_1_%28PSF%29.png/1920px-Crow_1_%28PSF%29.png"
+ },
+ "curtsy-girl": {
+  "picture": "~/.cache/bentfables/sources/puppets/curtsy.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Curtsy_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Curtsy (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Curtsy_%28PSF%29.png/1280px-Curtsy_%28PSF%29.png"
  },
  "dachshund": {
   "picture": "~/.cache/bentfables/sources/puppets/dachshund.png",
@@ -298,6 +322,14 @@
   "what": "Falcon (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Falcon_%28PSF%29.png/1280px-Falcon_%28PSF%29.png"
+ },
+ "farmer": {
+  "picture": "~/.cache/bentfables/sources/puppets/hoe.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Hoe_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Hoe (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Hoe_%28PSF%29.png/1920px-Hoe_%28PSF%29.png"
  },
  "fawn": {
   "picture": "~/.cache/bentfables/sources/puppets/fawn.png",
@@ -547,6 +579,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Mole_%28PSF%29.png/1920px-Mole_%28PSF%29.png"
  },
+ "mosquito": {
+  "picture": "~/.cache/bentfables/sources/puppets/mosquito.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Anopheles_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Anopheles (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Anopheles_%28PSF%29.png/1280px-Anopheles_%28PSF%29.png"
+ },
  "mouse": {
   "picture": "~/.cache/bentfables/sources/puppets/mouse.png",
   "page": "https://commons.wikimedia.org/wiki/File:Mouse_(PSF).png",
@@ -778,6 +818,14 @@
   "what": "Scorpion (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Scorpion_%28PSF%29.png/1920px-Scorpion_%28PSF%29.png"
+ },
+ "screech-owl": {
+  "picture": "~/.cache/bentfables/sources/puppets/screech-owl.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Screech_owl_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Screech owl (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Screech_owl_%28PSF%29.png/960px-Screech_owl_%28PSF%29.png"
  },
  "sea-turtle": {
   "picture": "~/.cache/bentfables/sources/puppets/turtle.png",

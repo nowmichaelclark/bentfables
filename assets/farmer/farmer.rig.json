@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "farmer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        396,
+        318
+      ],
+      "at": [
+        418,
+        381
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        57,
+        57
+      ],
+      "at": [
+        270,
+        412
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        53,
+        57
+      ],
+      "at": [
+        146,
+        422
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        54,
+        109
+      ],
+      "at": [
+        341,
+        50
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}
