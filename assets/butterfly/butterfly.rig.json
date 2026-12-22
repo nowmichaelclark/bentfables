@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "butterfly",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        30,
+        31
+      ],
+      "at": [
+        275,
+        50
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "parent": "body",
+      "pin": [
+        145,
+        108
+      ],
+      "at": [
+        29,
+        89
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "parent": "body",
+      "pin": [
+        45,
+        108
+      ],
+      "at": [
+        43,
+        89
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

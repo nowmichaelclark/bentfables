@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sea-turtle",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        472,
+        339
+      ],
+      "at": [
+        134,
+        214
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "flipper_left",
+      "file": "parts/flipper_left.png",
+      "parent": "body",
+      "pin": [
+        119,
+        346
+      ],
+      "at": [
+        321,
+        61
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        12
+      ]
+    },
+    {
+      "name": "flipper_right",
+      "file": "parts/flipper_right.png",
+      "parent": "body",
+      "pin": [
+        240,
+        232
+      ],
+      "at": [
+        76,
+        608
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "back_flipper",
+      "file": "parts/back_flipper.png",
+      "parent": "body",
+      "pin": [
+        109,
+        143
+      ],
+      "at": [
+        1310,
+        502
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "back_flipper_low",
+      "file": "parts/back_flipper_low.png",
+      "parent": "body",
+      "pin": [
+        228,
+        130
+      ],
+      "at": [
+        1161,
+        977
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        725,
+        509
+      ],
+      "at": [
+        1071,
+        794
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -23,6 +23,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Blackbird_%28PSF%29.png/1920px-Blackbird_%28PSF%29.png"
  },
+ "butterfly": {
+  "picture": "~/.cache/bentfables/sources/puppets/butterfly.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Butterfly_(PSF).jpg",
+  "author": "Pearson Scott Foresman",
+  "what": "Butterfly (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Butterfly_%28PSF%29.jpg/960px-Butterfly_%28PSF%29.jpg"
+ },
  "crab": {
   "picture": "~/.cache/bentfables/sources/puppets/crab.png",
   "page": "https://commons.wikimedia.org/wiki/File:Crab_(PSF).png",
@@ -30,6 +38,14 @@
   "what": "Crab (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Crab_%28PSF%29.png/1920px-Crab_%28PSF%29.png"
+ },
+ "crow": {
+  "picture": "~/.cache/bentfables/sources/puppets/crow1.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Crow_1_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Crow 1 (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Crow_1_%28PSF%29.png/1920px-Crow_1_%28PSF%29.png"
  },
  "deer": {
   "picture": "~/.cache/bentfables/sources/puppets/deer.png",
@@ -134,6 +150,14 @@
   "what": "Fox (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Fox_%28PSF%29.png/1920px-Fox_%28PSF%29.png"
+ },
+ "goat": {
+  "picture": "~/.cache/bentfables/sources/puppets/goat.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Goat_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Goat (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Goat_%28PSF%29.png/1920px-Goat_%28PSF%29.png"
  },
  "grackle": {
   "picture": "~/.cache/bentfables/sources/puppets/grackle.png",
@@ -310,6 +334,14 @@
   "what": "Raven 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Raven_1_%28PSF%29.png/1920px-Raven_1_%28PSF%29.png"
+ },
+ "sea-turtle": {
+  "picture": "~/.cache/bentfables/sources/puppets/turtle.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Turtle_(PSF).png",
+  "author": "Pearson Scott Foresman",
+  "what": "Turtle (PSF)",
+  "licence": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Turtle_%28PSF%29.png/1920px-Turtle_%28PSF%29.png"
  },
  "shark": {
   "picture": "~/.cache/bentfables/sources/puppets/shark.png",

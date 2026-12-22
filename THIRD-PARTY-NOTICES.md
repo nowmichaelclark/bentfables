@@ -81,6 +81,10 @@ and licence. Each one must allow commercial use (D1).
 | Picture: Warbler (PSF) by Pearson Scott Foresman, 1280 x 856 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Warbler_(PSF).png | Public domain | `assets/warbler/` |
 | Picture: Waxwing (PSF) by Pearson Scott Foresman, 1280 x 1401 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Waxwing_(PSF).png | Public domain | `assets/waxwing/` |
 | Picture: Whippoorwill (PSF) by Pearson Scott Foresman, 1920 x 2201 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Whippoorwill_(PSF).png | Public domain | `assets/whippoorwill/` |
+| Picture: Butterfly (PSF) by Pearson Scott Foresman, 960 x 693 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Butterfly_(PSF).jpg | Public domain | `assets/butterfly/` |
+| Picture: Crow 1 (PSF) by Pearson Scott Foresman, 1920 x 1411 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Crow_1_(PSF).png | Public domain | `assets/crow/` |
+| Picture: Goat (PSF) by Pearson Scott Foresman, 1920 x 1464 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Goat_(PSF).png | Public domain | `assets/goat/` |
+| Picture: Turtle (PSF) by Pearson Scott Foresman, 1920 x 1523 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Turtle_(PSF).png | Public domain | `assets/sea-turtle/` |
 
 ## Credits for CC BY pictures
 
