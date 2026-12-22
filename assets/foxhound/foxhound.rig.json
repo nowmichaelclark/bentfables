@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "foxhound",
+  "parts": [
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        85,
+        46
+      ],
+      "at": [
+        115,
+        289
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        71,
+        48
+      ],
+      "at": [
+        478,
+        269
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        328,
+        259
+      ],
+      "at": [
+        530,
+        460
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        37,
+        274
+      ],
+      "at": [
+        614,
+        73
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        103,
+        50
+      ],
+      "at": [
+        196,
+        279
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        60,
+        60
+      ],
+      "at": [
+        601,
+        301
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        255,
+        101
+      ],
+      "at": [
+        54,
+        -1
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

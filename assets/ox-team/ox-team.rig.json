@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ox-team",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        162,
+        107
+      ],
+      "at": [
+        678,
+        281
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        36,
+        32
+      ],
+      "at": [
+        204,
+        143
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        36,
+        29
+      ],
+      "at": [
+        38,
+        114
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "heads",
+      "file": "parts/heads.png",
+      "parent": "body",
+      "pin": [
+        59,
+        77
+      ],
+      "at": [
+        266,
+        96
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        6
+      ]
+    }
+  ]
+}

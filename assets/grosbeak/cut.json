@@ -1,0 +1,178 @@
+{
+  "figure": "grosbeak",
+  "source": {
+    "path": "~/.cache/bentfables/sources/grosbeak-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Grossbeak_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ca12a6f54162998cb697a99bb6941871084d4d2958208bbc916fdfad243fa4f6"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        731,
+        112
+      ],
+      "polygon": [
+        [
+          691,
+          17
+        ],
+        [
+          869,
+          0
+        ],
+        [
+          973,
+          109
+        ],
+        [
+          923,
+          170
+        ],
+        [
+          770,
+          206
+        ],
+        [
+          744,
+          213
+        ],
+        [
+          717,
+          213
+        ],
+        [
+          692,
+          207
+        ],
+        [
+          668,
+          193
+        ],
+        [
+          649,
+          174
+        ],
+        [
+          636,
+          151
+        ],
+        [
+          629,
+          125
+        ],
+        [
+          629,
+          99
+        ],
+        [
+          636,
+          73
+        ],
+        [
+          649,
+          50
+        ],
+        [
+          668,
+          31
+        ]
+      ],
+      "z": 6
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pin": [
+        223,
+        497
+      ],
+      "polygon": [
+        [
+          288,
+          514
+        ],
+        [
+          235,
+          677
+        ],
+        [
+          163,
+          832
+        ],
+        [
+          11,
+          806
+        ],
+        [
+          72,
+          619
+        ],
+        [
+          158,
+          480
+        ],
+        [
+          165,
+          464
+        ],
+        [
+          175,
+          450
+        ],
+        [
+          189,
+          439
+        ],
+        [
+          205,
+          432
+        ],
+        [
+          223,
+          430
+        ],
+        [
+          240,
+          432
+        ],
+        [
+          256,
+          439
+        ],
+        [
+          270,
+          449
+        ],
+        [
+          281,
+          463
+        ],
+        [
+          288,
+          479
+        ],
+        [
+          290,
+          496
+        ]
+      ],
+      "z": 5
+    }
+  ],
+  "trim": null
+}

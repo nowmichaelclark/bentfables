@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frigatebird",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        241,
+        154
+      ],
+      "at": [
+        410,
+        259
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        46,
+        49
+      ],
+      "at": [
+        451,
+        193
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        221,
+        123
+      ],
+      "at": [
+        54,
+        21
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

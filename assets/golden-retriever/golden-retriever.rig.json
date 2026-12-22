@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "golden-retriever",
+  "parts": [
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        49,
+        42
+      ],
+      "at": [
+        577,
+        352
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        332,
+        197
+      ],
+      "at": [
+        472,
+        311
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_legs",
+      "file": "parts/front_legs.png",
+      "parent": "body",
+      "pin": [
+        118,
+        72
+      ],
+      "at": [
+        201,
+        347
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        39,
+        38
+      ],
+      "at": [
+        639,
+        344
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        127,
+        163
+      ],
+      "at": [
+        98,
+        49
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

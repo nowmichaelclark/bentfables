@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sheldrake",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        166,
+        29
+      ],
+      "at": [
+        393,
+        695
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        418,
+        350
+      ],
+      "at": [
+        542,
+        350
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        154,
+        46
+      ],
+      "at": [
+        333,
+        676
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        212,
+        306
+      ],
+      "at": [
+        111,
+        306
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

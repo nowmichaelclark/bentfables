@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roach",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        477,
+        241
+      ],
+      "at": [
+        483,
+        241
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        216,
+        138
+      ],
+      "at": [
+        213,
+        229
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

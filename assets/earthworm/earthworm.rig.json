@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "earthworm",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        184,
+        41
+      ],
+      "at": [
+        473,
+        71
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        319,
+        26
+      ],
+      "at": [
+        30,
+        36
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        32,
+        77
+      ],
+      "at": [
+        373,
+        47
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    }
+  ]
+}

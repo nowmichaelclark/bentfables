@@ -1,0 +1,107 @@
+{
+  "figure": "roach",
+  "source": {
+    "path": "~/.cache/bentfables/sources/roach-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Roach_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ec2b11b6b8cecb7b423568446fb663053fa508303f50fdbe52a38369b8084ce6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pin": [
+        219,
+        229
+      ],
+      "polygon": [
+        [
+          219,
+          184
+        ],
+        [
+          131,
+          127
+        ],
+        [
+          16,
+          77
+        ],
+        [
+          87,
+          210
+        ],
+        [
+          0,
+          339
+        ],
+        [
+          129,
+          325
+        ],
+        [
+          219,
+          274
+        ],
+        [
+          230,
+          272
+        ],
+        [
+          241,
+          268
+        ],
+        [
+          250,
+          261
+        ],
+        [
+          258,
+          251
+        ],
+        [
+          262,
+          241
+        ],
+        [
+          264,
+          229
+        ],
+        [
+          262,
+          217
+        ],
+        [
+          258,
+          207
+        ],
+        [
+          250,
+          197
+        ],
+        [
+          241,
+          190
+        ],
+        [
+          230,
+          186
+        ]
+      ],
+      "z": 5
+    }
+  ],
+  "trim": null
+}
