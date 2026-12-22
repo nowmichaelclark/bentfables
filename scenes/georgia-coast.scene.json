@@ -414,15 +414,6 @@
    "t": 1.2,
    "who": "dolphin_a",
    "move": [
-    2350,
-    900
-   ],
-   "ease": "step"
-  },
-  {
-   "t": 1.2,
-   "who": "dolphin_a",
-   "move": [
     2350.0,
     900.0
    ],
@@ -576,15 +567,6 @@
    "part": "claw",
    "turn": -12,
    "ease": "inout"
-  },
-  {
-   "t": 1.9,
-   "who": "dolphin_b",
-   "move": [
-    2600,
-    900
-   ],
-   "ease": "step"
   },
   {
    "t": 1.9,
@@ -1940,15 +1922,6 @@
    "part": "legs_right",
    "turn": 8,
    "ease": "inout"
-  },
-  {
-   "t": 8.6,
-   "who": "dolphin_c",
-   "move": [
-    1750,
-    900
-   ],
-   "ease": "step"
   },
   {
    "t": 8.6,
