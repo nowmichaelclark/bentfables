@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "okra",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        478,
+        596
+      ],
+      "at": [
+        482,
+        627
+      ],
+      "z": 4
+    },
+    {
+      "name": "podr",
+      "file": "parts/podr.png",
+      "parent": "body",
+      "pin": [
+        78,
+        39
+      ],
+      "at": [
+        726,
+        535
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "podl",
+      "file": "parts/podl.png",
+      "parent": "body",
+      "pin": [
+        133,
+        33
+      ],
+      "at": [
+        613,
+        886
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

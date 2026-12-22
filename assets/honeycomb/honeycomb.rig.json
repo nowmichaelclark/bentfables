@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "honeycomb",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        380,
+        411
+      ],
+      "at": [
+        521,
+        468
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "demijohn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        392,
+        655
+      ],
+      "at": [
+        501,
+        703
+      ],
+      "z": 4
+    }
+  ]
+}

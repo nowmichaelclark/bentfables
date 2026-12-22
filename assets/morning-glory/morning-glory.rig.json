@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "morning-glory",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        395,
+        533
+      ],
+      "at": [
+        462,
+        570
+      ],
+      "z": 4
+    },
+    {
+      "name": "bloom",
+      "file": "parts/bloom.png",
+      "parent": "body",
+      "pin": [
+        287,
+        414
+      ],
+      "at": [
+        243,
+        395
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "flower",
+      "file": "parts/flower.png",
+      "parent": "body",
+      "pin": [
+        27,
+        347
+      ],
+      "at": [
+        451,
+        781
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

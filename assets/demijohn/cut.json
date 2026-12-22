@@ -1,0 +1,25 @@
+{
+  "figure": "demijohn",
+  "source": {
+    "path": "~/.cache/bentfables/sources/demijohn-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Demijohn_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "029f85635db4662e57eb74c5428d77d6dc45b7aa6437274906240912b011e5bc"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "cb8772e19475880eeafb6d40215203c0e9d781d04f1510485284ba0b00917d30"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

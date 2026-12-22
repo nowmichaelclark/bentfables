@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "evergreen",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        93,
+        113
+      ],
+      "at": [
+        528,
+        1344
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        477,
+        1222
+      ],
+      "at": [
+        55,
+        3
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

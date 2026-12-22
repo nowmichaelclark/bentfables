@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spruce",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        93,
+        79
+      ],
+      "at": [
+        419,
+        1308
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        485,
+        1209
+      ],
+      "at": [
+        166,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

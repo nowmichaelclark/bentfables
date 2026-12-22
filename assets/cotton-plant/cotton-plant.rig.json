@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cotton-plant",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        253,
+        113
+      ],
+      "at": [
+        542,
+        1054
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        460,
+        874
+      ],
+      "at": [
+        217,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

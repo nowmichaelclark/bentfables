@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "swarm",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        204
+      ],
+      "at": [
+        480,
+        204
+      ],
+      "z": 4
+    },
+    {
+      "name": "cluster",
+      "file": "parts/cluster.png",
+      "parent": "body",
+      "pin": [
+        451,
+        82
+      ],
+      "at": [
+        451,
+        96
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

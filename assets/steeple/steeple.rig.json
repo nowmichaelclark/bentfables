@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "steeple",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        218,
+        612
+      ],
+      "at": [
+        382,
+        651
+      ],
+      "z": 4
+    }
+  ]
+}

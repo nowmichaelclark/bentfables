@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "leaf-rake",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        446,
+        217
+      ],
+      "at": [
+        464,
+        218
+      ],
+      "z": 4
+    }
+  ]
+}

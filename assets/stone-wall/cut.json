@@ -1,0 +1,66 @@
+{
+  "figure": "stone-wall",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stone-wall-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Wall_2_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "8e27c17013d9e663c5034661525b38cb1d31c49edafae259c03640771fddcbda"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "800c71bd2947549957ab5e8a3f8b5c08e7a68e31d234d4bd92b73304278ae900"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        622
+      ],
+      [
+        288,
+        619
+      ],
+      [
+        960,
+        568
+      ],
+      [
+        960,
+        730
+      ],
+      [
+        0,
+        730
+      ]
+    ],
+    [
+      [
+        904,
+        60
+      ],
+      [
+        960,
+        60
+      ],
+      [
+        960,
+        576
+      ],
+      [
+        904,
+        547
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walnut",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        416,
+        440
+      ],
+      "at": [
+        543,
+        456
+      ],
+      "z": 4
+    },
+    {
+      "name": "catkin",
+      "file": "parts/catkin.png",
+      "parent": "body",
+      "pin": [
+        48,
+        28
+      ],
+      "at": [
+        291,
+        536
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

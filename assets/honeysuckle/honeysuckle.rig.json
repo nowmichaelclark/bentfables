@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "honeysuckle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        338,
+        316
+      ],
+      "at": [
+        497,
+        748
+      ],
+      "z": 4
+    },
+    {
+      "name": "bloom",
+      "file": "parts/bloom.png",
+      "parent": "body",
+      "pin": [
+        360,
+        378
+      ],
+      "at": [
+        344,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

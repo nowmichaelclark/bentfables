@@ -1,0 +1,68 @@
+{
+  "figure": "stook",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stook-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Stook_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "4733f4ca3d6ab4fcbab5c3cdbb6f9f3a88e99851bccbfa0b5ed8dbce637718d7"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "b2205a98544a94e66de87782141eaa79ffe1022047780c0b114db360a196aaee"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        499
+      ],
+      [
+        571,
+        499
+      ],
+      [
+        581,
+        379
+      ],
+      [
+        509,
+        250
+      ],
+      [
+        461,
+        189
+      ],
+      [
+        317,
+        189
+      ],
+      [
+        269,
+        240
+      ],
+      [
+        0,
+        240
+      ]
+    ]
+  ]
+}

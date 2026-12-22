@@ -1,0 +1,106 @@
+{
+  "figure": "picket-fence",
+  "source": {
+    "path": "~/.cache/bentfables/sources/picket-fence-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Picket_fence_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "1ded15dcdd84ed7deffbbd4fdfce97593d501ce1d37e6ae317dae7018dda6e25"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 1",
+    "fringe": false,
+    "jointed": "102c5f5bae8ba7e11d2c665da3571967e4316f199bb52c663ca84216c4b5d9c6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        19,
+        106
+      ],
+      [
+        230,
+        206
+      ],
+      [
+        230,
+        235
+      ],
+      [
+        19,
+        144
+      ]
+    ],
+    [
+      [
+        614,
+        440
+      ],
+      [
+        691,
+        422
+      ],
+      [
+        960,
+        538
+      ],
+      [
+        960,
+        614
+      ],
+      [
+        614,
+        614
+      ]
+    ],
+    [
+      [
+        422,
+        509
+      ],
+      [
+        523,
+        485
+      ],
+      [
+        614,
+        451
+      ],
+      [
+        614,
+        634
+      ],
+      [
+        422,
+        634
+      ]
+    ],
+    [
+      [
+        350,
+        528
+      ],
+      [
+        418,
+        509
+      ],
+      [
+        422,
+        634
+      ],
+      [
+        350,
+        634
+      ]
+    ]
+  ]
+}

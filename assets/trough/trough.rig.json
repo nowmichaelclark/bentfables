@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trough",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        471,
+        214
+      ],
+      "at": [
+        489,
+        240
+      ],
+      "z": 4
+    }
+  ]
+}

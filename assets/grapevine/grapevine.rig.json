@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grapevine",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        314,
+        360
+      ],
+      "at": [
+        610,
+        379
+      ],
+      "z": 4
+    },
+    {
+      "name": "grapes",
+      "file": "parts/grapes.png",
+      "parent": "body",
+      "pin": [
+        96,
+        39
+      ],
+      "at": [
+        304,
+        101
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "vine",
+      "file": "parts/vine.png",
+      "parent": "body",
+      "pin": [
+        348,
+        32
+      ],
+      "at": [
+        62,
+        303
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stile",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        467,
+        266
+      ],
+      "at": [
+        480,
+        327
+      ],
+      "z": 4
+    }
+  ]
+}

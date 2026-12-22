@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fungus",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        441,
+        470
+      ],
+      "at": [
+        462,
+        483
+      ],
+      "z": 4
+    }
+  ]
+}

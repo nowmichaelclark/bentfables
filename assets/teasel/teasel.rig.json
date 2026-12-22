@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "teasel",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        418,
+        344
+      ],
+      "at": [
+        485,
+        934
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        297,
+        509
+      ],
+      "at": [
+        428,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

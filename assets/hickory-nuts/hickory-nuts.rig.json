@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hickory-nuts",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        403,
+        273
+      ],
+      "at": [
+        433,
+        1136
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        405,
+        849
+      ],
+      "at": [
+        409,
+        6
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

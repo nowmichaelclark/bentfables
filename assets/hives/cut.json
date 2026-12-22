@@ -1,0 +1,62 @@
+{
+  "figure": "hives",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hives-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Hives_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d5ebba803c28f1b3d7ec1745036fe4523cf4e937957e4ea5fb5dc7fa05e649c4"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "565d053ba88861ab3842ab6484264fc89d350cbece0b81ab8940cc459b691d23"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        379,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        528
+      ],
+      [
+        379,
+        528
+      ]
+    ],
+    [
+      [
+        353,
+        58
+      ],
+      [
+        380,
+        58
+      ],
+      [
+        380,
+        226
+      ],
+      [
+        361,
+        226
+      ]
+    ]
+  ]
+}

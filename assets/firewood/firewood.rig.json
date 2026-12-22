@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "firewood",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        474,
+        228
+      ],
+      "at": [
+        479,
+        235
+      ],
+      "z": 4
+    }
+  ]
+}

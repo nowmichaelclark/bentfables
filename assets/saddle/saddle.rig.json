@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "saddle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        418,
+        468
+      ],
+      "at": [
+        500,
+        609
+      ],
+      "z": 4
+    },
+    {
+      "name": "stirrup",
+      "file": "parts/stirrup.png",
+      "parent": "body",
+      "pin": [
+        101,
+        37
+      ],
+      "at": [
+        207,
+        929
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

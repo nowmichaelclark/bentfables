@@ -1,0 +1,114 @@
+{
+  "figure": "steeple",
+  "source": {
+    "path": "~/.cache/bentfables/sources/steeple-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Steeple_and_spire_(line_art)_(PSF_S-870000_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "72c38f41b826d20de37284dcc94c74f3a8b7ae144816a2196949117acc731e6e"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "69914141c4aabcd61ae9331c0765f8d8334b93bc4c8b3e3cc1bc805d27751c8e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        370,
+        0
+      ],
+      [
+        379,
+        288
+      ],
+      [
+        346,
+        518
+      ],
+      [
+        322,
+        588
+      ],
+      [
+        305,
+        614
+      ],
+      [
+        288,
+        816
+      ],
+      [
+        216,
+        893
+      ],
+      [
+        0,
+        893
+      ]
+    ],
+    [
+      [
+        480,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        1277
+      ],
+      [
+        614,
+        1258
+      ],
+      [
+        570,
+        1152
+      ],
+      [
+        588,
+        970
+      ],
+      [
+        542,
+        864
+      ],
+      [
+        523,
+        672
+      ],
+      [
+        492,
+        528
+      ],
+      [
+        461,
+        288
+      ],
+      [
+        449,
+        106
+      ],
+      [
+        480,
+        38
+      ]
+    ]
+  ]
+}

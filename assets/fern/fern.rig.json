@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fern",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        197,
+        83
+      ],
+      "at": [
+        616,
+        1296
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        595,
+        1245
+      ],
+      "at": [
+        198,
+        45
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

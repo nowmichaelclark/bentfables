@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sweet-fern",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        31,
+        59
+      ],
+      "at": [
+        517,
+        918
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        503,
+        864
+      ],
+      "at": [
+        20,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "figure": "lean-to",
+  "source": {
+    "path": "~/.cache/bentfables/sources/lean-to-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Lean-to_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "26207fbe133c330fee101fc4cc059addeb2e55db8ffe0b1e489b1fa1535ab8ad"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5fee19cb1075897a37fd28d284b0e38adf3a732807b02c898c698dd5fca4e687"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        568
+      ],
+      [
+        960,
+        568
+      ],
+      [
+        960,
+        634
+      ],
+      [
+        0,
+        634
+      ]
+    ]
+  ]
+}

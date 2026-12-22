@@ -1,0 +1,25 @@
+{
+  "figure": "trough",
+  "source": {
+    "path": "~/.cache/bentfables/sources/trough-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Trough_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d286b4fea8ecd27a58c8a2d1e8bb2821f2214ee367ab5d1b8a4a651ddb5674d2"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "64b82694c19823380e1a359552cf62d33588321653b389932348b7aaf1681c2c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

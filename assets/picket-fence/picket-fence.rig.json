@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "picket-fence",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        462,
+        309
+      ],
+      "at": [
+        480,
+        312
+      ],
+      "z": 4
+    }
+  ]
+}

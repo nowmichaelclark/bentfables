@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hawthorn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        466,
+        565
+      ],
+      "at": [
+        484,
+        572
+      ],
+      "z": 4
+    }
+  ]
+}
