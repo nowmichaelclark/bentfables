@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "junco",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        351,
+        336
+      ],
+      "at": [
+        421,
+        435
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        44,
+        43
+      ],
+      "at": [
+        674,
+        419
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        157,
+        142
+      ],
+      "at": [
+        112,
+        50
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

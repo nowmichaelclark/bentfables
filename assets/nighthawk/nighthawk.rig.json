@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "nighthawk",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        445,
+        174
+      ],
+      "at": [
+        513,
+        265
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        177,
+        144
+      ],
+      "at": [
+        124,
+        63
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

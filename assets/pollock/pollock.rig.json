@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pollock",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        385,
+        164
+      ],
+      "at": [
+        410,
+        177
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        44,
+        100
+      ],
+      "at": [
+        762,
+        160
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

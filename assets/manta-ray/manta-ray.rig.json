@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "manta-ray",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        133,
+        268
+      ],
+      "at": [
+        461,
+        461
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        333,
+        149
+      ],
+      "at": [
+        147,
+        13
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        140,
+        157
+      ],
+      "at": [
+        238,
+        277
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        350,
+        148
+      ],
+      "at": [
+        56,
+        277
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

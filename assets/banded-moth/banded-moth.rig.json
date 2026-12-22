@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "banded-moth",
+  "parts": [
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        79,
+        288
+      ],
+      "at": [
+        312,
+        349
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        434,
+        286
+      ],
+      "at": [
+        230,
+        349
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        275,
+        367
+      ],
+      "at": [
+        484,
+        373
+      ],
+      "z": 4
+    }
+  ]
+}

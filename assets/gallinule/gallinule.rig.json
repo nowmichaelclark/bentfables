@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gallinule",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        371,
+        46
+      ],
+      "at": [
+        276,
+        285
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        363,
+        175
+      ],
+      "at": [
+        574,
+        226
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        235,
+        118
+      ],
+      "at": [
+        39,
+        86
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        82,
+        31
+      ],
+      "at": [
+        449,
+        297
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

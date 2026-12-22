@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cowbird",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        236,
+        315
+      ],
+      "at": [
+        470,
+        470
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        207,
+        69
+      ],
+      "at": [
+        68,
+        531
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        90,
+        154
+      ],
+      "at": [
+        376,
+        37
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

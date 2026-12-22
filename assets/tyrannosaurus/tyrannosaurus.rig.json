@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tyrannosaurus",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        387,
+        364
+      ],
+      "at": [
+        569,
+        520
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        225,
+        224
+      ],
+      "at": [
+        87,
+        70
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        35,
+        27
+      ],
+      "at": [
+        94,
+        175
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        106,
+        82
+      ],
+      "at": [
+        365,
+        382
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

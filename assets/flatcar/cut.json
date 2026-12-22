@@ -1,0 +1,62 @@
+{
+  "figure": "flatcar",
+  "source": {
+    "path": "~/.cache/bentfables/sources/flatcar-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Piggyback_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "833bef04ee8001d8d60803de3848f9f854b7e0c179a7ad47ae3d04121925edd8"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "c4d7621bbfd7e4ff07bf1fbd672df13bc1373e3de5be1e1e996c8efc47aa5183"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        445
+      ],
+      [
+        960,
+        445
+      ],
+      [
+        960,
+        486
+      ],
+      [
+        0,
+        486
+      ]
+    ],
+    [
+      [
+        355,
+        382
+      ],
+      [
+        557,
+        382
+      ],
+      [
+        586,
+        451
+      ],
+      [
+        346,
+        451
+      ]
+    ]
+  ]
+}

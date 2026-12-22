@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ostrich",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        394,
+        389
+      ],
+      "at": [
+        534,
+        679
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        214,
+        109
+      ],
+      "at": [
+        86,
+        80
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        64,
+        297
+      ],
+      "at": [
+        741,
+        27
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

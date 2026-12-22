@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fly-walking",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        466,
+        317
+      ],
+      "at": [
+        482,
+        337
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        40,
+        70
+      ],
+      "at": [
+        440,
+        105
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        197,
+        141
+      ],
+      "at": [
+        207,
+        150
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

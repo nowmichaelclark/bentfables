@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "persimmon-branch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        251,
+        209
+      ],
+      "at": [
+        699,
+        666
+      ],
+      "z": 4
+    },
+    {
+      "name": "leafl",
+      "file": "parts/leafl.png",
+      "parent": "body",
+      "pin": [
+        508,
+        49
+      ],
+      "at": [
+        78,
+        145
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leafr",
+      "file": "parts/leafr.png",
+      "parent": "body",
+      "pin": [
+        62,
+        414
+      ],
+      "at": [
+        200,
+        13
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

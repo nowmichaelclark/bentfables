@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "velvet-ant",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        422,
+        393
+      ],
+      "at": [
+        422,
+        424
+      ],
+      "z": 4
+    },
+    {
+      "name": "wings",
+      "file": "parts/wings.png",
+      "parent": "body",
+      "pin": [
+        416,
+        447
+      ],
+      "at": [
+        571,
+        425
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        49,
+        185
+      ],
+      "at": [
+        672,
+        463
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "squab",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        425,
+        432
+      ],
+      "at": [
+        472,
+        569
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        92,
+        186
+      ],
+      "at": [
+        692,
+        79
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

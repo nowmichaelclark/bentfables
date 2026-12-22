@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "scuba-diver",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        151,
+        131
+      ],
+      "at": [
+        361,
+        400
+      ],
+      "z": 4
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        51,
+        155
+      ],
+      "at": [
+        265,
+        168
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        132,
+        97
+      ],
+      "at": [
+        25,
+        110
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        30,
+        30
+      ],
+      "at": [
+        294,
+        230
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

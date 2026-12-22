@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bobwhite",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        105,
+        41
+      ],
+      "at": [
+        466,
+        780
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        456,
+        410
+      ],
+      "at": [
+        496,
+        688
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        164,
+        297
+      ],
+      "at": [
+        171,
+        20
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        120,
+        45
+      ],
+      "at": [
+        373,
+        773
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cuttlefish",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        306,
+        618
+      ],
+      "at": [
+        516,
+        720
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        39,
+        70
+      ],
+      "at": [
+        395,
+        155
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "arm_far",
+      "file": "parts/arm_far.png",
+      "parent": "body",
+      "pin": [
+        294,
+        51
+      ],
+      "at": [
+        188,
+        152
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

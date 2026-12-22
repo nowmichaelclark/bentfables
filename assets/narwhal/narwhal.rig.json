@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "narwhal",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        436,
+        226
+      ],
+      "at": [
+        500,
+        434
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        90,
+        228
+      ],
+      "at": [
+        27,
+        22
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

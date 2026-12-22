@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "reindeer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        383,
+        248
+      ],
+      "at": [
+        570,
+        513
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        222,
+        326
+      ],
+      "at": [
+        41,
+        61
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pierrot",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        316,
+        673
+      ],
+      "at": [
+        638,
+        932
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        361,
+        499
+      ],
+      "at": [
+        48,
+        250
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        106,
+        188
+      ],
+      "at": [
+        235,
+        115
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fisher",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        457,
+        298
+      ],
+      "at": [
+        457,
+        301
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        64,
+        63
+      ],
+      "at": [
+        854,
+        410
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        155,
+        245
+      ],
+      "at": [
+        250,
+        290
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

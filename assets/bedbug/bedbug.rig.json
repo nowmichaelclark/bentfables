@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bedbug",
+  "parts": [
+    {
+      "name": "leg_a",
+      "file": "parts/leg_a.png",
+      "parent": "body",
+      "pin": [
+        231,
+        221
+      ],
+      "at": [
+        320,
+        114
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "leg_b",
+      "file": "parts/leg_b.png",
+      "parent": "body",
+      "pin": [
+        35,
+        230
+      ],
+      "at": [
+        564,
+        114
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        418,
+        448
+      ],
+      "at": [
+        468,
+        639
+      ],
+      "z": 4
+    },
+    {
+      "name": "antennae",
+      "file": "parts/antennae.png",
+      "parent": "body",
+      "pin": [
+        156,
+        144
+      ],
+      "at": [
+        430,
+        6
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

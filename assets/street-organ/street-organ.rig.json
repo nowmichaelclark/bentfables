@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "street-organ",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        466,
+        349
+      ],
+      "at": [
+        482,
+        392
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        62,
+        106
+      ],
+      "at": [
+        202,
+        82
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "wheel",
+      "file": "parts/wheel.png",
+      "parent": "body",
+      "pin": [
+        199,
+        198
+      ],
+      "at": [
+        510,
+        475
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

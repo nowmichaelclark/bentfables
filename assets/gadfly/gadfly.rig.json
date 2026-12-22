@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gadfly",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        457,
+        505
+      ],
+      "at": [
+        480,
+        537
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        108,
+        108
+      ],
+      "at": [
+        563,
+        525
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        222,
+        104
+      ],
+      "at": [
+        356,
+        525
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

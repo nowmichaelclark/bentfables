@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ant",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        356,
+        370
+      ],
+      "at": [
+        494,
+        784
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        234,
+        388
+      ],
+      "at": [
+        359,
+        23
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

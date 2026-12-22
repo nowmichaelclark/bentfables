@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "husk",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        461,
+        879
+      ],
+      "at": [
+        480,
+        910
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "house-fly",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        391,
+        305
+      ],
+      "at": [
+        446,
+        394
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        34,
+        293
+      ],
+      "at": [
+        387,
+        228
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        40,
+        38
+      ],
+      "at": [
+        387,
+        350
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

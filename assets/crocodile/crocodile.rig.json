@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crocodile",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        329,
+        337
+      ],
+      "at": [
+        601,
+        377
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        301,
+        79
+      ],
+      "at": [
+        83,
+        488
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

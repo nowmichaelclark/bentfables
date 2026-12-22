@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "great-dane",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        350,
+        359
+      ],
+      "at": [
+        425,
+        474
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        131,
+        27
+      ],
+      "at": [
+        71,
+        423
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        75,
+        175
+      ],
+      "at": [
+        645,
+        67
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

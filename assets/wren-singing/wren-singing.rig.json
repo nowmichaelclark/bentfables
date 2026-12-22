@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wren-singing",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        315,
+        53
+      ],
+      "at": [
+        396,
+        423
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        325,
+        324
+      ],
+      "at": [
+        519,
+        664
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        98,
+        416
+      ],
+      "at": [
+        584,
+        78
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        298,
+        112
+      ],
+      "at": [
+        104,
+        188
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

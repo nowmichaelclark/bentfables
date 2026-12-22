@@ -1,0 +1,64 @@
+{
+  "figure": "barn",
+  "source": {
+    "path": "~/.cache/bentfables/sources/barn-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Gambrel_Roof_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "9e0b4073862dd20424fc7d992a03a6244f5107bba07c78960e4a90f53d2e4a3b"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "42fd8ad94daf9278e063cce06d446a8498ec57e4b73058fab98598022d6f55cc"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        699
+      ],
+      [
+        192,
+        708
+      ],
+      [
+        288,
+        737
+      ],
+      [
+        576,
+        747
+      ],
+      [
+        672,
+        747
+      ],
+      [
+        922,
+        722
+      ],
+      [
+        960,
+        725
+      ],
+      [
+        960,
+        816
+      ],
+      [
+        0,
+        816
+      ]
+    ]
+  ]
+}

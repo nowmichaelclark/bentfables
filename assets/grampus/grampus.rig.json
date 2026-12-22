@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grampus",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        400,
+        159
+      ],
+      "at": [
+        404,
+        166
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        59,
+        42
+      ],
+      "at": [
+        793,
+        219
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        54,
+        54
+      ],
+      "at": [
+        236,
+        281
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

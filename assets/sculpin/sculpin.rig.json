@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sculpin",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        370,
+        192
+      ],
+      "at": [
+        396,
+        237
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        54,
+        107
+      ],
+      "at": [
+        732,
+        233
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        41,
+        39
+      ],
+      "at": [
+        228,
+        308
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

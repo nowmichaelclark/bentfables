@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skimmer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        477,
+        191
+      ],
+      "at": [
+        477,
+        721
+      ],
+      "z": 4
+    },
+    {
+      "name": "wings",
+      "file": "parts/wings.png",
+      "parent": "body",
+      "pin": [
+        334,
+        694
+      ],
+      "at": [
+        454,
+        164
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-crab-walking",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        411,
+        354
+      ],
+      "at": [
+        546,
+        359
+      ],
+      "z": 4
+    },
+    {
+      "name": "claw",
+      "file": "parts/claw.png",
+      "parent": "body",
+      "pin": [
+        209,
+        55
+      ],
+      "at": [
+        76,
+        384
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tripletail",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        427,
+        275
+      ],
+      "at": [
+        528,
+        280
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        195,
+        78
+      ],
+      "at": [
+        98,
+        317
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        114,
+        63
+      ],
+      "at": [
+        533,
+        449
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}
