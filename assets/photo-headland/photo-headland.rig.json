@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-headland",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        573,
+        321
+      ],
+      "at": [
+        579,
+        329
+      ],
+      "z": 4
+    }
+  ]
+}

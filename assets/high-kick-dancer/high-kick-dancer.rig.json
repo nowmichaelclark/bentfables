@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "high-kick-dancer",
+  "parts": [
+    {
+      "name": "fararm",
+      "file": "parts/fararm.png",
+      "parent": "body",
+      "pin": [
+        52,
+        234
+      ],
+      "at": [
+        290,
+        70
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        268,
+        466
+      ],
+      "at": [
+        430,
+        674
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        81,
+        137
+      ],
+      "at": [
+        148,
+        16
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        168,
+        285
+      ],
+      "at": [
+        20,
+        91
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

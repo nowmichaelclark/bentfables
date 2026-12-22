@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-sea-rock",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        258
+      ],
+      "at": [
+        632,
+        264
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "caracara-walking",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        258,
+        67
+      ],
+      "at": [
+        254,
+        193
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        320,
+        283
+      ],
+      "at": [
+        484,
+        595
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        96,
+        94
+      ],
+      "at": [
+        593,
+        183
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

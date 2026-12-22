@@ -1,0 +1,25 @@
+{
+  "figure": "seed-pine",
+  "source": {
+    "path": "~/.cache/bentfables/sources/seed-pine-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-pine-seed/28309.html",
+    "author": "publicdomainvectors.org",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "42d793aeaa597269d98de996faf35dc6d9069aabee0217be18bece8e96d9c409"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "c01b8061f63a822563f2a5d96e82d2ee5e008f3c4126fb919e596cfde9cf61e9"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rope-climber",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        266,
+        392
+      ],
+      "at": [
+        547,
+        407
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        98,
+        131
+      ],
+      "at": [
+        398,
+        287
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        577,
+        73
+      ],
+      "at": [
+        311,
+        527
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

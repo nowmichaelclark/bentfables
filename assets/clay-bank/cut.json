@@ -1,0 +1,25 @@
+{
+  "figure": "clay-bank",
+  "source": {
+    "path": "~/.cache/bentfables/sources/clay-bank-flat.png",
+    "page": "https://www.loc.gov/item/2017799949/",
+    "author": "Marion Post Wolcott",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "53c858589ab0911a16d6b9cc7737bd5b46a27d9f28e67e782a1c071f96420d18"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2e31b5745c8b134f5427519210f85ed4560baca93fc7743d1f914d48e674e43e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

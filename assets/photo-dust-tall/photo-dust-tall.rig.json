@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-dust-tall",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        681,
+        831
+      ],
+      "at": [
+        687,
+        837
+      ],
+      "z": 4
+    }
+  ]
+}

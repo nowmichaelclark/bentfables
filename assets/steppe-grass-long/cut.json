@@ -1,0 +1,25 @@
+{
+  "figure": "steppe-grass-long",
+  "source": {
+    "path": "~/.cache/bentfables/sources/steppe-grass-long-flat.png",
+    "page": "https://archive.org/details/naturalhistory01kern",
+    "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "fc4f35a8c773222e2070ba844f568f45ed51775159cabfe1e9d1dc7b8e44a0a7"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "61daa0c94e31c509717092dbc15d09792542b558be31616392ae2548ee792e3c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

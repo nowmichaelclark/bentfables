@@ -1,0 +1,25 @@
+{
+  "figure": "window-gothic",
+  "source": {
+    "path": "~/.cache/bentfables/sources/window-gothic-flat.png",
+    "page": "https://openclipart.org/detail/261897/flamboyant",
+    "author": "Firkin",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e2c5d5d0547c050e87514f30ff7dbb9aca343e4873dc13c1ea38e2a4f0c4e909"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "d8e609da139897f074c05957a248d7ed8da46e5b2aa19688bceaf6ecf9a51e5a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "town-roofs",
+  "source": {
+    "path": "~/.cache/bentfables/sources/town-roofs-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "6482f88f8e498a5f31bced535a34e0e7ed99a1d944e46a862e64dca9906b9a4f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7bbe8b96a026d06f0eee367a34d46686b49ca801ae010b5a773cde8adee58523"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

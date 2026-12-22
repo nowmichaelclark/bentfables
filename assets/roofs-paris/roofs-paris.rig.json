@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofs-paris",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1368,
+        650
+      ],
+      "at": [
+        1374,
+        656
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-stick-nest",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1052,
+        210
+      ],
+      "at": [
+        1060,
+        216
+      ],
+      "z": 4
+    }
+  ]
+}

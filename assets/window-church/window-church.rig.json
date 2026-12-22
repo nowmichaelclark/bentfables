@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-church",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        579,
+        688
+      ],
+      "at": [
+        591,
+        700
+      ],
+      "z": 4
+    }
+  ]
+}

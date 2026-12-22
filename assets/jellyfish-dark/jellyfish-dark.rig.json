@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "jellyfish-dark",
+  "parts": [
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        307,
+        116
+      ],
+      "at": [
+        291,
+        330
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        285,
+        168
+      ],
+      "at": [
+        315,
+        182
+      ],
+      "z": 4
+    },
+    {
+      "name": "ta",
+      "file": "parts/ta.png",
+      "parent": "arms",
+      "pin": [
+        96,
+        23
+      ],
+      "at": [
+        96,
+        374
+      ],
+      "z": 4,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tb",
+      "file": "parts/tb.png",
+      "parent": "arms",
+      "pin": [
+        26,
+        24
+      ],
+      "at": [
+        516,
+        398
+      ],
+      "z": 4,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tc",
+      "file": "parts/tc.png",
+      "parent": "arms",
+      "pin": [
+        30,
+        26
+      ],
+      "at": [
+        436,
+        431
+      ],
+      "z": 4,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

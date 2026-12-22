@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rope-knot",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        721,
+        256
+      ],
+      "at": [
+        727,
+        262
+      ],
+      "z": 4
+    }
+  ]
+}

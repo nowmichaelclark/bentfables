@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "coati",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        54,
+        548
+      ],
+      "at": [
+        108,
+        31
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        265,
+        280
+      ],
+      "at": [
+        364,
+        811
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        65,
+        80
+      ],
+      "at": [
+        490,
+        297
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

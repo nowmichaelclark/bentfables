@@ -1,0 +1,25 @@
+{
+  "figure": "rope-ring",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rope-ring-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Rope-border-vector-image/69919.html",
+    "author": "publicdomainvectors.org",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b07b194b2b9ec3bfac83d207cf8bc03b38318645cf69f0d972e2ca55f63a20b4"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 2",
+    "fringe": false,
+    "jointed": "eae8935cffc4d0c36affe185482a4b7f32c9a525a255ab43e9162ea895381edd"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hummingbird-swooping",
+  "parts": [
+    {
+      "name": "farwing",
+      "file": "parts/farwing.png",
+      "parent": "body",
+      "pin": [
+        186,
+        359
+      ],
+      "at": [
+        259,
+        72
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        276,
+        132
+      ],
+      "at": [
+        668,
+        458
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        387,
+        65
+      ],
+      "at": [
+        144,
+        182
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        431,
+        386
+      ],
+      "at": [
+        53,
+        74
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "jellyfish-moon",
+  "parts": [
+    {
+      "name": "arma",
+      "file": "parts/arma.png",
+      "parent": "body",
+      "pin": [
+        214,
+        43
+      ],
+      "at": [
+        261,
+        301
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "armb",
+      "file": "parts/armb.png",
+      "parent": "body",
+      "pin": [
+        94,
+        36
+      ],
+      "at": [
+        368,
+        303
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "armc",
+      "file": "parts/armc.png",
+      "parent": "body",
+      "pin": [
+        41,
+        42
+      ],
+      "at": [
+        478,
+        317
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "armd",
+      "file": "parts/armd.png",
+      "parent": "body",
+      "pin": [
+        52,
+        48
+      ],
+      "at": [
+        596,
+        322
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        446,
+        180
+      ],
+      "at": [
+        460,
+        194
+      ],
+      "z": 4
+    }
+  ]
+}

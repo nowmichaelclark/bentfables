@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "hand-dog-light",
+ "parts": [
+  {
+   "name": "p",
+   "file": "hand-dog-light-p.png",
+   "pin": [
+    693,
+    693
+   ],
+   "at": [
+    700,
+    700
+   ],
+   "z": 0
+  }
+ ]
+}

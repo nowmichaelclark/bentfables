@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "green-turtle",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        183,
+        75
+      ],
+      "at": [
+        35,
+        150
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hindflipper",
+      "file": "parts/hindflipper.png",
+      "parent": "body",
+      "pin": [
+        73,
+        71
+      ],
+      "at": [
+        685,
+        274
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        431,
+        170
+      ],
+      "at": [
+        593,
+        184
+      ],
+      "z": 4
+    },
+    {
+      "name": "flipper",
+      "file": "parts/flipper.png",
+      "parent": "body",
+      "pin": [
+        78,
+        70
+      ],
+      "at": [
+        59,
+        254
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

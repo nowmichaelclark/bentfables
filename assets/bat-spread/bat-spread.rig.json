@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bat-spread",
+  "parts": [
+    {
+      "name": "lwing",
+      "file": "parts/lwing.png",
+      "parent": "body",
+      "pin": [
+        510,
+        149
+      ],
+      "at": [
+        77,
+        243
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        12
+      ]
+    },
+    {
+      "name": "rwing",
+      "file": "parts/rwing.png",
+      "parent": "body",
+      "pin": [
+        98,
+        148
+      ],
+      "at": [
+        226,
+        243
+      ],
+      "z": -1,
+      "limit": [
+        -12,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        146,
+        231
+      ],
+      "at": [
+        597,
+        247
+      ],
+      "z": 4
+    }
+  ]
+}

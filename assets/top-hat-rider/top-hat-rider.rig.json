@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "top-hat-rider",
+  "parts": [
+    {
+      "name": "foreleg",
+      "file": "parts/foreleg.png",
+      "parent": "body",
+      "pin": [
+        164,
+        51
+      ],
+      "at": [
+        168,
+        490
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        474,
+        449
+      ],
+      "at": [
+        488,
+        573
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        38,
+        45
+      ],
+      "at": [
+        891,
+        359
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        71,
+        132
+      ],
+      "at": [
+        525,
+        22
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

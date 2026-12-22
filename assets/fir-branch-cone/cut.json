@@ -1,0 +1,25 @@
+{
+  "figure": "fir-branch-cone",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fir-branch-cone-flat.png",
+    "page": "https://archive.org/details/artisticanatomyo00cole",
+    "author": "Rex Vicat Cole (The Artistic Anatomy of Trees)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "92d20d278aba489b31d0403d6399e69b42dc1de97f0cc41e00ea785cef6138c3"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "81b5aee152755a0947286cec223df9bd96cb885484b722171f1c5b23bd34b1ff"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

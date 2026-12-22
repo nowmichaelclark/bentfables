@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "jellyfish-long-arms",
+  "parts": [
+    {
+      "name": "left",
+      "file": "parts/left.png",
+      "parent": "body",
+      "pin": [
+        107,
+        107
+      ],
+      "at": [
+        106,
+        327
+      ],
+      "z": 3,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "right",
+      "file": "parts/right.png",
+      "parent": "body",
+      "pin": [
+        124,
+        124
+      ],
+      "at": [
+        424,
+        327
+      ],
+      "z": 3,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        269,
+        354
+      ],
+      "at": [
+        284,
+        368
+      ],
+      "z": 4
+    }
+  ]
+}

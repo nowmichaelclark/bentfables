@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-carved-frame",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        369,
+        607
+      ],
+      "at": [
+        375,
+        614
+      ],
+      "z": 4
+    }
+  ]
+}

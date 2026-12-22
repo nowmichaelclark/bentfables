@@ -1,0 +1,25 @@
+{
+  "figure": "tongue",
+  "source": {
+    "path": "~/.cache/bentfables/sources/tongue-flat.png",
+    "page": "https://archive.org/details/anatomydescripti1858gray",
+    "author": "Henry Gray, H. V. Carter (Anatomy, 1858)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "689b7cdcba438741236e10253ef3bcff89c42eea5ac8fcdd41a72e8972c85ffb"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3f49d725775306bf31a9929b0a23f2bbc11bc230d3386c9ac4d43d701852fa86"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

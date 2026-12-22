@@ -1,0 +1,25 @@
+{
+  "figure": "curtain-right",
+  "source": {
+    "path": "~/.cache/bentfables/sources/curtain-right-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/395676",
+    "author": "Aim\u00e9 Chenavard",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "fae4108dd4fc9158a6ac365908597084eac3a0b9319bdae5d42502bf3bd4a3ae"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "28e56af088ddfbf3d5231a076ee2743ba79abff600fec14adc124a9fb1541c7f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "poodle-sitting",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        125,
+        58
+      ],
+      "at": [
+        16,
+        546
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        249,
+        313
+      ],
+      "at": [
+        372,
+        512
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        124,
+        219
+      ],
+      "at": [
+        375,
+        35
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

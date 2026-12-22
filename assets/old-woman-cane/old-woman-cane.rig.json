@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "old-woman-cane",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        400,
+        555
+      ],
+      "at": [
+        414,
+        671
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        224,
+        179
+      ],
+      "at": [
+        317,
+        77
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

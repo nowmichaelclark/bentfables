@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-steam-ball",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        387,
+        323
+      ],
+      "at": [
+        393,
+        329
+      ],
+      "z": 4
+    }
+  ]
+}

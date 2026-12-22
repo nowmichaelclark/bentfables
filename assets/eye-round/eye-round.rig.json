@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "eye-round",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        649,
+        306
+      ],
+      "at": [
+        655,
+        312
+      ],
+      "z": 4
+    }
+  ]
+}

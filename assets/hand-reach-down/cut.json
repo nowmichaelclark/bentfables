@@ -1,0 +1,25 @@
+{
+  "figure": "hand-reach-down",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-reach-down-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/191862",
+    "author": "Auguste Rodin",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a024bf5ee61ab4d03fe535eb556e0d19965ba194f7f1ee61a8c78d6b243e5478"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "ef0210241518daff0e0e543905a00a61d44c0e9d5ed055a541497b0ab10dd956"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

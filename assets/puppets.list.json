@@ -119,6 +119,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Anvil_%28PSF%29.png/1920px-Anvil_%28PSF%29.png"
  },
+ "ape-sitting": {
+  "picture": "~/.cache/bentfables/sources/puppets/ape-sitting.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n121",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "monkey sitting, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n121_w2800.jpg",
+  "alpha": true
+ },
  "aphid": {
   "picture": "~/.cache/bentfables/sources/puppets/aphid.png",
   "page": "https://commons.wikimedia.org/wiki/File:Aphid_(PSF).png",
@@ -150,6 +159,15 @@
   "what": "Archery (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Archery_%28PSF%29.png/1920px-Archery_%28PSF%29.png"
+ },
+ "arm-reaching": {
+  "picture": "~/.cache/bentfables/sources/puppets/arm-reaching.png",
+  "page": "https://www.gutenberg.org/ebooks/12962",
+  "author": "Henry Bursill (Hand Shadows, 1859)",
+  "what": "arm that reaches",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/12962",
+  "alpha": true
  },
  "armadillo": {
   "picture": "~/.cache/bentfables/sources/puppets/texas-armadillo.png",
@@ -199,6 +217,15 @@
   "what": "Autoharp Illustration (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Autoharp_Illustration_%28PSF%29.png/1920px-Autoharp_Illustration_%28PSF%29.png"
+ },
+ "automaton-ballerina": {
+  "picture": "~/.cache/bentfables/sources/puppets/automaton-ballerina.png",
+  "page": "https://archive.org/details/magicstageillusi00hopk/page/n188",
+  "author": "Hopkins, Albert A. (Albert Allis), 1869-1939",
+  "what": "dancer, from \u201cMagic\u201d (1897)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/magicstageillusi00hopk/page/n188_w2800.jpg",
+  "alpha": true
  },
  "axe": {
   "picture": "~/.cache/bentfables/sources/puppets/axe.png",
@@ -272,6 +299,22 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Bald_Eagle_%28PSF%29.png/1280px-Bald_Eagle_%28PSF%29.png"
  },
+ "bald-eagle-perched": {
+  "picture": "~/.cache/bentfables/sources/puppets/bald-eagle-perched.png",
+  "page": "https://archive.org/details/brehmsthierleben0201breh/page/n706",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "bald eagle, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1878)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0201breh/page/n706_w2800.jpg"
+ },
+ "ballerina": {
+  "picture": "~/.cache/bentfables/sources/puppets/ballerina.png",
+  "page": "https://openclipart.org/detail/331437/ballerina",
+  "author": "j4p4n (Openclipart)",
+  "what": "ballerina",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/331437"
+ },
  "balloon-basket": {
   "picture": "~/.cache/bentfables/sources/puppets/balloon-basket.png",
   "page": "https://openclipart.org/detail/123841/hot-air-balloon-basket",
@@ -343,6 +386,15 @@
   "what": "Gambrel Roof (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Gambrel_Roof_%28PSF%29.png/1920px-Gambrel_Roof_%28PSF%29.png"
+ },
+ "barred-owl-on-branch": {
+  "picture": "~/.cache/bentfables/sources/puppets/barred-owl-on-branch.png",
+  "page": "https://archive.org/details/brehmsthierleben0202breh/page/n125",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "owl on a branch, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1879)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0202breh/page/n125_w2800.jpg",
+  "alpha": true
  },
  "barrel": {
   "picture": "~/.cache/bentfables/sources/puppets/barrel.png",
@@ -440,6 +492,22 @@
   "licence": "Public domain",
   "url": "https://archive.org/download/centurydictionar01whituoft/page/n497_w2800.jpg"
  },
+ "bat-gliding": {
+  "picture": "~/.cache/bentfables/sources/puppets/bat-gliding.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n541",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "bat flying, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n541_w2800.jpg"
+ },
+ "bat-spread": {
+  "picture": "~/.cache/bentfables/sources/puppets/bat-spread.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n540",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "bat with open wings, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n540_w2800.jpg"
+ },
  "bathtub": {
   "picture": "~/.cache/bentfables/sources/puppets/bathtub.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Antique-bathtub/56174.html",
@@ -456,6 +524,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Batter_%28PSF%29.png/960px-Batter_%28PSF%29.png",
   "gap": 9
+ },
+ "beach-photo-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/beach-photo-long.png",
+  "page": "https://www.metmuseum.org/art/collection/search/264900",
+  "author": "Carleton E. Watkins",
+  "what": "strip of beach, joined to its mirror image so that the ends match",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/264900",
+  "alpha": true
  },
  "beagle": {
   "picture": "~/.cache/bentfables/sources/puppets/beagle.png",
@@ -481,6 +558,15 @@
   "licence": "Public domain",
   "url": "https://archive.org/download/livesofhuntedcon00setouoft/page/n189_w2800.jpg"
  },
+ "bear-dancing": {
+  "picture": "~/.cache/bentfables/sources/puppets/bear-dancing.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n160",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "bear on its hind legs, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n160_w2800.jpg",
+  "alpha": true
+ },
  "bear-sitting-wave": {
   "picture": "~/.cache/bentfables/sources/puppets/bear-sitting-wave.png",
   "page": "https://archive.org/details/livesofhuntedcon00setouoft/page/n156",
@@ -488,6 +574,15 @@
   "what": "bear sitting with a paw up, from \u201cLives of the hunted, containing a true account of the doings\u201d (1901)",
   "licence": "Public domain",
   "url": "https://archive.org/download/livesofhuntedcon00setouoft/page/n156_w2800.jpg"
+ },
+ "bear-tamer": {
+  "picture": "~/.cache/bentfables/sources/puppets/bear-tamer.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n160",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "man with a tambourine and a stick, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n160_w2800.jpg",
+  "alpha": true
  },
  "bearded-goat": {
   "picture": "~/.cache/bentfables/sources/puppets/bearded-goat.png",
@@ -504,6 +599,14 @@
   "what": "Beaver 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Beaver_2_%28PSF%29.png/1920px-Beaver_2_%28PSF%29.png"
+ },
+ "bed-iron-sleeper": {
+  "picture": "~/.cache/bentfables/sources/puppets/bed-iron-sleeper.png",
+  "page": "https://openclipart.org/detail/351998/lady-sleeping-on-a-strange-bed",
+  "author": "j4p4n (Openclipart)",
+  "what": "lady sleeping on a strange bed",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/351998"
  },
  "bedbug": {
   "picture": "~/.cache/bentfables/sources/puppets/bedbug.png",
@@ -537,6 +640,15 @@
   "what": "Beetle (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Beetle_%28PSF%29.png/1920px-Beetle_%28PSF%29.png"
+ },
+ "beetle-lookout": {
+  "picture": "~/.cache/bentfables/sources/puppets/beetle-lookout.png",
+  "page": "https://archive.org/details/publicprivatelif00stahrich/page/n233",
+  "author": "Stahl, P.-J., 1814-1886",
+  "what": "beetle with a telescope, from \u201cPublic and private life of animals\u201d (1877)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/publicprivatelif00stahrich/page/n233_w2800.jpg",
+  "alpha": true
  },
  "belfry": {
   "picture": "~/.cache/bentfables/sources/puppets/belfry.png",
@@ -577,6 +689,14 @@
   "what": "Bi-plane (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Bi-plane_%28PSF%29.png/1920px-Bi-plane_%28PSF%29.png"
+ },
+ "bighorn": {
+  "picture": "~/.cache/bentfables/sources/puppets/bighorn.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n574",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "bighorn sheep, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n574_w2800.jpg"
  },
  "bill-man": {
   "picture": "~/.cache/bentfables/sources/puppets/bill-man.png",
@@ -701,6 +821,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/download/centurydictionar01whituoft/page/n599_w2800.jpg"
  },
+ "black-snake-wavy": {
+  "picture": "~/.cache/bentfables/sources/puppets/black-snake-wavy.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n99",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "snake from above, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n99_w2800.jpg"
+ },
  "black-vulture": {
   "picture": "~/.cache/bentfables/sources/puppets/urubu.png",
   "page": "https://commons.wikimedia.org/wiki/File:Urubu_(PSF).png",
@@ -717,6 +845,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Blackberry_%28PSF%29.png/1280px-Blackberry_%28PSF%29.png",
   "gap": 1
+ },
+ "blue-jay-perched": {
+  "picture": "~/.cache/bentfables/sources/puppets/blue-jay-perched.png",
+  "page": "https://archive.org/details/brehmsthierleben0202breh/page/n515",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "blue jay on a branch, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1879)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0202breh/page/n515_w2800.jpg"
  },
  "bobcat": {
   "picture": "~/.cache/bentfables/sources/puppets/lynx.png",
@@ -791,6 +927,15 @@
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/31469"
  },
+ "brush-heap": {
+  "picture": "~/.cache/bentfables/sources/puppets/brush-heap.png",
+  "page": "https://www.loc.gov/item/2017789296/",
+  "author": "Russell Lee",
+  "what": "heap of brush and roots",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017789296/",
+  "alpha": true
+ },
  "buck": {
   "picture": "~/.cache/bentfables/sources/puppets/deer1.png",
   "page": "https://commons.wikimedia.org/wiki/File:Deer_1_(PSF).png",
@@ -806,6 +951,24 @@
   "what": "lightbulb scientist",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/165049"
+ },
+ "bull-costume": {
+  "picture": "~/.cache/bentfables/sources/puppets/bull-costume.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n340",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "two clowns in a bull costume, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n340_w2800.jpg",
+  "alpha": true
+ },
+ "bulldog-sitting": {
+  "picture": "~/.cache/bentfables/sources/puppets/bulldog-sitting.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n116",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "bulldog sitting, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n116_w2800.jpg",
+  "alpha": true
  },
  "bullfrog": {
   "picture": "~/.cache/bentfables/sources/puppets/bullfrog.png",
@@ -904,6 +1067,23 @@
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/12333"
  },
+ "canada-goose": {
+  "picture": "~/.cache/bentfables/sources/puppets/canada-goose.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n263",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "Canada goose, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n263_w2800.jpg"
+ },
+ "candle-stick": {
+  "picture": "~/.cache/bentfables/sources/puppets/candle-stick.png",
+  "page": "https://www.metmuseum.org/art/collection/search/1205",
+  "author": "Unknown",
+  "what": "glass candlestick with a candle",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/1205",
+  "model": true
+ },
  "cannon": {
   "picture": "~/.cache/bentfables/sources/puppets/cannon.png",
   "page": "https://openclipart.org/detail/7478/cannon",
@@ -944,6 +1124,14 @@
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/15429"
  },
+ "caracara-walking": {
+  "picture": "~/.cache/bentfables/sources/puppets/caracara-walking.png",
+  "page": "https://archive.org/details/brehmsthierleben0201breh/page/n789",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "caracara, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1878)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0201breh/page/n789_w2800.jpg"
+ },
  "card-magician": {
   "picture": "~/.cache/bentfables/sources/puppets/card-magician.png",
   "page": "https://openclipart.org/detail/1259/card-trick",
@@ -951,6 +1139,14 @@
   "what": "card trick",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/1259"
+ },
+ "carp": {
+  "picture": "~/.cache/bentfables/sources/puppets/carp.png",
+  "page": "https://archive.org/details/centurydictionar01whituoft/page/n854",
+  "author": "Whitney, William Dwight, 1827-1894",
+  "what": "carp, from \u201cThe Century dictionary and cyclopedia\u201d ([190)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/centurydictionar01whituoft/page/n854_w2800.jpg"
  },
  "carpenter-moth": {
   "picture": "~/.cache/bentfables/sources/puppets/carpenter-moth.png",
@@ -975,6 +1171,14 @@
   "what": "Old chair",
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/48028"
+ },
+ "cassowary": {
+  "picture": "~/.cache/bentfables/sources/puppets/cassowary.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n378",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "cassowary, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n378_w2800.jpg"
  },
  "cat-crouching": {
   "picture": "~/.cache/bentfables/sources/puppets/cat-crouching.png",
@@ -1096,6 +1300,50 @@
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/165055"
  },
+ "chestnut-trunk": {
+  "picture": "~/.cache/bentfables/sources/puppets/chestnut-trunk.png",
+  "page": "https://archive.org/details/artisticanatomyo00cole",
+  "author": "Rex Vicat Cole (The Artistic Anatomy of Trees)",
+  "what": "trunk of a chestnut tree",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/artisticanatomyo00cole",
+  "alpha": true
+ },
+ "chick-hatching": {
+  "picture": "~/.cache/bentfables/sources/puppets/chick-hatching.png",
+  "page": "https://archive.org/details/publicprivatelif00stahrich/page/n75",
+  "author": "Stahl, P.-J., 1814-1886",
+  "what": "young penguin hatching from an egg, from \u201cPublic and private life of animals\u201d (1877)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/publicprivatelif00stahrich/page/n75_w2800.jpg",
+  "alpha": true
+ },
+ "chimney-stone": {
+  "picture": "~/.cache/bentfables/sources/puppets/chimney-stone.png",
+  "page": "https://www.loc.gov/item/2017770502/",
+  "author": "Dorothea Lange",
+  "what": "standing stone chimney of an old house",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017770502/",
+  "alpha": true
+ },
+ "chimney-stone-wide": {
+  "picture": "~/.cache/bentfables/sources/puppets/chimney-stone-wide.png",
+  "page": "https://www.loc.gov/item/2017770502/",
+  "author": "Dorothea Lange",
+  "what": "standing stone chimney of an old house",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017770502/",
+  "alpha": true
+ },
+ "chimpanzee": {
+  "picture": "~/.cache/bentfables/sources/puppets/chimpanzee.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n608",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "chimpanzee sitting, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n608_w2800.jpg"
+ },
  "church-bell": {
   "picture": "~/.cache/bentfables/sources/puppets/church-bell.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Old-bell-vector-image/2786.html",
@@ -1127,6 +1375,15 @@
   "what": "Rail - Bird 1 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Rail_-_Bird_1_%28PSF%29.png/1920px-Rail_-_Bird_1_%28PSF%29.png"
+ },
+ "clay-bank": {
+  "picture": "~/.cache/bentfables/sources/puppets/clay-bank.png",
+  "page": "https://www.loc.gov/item/2017799949/",
+  "author": "Marion Post Wolcott",
+  "what": "bank of bare clay with gullies",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017799949/",
+  "alpha": true
  },
  "clock-face": {
   "picture": "~/.cache/bentfables/sources/puppets/clock-face.png",
@@ -1185,6 +1442,59 @@
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/2347"
  },
+ "clown-big-ball": {
+  "picture": "~/.cache/bentfables/sources/puppets/clown-big-ball.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n327",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "clown carrying a big ball, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n327_w2800.jpg",
+  "alpha": true
+ },
+ "clown-kneeling": {
+  "picture": "~/.cache/bentfables/sources/puppets/clown-kneeling.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n337",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "clown on one knee, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n337_w2800.jpg",
+  "alpha": true
+ },
+ "clown-somersault": {
+  "picture": "~/.cache/bentfables/sources/puppets/clown-somersault.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n342",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "clown turning over in the air, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n342_w2800.jpg",
+  "alpha": true
+ },
+ "clown-sword": {
+  "picture": "~/.cache/bentfables/sources/puppets/clown-sword.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n339",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "clown with a sword, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n339_w2800.jpg",
+  "alpha": true
+ },
+ "clown-tuba": {
+  "picture": "~/.cache/bentfables/sources/puppets/clown-tuba.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n326",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "clown with tubas, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n326_w2800.jpg",
+  "alpha": true
+ },
+ "coati": {
+  "picture": "~/.cache/bentfables/sources/puppets/coati.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n439",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "coati, tail up, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n439_w2800.jpg"
+ },
  "cod": {
   "picture": "~/.cache/bentfables/sources/puppets/cod.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cod_(PSF).jpg",
@@ -1201,6 +1511,15 @@
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/70972"
  },
+ "coffin": {
+  "picture": "~/.cache/bentfables/sources/puppets/coffin.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Coffin/83453.html",
+  "author": "publicdomainvectors.org",
+  "what": "coffin",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/en/free-clipart/Coffin/83453.html",
+  "gap": 4
+ },
  "coiled-snake": {
   "picture": "~/.cache/bentfables/sources/puppets/black-snake2.png",
   "page": "https://commons.wikimedia.org/wiki/File:Black_snake_2_(PSF).png",
@@ -1208,6 +1527,23 @@
   "what": "Black snake 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Black_snake_2_%28PSF%29.png/1920px-Black_snake_2_%28PSF%29.png"
+ },
+ "comb-natural": {
+  "picture": "~/.cache/bentfables/sources/puppets/comb-natural.png",
+  "page": "https://archive.org/details/abcxyzofbeecultu00root",
+  "author": "A. I. Root (The ABC and XYZ of Bee Culture, 1910)",
+  "what": "piece of natural honeycomb",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/abcxyzofbeecultu00root",
+  "alpha": true
+ },
+ "condor-perched": {
+  "picture": "~/.cache/bentfables/sources/puppets/condor-perched.png",
+  "page": "https://archive.org/details/brehmsthierleben0202breh/page/n60",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "vulture perched, from the front, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1879)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0202breh/page/n60_w2800.jpg"
  },
  "conductor-bend": {
   "picture": "~/.cache/bentfables/sources/puppets/conductor-bend.png",
@@ -1240,6 +1576,51 @@
   "what": "maestro 1",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/4384"
+ },
+ "confetti-curl": {
+  "picture": "~/.cache/bentfables/sources/puppets/confetti-curl.png",
+  "page": "https://www.metmuseum.org/art/collection/search/892571",
+  "author": "James Bartram Nicholson",
+  "what": "piece of marbled paper cut as confetti",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/892571",
+  "alpha": true
+ },
+ "confetti-diamond": {
+  "picture": "~/.cache/bentfables/sources/puppets/confetti-diamond.png",
+  "page": "https://www.metmuseum.org/art/collection/search/892571",
+  "author": "James Bartram Nicholson",
+  "what": "piece of marbled paper cut as confetti",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/892571",
+  "alpha": true
+ },
+ "confetti-dot": {
+  "picture": "~/.cache/bentfables/sources/puppets/confetti-dot.png",
+  "page": "https://www.metmuseum.org/art/collection/search/892571",
+  "author": "James Bartram Nicholson",
+  "what": "piece of marbled paper cut as confetti",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/892571",
+  "alpha": true
+ },
+ "confetti-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/confetti-long.png",
+  "page": "https://www.metmuseum.org/art/collection/search/892571",
+  "author": "James Bartram Nicholson",
+  "what": "piece of marbled paper cut as confetti",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/892571",
+  "alpha": true
+ },
+ "confetti-square": {
+  "picture": "~/.cache/bentfables/sources/puppets/confetti-square.png",
+  "page": "https://www.metmuseum.org/art/collection/search/892571",
+  "author": "James Bartram Nicholson",
+  "what": "piece of marbled paper cut as confetti",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/892571",
+  "alpha": true
  },
  "cook-stove": {
   "picture": "~/.cache/bentfables/sources/puppets/cook-stove.png",
@@ -1555,6 +1936,33 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Retriever_Dog_%28PSF%29.png/1920px-Retriever_Dog_%28PSF%29.png"
  },
+ "curtain-left": {
+  "picture": "~/.cache/bentfables/sources/puppets/curtain-left.png",
+  "page": "https://www.metmuseum.org/art/collection/search/395676",
+  "author": "Aim\u00e9 Chenavard",
+  "what": "drawn curtain",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/395676",
+  "alpha": true
+ },
+ "curtain-right": {
+  "picture": "~/.cache/bentfables/sources/puppets/curtain-right.png",
+  "page": "https://www.metmuseum.org/art/collection/search/395676",
+  "author": "Aim\u00e9 Chenavard",
+  "what": "drawn curtain",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/395676",
+  "alpha": true
+ },
+ "curtain-valance": {
+  "picture": "~/.cache/bentfables/sources/puppets/curtain-valance.png",
+  "page": "https://www.metmuseum.org/art/collection/search/395676",
+  "author": "Aim\u00e9 Chenavard",
+  "what": "theatre valance with tassels",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/395676",
+  "alpha": true
+ },
  "curtsy-girl": {
   "picture": "~/.cache/bentfables/sources/puppets/curtsy.png",
   "page": "https://commons.wikimedia.org/wiki/File:Curtsy_(PSF).png",
@@ -1772,6 +2180,42 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Donkey_%28PSF%29.png/1920px-Donkey_%28PSF%29.png"
  },
+ "donkey-rearing": {
+  "picture": "~/.cache/bentfables/sources/puppets/donkey-rearing.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n140",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "donkey on its hind legs, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n140_w2800.jpg",
+  "alpha": true
+ },
+ "door-carved": {
+  "picture": "~/.cache/bentfables/sources/puppets/door-carved.png",
+  "page": "https://www.metmuseum.org/art/collection/search/188950",
+  "author": "Lyons",
+  "what": "carved door with four panels",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/188950",
+  "alpha": true
+ },
+ "door-frame": {
+  "picture": "~/.cache/bentfables/sources/puppets/door-frame.png",
+  "page": "https://www.loc.gov/item/2017759893/",
+  "author": "Theodor Jung",
+  "what": "door frame with a fan light, without its door",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017759893/",
+  "alpha": true
+ },
+ "door-gothic": {
+  "picture": "~/.cache/bentfables/sources/puppets/door-gothic.png",
+  "page": "https://clevelandart.org/art/1916.2051",
+  "author": "Unknown",
+  "what": "gothic door in its frame",
+  "licence": "CC0",
+  "url": "https://clevelandart.org/art/1916.2051",
+  "alpha": true
+ },
  "door-knocker": {
   "picture": "~/.cache/bentfables/sources/puppets/door-knocker.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Door-knocker/39274.html",
@@ -1779,6 +2223,24 @@
   "what": "Door knocker",
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/39274"
+ },
+ "door-leaf": {
+  "picture": "~/.cache/bentfables/sources/puppets/door-leaf.png",
+  "page": "https://www.loc.gov/item/2017759893/",
+  "author": "Theodor Jung",
+  "what": "panelled door of an old house",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017759893/",
+  "alpha": true
+ },
+ "door-screen": {
+  "picture": "~/.cache/bentfables/sources/puppets/door-screen.png",
+  "page": "https://www.loc.gov/item/2017807173/",
+  "author": "Marion Post Wolcott",
+  "what": "screen door",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017807173/",
+  "alpha": true
  },
  "dory-boat": {
   "picture": "~/.cache/bentfables/sources/puppets/dory-boat.png",
@@ -1924,6 +2386,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Eagle_%28PSF%29.png/1920px-Eagle_%28PSF%29.png"
  },
+ "earth-section": {
+  "picture": "~/.cache/bentfables/sources/puppets/earth-section.png",
+  "page": "https://archive.org/details/naturalhistory01kern",
+  "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+  "what": "cut through the ground with roots",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/naturalhistory01kern",
+  "alpha": true
+ },
  "earthworm": {
   "picture": "~/.cache/bentfables/sources/puppets/earthworm.png",
   "page": "https://commons.wikimedia.org/wiki/File:Earthworm_1_(PSF).png",
@@ -1972,6 +2443,31 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/African_elephant_%28PSF%29.png/1920px-African_elephant_%28PSF%29.png"
  },
+ "elephant-head": {
+  "picture": "~/.cache/bentfables/sources/puppets/elephant-head.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n136",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "head of an Asian elephant, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n136_w2800.jpg"
+ },
+ "elephant-head-african": {
+  "picture": "~/.cache/bentfables/sources/puppets/elephant-head-african.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n140",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "head of an African elephant, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n140_w2800.jpg"
+ },
+ "elephant-on-ball": {
+  "picture": "~/.cache/bentfables/sources/puppets/elephant-on-ball.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n148",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "elephant on a ball, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n148_w2800.jpg",
+  "alpha": true
+ },
  "emu": {
   "picture": "~/.cache/bentfables/sources/puppets/emu.png",
   "page": "https://commons.wikimedia.org/wiki/File:Emu_(PSF).png",
@@ -2014,6 +2510,24 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Evergreen_%28PSF%29.png/1280px-Evergreen_%28PSF%29.png",
   "gap": 1
  },
+ "eye-coffin": {
+  "picture": "~/.cache/bentfables/sources/puppets/eye-coffin.png",
+  "page": "https://www.metmuseum.org/art/collection/search/560864",
+  "author": "Unknown",
+  "what": "inlaid eye",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/560864",
+  "alpha": true
+ },
+ "eye-round": {
+  "picture": "~/.cache/bentfables/sources/puppets/eye-round.png",
+  "page": "https://www.metmuseum.org/art/collection/search/552484",
+  "author": "Unknown",
+  "what": "inlaid eye",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/552484",
+  "alpha": true
+ },
  "fairy-castle": {
   "picture": "~/.cache/bentfables/sources/puppets/fairy-castle.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Neuschwanstein-castle-in-black-and-white-vector-clip-art/26996.html",
@@ -2029,6 +2543,14 @@
   "what": "Falcon (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Falcon_%28PSF%29.png/1280px-Falcon_%28PSF%29.png"
+ },
+ "falcon-stooping": {
+  "picture": "~/.cache/bentfables/sources/puppets/falcon-stooping.png",
+  "page": "https://archive.org/details/brehmsthierleben0201breh/page/n602",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "peregrine falcon diving with raised wings, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1878)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0201breh/page/n602_w2800.jpg"
  },
  "fallow-deer": {
   "picture": "~/.cache/bentfables/sources/puppets/fallow-deer.png",
@@ -2085,6 +2607,51 @@
   "what": "Drawing of grey feather",
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/31638"
+ },
+ "feather-flight": {
+  "picture": "~/.cache/bentfables/sources/puppets/feather-flight.png",
+  "page": "https://archive.org/details/birditsformfunct00beeb",
+  "author": "C. William Beebe (The Bird, its Form and Function, 1906)",
+  "what": "flight feather of a pigeon",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/birditsformfunct00beeb",
+  "alpha": true
+ },
+ "feather-heron": {
+  "picture": "~/.cache/bentfables/sources/puppets/feather-heron.png",
+  "page": "https://archive.org/details/birditsformfunct00beeb",
+  "author": "C. William Beebe (The Bird, its Form and Function, 1906)",
+  "what": "feather of a heron",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/birditsformfunct00beeb",
+  "alpha": true
+ },
+ "feather-ostrich": {
+  "picture": "~/.cache/bentfables/sources/puppets/feather-ostrich.png",
+  "page": "https://archive.org/details/birditsformfunct00beeb",
+  "author": "C. William Beebe (The Bird, its Form and Function, 1906)",
+  "what": "ostrich feather",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/birditsformfunct00beeb",
+  "alpha": true
+ },
+ "feather-owl": {
+  "picture": "~/.cache/bentfables/sources/puppets/feather-owl.png",
+  "page": "https://archive.org/details/birditsformfunct00beeb",
+  "author": "C. William Beebe (The Bird, its Form and Function, 1906)",
+  "what": "downy feather of an owl",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/birditsformfunct00beeb",
+  "alpha": true
+ },
+ "feet-first-diver": {
+  "picture": "~/.cache/bentfables/sources/puppets/feet-first-diver.png",
+  "page": "https://archive.org/details/swimming00sinc/page/n143",
+  "author": "Sinclair, Archibald, 1866-1922",
+  "what": "man leaning back into a dive, from \u201cSwimming\u201d (1893)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/swimming00sinc/page/n143_w2800.jpg",
+  "alpha": true
  },
  "fence": {
   "picture": "~/.cache/bentfables/sources/puppets/fence.png",
@@ -2172,6 +2739,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Fiddler_Crab_%28PSF%29.png/1280px-Fiddler_Crab_%28PSF%29.png"
  },
+ "field-furrows-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/field-furrows-long.png",
+  "page": "https://www.loc.gov/item/2017770617/",
+  "author": "Dorothea Lange",
+  "what": "ploughed field with long furrows, joined to its mirror image so that the ends match",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017770617/",
+  "alpha": true
+ },
  "field-gun": {
   "picture": "~/.cache/bentfables/sources/puppets/field-gun.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Cannon-at-Stockholm/46986.html",
@@ -2180,6 +2756,24 @@
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/46986"
  },
+ "field-ploughed-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/field-ploughed-long.png",
+  "page": "https://www.loc.gov/item/2017778143/",
+  "author": "Arthur Rothstein",
+  "what": "ploughed field, joined to its mirror image so that the ends match",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017778143/",
+  "alpha": true
+ },
+ "fig-trunk": {
+  "picture": "~/.cache/bentfables/sources/puppets/fig-trunk.png",
+  "page": "https://archive.org/details/naturalhistory01kern",
+  "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+  "what": "trunk with a climbing root",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/naturalhistory01kern",
+  "alpha": true
+ },
  "finch": {
   "picture": "~/.cache/bentfables/sources/puppets/finch.png",
   "page": "https://commons.wikimedia.org/wiki/File:Finch_(PSF).png",
@@ -2187,6 +2781,15 @@
   "what": "Finch (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Finch_%28PSF%29.png/1280px-Finch_%28PSF%29.png"
+ },
+ "fir-branch-cone": {
+  "picture": "~/.cache/bentfables/sources/puppets/fir-branch-cone.png",
+  "page": "https://archive.org/details/artisticanatomyo00cole",
+  "author": "Rex Vicat Cole (The Artistic Anatomy of Trees)",
+  "what": "fir branch with a cone",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/artisticanatomyo00cole",
+  "alpha": true
  },
  "fire-engine": {
   "picture": "~/.cache/bentfables/sources/puppets/fire-engine.png",
@@ -2245,6 +2848,14 @@
   "what": "Fisherman with net (line art) (PSF-N610003 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Fisherman_with_net_%28line_art%29_%28PSF-N610003_%28cropped%29%29.png/1280px-Fisherman_with_net_%28line_art%29_%28PSF-N610003_%28cropped%29%29.png"
+ },
+ "fishing-boy": {
+  "picture": "~/.cache/bentfables/sources/puppets/fishing-boy.png",
+  "page": "https://openclipart.org/detail/9431/fishing",
+  "author": "johnny_automatic (Openclipart)",
+  "what": "man sitting with a fishing rod",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/9431"
  },
  "flamingo": {
   "picture": "~/.cache/bentfables/sources/puppets/flamingo.png",
@@ -2351,6 +2962,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Flying_Fish_%28PSF%29.png/1920px-Flying_Fish_%28PSF%29.png"
  },
+ "flying-fish-gliding": {
+  "picture": "~/.cache/bentfables/sources/puppets/flying-fish-gliding.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n577",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "flying fish gliding, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n577_w2800.jpg",
+  "alpha": true
+ },
  "flying-squirrel": {
   "picture": "~/.cache/bentfables/sources/puppets/flying-squirrel.png",
   "page": "https://commons.wikimedia.org/wiki/File:Flying_Squirrel_(PSF).png",
@@ -2391,6 +3011,15 @@
   "what": "wooded hills around a lake",
   "licence": "Public domain",
   "url": "https://archive.org/details/specimenbookofel00paci",
+  "alpha": true
+ },
+ "four-poster-bed": {
+  "picture": "~/.cache/bentfables/sources/puppets/four-poster-bed.png",
+  "page": "https://www.metmuseum.org/art/collection/search/428368",
+  "author": "Paul Vredeman de Vries",
+  "what": "four-poster bed",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/428368",
   "alpha": true
  },
  "fox": {
@@ -2448,6 +3077,33 @@
   "what": "Hound (Fox-hound) (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Hound_%28Fox-hound%29_%28PSF%29.png/1920px-Hound_%28Fox-hound%29_%28PSF%29.png"
+ },
+ "frame-leaves": {
+  "picture": "~/.cache/bentfables/sources/puppets/frame-leaves.png",
+  "page": "https://www.metmuseum.org/art/collection/search/459778",
+  "author": "Southern Italy",
+  "what": "carved picture frame",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/459778",
+  "alpha": true
+ },
+ "frame-oval": {
+  "picture": "~/.cache/bentfables/sources/puppets/frame-oval.png",
+  "page": "https://www.metmuseum.org/art/collection/search/190755",
+  "author": "Unknown",
+  "what": "oval picture frame",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/190755",
+  "alpha": true
+ },
+ "frame-rococo": {
+  "picture": "~/.cache/bentfables/sources/puppets/frame-rococo.png",
+  "page": "https://www.metmuseum.org/art/collection/search/203899",
+  "author": "Unknown",
+  "what": "carved mirror frame",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/203899",
+  "alpha": true
  },
  "french-horn": {
   "picture": "~/.cache/bentfables/sources/puppets/french-horn.png",
@@ -2658,6 +3314,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Goat_%28PSF%29.png/1920px-Goat_%28PSF%29.png"
  },
+ "goat-on-post": {
+  "picture": "~/.cache/bentfables/sources/puppets/goat-on-post.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n354",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "goat on a high bar, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n354_w2800.jpg",
+  "alpha": true
+ },
  "golden-retriever": {
   "picture": "~/.cache/bentfables/sources/puppets/golden-retriever.png",
   "page": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_(line_art)_(PSF_G-390008_(cropped)).png",
@@ -2797,6 +3462,15 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Grapevine_%28PSF%29.png/1280px-Grapevine_%28PSF%29.png",
   "gap": 1
  },
+ "grass-photo-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/grass-photo-long.png",
+  "page": "https://images.nasa.gov/details/KSC-03pd2985",
+  "author": "NASA",
+  "what": "strip of grass, joined to its mirror image so that the ends match",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-03pd2985",
+  "alpha": true
+ },
  "grasshopper": {
   "picture": "~/.cache/bentfables/sources/puppets/grasshopper.png",
   "page": "https://commons.wikimedia.org/wiki/File:Grasshopper_(PSF).png",
@@ -2860,6 +3534,14 @@
   "what": "Illustration of an ancient vase",
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/34916"
+ },
+ "green-turtle": {
+  "picture": "~/.cache/bentfables/sources/puppets/green-turtle.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n173",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "green turtle, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n173_w2800.jpg"
  },
  "greyhound": {
   "picture": "~/.cache/bentfables/sources/puppets/greyhound.png",
@@ -3005,6 +3687,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Woman_reading_in_hammock_%28line_art%29_%28PSF_H-420005_%28cropped%29%29.png/1920px-Woman_reading_in_hammock_%28line_art%29_%28PSF_H-420005_%28cropped%29%29.png"
  },
+ "hand-buddha": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-buddha.png",
+  "page": "https://www.metmuseum.org/art/collection/search/62375",
+  "author": "Unknown",
+  "what": "bronze hand with long fingers",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/62375",
+  "alpha": true
+ },
  "hand-card": {
   "picture": "~/.cache/bentfables/sources/puppets/hand-card.png",
   "page": "https://openclipart.org/detail/184849/hand-holding-blank-card",
@@ -3029,6 +3720,87 @@
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/51309"
  },
+ "hand-fingers-up": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-fingers-up.png",
+  "page": "https://www.gutenberg.org/ebooks/12962",
+  "author": "Henry Bursill (Hand Shadows, 1859)",
+  "what": "hand with two raised fingers",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/12962",
+  "alpha": true
+ },
+ "hand-grip-up": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-grip-up.png",
+  "page": "https://www.metmuseum.org/art/collection/search/191854",
+  "author": "Auguste Rodin",
+  "what": "plaster hand and arm that grip",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/191854",
+  "alpha": true
+ },
+ "hand-hanging": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-hanging.png",
+  "page": "https://www.metmuseum.org/art/collection/search/191861",
+  "author": "Auguste Rodin",
+  "what": "plaster hand that hangs down",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/191861",
+  "model": true
+ },
+ "hand-holding-card": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-holding-card.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-hand-holding-a-blank-card/21745.html",
+  "author": "publicdomainvectors.org",
+  "what": "hand that holds a blank card",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-hand-holding-a-blank-card/21745.html",
+  "gap": 4
+ },
+ "hand-lady-lace": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-lady-lace.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-of-ladies-hand-with-diamond-ring/20314.html",
+  "author": "publicdomainvectors.org",
+  "what": "lady hand with a ring and a lace cuff",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-of-ladies-hand-with-diamond-ring/20314.html",
+  "gap": 6
+ },
+ "hand-palm-up": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-palm-up.png",
+  "page": "https://www.metmuseum.org/art/collection/search/191852",
+  "author": "Auguste Rodin",
+  "what": "plaster hand with spread fingers",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/191852",
+  "model": true
+ },
+ "hand-pinch-cuff": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-pinch-cuff.png",
+  "page": "https://www.gutenberg.org/ebooks/12962",
+  "author": "Henry Bursill (Hand Shadows, 1859)",
+  "what": "hand with a cuff",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/12962",
+  "alpha": true
+ },
+ "hand-reach-down": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-reach-down.png",
+  "page": "https://www.metmuseum.org/art/collection/search/191862",
+  "author": "Auguste Rodin",
+  "what": "plaster hand that reaches down",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/191862",
+  "alpha": true
+ },
+ "hand-ring-fingers": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-ring-fingers.png",
+  "page": "https://www.metmuseum.org/art/collection/search/204714",
+  "author": "Auguste Rodin",
+  "what": "plaster hand with bent fingers",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/204714",
+  "alpha": true
+ },
  "hand-saw": {
   "picture": "~/.cache/bentfables/sources/puppets/hand-saw.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-handsaw/11174.html",
@@ -3045,6 +3817,15 @@
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/188480"
  },
+ "hand-stone-grab": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-stone-grab.png",
+  "page": "https://www.metmuseum.org/art/collection/search/242282",
+  "author": "Unknown",
+  "what": "stone hand that grabs from above",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/242282",
+  "alpha": true
+ },
  "hand-sword": {
   "picture": "~/.cache/bentfables/sources/puppets/hand-sword.png",
   "page": "https://openclipart.org/detail/21771/position-of-hand-on-foil",
@@ -3052,6 +3833,24 @@
   "what": "position of hand on foil",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/21771"
+ },
+ "hand-two-fingers": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-two-fingers.png",
+  "page": "https://www.metmuseum.org/art/collection/search/191860",
+  "author": "Auguste Rodin",
+  "what": "plaster hand with two fingers up",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/191860",
+  "alpha": true
+ },
+ "hands-open": {
+  "picture": "~/.cache/bentfables/sources/puppets/hands-open.png",
+  "page": "https://www.gutenberg.org/ebooks/12962",
+  "author": "Henry Bursill (Hand Shadows, 1859)",
+  "what": "two open hands with frilled cuffs",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/12962",
+  "alpha": true
  },
  "handstand": {
   "picture": "~/.cache/bentfables/sources/puppets/handstand.png",
@@ -3068,6 +3867,24 @@
   "what": "Hansom (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Hansom_%28PSF%29.png/1920px-Hansom_%28PSF%29.png"
+ },
+ "hare-leaping": {
+  "picture": "~/.cache/bentfables/sources/puppets/hare-leaping.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n501",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "hare running, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n501_w2800.jpg",
+  "alpha": true
+ },
+ "hare-porter": {
+  "picture": "~/.cache/bentfables/sources/puppets/hare-porter.png",
+  "page": "https://archive.org/details/publicprivatelif00stahrich/page/n157",
+  "author": "Stahl, P.-J., 1814-1886",
+  "what": "donkey with papers, in uniform, from \u201cPublic and private life of animals\u201d (1877)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/publicprivatelif00stahrich/page/n157_w2800.jpg",
+  "alpha": true
  },
  "harlequin": {
   "picture": "~/.cache/bentfables/sources/puppets/harlequin.png",
@@ -3174,6 +3991,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Barrow_%28PSF%29.png/1920px-Barrow_%28PSF%29.png"
  },
+ "header-diver": {
+  "picture": "~/.cache/bentfables/sources/puppets/header-diver.png",
+  "page": "https://archive.org/details/swimming00sinc/page/n133",
+  "author": "Sinclair, Archibald, 1866-1922",
+  "what": "man diving head first, from \u201cSwimming\u201d (1893)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/swimming00sinc/page/n133_w2800.jpg",
+  "alpha": true
+ },
  "helicopter": {
   "picture": "~/.cache/bentfables/sources/puppets/helicopter.png",
   "page": "https://commons.wikimedia.org/wiki/File:Helicopter_(PSF).png",
@@ -3189,6 +4015,14 @@
   "what": "Hellbender (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Hellbender_%28PSF%29.png/1920px-Hellbender_%28PSF%29.png"
+ },
+ "helmet-diver": {
+  "picture": "~/.cache/bentfables/sources/puppets/helmet-diver.png",
+  "page": "https://openclipart.org/detail/261567/diver",
+  "author": "Firkin (Openclipart)",
+  "what": "diver",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/261567"
  },
  "hemlock": {
   "picture": "~/.cache/bentfables/sources/puppets/hemlock.png",
@@ -3273,6 +4107,15 @@
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hickory_2_%28PSF%29.png/960px-Hickory_2_%28PSF%29.png",
   "gap": 1
  },
+ "high-kick-dancer": {
+  "picture": "~/.cache/bentfables/sources/puppets/high-kick-dancer.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n292",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "dancer with one leg raised, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n292_w2800.jpg",
+  "alpha": true
+ },
  "hiker": {
   "picture": "~/.cache/bentfables/sources/puppets/knapsack.png",
   "page": "https://commons.wikimedia.org/wiki/File:Knapsack_(PSF).png",
@@ -3280,6 +4123,15 @@
   "what": "Knapsack (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Knapsack_%28PSF%29.png/1280px-Knapsack_%28PSF%29.png"
+ },
+ "hill-ploughed": {
+  "picture": "~/.cache/bentfables/sources/puppets/hill-ploughed.png",
+  "page": "https://www.loc.gov/item/2017798725/",
+  "author": "Jack Delano",
+  "what": "ploughed hillside",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017798725/",
+  "alpha": true
  },
  "hills-long": {
   "picture": "~/.cache/bentfables/sources/puppets/hills-long.png",
@@ -3340,6 +4192,24 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Hog_%28PSF%29.png/1920px-Hog_%28PSF%29.png"
  },
+ "hole-crater": {
+  "picture": "~/.cache/bentfables/sources/puppets/hole-crater.png",
+  "page": "https://images.nasa.gov/details/as11-43-6412",
+  "author": "NASA",
+  "what": "round crater seen at an angle",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/as11-43-6412",
+  "alpha": true
+ },
+ "hole-torn": {
+  "picture": "~/.cache/bentfables/sources/puppets/hole-torn.png",
+  "page": "https://www.gutenberg.org/ebooks/39831",
+  "author": "A. M. Worthington (A Study of Splashes, 1908)",
+  "what": "torn hole of a shot in a steel plate",
+  "licence": "Public domain",
+  "url": "https://www.gutenberg.org/ebooks/39831",
+  "alpha": true
+ },
  "holly": {
   "picture": "~/.cache/bentfables/sources/puppets/holly.png",
   "page": "https://commons.wikimedia.org/wiki/File:Holly_(PSF).png",
@@ -3381,6 +4251,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Honeycomb_%28line_art%29_%28PSF_H-440008_%28cropped%29%29.png/1280px-Honeycomb_%28line_art%29_%28PSF_H-440008_%28cropped%29%29.png"
  },
+ "honeycomb-sheet": {
+  "picture": "~/.cache/bentfables/sources/puppets/honeycomb-sheet.png",
+  "page": "https://archive.org/details/abcxyzofbeecultu00root",
+  "author": "A. I. Root (The ABC and XYZ of Bee Culture, 1910)",
+  "what": "sheet of honeycomb",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/abcxyzofbeecultu00root",
+  "alpha": true
+ },
  "honeysuckle": {
   "picture": "~/.cache/bentfables/sources/puppets/honeysuckle.png",
   "page": "https://commons.wikimedia.org/wiki/File:Honeysuckle_(line_art)_(PSF_H-440008_(cropped)).png",
@@ -3397,6 +4276,23 @@
   "what": "Hoop Skirt 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Hoop_Skirt_2_%28PSF%29.png/1280px-Hoop_Skirt_2_%28PSF%29.png"
+ },
+ "hoopoe-dandy": {
+  "picture": "~/.cache/bentfables/sources/puppets/hoopoe-dandy.png",
+  "page": "https://archive.org/details/publicprivatelif00stahrich/page/n255",
+  "author": "Stahl, P.-J., 1814-1886",
+  "what": "hoopoe in evening dress, from \u201cPublic and private life of animals\u201d (1877)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/publicprivatelif00stahrich/page/n255_w2800.jpg",
+  "alpha": true
+ },
+ "horned-viper": {
+  "picture": "~/.cache/bentfables/sources/puppets/horned-viper.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n98",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "horned viper from above, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n98_w2800.jpg"
  },
  "hornet": {
   "picture": "~/.cache/bentfables/sources/puppets/hornet.png",
@@ -3421,6 +4317,15 @@
   "what": "Horse (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Horse_%28PSF%29.png/1920px-Horse_%28PSF%29.png"
+ },
+ "horse-foot-raised": {
+  "picture": "~/.cache/bentfables/sources/puppets/horse-foot-raised.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n192",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "horse with its front feet on a drum, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n192_w2800.jpg",
+  "alpha": true
  },
  "horse-rider-galloping": {
   "picture": "~/.cache/bentfables/sources/puppets/horse-rider-galloping.png",
@@ -3511,6 +4416,23 @@
   "what": "Hummingbird 2 (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Hummingbird_2_%28PSF%29.png/960px-Hummingbird_2_%28PSF%29.png"
+ },
+ "hummingbird-swooping": {
+  "picture": "~/.cache/bentfables/sources/puppets/hummingbird-swooping.png",
+  "page": "https://archive.org/details/brehmsthierleben0201breh/page/n462",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "hummingbird flying, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1878)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0201breh/page/n462_w2800.jpg",
+  "alpha": true
+ },
+ "hummingbird-wings-up": {
+  "picture": "~/.cache/bentfables/sources/puppets/hummingbird-wings-up.png",
+  "page": "https://archive.org/details/brehmsthierleben0201breh/page/n466",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "sword-billed hummingbird flying, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1878)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0201breh/page/n466_w2800.jpg"
  },
  "humpty-dumpty": {
   "picture": "~/.cache/bentfables/sources/puppets/humpty-dumpty.png",
@@ -3664,6 +4586,46 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Jaguar_%28PSF%29.png/1920px-Jaguar_%28PSF%29.png"
  },
+ "jellyfish-dark": {
+  "picture": "~/.cache/bentfables/sources/puppets/jellyfish-dark.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n176",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "jellyfish, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n176_w2800.jpg"
+ },
+ "jellyfish-frilled": {
+  "picture": "~/.cache/bentfables/sources/puppets/jellyfish-frilled.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n175",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "jellyfish, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n175_w2800.jpg"
+ },
+ "jellyfish-lobed": {
+  "picture": "~/.cache/bentfables/sources/puppets/jellyfish-lobed.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n177",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "jellyfish, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n177_w2800.jpg"
+ },
+ "jellyfish-long-arms": {
+  "picture": "~/.cache/bentfables/sources/puppets/jellyfish-long-arms.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n173",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "jellyfish, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n173_w2800.jpg"
+ },
+ "jellyfish-moon": {
+  "picture": "~/.cache/bentfables/sources/puppets/jellyfish-moon.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n171",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "jellyfish, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n171_w2800.jpg"
+ },
  "junco": {
   "picture": "~/.cache/bentfables/sources/puppets/snowbird.png",
   "page": "https://commons.wikimedia.org/wiki/File:Snowbird_(PSF).png",
@@ -3712,6 +4674,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Killdeer_%28PSF%29.png/1920px-Killdeer_%28PSF%29.png"
  },
+ "king-vulture": {
+  "picture": "~/.cache/bentfables/sources/puppets/king-vulture.png",
+  "page": "https://archive.org/details/brehmsthierleben0202breh/page/n78",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "king vulture on a rock, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1879)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0202breh/page/n78_w2800.jpg"
+ },
  "kitten-playing": {
   "picture": "~/.cache/bentfables/sources/puppets/kitten-playing.png",
   "page": "https://archive.org/details/ourcatsallaboutt00weir/page/n154",
@@ -3727,6 +4697,15 @@
   "what": "kitten with a ball, from \u201cOur cats and all about them\u201d (1889)",
   "licence": "Public domain",
   "url": "https://archive.org/download/ourcatsallaboutt00weir/page/n128_w2800.jpg"
+ },
+ "kittiwake-gliding": {
+  "picture": "~/.cache/bentfables/sources/puppets/kittiwake-gliding.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n300",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "kittiwake with raised wings, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n300_w2800.jpg",
+  "alpha": true
  },
  "kiwi": {
   "picture": "~/.cache/bentfables/sources/puppets/kiwi.png",
@@ -3751,6 +4730,14 @@
   "what": "Norway lobster, from \u201cThe ocean world\u201d ([187)",
   "licence": "Public domain",
   "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n534_w2800.jpg"
+ },
+ "langur": {
+  "picture": "~/.cache/bentfables/sources/puppets/langur.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n590",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "langur monkey walking on a branch, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n590_w2800.jpg"
  },
  "lantern": {
   "picture": "~/.cache/bentfables/sources/puppets/lantern.png",
@@ -3801,6 +4788,33 @@
   "url": "https://www.metmuseum.org/art/collection/search/631849",
   "alpha": true
  },
+ "leaf-big": {
+  "picture": "~/.cache/bentfables/sources/puppets/leaf-big.png",
+  "page": "https://www.metmuseum.org/art/collection/search/286724",
+  "author": "William Henry Fox Talbot",
+  "what": "big leaf with its veins",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/286724",
+  "alpha": true
+ },
+ "leaf-fig": {
+  "picture": "~/.cache/bentfables/sources/puppets/leaf-fig.png",
+  "page": "https://www.metmuseum.org/art/collection/search/289211",
+  "author": "William Henry Fox Talbot",
+  "what": "fig leaf",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/289211",
+  "alpha": true
+ },
+ "leaf-hawthorn": {
+  "picture": "~/.cache/bentfables/sources/puppets/leaf-hawthorn.png",
+  "page": "https://www.metmuseum.org/art/collection/search/289211",
+  "author": "William Henry Fox Talbot",
+  "what": "hawthorn leaf",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/289211",
+  "alpha": true
+ },
  "leaf-rake": {
   "picture": "~/.cache/bentfables/sources/puppets/leaf-rake.png",
   "page": "https://commons.wikimedia.org/wiki/File:Rake_-_Tool_4_(PSF).png",
@@ -3834,6 +4848,50 @@
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/4870"
  },
+ "lemur": {
+  "picture": "~/.cache/bentfables/sources/puppets/lemur.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n551",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "lemur, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n551_w2800.jpg"
+ },
+ "letter-carrier-rat": {
+  "picture": "~/.cache/bentfables/sources/puppets/letter-carrier-rat.png",
+  "page": "https://archive.org/details/publicprivatelif00stahrich/page/n302",
+  "author": "Stahl, P.-J., 1814-1886",
+  "what": "animal in a coat handing over a letter, from \u201cPublic and private life of animals\u201d (1877)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/publicprivatelif00stahrich/page/n302_w2800.jpg",
+  "alpha": true
+ },
+ "liana-cables": {
+  "picture": "~/.cache/bentfables/sources/puppets/liana-cables.png",
+  "page": "https://archive.org/details/naturalhistory01kern",
+  "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+  "what": "bundle of long vines",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/naturalhistory01kern",
+  "alpha": true
+ },
+ "liana-short": {
+  "picture": "~/.cache/bentfables/sources/puppets/liana-short.png",
+  "page": "https://archive.org/details/naturalhistory01kern",
+  "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+  "what": "piece of a twisted vine",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/naturalhistory01kern",
+  "alpha": true
+ },
+ "liana-twisted": {
+  "picture": "~/.cache/bentfables/sources/puppets/liana-twisted.png",
+  "page": "https://archive.org/details/naturalhistory01kern",
+  "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+  "what": "thick twisted vines",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/naturalhistory01kern",
+  "alpha": true
+ },
  "lighthouse": {
   "picture": "~/.cache/bentfables/sources/puppets/lighthouse.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Old-lighthouse/69935.html",
@@ -3849,6 +4907,24 @@
   "what": "peerless automobile",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/188319"
+ },
+ "lion-face": {
+  "picture": "~/.cache/bentfables/sources/puppets/lion-face.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n185",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "face of a lion, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n185_w2800.jpg",
+  "alpha": true
+ },
+ "lizard-lady": {
+  "picture": "~/.cache/bentfables/sources/puppets/lizard-lady.png",
+  "page": "https://archive.org/details/publicprivatelif00stahrich/page/n399",
+  "author": "Stahl, P.-J., 1814-1886",
+  "what": "animal lady in a gown and bonnet, from \u201cPublic and private life of animals\u201d (1877)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/publicprivatelif00stahrich/page/n399_w2800.jpg",
+  "alpha": true
  },
  "llama": {
   "picture": "~/.cache/bentfables/sources/puppets/llama.png",
@@ -3881,6 +4957,14 @@
   "what": "locomotive",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/292741"
+ },
+ "locomotive-front": {
+  "picture": "~/.cache/bentfables/sources/puppets/locomotive-front.png",
+  "page": "https://openclipart.org/detail/319213/steam-train",
+  "author": "liftarn (Openclipart)",
+  "what": "steam train",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/319213"
  },
  "locust": {
   "picture": "~/.cache/bentfables/sources/puppets/locust.png",
@@ -4019,6 +5103,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Mason_Wasp_%28PSF%29.png/1280px-Mason_Wasp_%28PSF%29.png"
  },
+ "meadow-photo-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/meadow-photo-long.png",
+  "page": "https://images.nasa.gov/details/KSC-20160830-PH_JBS02_0006",
+  "author": "NASA/Ben Smegelsky",
+  "what": "strip of meadow grass, joined to its mirror image so that the ends match",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-20160830-PH_JBS02_0006",
+  "alpha": true
+ },
  "meadowlark": {
   "picture": "~/.cache/bentfables/sources/puppets/meadowlark.png",
   "page": "https://commons.wikimedia.org/wiki/File:Meadow_Lark_(PSF).png",
@@ -4084,6 +5177,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Mole_2_%28PSF%29.png/1920px-Mole_2_%28PSF%29.png"
  },
+ "monkey-sitting": {
+  "picture": "~/.cache/bentfables/sources/puppets/monkey-sitting.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n586",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "monkey sitting, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n586_w2800.jpg"
+ },
  "moon": {
   "picture": "~/.cache/bentfables/sources/puppets/moon.png",
   "page": "https://commons.wikimedia.org/wiki/File:Moon_(PSF).png",
@@ -4142,6 +5243,15 @@
   "what": "Anopheles (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Anopheles_%28PSF%29.png/1280px-Anopheles_%28PSF%29.png"
+ },
+ "moss-bank": {
+  "picture": "~/.cache/bentfables/sources/puppets/moss-bank.png",
+  "page": "https://archive.org/details/naturalhistory01kern",
+  "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+  "what": "mound of moss",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/naturalhistory01kern",
+  "alpha": true
  },
  "moth": {
   "picture": "~/.cache/bentfables/sources/puppets/owlet-moth.png",
@@ -4314,6 +5424,14 @@
   "licence": "Public domain",
   "url": "https://archive.org/download/twolittlesavages00setouoft/page/n164_w2800.jpg"
  },
+ "nightjar-flying": {
+  "picture": "~/.cache/bentfables/sources/puppets/nightjar-flying.png",
+  "page": "https://archive.org/details/brehmsthierleben0201breh/page/n407",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "long-winged nightjar flying, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1878)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0201breh/page/n407_w2800.jpg"
+ },
  "noddy": {
   "picture": "~/.cache/bentfables/sources/puppets/noddy.png",
   "page": "https://commons.wikimedia.org/wiki/File:Noddy_(PSF).png",
@@ -4467,6 +5585,14 @@
   "what": "19th century train",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/5408"
+ },
+ "old-woman-cane": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-woman-cane.png",
+  "page": "https://openclipart.org/detail/1372/robed-old-woman",
+  "author": "user_45 (Openclipart)",
+  "what": "robed old woman",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/1372"
  },
  "omnibus": {
   "picture": "~/.cache/bentfables/sources/puppets/omnibus.png",
@@ -4994,6 +6120,15 @@
   "url": "https://pixnio.com/free-images/fauna-animals/deers/sitka-black-tailed-deer-animal-odocoileus-hemionus-sitkensis.jpg",
   "model": true
  },
+ "photo-dust-tall": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-dust-tall.png",
+  "page": "https://images.nasa.gov/details/KSC01pp0824",
+  "author": "NASA",
+  "what": "tall burst of dust",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC01pp0824",
+  "alpha": true
+ },
  "photo-fire-ball": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-fire-ball.png",
   "page": "https://images.nasa.gov/details/9902614",
@@ -5038,6 +6173,15 @@
   "licence": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Hay_Rolls_(41577912950).jpg",
   "model": true
+ },
+ "photo-headland": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-headland.png",
+  "page": "https://www.metmuseum.org/art/collection/search/264900",
+  "author": "Carleton E. Watkins",
+  "what": "headland of rock",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/264900",
+  "alpha": true
  },
  "photo-hillside": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-hillside.png",
@@ -5282,6 +6426,24 @@
   "url": "https://pixnio.com/free-images/fauna-animals/foxes-and-wolves/red-fox-on-road.jpg",
   "model": true
  },
+ "photo-ridge-cliffs": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-ridge-cliffs.png",
+  "page": "https://www.metmuseum.org/art/collection/search/264914",
+  "author": "Carleton E. Watkins",
+  "what": "cliffs above a forest",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/264914",
+  "alpha": true
+ },
+ "photo-ridge-rocky": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-ridge-rocky.png",
+  "page": "https://www.metmuseum.org/art/collection/search/265967",
+  "author": "Edouard Baldus",
+  "what": "rocky ridge",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/265967",
+  "alpha": true
+ },
  "photo-river-wave": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-river-wave.png",
   "page": "https://archive.org/details/wavesofseaotherw00cornrich",
@@ -5307,6 +6469,15 @@
   "what": "sea in a gale",
   "licence": "Public domain",
   "url": "https://archive.org/details/wavesofseaotherw00cornrich",
+  "alpha": true
+ },
+ "photo-sea-rock": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-sea-rock.png",
+  "page": "https://www.metmuseum.org/art/collection/search/264901",
+  "author": "Carleton E. Watkins",
+  "what": "rock in the sea",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/264901",
   "alpha": true
  },
  "photo-sea-swell": {
@@ -5398,6 +6569,24 @@
   "licence": "CC0",
   "url": "https://pixnio.com/free-images/2017/05/31/2017-05-31-10-19-59.jpg",
   "model": true
+ },
+ "photo-steam-ball": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-steam-ball.png",
+  "page": "https://images.nasa.gov/details/41d-03085",
+  "author": "NASA",
+  "what": "round puff of steam",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/41d-03085",
+  "alpha": true
+ },
+ "photo-stick-nest": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-stick-nest.png",
+  "page": "https://images.nasa.gov/details/KSC-04pd1143",
+  "author": "NASA",
+  "what": "nest of sticks",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-04pd1143",
+  "alpha": true
  },
  "photo-stone-house": {
   "picture": "~/.cache/bentfables/sources/puppets/photo-stone-house.png",
@@ -5616,6 +6805,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Pigeon_%28PSF%29.png/1280px-Pigeon_%28PSF%29.png"
  },
+ "pigeon-wings-spread": {
+  "picture": "~/.cache/bentfables/sources/puppets/pigeon-wings-spread.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n496",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "pigeon with open wings, from the front, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n496_w2800.jpg",
+  "alpha": true
+ },
  "pine-cone": {
   "picture": "~/.cache/bentfables/sources/puppets/pine-cone.png",
   "page": "https://commons.wikimedia.org/wiki/File:Pine_Cone_(PSF).png",
@@ -5664,6 +6862,15 @@
   "what": "Plover (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Plover_%28PSF%29.png/1920px-Plover_%28PSF%29.png"
+ },
+ "plunging-diver": {
+  "picture": "~/.cache/bentfables/sources/puppets/plunging-diver.png",
+  "page": "https://archive.org/details/swimming00sinc/page/n140",
+  "author": "Sinclair, Archibald, 1866-1922",
+  "what": "man diving into the water, from \u201cSwimming\u201d (1893)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/swimming00sinc/page/n140_w2800.jpg",
+  "alpha": true
  },
  "plymouth-rock-hen": {
   "picture": "~/.cache/bentfables/sources/puppets/plymouth-rock-hen.png",
@@ -5745,6 +6952,23 @@
   "what": "Poodle (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Poodle_%28PSF%29.png/1280px-Poodle_%28PSF%29.png"
+ },
+ "poodle-on-stool": {
+  "picture": "~/.cache/bentfables/sources/puppets/poodle-on-stool.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n154",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "poodle sitting on a stool, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n154_w2800.jpg",
+  "alpha": true
+ },
+ "poodle-sitting": {
+  "picture": "~/.cache/bentfables/sources/puppets/poodle-sitting.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n426",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "poodle sitting, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n426_w2800.jpg"
  },
  "porch": {
   "picture": "~/.cache/bentfables/sources/puppets/porch.png",
@@ -5873,6 +7097,15 @@
   "what": "Pterodactyl (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Pterodactyl_%28PSF%29.png/1920px-Pterodactyl_%28PSF%29.png"
+ },
+ "puff-ink": {
+  "picture": "~/.cache/bentfables/sources/puppets/puff-ink.png",
+  "page": "https://www.metmuseum.org/art/collection/search/336031",
+  "author": "Crispijn de Passe the Elder",
+  "what": "round cloud of ink",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/336031",
+  "alpha": true
  },
  "puffin": {
   "picture": "~/.cache/bentfables/sources/puppets/puffin.png",
@@ -6012,6 +7245,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Raven_1_%28PSF%29.png/1920px-Raven_1_%28PSF%29.png"
  },
+ "raven-big-beak": {
+  "picture": "~/.cache/bentfables/sources/puppets/raven-big-beak.png",
+  "page": "https://archive.org/details/brehmsthierleben0202breh/page/n481",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "raven standing, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1879)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0202breh/page/n481_w2800.jpg"
+ },
  "raven-branch": {
   "picture": "~/.cache/bentfables/sources/puppets/raven2.png",
   "page": "https://commons.wikimedia.org/wiki/File:Raven_on_a_branch_(line_art)_(PSF_R750001_(cropped)).png",
@@ -6069,6 +7310,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Redwing_%28PSF%29.png/1920px-Redwing_%28PSF%29.png"
  },
+ "reeds-photo-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/reeds-photo-long.png",
+  "page": "https://images.nasa.gov/details/KSC-03pd2985",
+  "author": "NASA",
+  "what": "strip of tall grass, joined to its mirror image so that the ends match",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-03pd2985",
+  "alpha": true
+ },
  "regal-moth": {
   "picture": "~/.cache/bentfables/sources/puppets/regal-moth.png",
   "page": "https://commons.wikimedia.org/wiki/File:Regal_Moth_(PSF).png",
@@ -6124,6 +7374,14 @@
   "what": "magician doing a trick",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/1264"
+ },
+ "ringmaster": {
+  "picture": "~/.cache/bentfables/sources/puppets/ringmaster.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n267",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "man in a top hat, arm out, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n267_w2800.jpg"
  },
  "ringtail": {
   "picture": "~/.cache/bentfables/sources/puppets/ringtail.png",
@@ -6190,6 +7448,15 @@
   "url": "https://archive.org/details/fencesgatesbridg00martiala",
   "alpha": true
  },
+ "rock-mossy": {
+  "picture": "~/.cache/bentfables/sources/puppets/rock-mossy.png",
+  "page": "https://www.metmuseum.org/art/collection/search/343295",
+  "author": "Anonymous, British, early 19th century",
+  "what": "rock with moss",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/343295",
+  "alpha": true
+ },
  "rocker-ladder-back": {
   "picture": "~/.cache/bentfables/sources/puppets/rocker-ladder-back.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Rocking-chair-vector-image/79440.html",
@@ -6230,6 +7497,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Roller_Skate_%28PSF%29.png/960px-Roller_Skate_%28PSF%29.png"
  },
+ "roofs-paris": {
+  "picture": "~/.cache/bentfables/sources/puppets/roofs-paris.png",
+  "page": "https://www.metmuseum.org/art/collection/search/269071",
+  "author": "Armand-Hippolyte-Louis Fizeau",
+  "what": "roofs and chimneys of Paris",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/269071",
+  "alpha": true
+ },
  "rook": {
   "picture": "~/.cache/bentfables/sources/puppets/rook.png",
   "page": "https://commons.wikimedia.org/wiki/File:Rook_(PSF).png",
@@ -6246,6 +7522,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Rooster_2_%28PSF%29.png/1280px-Rooster_2_%28PSF%29.png"
  },
+ "rope-climber": {
+  "picture": "~/.cache/bentfables/sources/puppets/rope-climber.png",
+  "page": "https://openclipart.org/detail/181276/man-climbing-a-rope-2",
+  "author": "kickthecork_com (Openclipart)",
+  "what": "man climbing a rope 2",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/181276"
+ },
  "rope-coil": {
   "picture": "~/.cache/bentfables/sources/puppets/rope-coil.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Black-and-white-lineart-vector-illustration-of-rope/24541.html",
@@ -6253,6 +7537,42 @@
   "what": "Black and white lineart vector illustration of rope",
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/24541"
+ },
+ "rope-hitch": {
+  "picture": "~/.cache/bentfables/sources/puppets/rope-hitch.png",
+  "page": "https://archive.org/details/knotssplicesrope00verr",
+  "author": "A. Hyatt Verrill (Knots, Splices and Rope Work, 1912)",
+  "what": "two ropes in a hitch",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/knotssplicesrope00verr",
+  "alpha": true
+ },
+ "rope-knot": {
+  "picture": "~/.cache/bentfables/sources/puppets/rope-knot.png",
+  "page": "https://archive.org/details/knotssplicesrope00verr",
+  "author": "A. Hyatt Verrill (Knots, Splices and Rope Work, 1912)",
+  "what": "two ropes in a knot",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/knotssplicesrope00verr",
+  "alpha": true
+ },
+ "rope-length": {
+  "picture": "~/.cache/bentfables/sources/puppets/rope-length.png",
+  "page": "https://www.loc.gov/item/2017719629/",
+  "author": "John Vachon",
+  "what": "length of thick rope",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017719629/",
+  "alpha": true
+ },
+ "rope-ring": {
+  "picture": "~/.cache/bentfables/sources/puppets/rope-ring.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Rope-border-vector-image/69919.html",
+  "author": "publicdomainvectors.org",
+  "what": "ring of rope",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/en/free-clipart/Rope-border-vector-image/69919.html",
+  "gap": 2
  },
  "rose-beetle": {
   "picture": "~/.cache/bentfables/sources/puppets/rose-beetle.png",
@@ -6367,6 +7687,14 @@
   "what": "Salmon (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Salmon_%28PSF%29.png/1920px-Salmon_%28PSF%29.png"
+ },
+ "salmon-leaping": {
+  "picture": "~/.cache/bentfables/sources/puppets/salmon-leaping.png",
+  "page": "https://archive.org/details/oceanworldbeingd00figuuoft/page/n590",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "salmon, from \u201cThe ocean world\u201d ([187)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/oceanworldbeingd00figuuoft/page/n590_w2800.jpg"
  },
  "sandpiper": {
   "picture": "~/.cache/bentfables/sources/puppets/sandpiper.png",
@@ -6618,6 +7946,14 @@
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/293971"
  },
+ "secretary-bird": {
+  "picture": "~/.cache/bentfables/sources/puppets/secretary-bird.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n626",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "secretary bird, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n626_w2800.jpg"
+ },
  "sedges": {
   "picture": "~/.cache/bentfables/sources/puppets/sedges.png",
   "page": "https://commons.wikimedia.org/wiki/File:Sedges_(PSF_S-820008_(cropped)).png",
@@ -6634,6 +7970,33 @@
   "what": "See-Saw (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/See-Saw_%28PSF%29.png/1920px-See-Saw_%28PSF%29.png"
+ },
+ "seed-birch": {
+  "picture": "~/.cache/bentfables/sources/puppets/seed-birch.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-birch-seed/28308.html",
+  "author": "publicdomainvectors.org",
+  "what": "birch seed",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-birch-seed/28308.html",
+  "gap": 4
+ },
+ "seed-maple": {
+  "picture": "~/.cache/bentfables/sources/puppets/seed-maple.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-maple-seed/28310.html",
+  "author": "publicdomainvectors.org",
+  "what": "winged seeds of a maple",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-maple-seed/28310.html",
+  "gap": 4
+ },
+ "seed-pine": {
+  "picture": "~/.cache/bentfables/sources/puppets/seed-pine.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-pine-seed/28309.html",
+  "author": "publicdomainvectors.org",
+  "what": "pine seed",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-pine-seed/28309.html",
+  "gap": 4
  },
  "sensitive-fern": {
   "picture": "~/.cache/bentfables/sources/puppets/sensitive-fern.png",
@@ -6675,6 +8038,15 @@
   "what": "Silhouette of hatted man (PSF S-840003 (cropped))",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Silhouette_of_hatted_man_%28PSF_S-840003_%28cropped%29%29.png/960px-Silhouette_of_hatted_man_%28PSF_S-840003_%28cropped%29%29.png"
+ },
+ "shaggy-beast": {
+  "picture": "~/.cache/bentfables/sources/puppets/shaggy-beast.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n338",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "two clowns in a shaggy animal costume, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n338_w2800.jpg",
+  "alpha": true
  },
  "shark": {
   "picture": "~/.cache/bentfables/sources/puppets/shark.png",
@@ -6723,6 +8095,14 @@
   "what": "ships wheel",
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/7593"
+ },
+ "shocked-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/shocked-man.png",
+  "page": "https://openclipart.org/detail/348820/classic-shocked-man",
+  "author": "j4p4n (Openclipart)",
+  "what": "classic shocked man",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/348820"
  },
  "shop-scales": {
   "picture": "~/.cache/bentfables/sources/puppets/shop-scales.png",
@@ -6804,6 +8184,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Silo_%28PSF%29.png/1920px-Silo_%28PSF%29.png"
  },
+ "sitting-jumper": {
+  "picture": "~/.cache/bentfables/sources/puppets/sitting-jumper.png",
+  "page": "https://archive.org/details/swimming00sinc/page/n135",
+  "author": "Sinclair, Archibald, 1866-1922",
+  "what": "man jumping with his knees up, from \u201cSwimming\u201d (1893)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/swimming00sinc/page/n135_w2800.jpg",
+  "alpha": true
+ },
  "skater": {
   "picture": "~/.cache/bentfables/sources/puppets/skater.png",
   "page": "https://openclipart.org/detail/9254/old-fashioned-skater",
@@ -6875,6 +8264,14 @@
   "what": "Skylark (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Skylark_%28PSF%29.png/1920px-Skylark_%28PSF%29.png"
+ },
+ "sleeper-small-bed": {
+  "picture": "~/.cache/bentfables/sources/puppets/sleeper-small-bed.png",
+  "page": "https://openclipart.org/detail/325681/man-sleeping-in-a-small-bed",
+  "author": "j4p4n (Openclipart)",
+  "what": "man sleeping in a small bed",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/325681"
  },
  "sleigh": {
   "picture": "~/.cache/bentfables/sources/puppets/sleigh.png",
@@ -7156,6 +8553,14 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Spider_%28PSF%29.png/960px-Spider_%28PSF%29.png"
  },
+ "spider-monkey": {
+  "picture": "~/.cache/bentfables/sources/puppets/spider-monkey.png",
+  "page": "https://archive.org/details/mammaliatheirvar00figu/page/n568",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "spider monkey, from \u201cMammalia\u201d (1883)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/mammaliatheirvar00figu/page/n568_w2800.jpg"
+ },
  "spider-web": {
   "picture": "~/.cache/bentfables/sources/puppets/spider-web.png",
   "page": "https://commons.wikimedia.org/wiki/File:Spider_in_web_(PSF-W1030002_(cropped)).png",
@@ -7416,6 +8821,15 @@
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/16322"
  },
+ "star-burst": {
+  "picture": "~/.cache/bentfables/sources/puppets/star-burst.png",
+  "page": "https://www.metmuseum.org/art/collection/search/388040",
+  "author": "Albrecht D\u00fcrer",
+  "what": "star with rays, cut from The Nativity",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/388040",
+  "alpha": true
+ },
  "star-shaded": {
   "picture": "~/.cache/bentfables/sources/puppets/star-shaded.png",
   "page": "https://archive.org/details/americanspecimen00amer",
@@ -7440,6 +8854,14 @@
   "what": "Starling (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Starling_%28PSF%29.png/1920px-Starling_%28PSF%29.png"
+ },
+ "starling-pecking": {
+  "picture": "~/.cache/bentfables/sources/puppets/starling-pecking.png",
+  "page": "https://archive.org/details/brehmsthierleben0202breh/page/n441",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "rose-coloured starling with an insect, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1879)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0202breh/page/n441_w2800.jpg"
  },
  "station-wagon": {
   "picture": "~/.cache/bentfables/sources/puppets/station-wagon.png",
@@ -7480,6 +8902,15 @@
   "what": "Vector clip art of a ladder",
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/4803"
+ },
+ "steppe-grass-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/steppe-grass-long.png",
+  "page": "https://archive.org/details/naturalhistory01kern",
+  "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+  "what": "bank of grass and thistles, joined to its mirror image so that the ends match",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/naturalhistory01kern",
+  "alpha": true
  },
  "sternwheeler": {
   "picture": "~/.cache/bentfables/sources/puppets/sternwheeler.png",
@@ -7537,6 +8968,24 @@
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/72048"
  },
+ "stone-lips": {
+  "picture": "~/.cache/bentfables/sources/puppets/stone-lips.png",
+  "page": "https://www.metmuseum.org/art/collection/search/544514",
+  "author": "Unknown",
+  "what": "mouth and chin of a stone head",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/544514",
+  "alpha": true
+ },
+ "stone-mouth": {
+  "picture": "~/.cache/bentfables/sources/puppets/stone-mouth.png",
+  "page": "https://www.metmuseum.org/art/collection/search/545904",
+  "author": "Unknown",
+  "what": "mouth of a stone head",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/545904",
+  "alpha": true
+ },
  "stone-wall": {
   "picture": "~/.cache/bentfables/sources/puppets/stone-wall.png",
   "page": "https://commons.wikimedia.org/wiki/File:Wall_2_(PSF).png",
@@ -7569,6 +9018,15 @@
   "what": "Stork (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Stork_%28PSF%29.png/1920px-Stork_%28PSF%29.png"
+ },
+ "straw-rick": {
+  "picture": "~/.cache/bentfables/sources/puppets/straw-rick.png",
+  "page": "https://www.metmuseum.org/art/collection/search/722456",
+  "author": "Jean Ferdinand Chaigneau",
+  "what": "rick of straw with a ladder",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/722456",
+  "alpha": true
  },
  "street-lamp": {
   "picture": "~/.cache/bentfables/sources/puppets/street-lamp.png",
@@ -7980,6 +9438,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Terrier_2_%28PSF%29.png/1920px-Terrier_2_%28PSF%29.png"
  },
+ "theatre-front": {
+  "picture": "~/.cache/bentfables/sources/puppets/theatre-front.png",
+  "page": "https://www.metmuseum.org/art/collection/search/395676",
+  "author": "Aim\u00e9 Chenavard",
+  "what": "theatre front with drawn curtains",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/395676",
+  "alpha": true
+ },
  "thistle": {
   "picture": "~/.cache/bentfables/sources/puppets/thistle.png",
   "page": "https://commons.wikimedia.org/wiki/File:Thistel_(PSF).png",
@@ -8037,6 +9504,15 @@
   "licence": "CC0",
   "url": "https://openclipart.org/image/2000px/1006"
  },
+ "tightrope-walker": {
+  "picture": "~/.cache/bentfables/sources/puppets/tightrope-walker.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n247",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "tightrope walker with a pole, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n247_w2800.jpg",
+  "alpha": true
+ },
  "toad": {
   "picture": "~/.cache/bentfables/sources/puppets/toad.png",
   "page": "https://commons.wikimedia.org/wiki/File:Toad_2_(PSF).png",
@@ -8070,6 +9546,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Tomcod_%28PSF%29.png/1920px-Tomcod_%28PSF%29.png"
  },
+ "tongue": {
+  "picture": "~/.cache/bentfables/sources/puppets/tongue.png",
+  "page": "https://archive.org/details/anatomydescripti1858gray",
+  "author": "Henry Gray, H. V. Carter (Anatomy, 1858)",
+  "what": "tongue from above",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/anatomydescripti1858gray",
+  "alpha": true
+ },
  "top-hat": {
   "picture": "~/.cache/bentfables/sources/puppets/top-hat.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Top-hat-vector-illustration/16640.html",
@@ -8077,6 +9562,33 @@
   "what": "Top hat vector illustration",
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/16640"
+ },
+ "top-hat-rider": {
+  "picture": "~/.cache/bentfables/sources/puppets/top-hat-rider.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n188",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "rider in a top hat on a trotting horse, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n188_w2800.jpg",
+  "alpha": true
+ },
+ "torn-paper": {
+  "picture": "~/.cache/bentfables/sources/puppets/torn-paper.png",
+  "page": "https://www.metmuseum.org/art/collection/search/363395",
+  "author": "Anonymous, British, 19th century",
+  "what": "torn paper",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/363395",
+  "alpha": true
+ },
+ "torn-paper-corner": {
+  "picture": "~/.cache/bentfables/sources/puppets/torn-paper-corner.png",
+  "page": "https://www.metmuseum.org/art/collection/search/363395",
+  "author": "Anonymous, British, 19th century",
+  "what": "paper with a torn corner",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/363395",
+  "alpha": true
  },
  "tortoise": {
   "picture": "~/.cache/bentfables/sources/puppets/tortoise.png",
@@ -8093,6 +9605,14 @@
   "what": "Toucan (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Toucan_%28PSF%29.png/1920px-Toucan_%28PSF%29.png"
+ },
+ "toucan-perched": {
+  "picture": "~/.cache/bentfables/sources/puppets/toucan-perched.png",
+  "page": "https://archive.org/details/brehmsthierleben0201breh/page/n209",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "toucan, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1878)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0201breh/page/n209_w2800.jpg"
  },
  "tough-guy": {
   "picture": "~/.cache/bentfables/sources/puppets/tough-guy.png",
@@ -8117,6 +9637,15 @@
   "what": "Towhee (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Towhee_%28PSF%29.png/1920px-Towhee_%28PSF%29.png"
+ },
+ "town-roofs": {
+  "picture": "~/.cache/bentfables/sources/puppets/town-roofs.png",
+  "page": "https://archive.org/details/atmosphere00flamiala",
+  "author": "C. Flammarion (The Atmosphere, 1874)",
+  "what": "row of roofs in a town",
+  "licence": "Public domain",
+  "url": "https://archive.org/details/atmosphere00flamiala",
+  "alpha": true
  },
  "toy-robot": {
   "picture": "~/.cache/bentfables/sources/puppets/toy-robot.png",
@@ -8149,6 +9678,23 @@
   "what": "Trampoline (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Trampoline_%28PSF%29.png/1920px-Trampoline_%28PSF%29.png"
+ },
+ "trapeze-flyer": {
+  "picture": "~/.cache/bentfables/sources/puppets/trapeze-flyer.png",
+  "page": "https://openclipart.org/detail/283635/trapeze-artist",
+  "author": "Firkin (Openclipart)",
+  "what": "trapeze artist",
+  "licence": "CC0",
+  "url": "https://openclipart.org/image/2000px/283635"
+ },
+ "trapeze-girl": {
+  "picture": "~/.cache/bentfables/sources/puppets/trapeze-girl.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n306",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "girl standing on a trapeze, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n306_w2800.jpg",
+  "alpha": true
  },
  "trellis": {
   "picture": "~/.cache/bentfables/sources/puppets/trellis.png",
@@ -8207,6 +9753,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Trombone_2_%28PSF%29.png/1920px-Trombone_2_%28PSF%29.png"
  },
+ "tropicbird-gliding": {
+  "picture": "~/.cache/bentfables/sources/puppets/tropicbird-gliding.png",
+  "page": "https://archive.org/details/reptilesbirdspo00figu/page/n277",
+  "author": "Figuier, Louis, 1819-1894",
+  "what": "tropicbird flying, from \u201cReptiles and birds. A popular account of the various orders\u201d (1873)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/reptilesbirdspo00figu/page/n277_w2800.jpg",
+  "alpha": true
+ },
  "trough": {
   "picture": "~/.cache/bentfables/sources/puppets/trough.png",
   "page": "https://commons.wikimedia.org/wiki/File:Trough_(PSF).png",
@@ -8246,6 +9801,15 @@
   "what": "Antique suitcase vector image",
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/74588"
+ },
+ "trunk-fir": {
+  "picture": "~/.cache/bentfables/sources/puppets/trunk-fir.png",
+  "page": "https://www.loc.gov/item/2017744409/",
+  "author": "Russell Lee",
+  "what": "thick trunk of a fir tree with a cut at its foot",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017744409/",
+  "alpha": true
  },
  "tuba": {
   "picture": "~/.cache/bentfables/sources/puppets/trumpet.png",
@@ -8320,6 +9884,14 @@
   "what": "Turkey Buzzard (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Turkey_Buzzard_%28PSF%29.png/1920px-Turkey_Buzzard_%28PSF%29.png"
+ },
+ "turkey-vulture-walking": {
+  "picture": "~/.cache/bentfables/sources/puppets/turkey-vulture-walking.png",
+  "page": "https://archive.org/details/brehmsthierleben0202breh/page/n81",
+  "author": "Brehm, Alfred Edmund, 1829-1884",
+  "what": "turkey vulture walking, from \u201cBrehms thierleben, allgemeine kunde des thierreichs\u201d (1879)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/brehmsthierleben0202breh/page/n81_w2800.jpg"
  },
  "turtle-dove": {
   "picture": "~/.cache/bentfables/sources/puppets/turtle-dove.png",
@@ -8631,6 +10203,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Water_spaniel_%28PSF-W1030004_%28cropped%29%29.png/1920px-Water_spaniel_%28PSF-W1030004_%28cropped%29%29.png"
  },
+ "water-top-long": {
+  "picture": "~/.cache/bentfables/sources/puppets/water-top-long.png",
+  "page": "https://images.nasa.gov/details/KSC-01pp1033",
+  "author": "NASA",
+  "what": "water with ripples, joined to its mirror image so that the ends match",
+  "licence": "Public domain",
+  "url": "https://images.nasa.gov/details/KSC-01pp1033",
+  "alpha": true
+ },
  "water-wheel": {
   "picture": "~/.cache/bentfables/sources/puppets/water-wheel.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Water-wheel/64621.html",
@@ -8826,6 +10407,15 @@
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Willet_%28line_art%29_%28PSF-W1030005_%28cropped%29%29.png/1920px-Willet_%28line_art%29_%28PSF-W1030005_%28cropped%29%29.png"
  },
+ "wind-cherub": {
+  "picture": "~/.cache/bentfables/sources/puppets/wind-cherub.png",
+  "page": "https://www.metmuseum.org/art/collection/search/336031",
+  "author": "Crispijn de Passe the Elder",
+  "what": "cherub with a horn who blows a cloud",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/336031",
+  "alpha": true
+ },
  "windmill": {
   "picture": "~/.cache/bentfables/sources/puppets/windmill.png",
   "page": "https://publicdomainvectors.org/en/free-clipart/Windmill-vector-symbol/3469.html",
@@ -8834,6 +10424,69 @@
   "licence": "CC0",
   "url": "https://publicdomainvectors.org/download/3469"
  },
+ "window-broken": {
+  "picture": "~/.cache/bentfables/sources/puppets/window-broken.png",
+  "page": "https://www.loc.gov/item/2017689316/",
+  "author": "John Vachon",
+  "what": "broken window panes",
+  "licence": "Public domain",
+  "url": "https://www.loc.gov/item/2017689316/",
+  "alpha": true
+ },
+ "window-carved-frame": {
+  "picture": "~/.cache/bentfables/sources/puppets/window-carved-frame.png",
+  "page": "https://publicdomainvectors.org/en/free-clipart/Russian-window/53223.html",
+  "author": "publicdomainvectors.org",
+  "what": "window with a carved wooden frame",
+  "licence": "CC0",
+  "url": "https://publicdomainvectors.org/en/free-clipart/Russian-window/53223.html",
+  "alpha": true
+ },
+ "window-casement": {
+  "picture": "~/.cache/bentfables/sources/puppets/window-casement.png",
+  "page": "https://clevelandart.org/art/1984.11",
+  "author": "Frank Lloyd Wright (American, 1867\u20131959); Linden Glass Co. (American)",
+  "what": "tall casement window",
+  "licence": "CC0",
+  "url": "https://clevelandart.org/art/1984.11",
+  "alpha": true
+ },
+ "window-church": {
+  "picture": "~/.cache/bentfables/sources/puppets/window-church.png",
+  "page": "https://openclipart.org/detail/232116/church-window-3",
+  "author": "Firkin",
+  "what": "church window with lattice panes",
+  "licence": "CC0",
+  "url": "https://openclipart.org/detail/232116/church-window-3",
+  "gap": 4
+ },
+ "window-gothic": {
+  "picture": "~/.cache/bentfables/sources/puppets/window-gothic.png",
+  "page": "https://openclipart.org/detail/261897/flamboyant",
+  "author": "Firkin",
+  "what": "gothic window",
+  "licence": "CC0",
+  "url": "https://openclipart.org/detail/261897/flamboyant",
+  "gap": 4
+ },
+ "window-gothic-night": {
+  "picture": "~/.cache/bentfables/sources/puppets/window-gothic-night.png",
+  "page": "https://openclipart.org/detail/261897/flamboyant",
+  "author": "Firkin",
+  "what": "gothic window with dark panes (panes printed light on dark)",
+  "licence": "CC0",
+  "url": "https://openclipart.org/detail/261897/flamboyant",
+  "alpha": true
+ },
+ "window-leaded": {
+  "picture": "~/.cache/bentfables/sources/puppets/window-leaded.png",
+  "page": "https://www.metmuseum.org/art/collection/search/20531",
+  "author": "John Scott Bradstreet",
+  "what": "wide window with leaded panes",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/20531",
+  "alpha": true
+ },
  "windsor-chair": {
   "picture": "~/.cache/bentfables/sources/puppets/windsor-chair.png",
   "page": "https://commons.wikimedia.org/wiki/File:Windsor_Chair_(PSF).png",
@@ -8841,6 +10494,15 @@
   "what": "Windsor Chair (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Windsor_Chair_%28PSF%29.png/1920px-Windsor_Chair_%28PSF%29.png"
+ },
+ "winged-flyer": {
+  "picture": "~/.cache/bentfables/sources/puppets/winged-flyer.png",
+  "page": "https://archive.org/details/acrobatsmounteba00lero/page/n273",
+  "author": "Le Roux, Hugues, 1860-1925",
+  "what": "flying girl with wings, from \u201cAcrobats and mountebanks\u201d (1890)",
+  "licence": "Public domain",
+  "url": "https://archive.org/download/acrobatsmounteba00lero/page/n273_w2800.jpg",
+  "alpha": true
  },
  "winged-hourglass": {
   "picture": "~/.cache/bentfables/sources/puppets/winged-hourglass.png",

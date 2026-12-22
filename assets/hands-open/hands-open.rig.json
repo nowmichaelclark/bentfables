@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hands-open",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        652,
+        543
+      ],
+      "at": [
+        658,
+        549
+      ],
+      "z": 4
+    }
+  ]
+}

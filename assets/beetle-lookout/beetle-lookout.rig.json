@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "beetle-lookout",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        264,
+        369
+      ],
+      "at": [
+        610,
+        467
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        564,
+        224
+      ],
+      "at": [
+        244,
+        208
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

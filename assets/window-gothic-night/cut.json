@@ -1,0 +1,25 @@
+{
+  "figure": "window-gothic-night",
+  "source": {
+    "path": "~/.cache/bentfables/sources/window-gothic-night-flat.png",
+    "page": "https://openclipart.org/detail/261897/flamboyant",
+    "author": "Firkin",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "8dda3a1aa7540d9938e817e9a9b6e7637455381a0c2ce369a735e2e45c5e5ca6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "aecaa3351a139c9584bcb3298bf4e89628ff2c6968dd7f5b17de17a1397dc114"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

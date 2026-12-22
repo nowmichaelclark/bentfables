@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "door-frame",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        619,
+        719
+      ],
+      "at": [
+        625,
+        725
+      ],
+      "z": 4
+    }
+  ]
+}

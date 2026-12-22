@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stone-mouth",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        664,
+        360
+      ],
+      "at": [
+        670,
+        366
+      ],
+      "z": 4
+    }
+  ]
+}

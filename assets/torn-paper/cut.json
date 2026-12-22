@@ -1,0 +1,25 @@
+{
+  "figure": "torn-paper",
+  "source": {
+    "path": "~/.cache/bentfables/sources/torn-paper-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/363395",
+    "author": "Anonymous, British, 19th century",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "31199d2db7492025c133005545210d3a86707e58b7f71a36d15920cf9ede8783"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "9b41f448e1b6f7285c52577899639c585e67774f25a8ea4faad32147a6d99cab"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

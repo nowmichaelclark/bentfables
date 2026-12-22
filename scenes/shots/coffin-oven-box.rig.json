@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "coffin-oven-box",
+ "parts": [
+  {
+   "name": "p",
+   "file": "coffin-oven-box-p.png",
+   "pin": [
+    2,
+    201
+   ],
+   "at": [
+    20,
+    430
+   ],
+   "z": 0
+  }
+ ]
+}

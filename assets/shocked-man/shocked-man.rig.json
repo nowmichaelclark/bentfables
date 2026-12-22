@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shocked-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        200,
+        421
+      ],
+      "at": [
+        287,
+        754
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        174,
+        334
+      ],
+      "at": [
+        320,
+        15
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "rarm",
+      "file": "parts/rarm.png",
+      "parent": "body",
+      "pin": [
+        52,
+        49
+      ],
+      "at": [
+        385,
+        66
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "larm",
+      "file": "parts/larm.png",
+      "parent": "body",
+      "pin": [
+        142,
+        58
+      ],
+      "at": [
+        171,
+        197
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hat",
+      "file": "parts/hat.png",
+      "parent": "head",
+      "pin": [
+        86,
+        135
+      ],
+      "at": [
+        257,
+        135
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        14
+      ]
+    }
+  ]
+}

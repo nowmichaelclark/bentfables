@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "jellyfish-frilled",
+  "parts": [
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        283,
+        129
+      ],
+      "at": [
+        322,
+        402
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        329,
+        204
+      ],
+      "at": [
+        344,
+        218
+      ],
+      "z": 4
+    }
+  ]
+}

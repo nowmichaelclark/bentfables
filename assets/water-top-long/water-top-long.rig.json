@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "water-top-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1893,
+        220
+      ],
+      "at": [
+        1893,
+        220
+      ],
+      "z": 4
+    }
+  ]
+}

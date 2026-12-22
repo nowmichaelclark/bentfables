@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "star-burst",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        518,
+        406
+      ],
+      "at": [
+        527,
+        413
+      ],
+      "z": 4
+    }
+  ]
+}

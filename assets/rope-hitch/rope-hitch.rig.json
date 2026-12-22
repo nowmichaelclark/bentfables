@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rope-hitch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        715,
+        282
+      ],
+      "at": [
+        722,
+        288
+      ],
+      "z": 4
+    }
+  ]
+}

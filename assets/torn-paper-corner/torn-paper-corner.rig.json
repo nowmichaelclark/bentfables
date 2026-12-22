@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "torn-paper-corner",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        704,
+        601
+      ],
+      "at": [
+        711,
+        607
+      ],
+      "z": 4
+    }
+  ]
+}

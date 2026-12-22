@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "frame-tilt-sea",
+ "parts": [
+  {
+   "name": "p",
+   "file": "frame-tilt-sea-p.png",
+   "pin": [
+    650.0,
+    430.0
+   ],
+   "at": [
+    650.0,
+    430.0
+   ],
+   "z": 0
+  }
+ ]
+}

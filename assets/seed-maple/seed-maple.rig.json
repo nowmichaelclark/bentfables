@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "seed-maple",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        640,
+        177
+      ],
+      "at": [
+        650,
+        188
+      ],
+      "z": 4
+    }
+  ]
+}

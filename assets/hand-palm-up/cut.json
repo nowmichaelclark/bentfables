@@ -1,0 +1,23 @@
+{
+  "figure": "hand-palm-up",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-palm-up-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/191852",
+    "author": "Auguste Rodin",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1e5cbc5474524c2bca1aa96afe85d7d7713050b7610702d7210c921de9bba864"
+  },
+  "options": {
+    "jointed": "0037bf4403ac8401d9c176c79ae96a31c419f2ce9ba79b496ed2f84d1701d611"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

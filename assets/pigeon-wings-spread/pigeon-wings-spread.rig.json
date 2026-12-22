@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pigeon-wings-spread",
+  "parts": [
+    {
+      "name": "farwing",
+      "file": "parts/farwing.png",
+      "parent": "body",
+      "pin": [
+        105,
+        254
+      ],
+      "at": [
+        465,
+        584
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        255,
+        450
+      ],
+      "at": [
+        444,
+        464
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        378,
+        170
+      ],
+      "at": [
+        203,
+        616
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

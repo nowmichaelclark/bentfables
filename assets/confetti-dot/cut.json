@@ -1,0 +1,25 @@
+{
+  "figure": "confetti-dot",
+  "source": {
+    "path": "~/.cache/bentfables/sources/confetti-dot-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/892571",
+    "author": "James Bartram Nicholson",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "c529765517b468761fc5bbc91f5e4e60afd27f3de5e9deac6343766ca08d3088"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "cfd6057ce913752dc82f4bdb37463e44eaf73659e886a13fa23c53aaf0118a54"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

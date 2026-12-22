@@ -1,0 +1,23 @@
+{
+  "figure": "hand-hanging",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-hanging-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/191861",
+    "author": "Auguste Rodin",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "62a8ea53345dfeb8f567c7d3ed1d985189b9eda4400ec1b8193b984eaa1942e8"
+  },
+  "options": {
+    "jointed": "1eeb0defd53b9e3a854b2e49ce119e6a69b7dfd41d845fcbc1d592717d0bfadf"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clown-somersault",
+  "parts": [
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        62,
+        132
+      ],
+      "at": [
+        385,
+        99
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        204,
+        216
+      ],
+      "at": [
+        278,
+        277
+      ],
+      "z": 4
+    },
+    {
+      "name": "shin",
+      "file": "parts/shin.png",
+      "parent": "body",
+      "pin": [
+        141,
+        131
+      ],
+      "at": [
+        81,
+        84
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        114,
+        66
+      ],
+      "at": [
+        218,
+        384
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "theatre-front",
+  "source": {
+    "path": "~/.cache/bentfables/sources/theatre-front-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/395676",
+    "author": "Aim\u00e9 Chenavard",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "3660aed5b31e9b697b5a8177edd3a2ca947f03d278cb141d27fa6e3041543d6c"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2f8e553f94fdac15eca56f5fde0ef34549b502abdbd31c1a3495bfe2aaedd095"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

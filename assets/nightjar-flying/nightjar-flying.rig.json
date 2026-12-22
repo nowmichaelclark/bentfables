@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "nightjar-flying",
+  "parts": [
+    {
+      "name": "farwing",
+      "file": "parts/farwing.png",
+      "parent": "body",
+      "pin": [
+        478,
+        309
+      ],
+      "at": [
+        895,
+        43
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        852,
+        144
+      ],
+      "at": [
+        834,
+        195
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        566,
+        104
+      ],
+      "at": [
+        599,
+        385
+      ],
+      "z": 4
+    }
+  ]
+}

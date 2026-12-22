@@ -1,0 +1,25 @@
+{
+  "figure": "photo-dust-tall",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-dust-tall-flat.png",
+    "page": "https://images.nasa.gov/details/KSC01pp0824",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "8085a3a62bc34d396b0d9ea260179cde9ce4b872571c3d7a9ce0f213013207fb"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c2efb5e9156c09ed222066d00bf05a6de641754c5fb4d621137a8daa644678cd"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

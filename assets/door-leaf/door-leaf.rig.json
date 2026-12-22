@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "door-leaf",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        251,
+        484
+      ],
+      "at": [
+        257,
+        490
+      ],
+      "z": 4
+    }
+  ]
+}

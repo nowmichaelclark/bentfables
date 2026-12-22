@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "raven-big-beak",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        307,
+        396
+      ],
+      "at": [
+        322,
+        433
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        193,
+        170
+      ],
+      "at": [
+        508,
+        147
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

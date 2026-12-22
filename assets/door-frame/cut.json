@@ -1,0 +1,25 @@
+{
+  "figure": "door-frame",
+  "source": {
+    "path": "~/.cache/bentfables/sources/door-frame-flat.png",
+    "page": "https://www.loc.gov/item/2017759893/",
+    "author": "Theodor Jung",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d87700dd08c945634765db3b91a47bf0053ea03e26c583da050194ebef3a00c9"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "bab57acd8de6792d1c4545821f691b31006cb7bbbb175e13cb3e1092a80bea24"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

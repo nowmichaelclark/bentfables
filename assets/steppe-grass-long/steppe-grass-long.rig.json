@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "steppe-grass-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        2557,
+        581
+      ],
+      "at": [
+        2557,
+        581
+      ],
+      "z": 4
+    }
+  ]
+}

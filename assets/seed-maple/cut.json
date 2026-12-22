@@ -1,0 +1,25 @@
+{
+  "figure": "seed-maple",
+  "source": {
+    "path": "~/.cache/bentfables/sources/seed-maple-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-maple-seed/28310.html",
+    "author": "publicdomainvectors.org",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "310b475e347687a15c16696f95ac895c4bf998278448e95944aa94645749d46c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "dd2c2942c9d3211a512ef2ed8f7c99ba04cc6af823bc48c4a76afcbda263df56"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

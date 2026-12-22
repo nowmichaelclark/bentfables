@@ -1,0 +1,25 @@
+{
+  "figure": "brush-heap",
+  "source": {
+    "path": "~/.cache/bentfables/sources/brush-heap-flat.png",
+    "page": "https://www.loc.gov/item/2017789296/",
+    "author": "Russell Lee",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f1209da0ccb7a056394cab0324fb42b554f3a2b4258885c35be8883cf662b243"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "8b892ad0cdad876d7a8cdd8db074aa458250665f62fdc87f18fbbbc4cee8766d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

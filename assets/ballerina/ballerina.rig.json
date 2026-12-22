@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ballerina",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        329,
+        379
+      ],
+      "at": [
+        344,
+        545
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        32,
+        261
+      ],
+      "at": [
+        412,
+        111
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        10
+      ]
+    },
+    {
+      "name": "calf",
+      "file": "parts/calf.png",
+      "parent": "body",
+      "pin": [
+        70,
+        48
+      ],
+      "at": [
+        328,
+        750
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

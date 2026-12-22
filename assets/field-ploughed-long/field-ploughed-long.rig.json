@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "field-ploughed-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1764,
+        252
+      ],
+      "at": [
+        1764,
+        252
+      ],
+      "z": 4
+    }
+  ]
+}

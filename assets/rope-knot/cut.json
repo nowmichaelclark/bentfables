@@ -1,0 +1,25 @@
+{
+  "figure": "rope-knot",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rope-knot-flat.png",
+    "page": "https://archive.org/details/knotssplicesrope00verr",
+    "author": "A. Hyatt Verrill (Knots, Splices and Rope Work, 1912)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "35e57b6d28e6daa8c0709e8b80352824ab33796653aaf105dfdebd0eac62502f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3551d098b37807c41f0ca1b30f960c1fa8426d01e471700aecefc11051d75b74"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

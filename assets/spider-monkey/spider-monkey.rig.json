@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spider-monkey",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        230,
+        57
+      ],
+      "at": [
+        59,
+        269
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        185,
+        337
+      ],
+      "at": [
+        475,
+        53
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        270,
+        224
+      ],
+      "at": [
+        455,
+        572
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        145,
+        76
+      ],
+      "at": [
+        84,
+        127
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

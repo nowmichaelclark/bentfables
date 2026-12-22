@@ -1,0 +1,25 @@
+{
+  "figure": "feather-ostrich",
+  "source": {
+    "path": "~/.cache/bentfables/sources/feather-ostrich-flat.png",
+    "page": "https://archive.org/details/birditsformfunct00beeb",
+    "author": "C. William Beebe (The Bird, its Form and Function, 1906)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "372295b7e96c1a5606dfbb0ac6ec7394860611e03bccb1214727b1fa19d6af8e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4c50701ea476e263a10a8cb08a5a51e6f9962c10cb466ce93b4622ab9caaafd9"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

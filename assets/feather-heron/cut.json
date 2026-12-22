@@ -1,0 +1,25 @@
+{
+  "figure": "feather-heron",
+  "source": {
+    "path": "~/.cache/bentfables/sources/feather-heron-flat.png",
+    "page": "https://archive.org/details/birditsformfunct00beeb",
+    "author": "C. William Beebe (The Bird, its Form and Function, 1906)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "89c5a4e940ed3170ddd48a93ec04eedb06772488768599dbdf3c31e204183c52"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3286328474d4cb504c6b1bd25280382bdc8a5f1eb5e17196645ca96e03484287"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

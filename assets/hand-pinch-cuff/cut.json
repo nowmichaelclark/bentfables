@@ -1,0 +1,25 @@
+{
+  "figure": "hand-pinch-cuff",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-pinch-cuff-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/12962",
+    "author": "Henry Bursill (Hand Shadows, 1859)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "22d57cdefd86c59a1ee1c133c9a5675e15fa102f7035fac0b48b37a2ffbf7f54"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "73e184818e6ba0df449f972ae3a0b77e3bb4d070ddb8a00d1caec3d32dc21189"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-two-fingers",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        337,
+        673
+      ],
+      "at": [
+        344,
+        679
+      ],
+      "z": 4
+    }
+  ]
+}

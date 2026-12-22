@@ -1,0 +1,25 @@
+{
+  "figure": "photo-steam-ball",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-steam-ball-flat.png",
+    "page": "https://images.nasa.gov/details/41d-03085",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "420d51d55dad77ca75c84ec0bd4087df4fb34ba8beebeaf99314bda3a446905f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4d332f9b53639d19a1378d40034b5266fee05b820a5cd9c2d97c25f56a62618c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

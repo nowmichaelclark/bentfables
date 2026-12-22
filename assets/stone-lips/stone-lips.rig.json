@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stone-lips",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        615,
+        597
+      ],
+      "at": [
+        621,
+        603
+      ],
+      "z": 4
+    }
+  ]
+}

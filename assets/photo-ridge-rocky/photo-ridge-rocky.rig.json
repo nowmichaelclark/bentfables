@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-ridge-rocky",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1023,
+        789
+      ],
+      "at": [
+        1029,
+        795
+      ],
+      "z": 4
+    }
+  ]
+}

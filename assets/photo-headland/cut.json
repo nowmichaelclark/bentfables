@@ -1,0 +1,25 @@
+{
+  "figure": "photo-headland",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-headland-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/264900",
+    "author": "Carleton E. Watkins",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "aedd52872423253abb767cbb725236605775e09e15738dcfb748552888f7b457"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f2091a3f5a734f27bc0471669c2181191177935301a1b496c4a08e834daa31db"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "plunging-diver",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        180,
+        115
+      ],
+      "at": [
+        447,
+        268
+      ],
+      "z": 4
+    },
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        298,
+        77
+      ],
+      "at": [
+        45,
+        164
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        73,
+        194
+      ],
+      "at": [
+        329,
+        55
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

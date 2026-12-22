@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rock-mossy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        780,
+        378
+      ],
+      "at": [
+        786,
+        384
+      ],
+      "z": 4
+    }
+  ]
+}

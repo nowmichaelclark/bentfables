@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "seed-birch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        542,
+        401
+      ],
+      "at": [
+        550,
+        409
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ringmaster",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        223,
+        457
+      ],
+      "at": [
+        432,
+        666
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        299,
+        77
+      ],
+      "at": [
+        105,
+        123
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "cane",
+      "file": "parts/cane.png",
+      "parent": "body",
+      "pin": [
+        44,
+        42
+      ],
+      "at": [
+        404,
+        306
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        98,
+        218
+      ],
+      "at": [
+        228,
+        23
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

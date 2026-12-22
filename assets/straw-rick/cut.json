@@ -1,0 +1,25 @@
+{
+  "figure": "straw-rick",
+  "source": {
+    "path": "~/.cache/bentfables/sources/straw-rick-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/722456",
+    "author": "Jean Ferdinand Chaigneau",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "56e1f00a4debde4c6ed7c71c5287cc0c9aa0905469001d69ccd937e850d92aae"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "acc7002a79b5bdce0f722ad8950ecee79552a1421eaa56e8bbefeebe2a3c9547"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

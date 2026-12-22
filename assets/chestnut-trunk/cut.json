@@ -1,0 +1,25 @@
+{
+  "figure": "chestnut-trunk",
+  "source": {
+    "path": "~/.cache/bentfables/sources/chestnut-trunk-flat.png",
+    "page": "https://archive.org/details/artisticanatomyo00cole",
+    "author": "Rex Vicat Cole (The Artistic Anatomy of Trees)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "621ebec99fbefea8551fa7871b70c37c308582ed2c4e679b97d4ab11a41ff193"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7ab77e9c25858bfec0c5d290785e12efab57c0ae919b2bdc095094ec7643c2cc"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

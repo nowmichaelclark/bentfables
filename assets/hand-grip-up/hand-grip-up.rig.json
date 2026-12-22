@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-grip-up",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        298,
+        711
+      ],
+      "at": [
+        304,
+        717
+      ],
+      "z": 4
+    }
+  ]
+}

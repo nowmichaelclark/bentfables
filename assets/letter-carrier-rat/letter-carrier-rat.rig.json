@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "letter-carrier-rat",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        113,
+        49
+      ],
+      "at": [
+        80,
+        629
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        423,
+        511
+      ],
+      "at": [
+        470,
+        526
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        64,
+        46
+      ],
+      "at": [
+        397,
+        384
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        68,
+        176
+      ],
+      "at": [
+        574,
+        175
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

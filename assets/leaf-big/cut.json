@@ -1,0 +1,25 @@
+{
+  "figure": "leaf-big",
+  "source": {
+    "path": "~/.cache/bentfables/sources/leaf-big-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/286724",
+    "author": "William Henry Fox Talbot",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "62982ef4e7178e5b119b4505fd70284cf145e4a9c410c39dfd80521e62d5f2ed"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6f8ff00eecbf92f5db54f48db1c1e5d7b67c1a9a812788e883155cac5447534f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

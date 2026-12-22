@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clay-bank",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        741,
+        429
+      ],
+      "at": [
+        747,
+        435
+      ],
+      "z": 4
+    }
+  ]
+}

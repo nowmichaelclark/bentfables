@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "frame-crow-night",
+ "parts": [
+  {
+   "name": "p",
+   "file": "frame-crow-night-p.png",
+   "pin": [
+    500,
+    630
+   ],
+   "at": [
+    500,
+    630
+   ],
+   "z": 0
+  }
+ ]
+}

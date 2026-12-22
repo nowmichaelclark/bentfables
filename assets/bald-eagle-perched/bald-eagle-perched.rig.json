@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bald-eagle-perched",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        321,
+        474
+      ],
+      "at": [
+        513,
+        653
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        121,
+        182
+      ],
+      "at": [
+        371,
+        19
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

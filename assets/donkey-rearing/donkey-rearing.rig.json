@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "donkey-rearing",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        210,
+        480
+      ],
+      "at": [
+        224,
+        645
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        157,
+        182
+      ],
+      "at": [
+        236,
+        31
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "forelegs",
+      "file": "parts/forelegs.png",
+      "parent": "body",
+      "pin": [
+        65,
+        65
+      ],
+      "at": [
+        357,
+        273
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

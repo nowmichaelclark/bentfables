@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bat-gliding",
+  "parts": [
+    {
+      "name": "lwing",
+      "file": "parts/lwing.png",
+      "parent": "body",
+      "pin": [
+        474,
+        135
+      ],
+      "at": [
+        32,
+        208
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        12
+      ]
+    },
+    {
+      "name": "rwing",
+      "file": "parts/rwing.png",
+      "parent": "body",
+      "pin": [
+        106,
+        255
+      ],
+      "at": [
+        224,
+        146
+      ],
+      "z": -1,
+      "limit": [
+        -12,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        179,
+        186
+      ],
+      "at": [
+        635,
+        339
+      ],
+      "z": 4
+    }
+  ]
+}

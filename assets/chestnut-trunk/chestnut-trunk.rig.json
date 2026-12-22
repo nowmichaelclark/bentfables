@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "chestnut-trunk",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        447,
+        1040
+      ],
+      "at": [
+        454,
+        1046
+      ],
+      "z": 4
+    }
+  ]
+}

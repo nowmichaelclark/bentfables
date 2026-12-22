@@ -1,0 +1,25 @@
+{
+  "figure": "stone-mouth",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stone-mouth-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/545904",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "0d5d74e526d210413dfaaa4fe3eaeb1e32512e7c229ad0bfdc7c982cc867819e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "aa73bbd35379e823ea4b8e51f2b54c7f097ded93dbd7301c66b7da7aced8deef"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

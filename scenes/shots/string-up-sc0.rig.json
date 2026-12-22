@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "string-up-sc0",
+ "parts": [
+  {
+   "name": "t",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     9,
+     2000
+    ]
+   },
+   "grey": 0.92,
+   "pin": [
+    4,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

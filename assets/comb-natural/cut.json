@@ -1,0 +1,25 @@
+{
+  "figure": "comb-natural",
+  "source": {
+    "path": "~/.cache/bentfables/sources/comb-natural-flat.png",
+    "page": "https://archive.org/details/abcxyzofbeecultu00root",
+    "author": "A. I. Root (The ABC and XYZ of Bee Culture, 1910)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d3b9f336477fd9bc9d5effd6a4c5980c3e4ab6f319aa79a978a2a328cb10ccd2"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "dbfea64636684f4ab2860c1f7f132671cc0c90510ed00c93ec6560c3816c419a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

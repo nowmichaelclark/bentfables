@@ -1,0 +1,25 @@
+{
+  "figure": "torn-paper-corner",
+  "source": {
+    "path": "~/.cache/bentfables/sources/torn-paper-corner-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/363395",
+    "author": "Anonymous, British, 19th century",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e52f773c26d269f3bf4ab27120ea20f4e396883fe0f91aaf11f00a06116c3206"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4ad9aad7b40eb62444e7f4d1de3a5cbd4c3acab01a9f0c1e68f4bafaf794c3d2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

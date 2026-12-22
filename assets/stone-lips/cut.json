@@ -1,0 +1,25 @@
+{
+  "figure": "stone-lips",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stone-lips-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/544514",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "ee9b7fd71f27df4fdafd64c7b0cb528e6f080d80f49f5f0387c676d7d9c99301"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2f2d187b9dcf663ea408c1dd616d4e2e0348d183593f39d6b7278f1a637f07de"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

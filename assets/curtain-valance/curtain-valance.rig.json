@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "curtain-valance",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1185,
+        171
+      ],
+      "at": [
+        1191,
+        177
+      ],
+      "z": 4
+    }
+  ]
+}

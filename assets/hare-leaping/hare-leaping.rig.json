@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hare-leaping",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        305,
+        119
+      ],
+      "at": [
+        540,
+        286
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        104,
+        204
+      ],
+      "at": [
+        521,
+        51
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hindleg",
+      "file": "parts/hindleg.png",
+      "parent": "body",
+      "pin": [
+        301,
+        69
+      ],
+      "at": [
+        80,
+        129
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "foreleg",
+      "file": "parts/foreleg.png",
+      "parent": "body",
+      "pin": [
+        79,
+        79
+      ],
+      "at": [
+        511,
+        201
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

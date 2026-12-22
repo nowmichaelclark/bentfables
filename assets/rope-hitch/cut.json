@@ -1,0 +1,25 @@
+{
+  "figure": "rope-hitch",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rope-hitch-flat.png",
+    "page": "https://archive.org/details/knotssplicesrope00verr",
+    "author": "A. Hyatt Verrill (Knots, Splices and Rope Work, 1912)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f8b78abe9ae7f3f8dacd26cb955f2628f397b011642932433f6c8d44fa86974e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4be781288f12575ad3a01117e71832d83bbb30c34d2b8702fc4bb658c329dce2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

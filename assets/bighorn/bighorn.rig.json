@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bighorn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        329,
+        281
+      ],
+      "at": [
+        423,
+        496
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        139,
+        227
+      ],
+      "at": [
+        59,
+        26
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "fore",
+      "file": "parts/fore.png",
+      "parent": "body",
+      "pin": [
+        90,
+        36
+      ],
+      "at": [
+        228,
+        275
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hind",
+      "file": "parts/hind.png",
+      "parent": "body",
+      "pin": [
+        104,
+        53
+      ],
+      "at": [
+        517,
+        275
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

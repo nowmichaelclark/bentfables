@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "king-vulture",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        398,
+        392
+      ],
+      "at": [
+        412,
+        461
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        106,
+        145
+      ],
+      "at": [
+        704,
+        90
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

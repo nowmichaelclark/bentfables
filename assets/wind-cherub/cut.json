@@ -1,0 +1,25 @@
+{
+  "figure": "wind-cherub",
+  "source": {
+    "path": "~/.cache/bentfables/sources/wind-cherub-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/336031",
+    "author": "Crispijn de Passe the Elder",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "7998ebf9901ae21f6be76621db207399360ffc4a323b81802de491a5c00e001e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "ce35c39a7e79b16956e67bf30b66228028578bfcc9adc233973797d3d058739b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

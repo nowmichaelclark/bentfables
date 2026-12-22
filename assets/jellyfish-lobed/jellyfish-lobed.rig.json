@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "jellyfish-lobed",
+  "parts": [
+    {
+      "name": "larm",
+      "file": "parts/larm.png",
+      "parent": "body",
+      "pin": [
+        156,
+        81
+      ],
+      "at": [
+        205,
+        171
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "rarm",
+      "file": "parts/rarm.png",
+      "parent": "body",
+      "pin": [
+        98,
+        72
+      ],
+      "at": [
+        769,
+        168
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        472,
+        186
+      ],
+      "at": [
+        486,
+        200
+      ],
+      "z": 4
+    }
+  ]
+}

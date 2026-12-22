@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sleeper-small-bed",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        574,
+        326
+      ],
+      "at": [
+        652,
+        341
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        124,
+        161
+      ],
+      "at": [
+        427,
+        211
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

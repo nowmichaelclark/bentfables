@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bull-costume",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        36,
+        338
+      ],
+      "at": [
+        680,
+        31
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "foreleg",
+      "file": "parts/foreleg.png",
+      "parent": "body",
+      "pin": [
+        221,
+        63
+      ],
+      "at": [
+        124,
+        451
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "midleg",
+      "file": "parts/midleg.png",
+      "parent": "body",
+      "pin": [
+        77,
+        56
+      ],
+      "at": [
+        363,
+        456
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "hindlegs",
+      "file": "parts/hindlegs.png",
+      "parent": "body",
+      "pin": [
+        97,
+        83
+      ],
+      "at": [
+        612,
+        392
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        395,
+        246
+      ],
+      "at": [
+        506,
+        568
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        224,
+        333
+      ],
+      "at": [
+        194,
+        208
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

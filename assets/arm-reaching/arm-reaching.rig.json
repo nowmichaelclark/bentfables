@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "arm-reaching",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        486,
+        776
+      ],
+      "at": [
+        492,
+        782
+      ],
+      "z": 4
+    }
+  ]
+}

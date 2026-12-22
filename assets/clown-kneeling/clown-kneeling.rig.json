@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clown-kneeling",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        413,
+        445
+      ],
+      "at": [
+        477,
+        722
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        173,
+        303
+      ],
+      "at": [
+        230,
+        40
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        67,
+        253
+      ],
+      "at": [
+        388,
+        289
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

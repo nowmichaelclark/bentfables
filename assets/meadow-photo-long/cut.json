@@ -1,0 +1,25 @@
+{
+  "figure": "meadow-photo-long",
+  "source": {
+    "path": "~/.cache/bentfables/sources/meadow-photo-long-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-20160830-PH_JBS02_0006",
+    "author": "NASA/Ben Smegelsky",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "053698eac976ead48b93e9fe02eecdf6f079369a8bae1062ae6e9ec8ddc09532"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "37f7cc9ff304d843df54f4325967ef406f4e1fd58757e9b9a1f4e44fb8f3a86d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

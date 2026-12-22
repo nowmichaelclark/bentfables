@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lizard-lady",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        70,
+        68
+      ],
+      "at": [
+        211,
+        528
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        163,
+        281
+      ],
+      "at": [
+        180,
+        438
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        147,
+        163
+      ],
+      "at": [
+        156,
+        23
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

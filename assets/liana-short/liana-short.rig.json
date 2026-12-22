@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "liana-short",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        247,
+        477
+      ],
+      "at": [
+        247,
+        477
+      ],
+      "z": 4
+    }
+  ]
+}

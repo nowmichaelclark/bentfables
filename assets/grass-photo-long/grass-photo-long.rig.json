@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grass-photo-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        2593,
+        404
+      ],
+      "at": [
+        2593,
+        404
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "coffin",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        687,
+        344
+      ],
+      "at": [
+        700,
+        355
+      ],
+      "z": 4
+    }
+  ]
+}

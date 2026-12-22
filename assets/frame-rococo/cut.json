@@ -1,0 +1,25 @@
+{
+  "figure": "frame-rococo",
+  "source": {
+    "path": "~/.cache/bentfables/sources/frame-rococo-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/203899",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "41c938b616ae8add80689ab565329abc3ade379602e0688c5d0a34f4ef373b33"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "1d8b6102397c01770a133b352a1365bf0042a3cb465c4beeb96f958501563571"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

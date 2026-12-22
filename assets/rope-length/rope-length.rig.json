@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rope-length",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        514,
+        330
+      ],
+      "at": [
+        520,
+        336
+      ],
+      "z": 4
+    }
+  ]
+}

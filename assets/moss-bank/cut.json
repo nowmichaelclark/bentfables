@@ -1,0 +1,25 @@
+{
+  "figure": "moss-bank",
+  "source": {
+    "path": "~/.cache/bentfables/sources/moss-bank-flat.png",
+    "page": "https://archive.org/details/naturalhistory01kern",
+    "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "4d4a2957d9d9ede9ab4cf2b096df1812429a5097d7bcd4952531c93ff5e756d0"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "cc65366b4bef59486809f268785d332dd9e4f120a1cebfe5d7edc6b3eb898f95"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

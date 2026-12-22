@@ -1,0 +1,25 @@
+{
+  "figure": "feather-owl",
+  "source": {
+    "path": "~/.cache/bentfables/sources/feather-owl-flat.png",
+    "page": "https://archive.org/details/birditsformfunct00beeb",
+    "author": "C. William Beebe (The Bird, its Form and Function, 1906)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "cf8e45c16a3e6a10575c311320dea6facd00e10fda1d1f932021943f5448a6f9"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7e1c03e46ba29b376da515f3f856ad08ca1eec06af20c2573c1a9bfe924f90d9"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

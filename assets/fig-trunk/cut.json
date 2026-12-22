@@ -1,0 +1,25 @@
+{
+  "figure": "fig-trunk",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fig-trunk-flat.png",
+    "page": "https://archive.org/details/naturalhistory01kern",
+    "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0840fd59f234ab15d032a528f7ce3ffe69433bda9783a754fab55c8e7fd639a6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "982f28393dde28f2379d51ca7798e6bf09f6bd0b1b3ec4aac956f6dcd024f77b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

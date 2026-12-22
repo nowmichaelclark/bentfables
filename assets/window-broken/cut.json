@@ -1,0 +1,25 @@
+{
+  "figure": "window-broken",
+  "source": {
+    "path": "~/.cache/bentfables/sources/window-broken-flat.png",
+    "page": "https://www.loc.gov/item/2017689316/",
+    "author": "John Vachon",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ed1bf00a7b765041b8ea58a88665acb904105b21a2d07c75d62ff5cdd905cc2c"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d0a35e001e5f62aaa0d90754c9e5d3a550b73968f840660f477b08d097010076"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

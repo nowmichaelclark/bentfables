@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "frame-crow-neck",
+ "parts": [
+  {
+   "name": "p",
+   "file": "frame-crow-neck-p.png",
+   "pin": [
+    898,
+    270
+   ],
+   "at": [
+    900,
+    270
+   ],
+   "z": 0
+  }
+ ]
+}

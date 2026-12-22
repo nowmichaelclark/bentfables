@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sitting-jumper",
+  "parts": [
+    {
+      "name": "feet",
+      "file": "parts/feet.png",
+      "parent": "body",
+      "pin": [
+        98,
+        94
+      ],
+      "at": [
+        150,
+        444
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        179,
+        226
+      ],
+      "at": [
+        196,
+        378
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        77,
+        152
+      ],
+      "at": [
+        189,
+        17
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

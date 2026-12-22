@@ -1,0 +1,25 @@
+{
+  "figure": "hand-holding-card",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-holding-card-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-hand-holding-a-blank-card/21745.html",
+    "author": "publicdomainvectors.org",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "df5ddc47851da484d236686f2ba592119363bf276493a97d114aa3a2c9c6565c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "6d4c743b8a64d416fc7da9c58192f16dc72719da0affb1650a88c573bd270c45"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

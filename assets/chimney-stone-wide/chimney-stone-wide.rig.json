@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "chimney-stone-wide",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        214,
+        642
+      ],
+      "at": [
+        220,
+        648
+      ],
+      "z": 4
+    }
+  ]
+}

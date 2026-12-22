@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "four-poster-bed",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        796,
+        639
+      ],
+      "at": [
+        802,
+        645
+      ],
+      "z": 4
+    }
+  ]
+}

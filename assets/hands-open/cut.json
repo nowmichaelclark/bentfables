@@ -1,0 +1,25 @@
+{
+  "figure": "hands-open",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hands-open-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/12962",
+    "author": "Henry Bursill (Hand Shadows, 1859)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "67801f6d056dd5168c1e9827b23eac5ac030035d0991d4f80db02a01cb0e6059"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "723f443b8bcac9a00a946d7c2a2d73ef93cbdad2a3ba89bed72b9dbbc1fbd356"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ape-sitting",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        333,
+        492
+      ],
+      "at": [
+        347,
+        629
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        167,
+        319
+      ],
+      "at": [
+        257,
+        197
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

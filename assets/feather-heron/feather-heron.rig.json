@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "feather-heron",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        628,
+        245
+      ],
+      "at": [
+        634,
+        253
+      ],
+      "z": 4
+    }
+  ]
+}

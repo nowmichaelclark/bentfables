@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frame-oval",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        641,
+        529
+      ],
+      "at": [
+        647,
+        535
+      ],
+      "z": 4
+    }
+  ]
+}

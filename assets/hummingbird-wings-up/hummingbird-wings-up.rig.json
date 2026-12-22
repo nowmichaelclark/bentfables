@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hummingbird-wings-up",
+  "parts": [
+    {
+      "name": "streamer",
+      "file": "parts/streamer.png",
+      "parent": "body",
+      "pin": [
+        61,
+        642
+      ],
+      "at": [
+        291,
+        16
+      ],
+      "z": -1,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "streamerb",
+      "file": "parts/streamerb.png",
+      "parent": "body",
+      "pin": [
+        73,
+        412
+      ],
+      "at": [
+        345,
+        53
+      ],
+      "z": -1,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "lwing",
+      "file": "parts/lwing.png",
+      "parent": "body",
+      "pin": [
+        100,
+        377
+      ],
+      "at": [
+        171,
+        102
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        12
+      ]
+    },
+    {
+      "name": "rwing",
+      "file": "parts/rwing.png",
+      "parent": "body",
+      "pin": [
+        76,
+        100
+      ],
+      "at": [
+        267,
+        208
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        185,
+        249
+      ],
+      "at": [
+        205,
+        890
+      ],
+      "z": 4
+    }
+  ]
+}

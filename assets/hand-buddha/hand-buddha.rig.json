@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-buddha",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        715,
+        412
+      ],
+      "at": [
+        721,
+        418
+      ],
+      "z": 4
+    }
+  ]
+}

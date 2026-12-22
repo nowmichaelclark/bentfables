@@ -1,0 +1,25 @@
+{
+  "figure": "hill-ploughed",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hill-ploughed-flat.png",
+    "page": "https://www.loc.gov/item/2017798725/",
+    "author": "Jack Delano",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3f738dd2e311f8b18dbf19debc0561937e772eb8d35b2e52342dcd8ead6122bd"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d4fc733a36bc334e6a41a920c6f540136ff5f04f64239061840ff500d6174529"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

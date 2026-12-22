@@ -1,0 +1,33 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "hand-dog-dog",
+ "parts": [
+  {
+   "name": "up",
+   "file": "hand-dog-dog-up.png",
+   "pin": [
+    290,
+    550
+   ],
+   "at": [
+    300,
+    560
+   ],
+   "z": 1
+  },
+  {
+   "name": "jaw",
+   "file": "hand-dog-dog-jaw.png",
+   "pin": [
+    85,
+    80
+   ],
+   "at": [
+    790,
+    590
+   ],
+   "z": 0,
+   "parent": "up"
+  }
+ ]
+}

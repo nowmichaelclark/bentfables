@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "carp",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        44,
+        85
+      ],
+      "at": [
+        630,
+        178
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        41,
+        40
+      ],
+      "at": [
+        316,
+        287
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        318,
+        169
+      ],
+      "at": [
+        332,
+        183
+      ],
+      "z": 4
+    }
+  ]
+}

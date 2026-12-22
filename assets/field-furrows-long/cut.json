@@ -1,0 +1,25 @@
+{
+  "figure": "field-furrows-long",
+  "source": {
+    "path": "~/.cache/bentfables/sources/field-furrows-long-flat.png",
+    "page": "https://www.loc.gov/item/2017770617/",
+    "author": "Dorothea Lange",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "87599aa232eeb96ef68ed09f2f22d4860f15a167dac230a03b973071061554a7"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "81b400f592d1f11e4d5f25c8e1519a879a085a2d74b6c0009f807cf6592900ef"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

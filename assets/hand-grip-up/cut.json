@@ -1,0 +1,25 @@
+{
+  "figure": "hand-grip-up",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-grip-up-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/191854",
+    "author": "Auguste Rodin",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "edaaa724ac659773c91c41b4945794d3b18eae9a71b880e5623454ccf8c0ff06"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a64f2a4c06eedb5bb31d442d913551255e9ce7f07a5aa963c5baf77ad027224e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

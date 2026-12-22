@@ -1,0 +1,25 @@
+{
+  "figure": "arm-reaching",
+  "source": {
+    "path": "~/.cache/bentfables/sources/arm-reaching-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/12962",
+    "author": "Henry Bursill (Hand Shadows, 1859)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3e11161009045b7b422c609147a7492bf21dfead5d637979a36fda29244f838a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0303705bd146a3d2f2b4c7957de6f45ca4da057bcd50251c3d8b5ae80aafe50b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

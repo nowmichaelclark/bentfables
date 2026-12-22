@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "lips-stage-throat",
+ "parts": [
+  {
+   "name": "p",
+   "file": "lips-stage-throat-p.png",
+   "pin": [
+    265,
+    22
+   ],
+   "at": [
+    660,
+    712
+   ],
+   "z": 0
+  }
+ ]
+}
