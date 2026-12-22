@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "toad",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        479,
+        385
+      ],
+      "at": [
+        479,
+        435
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        156,
+        179
+      ],
+      "at": [
+        634,
+        133
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

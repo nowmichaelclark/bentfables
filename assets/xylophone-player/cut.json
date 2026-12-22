@@ -1,0 +1,111 @@
+{
+  "figure": "xylophone-player",
+  "source": {
+    "path": "~/.cache/bentfables/sources/xylophone-player-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Xylophone_with_girl_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "455efd5472cd52bba1bdb2395b851ac2b82008bc066e943ba943030c14c46ddc"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        807,
+        197
+      ],
+      "polygon": [
+        [
+          847,
+          197
+        ],
+        [
+          940,
+          191
+        ],
+        [
+          936,
+          100
+        ],
+        [
+          849,
+          0
+        ],
+        [
+          678,
+          18
+        ],
+        [
+          671,
+          130
+        ],
+        [
+          740,
+          202
+        ],
+        [
+          768,
+          197
+        ],
+        [
+          769,
+          207
+        ],
+        [
+          773,
+          216
+        ],
+        [
+          780,
+          225
+        ],
+        [
+          788,
+          231
+        ],
+        [
+          797,
+          235
+        ],
+        [
+          807,
+          236
+        ],
+        [
+          818,
+          235
+        ],
+        [
+          827,
+          231
+        ],
+        [
+          835,
+          225
+        ],
+        [
+          841,
+          216
+        ],
+        [
+          845,
+          207
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}

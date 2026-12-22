@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wagon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        233
+      ],
+      "at": [
+        480,
+        233
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        146,
+        151
+      ],
+      "at": [
+        146,
+        336
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        139,
+        139
+      ],
+      "at": [
+        693,
+        365
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

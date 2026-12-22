@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "widgeon",
+  "parts": [
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        74,
+        73
+      ],
+      "at": [
+        478,
+        346
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        415,
+        180
+      ],
+      "at": [
+        415,
+        400
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        77,
+        231
+      ],
+      "at": [
+        745,
+        15
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

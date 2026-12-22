@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "woodcock-standing",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        122,
+        38
+      ],
+      "at": [
+        447,
+        385
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        378,
+        211
+      ],
+      "at": [
+        582,
+        227
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        228,
+        46
+      ],
+      "at": [
+        370,
+        404
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        336,
+        141
+      ],
+      "at": [
+        134,
+        125
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

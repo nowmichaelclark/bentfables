@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cuckoo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        358,
+        282
+      ],
+      "at": [
+        560,
+        614
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        74,
+        354
+      ],
+      "at": [
+        449,
+        52
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        204,
+        82
+      ],
+      "at": [
+        52,
+        242
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "figure": "toad",
+  "source": {
+    "path": "~/.cache/bentfables/sources/toad-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Toad_2_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "819679d5be30f2f4b248bcc7a939fe7d93d4b625411719e6ff6fa3fb098cdaf3"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pin": [
+        634,
+        183
+      ],
+      "polygon": [
+        [
+          518,
+          86
+        ],
+        [
+          572,
+          6
+        ],
+        [
+          814,
+          0
+        ],
+        [
+          863,
+          191
+        ],
+        [
+          839,
+          281
+        ],
+        [
+          749,
+          280
+        ],
+        [
+          720,
+          307
+        ],
+        [
+          685,
+          325
+        ],
+        [
+          646,
+          333
+        ],
+        [
+          607,
+          332
+        ],
+        [
+          570,
+          320
+        ],
+        [
+          537,
+          299
+        ],
+        [
+          510,
+          270
+        ],
+        [
+          492,
+          235
+        ],
+        [
+          484,
+          196
+        ],
+        [
+          485,
+          157
+        ],
+        [
+          497,
+          120
+        ]
+      ],
+      "z": 6
+    }
+  ],
+  "trim": null
+}
