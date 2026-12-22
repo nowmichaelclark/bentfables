@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ibis",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        186,
+        88
+      ],
+      "at": [
+        817,
+        546
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        654,
+        293
+      ],
+      "at": [
+        1085,
+        505
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        321,
+        72
+      ],
+      "at": [
+        596,
+        546
+      ],
+      "z": 5,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        482,
+        278
+      ],
+      "at": [
+        73,
+        220
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        15
+      ]
+    }
+  ]
+}

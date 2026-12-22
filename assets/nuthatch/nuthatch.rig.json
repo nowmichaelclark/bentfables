@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "nuthatch",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        129,
+        43
+      ],
+      "at": [
+        208,
+        500
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        179,
+        52
+      ],
+      "at": [
+        400,
+        505
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        402,
+        304
+      ],
+      "at": [
+        544,
+        404
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        82,
+        80
+      ],
+      "at": [
+        602,
+        490
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        261,
+        179
+      ],
+      "at": [
+        146,
+        80
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        10
+      ]
+    }
+  ]
+}

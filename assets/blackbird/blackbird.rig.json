@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "blackbird",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        236,
+        176
+      ],
+      "at": [
+        1011,
+        713
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        619,
+        489
+      ],
+      "at": [
+        1115,
+        669
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        328,
+        283
+      ],
+      "at": [
+        -35,
+        281
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        12
+      ]
+    }
+  ]
+}

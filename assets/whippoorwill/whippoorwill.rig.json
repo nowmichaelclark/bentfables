@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "whippoorwill",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        509,
+        182
+      ],
+      "at": [
+        344,
+        1179
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        749,
+        714
+      ],
+      "at": [
+        914,
+        1042
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        252,
+        342
+      ],
+      "at": [
+        1276,
+        94
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}
