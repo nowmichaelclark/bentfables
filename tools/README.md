@@ -24,6 +24,7 @@
 - `wait-ci.sh`: waits for the CI runs of a pushed commit and says green or
   red. Run it in the background after a push (`/finish`). A copy of the
   Broken Friends tool.
-- `puppets.py`: joints many puppets from one short text file (`joint`), draws
+- `puppets.py`: cuts ink drawings with no model (`add`), joints many puppets
+  from one short text file (`joint`), draws
   the grid to read the points from (`look`), and poses each puppet at its
   limits to find loose parts (`check`). Its doc comment has the format.

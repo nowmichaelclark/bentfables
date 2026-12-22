@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
-"""Joint many puppets from one short text file, and check the joints.
+"""Cut and joint many ink drawings at once, and check the joints.
 
 Run it with the shared venv (Pillow and NumPy) after `cargo build --release`:
 
     PY=~/.cache/bentfables/venv/bin/python
+    $PY -I tools/puppets.py add   LIST.json [NAME...] # new figures and their masks
     $PY -I tools/puppets.py look  OUT.png FIGURE...   # the grid to read points from
     $PY -I tools/puppets.py joint SPEC [FIGURE...]    # cut.json, parts, rig, limits
     $PY -I tools/puppets.py check OUT.png FIGURE...   # poses at the limits, and faults
+
+A LIST is {"fox": {"picture": FILE, "page": URL, "author": TEXT, "what": TEXT,
+"licence": TEXT, "gap": 4, "model": false}}. An ink drawing has white fur or
+feathers on white paper, and the model (BiRefNet) takes them for background. So
+`add` uses the picture's own clear background. A picture without one is
+filled from its edge up to the ink. `gap` is the widest gap in the outline to
+close, in px of a copy 960 px wide. `"model": true` is for painted plates.
 
 A SPEC file has blocks like this one:
 
@@ -29,15 +37,69 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 BENT = ROOT / "target/release/bent"
 BODY_Z = 4
+GROW = 14  # thousandths of the width
 
 
 def fig_dir(name):
     return ROOT / "assets" / Path(name).name
+
+
+def silhouette(img, gap):
+    """The mask of an ink drawing: its own alpha, or a fill from the edge."""
+    alpha = img.convert("RGBA").getchannel("A")
+    if np.mean(np.asarray(alpha) < 10) > 0.05:
+        return alpha.point(lambda v: 255 if v > 127 else 0), "alpha"
+    w = min(960, img.width)
+    grey = img.convert("L").resize((w, round(img.height * w / img.width)), Image.Resampling.BOX)
+    ink = grey.point(lambda v: 255 if v < 170 else 0)
+    wall = ink.filter(ImageFilter.MaxFilter(2 * gap + 1)) if gap else ink
+    page = Image.new("L", (wall.width + 2, wall.height + 2), 0)
+    page.paste(wall, (1, 1))
+    ImageDraw.floodfill(page, (0, 0), 128)
+    out = page.crop((1, 1, wall.width + 1, wall.height + 1))
+    out = out.point(lambda v: 255 if v == 128 else 0)
+    if gap:
+        out = out.filter(ImageFilter.MaxFilter(2 * gap + 1))
+    fig = np.where((np.asarray(out) > 0) & (np.asarray(ink) == 0), 0, 255).astype(np.uint8)
+    big = Image.fromarray(fig).resize(img.size, Image.Resampling.BICUBIC)
+    return big.point(lambda v: 255 if v > 127 else 0), f"fill from the edge, gap {gap}"
+
+
+def add(list_path, only):
+    bad = 0
+    for name, v in json.loads(Path(list_path).read_text()).items():
+        if only and name not in only:
+            continue
+        img = Image.open(v["picture"])
+        white = Image.new("RGBA", img.size, "white")
+        white.alpha_composite(img.convert("RGBA"))
+        flat = Path("~/.cache/bentfables/sources").expanduser() / f"{name}-flat.png"
+        white.convert("RGB").save(flat)
+        d = fig_dir(name)
+        cmd = [BENT, "cut", "new", f"assets/{name}", "--picture", flat, "--licence", v["licence"],
+               "--page", v["page"], "--author", v["author"], "--what", v["what"], "--not-ai"]
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        if not r.returncode and v.get("model"):
+            r = subprocess.run([BENT, "cut", "mask", f"assets/{name}", "--size", "1024"],
+                               cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            print(f"{name}: {r.stderr.strip()}")
+            bad += 1
+            continue
+        if not v.get("model"):
+            mask, how = silhouette(img, v.get("gap", 4))
+            mask.save(d / "mask.png", optimize=True)
+            cut = json.loads((d / "cut.json").read_text())
+            # No fringe step: the white at the edge is the drawing's own paper.
+            cut["options"] = {"mask": how, "fringe": False}
+            (d / "cut.json").write_text(json.dumps(cut, indent=2) + "\n")
+        print(f"added {name}")
+    return bad
 
 
 def pts(text):
@@ -70,12 +132,62 @@ def read_spec(path):
     return figures
 
 
+def groups(small):
+    """The connected pieces of a small true/false picture, biggest first."""
+    left, out = {(int(y), int(x)) for y, x in np.argwhere(small)}, []
+    while left:
+        todo, got = [left.pop()], []
+        while todo:
+            y, x = todo.pop()
+            got.append((y, x))
+            for q in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if q in left:
+                    left.remove(q)
+                    todo.append(q)
+        out.append(got)
+    return sorted(out, key=len, reverse=True)
+
+
+def pieces(alpha):
+    """The share of the figure that is apart from its biggest piece."""
+    h, w = alpha.shape[0] // 3, alpha.shape[1] // 3
+    small = alpha[: h * 3, : w * 3].reshape(h, 3, w, 3).mean(axis=(1, 3)) > 0.4
+    sizes = [len(g) for g in groups(small)]
+    return 1 - sizes[0] / sum(sizes) if sizes else 1.0
+
+
+def drop_strays(mask_path, trims):
+    """Takes the trims and each loose piece (grass, a caption) off the mask."""
+    mask = Image.open(mask_path).convert("L")
+    draw = ImageDraw.Draw(mask)
+    for t in trims:
+        draw.polygon([tuple(p) for p in t], fill=0)
+    k = max(1, max(mask.size) // 480)
+    small = np.asarray(mask.resize((mask.width // k + 1, mask.height // k + 1),
+                                   Image.Resampling.BOX, (0, 0, *mask.size)))
+    keep = np.zeros(small.shape, np.uint8)
+    for y, x in groups(small > 40)[0]:
+        keep[y, x] = 255
+    keep = Image.fromarray(keep).filter(ImageFilter.MaxFilter(3))
+    keep = keep.resize(mask.size, Image.Resampling.NEAREST)
+    Image.fromarray(np.minimum(np.asarray(mask), np.asarray(keep))).save(mask_path, optimize=True)
+
+
 def outline(cut, out):
     """B, the outline, A, then a half circle back to B, away from the part."""
     (ax, ay), (bx, by) = cut
     px, py, r = (ax + bx) / 2, (ay + by) / 2, math.dist(cut[0], cut[1]) / 2
     cx = sum(p[0] for p in out) / len(out)
     cy = sum(p[1] for p in out) / len(out)
+    # Move the outline out a little, so no thin edge of the part stays behind.
+    ring = [cut[1], *out, cut[0]]
+    area = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(ring, ring[1:] + ring[:1]))
+    side, wide = 1 if area > 0 else -1, []
+    for (x0, y0), (x, y), (x1, y1) in zip(ring, ring[1:], ring[2:]):
+        dx, dy = x1 - x0, y1 - y0
+        n = math.hypot(dx, dy) or 1
+        wide.append((max(0, x + side * GROW * dy / n), max(0, y - side * GROW * dx / n)))
+    out = wide
     a0 = math.atan2(ay - py, ax - px)
     mid = a0 + math.pi / 2
     toward = math.cos(mid) * (cx - px) + math.sin(mid) * (cy - py) > 0
@@ -102,6 +214,7 @@ def joint(spec_path, only):
         cut["parts"] = parts
         cut["trim"] = [px(t) for t in spec["trim"]] or None
         (d / "cut.json").write_text(json.dumps(cut, indent=2) + "\n")
+        drop_strays(d / "mask.png", cut["trim"] or [])
         for old in (d / "parts").glob("*.png"):
             if old.stem not in {p["name"] for p in parts}:
                 old.unlink()  # a part of an earlier run of this tool
@@ -127,7 +240,7 @@ def pose(name, which, size):
     rig = json.loads((d / f"{name}.rig.json").read_text())
     parts = {p["name"]: p for p in rig["parts"]}
     big = Image.open(d / "mask.png").size
-    k = size / (max(big) * 1.35)
+    k = size / (max(big) * 1.2)
 
     def place(p):
         """The turn and the pin of a part, in the figure's space."""
@@ -161,29 +274,19 @@ def pose(name, which, size):
     return page, pins
 
 
-def pieces(alpha):
-    """The share of the figure that is apart from its biggest piece."""
-    left, sizes = alpha.copy(), []
-    while left.any():
-        y, x = np.argwhere(left)[0]
-        im = Image.fromarray(left.astype(np.uint8) * 255)
-        ImageDraw.floodfill(im, (int(x), int(y)), 128)
-        hit = np.asarray(im) == 128
-        sizes.append(int(hit.sum()))
-        left &= ~hit
-    return 1 - max(sizes) / sum(sizes)
-
-
 def check(out, names):
-    cell, cols = 200, 6
+    cell, cols = 300, 6
     rows = math.ceil(len(names) * 3 / cols)
     sheet = Image.new("RGB", (cell * cols, (cell + 12) * rows), (150, 160, 170))
     draw, bad = ImageDraw.Draw(sheet), 0
     for n, name in enumerate(names):
         faults = []
         rest = None
+        body = np.asarray(Image.open(fig_dir(name) / "parts/body.png").convert("LA"))[..., 1] > 100
+        if (left := pieces(body)) > 0.002:
+            faults.append(f"{100 * left:.1f}% of the body is loose bits: widen an outline")
         for i, which in enumerate((None, 0, 1)):
-            img, pins = pose(name, which, 400)
+            img, pins = pose(name, which, 2 * cell)
             alpha = np.asarray(img)[..., 3] > 100
             loose = pieces(alpha)
             if which is None:
@@ -192,10 +295,11 @@ def check(out, names):
                 parts = json.loads((d / f"{name}.rig.json").read_text())["parts"]
                 for p in (p for p in parts if "parent" in p):
                     q = next(q for q in parts if q["name"] == p["parent"])
-                    for part, at in ((p, p["pin"]), (q, p["at"])):
+                    # The parent has a round socket here, so look further out.
+                    for part, at, far in ((p, p["pin"], 60), (q, p["at"], 8)):
                         a = np.asarray(Image.open(d / part["file"]).convert("LA"))[..., 1]
                         x, y = int(at[0]), int(at[1])
-                        r = max(3, max(Image.open(d / "mask.png").size) // 60)
+                        r = max(3, max(Image.open(d / "mask.png").size) // far)
                         near = a[max(0, y - r):max(0, y + r), max(0, x - r):max(0, x + r)]
                         if near.size == 0 or near.max() < 128:
                             faults.append(f"the pin of {p['name']} is off the paper of {part['name']}")
@@ -258,10 +362,10 @@ def look(out, names):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("look", "joint", "check"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("add", "look", "joint", "check"):
         sys.exit(__doc__)
     cmd, first, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
-    sys.exit(1 if {"look": look, "joint": joint, "check": check}[cmd](first, rest) else 0)
+    sys.exit(1 if {"add": add, "look": look, "joint": joint, "check": check}[cmd](first, rest) else 0)
 
 
 if __name__ == "__main__":
