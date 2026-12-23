@@ -54,11 +54,17 @@ def main():
         file = d / p["file"]
         limb = Image.open(file).convert("LA")
         x0, y0 = (pins[name][i] - p["pin"][i] for i in (0, 1))
-        page = Image.new("L", img.size, 0)
-        page.paste(limb.getchannel("A"), (x0, y0))
-        size = 2 * (3 * soft) + 1
-        place = np.asarray(page.filter(ImageFilter.MaxFilter(size))) > 20
-        under, base, where = photo.copy(), photo, place
+        # Only a window round the part, as wide again as the part on each side.
+        wx, wy = max(0, x0 - limb.width), max(0, y0 - limb.height)
+        window = (slice(wy, y0 + 2 * limb.height), slice(wx, x0 + 2 * limb.width))
+        near = photo[window]
+        page = Image.new("L", near.shape[::-1], 0)
+        page.paste(limb.getchannel("A"), (x0 - wx, y0 - wy))
+        # MaxFilter is slow for a big size: small steps give the same square.
+        for _ in range(3 * soft):
+            page = page.filter(ImageFilter.MaxFilter(3))
+        place = np.asarray(page) > 20
+        under, base, where = near.copy(), near, place
         if way == "down":
             under, base, where = under.T, base.T, where.T
         for y in np.nonzero(where.any(axis=1))[0]:
@@ -69,11 +75,12 @@ def main():
                     under[y, run] = got
         if way == "down":
             under = under.T
-        t = np.asarray(Image.fromarray((place * 255).astype(np.uint8))
-                       .filter(ImageFilter.GaussianBlur(soft)), float) / 255
+        t = np.array(Image.fromarray((place * 255).astype(np.uint8))
+                     .filter(ImageFilter.GaussianBlur(soft)), float) / 255
         t[place] = 1
-        grey = np.where(alpha > 0, grey * (1 - t) + under * t, under)
-        alpha = np.maximum(alpha, t * 255)
+        g, al = grey[window], alpha[window]
+        grey[window] = np.where(al > 0, g * (1 - t) + under * t, under)
+        alpha[window] = np.maximum(al, t * 255)
         # The part: a step in from its edge, then soft.
         edge = limb.getchannel("A").filter(ImageFilter.MinFilter(2 * soft + 1))
         limb.putalpha(edge.filter(ImageFilter.GaussianBlur(soft)))
