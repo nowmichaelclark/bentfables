@@ -11050,6 +11050,16 @@
   "crop": ".07 .18 .64 1",
   "model": true
  },
+ "porch-rocker": {
+  "picture": "~/.cache/bentfables/sources/puppets/porch-rocker.png",
+  "page": "https://www.loc.gov/pictures/item/2011646666/",
+  "author": "Carol M. Highsmith (Library of Congress)",
+  "what": "rocking chair, from \"Carolina porch on historic building located in the town of Oak Hill, Alabama\" (2010); rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/highsm/11400/11473u.tif",
+  "crop": "the front chair, cut by its dark tone",
+  "alpha": true
+ },
  "pea-pod": {
   "picture": "~/.cache/bentfables/sources/puppets/pea-pod.png",
   "page": "https://www.loc.gov/pictures/item/2017736960/",

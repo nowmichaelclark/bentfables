@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "porch-rocker-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        713,
+        285
+      ],
+      "at": [
+        713,
+        285
+      ],
+      "z": 4
+    }
+  ]
+}
