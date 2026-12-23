@@ -1,0 +1,25 @@
+{
+  "figure": "porch-rocker",
+  "source": {
+    "path": "~/.cache/bentfables/sources/porch-rocker-flat.png",
+    "page": "https://www.loc.gov/pictures/item/2011646666/",
+    "author": "Carol M. Highsmith (Library of Congress)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "117945f159851c1fcd91643b101bbab0b456756a666921e0778867043967138e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4a3f46c760c9ee7feac9a9287fafb188702b19d10d5cbbf8748214b413e34ee2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

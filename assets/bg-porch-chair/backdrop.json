@@ -1,0 +1,24 @@
+{
+  "name": "bg-porch-chair",
+  "source": {
+    "path": "~/.cache/bentfables/sources/porch-empty.png",
+    "page": "https://www.loc.gov/pictures/item/2011646666/",
+    "author": "Carol M. Highsmith (Library of Congress)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "1b4c24b63bec51362a18e861712a561b8a3f6047355b137ae19853bd357c3e7b"
+  },
+  "crop": [
+    0,
+    0,
+    5460,
+    4095
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}
