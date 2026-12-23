@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "pecan-bank-frame",
+ "parts": [
+  {
+   "name": "p",
+   "file": "pecan-bank-frame-p.png",
+   "pin": [
+    407.0,
+    1242
+   ],
+   "at": [
+    417.0,
+    1252
+   ],
+   "z": 0
+  }
+ ]
+}

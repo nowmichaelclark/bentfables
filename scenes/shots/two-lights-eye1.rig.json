@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "two-lights-eye1",
+ "parts": [
+  {
+   "name": "p",
+   "file": "two-lights-eye1-p.png",
+   "pin": [
+    510.0,
+    509.5
+   ],
+   "at": [
+    511.0,
+    515.5
+   ],
+   "z": 0
+  }
+ ]
+}

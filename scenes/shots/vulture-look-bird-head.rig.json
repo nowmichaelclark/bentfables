@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "vulture-look-bird-head",
+ "parts": [
+  {
+   "name": "head",
+   "file": "vulture-look-bird-head-head.png",
+   "pin": [
+    194,
+    143
+   ],
+   "at": [
+    198,
+    147
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "long-legs-ibis",
+ "parts": [
+  {
+   "name": "p",
+   "file": "long-legs-ibis-p.png",
+   "pin": [
+    1162.0800000000002,
+    788.24
+   ],
+   "at": [
+    1188.0800000000002,
+    946.24
+   ],
+   "z": 0
+  }
+ ]
+}

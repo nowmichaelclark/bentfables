@@ -152,7 +152,7 @@ def ant_haul():
     A_=tn(flat('ant'),.0,.42);b=mask('ant')
     parts=[('body',A_,(480,600),0)]
     def ant(name,f,h=400,z=5):pic(s,name,parts,x=0,y=0,h=h,pivot='mid',f=f,z=z,rate=30)
-    I=[('watermelon',700,1200,760,-12,2.3,6),('wooden-spoon',900,2060,560,70,.9,3),('pocket-watch',560,820,1500,-14,2.4,4),('rag-doll',860,1960,1500,64,1.2,5)]
+    I=[('apple',760,1200,760,-12,2.3,6),('wooden-spoon',900,2060,560,70,.9,3),('pocket-watch',560,820,1500,-14,2.4,4),('rag-doll',860,1960,1500,64,1.2,5)]
     for j,(n,h,x,y,a,t0,k) in enumerate(I):
         off=lambda t,t0=t0:720*max(0,t-t0)
         s.put(n,x,y,h,'mid',f=(lambda off,a,t0:lambda t:dict(x=off(t),y=10*sin(t*21)*(t>t0-.4),turn=a+3.5*sin(t*13)*(t>t0-.4),s=1+.04*(t>t0-.3)))(off,a,t0),z=4,rate=30)
@@ -178,36 +178,37 @@ def ant_haul():
 
 @shot
 def waggle_dance():
-    s=Shot('waggle-dance',9,.1,(72,120));b=.5;cut=5.5
-    hc=flat('honeycomb-sheet');bb=mask('honeycomb-sheet');hc=tn(hc.crop((bb[0]+6,bb[1]+6,bb[2]-6,bb[3]-6)),.03,.72)
+    s=Shot('waggle-dance',8.6,.1,(72,120));b=.5;cut=99
+    hc=flat('honeycomb-sheet');bb=mask('honeycomb-sheet');hc=tn(hc.crop((bb[0]+6,bb[1]+6,bb[2]-6,bb[3]-6)),.03,.72);hc=hc.resize((int(hc.width*.7),int(hc.height*.7)),Image.LANCZOS)
     for i in range(2):fig(s,f'comb{i}',hc,1440+(i-.5)*1860,1080,2392,flip=bool(i),z=-50,f=lambda t:dict(show=t<cut))
     def dance(t,k=0):
         U=t/(b*4)+k;u=U%1;sd=1 if int(U)%2 else -1
         if u<.5:return 0,360-720*u/.5,0,1
         a=pi*(u-.5)/.5;return sd*380*sin(a),-360+720*(1-cos(a))/2,sd*180*(u-.5)/.5,0
-    def bee(cx,cy,h,k,sc,t1,rig='honeybee'):
+    halt,solo=4.0,5.0;ck=lambda t:t if t<halt else halt if t<6.6 else halt+t-6.6
+    def bee(cx,cy,h,k,sc,t1,rig='honeybee',i=0):
         def f(t):
-            x,y,a,w=dance(t,k);e=ss(t1,t1+.4,t);u=max(0,t-4.7);g=dict(x=cx+sc*x*e+44*sc*w*sin(t*40)*e,y=cy+sc*y*e,turn=a+17*w*sin(t*40)*e,show=t<cut)
-            if u>0:g['s']=1+3.4*u*u;g['x']+=(cx-1440)*2.6*u*u;g['y']+=(cy-1080)*2.6*u*u-300*u*u
+            q=ck(t);x,y,a,w=dance(q,k);e=ss(t1,t1+.4,t);st=(t<halt or t>6.6);g=dict(x=cx+sc*x*e+44*sc*w*sin(t*40)*e*st,y=cy+sc*y*e,turn=a+17*w*sin(t*40)*e*st)
+            if rig=='bumblebee':
+                u=ss(halt+.1,halt+.55,t);v=ss(7.0,7.5,t);g['x']=mix(g['x'],620,u);g['y']=mix(g['y'],1700,u)
+                if t>halt:g['turn']=mix(g['turn'],50,u)+13*sin(t*40)*ss(6.6,6.8,t);
+            elif t>halt:
+                th=math.degrees(math.atan2(1080-g['y'],1440-g['x']))+90;u=ss(halt+.15,halt+.4,t);d=(th-g['turn']+180)%360-180;g['turn']+=d*u*(1-ss(6.6,6.8,t))
+                g['s']=1+.13*max(0,sin(pi*((t-solo)/(b/2))-i*.63))*(solo<t)
             return g
-        P=P30(wing_left=lambda t:15*sin(t*50)*(dance(t,k)[3] or t>4.7),wing_right=lambda t:-15*sin(t*50)*(dance(t,k)[3] or t>4.7));P['abdomen']=dict(f=lambda t:8*sin(t*40)*dance(t,k)[3],rate=30)
+        on_=lambda t,k=k:dance(ck(t),k)[3] and (t<halt or t>6.6)
+        P=P30(wing_left=lambda t:15*sin(t*50)*bool(on_(t) or t>solo+.4),wing_right=lambda t:-15*sin(t*50)*bool(on_(t) or t>solo+.4));P['abdomen']=dict(f=lambda t:8*sin(t*40)*bool(on_(t)),rate=30)
         s.put(rig,0,0,h,'mid',f=f,parts=P,z=5,rate=30)
     bee(1440,1080,900,0,1,0,'bumblebee')
     for i in range(10):
-        a=2*pi*i/10+pi/10;bee(1440+1110*cos(a),1080+850*sin(a),430,0 if i%2 else .5,.36,1.6+.12*i)
-    s.bg('field-storm',False,.3,1.15);m=s.cast[-1];q=list(m['_']);q[4]=lambda t:dict(show=t>=cut);m['_']=tuple(q);m['z']=-60
-    LAND=[6.0+.125*i for i in range(10)];br=7.7
-    bend=lambda t:sum(3.0*ss(q,q+.12,t)+2.5*spring(t-q,2,3) for q in LAND)+62*ss(br,br+.3,t)**2-7*abs(spring(t-br-.3,2,4))
-    B0=(860,2330);FL=(.735,.255)   # the flower head in the figure
-    fx,fy=(FL[0]-.5)*1950*932/1232,(FL[1]-1)*1950
-    s.put('sunflower',*B0,1950,(.5,1),f=lambda t:dict(turn=.6*bend(t)+1.2*sin(t*1.4),show=t>=cut),parts=dict(flower=lambda t:clamp(bend(t)*.4,-5,5),bud=lambda t:5*sin(t*2)),z=2,rate=30)
-    for i,q in enumerate(LAND):
-        a=2.4*i;r=62*i**.5
-        def f(t,q=q,a=a,r=r,i=i):
-            g=math.radians(.6*bend(t)+1.2*sin(t*1.4));vx,vy=fx+r*cos(a),fy+r*sin(a);X,Y=B0[0]+vx*cos(g)-vy*sin(g),B0[1]+vx*sin(g)+vy*cos(g);u=ss(q-.5,q,t);d=dance(t)
-            return dict(x=mix(X+(1900 if i%2 else -2100),X,u)+(26*sin(t*40+i) if t>8.1 else 0),y=mix(Y-900+150*(i%4),Y,u),turn=(i*47+20*sin(t*6)) if u>=1 else (60 if i%2==0 else -60),show=t>=max(cut,q-.5))
-        s.put('honeybee',0,0,330,'mid',f=f,parts=P30(wing_left=lambda t:15*sin(t*50),wing_right=lambda t:-15*sin(t*50)),z=5,rate=30,name=f'land{i}')
-    s.cut([(0,lambda t:(1440,1080,mix(1.75,1.0,ss(1.0,2.8,t)))),(cut,lambda t:(mix(1180,1560,ss(br,br+.4,t)),mix(960,1080,ss(br,br+.4,t))+30*spring(t-br-.3,3,4),mix(1.12,1.0,ss(br,br+.4,t))))]);s.save()
+        a=2*pi*i/10+pi/10;bee(1440+1110*cos(a),1080+850*sin(a),430,0 if i%2 else .5,.36,1.6+.12*i,i=i)
+    # a robber comes down and does it better
+    def rob(t):
+        u=lin(halt-.25,halt+.15,t);g=dict(x=0,y=0,s=mix(3.4,1,u*u)*(1-.1*spring(t-halt-.15,3,4)),turn=mix(40,0,u)+6*sin(t*2)*(t>halt+.2),show=t>halt-.25)
+        if t>solo:q=(t-solo);n=int(q/b);f=q/b-n;g['x']=230*sin(pi*q/b)*1.0+46*sin(t*42)*(n%2==0);g['turn']=22*sin(pi*q/b)+(360*ss(0,.8,f) if n%4==3 else 0);g['y']=-120*abs(sin(pi*q/b))
+        return g
+    fig(s,'moth',tn(flat('deaths-head-moth'),.22,1,.6),1440,1080,860,'mid',f=lambda t:(lambda g:dict(g,sx=1+.10*sin(t*(38 if t>solo else 3))))(rob(t)),z=7,rate=30)
+    s.cam=lambda t:(1440,1080,mix(1.75,1.0,ss(1.0,2.6,t))+.07*spring(t-halt-.15,4,4)+.10*ss(solo,8.6,t));s.save()
 
 @shot
 def glider_night():

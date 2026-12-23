@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "apple-house-hole",
+ "parts": [
+  {
+   "name": "p",
+   "file": "apple-house-hole-p.png",
+   "pin": [
+    265.5,
+    641.5
+   ],
+   "at": [
+    275.5,
+    651.5
+   ],
+   "z": 0
+  }
+ ]
+}

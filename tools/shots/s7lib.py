@@ -99,3 +99,28 @@ def swing(t,a,A=12,f=.8,d=1):return A*math.exp(-d*(t-a))*cos(2*pi*f*(t-a)) if t>
 def zi(s):
     for m in s.cast:m['z']=round(m['z']*2)
     s.save()
+_pic=pic
+def pic(s,name,cuts,**k):
+    """As s4lib.pic, but each picture file stays below about 680 KB (fewer greys when it is too big)."""
+    r_=_pic(s,name,cuts,**k)
+    for p in cuts:
+        fn=f'{R}scenes/shots/{s.name}-{name}-{p[0]}.png'
+        for n in(40,24,16,10,7,5):
+            if os.path.getsize(fn)<680000:break
+            im=Image.open(fn).convert('RGBA');a=np.asarray(im).astype(float);v=np.round(a[...,0]/255*(n-1))/(n-1)*255;v[a[...,3]==0]=0;q=np.round(a[...,3]/255*15)/15*255
+            if n==40:src_=im.copy()
+            o=Image.fromarray(np.dstack([v,v,v,q]).astype('uint8'),'RGBA');o.save(fn,optimize=True)
+    return r_
+def headless(s,name,figure,part,x,y,h,pivot,f,hf,z=2,flip=False,body={},rate=30):
+    """A library figure whose head can turn round: hf(t) = dict(turn, sx). Gives t -> (X, Y, scale, turn, sx) of the neck."""
+    n=s.put(figure,x,y,h,pivot,f=f,parts={part:vis(lambda t:False),**body},z=z,rate=rate,name=name)
+    g=att(x,y,h,pivot,figure,part,f);p=next(p for p in rigof(figure) if p['name']==part);im=Image.open(f"{A}{figure}/{p['file']}").convert('RGBA');b=im.getchannel('A').getbbox()
+    def q(t):X,Y,k_,a=g(t);d=hf(t);return X+d.get('x',0),Y+d.get('y',0),k_,a+d.get('turn',0),d.get('sx',1)
+    pic(s,name+'-head',[(part,im,tuple(p['pin']),0)],x=0,y=0,h=b[3]-b[1],pivot=((p['pin'][0]-b[0])/(b[2]-b[0]),(p['pin'][1]-b[1])/(b[3]-b[1])),z=z+1,rate=rate,f=lambda t:(lambda q:dict(x=q[0],y=q[1],sx=q[2]*q[4],sy=q[2],turn=q[3]))(q(t)))
+    def on(dx,dy):   # a place on the head, in px of the head picture from its pin
+        def w(t):X,Y,k_,a,sx=q(t);r=math.radians(a);vx,vy=dx*k_*sx,dy*k_;return X+vx*cos(r)-vy*sin(r),Y+vx*sin(r)+vy*cos(r),a,sx
+        return w
+    on.box=(b[0]-p['pin'][0],b[1]-p['pin'][1],b[2]-p['pin'][0],b[3]-p['pin'][1]);return on
+def about(t,*q,d=.12):
+    """1, and -1 after each odd time of q: a figure that turns round, thin in the middle."""
+    a=sum(ss(x-d,x+d,t) for x in q);c=cos(pi*a);return c if abs(c)>.08 else (.08 if c>=0 else -.08)

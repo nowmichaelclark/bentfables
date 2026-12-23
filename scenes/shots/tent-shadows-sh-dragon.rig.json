@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "tent-shadows-sh-dragon",
+ "parts": [
+  {
+   "name": "p",
+   "file": "tent-shadows-sh-dragon-p.png",
+   "pin": [
+    453.0,
+    288.5
+   ],
+   "at": [
+    480.0,
+    293.5
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "mole-express-tunnel1",
+ "parts": [
+  {
+   "name": "p",
+   "file": "mole-express-tunnel1-p.png",
+   "pin": [
+    750.0,
+    164.0
+   ],
+   "at": [
+    750.0,
+    165.0
+   ],
+   "z": 0
+  }
+ ]
+}

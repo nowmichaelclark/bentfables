@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "long-catch-line-b",
+ "parts": [
+  {
+   "name": "p",
+   "file": "long-catch-line-b-p.png",
+   "pin": [
+    519.5,
+    26.0
+   ],
+   "at": [
+    519.5,
+    26.0
+   ],
+   "z": 0
+  }
+ ]
+}

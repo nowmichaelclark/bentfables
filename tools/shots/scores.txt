@@ -52,6 +52,9 @@ goose-choir | medium, church yard | 2 1.5 2 2 1.5 | 9 | the drum major hides the
 leaf-drop | wide, fall pond | 2 2 2 1.5 1.5 | 9 | the bare tree has a rough edge; the dropped crown is a flat ellipse
 fish-dinner | medium, table | 2 2 2 1.5 1.5 | 9 | the fishing line is thin and shows for only 0.6 s
 swing-porch | medium, turning room (for floor-doors) | 2 2 2 1.5 1.5 | 9 | the swing is out of the frame for about 0.4 s in the full circle
+long-legs | wide, swamp by day | 1.5 2 2 2 1.5 | 9 | only legs in the frame for about 1 s, on purpose
+long-catch | wide, lake | 2 2 2 2 1 | 9 | the water line has a ragged cut edge
+leaf-return | wide, fall | 2 2 2 2 1 | 9 | the last leaf is small on his hat
 rake-face | overhead | 1.9 1.8 1.8 1.8 1.6 | 8.9 | the two heads differ in face and size, so the change still shows
 teapot-boil | slow push in to close-up | 1.9 1.8 1.8 1.8 1.6 | 8.9 | the lid lies a little over the stove edge; the pot and lid cross in the air for a moment
 pie-face | medium close | 1.8 1.8 1.8 1.8 1.7 | 8.9 | the face never changes: only the head and body react
@@ -110,6 +113,12 @@ sea-laundry | wide, cabin yard | 2 1.5 1.5 2 1.5 | 8.5 | octopus and flatfish ov
 bath-diver | medium | 2 1.5 1.5 2 1.5 | 8.5 | about 0.5 s with only the tub, two times; the diver has one pose
 beetle-buttons | extreme close-up | 1.5 2 1.5 2 1.5 | 8.5 | the flames are smooth candle flames; the beetles are grey on grey
 hourglass-camel | close | 1.5 1.5 2 2 1.5 | 8.5 | the camel is small; it is pressed thin in the neck of the glass
+waggle-dance | overhead close-up | 2 1.5 2 2 1 | 8.5 | many wings at the same time at the end
+monkey-chain | wide, day | 1.5 1.5 2 2 1.5 | 8.5 | the alligator is cut at the top for a moment; the splash is still one picture
+vulture-look | low close-up | 2 1.5 1.5 2 1.5 | 8.5 | the head is cut at the top at the start, to hide the nest; the bird looks past us more than at us
+apple-house | close-up, orchard, fall | 2 1.5 2 2 1 | 8.5 | the background is plain grey after the apple falls
+cotton-beast | extreme close-up, fall | 2 1.5 1.5 2 1.5 | 8.5 | the feet of the beast touch the lower edge; the first 0.4 s is quiet
+nest-emu | close-up, pull back, fall pond | 2 2 1.5 2 1 | 8.5 | the feet show below the nest from the start; the chick is hard to see in the first second
 tuba-blast | medium | 1.5 1.9 1.6 2 1.4 | 8.4 | a still second before the blast; the car goes in very small
 jack-night | push-in | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the change of face is a hard swap
 mask-crab | overhead | 1.8 1.7 1.6 1.8 1.5 | 8.4 | legs are thin on the boards; the lobster only sways
@@ -178,12 +187,18 @@ frame-crow | medium on the wall | 2 1.5 1.5 2 1 | 8 | the raven keeps its branch
 bed-skates | tracking, night | 2 1.5 1.5 2 1 | 8 | the clock drives past, but nothing ends the chase; the arm is too big for the sleeper
 ring-dunk | low angle, sky | 1.5 1.5 2 2 1 | 8 | the player is small; the dunk through the ring is quick
 window-hands | low angle, wall | 1.5 1.5 1.5 2 1.5 | 8 | the water is a straight strip; much brick
-waggle-dance | overhead close-up, then low | 2 2 1.5 1.5 1 | 8 | the two halves have little to do with each other
 firefly-batter | medium, night | 2 1.5 1.5 2 1 | 8 | he hits with the whole body, the arms do not swing; the fireflies are small in their glow
 millipede-bus | overhead | 1.5 1.5 1.5 2 1.5 | 8 | the beetles sit on the bus as flat pictures; the frame is thin at 4 s
 ink-rooster | medium, big | 2 1.5 1.5 2 1 | 8 | the bird is calm from 4.5 s to 6 s; the chick is lost in the white lines of the feather
 doctor-snake | medium, night room | 2 1.5 2 1.5 1 | 8 | dark; the man does not react; calm from 5 s to 6.3 s
 zebu-pump | wide, gas station | 2 1.5 1.5 2 1 | 8 | rings show in the dark sky; the turtle only waits at the end
+periscope-bird | close-up on the water, then below | 1.5 1.5 1.5 2 1.5 | 8 | the light of the water picture is stronger at the right
+mole-express | tracking, below the ground | 2 1.5 1.5 2 1 | 8 | the inside of the tunnel is plain; no figure in the tunnel for a moment after the train
+cock-sun | low, barn at dawn, fall | 1.5 2 1.5 2 1 | 8 | the sky changes in four steps; the sun is a grey disk
+two-lights | eye level, road at night, fall | 2 1.5 1.5 2 1 | 8 | no road to see, so it is a wood; the engine is a flat drawing next to photos
+tent-shadows | medium, night camp | 2 1.5 1.5 2 1 | 8 | the public is cut at the lower edge; the fire is a small picture
+fair-prize | table height, tracking, fall | 2 1.5 1.5 2 1 | 8 | the ribbon lies over the squash and is hard to read as a prize
+pecan-bank | medium, fall | 2 1.5 1.5 2 1 | 8 | acorns and cones, no pecans; the lower corner is full at the end
 truck-ride | tracking | 1.8 1.5 1.6 1.6 1.4 | 7.9 | the small jack that chases the truck is easy to miss
 sun-wig | wide | 1.6 1.6 1.6 1.7 1.4 | 7.9 | the wig reads as a straw hat
 cannon-dud | wide | 1.6 1.5 1.6 1.8 1.4 | 7.9 | the castle floats a little above the plain
@@ -208,15 +223,13 @@ conductor-storm | medium | 1.5 1.5 1.5 2 1 | 7.5 | only the upper arm moves; the
 gramophone-gulp | medium | 1.5 1.5 1.5 2 1 | 7.5 | the dog shrinks on the horn, not into it; the end is quiet
 book-whale | wide stage | 1.5 1.5 1.5 2 1 | 7.5 | water stays small on a very white page; a lone splash foot shows
 ant-haul | overhead | 1.5 1.5 1.5 2 1 | 7.5 | the last ant is a little lost on the leaves; the cloth is bare for 1 s
-monkey-chain | wide, day | 1.5 1.5 1.5 2 1 | 7.5 | the splash is one picture; half a second is empty before the alligator falls
-periscope-bird | close-up on the water, then below | 1.5 1.5 1.5 2 1 | 7.5 | a flat blurred band at the surface; the diver is near the right edge; the last second is only ripples
-mole-express | tracking, below the ground | 1.5 1.5 1.5 2 1 | 7.5 | the ground is pebbles and grey; the train passes in one second
 rocker-derby | tracking | 2 1 1.5 2 1 | 7.5 | the dog often covers the others; the animals sit stiffly; the field is dull
 hare-barrel | wide, porch, spare | 1.5 1.5 1.5 1.5 1.5 | 7.5 | about 0.7 s with only a barrel; the story is less clear
+own-snow | medium, hay field | 1.5 1.5 1.5 2 1 | 7.5 | the heap of snow is a cloud picture; the hay field is busy behind the flakes
 whack-gopher | wide | 1.4 1.4 1.5 1.8 1.2 | 7.3 | the pumpkins float on the forest strip; no real ground
 biplane-loop | sky, front | 1.5 1.5 1.5 1.5 1 | 7 | the trail is thin
 storm-organ | field, front | 2 1.5 1 1.5 1 | 7 | the crank hand does not turn
 sky-whale | city, high | 2 1.5 1 1.5 1 | 7 | the spout is cut by the top of the frame
 drum-bounce | drum from above, wide | 1.5 1.5 1.5 1.5 1 | 7 | the dent is small; the elephant stands still
 nose-diver | extreme close-up | 1.5 1.5 1.5 2 0.5 | 7 | the cut mouth looks crude; the white diver is lost on the face
-vulture-look | looking up from the ground | 1.5 1.5 1.5 1.5 1 | 7 | the birds cover each other; the cook upside down is hard to read
+quilt-chase | overhead | 1.5 1.5 1.5 1.5 1 | 7 | fox and goose are small and near the grey of the patches; they stand at the end and do not lie down; first 0.6 s still

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "pecan-bank-door",
+ "parts": [
+  {
+   "name": "p",
+   "file": "pecan-bank-door-p.png",
+   "pin": [
+    533,
+    529.0
+   ],
+   "at": [
+    687,
+    692.0
+   ],
+   "z": 0
+  }
+ ]
+}

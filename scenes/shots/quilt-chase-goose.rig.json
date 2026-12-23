@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "quilt-chase-goose",
+ "parts": [
+  {
+   "name": "p",
+   "file": "quilt-chase-goose-p.png",
+   "pin": [
+    520.5,
+    312.0
+   ],
+   "at": [
+    538.5,
+    330.0
+   ],
+   "z": 0
+  }
+ ]
+}

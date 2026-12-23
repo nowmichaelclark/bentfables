@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "long-legs-spoon-feet",
+ "parts": [
+  {
+   "name": "p",
+   "file": "long-legs-spoon-feet-p.png",
+   "pin": [
+    -2.400000000000034,
+    0.5499999999999545
+   ],
+   "at": [
+    412.59999999999997,
+    931.55
+   ],
+   "z": 0
+  }
+ ]
+}

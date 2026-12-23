@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "long-legs-duck-legs",
+ "parts": [
+  {
+   "name": "p",
+   "file": "long-legs-duck-legs-p.png",
+   "pin": [
+    2.599999999999966,
+    332.54999999999995
+   ],
+   "at": [
+    412.59999999999997,
+    931.55
+   ],
+   "z": 0
+  }
+ ]
+}

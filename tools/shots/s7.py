@@ -71,11 +71,11 @@ def bat_wire():
 
 @shot
 def monkey_chain():
-    s=Shot('monkey-chain',9,.8,(603,108));WL=1640
+    s=Shot('monkey-chain',8.8,.8,(603,108));WL=1640
     s.bg('river-fog',quiet=True,depth=1,scale=1.25);s.cast[-1]['_']=(1440,560)+s.cast[-1]['_'][2:]
     H=640;w=H*712/720;V=(-.73*w,.80*H);Lm=math.hypot(*V);T0=math.degrees(math.atan2(-V[0],V[1]))
     mk=tn(flat('spider-monkey'),.0,.75);sn=2.0;grab=4.75;MX=1130
-    top=lambda t:path([(0,-2150),(1.25,-190),(1.7,-150),(sn-.04,-150),(sn+.22,-2300),(3.6,-2300),(4.45,-210),(grab,-190),(5.5,-1900),(6.15,-1900),(6.55,-1480),(6.9,-1480),(7.2,-4300),(9,-4300)],t)[0]
+    top=lambda t:path([(0,-2150),(1.25,-190),(1.7,-150),(sn-.04,-150),(sn+.22,-2300),(3.6,-2300),(4.45,-210),(grab,-190),(5.5,-1900),(6.15,-1900),(6.5,-1480),(6.8,-1480),(7.15,-2130),(7.4,-2060),(9,-2080)],t)[0]
     ax=lambda t:path([(0,1180),(2.6,1180),(2.7,2360),(grab,2360),(5.5,2100),(6.5,MX+40),(9,MX)],t)[0]
     ang=lambda t,i:(9-2*i)*sin(t*2.6-.45*i)*(1-.8*ss(1.2,1.6,t)*(t<2.4))*(1-.85*ss(4.2,4.6,t)*(1-ss(4.8,5.6,t)))-(1.2*(ax(t+.12)-ax(t-.12))*.035)*(t>4.8)+14*spring(t-sn,2,1.5)
     def joint(t,n):
@@ -88,7 +88,7 @@ def monkey_chain():
         def f(t,i=i,fl=fl):x,y=joint(t,i);return dict(x=x,y=y,turn=ang(t,i)+(T0 if fl else -T0))
         fig(s,f'm{i}',mk,0,0,H,(.745,.07),f=f,z=5-i*.0,rate=30,flip=fl)
     ga=tn(flat('alligator'),.0,.8);GH=500;Lg=GH*653/262
-    drop=7.35
+    drop=99
     def gator(t):
         if t<1.75:u=ss(.9,1.7,t);return dict(x=2700-250*u,y=WL+230-60*u,turn=-3)
         if t<2.75:u=lin(1.8,2.6,t);return dict(x=mix(2450,2250,u)-300*sin(pi*u)*1.4,y=WL+235-690*sin(pi*u),turn=mix(24,-24,u) if u<1 else 0)
@@ -101,15 +101,16 @@ def monkey_chain():
     def mel(t):
         if t<tk:return dict(x=MX-10+14*sin(t*1.3),y=WL+75+9*sin(t*2.2),turn=6*sin(t*1.7))
         g=gator(t);a=math.radians(g['turn']);vx,vy=-Lg*.97,-GH*.62;return dict(x=g['x']+vx*cos(a)-vy*sin(a),y=g['y']+vx*sin(a)+vy*cos(a),turn=g['turn']+90,show=t<drop-.3) if t<drop+.45 else dict(x=1130-160*ss(drop+.45,drop+.9,t),y=WL+75-420*sin(pi*lin(drop+.45,drop+.95,t)),turn=-300*ss(drop+.45,drop+.95,t))
-    s.put('watermelon',0,0,330,'mid',f=mel,z=2.5 if 0 else 2,rate=30)
+    s.put('photo-pumpkin-round',0,0,400,'mid',f=mel,z=2.5 if 0 else 2,rate=30)
     slab(s,'river-fog',0,0) if 0 else None
     wide(s,'photo-sea-swell',4300,WL-10,z=6,f=lambda t:dict(x=60*sin(t*.8),y=12*sin(t*2)),rate=30)
     wide(s,'photo-sea-swell',4300,WL+45,z=6,flip=True,f=lambda t:dict(x=-40*sin(t*.8),y=10*sin(t*2+2)),rate=30)
     wide(s,'photo-sea-waves',4600,WL+230,z=7,f=lambda t:dict(x=-80*sin(t*.7),y=16*sin(t*2+1)),rate=30)
-    for q,x,h in((1.8,2350,620),(2.55,2050,760),(grab+.2,2300,520),(drop+.27,1150,1150)):
-        s.put('splash-open-crown',x,WL+190,h,(.5,1),f=(lambda q:lambda t:(lambda u:dict(sx=.7+.6*u,sy=max(.03,1.2*max(0,sin(pi*clamp(u/.8)))**.6),show=0<=u<.8))(t-q))(q),z=5.5,rate=30)
-    s.put('rind',0,0,1) if 0 else None
-    s.cam=lambda t:(1440+50*ss(4,4.8,t)*(1-ss(5.6,6.4,t)),1080+26*spring(t-drop-.27,3,4),1.08);zi(s)
+    for q,x,h in((1.8,2350,620),(2.55,2050,700),(6.95,1130,600)):
+        s.put('splash-fan',x,WL+190,h,(.5,1),f=(lambda q:lambda t:(lambda u:dict(sx=.7+.6*u,sy=max(.03,1.2*max(0,sin(pi*clamp(u/.8)))**.6),show=0<=u<.8))(t-q))(q),z=5.5,rate=30)
+    def fish(t):g=mel(t);a=math.radians(g['turn']-90);return dict(x=g['x']-150*sin(a),y=g['y']+150*cos(a),turn=90+(g['turn']-90)+(13*sin(t*17)*math.exp(-.9*max(0,t-7.1))),show=t>tk+.05)
+    s.put('pollock',0,0,250,(.02,.5),f=fish,parts=P30(tail=lambda t:7*sin(t*17)),z=2,rate=30)
+    s.cam=lambda t:(1440+50*ss(4,4.8,t)*(1-ss(5.6,6.4,t)),1080+26*spring(t-drop-.27,3,4),mix(1.08,1.0,ss(6.8,7.3,t)));zi(s)
 
 @shot
 def mosquito_melon():

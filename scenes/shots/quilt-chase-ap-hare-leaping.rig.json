@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "quilt-chase-ap-hare-leaping",
+ "parts": [
+  {
+   "name": "p",
+   "file": "quilt-chase-ap-hare-leaping-p.png",
+   "pin": [
+    466.5,
+    219.0
+   ],
+   "at": [
+    484.5,
+    237.0
+   ],
+   "z": 0
+  }
+ ]
+}

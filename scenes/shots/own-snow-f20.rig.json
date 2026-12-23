@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "own-snow-f20",
+ "parts": [
+  {
+   "name": "p",
+   "file": "own-snow-f20-p.png",
+   "pin": [
+    96.0,
+    96.0
+   ],
+   "at": [
+    100.0,
+    100.0
+   ],
+   "z": 0
+  }
+ ]
+}

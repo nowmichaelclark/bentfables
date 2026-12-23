@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "long-legs-flam",
+ "parts": [
+  {
+   "name": "p",
+   "file": "long-legs-flam-p.png",
+   "pin": [
+    390.59999999999997,
+    571.4
+   ],
+   "at": [
+    412.59999999999997,
+    599.4
+   ],
+   "z": 0
+  }
+ ]
+}
