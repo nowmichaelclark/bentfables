@@ -10,6 +10,7 @@
 //! changes (`Edit`), `keys.rs` and `cast.rs` are the commands that
 //! change it, and `show.rs` has `show` and `check`.
 
+mod beats;
 mod camera;
 mod cast;
 mod keys;
@@ -40,6 +41,8 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
        bent scene cast remove <scene> <name>
        bent scene cast depth <scene> <name> <depth>
        bent scene do <scene> <who> <move> <time> [--by X,Y] [--length S] [--strength F]
+       bent scene beat check <scene>
+       bent scene beat snap <scene>
        bent scene camera add <scene> <time> [--at X,Y] [--zoom Z] [--ease E]
        bent scene camera move <scene> <time> <new time>
        bent scene camera delete <scene> <time>
@@ -110,6 +113,11 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         ["cast", "turn", scene, name, turn] => edit(scene, &a, |s| s.cast_turn(name, turn)),
         ["cast", "remove", scene, name] => edit(scene, &a, |s| s.cast_remove(name)),
         ["cast", "depth", scene, name, d] => edit(scene, &a, |s| s.cast_depth(name, d)),
+        ["beat", "check", scene] => {
+            print!("{}", beat_check(Path::new(scene))?);
+            Ok(())
+        }
+        ["beat", "snap", scene] => edit(scene, &a, Edit::beat_snap),
         ["do", scene, who, word, t] => edit(scene, &a, |s| s.ready_move(who, word, t, &a)),
         ["camera", "add", scene, t] => edit(scene, &a, |s| s.camera_add(t, &a)),
         ["camera", "move", scene, t, to] => edit(scene, &a, |s| s.camera_move(t, to)),
@@ -124,6 +132,8 @@ struct Args {
     pos: Vec<String>,
     opts: HashMap<String, String>,
 }
+
+use beats::beat_check;
 
 impl Args {
     fn parse(args: Vec<String>) -> Result<Args, String> {

@@ -102,24 +102,20 @@ fails writes nothing.
 
 ```
 bent scene cast add scenes/s.scene.json assets/kurd-man/kurd-man.rig.json
-bent scene key add scenes/s.scene.json kurd-man/larm turn 0 0
 bent scene key add scenes/s.scene.json kurd-man/larm turn d30 -30
-bent scene key add scenes/s.scene.json kurd-man move 2 400,0 --ease linear
 bent scene key pose scenes/s.scene.json kurd-man d45 larm=-20 rarm=15 head=5
 bent scene check scenes/s.scene.json
-bent scene show scenes/s.scene.json
 ```
 
 ## `bent library`: find a figure (B-041)
 
 `bent library find owl --kind perches --faces left --for bg-ga-oaks` prints
-the name, what it can do and the rig file of each figure that fits. Each
-part of the command is optional. `bent library --help` has the kinds. The
+the name, what it can do and the rig file of each figure that fits. `bent library --help` has the kinds. The
 Library panel of the app gives the same list. `bent library check` finds
 puppets with no line in `assets/uses.txt`.
 
-`bent scene check` also prints `look:` lines. They are places to look
-at, such as a cut edge that shows. They are not errors.
+`bent scene check` also prints `look:` lines. Look at these places,
+such as a cut edge that shows. They are not errors.
 
 ## `bent scene do`: ready moves (B-043)
 
@@ -128,6 +124,12 @@ move as plain keys (label `hop-1`), from that time on. The moves are hop,
 land, ready, twice, shake, sway, drift, fall, slide and breathe. The figure
 moves on its feet. A move replaces the keys of its own time only. The
 Moves window of the app does the same.
+
+## `bent scene beat`: the music (B-044)
+
+`beat check <scene>` lists the hits (landings, cuts, jumps) and how far
+each one is from a half beat. `beat snap <scene>` bends the time of the
+scene a little, so that the hits are on half beats. The length stays.
 
 ## Claude's copy of a scene (B-039, D21)
 
@@ -159,7 +161,7 @@ writes the copy, not Mikey's file.
 Mikey's file changes only when he clicks "Take Claude's version" or
 saves his own version. Scene > Open does not list the copies.
 
-## `bent commons`: the source of a Commons picture
+## `bent commons`: the source of a picture
 
 ```
 bent commons <link> [--no-download]

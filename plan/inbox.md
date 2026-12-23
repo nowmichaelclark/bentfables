@@ -20,3 +20,4 @@ Ideas for later, one line each.
 - The fiddler's bow and the grasshopper's jumping leg cross the body, so they do not move. The cutter needs a way to paint the body behind a part that cuts it in two (2026-12-22).
 - `bent scene ... d58` rounds the time to 0.001 s, so a `step` key at some drawings (2, 5, 8 ...) shows one drawing late. The app's camera marks round down (2026-12-23).
 - `look:` lines (`bent scene check`) say "it moves backwards" about 200 times in the old shots. Look at ten of them and make the rule better (2026-12-23).
+- The app shows the beats, but it does not play the music and cannot give a scene its music (2026-12-23).

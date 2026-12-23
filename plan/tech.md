@@ -326,10 +326,10 @@ What the renderer makes from them:
 
 - **The core.** `dlcore` from git at one commit (CI has no
   `../balladfalls`), hosted as `dlrender` hosts it. The end fades 0.5 s.
-- **The grid.** `b1` is 0.05 s (`player::START`), a beat is 4 steps, a
+- **The grid.** `b1` is 0.085 s: `player::START` and 0.035 s until a person
+  hears it (B-044). A beat is 4 steps, a
   bar `steps_per_bar` steps. Key times stay seconds in the file, so
-  Broken Friends needs no beats. [checked: `12-10-26-test-music` at
-  100 bpm, onsets 0.03 s after the grid, 2026-12-18.]
+  Broken Friends needs no beats.
 
 ## The style in numbers (first guesses)
 

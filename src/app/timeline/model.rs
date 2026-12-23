@@ -2,6 +2,8 @@
 //! tracks and lanes, and the edits that the timeline asks for.
 
 use super::*;
+use crate::beat::{self, Hit};
+use crate::music::Grid;
 
 /// A lane of one part: a channel, or show.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -274,6 +276,9 @@ pub enum Edit {
     /// Paste the keys of the clipboard at the playhead.
     Paste(Vec<Map<String, Value>>),
     Ease(HashSet<KeyId>, &'static str),
+    /// Put the keys on the half beats of the music (B-044). With no keys:
+    /// bend the time of the whole scene, so that its hits are there.
+    Beat(HashSet<KeyId>, Grid, Vec<Hit>),
 }
 
 /// "1 key" or "3 keys".
@@ -306,6 +311,27 @@ impl Edit {
                     note += &format!(", {} after the end left out", n_keys(out));
                 }
                 (note, new)
+            }
+            Edit::Beat(ids, grid, hits) if ids.is_empty() => {
+                let t: Vec<f64> = hits.iter().map(|h| h.t).collect();
+                let points = beat::bend(&t, grid, end);
+                beat::bend_keys(keys, &points);
+                let n = points.len() - 2;
+                (
+                    format!("put {n} of {} hits on the beat", t.len()),
+                    Vec::new(),
+                )
+            }
+            Edit::Beat(ids, grid, hits) => {
+                let (new, moved) = key_edit::on_beat(keys, ids, grid, hits, end);
+                let left = match moved {
+                    0 => "they are there, or a key is in the way".to_string(),
+                    n => format!("{n} moved"),
+                };
+                (
+                    format!("put {} on the beat: {left}", n_keys(ids.len())),
+                    new,
+                )
             }
             Edit::Ease(ids, ease) => {
                 let new = key_edit::set_ease(keys, ids, ease);

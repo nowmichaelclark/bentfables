@@ -31,6 +31,7 @@ pub use cast::{CAST_HELP, remove_member_json, rig_files};
 pub use crate::anim::Channel;
 use crate::format::{self, Key, STAGE_W};
 use crate::grain::Grain;
+use crate::music::Grid;
 use crate::stage::{Live, Stage};
 use minifb::{Key as K, KeyRepeat, MouseButton, MouseMode, Window, WindowOptions};
 use serde_json::{Map, Value, json};
@@ -248,6 +249,8 @@ pub struct Session {
     /// The picture as 0RGB pixels.
     pub buf: Vec<u32>,
     fps: f32,
+    /// The beats of the music, if the scene has music (B-044).
+    grid: Option<Grid>,
     playing: bool,
     playhead: f32,
     take: Option<Take>,
