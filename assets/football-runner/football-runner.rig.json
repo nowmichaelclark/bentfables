@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "football-runner",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        131,
+        131
+      ],
+      "at": [
+        668,
+        740
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        413,
+        645
+      ],
+      "at": [
+        427,
+        659
+      ],
+      "z": 4
+    }
+  ]
+}

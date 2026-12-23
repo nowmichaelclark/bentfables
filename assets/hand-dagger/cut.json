@@ -1,0 +1,25 @@
+{
+  "figure": "hand-dagger",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-dagger-flat.png",
+    "page": "https://openclipart.org/detail/1261/knife-trick",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "be39aa73739aa6344c206b0ce2ee71d87acce29679b402b90d5f6f62190c6710"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "02126d60048b95fe08202a029436b9b655578eb273c44495331c0330504c8933"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

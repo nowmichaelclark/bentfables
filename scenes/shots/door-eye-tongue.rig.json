@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "door-eye-tongue",
+ "parts": [
+  {
+   "name": "p",
+   "file": "door-eye-tongue-p.png",
+   "pin": [
+    308,
+    29
+   ],
+   "at": [
+    318,
+    430
+   ],
+   "z": 0
+  }
+ ]
+}

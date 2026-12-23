@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "wind-ship-rope",
+ "parts": [
+  {
+   "name": "l",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     9,
+     1000
+    ]
+   },
+   "grey": 0.1,
+   "pin": [
+    4,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

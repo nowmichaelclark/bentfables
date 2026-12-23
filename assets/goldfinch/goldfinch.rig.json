@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "goldfinch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        331,
+        429
+      ],
+      "at": [
+        600,
+        585
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        176,
+        47
+      ],
+      "at": [
+        56,
+        427
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        108,
+        136
+      ],
+      "at": [
+        379,
+        27
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

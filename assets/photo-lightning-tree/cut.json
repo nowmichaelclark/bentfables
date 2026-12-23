@@ -1,0 +1,25 @@
+{
+  "figure": "photo-lightning-tree",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-lightning-tree-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-20220912-PH-NAS01_0002",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "a3da1a16e4b77f369346b3325005a7fcc566787b0281d3831f0893c66949995a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "54b718d721a62b82409cb68ebc04cbd5977532b2fb0430fde49d3c3bbb37f6c3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

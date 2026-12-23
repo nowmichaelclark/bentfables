@@ -330,6 +330,10 @@ change `brush.json`. The game does not read these files.
 The app's parts step (B-021) writes the `parts` of `cut.json`: `name`,
 `parent`, `pin` and `polygon` (whole picture pixels, or `"rest"`), and
 `z`. It keeps the other fields of a part (`pad_px`, `shape`, a `null`).
+A part can have a `hole` (points like `polygon`): the area that it takes
+from the `"rest"` part. The hole ends at the joint's cut line. The
+`polygon` goes past the line with a round end, so no gap opens when the
+part turns. A new outline from the app drops the `hole`.
 Then it runs `bent cut parts` and `bent cut limits`.
 
 **The paper patch** (B-026, D18). A part cut out of the middle of the

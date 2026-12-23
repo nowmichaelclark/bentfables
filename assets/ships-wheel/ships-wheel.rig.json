@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ships-wheel",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        652,
+        655
+      ],
+      "at": [
+        667,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

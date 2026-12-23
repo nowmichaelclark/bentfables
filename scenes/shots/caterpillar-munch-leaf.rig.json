@@ -1,0 +1,214 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "caterpillar-munch-leaf",
+ "parts": [
+  {
+   "name": "b0",
+   "file": "caterpillar-munch-leaf-b0.png",
+   "pin": [
+    640.0,
+    519.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b1",
+   "file": "caterpillar-munch-leaf-b1.png",
+   "pin": [
+    317.0,
+    520.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b2",
+   "file": "caterpillar-munch-leaf-b2.png",
+   "pin": [
+    509.0,
+    357.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b3",
+   "file": "caterpillar-munch-leaf-b3.png",
+   "pin": [
+    637.0,
+    251.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b4",
+   "file": "caterpillar-munch-leaf-b4.png",
+   "pin": [
+    455.0,
+    96.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b5",
+   "file": "caterpillar-munch-leaf-b5.png",
+   "pin": [
+    209.0,
+    305.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b6",
+   "file": "caterpillar-munch-leaf-b6.png",
+   "pin": [
+    18.0,
+    435.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b7",
+   "file": "caterpillar-munch-leaf-b7.png",
+   "pin": [
+    -90.0,
+    264.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b8",
+   "file": "caterpillar-munch-leaf-b8.png",
+   "pin": [
+    68.0,
+    36.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b9",
+   "file": "caterpillar-munch-leaf-b9.png",
+   "pin": [
+    255.0,
+    -164.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b10",
+   "file": "caterpillar-munch-leaf-b10.png",
+   "pin": [
+    -25.0,
+    -216.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b11",
+   "file": "caterpillar-munch-leaf-b11.png",
+   "pin": [
+    -193.0,
+    -10.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b12",
+   "file": "caterpillar-munch-leaf-b12.png",
+   "pin": [
+    -385.0,
+    93.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b13",
+   "file": "caterpillar-munch-leaf-b13.png",
+   "pin": [
+    -335.0,
+    -137.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b14",
+   "file": "caterpillar-munch-leaf-b14.png",
+   "pin": [
+    479.0,
+    -130.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "b15",
+   "file": "caterpillar-munch-leaf-b15.png",
+   "pin": [
+    -362.0,
+    -515.0
+   ],
+   "at": [
+    651.0,
+    530.0
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "raccoon-walking",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        46,
+        44
+      ],
+      "at": [
+        543,
+        380
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        313,
+        220
+      ],
+      "at": [
+        466,
+        224
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        165,
+        68
+      ],
+      "at": [
+        17,
+        271
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        65,
+        50
+      ],
+      "at": [
+        371,
+        409
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        54,
+        52
+      ],
+      "at": [
+        149,
+        390
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        116,
+        137
+      ],
+      "at": [
+        580,
+        265
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flood-gate",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        561,
+        439
+      ],
+      "at": [
+        567,
+        445
+      ],
+      "z": 4
+    }
+  ]
+}

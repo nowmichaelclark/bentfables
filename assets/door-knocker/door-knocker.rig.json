@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "door-knocker",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        353,
+        626
+      ],
+      "at": [
+        359,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

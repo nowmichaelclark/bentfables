@@ -1,0 +1,25 @@
+{
+  "figure": "armchair-reader",
+  "source": {
+    "path": "~/.cache/bentfables/sources/armchair-reader-flat.png",
+    "page": "https://openclipart.org/detail/26614/slouching-man-reading-paper",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "d69a54e86dd07126f90415173343bff0b961cdb991ec0e7c85754b477c7646b3"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5db614df8db7df96bdf99d9e83fafe75af0e6db1b2b052308fa6f8876637f614"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

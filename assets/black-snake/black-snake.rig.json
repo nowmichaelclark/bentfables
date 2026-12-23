@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "black-snake",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        50,
+        411
+      ],
+      "at": [
+        222,
+        174
+      ],
+      "z": 2,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        769,
+        471
+      ],
+      "at": [
+        1072,
+        842
+      ],
+      "z": 4
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "parent": "body",
+      "pin": [
+        380,
+        250
+      ],
+      "at": [
+        156,
+        104
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

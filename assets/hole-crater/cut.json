@@ -1,0 +1,25 @@
+{
+  "figure": "hole-crater",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hole-crater-flat.png",
+    "page": "https://images.nasa.gov/details/as11-43-6412",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "63ca2bb17fb497674504be3c85d7e18ddeb11b5fa113a1da43178c48e2f63c93"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "202f59e8d9a32e72965e74e2b375380286135cbe1a9d2a164a16494e4b584cf5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

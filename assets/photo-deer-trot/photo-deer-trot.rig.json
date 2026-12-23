@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-deer-trot",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        342,
+        352
+      ],
+      "at": [
+        577,
+        687
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        232,
+        264
+      ],
+      "at": [
+        129,
+        136
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        45,
+        70
+      ],
+      "at": [
+        480,
+        35
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        25
+      ]
+    }
+  ]
+}

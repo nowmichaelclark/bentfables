@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wooden-spoon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        148,
+        626
+      ],
+      "at": [
+        154,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

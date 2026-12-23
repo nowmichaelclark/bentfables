@@ -1,0 +1,25 @@
+{
+  "figure": "rock-mossy",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rock-mossy-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/343295",
+    "author": "Anonymous, British, early 19th century",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "4a1f43e3c5ca37f9ae73436efec2b08b868c0f42e5816539bf1c55e9a2734130"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "76b00956fc1bed53991007318f9d5f3eb882aa6ee76209e40c85e0cb78be0ed6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

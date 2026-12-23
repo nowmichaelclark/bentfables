@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "darter",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        377,
+        184
+      ],
+      "at": [
+        412,
+        231
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        67,
+        99
+      ],
+      "at": [
+        747,
+        194
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        41,
+        62
+      ],
+      "at": [
+        215,
+        223
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

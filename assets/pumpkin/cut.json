@@ -1,0 +1,25 @@
+{
+  "figure": "pumpkin",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pumpkin-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "af8b42ff134de46289853a3afc5055f10ac9d79bb65fa84304e8ed8ac5b18dae"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "ed2f37a415d3b4551eec43c7c0a9a5aaad05eb2acc671433905a3123718f85d0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

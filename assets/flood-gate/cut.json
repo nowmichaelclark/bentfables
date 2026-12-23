@@ -1,0 +1,25 @@
+{
+  "figure": "flood-gate",
+  "source": {
+    "path": "~/.cache/bentfables/sources/flood-gate-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3b3c44f780274c97484ce52ec7cfa357523afb7f0c554b8188fd5f30d61ba737"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c8e22429a0ea3a7db316f7b87cfca2ef2cfe7ef97e0e9c4c72e471a20f246d79"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,94 @@
+{
+  "figure": "anvil",
+  "source": {
+    "path": "~/.cache/bentfables/sources/anvil-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Anvil_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "a803e47d13d1fc36d1cfe10e229ce784ef51124dc89b812c5684651006a259d8"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5d7038c0402b78bfe30be3fd45a446cc9371f4e5433e7d69669b37166968bb75"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        288
+      ],
+      [
+        624,
+        317
+      ],
+      [
+        538,
+        283
+      ],
+      [
+        461,
+        274
+      ],
+      [
+        413,
+        283
+      ],
+      [
+        384,
+        351
+      ],
+      [
+        230,
+        378
+      ],
+      [
+        173,
+        387
+      ],
+      [
+        0,
+        387
+      ]
+    ],
+    [
+      [
+        0,
+        547
+      ],
+      [
+        192,
+        547
+      ],
+      [
+        187,
+        581
+      ],
+      [
+        139,
+        595
+      ],
+      [
+        0,
+        614
+      ]
+    ]
+  ]
+}

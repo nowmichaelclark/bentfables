@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-sea-swell",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        955,
+        289
+      ],
+      "at": [
+        961,
+        295
+      ],
+      "z": 4
+    }
+  ]
+}

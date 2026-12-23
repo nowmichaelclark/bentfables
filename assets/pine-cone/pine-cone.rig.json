@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pine-cone",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        472,
+        450
+      ],
+      "at": [
+        472,
+        450
+      ],
+      "z": 4
+    },
+    {
+      "name": "cone",
+      "file": "parts/cone.png",
+      "parent": "body",
+      "pin": [
+        156,
+        57
+      ],
+      "at": [
+        427,
+        283
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

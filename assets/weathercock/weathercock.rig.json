@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "weathercock",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        274,
+        256
+      ],
+      "at": [
+        407,
+        723
+      ],
+      "z": 4
+    },
+    {
+      "name": "cock",
+      "file": "parts/cock.png",
+      "parent": "body",
+      "pin": [
+        203,
+        546
+      ],
+      "at": [
+        280,
+        101
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

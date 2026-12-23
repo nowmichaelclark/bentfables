@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "queen",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        470,
+        552
+      ],
+      "at": [
+        484,
+        557
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "map-spill-room",
+ "parts": [
+  {
+   "name": "p",
+   "file": "map-spill-room-p.png",
+   "pin": [
+    480.0,
+    360.0
+   ],
+   "at": [
+    480.0,
+    360.0
+   ],
+   "z": 0
+  }
+ ]
+}

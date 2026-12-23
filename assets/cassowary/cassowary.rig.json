@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cassowary",
+  "parts": [
+    {
+      "name": "farleg",
+      "file": "parts/farleg.png",
+      "parent": "body",
+      "pin": [
+        116,
+        43
+      ],
+      "at": [
+        614,
+        453
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        499,
+        262
+      ],
+      "at": [
+        624,
+        315
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        169,
+        228
+      ],
+      "at": [
+        59,
+        189
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        245,
+        63
+      ],
+      "at": [
+        489,
+        510
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "saucepan",
+  "source": {
+    "path": "~/.cache/bentfables/sources/saucepan-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Simple-pot/68595.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "94199723679ab78f0ed2cb8a436f66634605923a70eef62f55ba4f6a0aa10f60"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "ce225bc20acfa617726f6454dee10769f0d3f77a9f44a4bdb9a6a6621f5fec5e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

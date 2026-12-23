@@ -1,0 +1,23 @@
+{
+  "figure": "photo-acorn",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-acorn-flat.png",
+    "page": "https://pixnio.com/flora-plants/seeds/acorn-wood-nature-plant-seed-branch-orchard",
+    "author": "ulleo",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "c5f8cb4e0aafdcca1cc77b15cf06e14453581341aa63c8a756183ae2637c50c8"
+  },
+  "options": {
+    "jointed": "178b1bbe9afa3d89355a6744f00428ea98140d793a34963b8bb8a0830a76170b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

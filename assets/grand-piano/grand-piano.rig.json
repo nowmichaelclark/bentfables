@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grand-piano",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        538,
+        625
+      ],
+      "at": [
+        544,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

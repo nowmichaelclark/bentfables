@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fox-face-front",
+  "parts": [
+    {
+      "name": "earl",
+      "file": "parts/earl.png",
+      "parent": "body",
+      "pin": [
+        121,
+        241
+      ],
+      "at": [
+        172,
+        98
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "earr",
+      "file": "parts/earr.png",
+      "parent": "body",
+      "pin": [
+        105,
+        175
+      ],
+      "at": [
+        560,
+        80
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        417,
+        319
+      ],
+      "at": [
+        437,
+        480
+      ],
+      "z": 4
+    }
+  ]
+}

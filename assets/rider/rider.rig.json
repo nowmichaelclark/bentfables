@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rider",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        162,
+        146
+      ],
+      "at": [
+        350,
+        245
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        33,
+        16
+      ],
+      "at": [
+        317,
+        130
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        44,
+        42
+      ],
+      "at": [
+        84,
+        285
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        64,
+        41
+      ],
+      "at": [
+        287,
+        281
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        81,
+        70
+      ],
+      "at": [
+        27,
+        112
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "rider_head",
+      "file": "parts/rider_head.png",
+      "parent": "body",
+      "pin": [
+        48,
+        69
+      ],
+      "at": [
+        145,
+        9
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

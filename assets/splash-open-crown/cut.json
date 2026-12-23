@@ -1,0 +1,25 @@
+{
+  "figure": "splash-open-crown",
+  "source": {
+    "path": "~/.cache/bentfables/sources/splash-open-crown-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "131af4fc8a394b5369f924c7be83ef21ccfea07a11ec8fccf16699442a6e1b49"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3be7d6ef09e3d079819737ebf6ca4086b9c454c87f7a8eafa02111e5ef4b2046"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

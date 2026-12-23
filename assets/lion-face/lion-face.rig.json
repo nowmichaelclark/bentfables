@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lion-face",
+  "parts": [
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "parent": "body",
+      "pin": [
+        143,
+        112
+      ],
+      "at": [
+        133,
+        179
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "farear",
+      "file": "parts/farear.png",
+      "parent": "body",
+      "pin": [
+        107,
+        124
+      ],
+      "at": [
+        642,
+        179
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        388,
+        403
+      ],
+      "at": [
+        452,
+        417
+      ],
+      "z": 4
+    }
+  ]
+}

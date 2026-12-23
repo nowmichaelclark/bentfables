@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "corn-ear",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        339,
+        625
+      ],
+      "at": [
+        349,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "figure": "trampoline",
+  "source": {
+    "path": "~/.cache/bentfables/sources/trampoline-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Trampoline_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "148ff59cb3a3cf177cef17daa553aee90ad594c7114d5bfa1dd73594795f9e43"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "b0ab082ce9c5973fbdfc122757263706ae8d7877ac0401410180db2f88a3e642"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        365,
+        -10
+      ],
+      [
+        595,
+        -10
+      ],
+      [
+        595,
+        419
+      ],
+      [
+        480,
+        410
+      ],
+      [
+        365,
+        398
+      ]
+    ]
+  ]
+}

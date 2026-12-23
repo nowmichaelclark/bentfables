@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cook-stove",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        499,
+        626
+      ],
+      "at": [
+        505,
+        632
+      ],
+      "z": 4
+    },
+    {
+      "name": "oven_door",
+      "file": "parts/oven_door.png",
+      "parent": "body",
+      "pin": [
+        36,
+        138
+      ],
+      "at": [
+        208,
+        590
+      ],
+      "z": 5,
+      "limit": [
+        -2,
+        2
+      ]
+    }
+  ]
+}

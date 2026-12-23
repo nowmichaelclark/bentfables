@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flounder",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        851,
+        484
+      ],
+      "at": [
+        1035,
+        518
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        420,
+        232
+      ],
+      "at": [
+        248,
+        468
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        248,
+        181
+      ],
+      "at": [
+        1338,
+        576
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

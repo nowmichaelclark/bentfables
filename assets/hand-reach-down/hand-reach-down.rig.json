@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-reach-down",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        752,
+        337
+      ],
+      "at": [
+        758,
+        343
+      ],
+      "z": 4
+    }
+  ]
+}

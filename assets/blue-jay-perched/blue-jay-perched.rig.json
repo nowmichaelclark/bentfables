@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "blue-jay-perched",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        242,
+        77
+      ],
+      "at": [
+        65,
+        486
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        333,
+        403
+      ],
+      "at": [
+        618,
+        613
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        106,
+        148
+      ],
+      "at": [
+        420,
+        19
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

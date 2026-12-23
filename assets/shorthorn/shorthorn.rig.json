@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shorthorn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        404,
+        299
+      ],
+      "at": [
+        445,
+        336
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        17,
+        21
+      ],
+      "at": [
+        5,
+        347
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        103,
+        139
+      ],
+      "at": [
+        732,
+        102
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

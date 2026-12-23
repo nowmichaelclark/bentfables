@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clown-sword",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        338,
+        448
+      ],
+      "at": [
+        487,
+        627
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        142,
+        184
+      ],
+      "at": [
+        246,
+        19
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "sword",
+      "file": "parts/sword.png",
+      "parent": "body",
+      "pin": [
+        35,
+        272
+      ],
+      "at": [
+        435,
+        145
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

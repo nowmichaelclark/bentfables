@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mailbox",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        103,
+        215
+      ],
+      "at": [
+        143,
+        221
+      ],
+      "z": 4
+    }
+  ]
+}

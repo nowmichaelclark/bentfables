@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-fluffy",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        286,
+        187
+      ],
+      "at": [
+        34,
+        406
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        429,
+        302
+      ],
+      "at": [
+        700,
+        524
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        207,
+        296
+      ],
+      "at": [
+        679,
+        89
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

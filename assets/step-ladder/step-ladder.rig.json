@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "step-ladder",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        408,
+        625
+      ],
+      "at": [
+        414,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

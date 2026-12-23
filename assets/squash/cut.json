@@ -1,0 +1,25 @@
+{
+  "figure": "squash",
+  "source": {
+    "path": "~/.cache/bentfables/sources/squash-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Squash_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "a8240b0a69047c519f0983f547dfd00b6cd4a278e92a98f04fcf26175707309b"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "59da41c6ce70f793b68ff2b942cff13b266a941f54448efbab4e52d5dd4c7354"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

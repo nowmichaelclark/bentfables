@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "natterjack",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        316,
+        203
+      ],
+      "at": [
+        449,
+        204
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        44,
+        60
+      ],
+      "at": [
+        467,
+        277
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        187,
+        72
+      ],
+      "at": [
+        251,
+        385
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

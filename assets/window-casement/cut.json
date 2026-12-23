@@ -1,0 +1,25 @@
+{
+  "figure": "window-casement",
+  "source": {
+    "path": "~/.cache/bentfables/sources/window-casement-flat.png",
+    "page": "https://clevelandart.org/art/1984.11",
+    "author": "Frank Lloyd Wright (American, 1867\u20131959); Linden Glass Co. (American)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "5274662c6045b66e3d3ab0cdcd1fa7dfad6d02c5e712a01da7a7079fc27d1f8d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "286d7ce0e3434714f84a3360a216115218f01061c27f2ddc849733be7822202d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

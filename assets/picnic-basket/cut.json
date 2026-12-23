@@ -1,0 +1,25 @@
+{
+  "figure": "picnic-basket",
+  "source": {
+    "path": "~/.cache/bentfables/sources/picnic-basket-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Picnic-basket-vector/1399.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b0c555d21c62b51244275470bb2a2f56d16435ee366ab0713d5952c55e4438e0"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0b46a423865ae6a058620031f6cce9ffbc0e92ed8ebe948d708484e43e71886c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

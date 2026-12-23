@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "old-boots",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        552
+      ],
+      "at": [
+        632,
+        558
+      ],
+      "z": 4
+    }
+  ]
+}

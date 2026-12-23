@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "coyote",
+  "parts": [
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        109,
+        84
+      ],
+      "at": [
+        524,
+        792
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        139,
+        103
+      ],
+      "at": [
+        1013,
+        955
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        13
+      ]
+    },
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        105,
+        59
+      ],
+      "at": [
+        1210,
+        974
+      ],
+      "z": 3,
+      "limit": [
+        -11,
+        18
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        719,
+        520
+      ],
+      "at": [
+        1045,
+        813
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        93,
+        88
+      ],
+      "at": [
+        380,
+        744
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        371,
+        356
+      ],
+      "at": [
+        183,
+        177
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        8
+      ]
+    }
+  ]
+}

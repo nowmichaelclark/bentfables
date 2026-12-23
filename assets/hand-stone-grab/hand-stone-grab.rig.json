@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-stone-grab",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        587,
+        694
+      ],
+      "at": [
+        593,
+        700
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "photo-moon-crescent",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-moon-crescent-flat.png",
+    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000871",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "df1c52f14ef220545c0afd218a0016673f824bb76f974eb9e34fa62112a4159b"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "b34fac7281d490a97f7a5b6cc170f80cc552af11e543cbff8da2c26d9a2acd5d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

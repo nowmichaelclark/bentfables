@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cow-lift-rope",
+ "parts": [
+  {
+   "name": "r",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     9,
+     880
+    ]
+   },
+   "grey": 0.05,
+   "pin": [
+    4,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

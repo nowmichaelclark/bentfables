@@ -1,0 +1,44 @@
+{
+  "figure": "barrel-drum",
+  "source": {
+    "path": "~/.cache/bentfables/sources/barrel-drum-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Taiko-Drum-vector-graphics/10632.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "52cb1ec2f7128b479eef1a113bb977734faf5c1fe7b4617be910a5040d100b44"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a94e798b6a432272fb0b5021c77a737dcbd97534876a3eeafc4fd7892438244c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1238,
+        -15
+      ],
+      [
+        1507,
+        -15
+      ],
+      [
+        1507,
+        1274
+      ],
+      [
+        1238,
+        1274
+      ]
+    ]
+  ]
+}

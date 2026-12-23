@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "brush-heap",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        728,
+        235
+      ],
+      "at": [
+        734,
+        241
+      ],
+      "z": 4
+    }
+  ]
+}

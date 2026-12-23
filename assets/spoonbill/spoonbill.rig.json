@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spoonbill",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        107,
+        82
+      ],
+      "at": [
+        896,
+        1338
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        568,
+        899
+      ],
+      "at": [
+        781,
+        1193
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        356,
+        87
+      ],
+      "at": [
+        723,
+        1328
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        581,
+        470
+      ],
+      "at": [
+        416,
+        200
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

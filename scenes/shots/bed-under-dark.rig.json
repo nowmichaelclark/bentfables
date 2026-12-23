@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "bed-under-dark",
+ "parts": [
+  {
+   "name": "p",
+   "file": "bed-under-dark-p.png",
+   "pin": [
+    750,
+    -1
+   ],
+   "at": [
+    750,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

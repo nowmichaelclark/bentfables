@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rattlesnake",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        766,
+        557
+      ],
+      "at": [
+        1039,
+        831
+      ],
+      "z": 4
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "parent": "body",
+      "pin": [
+        100,
+        434
+      ],
+      "at": [
+        483,
+        288
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        10
+      ]
+    },
+    {
+      "name": "rattle",
+      "file": "parts/rattle.png",
+      "parent": "body",
+      "pin": [
+        94,
+        348
+      ],
+      "at": [
+        267,
+        552
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "neck",
+      "pin": [
+        180,
+        66
+      ],
+      "at": [
+        556,
+        152
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

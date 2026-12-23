@@ -1,0 +1,163 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bird-spider",
+  "parts": [
+    {
+      "name": "leg_a_left",
+      "file": "parts/leg_a_left.png",
+      "parent": "body",
+      "pin": [
+        85,
+        327
+      ],
+      "at": [
+        41,
+        215
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_b_left",
+      "file": "parts/leg_b_left.png",
+      "parent": "body",
+      "pin": [
+        143,
+        294
+      ],
+      "at": [
+        27,
+        258
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_c_left",
+      "file": "parts/leg_c_left.png",
+      "parent": "body",
+      "pin": [
+        191,
+        28
+      ],
+      "at": [
+        48,
+        331
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_d_left",
+      "file": "parts/leg_d_left.png",
+      "parent": "body",
+      "pin": [
+        87,
+        31
+      ],
+      "at": [
+        41,
+        389
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_a_right",
+      "file": "parts/leg_a_right.png",
+      "parent": "body",
+      "pin": [
+        28,
+        330
+      ],
+      "at": [
+        188,
+        221
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_b_right",
+      "file": "parts/leg_b_right.png",
+      "parent": "body",
+      "pin": [
+        30,
+        299
+      ],
+      "at": [
+        198,
+        258
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_c_right",
+      "file": "parts/leg_c_right.png",
+      "parent": "body",
+      "pin": [
+        30,
+        34
+      ],
+      "at": [
+        195,
+        339
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_d_right",
+      "file": "parts/leg_d_right.png",
+      "parent": "body",
+      "pin": [
+        28,
+        27
+      ],
+      "at": [
+        201,
+        376
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        119,
+        269
+      ],
+      "at": [
+        282,
+        381
+      ],
+      "z": 4
+    }
+  ]
+}

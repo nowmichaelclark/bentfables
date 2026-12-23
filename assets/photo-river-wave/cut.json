@@ -1,0 +1,25 @@
+{
+  "figure": "photo-river-wave",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-river-wave-flat.png",
+    "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+    "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "2ea077e8da51c5c535b0f16197985bc8869c12d0b7f1b3720760bf7d5341e309"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "b435b5af906f52be0c2bdbe4d4e22c1dd68df988d8c1129a0d352be7baa096a1"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

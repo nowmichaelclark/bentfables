@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-pumpkin-round",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        492,
+        523
+      ],
+      "at": [
+        530,
+        555
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "humpty-dumpty",
+  "source": {
+    "path": "~/.cache/bentfables/sources/humpty-dumpty-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-drawing-of-humpty-dumpty-jumps-the-fence/18814.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "c9e82ed58e3bba8884cc2d455ffe33e93de3546d4a29c39eb8fd6101550838ca"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "311fc1a9953e28568cfb0aa41e8b7a4d20568361224112f53c8653ad21f025cd"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

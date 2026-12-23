@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "squirrel-eating",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        64,
+        425
+      ],
+      "at": [
+        434,
+        325
+      ],
+      "z": -1,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        228,
+        233
+      ],
+      "at": [
+        435,
+        348
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        179,
+        189
+      ],
+      "at": [
+        42,
+        130
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

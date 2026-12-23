@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sawfish",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        374,
+        71
+      ],
+      "at": [
+        405,
+        93
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        30,
+        47
+      ],
+      "at": [
+        727,
+        62
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "hand-fingers-up",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-fingers-up-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/12962",
+    "author": "Henry Bursill (Hand Shadows, 1859)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "be9a3d27646a69e9d398917b8f7ca96377c1cae817d6ad877c572ab2219eaae6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f4dce60fa86cc49621deb959db006843de3b318fb98f862be806962721b6df56"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "music-scrap-two",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        456,
+        321
+      ],
+      "at": [
+        462,
+        327
+      ],
+      "z": 4
+    }
+  ]
+}

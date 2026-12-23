@@ -1,0 +1,25 @@
+{
+  "figure": "earth-section",
+  "source": {
+    "path": "~/.cache/bentfables/sources/earth-section-flat.png",
+    "page": "https://archive.org/details/naturalhistory01kern",
+    "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "5736fa20e0d9a963b0f344da06903e50e91975ade210034e02fac15a5e493ef4"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "da7aaebb8ba02dc1c86c03a7eacfe9616c3ef6b623abcb95df696df1b689b043"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

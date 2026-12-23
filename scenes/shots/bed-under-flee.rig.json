@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "bed-under-flee",
+ "parts": [
+  {
+   "name": "p",
+   "file": "bed-under-flee-p.png",
+   "pin": [
+    649,
+    408
+   ],
+   "at": [
+    690,
+    690
+   ],
+   "z": 0
+  }
+ ]
+}

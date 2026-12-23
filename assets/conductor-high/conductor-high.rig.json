@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "conductor-high",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        147,
+        315
+      ],
+      "at": [
+        150,
+        74
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        79,
+        80
+      ],
+      "at": [
+        252,
+        537
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        190,
+        460
+      ],
+      "at": [
+        204,
+        716
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm_baton",
+      "file": "parts/arm_baton.png",
+      "parent": "body",
+      "pin": [
+        62,
+        138
+      ],
+      "at": [
+        316,
+        368
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        128,
+        194
+      ],
+      "at": [
+        296,
+        62
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

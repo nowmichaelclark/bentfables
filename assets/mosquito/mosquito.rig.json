@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mosquito",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        456,
+        667
+      ],
+      "at": [
+        484,
+        750
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "parent": "body",
+      "pin": [
+        268,
+        56
+      ],
+      "at": [
+        425,
+        626
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "parent": "body",
+      "pin": [
+        32,
+        50
+      ],
+      "at": [
+        505,
+        626
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

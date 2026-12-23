@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crawfish",
+  "parts": [
+    {
+      "name": "claw_left",
+      "file": "parts/claw_left.png",
+      "parent": "body",
+      "pin": [
+        256,
+        650
+      ],
+      "at": [
+        457,
+        489
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "claw_right",
+      "file": "parts/claw_right.png",
+      "parent": "body",
+      "pin": [
+        98,
+        831
+      ],
+      "at": [
+        757,
+        467
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        313,
+        188
+      ],
+      "at": [
+        616,
+        922
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        623,
+        527
+      ],
+      "at": [
+        647,
+        898
+      ],
+      "z": 4
+    }
+  ]
+}

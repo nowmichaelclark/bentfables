@@ -14,6 +14,9 @@
 //!    polygon has. A part with `shape` instead of `polygon` is a plain paper
 //!    shape (an open mouth): a polygon in picture pixels and a `grey`. An
 //!    optional `trim` list holds polygons that are cut away from the figure.
+//!    A part may have a `hole`: the polygon that it takes from the rest part,
+//!    up to the joint's cut line. Its own `polygon` then goes past that line
+//!    with a round end, and the rest part keeps its paper there.
 //!    `options`: `pad`, `smooth`, `rim`, `levels`, `fringe`; a part may set
 //!    `pad_px`, and `patch` (B-026, `patch.rs`): the grey of the paper
 //!    patch in the hole that the part leaves in the rest part, or `false`.

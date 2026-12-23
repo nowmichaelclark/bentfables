@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lobster",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        273,
+        259
+      ],
+      "at": [
+        527,
+        314
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        253,
+        99
+      ],
+      "at": [
+        5,
+        195
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "claw",
+      "file": "parts/claw.png",
+      "parent": "body",
+      "pin": [
+        43,
+        74
+      ],
+      "at": [
+        346,
+        108
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "claw_far",
+      "file": "parts/claw_far.png",
+      "parent": "body",
+      "pin": [
+        45,
+        158
+      ],
+      "at": [
+        327,
+        329
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

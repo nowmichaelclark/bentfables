@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "puff-ink",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        484,
+        590
+      ],
+      "at": [
+        490,
+        596
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "daddy-longlegs",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        69,
+        322
+      ],
+      "at": [
+        452,
+        411
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg_5",
+      "file": "parts/leg_5.png",
+      "parent": "body",
+      "pin": [
+        15,
+        208
+      ],
+      "at": [
+        92,
+        252
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leg_1",
+      "file": "parts/leg_1.png",
+      "parent": "body",
+      "pin": [
+        412,
+        263
+      ],
+      "at": [
+        68,
+        259
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_2",
+      "file": "parts/leg_2.png",
+      "parent": "body",
+      "pin": [
+        16,
+        283
+      ],
+      "at": [
+        97,
+        258
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_3",
+      "file": "parts/leg_3.png",
+      "parent": "body",
+      "pin": [
+        235,
+        21
+      ],
+      "at": [
+        70,
+        271
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg_4",
+      "file": "parts/leg_4.png",
+      "parent": "body",
+      "pin": [
+        18,
+        20
+      ],
+      "at": [
+        99,
+        271
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

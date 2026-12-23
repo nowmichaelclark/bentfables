@@ -1,0 +1,1396 @@
+# How to use each figure and each background in a scene (B-040).
+# tools/puppets.py scene FILE.scene.json checks a scene against these lines.
+#
+# A figure: NAME KIND [FACES]. FACES is the side it looks to: left, right or front.
+# front-left and front-right are seen at an angle. Only a front figure can come
+# straight toward the camera (it grows). The others move to the side they face.
+# A boat faces the way it goes, not the way the rower looks.
+#   ground  whole, stands or walks on the ground
+#   wheels  a vehicle: drives across only where the background has a lane
+#   cut     cut off (at the waist, or a roof top): hide the cut edge behind a
+#           fence, a table or a wall, or below the bottom of the picture
+#   perch   sits on a branch, a post or a roof, not on open ground
+#   air     flies or hangs in the sky
+#   water   lives under water
+#   float   lies on the water
+#   flat    seen from above: a close-up, or on a wall, not on the ground
+#   hang    hangs from a branch or a beam
+#   plant   grows from the ground
+#   sprig   a cut twig, leaf or fruit: a close-up, or from the edge of the picture
+#   item    a thing to hold, or to put on the ground or a table
+#   place   a building, a fence or a heap: part of the scenery
+#
+# A background: NAME background LANE LAND WATER : note. LANE is how vehicles can go:
+#   across  from side to side
+#   away    only straight toward us, so only a vehicle that is front
+#   none    no room for a vehicle
+# LAND and WATER are the highest y of the feet or the hull (0 to 2160), or - for none.
+
+bg-ga-barn background none 1950 - : a farm yard behind a rail fence, animals can stand before the fence
+bg-ga-cabin background none 1700 - : a yard before a log cabin in the woods
+bg-ga-church background across 1560 - : open grass before a white church
+bg-ga-cotton background across 1900 - : a field edge, the cotton stands behind the figures
+bg-ga-falls background none - 1800 : a pool below a waterfall, for birds and close-ups
+bg-ga-lake background none - 1150 : a mountain lake, for boats and water birds
+bg-ga-mountains background none - - : a view from a height, add your own ground
+bg-ga-oaks background away 1980 - : an avenue of live oaks that goes away from us
+bg-ga-road background away 1500 - : a dirt road that goes away from us, walkers can cross it
+bg-ga-swamp background none - 1720 : dark water between cypresses, for boats and wading birds
+bg-ga-woods background none 1560 - : a leafy floor between the trees, for animals and walkers
+bg-georgia-woods background none 1600 1750 : a creek with stones and leaf banks
+bg-sky-dusk background none - - : a dark cloud on a soft evening sky, no ground
+bg-sky-cloud background none - - : white clouds on a deep sky over far hills
+bg-sky-sunset background none - - : a dark sunset over mountain ridges, add your own ground
+bg-field-storm background none 1500 - : tall grass below storm clouds, a line of trees on the left
+bg-field-clouds background none 1550 - : a flat grass plain below a big evening sky
+bg-night-stars background none 1950 - : the Milky Way and a bare tree on a black hill
+bg-night-lake background none 1900 1560 : a starry sky above a lake with a stony shore
+bg-beach-waves background none 1500 900 : the sea with small waves, sand at the front
+bg-sand-surf background none 1300 600 : wet sand with the edge of a wave, seen from high up
+bg-marsh background none - 1200 : a calm marsh with grass, for boats and wading birds
+bg-pond-fall background none - 1550 : a pond with fall trees behind it
+bg-lily-pads background none - 400 : lily pads close up, for frogs and dragonflies
+bg-river-fog background none - 1500 : a river from high up below low clouds
+bg-hay-fog background none 1450 - : round hay bales in a foggy valley with a barn
+bg-ridge-fog background none 1950 - : bare trees and a mountain ridge in fog
+bg-corn-stalks background across 1980 - : a wall of dry corn stalks with grass before it
+bg-corn-field background across 2000 - : a road along a corn field: the lane goes from side to side
+bg-pumpkin-patch background none 1450 - : a pumpkin field below a wooded hill
+bg-orchard background none 1750 - : fruit trees with grass below big clouds
+bg-hay-field background none 1450 - : square hay bales on a flat field with far hills
+bg-trail-leaves background none 1500 - : a leafy floor in open woods
+bg-creek background none 2000 1500 : a small river with stones and an old stone bridge
+bg-reef-light background none 2050 300 : a rock with a sea fan, light from the surface above
+bg-deep-water background none - 0 : sunlight from the surface in dark water, with one small jellyfish
+bg-night-path background away 1500 - : a dark path between trees that goes away from us
+bg-palmetto-woods background none 1800 - : dark southern woods with a palmetto and two trunks
+bg-main-street background across 1950 - : shops on a main street, with a wide road before them
+bg-storefronts background across 2020 - : two shop fronts from the side, with a narrow road
+bg-gas-road background across 2080 - : an old filling station, with a thin strip of ground
+bg-depot background across 1650 - : a brick depot behind two railway tracks: trains go along the tracks
+bg-stage background none 1850 - : a dark stage with open curtains and a star cloth
+bg-city-dusk background away - - : the Atlanta skyline at dusk above a motorway with light trails
+bg-porch background none 1600 - : a white porch with rocking chairs, it goes away from us
+bg-kitchen background none 1950 - : an old kitchen with a stove and a checked floor
+bg-parlor background none 1850 - : a parlor with wallpaper, a fireplace and a round table
+bg-attic-room background none 1850 - : a dark room below the roof, with a piano
+bg-schoolroom background none 2050 - : an old schoolroom with desks at the front
+bg-graveyard background none 2000 - : white trees and tall gravestones behind an iron fence
+bg-rail-fence background none 1950 - : split-rail fences before a farmhouse
+bg-covered-bridge background none 1800 - : an old covered bridge in the woods
+bg-boards background none - - : light upright boards, flat: a wall or a table from above
+bg-boards-slant background none - - : worn boards at a slant, seen from above
+bg-brick-wall background none - - : a plain brick wall, seen straight on
+bg-pebbles background none - - : small light pebbles, seen from above
+bg-cloth-check background none - - : a light checked cloth close up, seen from above
+bg-cloth-stripes background none - - : a dark striped cloth, seen from above (busy: use the quiet copy)
+bg-old-paper background none - - : a light plain wall like old paper, for titles
+bg-moss background none - - : moss close up, for insects
+bg-leaves-ground background none - - : fallen maple leaves, seen from above
+bg-marsh-night background none - 1200 : a calm marsh with grass, for boats and wading birds, at night
+bg-corn-stalks-night background across 1980 - : a wall of dry corn stalks with grass before it, at night
+bg-pumpkin-patch-night background none 1450 - : a pumpkin field below a wooded hill, at night
+bg-main-street-night background across 1950 - : shops on a main street, with a wide road before them, at night
+bg-porch-night background none 1600 - : a white porch with rocking chairs, it goes away from us, at night
+bg-parlor-night background none 1850 - : a parlor with wallpaper, a fireplace and a round table, at night
+bg-graveyard-night background none 2000 - : white trees and tall gravestones behind an iron fence, at night
+bg-rail-fence-night background none 1950 - : split-rail fences before a farmhouse, at night
+bg-covered-bridge-night background none 1800 - : an old covered bridge in the woods, at night
+farm-hills background across 1500 - : drawn open hills
+farm-yard background across 1640 - : a drawn yard to lay before a far view
+
+accordion-player cut front
+acorn item
+acrobat ground front
+airedale ground right
+alarm-clock item
+albatross ground left
+alligator ground left
+alligator-terrapin ground right
+anaconda ground right
+anchor item
+anchovy water left
+angry-man ground front
+anhinga perch left
+ant flat
+anvil item
+ape-sitting ground front
+aphid air front
+apple item
+apple-cut item
+archer ground right
+arm-reaching hang
+armadillo ground left
+armchair item
+armchair-reader ground right
+aster plant
+astronaut air front-left
+autoharp item
+automaton-ballerina ground front
+axe item
+axolotl water right
+bacon item
+badger ground right
+bagpiper cut front
+baker-mixing cut left
+baker-table ground front
+balance-scale item
+bald-eagle perch right
+bald-eagle-perched perch right
+ballerina ground front
+balloon-basket hang front
+balloon-boat air
+balloon-ship air
+baltimore-oriole perch right
+banded-moth air front
+banjo-player cut front
+banquet-table item
+bare-leg sprig
+barn place
+barred-owl-on-branch perch front-left
+barrel item
+barrel-drum item
+barrel-oak item
+bartender cut front
+baseball-batter ground left
+baseball-catch air right
+baseball-runner air front-left
+basket item
+basketball-player air left
+bass-player ground front
+basset-hound ground right
+bat-flying air front
+bat-gliding air front
+bat-spread air front
+bathtub item
+batter ground right
+beach-photo-long ground
+beagle ground right
+bear-cub ground left
+bear-cub-standing ground right
+bear-dancing ground right
+bear-sitting-wave ground left
+bear-tamer ground left
+bearded-goat ground right
+beaver ground right
+bed-iron-sleeper ground front
+bedbug flat
+beech-tree plant
+beer-man cut left
+beetle flat
+beetle-lookout perch left
+belfry cut front
+bell-arch ground
+belle ground left
+bevel-gears item left
+bi-plane air left
+bighorn ground left
+bill-man ground right
+binocular-man ground left
+biplane-side air left
+birch-tree plant
+bird-claw sprig
+bird-nest hang
+bird-spider flat
+birdcage-round item
+birdcage-tall item
+bison ground left
+bittern ground right
+bittersweet sprig
+black-bear ground left
+black-snake ground left
+black-snake-coiled ground right
+black-snake-wavy ground left
+black-vulture perch left
+blackberry sprig
+blue-jay-perched perch right
+bobcat ground right
+bobwhite ground left
+bonnet-skater ground right
+bowlegged-man ground front
+box-turtle ground right
+boxers ground right
+boy-on-wolf ground left
+bread-loaf item
+brick-chimney cut
+brush-heap place
+buck ground right
+bulb-man cut front
+bull-costume ground left
+bulldog-sitting ground right
+bullfrog ground left
+bullhead water right
+bumblebee air front
+burying-beetle flat
+businessman ground front-left
+butcher cut front
+butterfly air front
+butterfly-dark air front
+cabbage-butterfly air front
+cake-and-pie item
+camel ground right
+campfire-wood item
+canada-goose float left
+candle-stick item
+cannon wheels left
+cannon-ink item
+cannon-ornate item
+capybara ground left
+car-1915 ground front-left
+caracara-walking ground right
+card-magician cut front-left
+carp water left
+carpenter-moth air front
+carriage wheels left
+carved-chair item
+cassowary ground left
+cat-crouching ground right
+cat-face-black cut front
+cat-face-siamese cut front
+cat-face-tabby cut front
+cat-fluffy ground right
+cat-lying ground front-left
+cat-prowling ground right
+cat-spotted-sitting ground left
+cat-tabby-sitting ground right
+cat-tabby-standing ground right
+cat-tuxedo ground front
+caterpillar ground right
+cauldron item
+chandelier hang
+chef-tray cut front
+chestnut-trunk ground
+chick-hatching ground left
+chimney-stone place
+chimney-stone-wide place
+chimpanzee ground left
+church-bell hang
+cicada air front
+cigar-walker ground left
+clapper-rail ground right
+clay-bank ground
+clock-face item
+clock-hand-long item
+clock-hand-short item
+clock-tower ground
+cloud air front
+cloud-hollar air
+clown ground front
+clown-big-ball ground right
+clown-kneeling ground right
+clown-somersault air front
+clown-sword ground right
+clown-tuba ground front
+coati ground right
+cod water left
+coffee-pot item
+coffin item
+coiled-snake ground left
+comb-natural hang
+condor-perched perch left
+conductor-bend air left
+conductor-high ground right
+conductor-point ground left
+conductor-reach air right
+confetti-curl air
+confetti-diamond air
+confetti-dot air
+confetti-long air
+confetti-square air
+cook-stove item
+cookie-jar item
+coral-snake flat
+corgi ground left
+corn-broom item
+corn-ear item
+cottage ground
+cotton-plant plant
+cottonmouth ground right
+cougar ground front-left
+covered-wagon wheels left
+cowbird perch right
+coyote ground left
+crab flat
+crab-long-legs flat
+crab-masked flat
+crab-swimming flat
+cracked-bell hang
+crane ground left
+crane-flying air left
+crane-truck wheels right
+crate item
+crawfish flat
+cricket ground left
+crocodile ground left
+crooked-house ground
+croquet-girl ground right
+crossbill perch right
+crosscut-saw item
+crow perch left
+crow-calling perch left
+crow-face cut right
+crow-flying air front
+crow-perched perch right
+crowned-man ground front
+crowned-skull item
+cuckoo perch left
+curlew ground left
+curly-retriever ground right
+curtain-left hang
+curtain-right hang
+curtain-valance hang
+curtsy-girl ground front
+cuttlefish water front
+cuttlefish-above water front
+dace water left
+dachshund ground left
+daddy-longlegs flat
+dalmatian ground right
+dancing-skeleton air front
+dapper-man ground left
+darter water left
+deaths-head-moth air front
+deer ground left
+demijohn item
+devil-hat item front
+dirigible air left
+diver water left
+doberman ground left
+dodo ground left
+doe ground left
+doe-side ground left
+dog-black-sitting ground front
+dogcart wheels left
+dogfish water left
+dogwood sprig
+dolphin water left
+dolphin-side water left
+donkey ground right
+donkey-rearing ground left
+door-carved place
+door-frame place
+door-gothic place
+door-knocker hang
+door-leaf place
+door-screen place
+dory-boat float left
+double-bass-player ground front
+dove perch left
+dovecote cut front
+dragon ground left
+dragon-kettle item
+dragonfly air front
+dragonfly-large air right
+dromedary ground left
+drum item
+drum-major ground front
+drummer-boy ground front-right
+duck ground left
+dulcimer-player cut front
+dunce-boy ground right
+dunlin ground left
+dutch-woman ground right
+eagle air front
+earth-section cut
+earthworm ground left
+eel water left
+eggs-in-bowl item
+egret ground left
+electric-fan item
+elephant ground left
+elephant-head cut right
+elephant-head-african cut front-right
+elephant-on-ball ground left
+emu ground right
+english-setter ground right
+eruption-cloud air
+euphonium-player cut left
+evergreen plant
+eye-coffin item
+eye-round item
+fairy-castle ground
+falcon perch left
+falcon-stooping air left
+fallow-deer ground left
+farmer ground right
+fat-gentleman ground left
+father-time ground right
+faun ground left
+fawn ground left
+feather item
+feather-flight item
+feather-heron item
+feather-ostrich item
+feather-owl item
+feet-first-diver air right
+fence place
+fence-corner place
+fence-poles place
+fence-wire place
+fencers ground right
+fern plant
+fern-tall plant
+fiddlehead plant
+fiddler cut right
+fiddler-crab ground front
+field-furrows-long ground
+field-gun item
+field-ploughed-long ground
+fig-trunk ground
+finch perch right
+fir-branch-cone hang
+fire-engine wheels right
+firefly flat
+firewood item
+firework-arcs air
+firework-one air
+fisher ground left
+fisherman ground left
+fishing-boy ground front
+flamingo ground right
+flat-iron-electric item
+flatcar wheels right
+flatfish water left
+flea ground left
+flicker perch left
+floating-lady ground front
+flood-gate place
+flounder water right
+flute-player cut right
+fly-walking ground left
+flycatcher perch right
+flying-fish air right
+flying-fish-gliding air right
+flying-squirrel air left
+flywheel-engine item
+football-runner ground left
+forest-front place
+forest-lake place
+four-poster-bed place
+fox ground left
+fox-face-front cut front
+fox-jumping ground left
+fox-sitting ground right
+fox-snarling ground left
+fox-terrier ground right
+foxhound ground left
+frame-leaves flat
+frame-oval flat
+frame-rococo flat
+french-horn item
+frigatebird perch left
+frog ground left
+frog-mandolin ground front
+frog-seen-from-above flat
+front-door ground
+front-porch place
+fungus sprig
+gadfly flat
+gallinule ground left
+game-cock ground left
+gannet ground left
+garden-rake item
+garfish water left
+gate-leaf ground
+genie-lamp item
+gentleman ground front
+german-pointer ground left
+german-shepherd ground right
+geyser place
+giant-hand cut front
+giraffe ground right
+globe-man ground front-left
+gnat air front
+gnome-horn ground right
+goat ground right
+goat-on-post ground right
+golden-retriever ground left
+goldenrod plant
+goldfinch perch left
+golfer ground left
+goose ground left
+gopher ground right
+gorilla ground left
+goshawk perch right
+gourds item
+grackle ground left
+graduate ground right
+gramophone item
+grampus water left
+grand-gentleman ground front
+grand-piano item
+grape-branch sprig
+grapevine sprig
+grass-photo-long ground
+grasshopper ground left
+gravestone-jack ground
+gray-wolf ground left
+grayling water left
+great-dane ground right
+great-horned-owl perch front
+grebe float left
+greek-jug item
+green-turtle water right
+greyhound ground left
+griffin ground left
+grindstone ground left
+grinning-head cut front
+grizzly-bear ground right
+grosbeak perch right
+ground-hog ground right
+grouse ground right
+gruff-face cut front
+guernsey-cow ground left
+guinea-fowl ground right
+guinea-pig ground right
+guitar-player cut front
+ham item
+hammer item
+hammer-man cut front
+hammerhead water right
+hammock-reader hang
+hand-buddha hang
+hand-card cut front
+hand-dagger cut right
+hand-fan sprig
+hand-fingers-up hang
+hand-grip-up hang
+hand-hanging hang
+hand-holding-card hang
+hand-lady-lace hang
+hand-palm-up hang
+hand-pinch-cuff hang
+hand-reach-down hang
+hand-ring-fingers hang
+hand-saw item
+hand-sign cut right
+hand-stone-grab hang
+hand-sword cut left
+hand-two-fingers hang
+hands-open hang
+handstand ground right
+hansom wheels right
+hare-leaping ground right
+hare-porter ground left
+harlequin ground front
+harlequin-dancers ground left
+harmonica item
+harpist ground left
+hat-lady cut front-left
+hatchet item
+hawk perch left
+hawk-swooping air front
+hawthorn sprig
+hay-pitcher cut right
+hay-rack place
+haycock place
+haystack place
+header-diver air right
+helicopter air right
+hellbender water left
+helmet-diver water front-right
+hemlock sprig
+hen ground left
+hereford ground right
+hermit-crab ground left
+hermit-crab-walking ground left
+hermit-thrush ground left
+heron ground right
+herring water left
+hickory sprig
+hickory-nuts sprig
+high-kick-dancer ground front
+hiker cut left
+hill-ploughed ground
+hills-long place
+hills-peaks place
+hills-snow place
+hippopotamus ground right
+hives item
+hockey ground front-left
+hog ground left
+hole-crater flat
+hole-torn flat
+holly sprig
+holstein ground right
+homing-pigeon ground left
+honeybee air front
+honeycomb item
+honeycomb-sheet flat
+honeysuckle plant
+hoop-skirt ground front
+hoopoe-dandy ground left
+horned-viper flat
+hornet air front
+horrified-man ground front
+horse ground left
+horse-foot-raised ground right
+horse-rider-galloping ground right
+horsefly air front
+hot-air-balloon air
+hourglass item
+house-fly flat
+house-outline place
+houseboat float left
+huckleberry sprig
+hummingbird air left
+hummingbird-hovering air right
+hummingbird-perched perch left
+hummingbird-swooping air right
+hummingbird-wings-up air left
+humpty-dumpty ground front
+hurdler ground front-left
+hurry-man ground right
+husk sprig
+husky ground right
+ibis ground left
+ichneumon-wasp air front
+indigo-bunting perch left
+inkwell-quill item
+irate-gent ground right
+irish-setter ground left
+irish-terrier ground right
+irish-wolfhound ground right
+iron-bound-door ground
+iron-fence-ornate ground
+ivy sprig
+jack-lantern-goofy item
+jack-lantern-ink item
+jaguar ground left
+jellyfish-dark water front
+jellyfish-frilled water front
+jellyfish-lobed water front
+jellyfish-long-arms water front
+jellyfish-moon water front
+junco perch left
+kangaroo ground left
+kerchief-lady cut left
+kettle item
+kicking-boy ground left
+killdeer ground right
+king-vulture ground right
+kitten-playing ground left
+kitten-standing ground front
+kittiwake-gliding air left
+kiwi ground right
+labrador ground right
+langoustine flat
+langur ground left
+lantern item
+lapwing ground left
+laughing-banker cut front
+laughing-head cut front
+laughing-man ground front
+lava-burst place
+leaf-big sprig
+leaf-fig sprig
+leaf-hawthorn sprig
+leaf-rake item
+lean-to place
+leaning-tower ground
+lectern item
+lemur ground right
+letter-carrier-rat ground right
+liana-cables hang
+liana-short hang
+liana-twisted hang
+lighthouse ground
+limousine wheels right
+lion-face cut front
+lizard-lady ground left
+llama ground left
+load-carrier ground left
+lobster flat
+locomotive wheels right
+locomotive-front wheels front-right
+locust ground left
+log-cabin-ink ground
+logger ground left
+loon ground right
+lunar-rocks place
+magic-lantern item
+magician cut right
+magnifying-glass item
+mailbox ground
+manatee water right
+manta-ray water front
+mantis perch right
+marimba-players ground left
+marsh-hen ground left
+marten ground right
+mason-jar item
+mason-wasp air front
+meadow-photo-long ground
+meadowlark perch right
+meat-grinder item
+merino-sheep ground left
+mesa place
+milk-can item
+millipede flat
+mole ground left
+mole-digging ground right
+monkey-sitting ground left
+moon air front
+moon-face air
+moon-face-crescent air
+moose ground left
+morel plant
+morning-glory sprig
+mosquito air front
+moss-bank ground
+moth air front
+motorboat float right
+motorcycle wheels front-left
+motorists wheels front-right
+mourning-dove perch right
+mouse ground right
+mud-puppy water right
+muff-lady ground front
+mule ground right
+muscovy-duck ground right
+mushroom plant
+music-scrap item
+music-scrap-two item
+music-strip item
+narwhal water right
+natterjack ground right
+newfoundland ground left
+newsboy ground left
+newt flat
+nighthawk perch left
+nighthawk-flying air left
+nightjar-flying air right
+noddy perch left
+north-wind air left
+nuthatch perch left
+ocean-liner water front-left
+octopus water front
+octopus-arms-spread water front
+octopus-curling water front
+octopus-round water front
+oil-lamp item
+okra sprig
+old-boots item
+old-key item
+old-man cut right
+old-man-cane ground front
+old-man-pointing ground left
+old-mill place
+old-nag-rider ground right
+old-telephone item
+old-train wheels right
+old-woman-cane ground left
+omnibus wheels left
+open-book item
+open-car wheels right
+open-hand cut front
+open-mouth flat front
+opera-glasses-lady cut left
+opossum ground left
+organ-grinder ground left
+oriole perch right
+ornate-mirror item
+osprey perch left
+ostrich ground right
+otter ground right
+oval-frame item
+ovenbird perch left
+owl ground right
+owl-flying air left
+ox-team ground right
+pack-mule ground front-left
+palm-tree plant
+pampas-grass plant
+paperboy ground left
+parachutist air front
+parrot perch right
+partridge ground right
+party-mask item
+passenger-liner water right
+passionflower sprig
+peach sprig
+peach-branch sprig
+peacock ground front
+peahen ground right
+pecan sprig
+peccary ground right
+pegasus air left
+pelican ground right
+perch water left
+peregrine-falcon perch left
+persimmon sprig
+persimmon-branch sprig
+petrel air left
+phaeton wheels left
+pheasant perch right
+phoebe perch left
+phonograph item
+photo-acorn item
+photo-arctic-fox-dark ground left
+photo-armadillo ground left
+photo-barn place
+photo-bear ground right
+photo-beaver ground right
+photo-brown-bear ground right
+photo-bubble air
+photo-candle-flame item
+photo-cloud-big air
+photo-comet air
+photo-cotton-boll sprig
+photo-cotton-open sprig
+photo-coyote ground left
+photo-coyote-howl cut left
+photo-deer ground left
+photo-deer-trot ground left
+photo-doe ground right
+photo-dust-tall air
+photo-fire-ball air
+photo-fish-front cut front
+photo-flame-blue item
+photo-ground-squirrel ground front-right
+photo-hay-bale item
+photo-headland ground
+photo-hillside place
+photo-jack-o-lantern item
+photo-jack-smile item
+photo-jack-yell item
+photo-koi-mouth water front
+photo-lightning air
+photo-lightning-thin air
+photo-lightning-tree air
+photo-log-house place
+photo-moon-crescent air
+photo-moon-full air
+photo-moon-gibbous air
+photo-moon-half air
+photo-mushroom plant
+photo-mushroom-round plant
+photo-oak-broken plant
+photo-opossum ground left
+photo-osprey-fish air right
+photo-palm-squirrel ground left
+photo-pine-edge place
+photo-pine-tops place
+photo-pumpkin-little item
+photo-pumpkin-round item
+photo-pumpkin-straight-stem item
+photo-pumpkin-tall-stem item
+photo-rapids place
+photo-red-fox ground right
+photo-ridge-cliffs ground
+photo-ridge-rocky ground
+photo-river-wave place
+photo-scarecrow ground front
+photo-sea-gale place
+photo-sea-rock ground
+photo-sea-swell place
+photo-sea-waves place
+photo-smoke-bank place
+photo-smoke-billow air
+photo-smoke-column air
+photo-smoke-low place
+photo-spotted-deer-graze ground right
+photo-squirrel ground right
+photo-squirrel-cone ground left
+photo-squirrel-front ground front
+photo-steam-ball air
+photo-stick-nest place
+photo-stone-house place
+photo-stone-wall place
+photo-sun-badge air
+photo-sun-disk air
+photo-tractor wheels front-right
+photo-tractor-farmall wheels front-right
+photo-tractor-fordson wheels right
+photo-tree plant
+photo-truck-1930s wheels left
+photo-truck-chevrolet wheels left
+photo-truck-model-a wheels right
+photo-truck-studebaker wheels left
+photo-turkey ground left
+photo-turkey-walking ground right
+photo-waterfall place
+photo-white-rabbit ground left
+photographer cut front
+piano-hoist hang
+picket-fence place
+picnic-basket item
+picture-frame item
+pie-slice item
+pierrot ground front
+pig ground left
+pigeon ground right
+pigeon-wings-spread air front
+pine-cone sprig
+pitcher ground front
+pitcher-jug item
+pixie ground front
+plank-man ground right
+plover ground left
+plunging-diver air left
+plymouth-rock-hen ground right
+pocket-watch item
+pointer ground right
+pointing-hand sprig
+poison-ivy sprig
+polar-bear ground left
+polecat ground left
+pollock water left
+pondering-chef ground front
+poodle ground left
+poodle-on-stool ground front
+poodle-sitting ground front
+porch place
+porch-swing ground front
+porcupine ground right
+porpoise water left
+portable-engine item
+post-beetle flat
+pot-pie item
+potato-beetle flat
+potter ground left
+potter-man ground left
+prairie-chicken ground right
+prawn water front
+preacher ground front
+pronghorn ground left
+ptarmigan ground left
+pterodactyl air left
+puff-ink air
+puffin ground right
+pug ground right
+puma ground right
+pumpkin item
+pup-tent ground
+puppet-theater item
+quail ground right
+queen cut front-right
+raccoon ground left
+raccoon-walking ground right
+raft-boys float front
+rag-doll item
+ragweed plant
+rail-gate place
+ram ground left
+rattlesnake ground right
+raven perch right
+raven-big-beak ground right
+raven-branch perch right
+raven-perched perch left
+reaper-hourglass cut front
+recorder-girl cut front-right
+redbud sprig
+redstart perch right
+redwing ground left
+reeds-photo-long ground
+regal-moth air front
+reindeer ground left
+retriever-duck ground left
+rhinoceros ground right
+rich-man ground left
+rider ground left
+ring-magician cut front-left
+ringmaster ground front
+ringtail ground right
+roach water right
+roadster wheels front-left
+roadster-side wheels left
+roast-turkey item
+robin ground right
+robot-man ground front
+rock-bridge place
+rock-mossy ground
+rocker-ladder-back item
+rocker-spindle item
+rocketship air front
+rocking-chair item
+roller-skate item
+roofs-paris cut
+rook perch right
+rooster-tall ground left
+rope-climber hang right
+rope-coil item
+rope-hitch item
+rope-knot item
+rope-length item
+rope-ring item
+rose-beetle flat
+rowboat float right
+royal-crown item
+royal-fern plant
+ruff-man cut front
+running-man ground right
+rustic-bridge place
+sad-banker cut front
+saddle item
+sailboat float right
+sailor-telescope ground right
+saint-bernard ground right
+salamander-side ground left
+salmon water left
+salmon-leaping water right
+sandpiper ground right
+sapsucker perch left
+sassafras sprig
+saucepan item
+sawfish water left
+saxophone item
+scarecrow ground front
+schnauzer ground left
+schooner float right
+scissors item
+scissortail perch left
+scorpion flat
+scotch-terrier ground right
+screech-owl perch front
+scroll-flourish item
+scroll-frame item
+scroll-leaves item
+scroll-ribbon item
+scuba-diver water left
+sculler float front-left
+sculpin water left
+scup water right
+sea-cliff place
+sea-hollar place
+sea-rocks place
+sea-storm place
+sea-swell place
+sea-turtle water left
+seahorse water left
+seaplane-old air right
+secretary-bird ground right
+sedges plant
+see-saw ground right
+seed-birch air
+seed-maple air
+seed-pine air
+sensitive-fern plant
+setter ground left
+sewing-hands cut front
+shad water left
+shadow-man ground right
+shaggy-beast ground left
+shark water left
+sheep ground right
+sheepshead water left
+sheldrake ground left
+shetland-pony ground right
+ships-wheel item front
+shocked-man ground right
+shop-scales item front
+shorthorn ground right
+shrew ground right
+shrike perch left
+shrimp water right
+shrugging-man ground front
+side-chair item
+sign-board place
+signpost place
+silo place
+sitting-jumper air front
+skater ground right
+skeleton ground front
+skeleton-dandy ground left
+skillet item
+skimmer air left
+skua ground right
+skull item
+skull-cigar cut front-right
+skylark ground left
+sleeper-small-bed ground front
+sleigh wheels left
+slicker ground front
+slicker-child ground front
+sloop float right
+sloth hang
+slug ground right
+small-owl perch front
+smelt water left
+smoke-plume air
+snail ground right
+snail-crawling ground left
+snail-roman ground right
+snapping-turtle ground right
+snare-drum item
+snipe ground left
+snow-bunting ground right
+snowflake-1 air
+snowflake-3 air
+snowflake-4 air
+snowflake-5 air
+snowflake-6 air
+snowflake-8 air
+snowy-egret ground left
+snowy-owl ground front
+sofa item
+sore-back-man cut right
+sousaphone-player cut front
+southwester-man cut right
+soybean plant
+sparrow ground left
+sparrow-hawk perch left
+sparrow-singing ground right
+sperm-whale water left
+spider flat
+spider-monkey ground left
+spider-web hang
+spinner ground left
+spiny-lobster flat
+splash-bell float
+splash-burst float
+splash-column float
+splash-crown float
+splash-dome float
+splash-fan float
+splash-jet float
+splash-open-crown float
+splash-ring float
+splash-swoop float
+splash-wing float
+split-rail-fence place
+spoonbill ground left
+spotted-ray water front
+spotted-sandpiper ground left
+spotted-thrush ground left
+springer-spaniel ground right
+spruce plant
+squab ground right
+squash item
+squash-round item
+squid water right
+squid-above water front
+squirrel ground right
+squirrel-eating ground left
+stag ground right
+stagecoach wheels left
+stake-truck ground front-right
+star-burst air
+star-shaded air
+starfish flat
+starling perch left
+starling-pecking ground right
+station-wagon wheels right
+steam-car ground front-right
+steamship float left
+steeple cut front
+step-ladder item
+steppe-grass-long ground
+sternwheeler float right
+stile place
+stingray water left
+stoat ground right
+stock-pot item
+stone-bridge ground
+stone-fireplace ground
+stone-lips item
+stone-mouth item
+stone-wall place
+stone-wall-rail place
+stook place
+stork ground right
+straw-rick ground
+street-lamp hang
+street-organ wheels right
+streetcar wheels front-right
+stroller item
+sturgeon water left
+sucker-fish water left
+sugar-cane plant
+sugar-maple sprig
+suit-of-armor ground front
+suitcase item
+suitcase-man ground front-right
+sulky wheels right
+sulphur-butterfly air front
+sumac plant
+summer-tree plant
+summer-trees plant
+sun-face hang front
+sun-halo air
+sun-woodcut air
+sunfish water left
+sunflower plant
+surrey wheels left
+swallow perch left
+swan float right
+swarm hang
+sweet-fern plant
+swift air left
+swift-diving air front
+swift-gliding air left
+sword-in-anvil item
+swordfish water left
+sycamore sprig
+tadpole water left
+tanager perch right
+tandem-bicycle item
+tandem-riders wheels left
+tarantula flat
+tarpon water left
+tautog water left
+tawny-owl perch front
+teal ground right
+teal-drake ground left
+teapot item
+teasel plant
+teddy-piper ground left
+telescope-lady ground right
+tent place
+tern ground left
+tern-standing ground left
+terrier ground right
+theatre-front flat
+thistle plant
+thrasher perch left
+three-banded-armadillo ground right
+thresher ground left
+throne item
+thrush ground left
+thumb-hand cut right
+tightrope-walker ground left
+toad ground right
+toad-from-above flat
+tobacco plant
+tomcod water left
+tongue item
+top-hat item
+top-hat-rider ground left
+torn-paper flat
+torn-paper-corner flat
+tortoise ground left
+toucan perch right
+toucan-perched perch left
+tough-guy cut front
+touring-car wheels left
+towhee ground left
+town-roofs ground
+toy-robot item
+toy-soldier ground front
+tractor wheels front-left
+trampoline item
+trapeze-flyer hang right
+trapeze-girl hang front
+trellis place
+triceratops ground left
+tricycle wheels front-right
+tricycle-rider wheels left
+tripletail water right
+trombone-man cut right
+trombonist cut right
+tropicbird-gliding air left
+trough item
+trout water left
+trumpet-long item
+trumpeter cut right
+trunk item
+trunk-fir ground
+tuba item
+tuba-player cut front
+tugboat float left
+tulip-tree sprig
+tuna water left
+tupelo sprig
+turbot water left
+turkey ground left
+turkey-buzzard perch left
+turkey-vulture-walking ground right
+turtle-dove perch left
+typewriter item
+tyrannosaurus ground left
+ukulele-player cut front
+umbrella-lady cut front
+underwing-moth air front
+unicyclist wheels front
+upright-piano item
+valley-cliffs place
+van-truck wheels left
+varied-thrush perch right
+velvet-ant ground right
+veranda place
+vesper-sparrow perch left
+vine-gate place
+vintage-cyclist wheels left
+vireo perch left
+vizsla ground right
+volcano place
+vole ground right
+vulture perch right
+vulture-hunched ground left
+waffle-iron item
+wagon wheels right
+wagon-truck ground left
+wagtail ground right
+waiter ground front
+walking-gentleman ground front
+wall-telephone hang front
+walnut sprig
+walrus ground right
+warbler perch left
+washboard item
+wasp-nest hang
+water-drop-column float
+water-lily float right
+water-ripple float
+water-spaniel ground right
+water-top-long flat
+water-wheel item
+watermelon item
+waterspout place
+wave-kuniyoshi place
+waxwing perch left
+weakfish water left
+weasel ground left
+weather-balloon air front
+weathercock item
+weaver ground left
+weeping-willow plant
+weimaraner ground left
+whale water left
+wharf place
+wheelbarrow-man wheels left
+whelk item
+whimbrel ground left
+whippet ground left
+whippoorwill perch right
+whitefish water left
+whiting water left
+widgeon ground right
+wild-boar ground left
+willet ground left
+wind-cherub air
+windmill ground
+window-broken flat
+window-carved-frame flat
+window-casement flat
+window-church flat
+window-gothic flat
+window-gothic-night flat
+window-leaded flat
+windsor-chair item
+winged-flyer air left
+winged-hourglass air front
+winter-tree plant
+winter-trees plant
+witch-and-cat air left
+witch-flying air left
+witch-old ground left
+wolf ground right
+wolf-face cut front
+wolf-standing ground right
+wolverine ground left
+woodchuck ground left
+woodcock ground right
+woodcock-standing ground left
+woodcutter ground front
+wooden-bucket item
+wooden-spoon item
+woodpecker perch left
+wren perch right
+wren-singing ground left
+xylophone-player cut left
+yard-pump item
+yellowhammer perch left
+yorkshire ground front-right
+zebra ground right
+zebu ground right

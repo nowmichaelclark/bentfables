@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skylark",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        436,
+        352
+      ],
+      "at": [
+        523,
+        533
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        256,
+        35
+      ],
+      "at": [
+        265,
+        481
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        177,
+        28
+      ],
+      "at": [
+        404,
+        491
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        14
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        205,
+        207
+      ],
+      "at": [
+        126,
+        33
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

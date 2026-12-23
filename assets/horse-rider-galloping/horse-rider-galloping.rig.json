@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "horse-rider-galloping",
+  "parts": [
+    {
+      "name": "hindnear",
+      "file": "parts/hindnear.png",
+      "parent": "body",
+      "pin": [
+        38,
+        40
+      ],
+      "at": [
+        193,
+        262
+      ],
+      "z": 2,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        167,
+        56
+      ],
+      "at": [
+        20,
+        53
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "forefar",
+      "file": "parts/forefar.png",
+      "parent": "body",
+      "pin": [
+        35,
+        34
+      ],
+      "at": [
+        384,
+        243
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "hind",
+      "file": "parts/hind.png",
+      "parent": "body",
+      "pin": [
+        43,
+        43
+      ],
+      "at": [
+        73,
+        226
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        209,
+        189
+      ],
+      "at": [
+        424,
+        464
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        81,
+        148
+      ],
+      "at": [
+        355,
+        58
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "rider",
+      "file": "parts/rider.png",
+      "parent": "body",
+      "pin": [
+        98,
+        231
+      ],
+      "at": [
+        202,
+        13
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

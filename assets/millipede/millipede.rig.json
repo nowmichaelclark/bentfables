@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "millipede",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        297,
+        136
+      ],
+      "at": [
+        430,
+        138
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        85,
+        70
+      ],
+      "at": [
+        587,
+        192
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        148,
+        60
+      ],
+      "at": [
+        21,
+        65
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

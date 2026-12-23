@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-log-house",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        483,
+        355
+      ],
+      "at": [
+        562,
+        398
+      ],
+      "z": 4
+    }
+  ]
+}

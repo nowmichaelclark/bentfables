@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "double-bass-player",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        146,
+        225
+      ],
+      "at": [
+        292,
+        268
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        357,
+        830
+      ],
+      "at": [
+        442,
+        903
+      ],
+      "z": 4
+    }
+  ]
+}

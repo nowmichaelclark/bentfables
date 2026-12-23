@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "telescope-loop-lady",
+ "parts": [
+  {
+   "name": "p",
+   "file": "telescope-loop-lady-p.png",
+   "pin": [
+    379,
+    1302
+   ],
+   "at": [
+    397,
+    1320
+   ],
+   "z": 0
+  }
+ ]
+}

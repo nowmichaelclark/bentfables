@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cotton-beast-front",
+ "parts": [
+  {
+   "name": "p",
+   "file": "cotton-beast-front-p.png",
+   "pin": [
+    761.0,
+    792
+   ],
+   "at": [
+    799.0,
+    1278
+   ],
+   "z": 0
+  }
+ ]
+}

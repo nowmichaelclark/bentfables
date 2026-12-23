@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "doberman",
+  "parts": [
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        71,
+        59
+      ],
+      "at": [
+        437,
+        304
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        299,
+        176
+      ],
+      "at": [
+        489,
+        338
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        77,
+        53
+      ],
+      "at": [
+        138,
+        337
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        50,
+        50
+      ],
+      "at": [
+        545,
+        294
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        195,
+        165
+      ],
+      "at": [
+        58,
+        42
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

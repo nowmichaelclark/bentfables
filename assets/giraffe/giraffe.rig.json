@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "giraffe",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        322,
+        469
+      ],
+      "at": [
+        413,
+        914
+      ],
+      "z": 4
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "parent": "body",
+      "pin": [
+        99,
+        540
+      ],
+      "at": [
+        504,
+        97
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "neck",
+      "pin": [
+        63,
+        137
+      ],
+      "at": [
+        224,
+        137
+      ],
+      "z": 7,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

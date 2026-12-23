@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "car-1915",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        565,
+        360
+      ],
+      "at": [
+        715,
+        519
+      ],
+      "z": 4
+    }
+  ]
+}

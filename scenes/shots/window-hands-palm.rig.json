@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "window-hands-palm",
+ "parts": [
+  {
+   "name": "p",
+   "file": "window-hands-palm-p.png",
+   "pin": [
+    -1,
+    250
+   ],
+   "at": [
+    150,
+    470
+   ],
+   "z": 0
+  }
+ ]
+}

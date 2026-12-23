@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "window-hands-room",
+ "parts": [
+  {
+   "name": "p",
+   "file": "window-hands-room-p.png",
+   "pin": [
+    720,
+    540
+   ],
+   "at": [
+    720,
+    540
+   ],
+   "z": 0
+  }
+ ]
+}

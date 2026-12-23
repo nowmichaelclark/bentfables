@@ -1,0 +1,44 @@
+{
+  "figure": "throne",
+  "source": {
+    "path": "~/.cache/bentfables/sources/throne-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Ornate-walnut-chair/61795.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "283698e94f20f396f485c306b576e95e953df7f13debd380c874abb84d302982"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2f8077f65c1b068d8e76d0ec5736421e56ecb831114be3675ea6fafd38595c4c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        713,
+        -9
+      ],
+      [
+        900,
+        -9
+      ],
+      [
+        900,
+        1272
+      ],
+      [
+        713,
+        1272
+      ]
+    ]
+  ]
+}

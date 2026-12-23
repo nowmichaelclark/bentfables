@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "balloon-basket",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        525,
+        653
+      ],
+      "at": [
+        539,
+        669
+      ],
+      "z": 4
+    }
+  ]
+}

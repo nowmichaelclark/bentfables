@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "elephant-head",
+  "parts": [
+    {
+      "name": "trunk",
+      "file": "parts/trunk.png",
+      "parent": "body",
+      "pin": [
+        402,
+        103
+      ],
+      "at": [
+        516,
+        785
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        326,
+        400
+      ],
+      "at": [
+        340,
+        414
+      ],
+      "z": 4
+    }
+  ]
+}

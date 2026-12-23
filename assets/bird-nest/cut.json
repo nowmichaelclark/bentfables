@@ -1,0 +1,25 @@
+{
+  "figure": "bird-nest",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bird-nest-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Nest_-_Bird_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0df035857301aaafef716d21043e1b6643dad0a56f9cbec2f7b6bd8bcffcdda0"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 1",
+    "fringe": false,
+    "jointed": "2b29fcf9e6c323340ed5c14da50e3540303db96ea00c6b29c163ae3956127ccc"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

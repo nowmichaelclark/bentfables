@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "porpoise",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        78,
+        67
+      ],
+      "at": [
+        1218,
+        145
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        620,
+        352
+      ],
+      "at": [
+        842,
+        358
+      ],
+      "z": 4
+    },
+    {
+      "name": "flipper",
+      "file": "parts/flipper.png",
+      "parent": "body",
+      "pin": [
+        41,
+        75
+      ],
+      "at": [
+        364,
+        532
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-broken",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        297,
+        487
+      ],
+      "at": [
+        304,
+        493
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frame-rococo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        859,
+        888
+      ],
+      "at": [
+        865,
+        894
+      ],
+      "z": 4
+    }
+  ]
+}

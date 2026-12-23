@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wharf",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        472,
+        281
+      ],
+      "at": [
+        477,
+        332
+      ],
+      "z": 4
+    }
+  ]
+}

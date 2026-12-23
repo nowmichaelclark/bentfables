@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snowflake-6",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        244,
+        276
+      ],
+      "at": [
+        250,
+        282
+      ],
+      "z": 4
+    }
+  ]
+}

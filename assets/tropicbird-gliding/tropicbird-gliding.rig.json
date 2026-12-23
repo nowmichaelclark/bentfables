@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tropicbird-gliding",
+  "parts": [
+    {
+      "name": "farwing",
+      "file": "parts/farwing.png",
+      "parent": "body",
+      "pin": [
+        104,
+        258
+      ],
+      "at": [
+        236,
+        51
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        8
+      ]
+    },
+    {
+      "name": "streamer",
+      "file": "parts/streamer.png",
+      "parent": "body",
+      "pin": [
+        59,
+        177
+      ],
+      "at": [
+        425,
+        51
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        222,
+        131
+      ],
+      "at": [
+        236,
+        352
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        92,
+        91
+      ],
+      "at": [
+        353,
+        142
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

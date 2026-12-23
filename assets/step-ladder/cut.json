@@ -1,0 +1,44 @@
+{
+  "figure": "step-ladder",
+  "source": {
+    "path": "~/.cache/bentfables/sources/step-ladder-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-a-ladder/4803.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1ea93a18455443e7088fdfae7e36f1479ac6765d1ab6878303cfa599f44d39f4"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "dd578186f8c3b5ab91cc45a5a4cfe254677e0186f07dc599ee6e355098c2f2e7"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        843,
+        -10
+      ],
+      [
+        997,
+        -10
+      ],
+      [
+        997,
+        1273
+      ],
+      [
+        843,
+        1273
+      ]
+    ]
+  ]
+}

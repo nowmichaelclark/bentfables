@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "field-furrows-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1655,
+        406
+      ],
+      "at": [
+        1655,
+        406
+      ],
+      "z": 4
+    }
+  ]
+}

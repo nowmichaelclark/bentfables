@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-oak-broken",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        790,
+        400
+      ],
+      "at": [
+        796,
+        530
+      ],
+      "z": 4
+    }
+  ]
+}

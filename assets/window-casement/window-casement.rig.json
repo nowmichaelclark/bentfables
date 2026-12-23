@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-casement",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        202,
+        634
+      ],
+      "at": [
+        208,
+        640
+      ],
+      "z": 4
+    }
+  ]
+}

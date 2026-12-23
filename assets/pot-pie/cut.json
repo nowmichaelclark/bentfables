@@ -1,0 +1,25 @@
+{
+  "figure": "pot-pie",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pot-pie-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Hot-pie-vector-illustration/18394.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "05449f854ff8af73655e247198ffbe51b103d68cbc1050fd2b006b9c2a78012f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6a3be8c243e5a3d4bd17358c1507f2250faec21957d5db5b8ba626699d79f12f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

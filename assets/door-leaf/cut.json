@@ -1,0 +1,25 @@
+{
+  "figure": "door-leaf",
+  "source": {
+    "path": "~/.cache/bentfables/sources/door-leaf-flat.png",
+    "page": "https://www.loc.gov/item/2017759893/",
+    "author": "Theodor Jung",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "9d921091687d7f0b47646ca1005b76e77e4bb6416391ac4db274542b858b1ea5"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "90fa5d8c4b4359ab9eb4c82a700e0f46bbb659b16133c572a1b9c6f8fc8a0d68"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

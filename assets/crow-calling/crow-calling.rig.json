@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crow-calling",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        52,
+        84
+      ],
+      "at": [
+        414,
+        152
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        268,
+        313
+      ],
+      "at": [
+        338,
+        327
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        160,
+        91
+      ],
+      "at": [
+        104,
+        299
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

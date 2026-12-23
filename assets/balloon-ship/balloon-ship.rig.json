@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "balloon-ship",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        499
+      ],
+      "at": [
+        632,
+        505
+      ],
+      "z": 4
+    }
+  ]
+}

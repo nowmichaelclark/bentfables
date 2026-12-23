@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bear-tamer",
+  "parts": [
+    {
+      "name": "tambourine",
+      "file": "parts/tambourine.png",
+      "parent": "body",
+      "pin": [
+        143,
+        248
+      ],
+      "at": [
+        440,
+        196
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        412,
+        537
+      ],
+      "at": [
+        426,
+        618
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        124,
+        186
+      ],
+      "at": [
+        587,
+        119
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

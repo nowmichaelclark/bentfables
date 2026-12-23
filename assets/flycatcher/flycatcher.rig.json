@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flycatcher",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        398,
+        490
+      ],
+      "at": [
+        401,
+        635
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        209,
+        69
+      ],
+      "at": [
+        244,
+        496
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        144,
+        207
+      ],
+      "at": [
+        647,
+        68
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

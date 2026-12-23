@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sun-halo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        488,
+        501
+      ],
+      "at": [
+        494,
+        507
+      ],
+      "z": 4
+    }
+  ]
+}

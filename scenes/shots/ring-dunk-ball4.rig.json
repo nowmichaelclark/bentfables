@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "ring-dunk-ball4",
+ "parts": [
+  {
+   "name": "p",
+   "file": "ring-dunk-ball4-p.png",
+   "pin": [
+    159,
+    153
+   ],
+   "at": [
+    178,
+    265
+   ],
+   "z": 0
+  }
+ ]
+}

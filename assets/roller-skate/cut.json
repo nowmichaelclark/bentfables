@@ -1,0 +1,25 @@
+{
+  "figure": "roller-skate",
+  "source": {
+    "path": "~/.cache/bentfables/sources/roller-skate-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Roller_Skate_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ba68a28321b7ca625a016422be8768ee33ad2b96280ebe961ed022de0de2f598"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5138eb2aa5d38c7faf8593485aa91b773113a70ac77160f31567774d85c118ea"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

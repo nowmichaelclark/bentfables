@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "squid-above",
+  "parts": [
+    {
+      "name": "ltent",
+      "file": "parts/ltent.png",
+      "parent": "head",
+      "pin": [
+        52,
+        24
+      ],
+      "at": [
+        72,
+        179
+      ],
+      "z": -1,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "rtent",
+      "file": "parts/rtent.png",
+      "parent": "head",
+      "pin": [
+        25,
+        25
+      ],
+      "at": [
+        287,
+        166
+      ],
+      "z": -1,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        176,
+        341
+      ],
+      "at": [
+        116,
+        7
+      ],
+      "z": 3,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        118,
+        228
+      ],
+      "at": [
+        179,
+        589
+      ],
+      "z": 4
+    }
+  ]
+}

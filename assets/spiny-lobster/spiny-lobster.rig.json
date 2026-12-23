@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spiny-lobster",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        241,
+        104
+      ],
+      "at": [
+        401,
+        766
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        402,
+        565
+      ],
+      "at": [
+        427,
+        565
+      ],
+      "z": 4
+    }
+  ]
+}

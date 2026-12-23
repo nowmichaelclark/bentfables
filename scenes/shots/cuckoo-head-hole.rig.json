@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cuckoo-head-hole",
+ "parts": [
+  {
+   "name": "o",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     640,
+     130
+    ]
+   },
+   "grey": 0.05,
+   "pin": [
+    320,
+    65
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

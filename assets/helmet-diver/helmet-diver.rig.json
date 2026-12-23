@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "helmet-diver",
+  "parts": [
+    {
+      "name": "farleg",
+      "file": "parts/farleg.png",
+      "parent": "body",
+      "pin": [
+        100,
+        56
+      ],
+      "at": [
+        112,
+        697
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        217,
+        353
+      ],
+      "at": [
+        582,
+        366
+      ],
+      "z": 4
+    },
+    {
+      "name": "helmet",
+      "file": "parts/helmet.png",
+      "parent": "body",
+      "pin": [
+        108,
+        154
+      ],
+      "at": [
+        162,
+        254
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "nearleg",
+      "file": "parts/nearleg.png",
+      "parent": "body",
+      "pin": [
+        84,
+        73
+      ],
+      "at": [
+        205,
+        681
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

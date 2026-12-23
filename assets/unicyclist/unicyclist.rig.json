@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "unicyclist",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        166,
+        767
+      ],
+      "at": [
+        451,
+        1036
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm_left",
+      "file": "parts/arm_left.png",
+      "parent": "body",
+      "pin": [
+        259,
+        48
+      ],
+      "at": [
+        15,
+        96
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "arm_right",
+      "file": "parts/arm_right.png",
+      "parent": "body",
+      "pin": [
+        55,
+        56
+      ],
+      "at": [
+        232,
+        105
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        87,
+        278
+      ],
+      "at": [
+        133,
+        16
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

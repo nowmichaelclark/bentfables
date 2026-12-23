@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "comb-natural",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        398,
+        524
+      ],
+      "at": [
+        404,
+        530
+      ],
+      "z": 4
+    }
+  ]
+}

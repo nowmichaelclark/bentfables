@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tupelo",
+  "parts": [
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "parent": "body",
+      "pin": [
+        286,
+        48
+      ],
+      "at": [
+        283,
+        406
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        273,
+        268
+      ],
+      "at": [
+        681,
+        268
+      ],
+      "z": 4
+    }
+  ]
+}

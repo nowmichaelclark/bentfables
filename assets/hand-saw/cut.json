@@ -1,0 +1,25 @@
+{
+  "figure": "hand-saw",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-saw-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-clip-art-of-handsaw/11174.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "8be37b9f81f2457cb308affd3bf32c7f538b0a6000214f371783affba26d243e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "da21270620f7e99c9120ef2d189c7a3c4834ef77cc30c7b2676df5997628ee0d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

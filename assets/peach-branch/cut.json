@@ -1,0 +1,25 @@
+{
+  "figure": "peach-branch",
+  "source": {
+    "path": "~/.cache/bentfables/sources/peach-branch-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-peaches/4576.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "979c3757dfe405db734891838fc96d85a04926cf36bda8bb2e67c1a08bded4fd"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "1a179c68a3d7730b8a4678f2433fd696114285c1a923027f47b7d1e01462f7af"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

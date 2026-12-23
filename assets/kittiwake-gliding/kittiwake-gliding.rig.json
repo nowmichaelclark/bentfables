@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "kittiwake-gliding",
+  "parts": [
+    {
+      "name": "farwing",
+      "file": "parts/farwing.png",
+      "parent": "body",
+      "pin": [
+        242,
+        382
+      ],
+      "at": [
+        246,
+        15
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        347,
+        158
+      ],
+      "at": [
+        361,
+        539
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        144,
+        397
+      ],
+      "at": [
+        391,
+        48
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        6
+      ]
+    }
+  ]
+}

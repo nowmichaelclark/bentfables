@@ -1,0 +1,25 @@
+{
+  "figure": "sun-face",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sun-face-flat.png",
+    "page": "https://openclipart.org/detail/554/ornate-sun",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "814d22487b0b7d7a6490ef80b1453e73a52f833f82368e06e5342a8ac0948c0f"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "27bc7b1e057331778357890bac5b8d0bb4ce50f7aca91a2376503b815c484f68"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

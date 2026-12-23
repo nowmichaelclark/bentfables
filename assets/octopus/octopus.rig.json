@@ -1,0 +1,163 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "octopus",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        264,
+        348
+      ],
+      "at": [
+        522,
+        436
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm_1",
+      "file": "parts/arm_1.png",
+      "parent": "body",
+      "pin": [
+        171,
+        206
+      ],
+      "at": [
+        156,
+        121
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm_2",
+      "file": "parts/arm_2.png",
+      "parent": "body",
+      "pin": [
+        281,
+        106
+      ],
+      "at": [
+        25,
+        205
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        6
+      ]
+    },
+    {
+      "name": "arm_3",
+      "file": "parts/arm_3.png",
+      "parent": "body",
+      "pin": [
+        263,
+        66
+      ],
+      "at": [
+        25,
+        443
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm_4",
+      "file": "parts/arm_4.png",
+      "parent": "body",
+      "pin": [
+        39,
+        147
+      ],
+      "at": [
+        491,
+        224
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm_5",
+      "file": "parts/arm_5.png",
+      "parent": "body",
+      "pin": [
+        98,
+        49
+      ],
+      "at": [
+        516,
+        526
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm_6",
+      "file": "parts/arm_6.png",
+      "parent": "body",
+      "pin": [
+        193,
+        43
+      ],
+      "at": [
+        362,
+        670
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm_7",
+      "file": "parts/arm_7.png",
+      "parent": "body",
+      "pin": [
+        110,
+        37
+      ],
+      "at": [
+        26,
+        628
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arm_8",
+      "file": "parts/arm_8.png",
+      "parent": "body",
+      "pin": [
+        42,
+        151
+      ],
+      "at": [
+        425,
+        75
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

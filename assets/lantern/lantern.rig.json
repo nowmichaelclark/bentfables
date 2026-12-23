@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lantern",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        427,
+        621
+      ],
+      "at": [
+        433,
+        634
+      ],
+      "z": 4
+    }
+  ]
+}

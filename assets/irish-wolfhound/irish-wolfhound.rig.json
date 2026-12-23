@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "irish-wolfhound",
+  "parts": [
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        87,
+        52
+      ],
+      "at": [
+        219,
+        335
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        345,
+        312
+      ],
+      "at": [
+        488,
+        375
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        165,
+        35
+      ],
+      "at": [
+        37,
+        316
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        65,
+        117
+      ],
+      "at": [
+        625,
+        57
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        53,
+        51
+      ],
+      "at": [
+        522,
+        340
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

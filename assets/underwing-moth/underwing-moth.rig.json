@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "underwing-moth",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        67,
+        219
+      ],
+      "at": [
+        481,
+        419
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        62,
+        222
+      ],
+      "at": [
+        126,
+        62
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        409,
+        220
+      ],
+      "at": [
+        6,
+        62
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        197,
+        172
+      ],
+      "at": [
+        67,
+        6
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

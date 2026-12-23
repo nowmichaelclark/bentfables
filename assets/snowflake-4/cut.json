@@ -1,0 +1,25 @@
+{
+  "figure": "snowflake-4",
+  "source": {
+    "path": "~/.cache/bentfables/sources/snowflake-4-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "74a8eb60a5aa3f0793dc291f0144799ddf93d7dc4404fabf0386dd059e08bb15"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7cf22f840af4764829fbf3d2c50f2dcf753a316577d2fe970b051c4676c9ae52"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

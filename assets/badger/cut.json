@@ -1,0 +1,44 @@
+{
+  "figure": "badger",
+  "source": {
+    "path": "~/.cache/bentfables/sources/badger-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Badger_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "e15bcad221dbe95aa5362a03f736ab659ef6868b9f49bb2f3d8546eb915ba4fa"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "ebb9edf65fa4c4aceafb3d827697c1cbd749aa652daa8a253196ccf31dc04f80"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        374,
+        523
+      ],
+      [
+        490,
+        512
+      ],
+      [
+        480,
+        538
+      ],
+      [
+        374,
+        542
+      ]
+    ]
+  ]
+}

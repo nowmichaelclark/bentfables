@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "banjo-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        913,
+        732
+      ],
+      "at": [
+        967,
+        1112
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        174,
+        407
+      ],
+      "at": [
+        776,
+        71
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hand",
+      "file": "parts/hand.png",
+      "parent": "body",
+      "pin": [
+        109,
+        168
+      ],
+      "at": [
+        526,
+        827
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "portrait-sneeze-frame",
+ "parts": [
+  {
+   "name": "back",
+   "file": "portrait-sneeze-frame-back.png",
+   "pin": [
+    162,
+    -13
+   ],
+   "at": [
+    285,
+    150
+   ],
+   "z": 1
+  },
+  {
+   "name": "man",
+   "file": "portrait-sneeze-frame-man.png",
+   "pin": [
+    146,
+    263
+   ],
+   "at": [
+    167,
+    337
+   ],
+   "z": 2,
+   "parent": "back"
+  },
+  {
+   "name": "rim",
+   "file": "portrait-sneeze-frame-rim.png",
+   "pin": [
+    193,
+    19
+   ],
+   "at": [
+    162,
+    -13
+   ],
+   "z": 5,
+   "parent": "back"
+  }
+ ]
+}

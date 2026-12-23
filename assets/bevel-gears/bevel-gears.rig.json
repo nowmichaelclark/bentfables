@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bevel-gears",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        598
+      ],
+      "at": [
+        670,
+        612
+      ],
+      "z": 4
+    }
+  ]
+}

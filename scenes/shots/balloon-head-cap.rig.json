@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "balloon-head-cap",
+ "parts": [
+  {
+   "name": "cap",
+   "file": "balloon-head-cap-cap.png",
+   "pin": [
+    205.5,
+    160
+   ],
+   "at": [
+    439.5,
+    236
+   ],
+   "z": 0
+  }
+ ]
+}

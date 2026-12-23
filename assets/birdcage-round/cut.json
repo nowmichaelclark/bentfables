@@ -1,0 +1,25 @@
+{
+  "figure": "birdcage-round",
+  "source": {
+    "path": "~/.cache/bentfables/sources/birdcage-round-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vintage-Victorian-birdcage/47975.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "aead9b430b314e41c00aa8409837b93f796588043cfc1cf583253e99cb2aa640"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "668b0687ec2cfe62386fca7ed44c801c7826af19d6ca785740aa9274f4eb22d8"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

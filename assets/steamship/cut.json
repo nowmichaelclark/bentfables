@@ -1,0 +1,78 @@
+{
+  "figure": "steamship",
+  "source": {
+    "path": "~/.cache/bentfables/sources/steamship-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Steamship_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "67c6b7c89c90cb24739c20bfef00b5da1d6e2131d263f57472663c990aa1a957"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "23756fc1d8f1b9f589c295d7520c0280d9e1bd4092c1d309f49f2887f434a08d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        456
+      ],
+      [
+        67,
+        456
+      ],
+      [
+        77,
+        480
+      ],
+      [
+        931,
+        480
+      ],
+      [
+        950,
+        451
+      ],
+      [
+        960,
+        451
+      ],
+      [
+        960,
+        587
+      ],
+      [
+        0,
+        587
+      ]
+    ],
+    [
+      [
+        922,
+        461
+      ],
+      [
+        960,
+        451
+      ],
+      [
+        960,
+        499
+      ],
+      [
+        902,
+        499
+      ]
+    ]
+  ]
+}

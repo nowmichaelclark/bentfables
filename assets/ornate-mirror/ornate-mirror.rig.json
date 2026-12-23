@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ornate-mirror",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        504,
+        625
+      ],
+      "at": [
+        510,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

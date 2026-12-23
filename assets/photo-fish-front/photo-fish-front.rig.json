@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-fish-front",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        258,
+        452
+      ],
+      "at": [
+        563,
+        552
+      ],
+      "z": 4
+    },
+    {
+      "name": "fin_l",
+      "file": "parts/fin_l.png",
+      "parent": "body",
+      "pin": [
+        415,
+        297
+      ],
+      "at": [
+        183,
+        641
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        14
+      ]
+    },
+    {
+      "name": "fin_r",
+      "file": "parts/fin_r.png",
+      "parent": "body",
+      "pin": [
+        143,
+        295
+      ],
+      "at": [
+        483,
+        622
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        20
+      ]
+    }
+  ]
+}

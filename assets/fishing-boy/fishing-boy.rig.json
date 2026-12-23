@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fishing-boy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        528,
+        431
+      ],
+      "at": [
+        562,
+        444
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        171,
+        251
+      ],
+      "at": [
+        456,
+        285
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

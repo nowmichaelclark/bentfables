@@ -1,0 +1,25 @@
+{
+  "figure": "trumpeter",
+  "source": {
+    "path": "~/.cache/bentfables/sources/trumpeter-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Woman_playing_trumpet_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "8afe381ea12f4ba5bbc1c3b9a6540b9d4be0af8fd50582f8ab8c452a62e00543"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "a05681bd3db1e3ba6fce0ce3797e64c7b3e38f0d07d0437ffd4db95d7fa54ceb"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

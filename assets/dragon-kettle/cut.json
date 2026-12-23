@@ -1,0 +1,25 @@
+{
+  "figure": "dragon-kettle",
+  "source": {
+    "path": "~/.cache/bentfables/sources/dragon-kettle-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Teapot-with-decoration/52589.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "64824da6b46f7e41eab4e9e0264f4ee0926c616c71763f0c02b210b8b662a9fa"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "014d2e10e3742d7319e492a97166e5abcd14ae3ef9f30be78517c95bf2014ad1"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

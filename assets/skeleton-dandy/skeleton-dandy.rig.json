@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skeleton-dandy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        250,
+        314
+      ],
+      "at": [
+        310,
+        884
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        278,
+        677
+      ],
+      "at": [
+        224,
+        113
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

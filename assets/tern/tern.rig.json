@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tern",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        97,
+        26
+      ],
+      "at": [
+        326,
+        201
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        229,
+        110
+      ],
+      "at": [
+        392,
+        208
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        69,
+        155
+      ],
+      "at": [
+        442,
+        68
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        123,
+        25
+      ],
+      "at": [
+        270,
+        207
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        172,
+        65
+      ],
+      "at": [
+        13,
+        118
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

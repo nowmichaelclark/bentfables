@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "waffle-iron",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        381
+      ],
+      "at": [
+        632,
+        387
+      ],
+      "z": 4
+    }
+  ]
+}

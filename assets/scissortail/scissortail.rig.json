@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "scissortail",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        308,
+        338
+      ],
+      "at": [
+        319,
+        378
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        56,
+        55
+      ],
+      "at": [
+        584,
+        610
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        196,
+        164
+      ],
+      "at": [
+        194,
+        130
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

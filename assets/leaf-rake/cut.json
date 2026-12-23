@@ -1,0 +1,25 @@
+{
+  "figure": "leaf-rake",
+  "source": {
+    "path": "~/.cache/bentfables/sources/leaf-rake-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Rake_-_Tool_4_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "e00756b140c282c0374cc01a0964cfc0ed1a3f9e67ef90d135393af907bae1a4"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 1",
+    "fringe": false,
+    "jointed": "f860a54bb9099c25912dec105b2c962365614a85bd5f02103a0bf3563c640a70"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

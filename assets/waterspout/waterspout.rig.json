@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "waterspout",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        435,
+        385
+      ],
+      "at": [
+        442,
+        391
+      ],
+      "z": 4
+    }
+  ]
+}

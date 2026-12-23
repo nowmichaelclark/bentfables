@@ -1,0 +1,44 @@
+{
+  "figure": "southwester-man",
+  "source": {
+    "path": "~/.cache/bentfables/sources/southwester-man-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Southwester_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "dd45eaab26b315067ee6b0538e95afd1341a0f3efffeb2eb4bd251cb00425f71"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "a18e3e9c527de62f0ff66eb74f37f30ed80f80b8b31219e18ca5e4a1eae47d18"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        125,
+        864
+      ],
+      [
+        672,
+        864
+      ],
+      [
+        672,
+        1056
+      ],
+      [
+        125,
+        1056
+      ]
+    ]
+  ]
+}

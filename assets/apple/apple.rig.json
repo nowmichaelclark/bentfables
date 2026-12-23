@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "apple",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        450,
+        411
+      ],
+      "at": [
+        482,
+        447
+      ],
+      "z": 4
+    }
+  ]
+}

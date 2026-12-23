@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "acorn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        185,
+        270
+      ],
+      "at": [
+        228,
+        303
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-smoke-billow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        301,
+        543
+      ],
+      "at": [
+        308,
+        549
+      ],
+      "z": 4
+    }
+  ]
+}

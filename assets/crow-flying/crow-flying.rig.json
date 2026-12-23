@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crow-flying",
+  "parts": [
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "parent": "body",
+      "pin": [
+        369,
+        89
+      ],
+      "at": [
+        4,
+        10
+      ],
+      "z": 3,
+      "limit": [
+        -22,
+        22
+      ]
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "parent": "body",
+      "pin": [
+        45,
+        167
+      ],
+      "at": [
+        153,
+        37
+      ],
+      "z": 3,
+      "limit": [
+        -22,
+        22
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        83,
+        78
+      ],
+      "at": [
+        74,
+        19
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        83,
+        112
+      ],
+      "at": [
+        466,
+        266
+      ],
+      "z": 4
+    }
+  ]
+}

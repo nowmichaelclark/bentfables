@@ -1,0 +1,25 @@
+{
+  "figure": "star-burst",
+  "source": {
+    "path": "~/.cache/bentfables/sources/star-burst-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/388040",
+    "author": "Albrecht D\u00fcrer",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a4f9de55e50a7e0541eda90cbb89716cb4b728f055fe5af6f678218af9a65452"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3f48b5aa38afc06798496902bcc30e85ecdbf9695db92501ab695c94d12ba0cb"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

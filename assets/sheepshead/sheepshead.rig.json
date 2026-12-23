@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sheepshead",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        386,
+        247
+      ],
+      "at": [
+        399,
+        247
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        69,
+        130
+      ],
+      "at": [
+        765,
+        293
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        49,
+        39
+      ],
+      "at": [
+        309,
+        427
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "toy-robot",
+  "source": {
+    "path": "~/.cache/bentfables/sources/toy-robot-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/toy-robot-vector-image/7441.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "da946abaf1ec1f6ba054cda393b17f26b833e0b29bb6c5d657d1d0c6053a6f3a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "18564b11a4c77eb61c0b01ebecdef21e1db163ddfe5a3d40aa45790806dd26aa"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

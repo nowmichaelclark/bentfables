@@ -1,0 +1,25 @@
+{
+  "figure": "liana-short",
+  "source": {
+    "path": "~/.cache/bentfables/sources/liana-short-flat.png",
+    "page": "https://archive.org/details/naturalhistory01kern",
+    "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "72c87a03e603b94170c6c3cd91fa903d7c5f857250aa49e9e16451917b03b062"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "e35f0d40144fab5acf0507cdd45b8e7122b7f5825799c997615aab8b7914a64a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "goose-choir-pew",
+ "parts": [
+  {
+   "name": "p",
+   "file": "goose-choir-pew-p.png",
+   "pin": [
+    500,
+    0
+   ],
+   "at": [
+    500,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

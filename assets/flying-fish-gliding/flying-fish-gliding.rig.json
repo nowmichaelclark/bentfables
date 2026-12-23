@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flying-fish-gliding",
+  "parts": [
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        79,
+        67
+      ],
+      "at": [
+        293,
+        206
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        383,
+        122
+      ],
+      "at": [
+        559,
+        258
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        485,
+        182
+      ],
+      "at": [
+        532,
+        60
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        168,
+        76
+      ],
+      "at": [
+        6,
+        204
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

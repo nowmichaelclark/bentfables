@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-card",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        416,
+        631
+      ],
+      "at": [
+        473,
+        685
+      ],
+      "z": 4
+    }
+  ]
+}

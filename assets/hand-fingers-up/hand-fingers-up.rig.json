@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-fingers-up",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        632,
+        484
+      ],
+      "at": [
+        638,
+        490
+      ],
+      "z": 4
+    }
+  ]
+}

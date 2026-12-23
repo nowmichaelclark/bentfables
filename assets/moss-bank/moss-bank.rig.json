@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "moss-bank",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        815,
+        488
+      ],
+      "at": [
+        821,
+        494
+      ],
+      "z": 4
+    }
+  ]
+}

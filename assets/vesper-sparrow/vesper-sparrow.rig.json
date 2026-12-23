@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "vesper-sparrow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        332,
+        391
+      ],
+      "at": [
+        395,
+        587
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        89,
+        92
+      ],
+      "at": [
+        513,
+        630
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        135,
+        197
+      ],
+      "at": [
+        167,
+        39
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

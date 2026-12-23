@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hay-rack",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        442,
+        412
+      ],
+      "at": [
+        490,
+        472
+      ],
+      "z": 4
+    }
+  ]
+}

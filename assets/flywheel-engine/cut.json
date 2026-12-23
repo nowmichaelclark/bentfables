@@ -1,0 +1,25 @@
+{
+  "figure": "flywheel-engine",
+  "source": {
+    "path": "~/.cache/bentfables/sources/flywheel-engine-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Engine/61869.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a9ba4e9246f9f20bb77b4c85ac9c50d4823117e36d130c968350825afc723d65"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "860dff6aa745f5c62a25f26740202e9b897966a3629ce42121e10bb3beac4b8b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

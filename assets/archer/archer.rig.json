@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "archer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        179,
+        534
+      ],
+      "at": [
+        278,
+        574
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        80,
+        99
+      ],
+      "at": [
+        148,
+        224
+      ],
+      "z": 4,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

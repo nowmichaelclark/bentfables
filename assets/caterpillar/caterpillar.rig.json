@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "caterpillar",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        218,
+        125
+      ],
+      "at": [
+        473,
+        456
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        250,
+        112
+      ],
+      "at": [
+        6,
+        165
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        69,
+        146
+      ],
+      "at": [
+        413,
+        88
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

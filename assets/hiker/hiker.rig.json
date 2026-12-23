@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hiker",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        469,
+        686
+      ],
+      "at": [
+        488,
+        696
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        216,
+        366
+      ],
+      "at": [
+        403,
+        480
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

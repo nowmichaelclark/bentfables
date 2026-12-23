@@ -1,0 +1,25 @@
+{
+  "figure": "cottage",
+  "source": {
+    "path": "~/.cache/bentfables/sources/cottage-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Victorian-House-vector-image/7734.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "7d027ef029e413bc9deed4c712d37e6db838f58e43b6ee53d59aa66a339e1574"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "eba1a279f3420c4935460ee0f0abb4563f2606ea626cbb59d8e505d96338b3e2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

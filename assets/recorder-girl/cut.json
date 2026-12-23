@@ -1,0 +1,44 @@
+{
+  "figure": "recorder-girl",
+  "source": {
+    "path": "~/.cache/bentfables/sources/recorder-girl-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Recorder_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "1daba77c6e2800d5454b9beed4da160d5275107dd36b14e980f282dc8ccf2525"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "3c29228e9862360bcceebc3f10a0814dbd95f41ecbe7355c1486c759bce9d373"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        1042
+      ],
+      [
+        960,
+        1042
+      ],
+      [
+        960,
+        1152
+      ],
+      [
+        0,
+        1152
+      ]
+    ]
+  ]
+}

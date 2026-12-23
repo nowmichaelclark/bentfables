@@ -1,0 +1,44 @@
+{
+  "figure": "passenger-liner",
+  "source": {
+    "path": "~/.cache/bentfables/sources/passenger-liner-flat.png",
+    "page": "https://openclipart.org/detail/297840/steamship-3",
+    "author": "Firkin (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e1827c87539682f2f3433878720c614a208cca3a6cbb35ed64d6974240ba7848"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "6afc9c9e7b08de4885b2a43fbc027ba8394439722cdd332f3155c1109ef77a0e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        677
+      ],
+      [
+        1340,
+        677
+      ],
+      [
+        1340,
+        858
+      ],
+      [
+        0,
+        858
+      ]
+    ]
+  ]
+}

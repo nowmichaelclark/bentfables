@@ -1,0 +1,80 @@
+{
+  "figure": "locomotive",
+  "source": {
+    "path": "~/.cache/bentfables/sources/locomotive-flat.png",
+    "page": "https://openclipart.org/detail/292741/locomotive",
+    "author": "Firkin (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e59eb07fd200da1b4e7d91b8a28767839505339e1ed276cbcc4cbbbb4e104a9a"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "718aafa82a11daeba24201ec129c6fcbf895ba66926188b5ccfe3559040fd1a0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        107,
+        587
+      ],
+      [
+        442,
+        587
+      ],
+      [
+        462,
+        630
+      ],
+      [
+        107,
+        630
+      ]
+    ],
+    [
+      [
+        590,
+        587
+      ],
+      [
+        858,
+        587
+      ],
+      [
+        858,
+        630
+      ],
+      [
+        576,
+        630
+      ]
+    ],
+    [
+      [
+        1018,
+        587
+      ],
+      [
+        1260,
+        587
+      ],
+      [
+        1260,
+        630
+      ],
+      [
+        1005,
+        630
+      ]
+    ]
+  ]
+}

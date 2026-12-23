@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tuna",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        411,
+        200
+      ],
+      "at": [
+        422,
+        211
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        52,
+        154
+      ],
+      "at": [
+        815,
+        222
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        48,
+        46
+      ],
+      "at": [
+        303,
+        371
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

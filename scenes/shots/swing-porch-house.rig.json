@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "swing-porch-house",
+ "parts": [
+  {
+   "name": "p",
+   "file": "swing-porch-house-p.png",
+   "pin": [
+    650,
+    550
+   ],
+   "at": [
+    650,
+    550
+   ],
+   "z": 0
+  }
+ ]
+}

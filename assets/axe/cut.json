@@ -1,0 +1,25 @@
+{
+  "figure": "axe",
+  "source": {
+    "path": "~/.cache/bentfables/sources/axe-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Ax_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "5deb34d351cd09bb9be988bcd8712db4da278ad759fdc17a0efc8e70b6827dd9"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "d148160823c40c4f08fbbe2b2bcf3bb1f389fe908a502337ef6153d04fea7c17"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

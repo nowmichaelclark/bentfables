@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clown-tuba",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        298,
+        534
+      ],
+      "at": [
+        332,
+        548
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        86,
+        125
+      ],
+      "at": [
+        171,
+        253
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        83,
+        83
+      ],
+      "at": [
+        342,
+        640
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

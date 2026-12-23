@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "turtle-dove",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        339,
+        209
+      ],
+      "at": [
+        344,
+        271
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        43,
+        51
+      ],
+      "at": [
+        663,
+        265
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        104,
+        161
+      ],
+      "at": [
+        99,
+        99
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

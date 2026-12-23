@@ -1,0 +1,25 @@
+{
+  "figure": "eye-coffin",
+  "source": {
+    "path": "~/.cache/bentfables/sources/eye-coffin-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/560864",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "58aaddfbaab01619a16fa2d3d062149610921428761ac2424be36cdcfe33fd22"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "140e39e3767074039e1a595eb73d2af8d7e291b295d4d1585a636e01ff4b72f3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

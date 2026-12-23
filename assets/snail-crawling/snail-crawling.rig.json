@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snail-crawling",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        300,
+        158
+      ],
+      "at": [
+        14,
+        223
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        407,
+        183
+      ],
+      "at": [
+        741,
+        206
+      ],
+      "z": 4
+    },
+    {
+      "name": "feeler",
+      "file": "parts/feeler.png",
+      "parent": "head",
+      "pin": [
+        175,
+        120
+      ],
+      "at": [
+        182,
+        120
+      ],
+      "z": 4,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

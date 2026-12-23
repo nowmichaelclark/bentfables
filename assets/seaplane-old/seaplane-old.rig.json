@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "seaplane-old",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        370
+      ],
+      "at": [
+        670,
+        384
+      ],
+      "z": 4
+    }
+  ]
+}

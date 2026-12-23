@@ -1,0 +1,24 @@
+{
+  "name": "bg-sand-surf",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sand-surf.jpg",
+    "page": "https://pixnio.com/nature-landscapes/beaches/ocean-sand-water-sea-foam-seashore-seascape-beach",
+    "author": "Toper Domingo (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ce2950f53a67ad4331bdfa18feedd5b8303b71a705c4b71712dcdc8ccacfcd96"
+  },
+  "crop": [
+    110,
+    0,
+    1810,
+    1275
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

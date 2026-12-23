@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "door-carved",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        285,
+        709
+      ],
+      "at": [
+        291,
+        715
+      ],
+      "z": 4
+    }
+  ]
+}

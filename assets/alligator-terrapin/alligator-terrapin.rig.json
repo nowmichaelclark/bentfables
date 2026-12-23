@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "alligator-terrapin",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        52,
+        96
+      ],
+      "at": [
+        468,
+        121
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        220,
+        61
+      ],
+      "at": [
+        8,
+        150
+      ],
+      "z": 3,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "hind",
+      "file": "parts/hind.png",
+      "parent": "body",
+      "pin": [
+        67,
+        60
+      ],
+      "at": [
+        68,
+        167
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        272,
+        145
+      ],
+      "at": [
+        498,
+        159
+      ],
+      "z": 4
+    }
+  ]
+}

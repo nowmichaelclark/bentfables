@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-gothic",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        412,
+        683
+      ],
+      "at": [
+        435,
+        695
+      ],
+      "z": 4
+    }
+  ]
+}

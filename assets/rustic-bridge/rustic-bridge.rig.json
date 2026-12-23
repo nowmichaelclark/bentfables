@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rustic-bridge",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        599,
+        270
+      ],
+      "at": [
+        605,
+        276
+      ],
+      "z": 4
+    }
+  ]
+}

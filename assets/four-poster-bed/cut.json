@@ -1,0 +1,25 @@
+{
+  "figure": "four-poster-bed",
+  "source": {
+    "path": "~/.cache/bentfables/sources/four-poster-bed-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/428368",
+    "author": "Paul Vredeman de Vries",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "65626da42e3731fdacfaf0d7e7cfb8b8fa8621cb35379ac50a32cf9239e760a2"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "9d5dc1fab519e6d88eeab64b4378ec2cc2919e1e6a45d30154640764e204617e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

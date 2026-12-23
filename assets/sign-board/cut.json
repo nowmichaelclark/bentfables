@@ -1,0 +1,114 @@
+{
+  "figure": "sign-board",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sign-board-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Sign_Board_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "9078da0630004a5576f4e58a222a8703fb0dd22e106f4ef342098ffbae719a51"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "134ff49fd9fe8e0bfd28ef7e713add7f09c74496bdabd40c6ace33a577e56d4c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        101,
+        518
+      ],
+      [
+        374,
+        526
+      ],
+      [
+        374,
+        672
+      ],
+      [
+        101,
+        672
+      ]
+    ],
+    [
+      [
+        418,
+        533
+      ],
+      [
+        787,
+        552
+      ],
+      [
+        787,
+        672
+      ],
+      [
+        418,
+        672
+      ]
+    ],
+    [
+      [
+        0,
+        422
+      ],
+      [
+        40,
+        422
+      ],
+      [
+        40,
+        490
+      ],
+      [
+        62,
+        501
+      ],
+      [
+        62,
+        672
+      ],
+      [
+        0,
+        672
+      ]
+    ],
+    [
+      [
+        888,
+        230
+      ],
+      [
+        960,
+        230
+      ],
+      [
+        960,
+        672
+      ],
+      [
+        843,
+        672
+      ],
+      [
+        843,
+        542
+      ],
+      [
+        888,
+        538
+      ]
+    ]
+  ]
+}

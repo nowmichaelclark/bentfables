@@ -1,0 +1,25 @@
+{
+  "figure": "thumb-hand",
+  "source": {
+    "path": "~/.cache/bentfables/sources/thumb-hand-flat.png",
+    "page": "https://openclipart.org/detail/1006/pointing-hand",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "c984e33a546015716c640ac90d557dd5a6a1da03847da486bb1731f792db50f5"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "62ecf6a36e078416c5526df4a8c240273e80de0a0f3b87466deb07b539fdccd5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

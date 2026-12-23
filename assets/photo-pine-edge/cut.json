@@ -1,0 +1,25 @@
+{
+  "figure": "photo-pine-edge",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-pine-edge-flat.png",
+    "page": "https://images.nasa.gov/details/NHQ202108100009",
+    "author": "NASA/Bill Ingalls",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f5e767b8b44cae4800e6ccf01364ae2239f64dfb7af7ee789dd4072cf2decb30"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "1aeec9ae22edd8fa38cb013fd7691a7e073f0b4cd1c9866f050ecf96cfe40883"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thistle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        387
+      ],
+      "at": [
+        480,
+        694
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        245,
+        499
+      ],
+      "at": [
+        485,
+        192
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

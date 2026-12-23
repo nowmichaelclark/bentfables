@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bobcat",
+  "parts": [
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        141,
+        139
+      ],
+      "at": [
+        1067,
+        682
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        662,
+        371
+      ],
+      "at": [
+        925,
+        515
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        151,
+        183
+      ],
+      "at": [
+        30,
+        158
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        15
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        211,
+        160
+      ],
+      "at": [
+        342,
+        662
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        117,
+        107
+      ],
+      "at": [
+        865,
+        701
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        215,
+        410
+      ],
+      "at": [
+        1220,
+        288
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

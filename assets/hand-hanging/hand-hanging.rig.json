@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-hanging",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        213
+      ],
+      "at": [
+        693,
+        490
+      ],
+      "z": 4
+    }
+  ]
+}

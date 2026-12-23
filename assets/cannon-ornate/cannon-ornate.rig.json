@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cannon-ornate",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        606,
+        235
+      ],
+      "at": [
+        613,
+        241
+      ],
+      "z": 4
+    }
+  ]
+}

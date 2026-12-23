@@ -1,0 +1,74 @@
+{
+  "figure": "snare-drum",
+  "source": {
+    "path": "~/.cache/bentfables/sources/snare-drum-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Snare_drum_(line_art)_(PSF_S-860001_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "b518ff35b4a02a10185be9bb6405ab186eac1cf35694a888929c48158c36316a"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "58b086495b6fd9102108beb5278bff7397e178240044b70af6633d27a021f721"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        946
+      ],
+      [
+        960,
+        946
+      ],
+      [
+        960,
+        1152
+      ],
+      [
+        0,
+        1152
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        192,
+        0
+      ],
+      [
+        182,
+        86
+      ],
+      [
+        96,
+        134
+      ],
+      [
+        86,
+        288
+      ],
+      [
+        19,
+        346
+      ],
+      [
+        0,
+        346
+      ]
+    ]
+  ]
+}

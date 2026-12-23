@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rocker-spindle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        372,
+        625
+      ],
+      "at": [
+        378,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

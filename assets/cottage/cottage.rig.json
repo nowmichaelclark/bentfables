@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cottage",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        561
+      ],
+      "at": [
+        632,
+        567
+      ],
+      "z": 4
+    }
+  ]
+}

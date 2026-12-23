@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fir-branch-cone",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        642,
+        823
+      ],
+      "at": [
+        642,
+        823
+      ],
+      "z": 4
+    }
+  ]
+}

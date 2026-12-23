@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "accordion-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        595,
+        421
+      ],
+      "at": [
+        644,
+        843
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        176,
+        399
+      ],
+      "at": [
+        476,
+        39
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

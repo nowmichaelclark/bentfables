@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hill-ploughed",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        867,
+        222
+      ],
+      "at": [
+        873,
+        228
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "splash-bell",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        270,
+        234
+      ],
+      "at": [
+        345,
+        354
+      ],
+      "z": 4
+    }
+  ]
+}

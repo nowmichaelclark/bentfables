@@ -224,12 +224,16 @@ impl Parts {
                 },
             );
             match &p.outline {
-                Outline::Points(pts) => set(
-                    "polygon",
-                    Some(Value::Array(
-                        pts.iter().map(|&(x, y)| json!([int(x), int(y)])).collect(),
-                    )),
-                ),
+                Outline::Points(pts) => {
+                    let new: Vec<Value> =
+                        pts.iter().map(|&(x, y)| json!([int(x), int(y)])).collect();
+                    let new = Value::Array(new);
+                    // The hole belongs to the old outline.
+                    if p.kept.get("polygon") != Some(&new) {
+                        set("hole", None);
+                    }
+                    set("polygon", Some(new));
+                }
                 Outline::Rest => set("polygon", Some(json!("rest"))),
                 Outline::Shape => {}
             }

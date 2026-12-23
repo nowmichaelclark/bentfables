@@ -1,0 +1,24 @@
+{
+  "name": "bg-sky-sunset",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sky-sunset.jpg",
+    "page": "https://www.loc.gov/item/2018702699/",
+    "author": "Carol M. Highsmith (Library of Congress: no known restrictions on publication)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "550948e34d2938a634d961d09e05a0ce2f701832a7f1c4abdffbf9fbdf0cd43d"
+  },
+  "crop": [
+    328,
+    0,
+    3072,
+    2058
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

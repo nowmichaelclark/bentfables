@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "swan",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        901,
+        655
+      ],
+      "at": [
+        915,
+        675
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        150,
+        730
+      ],
+      "at": [
+        1474,
+        710
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "swift-diving",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        55,
+        189
+      ],
+      "at": [
+        97,
+        11
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "lwing",
+      "file": "parts/lwing.png",
+      "parent": "body",
+      "pin": [
+        283,
+        98
+      ],
+      "at": [
+        17,
+        99
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "rwing",
+      "file": "parts/rwing.png",
+      "parent": "body",
+      "pin": [
+        80,
+        113
+      ],
+      "at": [
+        142,
+        85
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        76,
+        177
+      ],
+      "at": [
+        361,
+        392
+      ],
+      "z": 4
+    }
+  ]
+}

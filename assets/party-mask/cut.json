@@ -1,0 +1,25 @@
+{
+  "figure": "party-mask",
+  "source": {
+    "path": "~/.cache/bentfables/sources/party-mask-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/A-mask/37857.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "dbb02bda56f453c3159b7cff5f052143688df2bf748e52557582b6f9f90065a7"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c81fbb25e4c19f0c53c0ecf8f4c6db15ff153cf83d17b9cd960f47f1b650eae4"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

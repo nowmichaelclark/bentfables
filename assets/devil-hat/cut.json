@@ -1,0 +1,25 @@
+{
+  "figure": "devil-hat",
+  "source": {
+    "path": "~/.cache/bentfables/sources/devil-hat-flat.png",
+    "page": "https://openclipart.org/detail/4798/devil-in-top-hat",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "9c074b032f2eddf9cce064a78a7549042bd93dfb938d3ee18367108e340aa549"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "e59f54b6701ec6d6c25e4ee129a5063febdc3fe048c102b0e00652f22357aa4e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

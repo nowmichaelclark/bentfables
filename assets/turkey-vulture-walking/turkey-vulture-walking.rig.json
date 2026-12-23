@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "turkey-vulture-walking",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        334,
+        308
+      ],
+      "at": [
+        348,
+        322
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        76,
+        80
+      ],
+      "at": [
+        637,
+        234
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

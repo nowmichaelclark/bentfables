@@ -1,0 +1,25 @@
+{
+  "figure": "ships-wheel",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ships-wheel-flat.png",
+    "page": "https://openclipart.org/detail/7593/ships-wheel",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "06424ce3bba8a99fdbdef9422bf5f85c00bbe0764f07fa8874743bc9c816aeea"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "87076a990651a9a705c665b65ce5bf0a3c6a2a43d55e3a063cde4ff42fdaf1f9"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

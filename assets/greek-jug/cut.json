@@ -1,0 +1,25 @@
+{
+  "figure": "greek-jug",
+  "source": {
+    "path": "~/.cache/bentfables/sources/greek-jug-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Illustration-of-an-ancient-vase/34916.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e99b4e6be39bd0f232ff110f73bbe34d0e0e097d5d7352813d1b123dcdace4f1"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "187d8749c12e2fe573adc776a1df1ba7382e77d9cec55081990261fb1244d647"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

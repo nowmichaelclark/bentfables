@@ -1,0 +1,25 @@
+{
+  "figure": "magic-lantern",
+  "source": {
+    "path": "~/.cache/bentfables/sources/magic-lantern-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Magic-lantern/60979.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "4e10a0f6b53fe6493d1263fb9979caa373cd7447638a18a07a1e95e51936d678"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5b29501ad00072dafc59dbf9c57bbb59d7935d2da7d05ce71b54771836e342d4"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

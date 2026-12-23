@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fire-engine",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        152
+      ],
+      "at": [
+        480,
+        152
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        61,
+        62
+      ],
+      "at": [
+        207,
+        250
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        62,
+        62
+      ],
+      "at": [
+        765,
+        250
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

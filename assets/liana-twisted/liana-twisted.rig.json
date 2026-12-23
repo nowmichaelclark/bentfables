@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "liana-twisted",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        461,
+        742
+      ],
+      "at": [
+        467,
+        749
+      ],
+      "z": 4
+    }
+  ]
+}

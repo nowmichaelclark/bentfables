@@ -1,0 +1,25 @@
+{
+  "figure": "sewing-hands",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sewing-hands-flat.png",
+    "page": "https://openclipart.org/detail/904/sewing-hands",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "7dea8f8840c042a90f6d4c63717e707707f4a408b938594c835b5471038b8dc1"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "8b5ab5b1444aef78f14788a5269b5f89188935201230b21adc56a1e78d646b67"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

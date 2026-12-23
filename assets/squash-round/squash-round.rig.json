@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "squash-round",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        469,
+        297
+      ],
+      "at": [
+        489,
+        299
+      ],
+      "z": 4
+    }
+  ]
+}

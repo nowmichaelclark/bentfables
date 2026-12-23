@@ -1,0 +1,25 @@
+{
+  "figure": "bartender",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bartender-flat.png",
+    "page": "https://openclipart.org/detail/185864/american-bartender",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a6821dec894b1e2b17aeb588511a6ac7dd9cf9242ab383d00207e761c0425892"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "61ce62bacbd845f9447ad953f07beac72b59be1cbce2d9c7d0c33857b733c680"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

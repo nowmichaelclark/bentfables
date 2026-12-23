@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "autoharp",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        452,
+        230
+      ],
+      "at": [
+        498,
+        280
+      ],
+      "z": 4
+    }
+  ]
+}

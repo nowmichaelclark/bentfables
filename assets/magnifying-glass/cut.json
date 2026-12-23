@@ -1,0 +1,25 @@
+{
+  "figure": "magnifying-glass",
+  "source": {
+    "path": "~/.cache/bentfables/sources/magnifying-glass-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Magnifying-glass-vector-clip-art/9817.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "66e25cb60246d86a011a09ad1ca1676c3eb05e7a75ac94d5d1aa79b85cc309f5"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "cc327c9a81ac8d39aa12468bde9963921ed0699a48b541476e144a3561e1d379"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,23 @@
+{
+  "figure": "photo-pumpkin-tall-stem",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-pumpkin-tall-stem-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+    "author": "poppet with a camera (original picture), modification: Mielon",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "0c5ec277fb5f002818ee407482f24d6ce1fed31e4e646d83d239fecef74325f2"
+  },
+  "options": {
+    "jointed": "a0e31dca043a5f1e5bfc53733da7a1e1d38c5c771756fbf1258215ebfac6e52e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

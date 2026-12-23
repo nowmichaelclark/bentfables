@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "bed-skates-skate9",
+ "parts": [
+  {
+   "name": "p",
+   "file": "bed-skates-skate9-p.png",
+   "pin": [
+    368,
+    339
+   ],
+   "at": [
+    478,
+    450
+   ],
+   "z": 0
+  }
+ ]
+}

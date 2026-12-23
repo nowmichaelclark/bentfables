@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "garden-rake",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        478,
+        107
+      ],
+      "at": [
+        481,
+        120
+      ],
+      "z": 4
+    }
+  ]
+}

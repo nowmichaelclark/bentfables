@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "chick-hatching",
+  "parts": [
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "body",
+      "pin": [
+        103,
+        355
+      ],
+      "at": [
+        359,
+        99
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        226,
+        295
+      ],
+      "at": [
+        422,
+        580
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        355,
+        323
+      ],
+      "at": [
+        183,
+        62
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "scotch-terrier",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        347,
+        278
+      ],
+      "at": [
+        396,
+        464
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        42,
+        223
+      ],
+      "at": [
+        153,
+        150
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        115,
+        194
+      ],
+      "at": [
+        599,
+        64
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        90,
+        86
+      ],
+      "at": [
+        532,
+        428
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

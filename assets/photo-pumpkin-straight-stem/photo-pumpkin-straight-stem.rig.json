@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-pumpkin-straight-stem",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        291,
+        333
+      ],
+      "at": [
+        291,
+        360
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hat-lady",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        576,
+        655
+      ],
+      "at": [
+        591,
+        669
+      ],
+      "z": 4
+    }
+  ]
+}

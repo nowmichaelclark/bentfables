@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stook",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        293,
+        156
+      ],
+      "at": [
+        293,
+        341
+      ],
+      "z": 4
+    }
+  ]
+}

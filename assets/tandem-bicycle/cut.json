@@ -1,0 +1,25 @@
+{
+  "figure": "tandem-bicycle",
+  "source": {
+    "path": "~/.cache/bentfables/sources/tandem-bicycle-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Antique-tandem/66950.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "0c9ba4e2b7dc2c30425a98f59ef0503429cd384cc36061ba3e830f29a0297607"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "9c81436763f7009ecadb8ba1dc81969b78a492dfced8bdc556fec092dc2c28c2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

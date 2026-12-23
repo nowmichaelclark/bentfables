@@ -1,0 +1,44 @@
+{
+  "figure": "fence",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fence-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Fence_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "5252666e2d802760ab5341e26b5fabaf50f6cc2d912bf7f7d22165742e30a15a"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "39c6db19a4cb5475674fbcd259a9fa4324f20b424f495748ea7d1878dac58441"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        917
+      ],
+      [
+        960,
+        917
+      ],
+      [
+        960,
+        1066
+      ],
+      [
+        0,
+        1066
+      ]
+    ]
+  ]
+}

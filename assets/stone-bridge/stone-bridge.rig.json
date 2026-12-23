@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stone-bridge",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        627,
+        301
+      ],
+      "at": [
+        633,
+        307
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sign-board",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        431,
+        337
+      ],
+      "at": [
+        463,
+        337
+      ],
+      "z": 4
+    }
+  ]
+}

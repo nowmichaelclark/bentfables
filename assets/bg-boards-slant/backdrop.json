@@ -1,0 +1,24 @@
+{
+  "name": "bg-boards-slant",
+  "source": {
+    "path": "~/.cache/bentfables/sources/boards-slant.jpg",
+    "page": "https://pixnio.com/textures-and-patterns/wood-texture/old-pattern-texture-fabric-wall-surface-dirty-rough",
+    "author": "Bicanski (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "881d8b4719017b94b38809630db94f78338171773c4c6deda47b788df57f692a"
+  },
+  "crop": [
+    0,
+    0,
+    3400,
+    2550
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

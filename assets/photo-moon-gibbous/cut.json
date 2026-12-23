@@ -1,0 +1,25 @@
+{
+  "figure": "photo-moon-gibbous",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-moon-gibbous-flat.png",
+    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000867",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "933444ade690a7755fa90b07fe691bfdcee5be9f4c775db70cf0963e9f5b0d9b"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "576827f77fe5197aa78e1f1505800eb455ee8103bf19cc85781d4d4b9a41a69b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

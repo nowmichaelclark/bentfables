@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "omnibus",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        317
+      ],
+      "at": [
+        671,
+        332
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        77,
+        76
+      ],
+      "at": [
+        769,
+        546
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        91,
+        91
+      ],
+      "at": [
+        1022,
+        540
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

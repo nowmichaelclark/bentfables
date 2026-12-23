@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tobacco",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        146,
+        398
+      ],
+      "at": [
+        219,
+        741
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        251,
+        573
+      ],
+      "at": [
+        194,
+        281
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

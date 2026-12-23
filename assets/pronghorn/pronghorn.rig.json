@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pronghorn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        388,
+        392
+      ],
+      "at": [
+        561,
+        514
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        227,
+        203
+      ],
+      "at": [
+        67,
+        82
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

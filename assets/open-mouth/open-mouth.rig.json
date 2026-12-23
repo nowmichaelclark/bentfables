@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "open-mouth",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        489,
+        656
+      ],
+      "at": [
+        504,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

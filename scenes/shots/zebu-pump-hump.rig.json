@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "zebu-pump-hump",
+ "parts": [
+  {
+   "name": "p",
+   "file": "zebu-pump-hump-p.png",
+   "pin": [
+    80,
+    80
+   ],
+   "at": [
+    573,
+    120
+   ],
+   "z": 0
+  }
+ ]
+}

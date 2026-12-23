@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hatchet",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        430,
+        452
+      ],
+      "at": [
+        430,
+        757
+      ],
+      "z": 4
+    }
+  ]
+}

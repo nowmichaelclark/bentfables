@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rocking-chair",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        470,
+        777
+      ],
+      "at": [
+        478,
+        795
+      ],
+      "z": 4
+    }
+  ]
+}

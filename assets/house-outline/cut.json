@@ -1,0 +1,25 @@
+{
+  "figure": "house-outline",
+  "source": {
+    "path": "~/.cache/bentfables/sources/house-outline-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Outline_House_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "46b781b2477bfcef7c902481e5cb854c24e3bd6b0db94657b74d8ee26e9ca670"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "73631398563eebe470759b4c197d4d87204fe2fc2cd3d959a6b132e395959212"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "motorists",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        468,
+        315
+      ],
+      "at": [
+        482,
+        380
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        49,
+        91
+      ],
+      "at": [
+        279,
+        26
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head_far",
+      "file": "parts/head_far.png",
+      "parent": "body",
+      "pin": [
+        47,
+        86
+      ],
+      "at": [
+        444,
+        26
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "photo-smoke-bank",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-smoke-bank-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-07pp2291",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "cb8bb749debc49a28b52b44538dfcf7eebf23a8def6b2f72be17d9e38fca9193"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "cb5799314ec3a6c917fdd0fe8d257dc4fbaf2da5def9af4b379711fd892ef45e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

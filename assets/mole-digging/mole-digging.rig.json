@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mole-digging",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        396,
+        206
+      ],
+      "at": [
+        532,
+        213
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        141,
+        32
+      ],
+      "at": [
+        13,
+        255
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

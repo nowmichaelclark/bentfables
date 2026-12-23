@@ -1,0 +1,44 @@
+{
+  "figure": "ocean-liner",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ocean-liner-flat.png",
+    "page": "https://openclipart.org/detail/1026/ocean-liner",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "0e1380ac74ffdd498a6a50e235f06a12f6737f9fc608ca3654f9d9d0cd4e1e1a"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "c494ea93c93db178308ed9181c7eecc067cd4955b933f786c623fd9f074b22e8"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        838
+      ],
+      [
+        1340,
+        831
+      ],
+      [
+        1340,
+        938
+      ],
+      [
+        0,
+        938
+      ]
+    ]
+  ]
+}

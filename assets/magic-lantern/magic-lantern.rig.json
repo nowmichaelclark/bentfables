@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "magic-lantern",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        428,
+        625
+      ],
+      "at": [
+        434,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

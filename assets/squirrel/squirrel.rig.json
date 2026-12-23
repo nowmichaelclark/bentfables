@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "squirrel",
+  "parts": [
+    {
+      "name": "tail_tip",
+      "file": "parts/tail_tip.png",
+      "parent": "tail",
+      "pin": [
+        467,
+        143
+      ],
+      "at": [
+        30,
+        143
+      ],
+      "z": 2,
+      "limit": [
+        -15,
+        13
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        409,
+        460
+      ],
+      "at": [
+        14,
+        402
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        25
+      ]
+    },
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        92,
+        90
+      ],
+      "at": [
+        799,
+        524
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        421,
+        314
+      ],
+      "at": [
+        1266,
+        378
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        98,
+        96
+      ],
+      "at": [
+        571,
+        531
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        9
+      ]
+    },
+    {
+      "name": "hind_foot",
+      "file": "parts/hind_foot.png",
+      "parent": "body",
+      "pin": [
+        154,
+        102
+      ],
+      "at": [
+        221,
+        570
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        166,
+        187
+      ],
+      "at": [
+        667,
+        306
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

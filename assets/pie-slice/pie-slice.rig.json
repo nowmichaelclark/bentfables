@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pie-slice",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        375
+      ],
+      "at": [
+        631,
+        381
+      ],
+      "z": 4
+    }
+  ]
+}

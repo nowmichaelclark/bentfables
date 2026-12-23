@@ -1,0 +1,25 @@
+{
+  "figure": "harmonica",
+  "source": {
+    "path": "~/.cache/bentfables/sources/harmonica-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Harmonica_(SF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "e0406f4969bd831b1ccd740353f2de0f44dd1dc8fc941d30f7021033e5351ad5"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "00ceb758b65568834eb4cf981959e4db8ac8fd1051f3c7a9473898f090181857"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

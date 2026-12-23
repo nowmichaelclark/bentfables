@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ichneumon-wasp",
+  "parts": [
+    {
+      "name": "lwing",
+      "file": "parts/lwing.png",
+      "parent": "body",
+      "pin": [
+        330,
+        115
+      ],
+      "at": [
+        83,
+        308
+      ],
+      "z": -1,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "rwing",
+      "file": "parts/rwing.png",
+      "parent": "body",
+      "pin": [
+        62,
+        116
+      ],
+      "at": [
+        156,
+        308
+      ],
+      "z": -1,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "abdomen",
+      "file": "parts/abdomen.png",
+      "parent": "body",
+      "pin": [
+        51,
+        16
+      ],
+      "at": [
+        113,
+        397
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        114,
+        201
+      ],
+      "at": [
+        382,
+        222
+      ],
+      "z": 4
+    }
+  ]
+}

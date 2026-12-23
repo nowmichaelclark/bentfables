@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-pinch-cuff",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        616,
+        556
+      ],
+      "at": [
+        622,
+        562
+      ],
+      "z": 4
+    }
+  ]
+}

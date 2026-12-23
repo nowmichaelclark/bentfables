@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "milk-can",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        344,
+        626
+      ],
+      "at": [
+        350,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

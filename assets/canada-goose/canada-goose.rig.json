@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "canada-goose",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        479,
+        205
+      ],
+      "at": [
+        515,
+        374
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        148,
+        191
+      ],
+      "at": [
+        126,
+        36
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

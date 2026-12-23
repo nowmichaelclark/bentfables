@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spider-web",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        470,
+        520
+      ],
+      "at": [
+        470,
+        536
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flicker",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        341,
+        518
+      ],
+      "at": [
+        609,
+        719
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        318,
+        207
+      ],
+      "at": [
+        106,
+        39
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "photo-ridge-rocky",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-ridge-rocky-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/265967",
+    "author": "Edouard Baldus",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "6ac3a10cead504f5f557a7bca3112cc4ed545ad167f0fae0d1cf62876e4aa016"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "76b6deff9bef092eb4f61c5193166917376d080583d381131a57368708be2c7d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

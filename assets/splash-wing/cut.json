@@ -1,0 +1,25 @@
+{
+  "figure": "splash-wing",
+  "source": {
+    "path": "~/.cache/bentfables/sources/splash-wing-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "da5f5a7fd3441cc3c2c73d2d9b6ddeb120fb7bdacb1646ac378d2eace6a58ae7"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0f36cec5707b6df54c051c1ee9fe3acc82a297d6ce3f9ea4e89f45671db33405"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

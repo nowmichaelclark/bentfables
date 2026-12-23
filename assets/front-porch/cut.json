@@ -1,0 +1,25 @@
+{
+  "figure": "front-porch",
+  "source": {
+    "path": "~/.cache/bentfables/sources/front-porch-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Stoop_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "86a517383f241f77e47845ba369d464ea37c072e9a377c1101786c49dbeaa8ee"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "44174b4049c92a89b0dd19c42550afb323681866514b90f7c9eb9db19e764165"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

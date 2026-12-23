@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crowned-skull",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        572,
+        625
+      ],
+      "at": [
+        578,
+        631
+      ],
+      "z": 4
+    }
+  ]
+}

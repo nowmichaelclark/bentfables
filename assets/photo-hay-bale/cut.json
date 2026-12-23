@@ -1,0 +1,23 @@
+{
+  "figure": "photo-hay-bale",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-hay-bale-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Hay_Rolls_(41577912950).jpg",
+    "author": "WTF Colorado",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "96c0a10f2a00217e94beb87455ad11987b80316d3ad91a2bfcdf0075f692f221"
+  },
+  "options": {
+    "jointed": "f59686a3271a35e1c4110058f91b4f6ed4c5cccf268a150a64c25d52faa6c213"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

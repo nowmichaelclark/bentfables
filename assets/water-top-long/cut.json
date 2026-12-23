@@ -1,0 +1,25 @@
+{
+  "figure": "water-top-long",
+  "source": {
+    "path": "~/.cache/bentfables/sources/water-top-long-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-01pp1033",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "b1988e6805f57e5c253a5207925b9e282159a6c5c96de4e6329f6aab2a03faef"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f6f29cddb5b7924fe698dcc87210e4926e7387c87b288e810c6d4ee62406ff6a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "perch",
+  "parts": [
+    {
+      "name": "back_fin",
+      "file": "parts/back_fin.png",
+      "parent": "body",
+      "pin": [
+        160,
+        170
+      ],
+      "at": [
+        1200,
+        342
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "rear_fin",
+      "file": "parts/rear_fin.png",
+      "parent": "body",
+      "pin": [
+        96,
+        97
+      ],
+      "at": [
+        1195,
+        650
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        762,
+        367
+      ],
+      "at": [
+        762,
+        399
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        79,
+        229
+      ],
+      "at": [
+        1517,
+        501
+      ],
+      "z": 5,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        54,
+        138
+      ],
+      "at": [
+        538,
+        573
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "belly_fin",
+      "file": "parts/belly_fin.png",
+      "parent": "body",
+      "pin": [
+        56,
+        57
+      ],
+      "at": [
+        624,
+        714
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "top-hat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        526
+      ],
+      "at": [
+        631,
+        532
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "comb-eyes-tongue",
+ "parts": [
+  {
+   "name": "p",
+   "file": "comb-eyes-tongue-p.png",
+   "pin": [
+    308,
+    9
+   ],
+   "at": [
+    318,
+    430
+   ],
+   "z": 0
+  }
+ ]
+}

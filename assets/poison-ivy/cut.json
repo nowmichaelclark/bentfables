@@ -1,0 +1,44 @@
+{
+  "figure": "poison-ivy",
+  "source": {
+    "path": "~/.cache/bentfables/sources/poison-ivy-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Poison_Ivy_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "60697bc392110fccceb210075d134963b456f486fd0bf8eb230f1c5debe807bc"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 1",
+    "fringe": false,
+    "jointed": "6ae121c33f93e996d07a09d3aaeac1042ea381ac7901affc20ec27ce8231662d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        463,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        490
+      ],
+      [
+        463,
+        490
+      ]
+    ]
+  ]
+}

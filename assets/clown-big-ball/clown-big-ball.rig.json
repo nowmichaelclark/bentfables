@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clown-big-ball",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        93,
+        93
+      ],
+      "at": [
+        462,
+        538
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        374,
+        536
+      ],
+      "at": [
+        401,
+        550
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        106,
+        124
+      ],
+      "at": [
+        172,
+        246
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "foot",
+      "file": "parts/foot.png",
+      "parent": "leg",
+      "pin": [
+        115,
+        47
+      ],
+      "at": [
+        186,
+        294
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

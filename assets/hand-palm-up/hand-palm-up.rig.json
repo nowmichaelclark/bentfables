@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-palm-up",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        570,
+        242
+      ],
+      "at": [
+        701,
+        458
+      ],
+      "z": 4
+    }
+  ]
+}

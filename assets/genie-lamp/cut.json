@@ -1,0 +1,25 @@
+{
+  "figure": "genie-lamp",
+  "source": {
+    "path": "~/.cache/bentfables/sources/genie-lamp-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Genie-lamp/44091.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "fa5bd0d50850665ce3345b45f6260dfb641315bf59a64388da63eaee9d8f3330"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f33e3d74ef8743b50e42fe2d318a23153aed04bf2eed33a84bfc851a51f42d63"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

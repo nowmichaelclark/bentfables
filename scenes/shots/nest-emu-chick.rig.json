@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "nest-emu-chick",
+ "parts": [
+  {
+   "name": "p",
+   "file": "nest-emu-chick-p.png",
+   "pin": [
+    649.28,
+    1105
+   ],
+   "at": [
+    654.28,
+    1113
+   ],
+   "z": 0
+  }
+ ]
+}

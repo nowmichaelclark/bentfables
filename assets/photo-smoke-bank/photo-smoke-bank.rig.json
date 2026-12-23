@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-smoke-bank",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        883,
+        228
+      ],
+      "at": [
+        889,
+        235
+      ],
+      "z": 4
+    }
+  ]
+}

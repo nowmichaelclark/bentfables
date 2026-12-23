@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yard-pump",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        558,
+        626
+      ],
+      "at": [
+        564,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "hand-lady-lace",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-lady-lace-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-of-ladies-hand-with-diamond-ring/20314.html",
+    "author": "publicdomainvectors.org",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "5f88368453c7863a4d803ea3068f7636fca5c499707e4d99457fa9b14d4153c1"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 6",
+    "fringe": false,
+    "jointed": "81c55932abe4daa1013cfb61988f0b023492e38be35e5609bb8d760a1421bbac"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

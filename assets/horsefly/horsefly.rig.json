@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "horsefly",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        250,
+        357
+      ],
+      "at": [
+        481,
+        367
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        35,
+        124
+      ],
+      "at": [
+        312,
+        241
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        410,
+        134
+      ],
+      "at": [
+        182,
+        236
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

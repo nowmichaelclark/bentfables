@@ -1,0 +1,25 @@
+{
+  "figure": "mushroom",
+  "source": {
+    "path": "~/.cache/bentfables/sources/mushroom-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Mushroom_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "fe48db40bc19a7d75e9daa2985066df06a65ce27f61efb1a2f400901692f9c4e"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "bd28b474cd602d4d9c9d85c1df938c73094b0295398d83ccba43cfe1b3ea3a83"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

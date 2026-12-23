@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "electric-fan",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        392,
+        626
+      ],
+      "at": [
+        398,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

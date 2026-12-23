@@ -1,0 +1,24 @@
+{
+  "name": "bg-attic-room",
+  "source": {
+    "path": "~/.cache/bentfables/sources/attic-room.jpg",
+    "page": "https://www.loc.gov/item/2011631850/",
+    "author": "Carol M. Highsmith (Library of Congress: no known restrictions on publication)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f6532a669beb263af3838de1280e65a92b08d1051c4fce731ba0b843765739e4"
+  },
+  "crop": [
+    0,
+    63,
+    3200,
+    2463
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

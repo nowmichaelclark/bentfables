@@ -1,0 +1,25 @@
+{
+  "figure": "watermelon",
+  "source": {
+    "path": "~/.cache/bentfables/sources/watermelon-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Watermelon_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "50e0a797ad8f2abb6185e6aea8d3d779197fa4fb122e357863d963aefe923388"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "db63962309950fadb148abf70db2dab991425ea36ab9960024110980cbaa74a1"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

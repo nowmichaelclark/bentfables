@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "doctor-snake-room",
+ "parts": [
+  {
+   "name": "p",
+   "file": "doctor-snake-room-p.png",
+   "pin": [
+    480.0,
+    360.0
+   ],
+   "at": [
+    480.0,
+    360.0
+   ],
+   "z": 0
+  }
+ ]
+}

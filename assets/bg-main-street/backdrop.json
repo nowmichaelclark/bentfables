@@ -1,0 +1,24 @@
+{
+  "name": "bg-main-street",
+  "source": {
+    "path": "~/.cache/bentfables/sources/main-street.jpg",
+    "page": "https://www.loc.gov/item/2017884174/",
+    "author": "Carol M. Highsmith (Library of Congress: no known restrictions on publication)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0a7f0c199c4b183247d2543c8dd3902104ad0c5831bbdc83669f18a7d95a83aa"
+  },
+  "crop": [
+    492,
+    0,
+    2708,
+    1662
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pig",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        26,
+        26
+      ],
+      "at": [
+        612,
+        111
+      ],
+      "z": 3,
+      "limit": [
+        -11,
+        25
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        311,
+        241
+      ],
+      "at": [
+        825,
+        339
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        58,
+        57
+      ],
+      "at": [
+        264,
+        369
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        134,
+        70
+      ],
+      "at": [
+        523,
+        305
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        191,
+        127
+      ],
+      "at": [
+        88,
+        315
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

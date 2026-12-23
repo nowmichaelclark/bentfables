@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "newfoundland",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        438,
+        364
+      ],
+      "at": [
+        512,
+        472
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        254,
+        197
+      ],
+      "at": [
+        180,
+        89
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        124,
+        78
+      ],
+      "at": [
+        276,
+        444
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pampas-grass",
+  "parts": [
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        391,
+        355
+      ],
+      "at": [
+        442,
+        113
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        468,
+        370
+      ],
+      "at": [
+        482,
+        641
+      ],
+      "z": 4
+    }
+  ]
+}

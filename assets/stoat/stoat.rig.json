@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stoat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        306,
+        484
+      ],
+      "at": [
+        357,
+        629
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        83,
+        357
+      ],
+      "at": [
+        583,
+        743
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        129,
+        235
+      ],
+      "at": [
+        151,
+        90
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

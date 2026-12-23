@@ -1,0 +1,25 @@
+{
+  "figure": "curtain-valance",
+  "source": {
+    "path": "~/.cache/bentfables/sources/curtain-valance-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/395676",
+    "author": "Aim\u00e9 Chenavard",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "02278f032356db007bf1fe4163caae68300eba15b19b22a45f4a37a31fd61dfa"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "fec35f81cbc41dc240514cccd3f5415090ef258b171a08918ebfa47482f1f88a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

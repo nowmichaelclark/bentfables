@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "weather-balloon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        419,
+        1692
+      ],
+      "at": [
+        512,
+        1712
+      ],
+      "z": 4
+    }
+  ]
+}

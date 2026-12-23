@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "holly",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        357,
+        470
+      ],
+      "at": [
+        381,
+        493
+      ],
+      "z": 4
+    },
+    {
+      "name": "leafr",
+      "file": "parts/leafr.png",
+      "parent": "body",
+      "pin": [
+        37,
+        40
+      ],
+      "at": [
+        518,
+        325
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

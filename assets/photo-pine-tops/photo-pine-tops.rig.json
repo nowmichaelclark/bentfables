@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-pine-tops",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1206,
+        364
+      ],
+      "at": [
+        1212,
+        370
+      ],
+      "z": 4
+    }
+  ]
+}

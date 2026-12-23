@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "confetti-dot",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        335,
+        334
+      ],
+      "at": [
+        341,
+        340
+      ],
+      "z": 4
+    }
+  ]
+}

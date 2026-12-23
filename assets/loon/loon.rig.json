@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "loon",
+  "parts": [
+    {
+      "name": "foot",
+      "file": "parts/foot.png",
+      "parent": "body",
+      "pin": [
+        53,
+        57
+      ],
+      "at": [
+        428,
+        830
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        421,
+        439
+      ],
+      "at": [
+        427,
+        629
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        109,
+        202
+      ],
+      "at": [
+        691,
+        16
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

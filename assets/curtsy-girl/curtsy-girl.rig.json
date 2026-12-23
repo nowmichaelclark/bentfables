@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "curtsy-girl",
+  "parts": [
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        208,
+        151
+      ],
+      "at": [
+        434,
+        684
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        429,
+        347
+      ],
+      "at": [
+        477,
+        705
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        155,
+        305
+      ],
+      "at": [
+        432,
+        16
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

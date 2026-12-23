@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "poodle-on-stool",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        305,
+        489
+      ],
+      "at": [
+        319,
+        597
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        111,
+        110
+      ],
+      "at": [
+        320,
+        17
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

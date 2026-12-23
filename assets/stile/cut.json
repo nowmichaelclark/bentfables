@@ -1,0 +1,56 @@
+{
+  "figure": "stile",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stile-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Stile_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "112728ed57584eab7b0e39153862f6666c6db4eda573ddc82d23592baea9ee73"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "4b114ca0f1bc680bf5502a0c310e765bbfbcc56ac5748ea5617a35a2130901bb"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        288,
+        0
+      ],
+      [
+        538,
+        0
+      ],
+      [
+        538,
+        86
+      ],
+      [
+        442,
+        110
+      ],
+      [
+        422,
+        106
+      ],
+      [
+        374,
+        91
+      ],
+      [
+        307,
+        163
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "figure": "wooden-bucket",
+  "source": {
+    "path": "~/.cache/bentfables/sources/wooden-bucket-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Wooden-bucket/52768.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "f65d49cf22bad5d12d04b21f66b72fae20ec9da17295c2bd94f3cd7a97af559d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2c5d48cf9f49250e197bede821f53854e175929be6e7bd53260cd0e3bf840790"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        669,
+        -9
+      ],
+      [
+        922,
+        -9
+      ],
+      [
+        922,
+        1254
+      ],
+      [
+        669,
+        1254
+      ]
+    ]
+  ]
+}

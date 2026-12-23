@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shark",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        60,
+        326
+      ],
+      "at": [
+        1496,
+        386
+      ],
+      "z": 3,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        756,
+        298
+      ],
+      "at": [
+        786,
+        325
+      ],
+      "z": 4
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        123,
+        107
+      ],
+      "at": [
+        589,
+        530
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        13
+      ]
+    }
+  ]
+}

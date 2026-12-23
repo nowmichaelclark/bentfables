@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "woodcock",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        253,
+        347
+      ],
+      "at": [
+        108,
+        375
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        43,
+        44
+      ],
+      "at": [
+        220,
+        688
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        13
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        117,
+        40
+      ],
+      "at": [
+        322,
+        688
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        511,
+        383
+      ],
+      "at": [
+        768,
+        578
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        181,
+        221
+      ],
+      "at": [
+        665,
+        64
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

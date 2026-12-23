@@ -1,0 +1,25 @@
+{
+  "figure": "pocket-watch",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pocket-watch-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Pocket-watch-vector-graphics/12567.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "99becc73bcdc119cf9fced85f01bf98c6a176887c1ca980e1c5b7f4edc63fe71"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "df6139e2adba24fa7f29d722c96dbad133719498f576d045ff6d146b7a746c28"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "wave-kuniyoshi",
+  "source": {
+    "path": "~/.cache/bentfables/sources/wave-kuniyoshi-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/45287",
+    "author": "Utagawa Kuniyoshi",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "2c886ed5393b2718c5f03ce56ad586996097fe851b56c0cdd2d9f136ab9264ab"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d584cad8a221bf15e782e6e645e9f8e1bdff03a002189ec837dd6657fe3ae66b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

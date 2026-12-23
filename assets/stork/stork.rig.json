@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stork",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        129,
+        86
+      ],
+      "at": [
+        933,
+        874
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        745,
+        711
+      ],
+      "at": [
+        756,
+        1095
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        85,
+        77
+      ],
+      "at": [
+        798,
+        888
+      ],
+      "z": 5,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        194,
+        380
+      ],
+      "at": [
+        1247,
+        38
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "squash-round",
+  "source": {
+    "path": "~/.cache/bentfables/sources/squash-round-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Squash_2_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3429156b0259e15f45a48f7f076c9ccf714404c65e24fa3c41611eb1e32c41e7"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "fd96d87a9f73cac6b8fecf8ba2d315024e0721361b5768a0dbc70ab6d09968ee"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

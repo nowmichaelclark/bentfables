@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "candle-stick",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        284,
+        572
+      ],
+      "at": [
+        739,
+        732
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "kiwi",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        350,
+        390
+      ],
+      "at": [
+        404,
+        390
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        132,
+        126
+      ],
+      "at": [
+        613,
+        298
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

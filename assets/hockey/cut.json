@@ -1,0 +1,120 @@
+{
+  "figure": "hockey",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hockey-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Two_men_playing_hockey_(line_art)_(PSF_H-440003_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "95e3da058a27d272acf8f0f651cf0a26820d7b1d8ff67ed3ee7459e7ad3ebca0"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "cd9c0817df461ca58f6c4b60244e180e86a08a80830a63da69aa2e3d5c81c93a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        624
+      ],
+      [
+        566,
+        619
+      ],
+      [
+        576,
+        826
+      ],
+      [
+        0,
+        835
+      ]
+    ],
+    [
+      [
+        566,
+        662
+      ],
+      [
+        960,
+        566
+      ],
+      [
+        960,
+        835
+      ],
+      [
+        566,
+        835
+      ]
+    ],
+    [
+      [
+        662,
+        568
+      ],
+      [
+        864,
+        568
+      ],
+      [
+        864,
+        590
+      ],
+      [
+        662,
+        581
+      ]
+    ],
+    [
+      [
+        173,
+        317
+      ],
+      [
+        274,
+        317
+      ],
+      [
+        269,
+        403
+      ],
+      [
+        240,
+        470
+      ],
+      [
+        192,
+        461
+      ]
+    ],
+    [
+      [
+        715,
+        204
+      ],
+      [
+        864,
+        204
+      ],
+      [
+        864,
+        240
+      ],
+      [
+        734,
+        240
+      ]
+    ]
+  ]
+}

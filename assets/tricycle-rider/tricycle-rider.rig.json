@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tricycle-rider",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        451,
+        346
+      ],
+      "at": [
+        463,
+        450
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        82,
+        127
+      ],
+      "at": [
+        648,
+        33
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        108,
+        108
+      ],
+      "at": [
+        96,
+        575
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        171,
+        170
+      ],
+      "at": [
+        764,
+        510
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

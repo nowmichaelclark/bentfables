@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "turtle-above-f3",
+ "parts": [
+  {
+   "name": "p",
+   "file": "turtle-above-f3-p.png",
+   "pin": [
+    170.45161290322585,
+    78.22580645161293
+   ],
+   "at": [
+    1486.4516129032259,
+    1223.225806451613
+   ],
+   "z": 0
+  }
+ ]
+}

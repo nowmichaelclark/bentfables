@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tawny-owl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        476,
+        837
+      ],
+      "at": [
+        484,
+        849
+      ],
+      "z": 4
+    }
+  ]
+}

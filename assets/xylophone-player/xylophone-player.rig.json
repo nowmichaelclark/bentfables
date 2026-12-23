@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "xylophone-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        463,
+        328
+      ],
+      "at": [
+        473,
+        506
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        124,
+        194
+      ],
+      "at": [
+        797,
+        19
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

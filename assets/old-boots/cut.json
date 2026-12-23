@@ -1,0 +1,44 @@
+{
+  "figure": "old-boots",
+  "source": {
+    "path": "~/.cache/bentfables/sources/old-boots-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Black-boot-vector-clip-art/11642.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "d35f66886ea0858ec7c9c69cf749d5a08090c42443656310077f3996a3258b31"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "907fe3f0a1e690969e111f53e73547101131a59bce1a6060214e51096d115ae5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1280,
+        -15
+      ],
+      [
+        1546,
+        -15
+      ],
+      [
+        1546,
+        1133
+      ],
+      [
+        1280,
+        1133
+      ]
+    ]
+  ]
+}

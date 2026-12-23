@@ -1,0 +1,44 @@
+{
+  "figure": "field-gun",
+  "source": {
+    "path": "~/.cache/bentfables/sources/field-gun-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Cannon-at-Stockholm/46986.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "de328e6d8b57b4adc8394099408bb7f169e5d8089cc45651a34c803f91befc3d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c1116d77f4b6a00337f4e1964e3c601255991f0dba54e6c466e805dcd9db972e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1278,
+        -15
+      ],
+      [
+        1517,
+        -15
+      ],
+      [
+        1517,
+        631
+      ],
+      [
+        1278,
+        631
+      ]
+    ]
+  ]
+}

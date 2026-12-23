@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "winged-flyer",
+  "parts": [
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        86,
+        256
+      ],
+      "at": [
+        200,
+        75
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        10
+      ]
+    },
+    {
+      "name": "fararm",
+      "file": "parts/fararm.png",
+      "parent": "body",
+      "pin": [
+        334,
+        99
+      ],
+      "at": [
+        17,
+        110
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        120,
+        111
+      ],
+      "at": [
+        332,
+        293
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        184,
+        204
+      ],
+      "at": [
+        516,
+        415
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        225,
+        38
+      ],
+      "at": [
+        146,
+        238
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        91,
+        229
+      ],
+      "at": [
+        80,
+        35
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

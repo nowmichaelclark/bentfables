@@ -1,0 +1,25 @@
+{
+  "figure": "puppet-theater",
+  "source": {
+    "path": "~/.cache/bentfables/sources/puppet-theater-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Puppet_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "f0bab23cd629186de1d68d18bfd5099e195fdd1c8294f812a85c25f39d4215de"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "5732f45d5b67f2ee9772e5bcbf02e35d330e8bb0acabfbc06e1062991ee95682"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

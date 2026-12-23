@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sternwheeler",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        709,
+        900
+      ],
+      "at": [
+        1073,
+        976
+      ],
+      "z": 4
+    }
+  ]
+}

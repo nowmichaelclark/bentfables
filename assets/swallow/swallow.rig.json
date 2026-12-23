@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "swallow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        352,
+        278
+      ],
+      "at": [
+        439,
+        377
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        56,
+        53
+      ],
+      "at": [
+        537,
+        468
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        188,
+        136
+      ],
+      "at": [
+        111,
+        51
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

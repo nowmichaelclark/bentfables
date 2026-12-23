@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-sun-disk",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        515,
+        519
+      ],
+      "at": [
+        521,
+        525
+      ],
+      "z": 4
+    }
+  ]
+}

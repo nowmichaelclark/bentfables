@@ -1,0 +1,25 @@
+{
+  "figure": "birdcage-tall",
+  "source": {
+    "path": "~/.cache/bentfables/sources/birdcage-tall-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Birdcage-silhouette/79736.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "d08dab1000f7c2c309b68a9fccaf302e9639ea24bb618755c5bde1ae07d87060"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7ac22510b11f42e5c94b27055ad3fcfb58a226f2409e27abcc24bd7513d7312b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

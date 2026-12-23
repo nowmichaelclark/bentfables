@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fiddler",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        943,
+        605
+      ],
+      "at": [
+        943,
+        818
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        164,
+        502
+      ],
+      "at": [
+        470,
+        358
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

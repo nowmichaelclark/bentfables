@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "town-roofs",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1391,
+        536
+      ],
+      "at": [
+        1397,
+        542
+      ],
+      "z": 4
+    }
+  ]
+}

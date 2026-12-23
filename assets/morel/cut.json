@@ -1,0 +1,25 @@
+{
+  "figure": "morel",
+  "source": {
+    "path": "~/.cache/bentfables/sources/morel-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Morel_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "2a1a8e8d4d202465d7584f7c2f56cb56b8cef8cf17180be10ce6c982ab15ab43"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "f694a3610fca5137ae3c97ae689fb161a7cabb2d6ee57981c6b848f833ab7c85"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

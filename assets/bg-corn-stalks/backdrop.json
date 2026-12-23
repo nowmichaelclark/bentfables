@@ -1,0 +1,24 @@
+{
+  "name": "bg-corn-stalks",
+  "source": {
+    "path": "~/.cache/bentfables/sources/corn-stalks.jpg",
+    "page": "https://www.loc.gov/item/2020721788/",
+    "author": "Carol M. Highsmith (Library of Congress: no known restrictions on publication)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0722a601beb72842cba931a02381cd0b1f1f6f9e90851651954fe86297451b2b"
+  },
+  "crop": [
+    190,
+    1,
+    3210,
+    2266
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

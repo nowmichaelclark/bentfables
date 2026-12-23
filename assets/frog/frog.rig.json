@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frog",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        531,
+        510
+      ],
+      "at": [
+        710,
+        552
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        390,
+        61
+      ],
+      "at": [
+        381,
+        611
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        196,
+        254
+      ],
+      "at": [
+        691,
+        790
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wagon-truck",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        330
+      ],
+      "at": [
+        670,
+        345
+      ],
+      "z": 4
+    }
+  ]
+}

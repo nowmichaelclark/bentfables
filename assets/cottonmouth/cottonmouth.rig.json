@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cottonmouth",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        377,
+        226
+      ],
+      "at": [
+        438,
+        303
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        65,
+        112
+      ],
+      "at": [
+        701,
+        113
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

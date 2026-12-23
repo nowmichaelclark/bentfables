@@ -1,0 +1,25 @@
+{
+  "figure": "hay-rack",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hay-rack-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Rack_-_Hay_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "5100acb02c3f582fa31e72c493915a092de80746f6d85cbf79a8f5346998116c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "1c3dc5f56d9c990dbc984dfbf5c5f4827b8b76a3035e6a10e91ddb046e8a1f65"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

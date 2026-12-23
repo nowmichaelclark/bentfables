@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "father-time",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        495,
+        656
+      ],
+      "at": [
+        510,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

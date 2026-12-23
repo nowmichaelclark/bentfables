@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "quail",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        49,
+        45
+      ],
+      "at": [
+        533,
+        731
+      ],
+      "z": 3,
+      "limit": [
+        -11,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        524,
+        469
+      ],
+      "at": [
+        538,
+        608
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        111,
+        262
+      ],
+      "at": [
+        920,
+        127
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

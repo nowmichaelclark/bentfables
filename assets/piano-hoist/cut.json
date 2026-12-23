@@ -1,0 +1,25 @@
+{
+  "figure": "piano-hoist",
+  "source": {
+    "path": "~/.cache/bentfables/sources/piano-hoist-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-graphics-of-piano-delivery/28880.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "796e4bc442c358e43029a5f53d566a66aee75ba4d9a02451841f17f695e7fc6e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3a3e89904504b3589876b31df67721735d0aa7cb011ea0a8c11c242962176d20"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

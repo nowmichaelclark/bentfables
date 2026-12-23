@@ -1,0 +1,25 @@
+{
+  "figure": "splash-dome",
+  "source": {
+    "path": "~/.cache/bentfables/sources/splash-dome-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "a43544e498bf28f09d269554e7666854c0ce6b0c0a1b868af60d4b7a5e8ad9b4"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "492789a333537e017d693ac8d3d5ec9ab3ba95671854e11a4f3df0e944eef9ad"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

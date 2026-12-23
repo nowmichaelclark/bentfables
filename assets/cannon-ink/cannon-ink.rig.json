@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cannon-ink",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        331
+      ],
+      "at": [
+        632,
+        337
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "hawthorn",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hawthorn-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Hawthorn_Plant_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "479d1ffe0a727d1e6ce47aaa4ba5a711102ddf00273232253752e8c8237c0b30"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 1",
+    "fringe": false,
+    "jointed": "78f6e02d8ae258417c0f9ef3d73d0e436a06654b9672d0a08633e0d87448a9ff"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

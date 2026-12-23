@@ -1,0 +1,25 @@
+{
+  "figure": "stone-wall-rail",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stone-wall-rail-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "e7456e322eaafd05f9ee08caa301b562bb95a74fea50c993eb20e82c1710f57d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7b58aaa691d50af95eaab7ec0714b395289304b6cffa26e85112fb1c910ac635"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "own-snow-cloud",
+ "parts": [
+  {
+   "name": "p",
+   "file": "own-snow-cloud-p.png",
+   "pin": [
+    383.5,
+    319.0
+   ],
+   "at": [
+    383.5,
+    319.0
+   ],
+   "z": 0
+  }
+ ]
+}

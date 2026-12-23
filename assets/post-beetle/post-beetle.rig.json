@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "post-beetle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        267,
+        328
+      ],
+      "at": [
+        692,
+        509
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        156,
+        192
+      ],
+      "at": [
+        261,
+        11
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bell-arch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        584,
+        624
+      ],
+      "at": [
+        590,
+        630
+      ],
+      "z": 4
+    },
+    {
+      "name": "bell_left",
+      "file": "parts/bell_left.png",
+      "parent": "body",
+      "pin": [
+        102,
+        30
+      ],
+      "at": [
+        466,
+        307
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "bell_right",
+      "file": "parts/bell_right.png",
+      "parent": "body",
+      "pin": [
+        79,
+        29
+      ],
+      "at": [
+        726,
+        307
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        25
+      ]
+    }
+  ]
+}

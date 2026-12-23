@@ -1,0 +1,25 @@
+{
+  "figure": "door-carved",
+  "source": {
+    "path": "~/.cache/bentfables/sources/door-carved-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/188950",
+    "author": "Lyons",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "f05bb1e343aaf8053008c0f97ced505eb83098e580f48bc504505261809a3bb6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "671b249e8a53a646d1636ee644b78cbf684ca75e4958ab2ab27d3d4ac72af9c3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

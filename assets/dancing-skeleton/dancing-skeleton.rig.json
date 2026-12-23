@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dancing-skeleton",
+  "parts": [
+    {
+      "name": "leg_left",
+      "file": "parts/leg_left.png",
+      "parent": "body",
+      "pin": [
+        364,
+        66
+      ],
+      "at": [
+        385,
+        764
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "leg_right",
+      "file": "parts/leg_right.png",
+      "parent": "body",
+      "pin": [
+        185,
+        66
+      ],
+      "at": [
+        664,
+        769
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        519,
+        409
+      ],
+      "at": [
+        533,
+        547
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        105,
+        221
+      ],
+      "at": [
+        522,
+        97
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

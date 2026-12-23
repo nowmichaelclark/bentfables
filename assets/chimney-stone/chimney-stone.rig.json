@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "chimney-stone",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        185,
+        720
+      ],
+      "at": [
+        191,
+        726
+      ],
+      "z": 4
+    }
+  ]
+}

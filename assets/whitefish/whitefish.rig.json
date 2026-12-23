@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "whitefish",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        394,
+        200
+      ],
+      "at": [
+        396,
+        200
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        58,
+        129
+      ],
+      "at": [
+        780,
+        250
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        42,
+        41
+      ],
+      "at": [
+        389,
+        343
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

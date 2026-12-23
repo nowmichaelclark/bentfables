@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-sun-badge",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        580,
+        535
+      ],
+      "at": [
+        586,
+        541
+      ],
+      "z": 4
+    }
+  ]
+}

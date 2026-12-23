@@ -1,0 +1,25 @@
+{
+  "figure": "hand-ring-fingers",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-ring-fingers-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/204714",
+    "author": "Auguste Rodin",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "41c0bbbcfdf5dde93de06832789267c54ecd7a27eb29a0b4bc3b0a8fe62687a3"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "fb9e17336cf60386c4f62dcfc026d70474bc1b62e693454acfc54cca48d2731c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "leaning-tower",
+  "source": {
+    "path": "~/.cache/bentfables/sources/leaning-tower-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Leaning-tower-of-Pisa-vector-image/11360.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "38e72e2ec9e8891ba2ffb7a80235c75e334af3d7af607618ba41169acd6c42b2"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "569c28f6e1d7defd8539786a8d8b1ad23cc75e94add7d967c479dbbdbae06932"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

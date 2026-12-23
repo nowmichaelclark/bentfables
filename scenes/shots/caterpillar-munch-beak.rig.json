@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "caterpillar-munch-beak",
+ "parts": [
+  {
+   "name": "p",
+   "file": "caterpillar-munch-beak-p.png",
+   "pin": [
+    290,
+    223
+   ],
+   "at": [
+    350,
+    260
+   ],
+   "z": 0
+  }
+ ]
+}

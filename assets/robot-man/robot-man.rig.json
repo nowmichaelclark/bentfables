@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "robot-man",
+  "parts": [
+    {
+      "name": "arm_up",
+      "file": "parts/arm_up.png",
+      "parent": "body",
+      "pin": [
+        49,
+        423
+      ],
+      "at": [
+        309,
+        114
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        8
+      ]
+    },
+    {
+      "name": "arm_low",
+      "file": "parts/arm_low.png",
+      "parent": "body",
+      "pin": [
+        113,
+        41
+      ],
+      "at": [
+        14,
+        100
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        10
+      ]
+    },
+    {
+      "name": "leg_left",
+      "file": "parts/leg_left.png",
+      "parent": "body",
+      "pin": [
+        71,
+        38
+      ],
+      "at": [
+        104,
+        346
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_right",
+      "file": "parts/leg_right.png",
+      "parent": "body",
+      "pin": [
+        55,
+        38
+      ],
+      "at": [
+        226,
+        346
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        159,
+        178
+      ],
+      "at": [
+        273,
+        501
+      ],
+      "z": 4
+    },
+    {
+      "name": "hand",
+      "file": "parts/hand.png",
+      "parent": "arm_up",
+      "pin": [
+        160,
+        350
+      ],
+      "at": [
+        168,
+        350
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        101,
+        312
+      ],
+      "at": [
+        169,
+        11
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

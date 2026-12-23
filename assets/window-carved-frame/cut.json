@@ -1,0 +1,25 @@
+{
+  "figure": "window-carved-frame",
+  "source": {
+    "path": "~/.cache/bentfables/sources/window-carved-frame-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Russian-window/53223.html",
+    "author": "publicdomainvectors.org",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "89141caabef994b1bceb7ab16d0a7c8647bfe529f0432bd98300ad7dd4e4f29f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c116135487cbf0e8f7fd417aeec9961952f1c105e18e3b42a42425fc3a6647d6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

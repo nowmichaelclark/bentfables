@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "church-bell",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        570,
+        626
+      ],
+      "at": [
+        576,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

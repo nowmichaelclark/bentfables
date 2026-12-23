@@ -1,0 +1,25 @@
+{
+  "figure": "water-wheel",
+  "source": {
+    "path": "~/.cache/bentfables/sources/water-wheel-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Water-wheel/64621.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e3d0eb5696a36f4d4ffc9f49611e335ef18bf16c0b71e3b3530f2e089a1294a0"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d065a6fd48a06a379ad69343064634fd5172bb65937b9e7f3ffc5bd828fb6edc"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

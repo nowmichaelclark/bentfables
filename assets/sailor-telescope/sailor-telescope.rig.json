@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sailor-telescope",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        435,
+        655
+      ],
+      "at": [
+        449,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

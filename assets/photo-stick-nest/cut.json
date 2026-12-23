@@ -1,0 +1,25 @@
+{
+  "figure": "photo-stick-nest",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-stick-nest-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-04pd1143",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "bac959984ba78c61843c4263c304f28a6e8fcd3df37b45475a6c04c059a7cb4f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "dab29779ff411a0fb74d464dddce25c304c1197da938d3c7d9f416624527b9d6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

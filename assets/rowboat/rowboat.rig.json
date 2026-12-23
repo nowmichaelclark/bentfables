@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rowboat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        420,
+        304
+      ],
+      "at": [
+        463,
+        385
+      ],
+      "z": 4
+    },
+    {
+      "name": "oar",
+      "file": "parts/oar.png",
+      "parent": "body",
+      "pin": [
+        30,
+        28
+      ],
+      "at": [
+        483,
+        321
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        51,
+        81
+      ],
+      "at": [
+        483,
+        107
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

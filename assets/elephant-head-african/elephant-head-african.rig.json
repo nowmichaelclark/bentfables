@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "elephant-head-african",
+  "parts": [
+    {
+      "name": "trunk",
+      "file": "parts/trunk.png",
+      "parent": "body",
+      "pin": [
+        166,
+        102
+      ],
+      "at": [
+        359,
+        627
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        315,
+        316
+      ],
+      "at": [
+        672,
+        330
+      ],
+      "z": 4
+    },
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "parent": "body",
+      "pin": [
+        350,
+        253
+      ],
+      "at": [
+        44,
+        292
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        4
+      ]
+    }
+  ]
+}

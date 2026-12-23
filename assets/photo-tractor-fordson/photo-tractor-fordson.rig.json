@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-tractor-fordson",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        859,
+        516
+      ],
+      "at": [
+        869,
+        516
+      ],
+      "z": 4
+    }
+  ]
+}

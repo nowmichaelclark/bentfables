@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "beach-photo-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        2597,
+        250
+      ],
+      "at": [
+        2597,
+        250
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "slicker",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        96,
+        52
+      ],
+      "at": [
+        154,
+        807
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        80,
+        61
+      ],
+      "at": [
+        310,
+        822
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        252,
+        415
+      ],
+      "at": [
+        324,
+        659
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        58,
+        51
+      ],
+      "at": [
+        466,
+        193
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        93,
+        178
+      ],
+      "at": [
+        350,
+        63
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

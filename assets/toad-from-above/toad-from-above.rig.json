@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "toad-from-above",
+  "parts": [
+    {
+      "name": "lfore",
+      "file": "parts/lfore.png",
+      "parent": "body",
+      "pin": [
+        163,
+        250
+      ],
+      "at": [
+        46,
+        337
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "rfore",
+      "file": "parts/rfore.png",
+      "parent": "body",
+      "pin": [
+        79,
+        300
+      ],
+      "at": [
+        384,
+        315
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "lhind",
+      "file": "parts/lhind.png",
+      "parent": "body",
+      "pin": [
+        266,
+        134
+      ],
+      "at": [
+        113,
+        657
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "rhind",
+      "file": "parts/rhind.png",
+      "parent": "body",
+      "pin": [
+        118,
+        189
+      ],
+      "at": [
+        358,
+        657
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        208,
+        382
+      ],
+      "at": [
+        375,
+        427
+      ],
+      "z": 4
+    }
+  ]
+}

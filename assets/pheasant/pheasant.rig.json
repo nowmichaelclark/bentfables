@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pheasant",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        384,
+        332
+      ],
+      "at": [
+        752,
+        428
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        435,
+        86
+      ],
+      "at": [
+        74,
+        509
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        86,
+        157
+      ],
+      "at": [
+        688,
+        74
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

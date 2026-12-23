@@ -1,0 +1,72 @@
+{
+  "figure": "houseboat",
+  "source": {
+    "path": "~/.cache/bentfables/sources/houseboat-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Houseboat_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3bb1bfb12364a122f1b53201c3f8b1430a0eb9face084a78f9e59e07da00827e"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "1f4cb4ba334ae309e1e7a8250fc8c3091c0c1beb5db4c665848f3b73d962d525"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        96
+      ],
+      [
+        56,
+        96
+      ],
+      [
+        56,
+        336
+      ],
+      [
+        61,
+        367
+      ],
+      [
+        125,
+        384
+      ],
+      [
+        845,
+        380
+      ],
+      [
+        872,
+        336
+      ],
+      [
+        876,
+        168
+      ],
+      [
+        960,
+        158
+      ],
+      [
+        960,
+        451
+      ],
+      [
+        0,
+        451
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dragonfly",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        173,
+        185
+      ],
+      "at": [
+        1006,
+        433
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "parent": "body",
+      "pin": [
+        828,
+        165
+      ],
+      "at": [
+        41,
+        172
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "wing_left_back",
+      "file": "parts/wing_left_back.png",
+      "parent": "body",
+      "pin": [
+        847,
+        96
+      ],
+      "at": [
+        50,
+        313
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "parent": "body",
+      "pin": [
+        56,
+        170
+      ],
+      "at": [
+        213,
+        172
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "wing_right_back",
+      "file": "parts/wing_right_back.png",
+      "parent": "body",
+      "pin": [
+        45,
+        96
+      ],
+      "at": [
+        204,
+        313
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        138,
+        148
+      ],
+      "at": [
+        127,
+        30
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "abdomen",
+      "file": "parts/abdomen.png",
+      "parent": "body",
+      "pin": [
+        120,
+        54
+      ],
+      "at": [
+        127,
+        351
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

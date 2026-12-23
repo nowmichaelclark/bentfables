@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        495,
+        529
+      ],
+      "at": [
+        857,
+        719
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        126,
+        125
+      ],
+      "at": [
+        924,
+        482
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        414,
+        225
+      ],
+      "at": [
+        156,
+        127
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

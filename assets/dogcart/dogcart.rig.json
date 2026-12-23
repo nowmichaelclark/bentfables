@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dogcart",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        439,
+        311
+      ],
+      "at": [
+        486,
+        311
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        113,
+        90
+      ],
+      "at": [
+        102,
+        269
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "wheel",
+      "file": "parts/wheel.png",
+      "parent": "body",
+      "pin": [
+        135,
+        134
+      ],
+      "at": [
+        671,
+        501
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

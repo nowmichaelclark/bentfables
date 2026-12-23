@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "burying-beetle",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        114,
+        154
+      ],
+      "at": [
+        225,
+        12
+      ],
+      "z": -1,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "lfore",
+      "file": "parts/lfore.png",
+      "parent": "body",
+      "pin": [
+        166,
+        198
+      ],
+      "at": [
+        142,
+        109
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "rfore",
+      "file": "parts/rfore.png",
+      "parent": "body",
+      "pin": [
+        25,
+        206
+      ],
+      "at": [
+        310,
+        109
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        216,
+        317
+      ],
+      "at": [
+        253,
+        487
+      ],
+      "z": 4
+    }
+  ]
+}

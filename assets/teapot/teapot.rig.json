@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "teapot",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        433,
+        269
+      ],
+      "at": [
+        473,
+        396
+      ],
+      "z": 4
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "body",
+      "pin": [
+        181,
+        134
+      ],
+      "at": [
+        462,
+        46
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

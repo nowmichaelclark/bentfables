@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "small-owl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        430,
+        353
+      ],
+      "at": [
+        463,
+        599
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        157,
+        149
+      ],
+      "at": [
+        409,
+        676
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        233,
+        248
+      ],
+      "at": [
+        633,
+        52
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

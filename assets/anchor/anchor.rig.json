@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "anchor",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        456,
+        580
+      ],
+      "at": [
+        462,
+        586
+      ],
+      "z": 4
+    }
+  ]
+}

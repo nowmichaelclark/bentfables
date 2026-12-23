@@ -1,0 +1,25 @@
+{
+  "figure": "summer-trees",
+  "source": {
+    "path": "~/.cache/bentfables/sources/summer-trees-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "bb06e4fe1037c5033e8dc042f5e76270d23a5154e2f99996fb4b5d3e08fb624d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7961aa69acd0d3fffc5f48dbc5919e6eaff2f9592e38bcda6d71d97f16a14351"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

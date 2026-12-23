@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "chair-ski-near",
+ "parts": [
+  {
+   "name": "t",
+   "file": "chair-ski-near-t.png",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

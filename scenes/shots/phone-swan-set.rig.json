@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "phone-swan-set",
+ "parts": [
+  {
+   "name": "p",
+   "file": "phone-swan-set-p.png",
+   "pin": [
+    58,
+    110
+   ],
+   "at": [
+    230,
+    120
+   ],
+   "z": 0
+  }
+ ]
+}

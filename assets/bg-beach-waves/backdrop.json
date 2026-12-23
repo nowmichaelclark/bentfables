@@ -1,0 +1,24 @@
+{
+  "name": "bg-beach-waves",
+  "source": {
+    "path": "~/.cache/bentfables/sources/beach-waves.jpg",
+    "page": "https://pixnio.com/nature-landscapes/beaches/sky-sea-ocean-coast-sand-water-seaside-beach",
+    "author": "Toper Domingo (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d9cc8631c64a968138540fb28532c09f5cfcd20087611dc6d3e8f659a658a9ae"
+  },
+  "crop": [
+    110,
+    0,
+    1810,
+    1275
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "bevel-gears",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bevel-gears-flat.png",
+    "page": "https://openclipart.org/detail/26071/gears",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "7c5248fb86790024d46421cc25dae8e4d2f031d75b66e26c8053bf30789aaef7"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "39d120f5a863035d345e0ef00054016cdab26d53373e40e820beb55ee7ac4288"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

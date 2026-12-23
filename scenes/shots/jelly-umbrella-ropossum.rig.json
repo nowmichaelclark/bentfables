@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "jelly-umbrella-ropossum",
+ "parts": [
+  {
+   "name": "p",
+   "file": "jelly-umbrella-ropossum-p.png",
+   "pin": [
+    708.0,
+    366.0
+   ],
+   "at": [
+    960.0,
+    467.0
+   ],
+   "z": 0
+  }
+ ]
+}

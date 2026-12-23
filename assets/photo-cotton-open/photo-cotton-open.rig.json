@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-cotton-open",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        504,
+        562
+      ],
+      "at": [
+        556,
+        651
+      ],
+      "z": 4
+    }
+  ]
+}

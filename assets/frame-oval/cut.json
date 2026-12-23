@@ -1,0 +1,25 @@
+{
+  "figure": "frame-oval",
+  "source": {
+    "path": "~/.cache/bentfables/sources/frame-oval-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/190755",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "d5e2b2468a31bf41b70199bd9a7826f7e54fee696f955baee6d000db52d7fb04"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d1673d1ca078738d9673429e3033ee145c526bc0146a874813428f898213454b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

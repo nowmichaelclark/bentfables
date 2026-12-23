@@ -1,0 +1,25 @@
+{
+  "figure": "photo-pine-tops",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-pine-tops-flat.png",
+    "page": "https://images.nasa.gov/details/NHQ202508030001",
+    "author": "NASA/Bill Ingalls",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "57e32c6c2afa3a3982d54a055b2f7b2858173e4f3493ded264f973eaff664355"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3aa8565e16bff7f62d3cbee655f20b9ac34e32655568b09e7011e4bc939c0110"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

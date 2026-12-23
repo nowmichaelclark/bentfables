@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "telescope-lady",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        69,
+        51
+      ],
+      "at": [
+        199,
+        957
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        383,
+        656
+      ],
+      "at": [
+        397,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

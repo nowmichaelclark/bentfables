@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "griffin",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        435,
+        429
+      ],
+      "at": [
+        451,
+        648
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        50,
+        229
+      ],
+      "at": [
+        745,
+        487
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        121,
+        458
+      ],
+      "at": [
+        570,
+        249
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        140,
+        165
+      ],
+      "at": [
+        466,
+        69
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

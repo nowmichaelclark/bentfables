@@ -1,0 +1,25 @@
+{
+  "figure": "hole-torn",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hole-torn-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "dca689a297c7297ed7d59dc2068fc441507c40472456ecdd01657cbd517249ef"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6ff94790c748ccf2aae4429592eedcba5500196bf321d1ae422e7f197f56ae73"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "earth-section",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        911,
+        389
+      ],
+      "at": [
+        917,
+        395
+      ],
+      "z": 4
+    }
+  ]
+}

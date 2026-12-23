@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "corgi",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        389,
+        214
+      ],
+      "at": [
+        523,
+        483
+      ],
+      "z": 4
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        123,
+        92
+      ],
+      "at": [
+        701,
+        341
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        173,
+        297
+      ],
+      "at": [
+        108,
+        62
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        95,
+        66
+      ],
+      "at": [
+        166,
+        355
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trombone-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        465,
+        260
+      ],
+      "at": [
+        494,
+        279
+      ],
+      "z": 4
+    }
+  ]
+}

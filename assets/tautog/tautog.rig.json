@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tautog",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        402,
+        227
+      ],
+      "at": [
+        402,
+        231
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        88,
+        109
+      ],
+      "at": [
+        797,
+        246
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        40,
+        130
+      ],
+      "at": [
+        252,
+        279
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

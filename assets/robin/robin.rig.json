@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "robin",
+  "parts": [
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        159,
+        100
+      ],
+      "at": [
+        707,
+        1025
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        674,
+        627
+      ],
+      "at": [
+        1042,
+        927
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        413,
+        82
+      ],
+      "at": [
+        45,
+        945
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        218,
+        334
+      ],
+      "at": [
+        1082,
+        46
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

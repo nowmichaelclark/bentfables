@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "door-gothic",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        269,
+        645
+      ],
+      "at": [
+        275,
+        651
+      ],
+      "z": 4
+    }
+  ]
+}

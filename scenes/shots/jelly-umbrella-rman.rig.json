@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "jelly-umbrella-rman",
+ "parts": [
+  {
+   "name": "p",
+   "file": "jelly-umbrella-rman-p.png",
+   "pin": [
+    403.5,
+    466.5
+   ],
+   "at": [
+    487.5,
+    484.5
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "finch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        405,
+        523
+      ],
+      "at": [
+        448,
+        708
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        249,
+        93
+      ],
+      "at": [
+        206,
+        883
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        182,
+        212
+      ],
+      "at": [
+        579,
+        30
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

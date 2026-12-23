@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "humpty-hatch-cap",
+ "parts": [
+  {
+   "name": "cap",
+   "file": "humpty-hatch-cap-cap.png",
+   "pin": [
+    257.3227513227513,
+    192.1516754850088
+   ],
+   "at": [
+    551.3227513227513,
+    202.1516754850088
+   ],
+   "z": 0
+  }
+ ]
+}

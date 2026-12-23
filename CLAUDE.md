@@ -19,11 +19,11 @@ files for its cutscenes. We started it on 2026-12-07.
   commercial use. Mikey may sell or monetise the work later. Write each
   source in `THIRD-PARTY-NOTICES.md` before you commit it. Use BiRefNet
   (MIT), not BRIA RMBG (D1).
-- **Pictures** come only from Pexels, Unsplash (free photos, not
-  Unsplash+), Wikimedia Commons, Openverse, or Mikey (D5). Use a picture
-  only if its licence allows changes and commercial use: public domain,
+- **Pictures** can come from any site, or from Mikey (D5, D38). Use a picture
+  only if its own licence allows changes and commercial use: public domain,
   CC0, CC BY, the Pexels licence or the Unsplash licence. Do not use NC or
-  ND licences. Ask Mikey before you use CC BY-SA.
+  ND licences. Ask Mikey before you use CC BY-SA. Do not draw a thing that a
+  real picture can show (D39).
 - **No AI-generated pictures** (D6). Skip a picture that is AI-made or
   tagged as AI. Do not make or fill in pixels with an AI model (no image
   generation, no AI inpainting). Tools that only cut out or measure a picture,

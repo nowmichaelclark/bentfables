@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bear-sitting-wave",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        302,
+        344
+      ],
+      "at": [
+        362,
+        486
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        153,
+        205
+      ],
+      "at": [
+        330,
+        80
+      ],
+      "z": 4,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        154,
+        272
+      ],
+      "at": [
+        228,
+        144
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

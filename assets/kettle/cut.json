@@ -1,0 +1,44 @@
+{
+  "figure": "kettle",
+  "source": {
+    "path": "~/.cache/bentfables/sources/kettle-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Kettle-icon/69796.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "3843321d2076ecef675e1fb8a850eacc873603979d454c44d22be92a8d7b7d34"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "405e0b03a199423ceb2e09c45230811a832338dd7d772651cf91c768918948aa"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1079,
+        -14
+      ],
+      [
+        1383,
+        -14
+      ],
+      [
+        1383,
+        861
+      ],
+      [
+        1079,
+        861
+      ]
+    ]
+  ]
+}

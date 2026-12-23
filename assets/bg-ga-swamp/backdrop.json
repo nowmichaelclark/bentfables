@@ -1,0 +1,24 @@
+{
+  "name": "bg-ga-swamp",
+  "source": {
+    "path": "~/.cache/bentfables/sources/ga-swamp.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bald_Cypress_swamp.jpg",
+    "author": "Ryan Hagerty",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "4485b70e9046d2246700c5d0641568fc565a348a2c3d3920af53007ac33da21f"
+  },
+  "crop": [
+    240,
+    0,
+    3620,
+    2535
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

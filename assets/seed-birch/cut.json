@@ -1,0 +1,25 @@
+{
+  "figure": "seed-birch",
+  "source": {
+    "path": "~/.cache/bentfables/sources/seed-birch-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-birch-seed/28308.html",
+    "author": "publicdomainvectors.org",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "280ceb64c39b3361ed6a400080cceacea5ac0fb8dbeadffb0b9baee8ee80f445"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "0b953760f5b3e490c8d0d1a5d8cb3ff77e1eac2a29890d189ef7a3529d220254"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "waggle-dance-moth",
+ "parts": [
+  {
+   "name": "p",
+   "file": "waggle-dance-moth-p.png",
+   "pin": [
+    359.0,
+    200.5
+   ],
+   "at": [
+    387.0,
+    223.5
+   ],
+   "z": 0
+  }
+ ]
+}

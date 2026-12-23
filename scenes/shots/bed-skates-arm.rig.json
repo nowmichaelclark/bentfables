@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "bed-skates-arm",
+ "parts": [
+  {
+   "name": "p",
+   "file": "bed-skates-arm-p.png",
+   "pin": [
+    250,
+    1530
+   ],
+   "at": [
+    260,
+    1540
+   ],
+   "z": 0
+  }
+ ]
+}

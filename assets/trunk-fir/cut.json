@@ -1,0 +1,25 @@
+{
+  "figure": "trunk-fir",
+  "source": {
+    "path": "~/.cache/bentfables/sources/trunk-fir-flat.png",
+    "page": "https://www.loc.gov/item/2017744409/",
+    "author": "Russell Lee",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ccab2bc8ddbf3440f72887a4c8cc4dc3327f75dce67f128d7683b4ef33fea75d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "37b29d9df17ed0b562a7319e6881ab21d9cbca4080c3b1c98923a02d1aac8175"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

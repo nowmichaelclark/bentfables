@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "lips-stage-jaw",
+ "parts": [
+  {
+   "name": "p",
+   "file": "lips-stage-jaw-p.png",
+   "pin": [
+    604,
+    134
+   ],
+   "at": [
+    660,
+    712
+   ],
+   "z": 0
+  }
+ ]
+}

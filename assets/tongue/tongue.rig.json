@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tongue",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        312,
+        553
+      ],
+      "at": [
+        318,
+        559
+      ],
+      "z": 4
+    }
+  ]
+}

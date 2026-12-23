@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crowned-man",
+  "parts": [
+    {
+      "name": "hand_left",
+      "file": "parts/hand_left.png",
+      "parent": "body",
+      "pin": [
+        81,
+        79
+      ],
+      "at": [
+        76,
+        483
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "hand_right",
+      "file": "parts/hand_right.png",
+      "parent": "body",
+      "pin": [
+        87,
+        58
+      ],
+      "at": [
+        679,
+        485
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        368,
+        545
+      ],
+      "at": [
+        387,
+        781
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        105,
+        246
+      ],
+      "at": [
+        437,
+        24
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

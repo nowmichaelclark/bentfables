@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "feather-ostrich",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        294
+      ],
+      "at": [
+        625,
+        294
+      ],
+      "z": 4
+    }
+  ]
+}

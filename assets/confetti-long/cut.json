@@ -1,0 +1,25 @@
+{
+  "figure": "confetti-long",
+  "source": {
+    "path": "~/.cache/bentfables/sources/confetti-long-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/892571",
+    "author": "James Bartram Nicholson",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "9cda0bc5c6ce4352111bb5ed3273a4ad5ad5a117966fa7c456f61d48b5afd812"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "c26e191985264d689228d2d5b6fe7aeff2c7a4871d04611a4ea8ff04b06c1460"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

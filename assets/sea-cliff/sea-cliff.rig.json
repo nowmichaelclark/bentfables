@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sea-cliff",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        652,
+        466
+      ],
+      "at": [
+        658,
+        472
+      ],
+      "z": 4
+    }
+  ]
+}

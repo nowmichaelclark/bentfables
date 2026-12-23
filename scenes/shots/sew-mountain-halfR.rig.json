@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "sew-mountain-halfR",
+ "parts": [
+  {
+   "name": "p",
+   "file": "sew-mountain-halfR-p.png",
+   "pin": [
+    30,
+    680
+   ],
+   "at": [
+    450,
+    680
+   ],
+   "z": 0
+  }
+ ]
+}

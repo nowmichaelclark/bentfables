@@ -1,0 +1,25 @@
+{
+  "figure": "confetti-square",
+  "source": {
+    "path": "~/.cache/bentfables/sources/confetti-square-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/892571",
+    "author": "James Bartram Nicholson",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "99393a359a0758b20de000a5cb6c66262ca11ecbeb3055359667a3dcfcb46cd8"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5b15401af6c2d85b256e4416f8bfb77505b3c6d18f9d8787eba8e172a05d6ff3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

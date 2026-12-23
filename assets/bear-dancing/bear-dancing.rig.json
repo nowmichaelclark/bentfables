@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bear-dancing",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        212,
+        487
+      ],
+      "at": [
+        304,
+        621
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        127,
+        196
+      ],
+      "at": [
+        133,
+        76
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        71,
+        76
+      ],
+      "at": [
+        295,
+        370
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

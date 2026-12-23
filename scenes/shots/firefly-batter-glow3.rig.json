@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "firefly-batter-glow3",
+ "parts": [
+  {
+   "name": "p",
+   "file": "firefly-batter-glow3-p.png",
+   "pin": [
+    514.0,
+    403.0
+   ],
+   "at": [
+    527.0,
+    414.0
+   ],
+   "z": 0
+  }
+ ]
+}

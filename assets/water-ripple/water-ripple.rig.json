@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "water-ripple",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        692,
+        331
+      ],
+      "at": [
+        698,
+        337
+      ],
+      "z": 4
+    }
+  ]
+}

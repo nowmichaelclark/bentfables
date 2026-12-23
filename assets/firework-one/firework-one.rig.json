@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "firework-one",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        285,
+        432
+      ],
+      "at": [
+        312,
+        438
+      ],
+      "z": 4
+    }
+  ]
+}

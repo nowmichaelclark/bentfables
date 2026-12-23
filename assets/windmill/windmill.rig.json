@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "windmill",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        537,
+        626
+      ],
+      "at": [
+        544,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

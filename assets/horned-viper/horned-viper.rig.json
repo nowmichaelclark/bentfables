@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "horned-viper",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        40,
+        33
+      ],
+      "at": [
+        971,
+        193
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        522,
+        423
+      ],
+      "at": [
+        565,
+        437
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        236,
+        125
+      ],
+      "at": [
+        207,
+        780
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

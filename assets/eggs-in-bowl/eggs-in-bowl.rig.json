@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "eggs-in-bowl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        430
+      ],
+      "at": [
+        632,
+        436
+      ],
+      "z": 4
+    }
+  ]
+}

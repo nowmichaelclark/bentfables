@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hourglass",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        434,
+        627
+      ],
+      "at": [
+        440,
+        633
+      ],
+      "z": 4
+    }
+  ]
+}

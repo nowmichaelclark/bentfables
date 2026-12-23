@@ -1,0 +1,25 @@
+{
+  "figure": "photo-ridge-cliffs",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-ridge-cliffs-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/264914",
+    "author": "Carleton E. Watkins",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "6e36468fc491a371c79fdb25798caf82fc37b1b93c15758533db6e69eee78e64"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2035fde79d10dd959f7c14c9d0197ddc2d682caaf783cec9e300a3624187296b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-fire-ball",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        423,
+        296
+      ],
+      "at": [
+        429,
+        302
+      ],
+      "z": 4
+    }
+  ]
+}

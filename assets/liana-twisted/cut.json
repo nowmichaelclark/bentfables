@@ -1,0 +1,25 @@
+{
+  "figure": "liana-twisted",
+  "source": {
+    "path": "~/.cache/bentfables/sources/liana-twisted-flat.png",
+    "page": "https://archive.org/details/naturalhistory01kern",
+    "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "22a82d1cb24acb891e82f9777ac46fc592f59abd9ee4056cc9c61cbe94fb66ec"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3cd5351750ab2629a7ef7004d842a34cf479ffcfd05e87441a11e318dc707ea2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

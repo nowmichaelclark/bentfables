@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "squash-date-sql1",
+ "parts": [
+  {
+   "name": "p",
+   "file": "squash-date-sql1-p.png",
+   "pin": [
+    61,
+    28
+   ],
+   "at": [
+    450,
+    665
+   ],
+   "z": 0
+  }
+ ]
+}

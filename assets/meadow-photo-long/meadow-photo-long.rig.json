@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "meadow-photo-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1604,
+        297
+      ],
+      "at": [
+        1604,
+        297
+      ],
+      "z": 4
+    }
+  ]
+}

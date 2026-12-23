@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "woodchuck",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        674,
+        426
+      ],
+      "at": [
+        1094,
+        625
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        220,
+        99
+      ],
+      "at": [
+        310,
+        689
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        690,
+        68
+      ],
+      "at": [
+        1274,
+        723
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        515,
+        201
+      ],
+      "at": [
+        324,
+        204
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

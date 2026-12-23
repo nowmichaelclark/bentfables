@@ -1,0 +1,25 @@
+{
+  "figure": "tractor",
+  "source": {
+    "path": "~/.cache/bentfables/sources/tractor-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Tractor_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "856b697eeadcee926994de904bc11bc1b19aa6cd27f34353258cb22fe78093f3"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "b567d810e8f161e443a88e8db57c59fbbb5663b7c1cec5b65a500ed83d27aca7"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

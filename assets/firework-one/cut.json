@@ -1,0 +1,25 @@
+{
+  "figure": "firework-one",
+  "source": {
+    "path": "~/.cache/bentfables/sources/firework-one-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/341706",
+    "author": "Georg Carl Hornung",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "7bb140b90250fae7f834df08bd90bf7351477a34faa09f8c71c04b7c526f3011"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "06a9f6bf2327ab6c78fe795bb09fbd8f9ef439f34a0aa4570a685fb316d39387"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

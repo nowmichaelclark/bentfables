@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "baltimore-oriole",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        336,
+        321
+      ],
+      "at": [
+        530,
+        445
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        243,
+        61
+      ],
+      "at": [
+        53,
+        433
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        127,
+        159
+      ],
+      "at": [
+        536,
+        51
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

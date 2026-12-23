@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hummingbird-hovering",
+  "parts": [
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        59,
+        138
+      ],
+      "at": [
+        413,
+        40
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        267,
+        187
+      ],
+      "at": [
+        351,
+        310
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        92,
+        153
+      ],
+      "at": [
+        482,
+        64
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        391,
+        116
+      ],
+      "at": [
+        343,
+        122
+      ],
+      "z": 6,
+      "limit": [
+        -16,
+        16
+      ]
+    }
+  ]
+}

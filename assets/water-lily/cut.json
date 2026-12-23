@@ -1,0 +1,25 @@
+{
+  "figure": "water-lily",
+  "source": {
+    "path": "~/.cache/bentfables/sources/water-lily-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_Lily_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "5c95d34c0fec8a2a17498b2cf2e7f7278cda8ccc430dcf32a4eb9850864f1dd4"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "4edb04d9a33a36bb010eb40df148077900452454439b64f7440fce782e8daad5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

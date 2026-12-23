@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "liana-cables",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        286,
+        760
+      ],
+      "at": [
+        292,
+        767
+      ],
+      "z": 4
+    }
+  ]
+}

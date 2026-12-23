@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "deer",
+  "parts": [
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        55,
+        53
+      ],
+      "at": [
+        1227,
+        397
+      ],
+      "z": 3,
+      "limit": [
+        -21,
+        13
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        60,
+        334
+      ],
+      "at": [
+        1028,
+        7
+      ],
+      "z": 3,
+      "limit": [
+        -30,
+        21
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        619,
+        288
+      ],
+      "at": [
+        916,
+        691
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_legs",
+      "file": "parts/front_legs.png",
+      "parent": "body",
+      "pin": [
+        396,
+        121
+      ],
+      "at": [
+        413,
+        533
+      ],
+      "z": 5,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        73,
+        105
+      ],
+      "at": [
+        1208,
+        344
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        11
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        432,
+        546
+      ],
+      "at": [
+        143,
+        163
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

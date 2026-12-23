@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "genie-waiter-lamp",
+ "parts": [
+  {
+   "name": "l",
+   "file": "genie-waiter-lamp-l.png",
+   "pin": [
+    440,
+    448
+   ],
+   "at": [
+    520,
+    1260
+   ],
+   "z": 0
+  }
+ ]
+}

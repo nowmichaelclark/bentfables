@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "station-wagon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        477,
+        129
+      ],
+      "at": [
+        483,
+        131
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_a",
+      "file": "parts/wheel_a.png",
+      "parent": "body",
+      "pin": [
+        54,
+        54
+      ],
+      "at": [
+        301,
+        195
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_b",
+      "file": "parts/wheel_b.png",
+      "parent": "body",
+      "pin": [
+        54,
+        54
+      ],
+      "at": [
+        818,
+        195
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

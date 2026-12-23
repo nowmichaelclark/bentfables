@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "lighthouse-hat-cap",
+ "parts": [
+  {
+   "name": "p",
+   "file": "lighthouse-hat-cap-p.png",
+   "pin": [
+    101,
+    251
+   ],
+   "at": [
+    270,
+    262
+   ],
+   "z": 0
+  }
+ ]
+}

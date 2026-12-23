@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "eye-pool-lash",
+ "parts": [
+  {
+   "name": "p",
+   "file": "eye-pool-lash-p.png",
+   "pin": [
+    920,
+    85
+   ],
+   "at": [
+    930,
+    95
+   ],
+   "z": 0
+  }
+ ]
+}

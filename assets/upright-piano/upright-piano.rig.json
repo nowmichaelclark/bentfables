@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "upright-piano",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        550
+      ],
+      "at": [
+        631,
+        556
+      ],
+      "z": 4
+    }
+  ]
+}

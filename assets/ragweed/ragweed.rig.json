@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ragweed",
+  "parts": [
+    {
+      "name": "left",
+      "file": "parts/left.png",
+      "parent": "body",
+      "pin": [
+        273,
+        451
+      ],
+      "at": [
+        378,
+        203
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "right",
+      "file": "parts/right.png",
+      "parent": "body",
+      "pin": [
+        35,
+        416
+      ],
+      "at": [
+        661,
+        280
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        459,
+        387
+      ],
+      "at": [
+        473,
+        909
+      ],
+      "z": 4
+    },
+    {
+      "name": "tall",
+      "file": "parts/tall.png",
+      "parent": "body",
+      "pin": [
+        79,
+        673
+      ],
+      "at": [
+        414,
+        169
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

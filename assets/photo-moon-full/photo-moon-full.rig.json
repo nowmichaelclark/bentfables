@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-moon-full",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        559,
+        559
+      ],
+      "at": [
+        565,
+        565
+      ],
+      "z": 4
+    }
+  ]
+}

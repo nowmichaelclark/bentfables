@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-white-rabbit",
+  "parts": [
+    {
+      "name": "ear_l",
+      "file": "parts/ear_l.png",
+      "parent": "body",
+      "pin": [
+        201,
+        146
+      ],
+      "at": [
+        60,
+        34
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        389,
+        349
+      ],
+      "at": [
+        647,
+        650
+      ],
+      "z": 4
+    },
+    {
+      "name": "ear_r",
+      "file": "parts/ear_r.png",
+      "parent": "body",
+      "pin": [
+        65,
+        224
+      ],
+      "at": [
+        168,
+        47
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        18
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "figure": "crooked-house",
+  "source": {
+    "path": "~/.cache/bentfables/sources/crooked-house-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Witchs-house/62864.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "ae3b1006ea1d76929833edf0e8f81f9e9226ba46ad7dc1073aa3f5e9834c8826"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "cc34758ed168f6ec926ff039e4a6e56d5322177fcf955d4f0b363453b69af361"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1069,
+        -13
+      ],
+      [
+        1333,
+        -13
+      ],
+      [
+        1333,
+        1278
+      ],
+      [
+        1069,
+        1278
+      ]
+    ]
+  ]
+}

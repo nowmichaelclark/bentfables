@@ -1,0 +1,42 @@
+{
+  "figure": "photo-pumpkin-little",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-pumpkin-little-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Pumpkin_003.jpg",
+    "author": "poppet with a camera (original picture), modification: Mielon",
+    "licence": "CC BY 2.0",
+    "not_ai": true,
+    "sha256": "481f673ccc6c953da9c47576698fb22f92d908a36ae1770ddb0e250a11583d12"
+  },
+  "options": {
+    "jointed": "e465df31bdcb7dd7f0217aca2390d35cd4983888471c71e11327d455af71b951"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        -3,
+        213
+      ],
+      [
+        9,
+        213
+      ],
+      [
+        9,
+        374
+      ],
+      [
+        -3,
+        374
+      ]
+    ]
+  ]
+}

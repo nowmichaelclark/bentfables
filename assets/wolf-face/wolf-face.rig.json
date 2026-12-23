@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wolf-face",
+  "parts": [
+    {
+      "name": "earl",
+      "file": "parts/earl.png",
+      "parent": "body",
+      "pin": [
+        97,
+        138
+      ],
+      "at": [
+        157,
+        149
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "earr",
+      "file": "parts/earr.png",
+      "parent": "body",
+      "pin": [
+        112,
+        168
+      ],
+      "at": [
+        580,
+        177
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        385,
+        402
+      ],
+      "at": [
+        400,
+        417
+      ],
+      "z": 4
+    }
+  ]
+}

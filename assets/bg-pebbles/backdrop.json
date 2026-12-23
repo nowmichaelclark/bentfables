@@ -1,0 +1,24 @@
+{
+  "name": "bg-pebbles",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pebbles.jpg",
+    "page": "https://pixnio.com/textures-and-patterns/rock-stone-texture/grey-stone-granite-texture-pattern-abstract-cobblestone-stone",
+    "author": "Novosadjanka (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ddbfd7cc404e90442fa816e4ac1f5d985157305ddeb15ac4cefc24ee3fc9bdab"
+  },
+  "crop": [
+    0,
+    0,
+    3400,
+    2550
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

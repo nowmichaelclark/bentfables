@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "old-mill",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        380,
+        331
+      ],
+      "at": [
+        386,
+        338
+      ],
+      "z": 4
+    }
+  ]
+}

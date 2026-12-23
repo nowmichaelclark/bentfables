@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "locomotive",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        308
+      ],
+      "at": [
+        669,
+        323
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "hat-crush-hat",
+ "parts": [
+  {
+   "name": "p",
+   "file": "hat-crush-hat-p.png",
+   "pin": [
+    630,
+    890
+   ],
+   "at": [
+    640,
+    900
+   ],
+   "z": 0
+  }
+ ]
+}

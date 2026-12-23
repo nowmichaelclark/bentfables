@@ -1,0 +1,25 @@
+{
+  "figure": "dirigible",
+  "source": {
+    "path": "~/.cache/bentfables/sources/dirigible-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Dirigible_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "664339d1d91816b7338ca38d185f205ea20c1f9eef4bd01e36d0cf95d9c1ea9f"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "6cfc4fd47a358b7f55c20c332011a539e810b9bee795a8ccd18ff15c9e560bb3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

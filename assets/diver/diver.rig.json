@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "diver",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        197,
+        194
+      ],
+      "at": [
+        333,
+        360
+      ],
+      "z": 4
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        66,
+        185
+      ],
+      "at": [
+        387,
+        100
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        148,
+        55
+      ],
+      "at": [
+        37,
+        184
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

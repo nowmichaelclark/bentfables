@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "chimpanzee",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        336,
+        431
+      ],
+      "at": [
+        376,
+        469
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        184,
+        199
+      ],
+      "at": [
+        158,
+        175
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        61,
+        54
+      ],
+      "at": [
+        305,
+        531
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

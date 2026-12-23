@@ -1,0 +1,25 @@
+{
+  "figure": "sun-halo",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sun-halo-flat.png",
+    "page": "https://archive.org/details/atmosphere00flamiala",
+    "author": "C. Flammarion (The Atmosphere, 1874)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "12974355449eb0b5dd11b2ff351e75d7f02d1652219dec9b384728b88be28b72"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "51de61ae39aa7aa212bf3b958465b2cda44c9fd80302a2cdbf97e24b6f41eb3d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

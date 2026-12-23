@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skull-cigar",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        558,
+        656
+      ],
+      "at": [
+        572,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

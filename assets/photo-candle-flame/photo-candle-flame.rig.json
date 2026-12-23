@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-candle-flame",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        123,
+        468
+      ],
+      "at": [
+        129,
+        474
+      ],
+      "z": 4
+    }
+  ]
+}

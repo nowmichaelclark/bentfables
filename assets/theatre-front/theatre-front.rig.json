@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "theatre-front",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1249,
+        1237
+      ],
+      "at": [
+        1255,
+        1243
+      ],
+      "z": 4
+    }
+  ]
+}

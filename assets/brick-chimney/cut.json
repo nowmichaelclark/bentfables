@@ -1,0 +1,25 @@
+{
+  "figure": "brick-chimney",
+  "source": {
+    "path": "~/.cache/bentfables/sources/brick-chimney-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Chimney-with-snow-vector-graphics/31469.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "ca1ec5e398a10aedc0c1c206cd2402eee79e694d616f9dbc9bb5a6cef1b5c839"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4913ef99b2f4b7ba695549919d08cae463999fe275a2906ed72e0ca50627b9cd"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

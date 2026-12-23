@@ -1,0 +1,98 @@
+{
+  "figure": "windsor-chair",
+  "source": {
+    "path": "~/.cache/bentfables/sources/windsor-chair-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Windsor_Chair_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "264b57b80a6dfe401ce6e327a1f41f490ed9b5cb9bbef5f13555056c27ac815b"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "59dd7b31325388ab1209f4ae73ee1fabaf26a3962f3c1d43a8770941e297e1c3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        449,
+        293
+      ],
+      [
+        476,
+        293
+      ],
+      [
+        476,
+        451
+      ],
+      [
+        449,
+        451
+      ]
+    ],
+    [
+      [
+        501,
+        293
+      ],
+      [
+        530,
+        293
+      ],
+      [
+        530,
+        451
+      ],
+      [
+        501,
+        451
+      ]
+    ],
+    [
+      [
+        555,
+        293
+      ],
+      [
+        584,
+        293
+      ],
+      [
+        584,
+        451
+      ],
+      [
+        555,
+        451
+      ]
+    ],
+    [
+      [
+        611,
+        293
+      ],
+      [
+        637,
+        293
+      ],
+      [
+        637,
+        451
+      ],
+      [
+        611,
+        451
+      ]
+    ]
+  ]
+}

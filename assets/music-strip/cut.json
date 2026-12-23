@@ -1,0 +1,25 @@
+{
+  "figure": "music-strip",
+  "source": {
+    "path": "~/.cache/bentfables/sources/music-strip-flat.png",
+    "page": "https://archive.org/details/americanspecimen00amer",
+    "author": "American Type Founders Co. (American Specimen Book, 1912)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "7a0c7518089c353016d4ecc0bfb5e10fe2826f355e2b7086119993d2380cfb37"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6d7100d17497288810e0ac3375e383db551ac3d3706370e728a00c02629c7ac4"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hare-porter",
+  "parts": [
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "parent": "head",
+      "pin": [
+        103,
+        272
+      ],
+      "at": [
+        70,
+        117
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "farear",
+      "file": "parts/farear.png",
+      "parent": "head",
+      "pin": [
+        38,
+        219
+      ],
+      "at": [
+        204,
+        112
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        193,
+        359
+      ],
+      "at": [
+        207,
+        641
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        130,
+        253
+      ],
+      "at": [
+        208,
+        140
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

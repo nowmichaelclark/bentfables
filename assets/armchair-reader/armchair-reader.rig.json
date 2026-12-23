@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "armchair-reader",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        654,
+        586
+      ],
+      "at": [
+        669,
+        602
+      ],
+      "z": 4
+    }
+  ]
+}

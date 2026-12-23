@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "feet-first-diver",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        184,
+        229
+      ],
+      "at": [
+        337,
+        397
+      ],
+      "z": 4
+    },
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        194,
+        262
+      ],
+      "at": [
+        56,
+        109
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        80,
+        79
+      ],
+      "at": [
+        317,
+        399
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

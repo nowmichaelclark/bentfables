@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "porcupine",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        357,
+        344
+      ],
+      "at": [
+        558,
+        344
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        200,
+        82
+      ],
+      "at": [
+        29,
+        590
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        97,
+        100
+      ],
+      "at": [
+        557,
+        398
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

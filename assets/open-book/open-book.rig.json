@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "open-book",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        602,
+        481
+      ],
+      "at": [
+        608,
+        487
+      ],
+      "z": 4
+    }
+  ]
+}

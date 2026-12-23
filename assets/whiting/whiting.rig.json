@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "whiting",
+  "parts": [
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        39,
+        34
+      ],
+      "at": [
+        565,
+        249
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        399,
+        141
+      ],
+      "at": [
+        538,
+        173
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        136,
+        59
+      ],
+      "at": [
+        5,
+        157
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

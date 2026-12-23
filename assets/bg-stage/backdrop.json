@@ -1,0 +1,24 @@
+{
+  "name": "bg-stage",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stage.jpg",
+    "page": "https://www.loc.gov/item/2021756619/",
+    "author": "Carol M. Highsmith (Library of Congress: no known restrictions on publication)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "6587ce93f1648e81d407508196aa62eba163d3fcfeb2d9751ab0061651190519"
+  },
+  "crop": [
+    160,
+    0,
+    3240,
+    2310
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

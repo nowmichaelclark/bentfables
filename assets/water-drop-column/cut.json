@@ -1,0 +1,25 @@
+{
+  "figure": "water-drop-column",
+  "source": {
+    "path": "~/.cache/bentfables/sources/water-drop-column-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "baf557a313a0ff9f45cfa8069f41c4c994698ecc9af7d829dbda3cd0c2086dbe"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "39e18177f375c98aea2d43631c69c9a437ba301c39dce98d51f79f5b9200e776"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

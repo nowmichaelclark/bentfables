@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "surrey",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        185
+      ],
+      "at": [
+        480,
+        199
+      ],
+      "z": 4
+    },
+    {
+      "name": "heads",
+      "file": "parts/heads.png",
+      "parent": "body",
+      "pin": [
+        125,
+        96
+      ],
+      "at": [
+        134,
+        136
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        86,
+        86
+      ],
+      "at": [
+        564,
+        281
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        92,
+        92
+      ],
+      "at": [
+        866,
+        262
+      ],
+      "z": 7,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

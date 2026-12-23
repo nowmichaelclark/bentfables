@@ -1,0 +1,162 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "caterpillar-munch-hole",
+ "parts": [
+  {
+   "name": "rim0",
+   "file": "caterpillar-munch-hole-rim0.png",
+   "pin": [
+    750.0,
+    243.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "in0",
+   "file": "caterpillar-munch-hole-in0.png",
+   "pin": [
+    747.0,
+    221.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "no0",
+   "file": "caterpillar-munch-hole-no0.png",
+   "pin": [
+    747.0,
+    221.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "rim1",
+   "file": "caterpillar-munch-hole-rim1.png",
+   "pin": [
+    436.0,
+    628.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "in1",
+   "file": "caterpillar-munch-hole-in1.png",
+   "pin": [
+    398.0,
+    602.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "no1",
+   "file": "caterpillar-munch-hole-no1.png",
+   "pin": [
+    398.0,
+    602.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "rim2",
+   "file": "caterpillar-munch-hole-rim2.png",
+   "pin": [
+    343.0,
+    148.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "in2",
+   "file": "caterpillar-munch-hole-in2.png",
+   "pin": [
+    299.0,
+    118.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "no2",
+   "file": "caterpillar-munch-hole-no2.png",
+   "pin": [
+    299.0,
+    118.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "rim3",
+   "file": "caterpillar-munch-hole-rim3.png",
+   "pin": [
+    5.0,
+    449.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 0
+  },
+  {
+   "name": "in3",
+   "file": "caterpillar-munch-hole-in3.png",
+   "pin": [
+    -22.0,
+    410.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 1
+  },
+  {
+   "name": "no3",
+   "file": "caterpillar-munch-hole-no3.png",
+   "pin": [
+    -22.0,
+    410.0
+   ],
+   "at": [
+    750.0,
+    650.0
+   ],
+   "z": 1
+  }
+ ]
+}

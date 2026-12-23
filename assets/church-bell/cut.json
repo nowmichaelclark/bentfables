@@ -1,0 +1,44 @@
+{
+  "figure": "church-bell",
+  "source": {
+    "path": "~/.cache/bentfables/sources/church-bell-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Old-bell-vector-image/2786.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "9d0e4711197fd822cec2173626289f597c69d5c613041523bf81d6fea6e3bc11"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "cd290f75440f069cd02af4fc311b6881ac9445b8c1bef219f20686d3a76bf6f0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1167,
+        -15
+      ],
+      [
+        1496,
+        -15
+      ],
+      [
+        1496,
+        1278
+      ],
+      [
+        1167,
+        1278
+      ]
+    ]
+  ]
+}

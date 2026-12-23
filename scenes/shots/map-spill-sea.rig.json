@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "map-spill-sea",
+ "parts": [
+  {
+   "name": "p",
+   "file": "map-spill-sea-p.png",
+   "pin": [
+    118.0,
+    256.0
+   ],
+   "at": [
+    180.0,
+    280.0
+   ],
+   "z": 0
+  }
+ ]
+}

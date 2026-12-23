@@ -1,0 +1,25 @@
+{
+  "figure": "gate-leaf",
+  "source": {
+    "path": "~/.cache/bentfables/sources/gate-leaf-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Iron-gate/56168.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "88f10ee604405df107e27ab49f0c555e930c9203a672b66b871864c70440efac"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f449241cb3cfa4887563ae1980604c80f8193018f4bccd0101246b06231e3b92"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

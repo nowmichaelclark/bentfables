@@ -1,0 +1,25 @@
+{
+  "figure": "roofs-paris",
+  "source": {
+    "path": "~/.cache/bentfables/sources/roofs-paris-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/269071",
+    "author": "Armand-Hippolyte-Louis Fizeau",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "6e4cc729cfedbeaf197a11dd6bb9b98c1dbaa3590355769c1100142233cdcfb2"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "b62a3ea2fda82ee70f6ba4b28a957ea40f91697787f19a0e106822694e4be5a5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

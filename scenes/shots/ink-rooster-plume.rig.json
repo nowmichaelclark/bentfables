@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "ink-rooster-plume",
+ "parts": [
+  {
+   "name": "p",
+   "file": "ink-rooster-plume-p.png",
+   "pin": [
+    15,
+    576
+   ],
+   "at": [
+    165,
+    585
+   ],
+   "z": 0
+  }
+ ]
+}

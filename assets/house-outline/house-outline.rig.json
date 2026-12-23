@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "house-outline",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        418,
+        281
+      ],
+      "at": [
+        466,
+        340
+      ],
+      "z": 4
+    }
+  ]
+}

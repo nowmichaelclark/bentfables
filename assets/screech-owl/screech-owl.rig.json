@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "screech-owl",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        185,
+        109
+      ],
+      "at": [
+        779,
+        758
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        453,
+        460
+      ],
+      "at": [
+        497,
+        921
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        295,
+        548
+      ],
+      "at": [
+        292,
+        89
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        5
+      ]
+    }
+  ]
+}

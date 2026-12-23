@@ -1,0 +1,25 @@
+{
+  "figure": "leaf-fig",
+  "source": {
+    "path": "~/.cache/bentfables/sources/leaf-fig-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/289211",
+    "author": "William Henry Fox Talbot",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "47db826ea25c2347b29990f2d49b512c14ef5fb2ca32b84b01ff43b76a3ec332"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "97068d334d040dde94c1683c12189bfef81494e72ff44326fbca4cc84d6c448c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

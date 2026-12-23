@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "aster",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        36,
+        47
+      ],
+      "at": [
+        526,
+        1656
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        402,
+        1542
+      ],
+      "at": [
+        19,
+        4
+      ],
+      "z": 4,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "flower1",
+      "file": "parts/flower1.png",
+      "parent": "top",
+      "pin": [
+        178,
+        265
+      ],
+      "at": [
+        450,
+        265
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "flower2",
+      "file": "parts/flower2.png",
+      "parent": "top",
+      "pin": [
+        205,
+        381
+      ],
+      "at": [
+        205,
+        697
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

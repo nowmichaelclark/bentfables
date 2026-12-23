@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roller-skate",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        365,
+        336
+      ],
+      "at": [
+        479,
+        451
+      ],
+      "z": 4
+    }
+  ]
+}

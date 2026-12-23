@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mud-puppy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        449,
+        236
+      ],
+      "at": [
+        491,
+        241
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        51,
+        57
+      ],
+      "at": [
+        20,
+        341
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        133,
+        132
+      ],
+      "at": [
+        740,
+        413
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        135,
+        43
+      ],
+      "at": [
+        568,
+        331
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        44,
+        52
+      ],
+      "at": [
+        788,
+        247
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        37,
+        36
+      ],
+      "at": [
+        256,
+        235
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        146,
+        62
+      ],
+      "at": [
+        169,
+        103
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

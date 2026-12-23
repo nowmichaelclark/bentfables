@@ -1,0 +1,25 @@
+{
+  "figure": "eruption-cloud",
+  "source": {
+    "path": "~/.cache/bentfables/sources/eruption-cloud-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/359884",
+    "author": "Edward Savage",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "2fb96fadfe50b51f0bdd488fe01c1f10e3f3f2eb7e060df2c1f042fd7943a674"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4ff65db762a8e3a5bdb648cae8cb8f9660882c8b9785a2dd5e579591f801a8ec"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

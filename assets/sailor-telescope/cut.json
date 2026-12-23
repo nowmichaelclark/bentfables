@@ -1,0 +1,25 @@
+{
+  "figure": "sailor-telescope",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sailor-telescope-flat.png",
+    "page": "https://openclipart.org/detail/293191/sailor-and-telescope",
+    "author": "Firkin (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "7da96f94affc37b7f69d1d8fee4f98aee018549196c1ec609305f82f560e4c3c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "56d26a5b3459d6bd3bb938d0c7187a96680cdfedfa4a9db76837bf6bb5c82866"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

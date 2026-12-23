@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grouse",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        290,
+        283
+      ],
+      "at": [
+        601,
+        452
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        335,
+        85
+      ],
+      "at": [
+        30,
+        311
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        89,
+        200
+      ],
+      "at": [
+        500,
+        33
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crooked-house",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        521,
+        626
+      ],
+      "at": [
+        527,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

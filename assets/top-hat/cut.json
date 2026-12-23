@@ -1,0 +1,25 @@
+{
+  "figure": "top-hat",
+  "source": {
+    "path": "~/.cache/bentfables/sources/top-hat-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Top-hat-vector-illustration/16640.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "e7173bdec3e7ba04ba20f9c7159b07617d2e4e64e4754b03c756d58baa6eada6"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a9e598107c6c72b1f72063b8142debb832dab1dcdc38e8bb5da4961682eafc73"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

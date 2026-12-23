@@ -1,0 +1,25 @@
+{
+  "figure": "photo-hillside",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-hillside-flat.png",
+    "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+    "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "e475e6cfd2be33a0f57baf4aea01a995fc9223a054597f84e00d1258f958b187"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "b485617f53b5b5e16fbbf8b4f696f3b427b306a05e1c60bf9e19c37d267cbad0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

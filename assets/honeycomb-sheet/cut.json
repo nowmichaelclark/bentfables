@@ -1,0 +1,25 @@
+{
+  "figure": "honeycomb-sheet",
+  "source": {
+    "path": "~/.cache/bentfables/sources/honeycomb-sheet-flat.png",
+    "page": "https://archive.org/details/abcxyzofbeecultu00root",
+    "author": "A. I. Root (The ABC and XYZ of Bee Culture, 1910)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "a98d9dc50c5e01b4fc235d1820036c8c7384dfb76864c384220f04d1969cd967"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "8a649dd52d6c89a9df7e1d96352395d5f341704d1c0297b2a866076ac17f42be"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

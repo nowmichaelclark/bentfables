@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dachshund",
+  "parts": [
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        192,
+        54
+      ],
+      "at": [
+        1072,
+        583
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        630,
+        339
+      ],
+      "at": [
+        1051,
+        534
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        74,
+        68
+      ],
+      "at": [
+        1235,
+        362
+      ],
+      "z": 5,
+      "limit": [
+        -11,
+        20
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        159,
+        59
+      ],
+      "at": [
+        304,
+        549
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        102,
+        98
+      ],
+      "at": [
+        1187,
+        535
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        436,
+        291
+      ],
+      "at": [
+        136,
+        208
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

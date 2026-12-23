@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "water-lily",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        207
+      ],
+      "at": [
+        480,
+        213
+      ],
+      "z": 4
+    }
+  ]
+}

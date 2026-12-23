@@ -1,0 +1,383 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "porch-rail",
+ "parts": [
+  {
+   "name": "rail",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     2880,
+     70
+    ]
+   },
+   "grey": 0.86,
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 2
+  },
+  {
+   "name": "under",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     2880,
+     16
+    ]
+   },
+   "grey": 0.25,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    70
+   ],
+   "z": 2
+  },
+  {
+   "name": "low",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     2880,
+     60
+    ]
+   },
+   "grey": 0.8,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    0,
+    520
+   ],
+   "z": 1
+  },
+  {
+   "name": "post0",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.82,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    40,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post1",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.78,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    240,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post2",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.82,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    440,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post3",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.78,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    640,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post4",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.82,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    840,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post5",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.78,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    1040,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post6",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.82,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    1240,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post7",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.78,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    1440,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post8",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.82,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    1640,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post9",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.78,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    1840,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post10",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.82,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    2040,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post11",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.78,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    2240,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post12",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.82,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    2440,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post13",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.78,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    2640,
+    60
+   ],
+   "z": 0
+  },
+  {
+   "name": "post14",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     62,
+     600
+    ]
+   },
+   "grey": 0.82,
+   "parent": "rail",
+   "pin": [
+    0,
+    0
+   ],
+   "at": [
+    2840,
+    60
+   ],
+   "z": 0
+  }
+ ]
+}

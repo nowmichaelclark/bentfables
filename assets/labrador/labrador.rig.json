@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "labrador",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        347,
+        361
+      ],
+      "at": [
+        497,
+        387
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        198,
+        25
+      ],
+      "at": [
+        66,
+        250
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        92,
+        165
+      ],
+      "at": [
+        599,
+        147
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

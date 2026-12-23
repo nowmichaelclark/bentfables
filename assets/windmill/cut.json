@@ -1,0 +1,44 @@
+{
+  "figure": "windmill",
+  "source": {
+    "path": "~/.cache/bentfables/sources/windmill-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Windmill-vector-symbol/3469.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "16063ebdb64c7afa1e304c011a7b2c69ba88a66cd4828fc48540f297932ad368"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3106675755057d965d7d83cd866818cd78801ca3d1197dc04e2b995eb0d3c1a7"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1104,
+        -14
+      ],
+      [
+        1404,
+        -14
+      ],
+      [
+        1404,
+        1277
+      ],
+      [
+        1104,
+        1277
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "fence-corner",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fence-corner-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "7bb3c814c8563e588af1d8ee51fc59f0b9cb6d5c6ec83ce7d04fae36d3638fb5"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "8209e1ea6354e87bc890afc1af00042bbea48b8587f0619f2b25feda6787112e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

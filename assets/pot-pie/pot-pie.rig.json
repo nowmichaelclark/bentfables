@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pot-pie",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        384
+      ],
+      "at": [
+        632,
+        390
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "limousine",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        338
+      ],
+      "at": [
+        670,
+        353
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        144,
+        143
+      ],
+      "at": [
+        249,
+        522
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        144,
+        143
+      ],
+      "at": [
+        1164,
+        522
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

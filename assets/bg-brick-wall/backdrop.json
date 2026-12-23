@@ -1,0 +1,24 @@
+{
+  "name": "bg-brick-wall",
+  "source": {
+    "path": "~/.cache/bentfables/sources/brick-wall.jpg",
+    "page": "https://pixnio.com/textures-and-patterns/wall-texture/brick-wall-texture-pictures/surface-building-wall-cement-concrete-brick-texture-cube",
+    "author": "Bicanski (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "628a3c15ceef4beda9b8d71f6895570f7c2c72f19777d549e54b91859a8f524f"
+  },
+  "crop": [
+    190,
+    1,
+    3210,
+    2266
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

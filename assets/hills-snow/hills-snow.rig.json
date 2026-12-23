@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hills-snow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1393,
+        104
+      ],
+      "at": [
+        1399,
+        110
+      ],
+      "z": 4
+    }
+  ]
+}

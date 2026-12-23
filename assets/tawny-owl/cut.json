@@ -1,0 +1,44 @@
+{
+  "figure": "tawny-owl",
+  "source": {
+    "path": "~/.cache/bentfables/sources/tawny-owl-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Tawny_Owl_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "cbf0e1c7763b658a713065a6df48ba9e61bdc344ed736fdc33aa80a38236b3d3"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "eeb07f0589aa06fb5b9e85515b2de13c28143ce9cd06580ea0870de89e17c832"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        1344
+      ],
+      [
+        58,
+        1382
+      ],
+      [
+        29,
+        1421
+      ],
+      [
+        0,
+        1440
+      ]
+    ]
+  ]
+}

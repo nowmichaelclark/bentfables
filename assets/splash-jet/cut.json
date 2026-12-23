@@ -1,0 +1,25 @@
+{
+  "figure": "splash-jet",
+  "source": {
+    "path": "~/.cache/bentfables/sources/splash-jet-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "152603a8af69ee9af058a94a10545bac95300253ee5acac2bb191f2dd93f9f57"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0ae5076e715217a082f673a9075da80f6cf1bfeebce4f89e5440c07ad95622cb"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

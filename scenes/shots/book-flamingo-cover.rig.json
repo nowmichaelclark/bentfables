@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "book-flamingo-cover",
+ "parts": [
+  {
+   "name": "p",
+   "file": "book-flamingo-cover-p.png",
+   "pin": [
+    605,
+    487
+   ],
+   "at": [
+    605,
+    487
+   ],
+   "z": 0
+  }
+ ]
+}

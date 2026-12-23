@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-ridge-cliffs",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        933,
+        482
+      ],
+      "at": [
+        939,
+        488
+      ],
+      "z": 4
+    }
+  ]
+}

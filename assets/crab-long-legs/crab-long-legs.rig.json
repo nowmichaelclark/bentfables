@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crab-long-legs",
+  "parts": [
+    {
+      "name": "lfront",
+      "file": "parts/lfront.png",
+      "parent": "body",
+      "pin": [
+        376,
+        494
+      ],
+      "at": [
+        77,
+        599
+      ],
+      "z": -1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "lrear",
+      "file": "parts/lrear.png",
+      "parent": "body",
+      "pin": [
+        421,
+        133
+      ],
+      "at": [
+        122,
+        732
+      ],
+      "z": -1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "lback",
+      "file": "parts/lback.png",
+      "parent": "body",
+      "pin": [
+        232,
+        41
+      ],
+      "at": [
+        161,
+        778
+      ],
+      "z": -1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "rfront",
+      "file": "parts/rfront.png",
+      "parent": "body",
+      "pin": [
+        91,
+        507
+      ],
+      "at": [
+        380,
+        582
+      ],
+      "z": -1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "rrear",
+      "file": "parts/rrear.png",
+      "parent": "body",
+      "pin": [
+        40,
+        95
+      ],
+      "at": [
+        369,
+        734
+      ],
+      "z": -1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "rback",
+      "file": "parts/rback.png",
+      "parent": "body",
+      "pin": [
+        37,
+        61
+      ],
+      "at": [
+        329,
+        778
+      ],
+      "z": -1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        225,
+        407
+      ],
+      "at": [
+        524,
+        442
+      ],
+      "z": 4
+    }
+  ]
+}

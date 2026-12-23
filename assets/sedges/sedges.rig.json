@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sedges",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        409,
+        1400
+      ],
+      "at": [
+        444,
+        1469
+      ],
+      "z": 4
+    },
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "parent": "body",
+      "pin": [
+        19,
+        25
+      ],
+      "at": [
+        543,
+        211
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

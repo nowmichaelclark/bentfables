@@ -1,0 +1,25 @@
+{
+  "figure": "moon",
+  "source": {
+    "path": "~/.cache/bentfables/sources/moon-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Moon_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "63e14e04beeb3012fce6f71e1f21e6e7f74c367d8c61f902ef69a0f4edfb157a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "55b91b5bc63730723073b20469dc8542c5181ff366b206bc93aaa1018a467a38"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

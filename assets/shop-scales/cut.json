@@ -1,0 +1,25 @@
+{
+  "figure": "shop-scales",
+  "source": {
+    "path": "~/.cache/bentfables/sources/shop-scales-flat.png",
+    "page": "https://openclipart.org/detail/175956/shop-scales",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "75a360e4fab57936971fb635c548f6732e1b975b2e8b8a1819330cb8d3cb50dd"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "4f71c21cd28843e09252f8356c8c5a75fd99aec27a281989b4e5d5875b516103"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "weeping-willow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        65,
+        69
+      ],
+      "at": [
+        627,
+        992
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        599,
+        926
+      ],
+      "at": [
+        98,
+        3
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

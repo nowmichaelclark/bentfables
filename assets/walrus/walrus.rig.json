@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walrus",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        416,
+        340
+      ],
+      "at": [
+        427,
+        441
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        115,
+        159
+      ],
+      "at": [
+        719,
+        101
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

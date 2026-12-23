@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-squirrel-front",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        166,
+        204
+      ],
+      "at": [
+        284,
+        15
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        292,
+        321
+      ],
+      "at": [
+        482,
+        527
+      ],
+      "z": 4
+    }
+  ]
+}

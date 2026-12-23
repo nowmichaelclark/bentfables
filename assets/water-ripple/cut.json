@@ -1,0 +1,25 @@
+{
+  "figure": "water-ripple",
+  "source": {
+    "path": "~/.cache/bentfables/sources/water-ripple-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0cc2d14d8de0ecdefb1df30d4a38f4d27aec84acd7575f911a9b2c9d27e3e63e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d05eb7e9f7250b87d839a034cad7847b530a687525fafd286f2c4debe1d465a1"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

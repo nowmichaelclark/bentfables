@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "tent-shadows-sh-bird",
+ "parts": [
+  {
+   "name": "p",
+   "file": "tent-shadows-sh-bird-p.png",
+   "pin": [
+    648.0,
+    539.5
+   ],
+   "at": [
+    658.0,
+    549.5
+   ],
+   "z": 0
+  }
+ ]
+}

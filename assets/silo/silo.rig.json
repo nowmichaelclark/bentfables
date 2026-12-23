@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "silo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        473,
+        313
+      ],
+      "at": [
+        473,
+        327
+      ],
+      "z": 4
+    }
+  ]
+}

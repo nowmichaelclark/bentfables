@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "black-snake-coiled",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        33,
+        32
+      ],
+      "at": [
+        500,
+        284
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        301,
+        153
+      ],
+      "at": [
+        315,
+        225
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        39,
+        74
+      ],
+      "at": [
+        491,
+        139
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

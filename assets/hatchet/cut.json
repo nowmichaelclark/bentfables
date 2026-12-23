@@ -1,0 +1,72 @@
+{
+  "figure": "hatchet",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hatchet-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Hatchet_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "257c007dc512edd0950c59d702eded6507f7b98ebfc34d5a81f868df4ad41a8b"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "e66230c51c25e159c51466150d477ef402804d240dc025db4477100f53864771"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        653,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        461
+      ],
+      [
+        730,
+        461
+      ],
+      [
+        744,
+        413
+      ],
+      [
+        789,
+        370
+      ],
+      [
+        782,
+        331
+      ],
+      [
+        730,
+        307
+      ],
+      [
+        706,
+        317
+      ],
+      [
+        672,
+        370
+      ],
+      [
+        662,
+        365
+      ]
+    ]
+  ]
+}

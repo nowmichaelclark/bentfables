@@ -1,0 +1,25 @@
+{
+  "figure": "coffin",
+  "source": {
+    "path": "~/.cache/bentfables/sources/coffin-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Coffin/83453.html",
+    "author": "publicdomainvectors.org",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "4020ff6445cde759a7fd20e44970ffd0a2ad2b543df0a1922e3cc874afb65401"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "e145a6915a79bc38bfb03c9245f5801d04c44c8310f0d7451411521cbf3e617d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

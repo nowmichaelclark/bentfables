@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crab-masked",
+  "parts": [
+    {
+      "name": "lclaw",
+      "file": "parts/lclaw.png",
+      "parent": "body",
+      "pin": [
+        201,
+        358
+      ],
+      "at": [
+        23,
+        409
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "rclaw",
+      "file": "parts/rclaw.png",
+      "parent": "body",
+      "pin": [
+        56,
+        348
+      ],
+      "at": [
+        483,
+        390
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "llegs",
+      "file": "parts/llegs.png",
+      "parent": "body",
+      "pin": [
+        312,
+        180
+      ],
+      "at": [
+        118,
+        604
+      ],
+      "z": -1,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "rlegs",
+      "file": "parts/rlegs.png",
+      "parent": "body",
+      "pin": [
+        144,
+        190
+      ],
+      "at": [
+        415,
+        594
+      ],
+      "z": -1,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        121,
+        81
+      ],
+      "at": [
+        264,
+        696
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        252,
+        366
+      ],
+      "at": [
+        465,
+        366
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "vine-gate",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        588,
+        405
+      ],
+      "at": [
+        594,
+        412
+      ],
+      "z": 4
+    }
+  ]
+}

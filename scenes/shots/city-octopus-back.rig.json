@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "city-octopus-back",
+ "parts": [
+  {
+   "name": "b",
+   "file": "city-octopus-back-b.png",
+   "pin": [
+    1440.0,
+    1080.0
+   ],
+   "at": [
+    1440.0,
+    1080.0
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-tractor",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        924,
+        668
+      ],
+      "at": [
+        982,
+        668
+      ],
+      "z": 4
+    }
+  ]
+}

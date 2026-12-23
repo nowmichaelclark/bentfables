@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-face-black",
+  "parts": [
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "parent": "body",
+      "pin": [
+        124,
+        207
+      ],
+      "at": [
+        158,
+        90
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "parent": "body",
+      "pin": [
+        122,
+        197
+      ],
+      "at": [
+        637,
+        94
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        377,
+        324
+      ],
+      "at": [
+        421,
+        478
+      ],
+      "z": 4
+    }
+  ]
+}

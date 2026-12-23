@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "van-truck",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        393
+      ],
+      "at": [
+        669,
+        407
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        149,
+        148
+      ],
+      "at": [
+        179,
+        617
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        148,
+        147
+      ],
+      "at": [
+        1015,
+        632
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

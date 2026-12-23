@@ -1,0 +1,62 @@
+{
+  "figure": "honeycomb",
+  "source": {
+    "path": "~/.cache/bentfables/sources/honeycomb-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Honeycomb_(line_art)_(PSF_H-440008_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "2fed429f902e782afad2a8ec6cee2c72d038402f07584cc2272200fd726c22c8"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "950d63cf984825db552fe01f92f37b7bf4b5b650023a87b9b83c3cee817deeb8"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        893
+      ],
+      [
+        960,
+        893
+      ],
+      [
+        960,
+        1114
+      ],
+      [
+        0,
+        1114
+      ]
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      [
+        144,
+        0
+      ],
+      [
+        144,
+        893
+      ],
+      [
+        0,
+        893
+      ]
+    ]
+  ]
+}

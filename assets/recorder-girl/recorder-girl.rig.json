@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "recorder-girl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        436,
+        513
+      ],
+      "at": [
+        500,
+        534
+      ],
+      "z": 4
+    }
+  ]
+}

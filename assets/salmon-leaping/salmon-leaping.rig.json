@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "salmon-leaping",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        171,
+        204
+      ],
+      "at": [
+        37,
+        48
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        458,
+        288
+      ],
+      "at": [
+        607,
+        459
+      ],
+      "z": 4
+    }
+  ]
+}

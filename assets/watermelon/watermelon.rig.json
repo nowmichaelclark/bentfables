@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "watermelon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        469,
+        350
+      ],
+      "at": [
+        484,
+        355
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wooden-bucket",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        321,
+        617
+      ],
+      "at": [
+        327,
+        623
+      ],
+      "z": 4
+    }
+  ]
+}

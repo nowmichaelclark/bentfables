@@ -1,0 +1,44 @@
+{
+  "figure": "feather",
+  "source": {
+    "path": "~/.cache/bentfables/sources/feather-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Drawing-of-grey-feather/31638.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "69dffb56599abf42b811088d31d6fb4d62e6d44cdc7f7d37007a24963d210add"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6ebc065d0b0334101ab402196adc03c2ca85fac18872525bc795574d435543c9"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        576,
+        -7
+      ],
+      [
+        690,
+        -7
+      ],
+      [
+        690,
+        1272
+      ],
+      [
+        576,
+        1272
+      ]
+    ]
+  ]
+}

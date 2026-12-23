@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "train-scenery-win",
+ "parts": [
+  {
+   "name": "p",
+   "file": "train-scenery-win-p.png",
+   "pin": [
+    380,
+    293
+   ],
+   "at": [
+    383,
+    296
+   ],
+   "z": 0
+  }
+ ]
+}

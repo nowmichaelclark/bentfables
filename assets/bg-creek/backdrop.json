@@ -1,0 +1,24 @@
+{
+  "name": "bg-creek",
+  "source": {
+    "path": "~/.cache/bentfables/sources/creek.jpg",
+    "page": "https://pixnio.com/nature-landscapes/creek-stream/wood-landscape-nature-water-tree-river-stream-leaf",
+    "author": "unknown (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "2c12591be1b373264dd668b00730dcc1841efcc3cc7cce97c726cec81cdccc6c"
+  },
+  "crop": [
+    76,
+    1,
+    3324,
+    2437
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

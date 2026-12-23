@@ -1,0 +1,25 @@
+{
+  "figure": "kerchief-lady",
+  "source": {
+    "path": "~/.cache/bentfables/sources/kerchief-lady-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Kerchief_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "49d1071206a10553d1cb2edab3d726cdd3326b07fa2d50eab2c291e4375d5a14"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "24be3b74fa5341bdfe0a1a584929ce005cb6a6ab3b2762eed8e156ff05de4b3f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

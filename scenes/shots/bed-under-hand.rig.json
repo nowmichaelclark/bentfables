@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "bed-under-hand",
+ "parts": [
+  {
+   "name": "p",
+   "file": "bed-under-hand-p.png",
+   "pin": [
+    1282,
+    358
+   ],
+   "at": [
+    1344,
+    640
+   ],
+   "z": 0
+  }
+ ]
+}

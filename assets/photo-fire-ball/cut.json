@@ -1,0 +1,25 @@
+{
+  "figure": "photo-fire-ball",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-fire-ball-flat.png",
+    "page": "https://images.nasa.gov/details/9902614",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d57139c8aa599647dfa1a4f86bc602377d1f04f8777b343d343a8ca4cd81bdfb"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "71134a54d3bee7a32ec4d3be2172fa10b5e056ce7fea4b35d05d17db3c42d9b0"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

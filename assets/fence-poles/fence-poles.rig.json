@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fence-poles",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        584,
+        299
+      ],
+      "at": [
+        590,
+        305
+      ],
+      "z": 4
+    }
+  ]
+}

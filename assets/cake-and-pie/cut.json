@@ -1,0 +1,25 @@
+{
+  "figure": "cake-and-pie",
+  "source": {
+    "path": "~/.cache/bentfables/sources/cake-and-pie-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Pies-and-cake-vector/1410.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "2c2681dcf5fecb353cbefb7837b5eefaf72e1ce7522a08e4c7da40f7d5b45c8a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "21eecfe76952def90397c272e7d71476008feca21725f04506fbdaa1a616b7f5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

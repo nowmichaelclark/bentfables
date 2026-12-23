@@ -1,0 +1,25 @@
+{
+  "figure": "north-wind",
+  "source": {
+    "path": "~/.cache/bentfables/sources/north-wind-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/God-of-wind/36608.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "c73be25c34b5673aab773b4b35c9bb62c472c23db0232e83835f6e88888ebf91"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5a29c854852ac3bb8db34dc70e416ed115f4f1ffc9b6e84798f9b43ab4b9d304"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hole-crater",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        564,
+        206
+      ],
+      "at": [
+        570,
+        212
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "crosscut-saw",
+  "source": {
+    "path": "~/.cache/bentfables/sources/crosscut-saw-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Saw_-_Two_Handed_Crosscut_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "7801dc5fcac63f59bcbeb04b7d667a44fe4142fb59099a1f6d8d7b61e87ad9ec"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "56d03bee2bcfd8efea1241665fc6b3036a44584174b1f6f328df40e55b96a300"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

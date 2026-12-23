@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "queen-card-hand",
+ "parts": [
+  {
+   "name": "p",
+   "file": "queen-card-hand-p.png",
+   "pin": [
+    478,
+    559
+   ],
+   "at": [
+    495,
+    575
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "steam-car",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        656,
+        487
+      ],
+      "at": [
+        670,
+        501
+      ],
+      "z": 4
+    }
+  ]
+}

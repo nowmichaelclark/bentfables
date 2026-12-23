@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grackle",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        70,
+        70
+      ],
+      "at": [
+        667,
+        701
+      ],
+      "z": 3,
+      "limit": [
+        -13,
+        18
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        666,
+        409
+      ],
+      "at": [
+        901,
+        524
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        94,
+        272
+      ],
+      "at": [
+        1051,
+        471
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        9
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        396,
+        59
+      ],
+      "at": [
+        480,
+        730
+      ],
+      "z": 5,
+      "limit": [
+        -13,
+        18
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        279,
+        267
+      ],
+      "at": [
+        63,
+        183
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

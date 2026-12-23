@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grinning-head",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        493,
+        481
+      ],
+      "at": [
+        507,
+        495
+      ],
+      "z": 4
+    },
+    {
+      "name": "jaw",
+      "file": "parts/jaw.png",
+      "parent": "body",
+      "pin": [
+        377,
+        377
+      ],
+      "at": [
+        490,
+        954
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "reeds-photo-long",
+  "source": {
+    "path": "~/.cache/bentfables/sources/reeds-photo-long-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-03pd2985",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "c3cd6dfef3cd8a227ee62f619e2974d9021b85a1627bc0086c7d6bc9aff1ee6d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "768fac788a467bc2c1e7ee492bf7ca03de01ba9c36d233bfb6062a31459abf51"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

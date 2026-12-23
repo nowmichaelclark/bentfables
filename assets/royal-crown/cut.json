@@ -1,0 +1,25 @@
+{
+  "figure": "royal-crown",
+  "source": {
+    "path": "~/.cache/bentfables/sources/royal-crown-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Crown-of-Scotland/37233.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "04e4936e57c91f1aff22a4a0125d98a914e83440cf09a0d70ba16651d0544a60"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "8c1a0eaf68864bfbd7acffa25c3b5a7140ffc6d3d3c98c6d54648b96f93a4f7b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

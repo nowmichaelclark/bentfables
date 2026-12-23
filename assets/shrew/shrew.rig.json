@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shrew",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        348,
+        188
+      ],
+      "at": [
+        364,
+        193
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        98,
+        107
+      ],
+      "at": [
+        666,
+        144
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

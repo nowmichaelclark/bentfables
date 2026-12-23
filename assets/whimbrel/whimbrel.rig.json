@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "whimbrel",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        342,
+        365
+      ],
+      "at": [
+        561,
+        551
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        274,
+        204
+      ],
+      "at": [
+        74,
+        20
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

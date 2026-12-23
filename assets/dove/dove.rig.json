@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dove",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        112,
+        109
+      ],
+      "at": [
+        790,
+        804
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        13
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        524,
+        428
+      ],
+      "at": [
+        838,
+        699
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        265,
+        206
+      ],
+      "at": [
+        94,
+        103
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

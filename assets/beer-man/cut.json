@@ -1,0 +1,25 @@
+{
+  "figure": "beer-man",
+  "source": {
+    "path": "~/.cache/bentfables/sources/beer-man-flat.png",
+    "page": "https://openclipart.org/detail/1308/the-beer-snob",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "00d1c96b211256e9da48381e0bfdd206e0e12f312fa1c925941967b34f0e9bdb"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "ed2ef96428bcc951d32ab4fb0bd39d52999a728e1337e5ba67e9d3b37ae0637e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

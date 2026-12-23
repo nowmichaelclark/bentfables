@@ -1,0 +1,25 @@
+{
+  "figure": "door-gothic",
+  "source": {
+    "path": "~/.cache/bentfables/sources/door-gothic-flat.png",
+    "page": "https://clevelandart.org/art/1916.2051",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "fc011a9dddbde0f90c6d38e7fc98e0daf9a718586bdb8905bb96a685e7a1ca75"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0bf12ec14afa50874ae545661e6f728144b1321dd39f71be4acd29a0126d5b38"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

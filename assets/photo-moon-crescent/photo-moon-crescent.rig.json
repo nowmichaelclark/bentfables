@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-moon-crescent",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        229,
+        504
+      ],
+      "at": [
+        235,
+        510
+      ],
+      "z": 4
+    }
+  ]
+}

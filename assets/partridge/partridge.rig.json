@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "partridge",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        115,
+        48
+      ],
+      "at": [
+        721,
+        703
+      ],
+      "z": 3,
+      "limit": [
+        -9,
+        13
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        604,
+        389
+      ],
+      "at": [
+        613,
+        582
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        182,
+        248
+      ],
+      "at": [
+        1037,
+        66
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "eel",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        681,
+        421
+      ],
+      "at": [
+        1230,
+        429
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        576,
+        123
+      ],
+      "at": [
+        27,
+        253
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        646,
+        123
+      ],
+      "at": [
+        968,
+        707
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

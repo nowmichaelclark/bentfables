@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-tabby-sitting",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        81,
+        76
+      ],
+      "at": [
+        91,
+        652
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        303,
+        346
+      ],
+      "at": [
+        318,
+        537
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        145,
+        245
+      ],
+      "at": [
+        470,
+        68
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "liana-cables",
+  "source": {
+    "path": "~/.cache/bentfables/sources/liana-cables-flat.png",
+    "page": "https://archive.org/details/naturalhistory01kern",
+    "author": "Anton Kerner von Marilaun (The Natural History of Plants, 1894)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "278b527b07562eb2aaa0a692170097a26f7887b689673731d766f695d248b143"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0bc0c0bc86297334b2a07933b044dd5b0df7e3913e628eee7fb56f9a6ef75bd7"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -122,6 +122,28 @@ fn the_parts_step_writes_cut_json_and_the_cut_sets_first_limits() {
         std::fs::read_to_string(root.join("plan/limits-log.md")).unwrap(),
         log
     );
+    // The leg gets a round end that goes up into the body. The body loses
+    // its paper there, unless the leg's hole ends at the joint.
+    let paper_under_the_end = |hole: serde_json::Value| {
+        let mut cut = read_json(&dir.join("cut.json")).unwrap();
+        cut["parts"][1]["polygon"] =
+            serde_json::json!([[70, 120], [120, 120], [120, 220], [70, 220]]);
+        cut["parts"][1]["hole"] = hole;
+        std::fs::write(dir.join("cut.json"), cut.to_string()).unwrap();
+        crate::cut::main(vec!["parts".into(), dir.display().to_string()]).unwrap();
+        let body = crate::cut::read_png_file(&dir.join("parts/body.png")).unwrap();
+        // Count the solid pixels: the round end takes a bite of 40 x 20.
+        let n = body.data.len() / (body.w * body.h);
+        body.data.chunks(n).filter(|p| p[n - 1] == 255).count()
+    };
+    let bitten = paper_under_the_end(serde_json::Value::Null);
+    let whole = paper_under_the_end(serde_json::json!([
+        [70, 140],
+        [120, 140],
+        [120, 220],
+        [70, 220]
+    ]));
+    assert!(whole > bitten + 500, "{whole} against {bitten}");
     std::fs::remove_dir_all(&root).unwrap();
 }
 

@@ -1,0 +1,44 @@
+{
+  "figure": "stone-fireplace",
+  "source": {
+    "path": "~/.cache/bentfables/sources/stone-fireplace-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Stone-fireplace/72048.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "6ff2528869052cd400e0606029fc9ca7d30f76c2d2752121fabbe23333787a09"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "797d93c4d4ae6564e5e6a05a3bf354bb8f41c2917c0b17c61d5ac5993dc13bba"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1278,
+        -17
+      ],
+      [
+        1761,
+        -17
+      ],
+      [
+        1761,
+        858
+      ],
+      [
+        1278,
+        858
+      ]
+    ]
+  ]
+}

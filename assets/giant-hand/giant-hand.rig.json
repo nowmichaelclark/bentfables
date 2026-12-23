@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "giant-hand",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        367,
+        624
+      ],
+      "at": [
+        688,
+        639
+      ],
+      "z": 4
+    }
+  ]
+}

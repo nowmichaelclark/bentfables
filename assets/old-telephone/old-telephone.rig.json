@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "old-telephone",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        536
+      ],
+      "at": [
+        631,
+        542
+      ],
+      "z": 4
+    }
+  ]
+}

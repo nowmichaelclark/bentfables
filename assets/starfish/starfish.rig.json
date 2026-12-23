@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "starfish",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        325,
+        295
+      ],
+      "at": [
+        421,
+        692
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm_top",
+      "file": "parts/arm_top.png",
+      "parent": "body",
+      "pin": [
+        104,
+        408
+      ],
+      "at": [
+        403,
+        11
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "arm_right",
+      "file": "parts/arm_right.png",
+      "parent": "body",
+      "pin": [
+        78,
+        115
+      ],
+      "at": [
+        480,
+        117
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "arm_left",
+      "file": "parts/arm_left.png",
+      "parent": "body",
+      "pin": [
+        391,
+        224
+      ],
+      "at": [
+        295,
+        78
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

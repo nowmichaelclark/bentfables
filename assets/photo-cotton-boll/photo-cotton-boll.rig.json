@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-cotton-boll",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        242,
+        114
+      ],
+      "at": [
+        962,
+        1163
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        868,
+        1021
+      ],
+      "at": [
+        181,
+        8
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

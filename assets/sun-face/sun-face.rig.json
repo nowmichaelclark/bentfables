@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sun-face",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        615
+      ],
+      "at": [
+        669,
+        645
+      ],
+      "z": 4
+    }
+  ]
+}

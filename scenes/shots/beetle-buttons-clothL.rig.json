@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "beetle-buttons-clothL",
+ "parts": [
+  {
+   "name": "p",
+   "file": "beetle-buttons-clothL-p.png",
+   "pin": [
+    620,
+    450
+   ],
+   "at": [
+    620,
+    450
+   ],
+   "z": 0
+  }
+ ]
+}

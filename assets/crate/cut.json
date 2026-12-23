@@ -1,0 +1,25 @@
+{
+  "figure": "crate",
+  "source": {
+    "path": "~/.cache/bentfables/sources/crate-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Crate_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "564ed102166327a5215f4334425bc2ce5e76bbef8f9ea260b7d02d562d4e938f"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "f23d80040e81b8647c3a8041ea301567322ba73cb689c44e88f4b3c1afcbe65b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

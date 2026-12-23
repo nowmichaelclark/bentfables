@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "husky",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        48,
+        37
+      ],
+      "at": [
+        691,
+        423
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        436,
+        317
+      ],
+      "at": [
+        448,
+        441
+      ],
+      "z": 4
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        71,
+        78
+      ],
+      "at": [
+        67,
+        457
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        115,
+        207
+      ],
+      "at": [
+        708,
+        99
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        59,
+        53
+      ],
+      "at": [
+        612,
+        423
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

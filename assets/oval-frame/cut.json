@@ -1,0 +1,25 @@
+{
+  "figure": "oval-frame",
+  "source": {
+    "path": "~/.cache/bentfables/sources/oval-frame-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Circular-flower-mirror-frame-vector-image/30384.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "59c2bead173c5d28f30bf3d852ef47df26dff89e18871fe40c27860f58fd1394"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "e6fd33a547521e3bea1760543042e01f591b06d561356564edf860e4ee6615e2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

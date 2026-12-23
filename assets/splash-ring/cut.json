@@ -1,0 +1,25 @@
+{
+  "figure": "splash-ring",
+  "source": {
+    "path": "~/.cache/bentfables/sources/splash-ring-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "faba5ac55ed859d566f840d7be429006fc8851e087e91193b33cfa82faf73004"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a1123473b4965d75c40489eb0953153ed2baf4c2d89755cebd55209c323c3172"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

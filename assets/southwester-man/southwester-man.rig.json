@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "southwester-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        405,
+        420
+      ],
+      "at": [
+        487,
+        465
+      ],
+      "z": 4
+    }
+  ]
+}

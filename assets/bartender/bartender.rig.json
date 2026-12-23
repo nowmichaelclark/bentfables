@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bartender",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        533,
+        654
+      ],
+      "at": [
+        548,
+        671
+      ],
+      "z": 4
+    }
+  ]
+}

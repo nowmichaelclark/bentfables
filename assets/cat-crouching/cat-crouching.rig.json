@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-crouching",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        232,
+        62
+      ],
+      "at": [
+        34,
+        262
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        376,
+        319
+      ],
+      "at": [
+        588,
+        333
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        118,
+        126
+      ],
+      "at": [
+        657,
+        322
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        12
+      ]
+    }
+  ]
+}

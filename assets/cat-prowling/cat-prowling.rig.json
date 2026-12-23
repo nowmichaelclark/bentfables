@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-prowling",
+  "parts": [
+    {
+      "name": "fore",
+      "file": "parts/fore.png",
+      "parent": "body",
+      "pin": [
+        54,
+        55
+      ],
+      "at": [
+        547,
+        379
+      ],
+      "z": -1,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        308,
+        185
+      ],
+      "at": [
+        32,
+        133
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        336,
+        225
+      ],
+      "at": [
+        626,
+        335
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        97,
+        127
+      ],
+      "at": [
+        623,
+        259
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

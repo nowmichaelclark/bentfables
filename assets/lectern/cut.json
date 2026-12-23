@@ -1,0 +1,25 @@
+{
+  "figure": "lectern",
+  "source": {
+    "path": "~/.cache/bentfables/sources/lectern-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-book-on-stand/4870.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "19df43cea43c30937fb8ecfb5cf40b3f9f40ddc8c06e0dc917fdc1d9ce941c05"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "1f9f7e01bfd8c17e280e8f48e698340f9d5e13f72dd09d5de9f936c93827e729"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

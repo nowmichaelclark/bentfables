@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "polar-bear",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        367,
+        289
+      ],
+      "at": [
+        593,
+        289
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        240,
+        108
+      ],
+      "at": [
+        14,
+        149
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

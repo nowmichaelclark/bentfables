@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crate",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        440,
+        271
+      ],
+      "at": [
+        483,
+        309
+      ],
+      "z": 4
+    }
+  ]
+}

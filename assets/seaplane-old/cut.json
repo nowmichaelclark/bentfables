@@ -1,0 +1,25 @@
+{
+  "figure": "seaplane-old",
+  "source": {
+    "path": "~/.cache/bentfables/sources/seaplane-old-flat.png",
+    "page": "https://openclipart.org/detail/293971/supermarine-channel-seaplane",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b8d0e9b968b053f7ae63c5bfc1b52f8e1b8a00326cc51fcd54edb455186b9635"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "42811978a2f80d78b28bb5ba32b5b6001ea5fdaef57c73cd175bc96d3e58dd3d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

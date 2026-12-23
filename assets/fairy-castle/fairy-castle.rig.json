@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fairy-castle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        481,
+        619
+      ],
+      "at": [
+        487,
+        628
+      ],
+      "z": 4
+    }
+  ]
+}

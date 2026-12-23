@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sapsucker",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        241,
+        529
+      ],
+      "at": [
+        579,
+        770
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        207,
+        101
+      ],
+      "at": [
+        161,
+        837
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        300,
+        220
+      ],
+      "at": [
+        298,
+        121
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        5
+      ]
+    }
+  ]
+}

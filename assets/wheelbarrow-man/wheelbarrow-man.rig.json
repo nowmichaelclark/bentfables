@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wheelbarrow-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        463,
+        365
+      ],
+      "at": [
+        477,
+        470
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        67,
+        55
+      ],
+      "at": [
+        803,
+        382
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        74,
+        122
+      ],
+      "at": [
+        735,
+        33
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

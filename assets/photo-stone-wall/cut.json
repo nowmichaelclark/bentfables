@@ -1,0 +1,25 @@
+{
+  "figure": "photo-stone-wall",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-stone-wall-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/269773",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "8ad13b80d24a2456b76d51fb9afad077cb26d448b8e552d2b0a9d8f62d436b29"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5533badea098afcd31fb793347dc85ca389857321c440a78735597b127206e17"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

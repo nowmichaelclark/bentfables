@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "skeleton-dance-skull0",
+ "parts": [
+  {
+   "name": "head",
+   "file": "skeleton-dance-skull0-head.png",
+   "pin": [
+    123,
+    319
+   ],
+   "at": [
+    127,
+    323
+   ],
+   "z": 0
+  }
+ ]
+}

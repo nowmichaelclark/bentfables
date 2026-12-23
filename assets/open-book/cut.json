@@ -1,0 +1,25 @@
+{
+  "figure": "open-book",
+  "source": {
+    "path": "~/.cache/bentfables/sources/open-book-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Blank-book-with-decorated-cover/35732.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "8ff0578bd740db23f9d032f54180d14cd920194e0471b2c140f0388afd59bad5"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "bb7678b9d03607a9254600a52cb132450272280551ea64996c71abdd77fb9c5d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

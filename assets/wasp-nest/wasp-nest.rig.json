@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wasp-nest",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        390,
+        188
+      ],
+      "at": [
+        480,
+        188
+      ],
+      "z": 4
+    },
+    {
+      "name": "nest",
+      "file": "parts/nest.png",
+      "parent": "body",
+      "pin": [
+        311,
+        39
+      ],
+      "at": [
+        256,
+        336
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

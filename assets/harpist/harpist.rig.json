@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "harpist",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        422,
+        620
+      ],
+      "at": [
+        452,
+        665
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        85,
+        150
+      ],
+      "at": [
+        600,
+        467
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        228,
+        114
+      ],
+      "at": [
+        524,
+        586
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

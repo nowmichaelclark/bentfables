@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "crane-flying",
+  "parts": [
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        370,
+        97
+      ],
+      "at": [
+        556,
+        161
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        122
+      ],
+      "at": [
+        669,
+        708
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        187,
+        611
+      ],
+      "at": [
+        760,
+        40
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        12
+      ]
+    }
+  ]
+}

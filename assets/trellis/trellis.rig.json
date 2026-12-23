@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trellis",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        392,
+        646
+      ],
+      "at": [
+        444,
+        712
+      ],
+      "z": 4
+    }
+  ]
+}

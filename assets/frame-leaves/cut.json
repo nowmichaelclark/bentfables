@@ -1,0 +1,25 @@
+{
+  "figure": "frame-leaves",
+  "source": {
+    "path": "~/.cache/bentfables/sources/frame-leaves-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/459778",
+    "author": "Southern Italy",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1bb7c54f9ee49327301543631ca64ae91187ff9d0edf1f406681d7d30eb01d8a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7fd823555ace3ec2573d139904a95de656076cd4241135953763a2aea9eee008"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

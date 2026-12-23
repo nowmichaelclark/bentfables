@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ruff-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        456,
+        494
+      ],
+      "at": [
+        481,
+        528
+      ],
+      "z": 4
+    },
+    {
+      "name": "jaw",
+      "file": "parts/jaw.png",
+      "parent": "body",
+      "pin": [
+        159,
+        116
+      ],
+      "at": [
+        489,
+        480
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

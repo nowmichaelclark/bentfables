@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "persimmon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        25,
+        68
+      ],
+      "at": [
+        569,
+        1409
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        558,
+        1312
+      ],
+      "at": [
+        25,
+        3
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

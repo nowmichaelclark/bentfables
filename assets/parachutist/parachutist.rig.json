@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "parachutist",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        454,
+        635
+      ],
+      "at": [
+        486,
+        648
+      ],
+      "z": 4
+    },
+    {
+      "name": "body_man",
+      "file": "parts/body_man.png",
+      "parent": "body",
+      "pin": [
+        87,
+        63
+      ],
+      "at": [
+        448,
+        1264
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

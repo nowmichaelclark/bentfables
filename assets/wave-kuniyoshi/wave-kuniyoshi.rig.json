@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wave-kuniyoshi",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        671,
+        604
+      ],
+      "at": [
+        677,
+        610
+      ],
+      "z": 4
+    }
+  ]
+}

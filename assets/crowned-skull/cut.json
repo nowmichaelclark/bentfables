@@ -1,0 +1,25 @@
+{
+  "figure": "crowned-skull",
+  "source": {
+    "path": "~/.cache/bentfables/sources/crowned-skull-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-illustration-of-king-of-the-dead/16698.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "aa85f665efa86af285d2e6316e535164ca29d079c3d9996d2623f38d6a29bc81"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "58f9872b2fc89e9f6e1f7001ee44dd584c3febaff136fde7bb0d94e429d619c2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

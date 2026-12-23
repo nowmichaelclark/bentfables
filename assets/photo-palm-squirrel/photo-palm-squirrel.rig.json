@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-palm-squirrel",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        344,
+        239
+      ],
+      "at": [
+        488,
+        554
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        80,
+        121
+      ],
+      "at": [
+        574,
+        286
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        259,
+        138
+      ],
+      "at": [
+        217,
+        85
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        8
+      ]
+    }
+  ]
+}

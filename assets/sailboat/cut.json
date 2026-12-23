@@ -1,0 +1,110 @@
+{
+  "figure": "sailboat",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sailboat-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Sailboat_rigging_(PSF_R-780006_(cropped)).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "0f735dd9e37a7f55241032158e8d700bcc0608eff1505b732a2de21005f25bcf"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "af8353a85ebea077b6f57da0e16b1af94d61f3555d37059c3fabbacf87657713"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        1056
+      ],
+      [
+        960,
+        1056
+      ],
+      [
+        960,
+        1248
+      ],
+      [
+        0,
+        1248
+      ]
+    ],
+    [
+      [
+        0,
+        931
+      ],
+      [
+        211,
+        931
+      ],
+      [
+        230,
+        946
+      ],
+      [
+        749,
+        946
+      ],
+      [
+        816,
+        922
+      ],
+      [
+        960,
+        922
+      ],
+      [
+        960,
+        1008
+      ],
+      [
+        0,
+        1008
+      ]
+    ],
+    [
+      [
+        730,
+        0
+      ],
+      [
+        960,
+        0
+      ],
+      [
+        960,
+        624
+      ]
+    ],
+    [
+      [
+        96,
+        0
+      ],
+      [
+        538,
+        0
+      ],
+      [
+        538,
+        58
+      ],
+      [
+        96,
+        154
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skater",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        420,
+        103
+      ],
+      "at": [
+        185,
+        548
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        358,
+        556
+      ],
+      "at": [
+        627,
+        729
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        103,
+        231
+      ],
+      "at": [
+        461,
+        73
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

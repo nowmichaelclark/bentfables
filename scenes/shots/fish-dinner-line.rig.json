@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "fish-dinner-line",
+ "parts": [
+  {
+   "name": "p",
+   "file": "fish-dinner-line-p.png",
+   "pin": [
+    0,
+    26
+   ],
+   "at": [
+    0,
+    26
+   ],
+   "z": 0
+  }
+ ]
+}

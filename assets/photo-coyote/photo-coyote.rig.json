@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-coyote",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        352,
+        320
+      ],
+      "at": [
+        841,
+        523
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        55,
+        53
+      ],
+      "at": [
+        673,
+        226
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        166,
+        228
+      ],
+      "at": [
+        57,
+        132
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        8
+      ]
+    }
+  ]
+}

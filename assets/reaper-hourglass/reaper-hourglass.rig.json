@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "reaper-hourglass",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        625,
+        577
+      ],
+      "at": [
+        632,
+        583
+      ],
+      "z": 4
+    }
+  ]
+}

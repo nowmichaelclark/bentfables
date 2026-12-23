@@ -1,0 +1,25 @@
+{
+  "figure": "photo-smoke-column",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-smoke-column-flat.png",
+    "page": "https://images.nasa.gov/details/KSC01pp0824",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "c51dd830cf94c560fab07b274a3301b5d625afed635af3d0b32cf08eba155335"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "243fa0f08a8a79caf0a39323fedfbd1af666ff7ce3416b87fc0aeb55367e192c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

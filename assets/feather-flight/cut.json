@@ -1,0 +1,25 @@
+{
+  "figure": "feather-flight",
+  "source": {
+    "path": "~/.cache/bentfables/sources/feather-flight-flat.png",
+    "page": "https://archive.org/details/birditsformfunct00beeb",
+    "author": "C. William Beebe (The Bird, its Form and Function, 1906)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "dbd65e083fb84bcad14b1e9d65b9c1c210cff19c672bda7d1d36e9bc5c6801b4"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "ca73eb2f51cf384d9125848fae0019b8e3bd00eabe16a9a1ce26751bfbeee4d6"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "plover",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        74,
+        72
+      ],
+      "at": [
+        1026,
+        689
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        796,
+        392
+      ],
+      "at": [
+        1124,
+        615
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        295,
+        63
+      ],
+      "at": [
+        747,
+        708
+      ],
+      "z": 5,
+      "limit": [
+        -13,
+        18
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        499,
+        364
+      ],
+      "at": [
+        171,
+        161
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

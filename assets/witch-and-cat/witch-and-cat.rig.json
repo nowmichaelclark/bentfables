@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "witch-and-cat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        487,
+        625
+      ],
+      "at": [
+        493,
+        632
+      ],
+      "z": 4
+    },
+    {
+      "name": "cat_tail",
+      "file": "parts/cat_tail.png",
+      "parent": "body",
+      "pin": [
+        28,
+        104
+      ],
+      "at": [
+        621,
+        205
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    }
+  ]
+}

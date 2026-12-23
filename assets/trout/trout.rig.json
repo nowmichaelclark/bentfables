@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trout",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        801,
+        258
+      ],
+      "at": [
+        801,
+        278
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        102,
+        253
+      ],
+      "at": [
+        1594,
+        258
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "front_fin",
+      "file": "parts/front_fin.png",
+      "parent": "body",
+      "pin": [
+        65,
+        63
+      ],
+      "at": [
+        422,
+        422
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        10
+      ]
+    },
+    {
+      "name": "back_fin",
+      "file": "parts/back_fin.png",
+      "parent": "body",
+      "pin": [
+        73,
+        72
+      ],
+      "at": [
+        893,
+        441
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        8
+      ]
+    }
+  ]
+}

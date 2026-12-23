@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "euphonium-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        453,
+        429
+      ],
+      "at": [
+        456,
+        438
+      ],
+      "z": 4
+    }
+  ]
+}

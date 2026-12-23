@@ -1,0 +1,126 @@
+{
+  "figure": "car-1915",
+  "source": {
+    "path": "~/.cache/bentfables/sources/car-1915-flat.png",
+    "page": "https://openclipart.org/detail/15429/an-automobile-of-1915",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "57745b92a545ba90aebc27d7e1ae11ec9a40b65b56d1fcea11a1f88c25409fd5"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "7b15c6b0c4722def62d41121cd09d2a2b2e45706ea08cd6c33b12f3f344e935e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        831,
+        0
+      ],
+      [
+        1340,
+        0
+      ],
+      [
+        1340,
+        442
+      ],
+      [
+        1260,
+        382
+      ],
+      [
+        1213,
+        328
+      ],
+      [
+        1139,
+        265
+      ],
+      [
+        1072,
+        221
+      ],
+      [
+        992,
+        194
+      ],
+      [
+        951,
+        67
+      ]
+    ],
+    [
+      [
+        0,
+        402
+      ],
+      [
+        134,
+        482
+      ],
+      [
+        147,
+        590
+      ],
+      [
+        174,
+        643
+      ],
+      [
+        234,
+        697
+      ],
+      [
+        268,
+        820
+      ],
+      [
+        536,
+        833
+      ],
+      [
+        603,
+        874
+      ],
+      [
+        697,
+        860
+      ],
+      [
+        777,
+        804
+      ],
+      [
+        1139,
+        579
+      ],
+      [
+        1246,
+        509
+      ],
+      [
+        1340,
+        456
+      ],
+      [
+        1340,
+        1018
+      ],
+      [
+        0,
+        1018
+      ]
+    ]
+  ]
+}

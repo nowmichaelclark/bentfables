@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rope-coil",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        461
+      ],
+      "at": [
+        632,
+        467
+      ],
+      "z": 4
+    }
+  ]
+}

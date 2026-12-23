@@ -1,0 +1,25 @@
+{
+  "figure": "leaf-hawthorn",
+  "source": {
+    "path": "~/.cache/bentfables/sources/leaf-hawthorn-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/289211",
+    "author": "William Henry Fox Talbot",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "1f7e69fd41fd30a6309f7772dd257fb5a8fff24065e8ea7890edb4078dbe478d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "75ed41f06a1993eeb9aa494713fe4591d9a53ab9bcda39c0976bae78b12a35da"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

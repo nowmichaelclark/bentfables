@@ -1,0 +1,25 @@
+{
+  "figure": "witch-old",
+  "source": {
+    "path": "~/.cache/bentfables/sources/witch-old-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Witch-and-cat/40532.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "53030b182d8219f19604eacbd56e5ab94a9056ffe1c171bd819bc9ab1c834e0a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2cc6a26f64082cf7e0f5964513f7451aed958716332e01ba0573ef7063ab9519"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

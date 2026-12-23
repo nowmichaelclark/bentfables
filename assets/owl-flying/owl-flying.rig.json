@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "owl-flying",
+  "parts": [
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        358,
+        150
+      ],
+      "at": [
+        76,
+        55
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        18
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        68,
+        138
+      ],
+      "at": [
+        249,
+        28
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        133,
+        110
+      ],
+      "at": [
+        426,
+        253
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        70,
+        97
+      ],
+      "at": [
+        229,
+        121
+      ],
+      "z": 5,
+      "limit": [
+        -18,
+        18
+      ]
+    }
+  ]
+}

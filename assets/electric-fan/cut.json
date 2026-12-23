@@ -1,0 +1,44 @@
+{
+  "figure": "electric-fan",
+  "source": {
+    "path": "~/.cache/bentfables/sources/electric-fan-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Electric-Fan-3D-Drawing/87190.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "93ca9f9cdaf0762054c802e0717c30ee1be1c8b65d3b9b80fad030ecf2fa1310"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "58b5c04f576de2365d12a8f7fc2edc43ba58151b5b9454089bf97b6f7fef0d7a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        810,
+        -10
+      ],
+      [
+        997,
+        -10
+      ],
+      [
+        997,
+        1273
+      ],
+      [
+        810,
+        1273
+      ]
+    ]
+  ]
+}

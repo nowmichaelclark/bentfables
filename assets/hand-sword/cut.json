@@ -1,0 +1,25 @@
+{
+  "figure": "hand-sword",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-sword-flat.png",
+    "page": "https://openclipart.org/detail/21771/position-of-hand-on-foil",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "9e226b976a4c9af4fc3f4f36204f3686f4201c446879e9f818504b053c61c3f0"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "01aeabddee6f6d2cfd2b8a2e25d12b1583df0dba25845e5e7135f5967610b757"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

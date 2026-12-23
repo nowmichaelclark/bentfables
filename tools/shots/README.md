@@ -1,0 +1,47 @@
+# How to make and judge the short scenes
+
+The goal (D40): hundreds of short scenes that Mikey can publish with no
+change. `plan/app-tools.md` says which of these steps move into the app.
+
+## Files
+
+- `shot.py` is the kit. `a.py` to `e.py` and `s1.py` to `s10.py` hold the
+  shots. Files with `b`, `c` or `lib` in the name are loaded by them.
+- One shot is one function. `python3 s8.py leaf-drop` writes its scene.
+- `scores.txt` has the scale, the marks and the weak spot of each shot.
+
+## Steps
+
+1. Write the function. Check that no other script uses the name.
+2. `python3 kit.py render NAME`, then `kit.py sheet OUT.png NAME`. Look.
+3. `kit.py strip OUT.png NAME START` at the moment that matters.
+4. `kit.py still NAME` (at most 1 s) and `python3 beat.py NAME`.
+5. Fix and look again, at most 3 rounds. Then write the mark in `scores.txt`.
+6. `python3 orphans.py` lists cut pictures that no scene uses.
+
+## Rules
+
+- **Real pictures** (D39). No drawn shapes when a picture can do it.
+- **Layers:** a background, something behind the subject, the subject, and
+  something in front. Dark on light or light on dark where it matters.
+- **One clear subject**, big in the frame.
+- **The story** takes 5 to 10 s: set it up, turn it, one last joke. Start in
+  the first second.
+- **Weight:** get ready, act, follow through. Nothing slides or floats.
+- **Use** follows `assets/uses.txt` (D36), and few walk cycles (D37).
+- **Vary** the view, the place and the light. Used too often: black cat,
+  moon face, sun face, scissors, smiling engraved head, top hat, giant eye
+  and giant hand. Also the dark stage, the kitchen and the parlor.
+- **Mark hard.** 9 means ready to publish. Judge the movement from strips,
+  not only from still frames.
+- **Several threads:** each one owns its own script files. One thread saves.
+
+## New pictures
+
+- `CLAUDE.md` has the licence rules. Read the licence on the item's own page.
+- Refused automated reading: Pexels, Unsplash, BHL, FreeSVG. Do not work
+  around that. These worked: Openclipart, publicdomainvectors, archive.org,
+  the Library of Congress, NASA, the Smithsonian, Pixnio, Cleveland, the Met.
+- Do not put Mikey's name or the project's name in a request.
+- `tools/puppets.py` cuts and joints drawings. `bent backdrop` adds a
+  background. Then add a line to `assets/uses.txt`.

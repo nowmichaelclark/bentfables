@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shrimp",
+  "parts": [
+    {
+      "name": "swimmers",
+      "file": "parts/swimmers.png",
+      "parent": "body",
+      "pin": [
+        126,
+        120
+      ],
+      "at": [
+        192,
+        171
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        322,
+        211
+      ],
+      "at": [
+        442,
+        506
+      ],
+      "z": 4
+    },
+    {
+      "name": "feelers",
+      "file": "parts/feelers.png",
+      "parent": "body",
+      "pin": [
+        69,
+        324
+      ],
+      "at": [
+        584,
+        40
+      ],
+      "z": 4,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "antenna",
+      "file": "parts/antenna.png",
+      "parent": "body",
+      "pin": [
+        710,
+        315
+      ],
+      "at": [
+        607,
+        88
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        45,
+        54
+      ],
+      "at": [
+        41,
+        237
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

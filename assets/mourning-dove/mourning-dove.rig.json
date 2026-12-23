@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mourning-dove",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        428,
+        399
+      ],
+      "at": [
+        507,
+        544
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        343,
+        87
+      ],
+      "at": [
+        276,
+        709
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        93,
+        170
+      ],
+      "at": [
+        671,
+        28
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

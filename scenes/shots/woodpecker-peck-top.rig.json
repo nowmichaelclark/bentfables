@@ -1,0 +1,58 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "woodpecker-peck-top",
+ "parts": [
+  {
+   "name": "top0",
+   "file": "woodpecker-peck-top-top0.png",
+   "pin": [
+    355,
+    1544.8828571428571
+   ],
+   "at": [
+    600,
+    1554.8828571428571
+   ],
+   "z": 0
+  },
+  {
+   "name": "top1",
+   "file": "woodpecker-peck-top-top1.png",
+   "pin": [
+    355,
+    1544.8828571428571
+   ],
+   "at": [
+    600,
+    1554.8828571428571
+   ],
+   "z": 1
+  },
+  {
+   "name": "top2",
+   "file": "woodpecker-peck-top-top2.png",
+   "pin": [
+    355,
+    1544.8828571428571
+   ],
+   "at": [
+    600,
+    1554.8828571428571
+   ],
+   "z": 2
+  },
+  {
+   "name": "top3",
+   "file": "woodpecker-peck-top-top3.png",
+   "pin": [
+    355,
+    1544.8828571428571
+   ],
+   "at": [
+    600,
+    1554.8828571428571
+   ],
+   "z": 3
+  }
+ ]
+}

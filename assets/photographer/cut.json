@@ -1,0 +1,62 @@
+{
+  "figure": "photographer",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photographer-flat.png",
+    "page": "https://openclipart.org/detail/1032/man-with-a-camera",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b74baa2ac53013dd18748e5c5e7d92ec93a2b11b682fa7fa485984ed1d259459"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "e297ce16696b7736cb51c862bd422200cea9251d013009debe5cbca2f249d89d"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1020,
+        717
+      ],
+      [
+        1226,
+        717
+      ],
+      [
+        1226,
+        981
+      ],
+      [
+        1054,
+        981
+      ]
+    ],
+    [
+      [
+        1059,
+        1042
+      ],
+      [
+        1226,
+        1042
+      ],
+      [
+        1226,
+        1165
+      ],
+      [
+        1103,
+        1165
+      ]
+    ]
+  ]
+}

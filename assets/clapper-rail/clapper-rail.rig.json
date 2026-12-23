@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clapper-rail",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        137,
+        30
+      ],
+      "at": [
+        88,
+        292
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        284,
+        188
+      ],
+      "at": [
+        393,
+        196
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        38,
+        41
+      ],
+      "at": [
+        214,
+        364
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        60,
+        137
+      ],
+      "at": [
+        529,
+        176
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

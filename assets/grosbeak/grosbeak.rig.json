@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grosbeak",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        391,
+        309
+      ],
+      "at": [
+        393,
+        323
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        198,
+        72
+      ],
+      "at": [
+        221,
+        483
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        108,
+        106
+      ],
+      "at": [
+        729,
+        98
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

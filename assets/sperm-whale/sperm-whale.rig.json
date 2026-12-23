@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sperm-whale",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        380,
+        163
+      ],
+      "at": [
+        386,
+        166
+      ],
+      "z": 4
+    },
+    {
+      "name": "jaw",
+      "file": "parts/jaw.png",
+      "parent": "body",
+      "pin": [
+        131,
+        28
+      ],
+      "at": [
+        234,
+        251
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        6
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        70,
+        135
+      ],
+      "at": [
+        738,
+        184
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        32,
+        32
+      ],
+      "at": [
+        388,
+        242
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

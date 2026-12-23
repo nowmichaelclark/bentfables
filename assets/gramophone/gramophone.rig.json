@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gramophone",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        259,
+        191
+      ],
+      "at": [
+        997,
+        708
+      ],
+      "z": 4
+    },
+    {
+      "name": "horn",
+      "file": "parts/horn.png",
+      "parent": "body",
+      "pin": [
+        904,
+        525
+      ],
+      "at": [
+        172,
+        14
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

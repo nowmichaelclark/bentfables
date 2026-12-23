@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "tent-shadows-sh-dog",
+ "parts": [
+  {
+   "name": "p",
+   "file": "tent-shadows-sh-dog-p.png",
+   "pin": [
+    612.0,
+    552.0
+   ],
+   "at": [
+    622.0,
+    562.0
+   ],
+   "z": 0
+  }
+ ]
+}

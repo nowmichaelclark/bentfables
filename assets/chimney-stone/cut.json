@@ -1,0 +1,25 @@
+{
+  "figure": "chimney-stone",
+  "source": {
+    "path": "~/.cache/bentfables/sources/chimney-stone-flat.png",
+    "page": "https://www.loc.gov/item/2017770502/",
+    "author": "Dorothea Lange",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3d96fa78f5ef1494c5d30873770649e92758ccb6ed6530e8430962605fb114cd"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "3129f8eb88bbdc2f29ad4a0170954f4df769864daf8e43d0c7f7ce6d85609d96"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

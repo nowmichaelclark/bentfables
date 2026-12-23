@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "blackberry",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        416,
+        595
+      ],
+      "at": [
+        467,
+        718
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        199,
+        439
+      ],
+      "at": [
+        218,
+        357
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

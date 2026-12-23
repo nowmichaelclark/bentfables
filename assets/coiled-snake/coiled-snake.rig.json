@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "coiled-snake",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        407,
+        200
+      ],
+      "at": [
+        481,
+        269
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        35,
+        126
+      ],
+      "at": [
+        377,
+        157
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

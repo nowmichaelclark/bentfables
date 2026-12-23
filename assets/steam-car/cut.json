@@ -1,0 +1,25 @@
+{
+  "figure": "steam-car",
+  "source": {
+    "path": "~/.cache/bentfables/sources/steam-car-flat.png",
+    "page": "https://openclipart.org/detail/290916/stanley-steam-car",
+    "author": "Firkin (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "b8e2f1a5eb02fd128595ab007cb29180cf5dc6f39d6e01b8df752c495b192f35"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "1ad253a123ac257804b704298ff0ce677251ac16f395a1c8b06b4cd15db08863"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

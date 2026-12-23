@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "teal-drake",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        177,
+        32
+      ],
+      "at": [
+        367,
+        429
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        446,
+        227
+      ],
+      "at": [
+        514,
+        393
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        155,
+        28
+      ],
+      "at": [
+        459,
+        431
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        222,
+        194
+      ],
+      "at": [
+        162,
+        28
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

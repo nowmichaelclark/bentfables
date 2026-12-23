@@ -1,0 +1,25 @@
+{
+  "figure": "rocking-chair",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rocking-chair-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Rocking_Chair_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "51132c23a0a55c951264d4cb743fe0e5b8575176e92272abadbafe0440024ed5"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "221641a04d92ee1be00e6111187c84df185948c81931417a4471a05af72c0c54"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

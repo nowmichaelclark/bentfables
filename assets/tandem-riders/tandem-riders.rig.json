@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tandem-riders",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        432
+      ],
+      "at": [
+        480,
+        432
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        71,
+        106
+      ],
+      "at": [
+        446,
+        106
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head_far",
+      "file": "parts/head_far.png",
+      "parent": "body",
+      "pin": [
+        66,
+        108
+      ],
+      "at": [
+        696,
+        149
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

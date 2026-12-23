@@ -1,0 +1,25 @@
+{
+  "figure": "hand-stone-grab",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-stone-grab-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/242282",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "078335ac6cc38b2c99c360a504b1c1417380dd94510d16027267f7023aa90540"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4ceddf8be7bbacd39a0709945d83af64227d2cbd3c8bd0dba91cef8148db146e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

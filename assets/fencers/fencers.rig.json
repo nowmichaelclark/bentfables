@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fencers",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        454,
+        236
+      ],
+      "at": [
+        479,
+        272
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        37,
+        76
+      ],
+      "at": [
+        197,
+        67
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head_b",
+      "file": "parts/head_b.png",
+      "parent": "body",
+      "pin": [
+        45,
+        72
+      ],
+      "at": [
+        601,
+        159
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

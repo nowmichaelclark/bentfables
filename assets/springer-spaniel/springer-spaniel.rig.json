@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "springer-spaniel",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        54,
+        42
+      ],
+      "at": [
+        546,
+        366
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        63,
+        49
+      ],
+      "at": [
+        99,
+        419
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        369,
+        215
+      ],
+      "at": [
+        467,
+        343
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        105,
+        35
+      ],
+      "at": [
+        114,
+        147
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        10
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        77,
+        60
+      ],
+      "at": [
+        466,
+        352
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        186,
+        71
+      ],
+      "at": [
+        89,
+        357
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        94,
+        180
+      ],
+      "at": [
+        641,
+        52
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

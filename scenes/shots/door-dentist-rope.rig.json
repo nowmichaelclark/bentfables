@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "door-dentist-rope",
+ "parts": [
+  {
+   "name": "p",
+   "file": "door-dentist-rope-p.png",
+   "pin": [
+    0,
+    26
+   ],
+   "at": [
+    0,
+    26
+   ],
+   "z": 0
+  }
+ ]
+}

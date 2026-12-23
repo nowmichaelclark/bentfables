@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "peach",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        428,
+        644
+      ],
+      "at": [
+        508,
+        644
+      ],
+      "z": 4
+    },
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "parent": "body",
+      "pin": [
+        267,
+        26
+      ],
+      "at": [
+        203,
+        106
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

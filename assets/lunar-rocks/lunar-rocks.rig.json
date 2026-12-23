@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lunar-rocks",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        558,
+        685
+      ],
+      "at": [
+        564,
+        692
+      ],
+      "z": 4
+    }
+  ]
+}

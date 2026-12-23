@@ -1,0 +1,25 @@
+{
+  "figure": "firewood",
+  "source": {
+    "path": "~/.cache/bentfables/sources/firewood-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Fagot_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "469c13182adcccb55c8801969c1b99139a374dc6137fe367d2022619db141d4d"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "f8dda1f21339da79d6d542543c725609c16ef5472aaf99e2adcc1fc07c01c931"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

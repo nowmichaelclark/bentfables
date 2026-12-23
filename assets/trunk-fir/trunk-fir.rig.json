@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trunk-fir",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        534,
+        710
+      ],
+      "at": [
+        540,
+        716
+      ],
+      "z": 4
+    }
+  ]
+}

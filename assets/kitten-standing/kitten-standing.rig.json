@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "kitten-standing",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        153,
+        217
+      ],
+      "at": [
+        131,
+        50
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        267,
+        230
+      ],
+      "at": [
+        303,
+        411
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        159,
+        222
+      ],
+      "at": [
+        411,
+        166
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "fore",
+      "file": "parts/fore.png",
+      "parent": "body",
+      "pin": [
+        65,
+        52
+      ],
+      "at": [
+        409,
+        412
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "paw",
+      "file": "parts/paw.png",
+      "parent": "body",
+      "pin": [
+        54,
+        51
+      ],
+      "at": [
+        282,
+        403
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

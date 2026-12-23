@@ -1,0 +1,25 @@
+{
+  "figure": "hand-buddha",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-buddha-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/62375",
+    "author": "Unknown",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "cbbe9cf2960e23dcd6eee177fcac2d211a0022367eca80476323c9ee1b82fbf8"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "b7e5299e107517e2de03e86735475ac8d659d342819f663013e6cca91da9d2bb"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "skillet",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        473,
+        213
+      ],
+      "at": [
+        483,
+        280
+      ],
+      "z": 4
+    }
+  ]
+}

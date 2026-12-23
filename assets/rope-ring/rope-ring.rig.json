@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rope-ring",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        597,
+        459
+      ],
+      "at": [
+        791,
+        470
+      ],
+      "z": 4
+    }
+  ]
+}

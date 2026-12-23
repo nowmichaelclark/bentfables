@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bittern",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        859,
+        803
+      ],
+      "at": [
+        904,
+        837
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        297,
+        61
+      ],
+      "at": [
+        356,
+        1478
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        15
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        67,
+        52
+      ],
+      "at": [
+        797,
+        1390
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        132,
+        434
+      ],
+      "at": [
+        1195,
+        427
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "bg-boards",
+  "source": {
+    "path": "~/.cache/bentfables/sources/boards.jpg",
+    "page": "https://pixnio.com/textures-and-patterns/wood-texture/wooden-planks-logs-plank-wooden-surface",
+    "author": "FWStudio (Pixnio)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "8f036a532e7226f7b12038acd6ab28cda2de6225e322e337f27cf2c01a605990"
+  },
+  "crop": [
+    192,
+    0,
+    3208,
+    2262
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

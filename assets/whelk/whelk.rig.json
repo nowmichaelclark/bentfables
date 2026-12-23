@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "whelk",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        390,
+        656
+      ],
+      "at": [
+        452,
+        673
+      ],
+      "z": 4
+    }
+  ]
+}

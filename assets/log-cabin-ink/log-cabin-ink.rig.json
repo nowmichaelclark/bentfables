@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "log-cabin-ink",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        564,
+        442
+      ],
+      "at": [
+        570,
+        448
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tightrope-walker",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        473,
+        287
+      ],
+      "at": [
+        487,
+        667
+      ],
+      "z": 4
+    },
+    {
+      "name": "torso",
+      "file": "parts/torso.png",
+      "parent": "body",
+      "pin": [
+        468,
+        376
+      ],
+      "at": [
+        534,
+        10
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "torso",
+      "pin": [
+        75,
+        113
+      ],
+      "at": [
+        438,
+        113
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sewing-hands",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        415
+      ],
+      "at": [
+        670,
+        430
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "eye-coffin",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        659,
+        244
+      ],
+      "at": [
+        665,
+        250
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "peacock",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        472,
+        307
+      ],
+      "at": [
+        477,
+        314
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        50,
+        116
+      ],
+      "at": [
+        457,
+        456
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

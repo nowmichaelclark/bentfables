@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "preacher",
+  "parts": [
+    {
+      "name": "leg_left",
+      "file": "parts/leg_left.png",
+      "parent": "body",
+      "pin": [
+        207,
+        183
+      ],
+      "at": [
+        483,
+        2013
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "leg_right",
+      "file": "parts/leg_right.png",
+      "parent": "body",
+      "pin": [
+        204,
+        165
+      ],
+      "at": [
+        889,
+        2029
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        578,
+        1079
+      ],
+      "at": [
+        636,
+        1562
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        120,
+        103
+      ],
+      "at": [
+        1081,
+        285
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        3
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        271,
+        489
+      ],
+      "at": [
+        684,
+        29
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

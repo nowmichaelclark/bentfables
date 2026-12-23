@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mushroom",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        477,
+        455
+      ],
+      "at": [
+        480,
+        458
+      ],
+      "z": 4
+    }
+  ]
+}

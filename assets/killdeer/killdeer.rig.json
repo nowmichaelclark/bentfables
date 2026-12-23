@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "killdeer",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        59,
+        55
+      ],
+      "at": [
+        1040,
+        620
+      ],
+      "z": 2,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        475,
+        90
+      ],
+      "at": [
+        392,
+        529
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        12
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        126,
+        65
+      ],
+      "at": [
+        867,
+        620
+      ],
+      "z": 3,
+      "limit": [
+        -25,
+        25
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        752,
+        324
+      ],
+      "at": [
+        859,
+        549
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        151,
+        265
+      ],
+      "at": [
+        1362,
+        116
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

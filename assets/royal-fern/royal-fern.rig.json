@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "royal-fern",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        78,
+        234
+      ],
+      "at": [
+        460,
+        1669
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        482,
+        1415
+      ],
+      "at": [
+        103,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

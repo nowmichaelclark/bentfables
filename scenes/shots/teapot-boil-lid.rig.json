@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "teapot-boil-lid",
+ "parts": [
+  {
+   "name": "lid",
+   "file": "teapot-boil-lid-lid.png",
+   "pin": [
+    177,
+    130
+   ],
+   "at": [
+    181,
+    134
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bald-eagle",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        360,
+        166
+      ],
+      "at": [
+        257,
+        698
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        117,
+        56
+      ],
+      "at": [
+        493,
+        621
+      ],
+      "z": 3,
+      "limit": [
+        -11,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        420,
+        361
+      ],
+      "at": [
+        573,
+        444
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        52,
+        52
+      ],
+      "at": [
+        634,
+        621
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        135,
+        172
+      ],
+      "at": [
+        714,
+        90
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

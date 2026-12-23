@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bullfrog",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        236,
+        158
+      ],
+      "at": [
+        516,
+        479
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        186,
+        118
+      ],
+      "at": [
+        19,
+        195
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        4
+      ]
+    }
+  ]
+}

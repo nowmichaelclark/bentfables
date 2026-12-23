@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trapeze-flyer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        241,
+        439
+      ],
+      "at": [
+        257,
+        453
+      ],
+      "z": 4
+    },
+    {
+      "name": "torso",
+      "file": "parts/torso.png",
+      "parent": "body",
+      "pin": [
+        161,
+        73
+      ],
+      "at": [
+        237,
+        745
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "torso",
+      "pin": [
+        42,
+        42
+      ],
+      "at": [
+        83,
+        323
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

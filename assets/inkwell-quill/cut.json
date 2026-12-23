@@ -1,0 +1,25 @@
+{
+  "figure": "inkwell-quill",
+  "source": {
+    "path": "~/.cache/bentfables/sources/inkwell-quill-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Grahics-of-inkwell-with-quill-pen/31660.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "ff7ca1efbcf5d2fe08e814edfb5d633547fcd4fe4185570e7322bfd085a0a10f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a836f03dae1ef0c57bce4ffb8b9ad9e9ff956a78aba56321223e83fa7d101ef4"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

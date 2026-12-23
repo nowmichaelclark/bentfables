@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hammerhead",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        335,
+        129
+      ],
+      "at": [
+        620,
+        130
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        292,
+        74
+      ],
+      "at": [
+        8,
+        143
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        60,
+        58
+      ],
+      "at": [
+        440,
+        174
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

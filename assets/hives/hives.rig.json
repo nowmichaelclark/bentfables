@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hives",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        191,
+        235
+      ],
+      "at": [
+        191,
+        236
+      ],
+      "z": 4
+    }
+  ]
+}

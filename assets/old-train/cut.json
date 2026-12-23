@@ -1,0 +1,74 @@
+{
+  "figure": "old-train",
+  "source": {
+    "path": "~/.cache/bentfables/sources/old-train-flat.png",
+    "page": "https://openclipart.org/detail/5408/19th-century-train",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "4c417087fa020d1c0e017bbcb1a57249a620bf3201d09930b11f5c9634a6b745"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "4c457b220363aea17d7e691b4d646918743c200ca4a1fb1733c3e7d79647d14b"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        364
+      ],
+      [
+        1340,
+        364
+      ],
+      [
+        1340,
+        415
+      ],
+      [
+        0,
+        415
+      ]
+    ],
+    [
+      [
+        643,
+        0
+      ],
+      [
+        1233,
+        0
+      ],
+      [
+        1233,
+        80
+      ],
+      [
+        884,
+        87
+      ],
+      [
+        884,
+        141
+      ],
+      [
+        724,
+        141
+      ],
+      [
+        724,
+        80
+      ]
+    ]
+  ]
+}

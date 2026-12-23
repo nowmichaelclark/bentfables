@@ -1,0 +1,25 @@
+{
+  "figure": "euphonium-player",
+  "source": {
+    "path": "~/.cache/bentfables/sources/euphonium-player-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Euphonium_-_Male_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "da4d2e4d0d9c7309a6c64031ff0ce608753ade9e0a293d263c5e6d41b0bc84c9"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "afb04f111e6b1de6164d4d35272c51942545a53e725c13af001f46d4c5358658"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "basket",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        416,
+        435
+      ],
+      "at": [
+        452,
+        489
+      ],
+      "z": 4
+    }
+  ]
+}

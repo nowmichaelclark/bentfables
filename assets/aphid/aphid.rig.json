@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "aphid",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        198,
+        236
+      ],
+      "at": [
+        477,
+        271
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        47,
+        140
+      ],
+      "at": [
+        251,
+        222
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        395,
+        141
+      ],
+      "at": [
+        143,
+        222
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

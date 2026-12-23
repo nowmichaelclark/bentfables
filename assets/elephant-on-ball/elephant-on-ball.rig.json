@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "elephant-on-ball",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        35,
+        35
+      ],
+      "at": [
+        895,
+        321
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        484,
+        562
+      ],
+      "at": [
+        619,
+        576
+      ],
+      "z": 4
+    },
+    {
+      "name": "trunk",
+      "file": "parts/trunk.png",
+      "parent": "body",
+      "pin": [
+        176,
+        54
+      ],
+      "at": [
+        55,
+        430
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "french-horn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        370,
+        264
+      ],
+      "at": [
+        382,
+        340
+      ],
+      "z": 4
+    }
+  ]
+}

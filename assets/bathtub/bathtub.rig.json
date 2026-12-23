@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bathtub",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        270
+      ],
+      "at": [
+        632,
+        276
+      ],
+      "z": 4
+    }
+  ]
+}

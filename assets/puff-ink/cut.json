@@ -1,0 +1,25 @@
+{
+  "figure": "puff-ink",
+  "source": {
+    "path": "~/.cache/bentfables/sources/puff-ink-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/336031",
+    "author": "Crispijn de Passe the Elder",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "06d009b90bd6c57979a9450f7ef8dd3ffa405384d0a8634f060e70e006f962fe"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "e2ea6b4b7e949a40f98c9a27c2b91b77d6335f08a80c27a333edf4777f3a0abc"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

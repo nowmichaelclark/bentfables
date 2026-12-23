@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snapping-turtle",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        71,
+        70
+      ],
+      "at": [
+        597,
+        145
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        60,
+        43
+      ],
+      "at": [
+        575,
+        245
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        15
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        61,
+        57
+      ],
+      "at": [
+        189,
+        250
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        8
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        282,
+        33
+      ],
+      "at": [
+        102,
+        195
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        322,
+        172
+      ],
+      "at": [
+        527,
+        181
+      ],
+      "z": 4
+    }
+  ]
+}

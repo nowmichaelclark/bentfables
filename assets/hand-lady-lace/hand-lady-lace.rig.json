@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-lady-lace",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        686,
+        299
+      ],
+      "at": [
+        701,
+        310
+      ],
+      "z": 4
+    }
+  ]
+}

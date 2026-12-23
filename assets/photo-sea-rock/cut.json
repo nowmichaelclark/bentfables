@@ -1,0 +1,25 @@
+{
+  "figure": "photo-sea-rock",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-sea-rock-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/264901",
+    "author": "Carleton E. Watkins",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "3370257bb87495809b291cf1590693d43d95733df9736fd87d50d3d5ec00ec33"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "2291a221c0a802ff2128922b13999c43fa4839b23963bda5ad4c13a930c9b85a"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

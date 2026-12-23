@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trumpet-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        452,
+        132
+      ],
+      "at": [
+        486,
+        140
+      ],
+      "z": 4
+    }
+  ]
+}

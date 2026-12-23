@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "drum-major",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        48,
+        54
+      ],
+      "at": [
+        65,
+        278
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        126,
+        145
+      ],
+      "at": [
+        505,
+        429
+      ],
+      "z": 4
+    },
+    {
+      "name": "baton_arm",
+      "file": "parts/baton_arm.png",
+      "parent": "body",
+      "pin": [
+        323,
+        305
+      ],
+      "at": [
+        15,
+        76
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        15
+      ]
+    },
+    {
+      "name": "leg_up",
+      "file": "parts/leg_up.png",
+      "parent": "body",
+      "pin": [
+        51,
+        51
+      ],
+      "at": [
+        132,
+        218
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        60,
+        232
+      ],
+      "at": [
+        80,
+        6
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

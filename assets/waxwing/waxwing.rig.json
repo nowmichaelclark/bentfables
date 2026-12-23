@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "waxwing",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        477,
+        556
+      ],
+      "at": [
+        586,
+        845
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        95,
+        94
+      ],
+      "at": [
+        909,
+        850
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        263,
+        359
+      ],
+      "at": [
+        166,
+        89
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

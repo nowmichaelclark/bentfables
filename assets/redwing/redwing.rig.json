@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "redwing",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        331,
+        258
+      ],
+      "at": [
+        436,
+        388
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        86,
+        113
+      ],
+      "at": [
+        485,
+        187
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        203,
+        138
+      ],
+      "at": [
+        99,
+        14
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

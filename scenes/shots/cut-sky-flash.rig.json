@@ -1,0 +1,26 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cut-sky-flash",
+ "parts": [
+  {
+   "name": "l",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     3400,
+     2600
+    ]
+   },
+   "grey": 0.97,
+   "pin": [
+    1700,
+    1300
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

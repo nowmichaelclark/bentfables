@@ -1,0 +1,25 @@
+{
+  "figure": "window-leaded",
+  "source": {
+    "path": "~/.cache/bentfables/sources/window-leaded-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/20531",
+    "author": "John Scott Bradstreet",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "3d1cb90780f17c2e26fce408d63a45510fc87f9268eab3eede1115978bbcacad"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "312736d0cb35b1376598aa0e09411d4a13e12fa992c9b7c31069112dbcdcfbbf"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

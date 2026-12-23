@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "monkey-sitting",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        254,
+        279
+      ],
+      "at": [
+        427,
+        407
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        128,
+        188
+      ],
+      "at": [
+        172,
+        74
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

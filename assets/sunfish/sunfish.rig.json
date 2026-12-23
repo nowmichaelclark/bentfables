@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunfish",
+  "parts": [
+    {
+      "name": "fin_top",
+      "file": "parts/fin_top.png",
+      "parent": "body",
+      "pin": [
+        137,
+        730
+      ],
+      "at": [
+        1535,
+        96
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "fin_low",
+      "file": "parts/fin_low.png",
+      "parent": "body",
+      "pin": [
+        176,
+        151
+      ],
+      "at": [
+        1386,
+        1267
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        952,
+        651
+      ],
+      "at": [
+        958,
+        1299
+      ],
+      "z": 4
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        67,
+        287
+      ],
+      "at": [
+        671,
+        624
+      ],
+      "z": 6,
+      "limit": [
+        -20,
+        20
+      ]
+    }
+  ]
+}

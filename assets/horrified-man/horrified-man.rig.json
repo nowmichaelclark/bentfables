@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "horrified-man",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        301,
+        544
+      ],
+      "at": [
+        317,
+        781
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        93,
+        293
+      ],
+      "at": [
+        381,
+        70
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "hand_left",
+      "file": "parts/hand_left.png",
+      "parent": "body",
+      "pin": [
+        97,
+        46
+      ],
+      "at": [
+        116,
+        520
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "hand_right",
+      "file": "parts/hand_right.png",
+      "parent": "body",
+      "pin": [
+        54,
+        43
+      ],
+      "at": [
+        559,
+        603
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

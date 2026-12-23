@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pocket-watch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        450,
+        626
+      ],
+      "at": [
+        456,
+        632
+      ],
+      "z": 4
+    }
+  ]
+}

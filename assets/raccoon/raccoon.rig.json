@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "raccoon",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        203,
+        202
+      ],
+      "at": [
+        1255,
+        906
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        10
+      ]
+    },
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        317,
+        127
+      ],
+      "at": [
+        175,
+        1045
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        659,
+        629
+      ],
+      "at": [
+        945,
+        669
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        431,
+        170
+      ],
+      "at": [
+        520,
+        1112
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        6
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        256,
+        103
+      ],
+      "at": [
+        962,
+        1170
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        648,
+        393
+      ],
+      "at": [
+        396,
+        728
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        8
+      ]
+    }
+  ]
+}

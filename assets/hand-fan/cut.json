@@ -1,0 +1,25 @@
+{
+  "figure": "hand-fan",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hand-fan-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Paper-fan/51309.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "4719df542e5623733e03d7d8170dfcab48c187fa960c7826eb05abcdb7e5f169"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7bb6f70ce5e46dc325dde64a9617d52a2e4462eb7cb45ddae213c96db1ba980c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

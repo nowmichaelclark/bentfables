@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "hand-dog-bird",
+ "parts": [
+  {
+   "name": "p",
+   "file": "hand-dog-bird-p.png",
+   "pin": [
+    630,
+    550
+   ],
+   "at": [
+    640,
+    560
+   ],
+   "z": 0
+  }
+ ]
+}

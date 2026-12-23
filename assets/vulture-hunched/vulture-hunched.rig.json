@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "vulture-hunched",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        234,
+        250
+      ],
+      "at": [
+        533,
+        282
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        82,
+        81
+      ],
+      "at": [
+        438,
+        220
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        190,
+        50
+      ],
+      "at": [
+        23,
+        193
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

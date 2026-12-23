@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bread-loaf",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        592,
+        290
+      ],
+      "at": [
+        598,
+        296
+      ],
+      "z": 4
+    }
+  ]
+}

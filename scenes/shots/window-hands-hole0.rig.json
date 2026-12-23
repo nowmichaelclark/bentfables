@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "window-hands-hole0",
+ "parts": [
+  {
+   "name": "p",
+   "file": "window-hands-hole0-p.png",
+   "pin": [
+    197,
+    364
+   ],
+   "at": [
+    375,
+    614
+   ],
+   "z": 0
+  }
+ ]
+}

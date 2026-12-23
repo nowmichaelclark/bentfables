@@ -1,0 +1,25 @@
+{
+  "figure": "passionflower",
+  "source": {
+    "path": "~/.cache/bentfables/sources/passionflower-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Passionflower_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "12623618ae4e924598e4d6a697359478c7a9f6d75b61012979bd14da70b786a2"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 1",
+    "fringe": false,
+    "jointed": "552d736373dd7b9e23b94fab0eb285f993f132ae4e36da5b26c75175f21bdd86"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

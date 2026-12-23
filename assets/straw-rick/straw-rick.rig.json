@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "straw-rick",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        562,
+        537
+      ],
+      "at": [
+        568,
+        544
+      ],
+      "z": 4
+    }
+  ]
+}

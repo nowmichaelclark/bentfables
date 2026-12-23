@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fiddler-crab",
+  "parts": [
+    {
+      "name": "legs_right",
+      "file": "parts/legs_right.png",
+      "parent": "body",
+      "pin": [
+        96,
+        152
+      ],
+      "at": [
+        565,
+        280
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "legs_left",
+      "file": "parts/legs_left.png",
+      "parent": "body",
+      "pin": [
+        286,
+        154
+      ],
+      "at": [
+        50,
+        337
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        286,
+        230
+      ],
+      "at": [
+        572,
+        536
+      ],
+      "z": 4
+    },
+    {
+      "name": "claw",
+      "file": "parts/claw.png",
+      "parent": "body",
+      "pin": [
+        102,
+        470
+      ],
+      "at": [
+        26,
+        189
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        8
+      ]
+    }
+  ]
+}

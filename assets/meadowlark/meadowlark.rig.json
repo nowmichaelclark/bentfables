@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "meadowlark",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        302,
+        383
+      ],
+      "at": [
+        502,
+        536
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        237,
+        76
+      ],
+      "at": [
+        40,
+        418
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        141,
+        193
+      ],
+      "at": [
+        491,
+        49
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

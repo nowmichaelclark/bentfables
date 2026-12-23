@@ -1,0 +1,25 @@
+{
+  "figure": "rustic-bridge",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rustic-bridge-flat.png",
+    "page": "https://archive.org/details/fencesgatesbridg00martiala",
+    "author": "George A. Martin (Fences, Gates and Bridges, 1892)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "4b09e4f9f0da14807bfb770b7be16e13f4f7e51ff10fd9fee48bb5e8f01feb46"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "fa246cae547d4a9139d6ebb596ef6b2910e7f7d7c8921a332bdd082b45265479"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

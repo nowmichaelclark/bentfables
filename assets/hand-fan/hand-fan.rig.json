@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-fan",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        624,
+        622
+      ],
+      "at": [
+        630,
+        629
+      ],
+      "z": 4
+    }
+  ]
+}

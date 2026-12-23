@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yorkshire",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        426,
+        336
+      ],
+      "at": [
+        499,
+        637
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        179,
+        251
+      ],
+      "at": [
+        644,
+        16
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

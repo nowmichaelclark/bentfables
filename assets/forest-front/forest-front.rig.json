@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "forest-front",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1098,
+        332
+      ],
+      "at": [
+        1104,
+        338
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "figure": "door-knocker",
+  "source": {
+    "path": "~/.cache/bentfables/sources/door-knocker-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Door-knocker/39274.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "597be5eaa2dfaaa28f7d80e1ef13bea07ee775bc95255fc2f43250d469a1f8aa"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0589c7dde74608ef81c6c8f41f66ae948734974957ca743c29b7d1846f488f74"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        733,
+        -9
+      ],
+      [
+        958,
+        -9
+      ],
+      [
+        958,
+        1273
+      ],
+      [
+        733,
+        1273
+      ]
+    ]
+  ]
+}

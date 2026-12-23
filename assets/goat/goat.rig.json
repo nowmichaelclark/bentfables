@@ -1,0 +1,127 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "goat",
+  "parts": [
+    {
+      "name": "hind_leg_far",
+      "file": "parts/hind_leg_far.png",
+      "parent": "body",
+      "pin": [
+        164,
+        82
+      ],
+      "at": [
+        205,
+        659
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "front_leg_far",
+      "file": "parts/front_leg_far.png",
+      "parent": "body",
+      "pin": [
+        106,
+        92
+      ],
+      "at": [
+        992,
+        582
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        855,
+        449
+      ],
+      "at": [
+        1005,
+        587
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        58,
+        214
+      ],
+      "at": [
+        90,
+        92
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        178,
+        94
+      ],
+      "at": [
+        148,
+        649
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        122,
+        81
+      ],
+      "at": [
+        820,
+        572
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        254,
+        161
+      ],
+      "at": [
+        1554,
+        755
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        6
+      ]
+    }
+  ]
+}

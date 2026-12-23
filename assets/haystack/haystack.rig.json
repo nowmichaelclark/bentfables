@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "haystack",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        462,
+        159
+      ],
+      "at": [
+        492,
+        255
+      ],
+      "z": 4
+    }
+  ]
+}

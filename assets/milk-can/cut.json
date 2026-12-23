@@ -1,0 +1,25 @@
+{
+  "figure": "milk-can",
+  "source": {
+    "path": "~/.cache/bentfables/sources/milk-can-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Milk-can/70962.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "4b54ed75bcf3dccba1b5c9fdcdf0cdb56166b461472c4341cb775f76eb06442d"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "fbe00b25896125ea0328455d98d93d4eb571f5a3a0e2564658d3edaa51d54257"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

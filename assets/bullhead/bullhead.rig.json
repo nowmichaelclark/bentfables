@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bullhead",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        404,
+        159
+      ],
+      "at": [
+        556,
+        160
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        148,
+        122
+      ],
+      "at": [
+        6,
+        181
+      ],
+      "z": 5,
+      "limit": [
+        -9,
+        9
+      ]
+    },
+    {
+      "name": "fin",
+      "file": "parts/fin.png",
+      "parent": "body",
+      "pin": [
+        57,
+        55
+      ],
+      "at": [
+        340,
+        247
+      ],
+      "z": 6,
+      "limit": [
+        -9,
+        9
+      ]
+    }
+  ]
+}

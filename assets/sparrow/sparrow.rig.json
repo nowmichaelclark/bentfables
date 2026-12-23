@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sparrow",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        144,
+        62
+      ],
+      "at": [
+        426,
+        645
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        9
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        201,
+        88
+      ],
+      "at": [
+        748,
+        607
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        594,
+        351
+      ],
+      "at": [
+        883,
+        733
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        102,
+        532
+      ],
+      "at": [
+        997,
+        156
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        509,
+        286
+      ],
+      "at": [
+        220,
+        252
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

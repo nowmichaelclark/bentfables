@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gnat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        316,
+        406
+      ],
+      "at": [
+        481,
+        415
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        32,
+        88
+      ],
+      "at": [
+        377,
+        257
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        415,
+        87
+      ],
+      "at": [
+        257,
+        257
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

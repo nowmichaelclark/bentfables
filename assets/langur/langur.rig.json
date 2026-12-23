@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "langur",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        578,
+        347
+      ],
+      "at": [
+        966,
+        98
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        567,
+        339
+      ],
+      "at": [
+        581,
+        602
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        190,
+        100
+      ],
+      "at": [
+        352,
+        150
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

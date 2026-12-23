@@ -1,0 +1,44 @@
+{
+  "figure": "campfire-wood",
+  "source": {
+    "path": "~/.cache/bentfables/sources/campfire-wood-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Wood-for-outdoor-fire-vector-image/12333.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "fe1b7dac4d8de9f51a97aea4d3794de10dab0dbf05948f9c516cc784b7426d4f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "312b385e8e5a187932c18f2095a565596cf6896e0f31ac720e9b92084c3ca596"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1246,
+        -15
+      ],
+      [
+        1496,
+        -15
+      ],
+      [
+        1496,
+        1278
+      ],
+      [
+        1246,
+        1278
+      ]
+    ]
+  ]
+}

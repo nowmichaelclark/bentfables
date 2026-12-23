@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "feather-owl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        621,
+        264
+      ],
+      "at": [
+        621,
+        264
+      ],
+      "z": 4
+    }
+  ]
+}

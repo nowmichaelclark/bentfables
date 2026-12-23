@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-sign",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        433,
+        656
+      ],
+      "at": [
+        447,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

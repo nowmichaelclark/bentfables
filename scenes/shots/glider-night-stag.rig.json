@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "glider-night-stag",
+ "parts": [
+  {
+   "name": "p",
+   "file": "glider-night-stag-p.png",
+   "pin": [
+    438.0,
+    534.5
+   ],
+   "at": [
+    480.0,
+    562.5
+   ],
+   "z": 0
+  }
+ ]
+}

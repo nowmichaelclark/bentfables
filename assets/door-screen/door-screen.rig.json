@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "door-screen",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        276,
+        646
+      ],
+      "at": [
+        282,
+        652
+      ],
+      "z": 4
+    }
+  ]
+}

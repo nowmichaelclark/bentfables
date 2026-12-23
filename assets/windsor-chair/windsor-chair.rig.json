@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "windsor-chair",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        437,
+        485
+      ],
+      "at": [
+        444,
+        500
+      ],
+      "z": 4
+    }
+  ]
+}

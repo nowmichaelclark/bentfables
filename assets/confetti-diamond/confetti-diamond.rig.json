@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "confetti-diamond",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        288,
+        336
+      ],
+      "at": [
+        295,
+        343
+      ],
+      "z": 4
+    }
+  ]
+}

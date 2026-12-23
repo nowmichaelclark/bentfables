@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "basset-hound",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        144,
+        712
+      ],
+      "at": [
+        104,
+        185
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        723,
+        357
+      ],
+      "at": [
+        943,
+        892
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        93,
+        94
+      ],
+      "at": [
+        1105,
+        603
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        12
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        132,
+        99
+      ],
+      "at": [
+        100,
+        617
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        218,
+        490
+      ],
+      "at": [
+        1258,
+        223
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

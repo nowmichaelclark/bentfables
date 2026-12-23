@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snail-roman",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        130,
+        242
+      ],
+      "at": [
+        867,
+        352
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        447,
+        262
+      ],
+      "at": [
+        480,
+        288
+      ],
+      "z": 4
+    },
+    {
+      "name": "feeler",
+      "file": "parts/feeler.png",
+      "parent": "head",
+      "pin": [
+        29,
+        142
+      ],
+      "at": [
+        250,
+        142
+      ],
+      "z": 4,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

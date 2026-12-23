@@ -1,0 +1,25 @@
+{
+  "figure": "door-screen",
+  "source": {
+    "path": "~/.cache/bentfables/sources/door-screen-flat.png",
+    "page": "https://www.loc.gov/item/2017807173/",
+    "author": "Marion Post Wolcott",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "3b0668905866b9c964ad27ec0e970109b44adcdc05bcf1ec6d9887315b97e2ab"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "7d7ed3127a24add7dfc8755be136a112761fa3c3f884f922be02aa4d3c1909dc"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lemur",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        183,
+        732
+      ],
+      "at": [
+        19,
+        527
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "fore",
+      "file": "parts/fore.png",
+      "parent": "body",
+      "pin": [
+        75,
+        61
+      ],
+      "at": [
+        452,
+        313
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        265,
+        286
+      ],
+      "at": [
+        444,
+        505
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        98,
+        106
+      ],
+      "at": [
+        473,
+        79
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

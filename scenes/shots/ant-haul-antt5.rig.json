@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "ant-haul-antt5",
+ "parts": [
+  {
+   "name": "body",
+   "file": "ant-haul-antt5-body.png",
+   "pin": [
+    338,
+    547
+   ],
+   "at": [
+    480,
+    600
+   ],
+   "z": 0
+  }
+ ]
+}

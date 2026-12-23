@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "chandelier",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        543,
+        631
+      ],
+      "at": [
+        549,
+        635
+      ],
+      "z": 4
+    }
+  ]
+}

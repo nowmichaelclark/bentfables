@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cloud",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        462,
+        250
+      ],
+      "at": [
+        480,
+        269
+      ],
+      "z": 4
+    }
+  ]
+}

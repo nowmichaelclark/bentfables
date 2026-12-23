@@ -1,0 +1,25 @@
+{
+  "figure": "photo-rapids",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-rapids-flat.png",
+    "page": "https://archive.org/details/wavesofseaotherw00cornrich",
+    "author": "Vaughan Cornish (Waves of the Sea, 1910)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "308e2cad5f4720731b1970bf524fc4b50d9b5562a8f86bf3a7b0a6ab657e368b"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "8e9b3a42442f09756892fae527c95bda1bba6b2f1853a781edaf03a346e1cb3e"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

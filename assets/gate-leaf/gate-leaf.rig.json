@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gate-leaf",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        314,
+        467
+      ],
+      "at": [
+        318,
+        473
+      ],
+      "z": 4
+    }
+  ]
+}

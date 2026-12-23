@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "leaning-tower",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        189,
+        624
+      ],
+      "at": [
+        195,
+        633
+      ],
+      "z": 4
+    }
+  ]
+}

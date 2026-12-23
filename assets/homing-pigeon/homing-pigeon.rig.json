@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "homing-pigeon",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        441,
+        311
+      ],
+      "at": [
+        510,
+        598
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        191,
+        78
+      ],
+      "at": [
+        315,
+        500
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        181,
+        309
+      ],
+      "at": [
+        125,
+        25
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

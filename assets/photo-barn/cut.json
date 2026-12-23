@@ -1,0 +1,23 @@
+{
+  "figure": "photo-barn",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-barn-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Barn_in_Hyde_Farm_Park,_Cobb_County_GA.jpg",
+    "author": "John Phelan",
+    "licence": "CC BY 4.0",
+    "not_ai": true,
+    "sha256": "1a350ab3aad59a369fa4103b237001482f0104909f55f73db28b1b08943dee91"
+  },
+  "options": {
+    "jointed": "cf950f1de052945ec3df5ab7fcd4b6c996299ca4d0f71c8e7e99d0457d80123f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

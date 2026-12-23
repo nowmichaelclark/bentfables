@@ -1,0 +1,25 @@
+{
+  "figure": "photo-sun-disk",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-sun-disk-flat.png",
+    "page": "https://images.nasa.gov/details/PIA09320",
+    "author": "NASA/JPL-Caltech/NRL/GSFC",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "105cabd51072f560ffe24ee43c6a011da156d3d948977a0fe9bd29ff6e95a814"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "6dd9a5f5750a7737166b4efc7e90aea2180dccb8813a67b718a84001ba6da692"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

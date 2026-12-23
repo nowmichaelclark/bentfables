@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "locomotive-front",
+  "parts": [
+    {
+      "name": "smoke",
+      "file": "parts/smoke.png",
+      "parent": "body",
+      "pin": [
+        501,
+        254
+      ],
+      "at": [
+        717,
+        4
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        553,
+        480
+      ],
+      "at": [
+        567,
+        744
+      ],
+      "z": 4
+    }
+  ]
+}

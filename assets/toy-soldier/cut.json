@@ -1,0 +1,25 @@
+{
+  "figure": "toy-soldier",
+  "source": {
+    "path": "~/.cache/bentfables/sources/toy-soldier-flat.png",
+    "page": "https://openclipart.org/detail/14331/toy-soldier",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "8958ecb414d638f07aa02debed45e9b5fb167fbd90d64102126d318a601a810c"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "8912f07b564315a49ca5e31d9ae71d9a858c2c73f723d5cd6715fb50959ba190"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "two-lights-glow1",
+ "parts": [
+  {
+   "name": "p",
+   "file": "two-lights-glow1-p.png",
+   "pin": [
+    108.0,
+    108.0
+   ],
+   "at": [
+    110.0,
+    110.0
+   ],
+   "z": 0
+  }
+ ]
+}

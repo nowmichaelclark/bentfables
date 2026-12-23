@@ -1,0 +1,25 @@
+{
+  "figure": "laughing-head",
+  "source": {
+    "path": "~/.cache/bentfables/sources/laughing-head-flat.png",
+    "page": "https://openclipart.org/detail/167220/jolly-fellow",
+    "author": "johnny_automatic (Openclipart)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "ef11229face855828837cef10f7cbbdde97c5db57e92c881619b505300f254e4"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "e532e0843d0dbdb9b5fe8e028c2fa13b4918d9898ee939ce2f823dcc453436e2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

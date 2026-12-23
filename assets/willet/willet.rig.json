@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "willet",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        43,
+        34
+      ],
+      "at": [
+        561,
+        293
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        442,
+        157
+      ],
+      "at": [
+        518,
+        217
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        252,
+        23
+      ],
+      "at": [
+        465,
+        299
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        229,
+        108
+      ],
+      "at": [
+        213,
+        159
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

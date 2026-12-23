@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cauldron",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        575,
+        535
+      ],
+      "at": [
+        682,
+        541
+      ],
+      "z": 4
+    }
+  ]
+}

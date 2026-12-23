@@ -1,0 +1,215 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "pull-plug-chain",
+ "parts": [
+  {
+   "name": "c",
+   "shape": {
+    "kind": "rect",
+    "size": [
+     17,
+     420
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    8,
+    0
+   ],
+   "at": [
+    0,
+    0
+   ],
+   "z": 0
+  },
+  {
+   "name": "k0",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     24,
+     60
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    12,
+    30
+   ],
+   "at": [
+    8,
+    28
+   ],
+   "z": 1,
+   "parent": "c"
+  },
+  {
+   "name": "k1",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     44,
+     64
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    22,
+    32
+   ],
+   "at": [
+    8,
+    74
+   ],
+   "z": 1,
+   "parent": "c"
+  },
+  {
+   "name": "k2",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     24,
+     60
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    12,
+    30
+   ],
+   "at": [
+    8,
+    120
+   ],
+   "z": 1,
+   "parent": "c"
+  },
+  {
+   "name": "k3",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     44,
+     64
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    22,
+    32
+   ],
+   "at": [
+    8,
+    166
+   ],
+   "z": 1,
+   "parent": "c"
+  },
+  {
+   "name": "k4",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     24,
+     60
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    12,
+    30
+   ],
+   "at": [
+    8,
+    212
+   ],
+   "z": 1,
+   "parent": "c"
+  },
+  {
+   "name": "k5",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     44,
+     64
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    22,
+    32
+   ],
+   "at": [
+    8,
+    258
+   ],
+   "z": 1,
+   "parent": "c"
+  },
+  {
+   "name": "k6",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     24,
+     60
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    12,
+    30
+   ],
+   "at": [
+    8,
+    304
+   ],
+   "z": 1,
+   "parent": "c"
+  },
+  {
+   "name": "k7",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     44,
+     64
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    22,
+    32
+   ],
+   "at": [
+    8,
+    350
+   ],
+   "z": 1,
+   "parent": "c"
+  },
+  {
+   "name": "k8",
+   "shape": {
+    "kind": "ellipse",
+    "size": [
+     24,
+     60
+    ]
+   },
+   "grey": 0.12,
+   "pin": [
+    12,
+    30
+   ],
+   "at": [
+    8,
+    396
+   ],
+   "z": 1,
+   "parent": "c"
+  }
+ ]
+}

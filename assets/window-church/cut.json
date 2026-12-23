@@ -1,0 +1,25 @@
+{
+  "figure": "window-church",
+  "source": {
+    "path": "~/.cache/bentfables/sources/window-church-flat.png",
+    "page": "https://openclipart.org/detail/232116/church-window-3",
+    "author": "Firkin",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "536a73303e58c8453a3c4b1373b3a78623d417eae631a9ed0dbeb55ab081b17f"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "1f202af86d19f490c408aadc56842ad0faae9d32eb92d69f5986ace8519b94d3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

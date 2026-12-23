@@ -1,0 +1,25 @@
+{
+  "figure": "sun-woodcut",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sun-woodcut-flat.png",
+    "page": "https://www.metmuseum.org/art/collection/search/359076",
+    "author": "Juan Llorens",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "895a1f7c7c23a2431d4cac3c6c4ec831fd71d4600ada5338b7bf7f3851505447"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "5f096dc2101db009864ab0ef89f315f388f904c3b508c3c35fea41c12fe377dd"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

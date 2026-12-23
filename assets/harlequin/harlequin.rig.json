@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "harlequin",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        463,
+        900
+      ],
+      "at": [
+        469,
+        1147
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        139,
+        280
+      ],
+      "at": [
+        474,
+        51
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

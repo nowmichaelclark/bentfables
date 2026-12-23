@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bittersweet",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        369,
+        517
+      ],
+      "at": [
+        526,
+        929
+      ],
+      "z": 4
+    },
+    {
+      "name": "berries",
+      "file": "parts/berries.png",
+      "parent": "body",
+      "pin": [
+        519,
+        338
+      ],
+      "at": [
+        419,
+        15
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "parent": "body",
+      "pin": [
+        23,
+        418
+      ],
+      "at": [
+        474,
+        44
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

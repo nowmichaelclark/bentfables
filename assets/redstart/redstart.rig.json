@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "redstart",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        331,
+        303
+      ],
+      "at": [
+        392,
+        690
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        321,
+        428
+      ],
+      "at": [
+        273,
+        50
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        127,
+        144
+      ],
+      "at": [
+        611,
+        395
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

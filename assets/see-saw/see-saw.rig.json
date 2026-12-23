@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "see-saw",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        477,
+        425
+      ],
+      "at": [
+        483,
+        453
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        67,
+        95
+      ],
+      "at": [
+        88,
+        634
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "head_far",
+      "file": "parts/head_far.png",
+      "parent": "body",
+      "pin": [
+        89,
+        68
+      ],
+      "at": [
+        762,
+        42
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

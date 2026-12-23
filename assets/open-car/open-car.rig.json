@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "open-car",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        628,
+        235
+      ],
+      "at": [
+        671,
+        250
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        151,
+        153
+      ],
+      "at": [
+        169,
+        339
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        154,
+        153
+      ],
+      "at": [
+        1123,
+        339
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

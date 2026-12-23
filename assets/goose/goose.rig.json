@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "goose",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        225,
+        35
+      ],
+      "at": [
+        262,
+        536
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        18
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        129,
+        40
+      ],
+      "at": [
+        478,
+        536
+      ],
+      "z": 3,
+      "limit": [
+        -18,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        349,
+        281
+      ],
+      "at": [
+        517,
+        503
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        105,
+        112
+      ],
+      "at": [
+        569,
+        448
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        319,
+        226
+      ],
+      "at": [
+        168,
+        18
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

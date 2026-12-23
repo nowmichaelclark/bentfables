@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "acrobat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        345,
+        631
+      ],
+      "at": [
+        373,
+        633
+      ],
+      "z": 4
+    },
+    {
+      "name": "shin",
+      "file": "parts/shin.png",
+      "parent": "body",
+      "pin": [
+        56,
+        53
+      ],
+      "at": [
+        635,
+        233
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        75,
+        81
+      ],
+      "at": [
+        250,
+        814
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "shin_near",
+      "file": "parts/shin_near.png",
+      "parent": "body",
+      "pin": [
+        56,
+        54
+      ],
+      "at": [
+        502,
+        192
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

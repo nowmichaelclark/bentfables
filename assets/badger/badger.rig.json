@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "badger",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        422,
+        214
+      ],
+      "at": [
+        469,
+        357
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "seed-pine",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        303,
+        542
+      ],
+      "at": [
+        311,
+        550
+      ],
+      "z": 4
+    }
+  ]
+}

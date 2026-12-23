@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "summer-tree",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        435,
+        525
+      ],
+      "at": [
+        445,
+        536
+      ],
+      "z": 4
+    }
+  ]
+}

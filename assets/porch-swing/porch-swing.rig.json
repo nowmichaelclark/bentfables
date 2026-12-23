@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "porch-swing",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        362,
+        249
+      ],
+      "at": [
+        467,
+        384
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        73,
+        32
+      ],
+      "at": [
+        425,
+        304
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        95,
+        114
+      ],
+      "at": [
+        365,
+        126
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        68,
+        38
+      ],
+      "at": [
+        373,
+        317
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

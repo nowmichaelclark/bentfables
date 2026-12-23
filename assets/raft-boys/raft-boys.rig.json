@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "raft-boys",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        461,
+        141
+      ],
+      "at": [
+        467,
+        342
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        35,
+        80
+      ],
+      "at": [
+        316,
+        70
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "hat_head",
+      "file": "parts/hat_head.png",
+      "parent": "body",
+      "pin": [
+        64,
+        87
+      ],
+      "at": [
+        493,
+        68
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

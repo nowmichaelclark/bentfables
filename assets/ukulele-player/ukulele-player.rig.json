@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ukulele-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        952,
+        898
+      ],
+      "at": [
+        952,
+        958
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        533,
+        833
+      ],
+      "at": [
+        845,
+        785
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "hand",
+      "file": "parts/hand.png",
+      "parent": "body",
+      "pin": [
+        83,
+        299
+      ],
+      "at": [
+        576,
+        1534
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        2
+      ]
+    }
+  ]
+}

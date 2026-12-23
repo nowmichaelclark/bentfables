@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mantis",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        942,
+        470
+      ],
+      "at": [
+        973,
+        616
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        249,
+        173
+      ],
+      "at": [
+        1323,
+        46
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        10
+      ]
+    },
+    {
+      "name": "claw",
+      "file": "parts/claw.png",
+      "parent": "body",
+      "pin": [
+        62,
+        289
+      ],
+      "at": [
+        1155,
+        353
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

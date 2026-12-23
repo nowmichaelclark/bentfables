@@ -180,6 +180,9 @@ pub(crate) fn scale_cut(cut: &mut Value, k: [f64; 2]) {
             if p["polygon"].is_array() {
                 points(&mut p["polygon"], k);
             }
+            if p["hole"].is_array() {
+                points(&mut p["hole"], k);
+            }
             if p["shape"].is_array() {
                 points(&mut p["shape"], k);
             }
@@ -344,7 +347,8 @@ mod tests {
             "parts": [
                 {"name": "body", "polygon": "rest", "z": 0},
                 {"name": "arm", "parent": "body", "pin": [100, 200],
-                 "polygon": [[0, 0], [50, 100]], "pad_px": 4, "patch": 0.3, "z": 1},
+                 "polygon": [[0, 0], [50, 100]], "hole": [[0, 0], [50, 80]],
+                 "pad_px": 4, "patch": 0.3, "z": 1},
                 {"name": "mouth", "parent": "body", "shape": [[10, 10]], "grey": 0.1}
             ],
             "trim": [[[20, 40]]],
@@ -354,6 +358,7 @@ mod tests {
         assert_eq!(cut["parts"][0]["polygon"], "rest");
         assert_eq!(cut["parts"][1]["pin"], json!([200, 400]));
         assert_eq!(cut["parts"][1]["polygon"], json!([[0, 0], [100, 200]]));
+        assert_eq!(cut["parts"][1]["hole"], json!([[0, 0], [100, 160]]));
         assert_eq!(cut["parts"][1]["pad_px"], json!(8));
         assert_eq!(cut["parts"][1]["patch"], json!(0.3));
         assert_eq!(cut["parts"][2]["shape"], json!([[20, 20]]));

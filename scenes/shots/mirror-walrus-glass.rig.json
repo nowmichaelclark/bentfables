@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "mirror-walrus-glass",
+ "parts": [
+  {
+   "name": "g",
+   "file": "mirror-walrus-glass-g.png",
+   "pin": [
+    345,
+    425
+   ],
+   "at": [
+    510,
+    640
+   ],
+   "z": 0
+  }
+ ]
+}

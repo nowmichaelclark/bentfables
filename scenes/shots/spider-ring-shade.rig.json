@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "spider-ring-shade",
+ "parts": [
+  {
+   "name": "p",
+   "file": "spider-ring-shade-p.png",
+   "pin": [
+    11,
+    345
+   ],
+   "at": [
+    30,
+    360
+   ],
+   "z": 0
+  }
+ ]
+}

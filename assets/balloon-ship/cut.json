@@ -1,0 +1,44 @@
+{
+  "figure": "balloon-ship",
+  "source": {
+    "path": "~/.cache/bentfables/sources/balloon-ship-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vintage-air-ship/56803.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "565de74b68256fea11376050b9a215afa532c25d76bf89f1e06faafc8c629ad0"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "aa4d94d30b5f9e55ff6530b0b93d95dfb61cd17262406c3dad43f9d7d4634ee8"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1279,
+        -16
+      ],
+      [
+        1585,
+        -16
+      ],
+      [
+        1585,
+        1026
+      ],
+      [
+        1279,
+        1026
+      ]
+    ]
+  ]
+}

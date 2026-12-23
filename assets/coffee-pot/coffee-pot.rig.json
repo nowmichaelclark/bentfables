@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "coffee-pot",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        520,
+        541
+      ],
+      "at": [
+        526,
+        716
+      ],
+      "z": 4
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "body",
+      "pin": [
+        322,
+        241
+      ],
+      "at": [
+        654,
+        72
+      ],
+      "z": 5,
+      "limit": [
+        -2,
+        28
+      ]
+    }
+  ]
+}

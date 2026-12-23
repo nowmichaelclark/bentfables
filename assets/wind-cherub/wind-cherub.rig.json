@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wind-cherub",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        745,
+        529
+      ],
+      "at": [
+        752,
+        535
+      ],
+      "z": 4
+    }
+  ]
+}

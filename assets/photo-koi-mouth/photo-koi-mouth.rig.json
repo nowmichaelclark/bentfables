@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-koi-mouth",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        422,
+        491
+      ],
+      "at": [
+        685,
+        581
+      ],
+      "z": 4
+    },
+    {
+      "name": "fin_l",
+      "file": "parts/fin_l.png",
+      "parent": "body",
+      "pin": [
+        437,
+        157
+      ],
+      "at": [
+        208,
+        485
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    }
+  ]
+}

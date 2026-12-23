@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "marsh-hen",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        30,
+        32
+      ],
+      "at": [
+        501,
+        330
+      ],
+      "z": 3,
+      "limit": [
+        -12,
+        16
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        316,
+        210
+      ],
+      "at": [
+        575,
+        216
+      ],
+      "z": 4
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        324,
+        28
+      ],
+      "at": [
+        303,
+        407
+      ],
+      "z": 5,
+      "limit": [
+        -16,
+        16
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        306,
+        152
+      ],
+      "at": [
+        71,
+        169
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

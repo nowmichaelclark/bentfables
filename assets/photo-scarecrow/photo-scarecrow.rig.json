@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-scarecrow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        105,
+        238
+      ],
+      "at": [
+        286,
+        393
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm_left",
+      "file": "parts/arm_left.png",
+      "parent": "body",
+      "pin": [
+        129,
+        41
+      ],
+      "at": [
+        25,
+        52
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        14
+      ]
+    },
+    {
+      "name": "arm_right",
+      "file": "parts/arm_right.png",
+      "parent": "body",
+      "pin": [
+        43,
+        46
+      ],
+      "at": [
+        174,
+        43
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        64,
+        114
+      ],
+      "at": [
+        97,
+        31
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

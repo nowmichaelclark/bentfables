@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "reeds-photo-long",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        2590,
+        217
+      ],
+      "at": [
+        2590,
+        217
+      ],
+      "z": 4
+    }
+  ]
+}

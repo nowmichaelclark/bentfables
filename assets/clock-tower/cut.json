@@ -1,0 +1,25 @@
+{
+  "figure": "clock-tower",
+  "source": {
+    "path": "~/.cache/bentfables/sources/clock-tower-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/French-church/53499.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "93aca3f70425f2bc4aa98a0e1d15698c4034ade11f6e8d3433011b00e5eb78fe"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "db9c09d2290977eb19c5d714f1ba4dc1cdc1ce1f82da94df6ff52e6b59d92608"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

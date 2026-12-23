@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cracked-bell",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        472,
+        253
+      ],
+      "at": [
+        478,
+        259
+      ],
+      "z": 4
+    },
+    {
+      "name": "bell",
+      "file": "parts/bell.png",
+      "parent": "body",
+      "pin": [
+        437,
+        111
+      ],
+      "at": [
+        456,
+        312
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

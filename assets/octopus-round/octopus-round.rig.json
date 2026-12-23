@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "octopus-round",
+  "parts": [
+    {
+      "name": "armt",
+      "file": "parts/armt.png",
+      "parent": "body",
+      "pin": [
+        202,
+        282
+      ],
+      "at": [
+        367,
+        138
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "armr",
+      "file": "parts/armr.png",
+      "parent": "body",
+      "pin": [
+        37,
+        336
+      ],
+      "at": [
+        458,
+        170
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "arml",
+      "file": "parts/arml.png",
+      "parent": "body",
+      "pin": [
+        262,
+        119
+      ],
+      "at": [
+        260,
+        130
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        376,
+        257
+      ],
+      "at": [
+        395,
+        455
+      ],
+      "z": 4
+    },
+    {
+      "name": "mantle",
+      "file": "parts/mantle.png",
+      "parent": "body",
+      "pin": [
+        85,
+        74
+      ],
+      "at": [
+        375,
+        352
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

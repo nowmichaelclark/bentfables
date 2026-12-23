@@ -1,0 +1,25 @@
+{
+  "figure": "bird-claw",
+  "source": {
+    "path": "~/.cache/bentfables/sources/bird-claw-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Crows-foot/69512.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "00979fd0a9154231c21544973d427ed99d8693562926ad1bedcced5eac5ccbbb"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "e83e6bf9b82a46342d685ec54d6630471aa1b53ca6979f0c8993bec5b743373f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

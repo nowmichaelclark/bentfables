@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "puppet-theater",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        578,
+        495
+      ],
+      "at": [
+        626,
+        535
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "basketball-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        359,
+        656
+      ],
+      "at": [
+        374,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

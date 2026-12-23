@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sousaphone-player",
+  "parts": [
+    {
+      "name": "bell",
+      "file": "parts/bell.png",
+      "parent": "body",
+      "pin": [
+        95,
+        365
+      ],
+      "at": [
+        512,
+        -104
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        389,
+        308
+      ],
+      "at": [
+        403,
+        803
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        104,
+        230
+      ],
+      "at": [
+        455,
+        86
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

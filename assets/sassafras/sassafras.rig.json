@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sassafras",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        63,
+        67
+      ],
+      "at": [
+        650,
+        975
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        607,
+        917
+      ],
+      "at": [
+        37,
+        9
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

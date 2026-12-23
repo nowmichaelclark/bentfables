@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "ink-rooster-well",
+ "parts": [
+  {
+   "name": "p",
+   "file": "ink-rooster-well-p.png",
+   "pin": [
+    137,
+    330
+   ],
+   "at": [
+    145,
+    890
+   ],
+   "z": 0
+  }
+ ]
+}

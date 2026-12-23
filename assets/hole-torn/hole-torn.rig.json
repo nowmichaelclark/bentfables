@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hole-torn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        370,
+        258
+      ],
+      "at": [
+        376,
+        264
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shaggy-beast",
+  "parts": [
+    {
+      "name": "trunk",
+      "file": "parts/trunk.png",
+      "parent": "body",
+      "pin": [
+        50,
+        37
+      ],
+      "at": [
+        901,
+        298
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        466,
+        479
+      ],
+      "at": [
+        554,
+        493
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        274,
+        158
+      ],
+      "at": [
+        200,
+        163
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "porch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        477,
+        259
+      ],
+      "at": [
+        482,
+        259
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "figure": "rope-length",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rope-length-flat.png",
+    "page": "https://www.loc.gov/item/2017719629/",
+    "author": "John Vachon",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "c3a640df787f859ca105078b8ee1c3076a0ae03dcbc018956cb54f7ff78c5aae"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "40d4fec5bb7d480e1ce5774c2e072cfed27ea606b79864cff8a8024b52131cd2"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

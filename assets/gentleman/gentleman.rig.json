@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "gentleman",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        96,
+        97
+      ],
+      "at": [
+        273,
+        1343
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        105,
+        101
+      ],
+      "at": [
+        513,
+        1341
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        382,
+        674
+      ],
+      "at": [
+        445,
+        934
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        116,
+        278
+      ],
+      "at": [
+        394,
+        21
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "cane_arm",
+      "file": "parts/cane_arm.png",
+      "parent": "body",
+      "pin": [
+        110,
+        71
+      ],
+      "at": [
+        687,
+        583
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        6
+      ]
+    }
+  ]
+}

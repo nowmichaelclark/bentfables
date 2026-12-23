@@ -1,0 +1,25 @@
+{
+  "figure": "apple-cut",
+  "source": {
+    "path": "~/.cache/bentfables/sources/apple-cut-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Sliced-apple-vector-drawing/4573.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "7edd402fe877ad2f49df1d1a286dc5012cc1c60bfe4f406003c579cb5def8de7"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "4e8dbbec75c5565e70abb81944f9a1adee4061ee323dde2abbf159fe38ed63df"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

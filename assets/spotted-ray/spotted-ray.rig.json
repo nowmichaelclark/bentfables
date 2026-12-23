@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spotted-ray",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        199,
+        278
+      ],
+      "at": [
+        481,
+        278
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        125,
+        137
+      ],
+      "at": [
+        390,
+        289
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "parent": "body",
+      "pin": [
+        287,
+        130
+      ],
+      "at": [
+        6,
+        289
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        220,
+        120
+      ],
+      "at": [
+        217,
+        518
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    }
+  ]
+}

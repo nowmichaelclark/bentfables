@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roadster-side",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        308
+      ],
+      "at": [
+        669,
+        323
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        141,
+        140
+      ],
+      "at": [
+        145,
+        463
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        145,
+        145
+      ],
+      "at": [
+        1055,
+        461
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

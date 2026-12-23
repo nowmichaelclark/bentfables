@@ -1,0 +1,44 @@
+{
+  "figure": "drum",
+  "source": {
+    "path": "~/.cache/bentfables/sources/drum-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Vector-image-of-drum/6009.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "c6d2a5647d5950afc16b9baab88c5859f0a36364f03b227af3156f23a201af44"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0eb2c494c794a36489319c209cd1e26913a9e47d697e22f797dec82de77d26a5"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1074,
+        -14
+      ],
+      [
+        1436,
+        -14
+      ],
+      [
+        1436,
+        1230
+      ],
+      [
+        1074,
+        1230
+      ]
+    ]
+  ]
+}

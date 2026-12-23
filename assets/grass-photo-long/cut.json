@@ -1,0 +1,25 @@
+{
+  "figure": "grass-photo-long",
+  "source": {
+    "path": "~/.cache/bentfables/sources/grass-photo-long-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-03pd2985",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "84421fdadd92122e364a813fee000bb98aa02758d036c7c0d6bb8d6325430b6e"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "eedf4a5313293f44582f2e8950955253eb0ade56446ac7845a99d49d214bab96"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

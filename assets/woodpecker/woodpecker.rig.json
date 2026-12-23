@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "woodpecker",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        243,
+        121
+      ],
+      "at": [
+        443,
+        1111
+      ],
+      "z": 3,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        441,
+        691
+      ],
+      "at": [
+        612,
+        1164
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        414,
+        365
+      ],
+      "at": [
+        501,
+        39
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

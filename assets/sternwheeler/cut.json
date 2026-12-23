@@ -1,0 +1,72 @@
+{
+  "figure": "sternwheeler",
+  "source": {
+    "path": "~/.cache/bentfables/sources/sternwheeler-flat.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Stern-Wheeler_(PSF).png",
+    "author": "Pearson Scott Foresman",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "b4e9300b65f035536ac8441757b855b5e10d692265cb4841569f20ac68c0dfb9"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false,
+    "jointed": "7b5d84528d16887cfd1eaf3f69df9b10e03b3bc7d1cc330ef4986f69a1cebb11"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        0,
+        1478
+      ],
+      [
+        365,
+        1459
+      ],
+      [
+        384,
+        1757
+      ],
+      [
+        1133,
+        1795
+      ],
+      [
+        1190,
+        1891
+      ],
+      [
+        1344,
+        1805
+      ],
+      [
+        1776,
+        1498
+      ],
+      [
+        1776,
+        1344
+      ],
+      [
+        1920,
+        1344
+      ],
+      [
+        1920,
+        2573
+      ],
+      [
+        0,
+        2573
+      ]
+    ]
+  ]
+}

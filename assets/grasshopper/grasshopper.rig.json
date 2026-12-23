@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grasshopper",
+  "parts": [
+    {
+      "name": "mid_leg",
+      "file": "parts/mid_leg.png",
+      "parent": "body",
+      "pin": [
+        57,
+        58
+      ],
+      "at": [
+        684,
+        439
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        866,
+        351
+      ],
+      "at": [
+        1046,
+        421
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        316,
+        276
+      ],
+      "at": [
+        252,
+        362
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

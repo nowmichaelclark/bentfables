@@ -1,0 +1,25 @@
+{
+  "figure": "splash-fan",
+  "source": {
+    "path": "~/.cache/bentfables/sources/splash-fan-flat.png",
+    "page": "https://www.gutenberg.org/ebooks/39831",
+    "author": "A. M. Worthington (A Study of Splashes, 1908)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "4fc7b455ead89bf8ab0b4ef0b5d0e1261ba76bf530c5ced63f95994257bfce6f"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "12614cfbdbedc48c6d7d092973265b6b33a93a8269245fc2f4108a61762a8a4c"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

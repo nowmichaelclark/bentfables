@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "laughing-head",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        555,
+        655
+      ],
+      "at": [
+        570,
+        670
+      ],
+      "z": 4
+    }
+  ]
+}

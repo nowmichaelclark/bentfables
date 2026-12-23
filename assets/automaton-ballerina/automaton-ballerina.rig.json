@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "automaton-ballerina",
+  "parts": [
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        126,
+        228
+      ],
+      "at": [
+        126,
+        55
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        116,
+        55
+      ],
+      "at": [
+        248,
+        477
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        305,
+        267
+      ],
+      "at": [
+        319,
+        454
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        112,
+        136
+      ],
+      "at": [
+        203,
+        44
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "passionflower",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        476,
+        444
+      ],
+      "at": [
+        476,
+        444
+      ],
+      "z": 4
+    }
+  ]
+}

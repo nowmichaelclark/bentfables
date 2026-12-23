@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snipe",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        265,
+        61
+      ],
+      "at": [
+        733,
+        1044
+      ],
+      "z": 2,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        268,
+        68
+      ],
+      "at": [
+        478,
+        1044
+      ],
+      "z": 3,
+      "limit": [
+        -20,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        683,
+        549
+      ],
+      "at": [
+        1131,
+        887
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        521,
+        328
+      ],
+      "at": [
+        195,
+        104
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        12
+      ]
+    }
+  ]
+}

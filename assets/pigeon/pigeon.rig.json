@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pigeon",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        305,
+        140
+      ],
+      "at": [
+        92,
+        581
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "legs",
+      "file": "parts/legs.png",
+      "parent": "body",
+      "pin": [
+        105,
+        65
+      ],
+      "at": [
+        515,
+        581
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        432,
+        338
+      ],
+      "at": [
+        663,
+        506
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        115,
+        198
+      ],
+      "at": [
+        742,
+        37
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

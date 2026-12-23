@@ -1,0 +1,25 @@
+{
+  "figure": "fairy-castle",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fairy-castle-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Neuschwanstein-castle-in-black-and-white-vector-clip-art/26996.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "6824f81ef34ed93c720e976bea67e0ed0fb10fa45d61a2cf1bc4b271849a2ebf"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "a5d3302437ac10c104010eac9fcdd3629852157487830697420dbb9fa6d7a646"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

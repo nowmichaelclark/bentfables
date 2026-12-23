@@ -1,0 +1,25 @@
+{
+  "figure": "scroll-ribbon",
+  "source": {
+    "path": "~/.cache/bentfables/sources/scroll-ribbon-flat.png",
+    "page": "https://archive.org/details/specimenbookofel00paci",
+    "author": "Pacific Press (Specimen Book of Electrotypes, 1885)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "08e6ce8e5688a9da32b1d4a72f437af8cf26e8403b863fb9334545417fb39d00"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "d9366b4d2d1e23babf49f2956c0c50a9eddc62efc8005a8e05f8fc27cc0add09"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

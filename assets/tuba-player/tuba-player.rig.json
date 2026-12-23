@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "tuba-player",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        410,
+        491
+      ],
+      "at": [
+        479,
+        523
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        102,
+        197
+      ],
+      "at": [
+        488,
+        310
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

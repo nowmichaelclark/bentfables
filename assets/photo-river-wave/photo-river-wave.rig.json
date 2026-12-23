@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-river-wave",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        821,
+        478
+      ],
+      "at": [
+        827,
+        484
+      ],
+      "z": 4
+    }
+  ]
+}

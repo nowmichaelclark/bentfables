@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fisherman",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        286,
+        366
+      ],
+      "at": [
+        718,
+        572
+      ],
+      "z": 4
+    },
+    {
+      "name": "rod_arm",
+      "file": "parts/rod_arm.png",
+      "parent": "body",
+      "pin": [
+        169,
+        192
+      ],
+      "at": [
+        144,
+        70
+      ],
+      "z": 5,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        119,
+        157
+      ],
+      "at": [
+        218,
+        81
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "net_arm",
+      "file": "parts/net_arm.png",
+      "parent": "body",
+      "pin": [
+        332,
+        56
+      ],
+      "at": [
+        346,
+        216
+      ],
+      "z": 6,
+      "limit": [
+        -10,
+        14
+      ]
+    }
+  ]
+}

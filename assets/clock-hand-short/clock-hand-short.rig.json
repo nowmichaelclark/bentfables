@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clock-hand-short",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        161,
+        70
+      ],
+      "at": [
+        167,
+        76
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "figure": "phonograph",
+  "source": {
+    "path": "~/.cache/bentfables/sources/phonograph-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Victrola-IV-phonograph/78690.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "3cc29f5265eeb6fb58ac7e7952e4a073c40f499adbc540bfe2658c875c58edcb"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "bcba4b202acfc319f05e66100dd6fb4e36be7da00d92b152f766b2c116456b60"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": [
+    [
+      [
+        1278,
+        -16
+      ],
+      [
+        1659,
+        -16
+      ],
+      [
+        1659,
+        904
+      ],
+      [
+        1278,
+        904
+      ]
+    ]
+  ]
+}

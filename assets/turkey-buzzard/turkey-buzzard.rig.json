@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "turkey-buzzard",
+  "parts": [
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        271,
+        60
+      ],
+      "at": [
+        395,
+        1720
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        263,
+        66
+      ],
+      "at": [
+        736,
+        1739
+      ],
+      "z": 3,
+      "limit": [
+        -15,
+        15
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        727,
+        1103
+      ],
+      "at": [
+        1071,
+        1495
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        396,
+        465
+      ],
+      "at": [
+        194,
+        107
+      ],
+      "z": 6,
+      "limit": [
+        -12,
+        12
+      ]
+    }
+  ]
+}

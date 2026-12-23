@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "streetcar",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        440,
+        216
+      ],
+      "at": [
+        508,
+        303
+      ],
+      "z": 4
+    }
+  ]
+}

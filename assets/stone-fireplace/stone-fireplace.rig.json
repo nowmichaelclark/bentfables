@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stone-fireplace",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        626,
+        415
+      ],
+      "at": [
+        632,
+        421
+      ],
+      "z": 4
+    }
+  ]
+}

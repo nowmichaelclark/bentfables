@@ -1,0 +1,25 @@
+{
+  "figure": "photo-candle-flame",
+  "source": {
+    "path": "~/.cache/bentfables/sources/photo-candle-flame-flat.png",
+    "page": "https://images.nasa.gov/details/GRC-1998-C-00485",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "d1bcfefb1cad7b89fb3201cfac51d096d33d9e42b9cc232823064b0c56a2401a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "0fbd8eb2b5bad49e42ba110f9ef0020d920b6e5e3a551421eda081efb6b2eacc"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

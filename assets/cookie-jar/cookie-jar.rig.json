@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cookie-jar",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        612,
+        548
+      ],
+      "at": [
+        619,
+        554
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "ivy",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        206,
+        212
+      ],
+      "at": [
+        210,
+        214
+      ],
+      "z": 4
+    }
+  ]
+}

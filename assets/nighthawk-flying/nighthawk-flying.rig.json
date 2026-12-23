@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "nighthawk-flying",
+  "parts": [
+    {
+      "name": "farwing",
+      "file": "parts/farwing.png",
+      "parent": "body",
+      "pin": [
+        95,
+        132
+      ],
+      "at": [
+        310,
+        37
+      ],
+      "z": 1,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        611,
+        350
+      ],
+      "at": [
+        154,
+        85
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        326,
+        165
+      ],
+      "at": [
+        820,
+        455
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sumac",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        289,
+        146
+      ],
+      "at": [
+        445,
+        1245
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        536,
+        1104
+      ],
+      "at": [
+        382,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

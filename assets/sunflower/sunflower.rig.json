@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunflower",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        469,
+        493
+      ],
+      "at": [
+        491,
+        762
+      ],
+      "z": 4
+    },
+    {
+      "name": "bud",
+      "file": "parts/bud.png",
+      "parent": "body",
+      "pin": [
+        176,
+        250
+      ],
+      "at": [
+        181,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "flower",
+      "file": "parts/flower.png",
+      "parent": "body",
+      "pin": [
+        197,
+        461
+      ],
+      "at": [
+        468,
+        211
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

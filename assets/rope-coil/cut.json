@@ -1,0 +1,25 @@
+{
+  "figure": "rope-coil",
+  "source": {
+    "path": "~/.cache/bentfables/sources/rope-coil-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Black-and-white-lineart-vector-illustration-of-rope/24541.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "0967888740900860ab355068e290135f9df6c58209ae6b68376e160d6368255a"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "529851ea9e04c9f7afa0ec183a2e94b464d05d0a7fef4ffae0c10ba5ab6c756f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

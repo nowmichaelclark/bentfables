@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "belle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        427,
+        323
+      ],
+      "at": [
+        502,
+        487
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        75,
+        142
+      ],
+      "at": [
+        330,
+        18
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    }
+  ]
+}

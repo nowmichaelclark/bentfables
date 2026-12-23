@@ -1,0 +1,25 @@
+{
+  "figure": "cannon-ornate",
+  "source": {
+    "path": "~/.cache/bentfables/sources/cannon-ornate-flat.png",
+    "page": "https://publicdomainvectors.org/en/free-clipart/Cannon-drawing/46984.html",
+    "author": "publicdomainvectors.org (author not named)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "a1372263da613edea6515adc7cbed504b8ae315afa6ff04b29cdbb72a4ca15e9"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "ceb7f00bbe1a6ce6a56b4033555a1620a40c5b9b8b0492a2a46458f02c41107f"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

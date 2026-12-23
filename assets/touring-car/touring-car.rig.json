@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "touring-car",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        655,
+        272
+      ],
+      "at": [
+        671,
+        286
+      ],
+      "z": 4
+    },
+    {
+      "name": "wheel_front",
+      "file": "parts/wheel_front.png",
+      "parent": "body",
+      "pin": [
+        139,
+        138
+      ],
+      "at": [
+        146,
+        407
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    },
+    {
+      "name": "wheel_back",
+      "file": "parts/wheel_back.png",
+      "parent": "body",
+      "pin": [
+        139,
+        137
+      ],
+      "at": [
+        1039,
+        409
+      ],
+      "z": 6,
+      "limit": [
+        -180,
+        180
+      ]
+    }
+  ]
+}

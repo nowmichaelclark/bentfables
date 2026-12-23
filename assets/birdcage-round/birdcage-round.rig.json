@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "birdcage-round",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        472,
+        631
+      ],
+      "at": [
+        477,
+        635
+      ],
+      "z": 4
+    }
+  ]
+}

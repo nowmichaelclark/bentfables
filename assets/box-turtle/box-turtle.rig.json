@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "box-turtle",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        78,
+        161
+      ],
+      "at": [
+        687,
+        210
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        10
+      ]
+    },
+    {
+      "name": "hind_leg",
+      "file": "parts/hind_leg.png",
+      "parent": "body",
+      "pin": [
+        120,
+        90
+      ],
+      "at": [
+        130,
+        326
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        12
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        364,
+        193
+      ],
+      "at": [
+        373,
+        201
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        49,
+        48
+      ],
+      "at": [
+        658,
+        268
+      ],
+      "z": 5,
+      "limit": [
+        -11,
+        15
+      ]
+    }
+  ]
+}

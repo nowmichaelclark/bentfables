@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "saxophone",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        392,
+        741
+      ],
+      "at": [
+        470,
+        852
+      ],
+      "z": 4
+    }
+  ]
+}

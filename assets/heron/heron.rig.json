@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "heron",
+  "parts": [
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "parent": "body",
+      "pin": [
+        67,
+        42
+      ],
+      "at": [
+        502,
+        739
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "parent": "body",
+      "pin": [
+        151,
+        39
+      ],
+      "at": [
+        441,
+        727
+      ],
+      "z": 3,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        430,
+        474
+      ],
+      "at": [
+        507,
+        733
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        250,
+        250
+      ],
+      "at": [
+        646,
+        29
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

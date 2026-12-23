@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "beech-tree",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        110,
+        99
+      ],
+      "at": [
+        495,
+        1054
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        406,
+        912
+      ],
+      "at": [
+        96,
+        5
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

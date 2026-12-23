@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-hillside",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        612,
+        436
+      ],
+      "at": [
+        618,
+        442
+      ],
+      "z": 4
+    }
+  ]
+}

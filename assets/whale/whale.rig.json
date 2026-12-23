@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "whale",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        799,
+        225
+      ],
+      "at": [
+        799,
+        414
+      ],
+      "z": 4
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        56,
+        130
+      ],
+      "at": [
+        1584,
+        283
+      ],
+      "z": 5,
+      "limit": [
+        -12,
+        12
+      ]
+    },
+    {
+      "name": "flipper",
+      "file": "parts/flipper.png",
+      "parent": "body",
+      "pin": [
+        35,
+        119
+      ],
+      "at": [
+        643,
+        349
+      ],
+      "z": 6,
+      "limit": [
+        -15,
+        15
+      ]
+    }
+  ]
+}

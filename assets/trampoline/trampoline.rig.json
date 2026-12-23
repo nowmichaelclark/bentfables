@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "trampoline",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        475,
+        225
+      ],
+      "at": [
+        477,
+        609
+      ],
+      "z": 4
+    }
+  ]
+}
