@@ -9,6 +9,7 @@ mod app;
 mod backdrop;
 mod commons;
 mod cut;
+mod library;
 mod puppet;
 mod scene_cmd;
 
@@ -25,6 +26,7 @@ usage: bent                          open the app (the same as bent app)
        bent cut mask|parts|sheet|props|bigger <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
        bent scene list|show|check|key|cast|camera ...   (bent scene --help)
+       bent library find|check ...   (bent library --help)
        bent commons <link> [--no-download]   (bent commons --help)
 
   --out FILE     write the MP4 (the draft, 960 x 720, unless --master)
@@ -157,6 +159,17 @@ fn main() {
             }
             eprintln!("{}", commons::USAGE);
             std::process::exit(if e.is_empty() { 2 } else { 1 });
+        }
+        return;
+    }
+    if first.as_deref() == Some("library") {
+        if let Err(e) = library::main(std::env::args().skip(2).collect()) {
+            if !e.is_empty() {
+                eprintln!("bent library: {e}");
+                std::process::exit(1);
+            }
+            eprintln!("{}", library::USAGE);
+            std::process::exit(2);
         }
         return;
     }

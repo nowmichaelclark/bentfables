@@ -77,6 +77,10 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         }
         ["check", scene] => {
             let problems = check(Path::new(scene))?;
+            // What looks wrong is a question for the eye, not an error.
+            for l in crate::library::looks(Path::new(scene))? {
+                println!("look: {l}");
+            }
             if problems.is_empty() {
                 println!("check: no problems");
                 Ok(())

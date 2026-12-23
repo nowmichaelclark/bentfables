@@ -25,16 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-041 The library
-
-`bent library find [words] [--kind K] [--faces left|right] [--for BACKGROUND]`
-prints the names and the kinds of the figures that fit. The app gets a
-Library panel with small pictures, a search box and "fits this
-background". It has a button for each kind: stands, cut at the waist,
-perches, flies, on water, background. A click adds the figure to the scene. `bent scene
-check` also gives the warnings of `tools/uses.py`. Done when 1295 figures
-scroll with no stutter on the laptop and both sides give the same list.
-
 ## B-043 Ready moves
 
 A list of moves that write plain keys: hop, land, get ready, look twice,

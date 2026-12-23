@@ -52,7 +52,7 @@ picture is the video.
 | "The background moves too much" | `bent scene cast depth <scene> background 0.2` |
 | "He should look up there" | `bent scene key pose` or `key add`, on the head |
 | "Later", "earlier" | `bent scene key move`, one key at a time |
-| "Another puppet" | `cast remove`, then `cast add` with another rig |
+| "Another puppet" | `bent library find <word>`, then `cast remove` and `cast add` |
 | "Slower music" | the `music` line: `bpm=80` |
 
 ## The scripts in `tools/shots/`

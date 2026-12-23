@@ -22,6 +22,7 @@ mod commons;
 mod cutout;
 mod joint;
 mod key_edit;
+mod library_panel;
 mod new_scene;
 mod parts;
 mod scenes;
@@ -33,6 +34,7 @@ mod window_tests;
 
 use crate::puppet::{self, Act, Session};
 use eframe::egui;
+pub use scenes::root;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
@@ -83,6 +85,8 @@ struct App {
     new_scene: Option<new_scene::Form>,
     /// Scene > Open: the box for a path outside `scenes/` (D33).
     path_box: scenes::PathBox,
+    /// The Library panel, when it is open (B-041).
+    library: Option<library_panel::Panel>,
     /// Claude's copy of the open scene (B-039, D21).
     claude: claude::Claude,
     last: Instant,
@@ -134,6 +138,7 @@ impl App {
             cutout: None,
             new_scene: None,
             path_box: scenes::PathBox::default(),
+            library: None,
             claude: claude::Claude::default(),
             last: Instant::now(),
         }
@@ -258,6 +263,15 @@ impl App {
         }
     }
 
+    /// Adds a figure of the library, or takes a background of it.
+    fn add_entry(&mut self, e: &crate::library::Entry) {
+        if !e.is_background() {
+            return self.add_puppet(&e.rig);
+        }
+        let Some(s) = &mut self.session else { return };
+        self.error = s.set_background(&e.rig).err();
+    }
+
     fn menu(&mut self, ui: &mut egui::Ui) {
         let has_scene = self.session.is_some();
         let puppet = self.mode == Mode::Puppet && has_scene;
@@ -358,6 +372,20 @@ impl App {
                     }
                 }
             });
+            let open = self.library.is_some();
+            if ui
+                .selectable_label(open, "Library")
+                .on_hover_text("Find a figure or a background, and add it to the scene")
+                .clicked()
+            {
+                self.library = None;
+                if !open {
+                    match library_panel::Panel::open(&self.root, ui.ctx()) {
+                        Ok(p) => self.library = Some(p),
+                        Err(e) => self.error = Some(e),
+                    }
+                }
+            }
             ui.menu_button("Cut out", |ui| {
                 let free = self.backdrop.is_none() && self.cutout.is_none();
                 let b = egui::Button::new("New puppet from a photo ...");
@@ -756,6 +784,17 @@ impl App {
                 self.set_mode(Mode::Camera);
             }
         }
+        // The library at the left (B-041).
+        if let Some(lib) = &mut self.library {
+            let add = egui::Panel::left("library")
+                .resizable(true)
+                .default_size(300.0)
+                .show(ui, |ui| lib.show(ui, self.session.as_ref()))
+                .inner;
+            if let Some(e) = add {
+                self.add_entry(&e);
+            }
+        }
         // The joint view beside the stage (B-024, D19). It shows the
         // picture of the last step.
         if self.mode == Mode::Puppet
@@ -787,7 +826,11 @@ impl App {
                 });
                 return;
             };
-            let mut input = self.view.show(ui, s, self.mode, self.pending.is_none());
+            // A text box (the search of the library) keeps the keys.
+            let typing = ctx.text_edit_focused();
+            let mut input = self
+                .view
+                .show(ui, s, self.mode, self.pending.is_none() && !typing);
             if self.mode != Mode::Camera {
                 s.set_view(self.view.zoom());
             }

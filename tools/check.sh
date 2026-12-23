@@ -19,5 +19,5 @@ if [ ${#py[@]} -gt 0 ]; then
 fi
 python3 tools/check-plan.py
 python3 tools/check-docs.py
-python3 tools/uses.py
+# cargo test checks assets/uses.txt (`bent library check`, B-041).
 echo "check.sh: all checks pass"
