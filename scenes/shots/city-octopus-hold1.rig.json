@@ -1,13 +1,13 @@
 {
  "format": "bentfables-rig 1",
- "name": "city-octopus-armb",
+ "name": "city-octopus-hold1",
  "parts": [
   {
    "name": "a",
-   "file": "city-octopus-armb-a.png",
+   "file": "city-octopus-hold1-a.png",
    "pin": [
-    115,
-    205
+    111,
+    201
    ],
    "at": [
     115,

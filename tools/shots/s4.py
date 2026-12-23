@@ -5,6 +5,21 @@ def early(s,d):
     for m in s.cast:
         a=list(m['_']);a[4]=sh(a[4]);a[5]={k:({**v,'f':sh(v['f'])} if isinstance(v,dict) and 'f' in v else sh(v) if callable(v) else v) for k,v in a[5].items()};m['_']=tuple(a)
     s.cam=sh(s.cam)
+def onbeat(s,*hits):
+    """Bend the clock of the shot a little, so that each hit (its time as seen now) comes on the nearest half beat of the sound. The first beat sounds at 0.085 s."""
+    h=30/float(s.d['music']['request'].split('=')[1]);P=[(0,0)]
+    for t in hits:
+        n=.085+round((t-.085)/h)*h;a,b=P[-1]
+        if n>a+.05 and .7<(t-b)/(n-a)<1.45:P.append((n,t))
+    def g(t):
+        for (a,b),(c,d) in zip(P,P[1:]):
+            if t<=c:return b+(d-b)*(t-a)/(c-a)
+        return P[-1][1]+t-P[-1][0]
+    sh=lambda f:(lambda t:f(g(t)))
+    for m in s.cast:
+        a=list(m['_']);a[4]=sh(a[4]);a[5]={k:({**v,'f':sh(v['f'])} if isinstance(v,dict) and 'f' in v else sh(v) if callable(v) else v) for k,v in a[5].items()};m['_']=tuple(a)
+    s.cam=sh(s.cam);Q=[(b,a) for a,b in P]
+    s.cuts=[next((a+(c-a)*(q-b)/(d-b) for (b,a),(d,c) in zip(Q,Q[1:]) if q<=d),q-Q[-1][0]+Q[-1][1]) for q in s.cuts]
 @shot
 def teapot_boil():
     s=Shot('teapot-boil',9.6,.86,(90,132));s.bg('kitchen',quiet=False,depth=1,scale=1);go=4.3;lt=6.7;tb=7.75;tl=8.45
@@ -132,7 +147,7 @@ def cuckoo_head():
     ne=cutpoly(flat('ostrich'),[(690,0),(960,0),(960,300),(925,400),(840,400),(690,150)]);N=lambda t:ss(6.7,8.1,t)-ss(9.2,9.5,t)
     pic(s,'neck',[('n',ne,(880,400),0)],x=P(430,224)[0],y=P(430,224)[1]+60,h=900,f=lambda t:dict(y=980*(1-N(t)),turn=(5*sin(t*2.4)-9*ss(8.4,8.6,t)*(1-ss(9.0,9.2,t))),show=6.0<t<9.6,sx=1),z=2,rate=30)
     for i in range(3):leaf(s,LV[3],0,0,10,lambda t:dict(show=False),z=0) if 0 else None
-    s.cam=lambda t:(1440,mix(1230,1020,ss(1.2,2.2,t))-130*ss(6.6,8.0,t)*(1-ss(9.3,9.8,t)),mix(1.32,1.02,ss(1.2,2.2,t))-.06*ss(6.6,8.0,t));s.save()
+    s.cam=lambda t:(1440,mix(1230,1020,ss(1.2,2.2,t))-130*ss(6.6,8.0,t)*(1-ss(9.3,9.8,t)),mix(1.32,1.02,ss(1.2,2.2,t))-.06*ss(6.6,8.0,t));onbeat(s,1.97,3.63,4.43,9.43);s.save()
 @shot
 def spider_hound():
     s=Shot('spider-hound',10,.88,(9,84));s.bg('parlor',quiet=True,depth=.5,scale=1.3)
@@ -149,7 +164,7 @@ def spider_hound():
         return r
     s.put('basset-hound',860,2090,1330,(.5,1),f=dog,parts=dict(tail=lambda t:15*sin(t*9)*(1.8<t<4.2)+15*sin(t*12)*(5<t<6.3)-15*ss(6.8,7.4,t),head=lambda t:clamp(-6*(1-ss(.4,1.4,t))+7*ss(2.8,3.6,t)*(1-ss(4.2,4.4,t))-7*ss(4.3,4.5,t)*(1-ss(5.2,5.6,t))-7*ss(6.5,7.3,t),-7,7),front_leg=lambda t:12*sin((t-go)*30)*(t>go),hind_leg=lambda t:-12*sin((t-go)*30)*(t>go)),z=1,rate=30)
     s.put('photo-smoke-low',900,2080,170,'foot',f=lambda t:dict(x=-300*max(0,t-go),s=.4+1.2*ss(go,go+.5,t)*(1-ss(go+.6,go+1.4,t)),show=t>go+.05),z=3,rate=30)
-    s.cam=lambda t:(mix(1440,1560,ss(1,3.5,t))-100*ss(4.3,4.8,t),mix(1080,1200,ss(1,3.5,t))-120*ss(5.8,7.2,t),mix(1.05,1.36,ss(1,3.6,t))-.34*ss(5.8,7.2,t));s.save()
+    s.cam=lambda t:(mix(1440,1560,ss(1,3.5,t))-100*ss(4.3,4.8,t),mix(1080,1200,ss(1,3.5,t))-120*ss(5.8,7.2,t),mix(1.05,1.36,ss(1,3.6,t))-.34*ss(5.8,7.2,t));onbeat(s,4.27,8.53);s.save()
 
 @shot
 def owl_choir():
@@ -198,7 +213,7 @@ def hammock_nap():
     wf=lambda ph:dict(f=lambda t:dict(scale=((flap(.25,6)['f'](t)['scale'][0] if not 6.85<t<SN else .55+.4*sin(t*4)),1)),rate=30)
     for i in range(3):puff(s,'photo-smoke-low',SN+.03*i,985,765,90,720+160*i,70*(i-1),.6,1.1,z=6)
     s.put('monarch' if os.path.exists(A+'monarch') else 'butterfly',2500,900,170,'mid',f=bfly,parts=dict(wing_left=wf(0),wing_right=wf(0)),z=7,rate=30)
-    s.cam=lambda t:(mix(1720,1440,ss(2.2,5.2,t)),mix(1080,1130,ss(2.2,5.2,t)),mix(2.35,.98,ss(2.0,5.4,t)));s.save()
+    s.cam=lambda t:(mix(1720,1440,ss(2.2,5.2,t)),mix(1080,1130,ss(2.2,5.2,t)),mix(2.35,.98,ss(2.0,5.4,t)));onbeat(s,0.50,1.57,2.47,8.07);s.save()
 
 @shot
 def owl_moth():
@@ -238,7 +253,7 @@ def moth_kaleidoscope():
     shut=lambda t:ss(9.65,9.8,t)
     s.put('open-mouth',1440,1080,620,'mid',f=lambda t:dict(s=max(.01,ss(7.1,7.4,t)+.12*spring(t-7.4,3,4)+1.3*ss(8.0,9.2,t)+7.5*ss(9.7,11.5,t)**2),sy=1-.55*pulse(t,9.5,7),turn=3*sin(t*13)*(8<t<9.6),show=t>=7.1),z=9,rate=30)
     s.put('sulphur-butterfly',1440,1080,260,'mid',f=lambda t:(lambda u:dict(x=60*sin(5*u),y=40-60*u+30*sin(9*u),s=.1+2.6*u*u+.3*u,turn=12*sin(5*u),show=t>10.6))(max(0,t-10.6)),z=22,rate=30)
-    s.cam=lambda t:(1440,1080,mix(1.9,.93,ss(0,4.6,t))+.1*ss(5.5,7,t)-.03*pulse(t,7.1,4));s.save()
+    s.cam=lambda t:(1440,1080,mix(1.9,.93,ss(0,4.6,t))+.1*ss(5.5,7,t)-.03*pulse(t,7.1,4));onbeat(s,7.10,9.50,10.63);s.save()
 
 @shot
 def skirt_secret():
@@ -257,7 +272,7 @@ def skirt_secret():
     s.put('gentleman',2470,2080,1760,f=lambda t:dict(turn=1.0*sin(t*2)-9*ss(run+.35,run+.6,t)*(1-ss(7.6,8.2,t))+(0),x=60*ss(run+.35,run+.6,t)),parts=dict(head=lambda t:7*ss(4.9,5.1,t)-14*ss(run+.4,run+.7,t),cane_arm=lambda t:-8*ss(4.9,5.1,t)),z=0,flip=False,rate=30)
     for i in range(5):s.put('sulphur-butterfly',2200+i*70,900,10,f=lambda t:dict(show=False)) if 0 else None
     s.put('ostrich',0,Y+20,1420,f=lambda t:dict(x=path([(7.0,-700),(9.3,1130),(10.4,1130)],t)[0],y=-26*abs(sin(t*9))*(t<9.2),turn=2.5*sin(t*9)*(t<9.2)),parts=dict(head=lambda t:-6*ss(9.4,9.6,t)+6*ss(9.9,10.1,t)*1.6,tail=lambda t:7*sin(t*12)),z=4,rate=30,name='other')
-    s.cam=lambda t:(1440-60*ss(2,4,t),mix(1080,1130,ss(3.4,4.8,t))-90*ss(4.6,4.95,t)+50*ss(6.6,7.6,t),mix(1.02,1.03,ss(3.4,4.8,t))-.08*ss(6.4,7.4,t));s.save()
+    s.cam=lambda t:(1440-60*ss(2,4,t),mix(1080,1130,ss(3.4,4.8,t))-90*ss(4.6,4.95,t)+50*ss(6.6,7.6,t),mix(1.02,1.03,ss(3.4,4.8,t))-.08*ss(6.4,7.4,t));onbeat(s,3.80,4.73,5.97);s.save()
 @shot
 def portrait_sneeze():
     s=Shot('portrait-sneeze',9.6,.9,(61,72));s.bg('parlor',quiet=True,depth=1,scale=2.9);bgmove(s,-900,900)
@@ -273,35 +288,7 @@ def portrait_sneeze():
     r=random.Random(8)
     for i in range(14):puff(s,'photo-smoke-billow' if i%2 else 'photo-cloud-big',sn+.015*i,X+r.uniform(-100,100),Y+380,360,r.uniform(-1900,1900),r.uniform(100,900),1.1,1.5,z=7,spin=r.uniform(-60,60),flip=i%3==0)
     s.put('candlestick' if os.path.exists(A+'candlestick') else 'teapot',2560,2250,700,f=lambda t:dict(turn=60*ss(sn+.1,sn+.5,t),x=700*ss(sn+.1,sn+.6,t)),z=8,rate=30)
-    s.cam=lambda t:(1440+25*pulse(t,sn,3)*sin(t*70),1080+25*pulse(t,sn,3)*sin(t*80),1.0+.14*ss(2.8,5.1,t)-.14*ss(sn,sn+.15,t));s.save()
-
-@shot
-def city_octopus():
-    s=Shot('city-octopus',10.4,.5,(29,88));b=60/88;s.bg('city-dusk',quiet=False,depth=.5,scale=1.15);lift=lambda im:im.convert('L').point(lambda v:int(min(255,34+232*(v/255)**.62))).convert('RGBA')
-    c=lift(bgpic('city-dusk'));w,h=c.size;k=w/800
-    pic(s,'back',[('b',c,(w/2,h/2),0)],x=1440,y=1080,h=2160*1.15,pivot='mid',z=-49,depth=.5,rate=15)
-    sky=[(0,0),(0,232),(80,245),(84,198),(108,196),(110,124),(148,124),(149,222),(188,220),(189,262),(225,234),(250,232),(249,118),(258,95),(272,95),(288,120),(289,270),(308,268),(308,134),(335,134),(336,296),(344,296),(344,200),(372,200),(400,215),(430,200),(456,200),(456,262),(472,262),(474,195),(498,193),(503,206),(522,206),(522,139),(565,139),(566,186),(600,195),(604,108),(618,90),(629,72),(641,90),(656,108),(658,252),(685,238),(720,228),(755,236),(788,236),(789,210),(800,209),(800,0)]
-    front=cutpoly(c,[(x*k,y*k) for x,y in sky],True)
-    q=list(s.cast[0]['_']);s.put('photo-moon-full',430,420,330,'mid',z=-60,depth=.3)
-    # the skyline in front of the octopus
-    pic(s,'skyline',[('city',front,(w/2,h),0)],x=q[0],y=q[1]+(h-h/2)*1.15*(2880/w) ,h=(front.getbbox()[3]-front.getbbox()[1])*1.15*2880/w,pivot='foot',f=lambda t:dict(sy=1-.03*pulse(t,3*b,5)-.04*pulse(t,4*b,5)-.05*pulse(t,5*b,5)-.05*pulse(t,6*b,4)),z=2,depth=.5,rate=30)
-    Y=lambda t:path([(0,1500),(3*b,1350),(4*b,1050),(5*b,760),(6*b,430),(8.8,430),(10.4,1500)],t)[0]
-    grab=ss
-    s.put('octopus',1640,930,1950,'mid',f=lambda t:dict(y=Y(t)-560-120*ss(6.1,6.9,t)*(1-ss(8.6,9,t)),turn=5*sin(t*1.7)-6*ss(6.1,6.9,t)*(1-ss(8.6,9,t)),sy=1+.03*sin(t*4)),parts={f'arm_{i}':(lambda i:lambda t:8*sin(t*2.6+i*1.1))(i) for i in range(1,9)},z=1,depth=.45,rate=30)
-    def ship(t):
-        x=-1650+330*t if t<6.6 else -1650+330*6.6;u=ss(6.6,7.0,t);v=ss(7.6,9.4,t)
-        return dict(x=x+30*sin(t*23)*u*(1-v),y=20*sin(t*1.4)+90*u+1300*v,turn=-2+18*sin(t*14)*u*(1-v)+20*v)
-    g=lambda t:ss(5.6,6.6,t)*(1-ss(8.2,9.4,t))
-    s.put('streetcar',2230,1780,430,f=lambda t:dict(x=path([(2.6,-3200),(5.9,-60),(6.5,-60)],t)[0],y=-980*ss(6.5,7.6,t)+1500*ss(8.4,9.6,t),turn=5*sin(t*4)*ss(6.6,7,t)+6*sin(t*13)*ss(6.6,7,t)),z=5,rate=30)
-    ap=next(p for p in rigof('octopus') if p['name']=='arm_3');ai=Image.open(f"{A}octopus/{ap['file']}").convert('RGBA').crop((4,4,305,311));fr=cutpoly(ai,[(0,95),(78,95),(62,170),(66,260),(110,300),(110,311),(0,311)])
-    car_=lambda t:(2170-60+30*0,1780-215-980*ss(6.5,7.6,t)+1500*ss(8.4,9.6,t))
-    AF=lambda t:dict(x=1500*(1-ss(5.5,6.45,t))+10*sin(t*3),y=-980*ss(6.5,7.6,t)+1500*ss(8.4,9.6,t),turn=30*(1-ss(5.9,6.5,t))+5*sin(t*4)*ss(6.6,7,t),show=t>5.4)
-    K=4.6;ox,oy=car_(0);pc=(115,205)
-    for nm,im,z in(('armb',ai,4),('armf',fr,6)):
-        bb=im.getbbox();pic(s,nm,[('a',im,pc,0)],x=ox,y=oy,h=(bb[3]-bb[1])*K,pivot=((pc[0]-bb[0])/(bb[2]-bb[0]),(pc[1]-bb[1])/(bb[3]-bb[1])),f=AF,z=z,rate=30)
-    s.put('dirigible',1440,430,300,'mid',f=ship,z=1,name='ship',depth=.45,rate=30)
-    s.put('photo-smoke-bank',1440,2230,640,z=6,depth=1.2,f=lambda t:dict(x=60*sin(t*.4)),quiet=False) if 0 else None
-    s.cam=lambda t:(1440+12*sum(pulse(t,j*b,5) for j in(3,4,5,6))*sin(t*70),1080-60*ss(3,6,t)+10*sum(pulse(t,j*b,5) for j in(3,4,5,6))*sin(t*90),1.02+.16*ss(4.6,7,t)*(1-ss(8.6,9.8,t)));s.save()
+    s.cam=lambda t:(1440+25*pulse(t,sn,3)*sin(t*70),1080+25*pulse(t,sn,3)*sin(t*80),1.0+.14*ss(2.8,5.1,t)-.14*ss(sn,sn+.15,t));onbeat(s,5.30);s.save()
 
 @shot
 def cat_street():
@@ -316,27 +303,7 @@ def cat_street():
     paw=A+'cat-paw'
     s.put('photo-smoke-low',2420,2080,220,'foot',f=lambda t:dict(s=.3+1.2*ss(P+.4,P+.9,t),show=P+.4<t<P+1.6),z=5,rate=30)
     s.put('gentleman',620,2100,800,f=lambda t:dict(turn=-6*ss(8.4,8.8,t)+sin(t*2)),parts=dict(head=lambda t:7*sin(t*1.4)),z=5,rate=30)
-    s.cam=lambda t:(1440+120*ss(2,5,t),1080-20*ss(2,5,t),1.03+.12*ss(5.6,7.8,t)-.1*ss(8.3,8.9,t));s.save()
-
-@shot
-def trombone_moon():
-    s=Shot('trombone-moon',9.8,.14,(66,92));b=60/92;s.bg('night-stars',quiet=False,depth=.15,scale=1.2)
-    f=flat('trombone-man');cut=[(492,185),(960,185),(960,300),(492,300)];sl=cutpoly(f,cut);bd=cutpoly(f,cut,True);bb=f.getbbox();k=1150/(bb[3]-bb[1])
-    hits=[(1.2,120),(2.5,330),(3.8,700),(5.4,1290)]
-    ext=lambda t:sum(d*(ss(a,a+.18,t)-ss(a+.65,a+.95,t)) for a,d in hits)
-    lean=lambda t:-17-1.6*sin(pi*t/b)-3*ext(t)/1300
-    fm=lambda t:dict(turn=lean(t),y=-14*abs(sin(pi*t/b))-16*ext(t)/1300,sy=1+.03*sin(pi*t/b))
-    pic(s,'man',[('body',bd,(200,480),4),('tube',sl,(492,240),0,'body'),('slide',sl,(492,240),1,'body'),('mid',sl,(492,240),2,'body'),('near',sl,(492,240),3,'body')],x=560,y=2200,h=1150,pivot=(.18,1),f=fm,parts=dict(tube=lambda t:0,slide=dict(f=lambda t:dict(move=(ext(t)/k,ext(t)/k*.095)),rate=30),mid=dict(f=lambda t:dict(move=(ext(t)/k*.66,ext(t)/k*.063)),rate=30),near=dict(f=lambda t:dict(move=(ext(t)/k*.33,ext(t)/k*.031)),rate=30)),z=5,rate=30)
-    im=flat('moon-face');hit=5.55
-    mo=lambda t:dict(turn=4*sin(t)-10*ss(4.4,5.2,t)*(1-ss(hit,hit+.05,t))+(720*(t-hit)*math.exp(-.35*(t-hit)) if t>hit else 0),x=(620*(1-math.exp(-1.5*(t-hit))) if t>hit else 0),y=(-420*(t-hit)+560*(t-hit)**2 if t>hit else 14*sin(t*1.3)))
-    s.put('moon-face',2330,700,860,'mid',f=mo,z=2,depth=1,rate=30)
-    for i in range(12):s.put('star-shaded',2050+60*(i%5),800,130,'mid',f=(lambda i:lambda t:(lambda u:dict(x=900*cos(i*.52)*u,y=900*sin(i*.52)*u+500*u*u,turn=300*u,s=1-.4*u,show=t>hit and u<1.6))(max(0,t-hit)))(i),z=6,rate=30)
-    for j,(a,d) in enumerate(hits):
-        for i in range(3):s.put(('music-scrap','music-scrap-two')[i%2],1500,1250,190,'mid',f=(lambda a,i:lambda t:(lambda u:dict(x=(-60+130*i)*u,y=-520*u+40*sin(6*u+i),turn=-20+20*i+15*sin(5*u),s=min(1,.1+3*u)*(1-ss(1.3,1.7,u))+.01,show=0<=t-a<1.7))(max(0,t-a)))(a+.08*i,i),z=3,rate=30)
-    # the owl takes the empty place
-    s.put('small-owl',2330,700,560,'mid',f=lambda t:dict(y=mix(-1500,0,1-(1-lin(7.4,8.3,t))**2)+20*sin(t*1.3),turn=5*spring(t-8.3,2,3),show=t>7.3),parts=dict(head=lambda t:5*sin(t*3)),z=2,rate=30)
-    s.put('photo-pine-tops',800,2420,640,z=8,depth=1.2);s.put('photo-pine-tops',2250,2440,640,z=9,depth=1.2,flip=True,name='pines')
-    s.cam=lambda t:(1440,1080,1.02+.05*ss(4,5.4,t)-.05*ss(hit,hit+.2,t));s.save()
+    s.cam=lambda t:(1440+120*ss(2,5,t),1080-20*ss(2,5,t),1.03+.12*ss(5.6,7.8,t)-.1*ss(8.3,8.9,t));onbeat(s,8.43,9.30);s.save()
 
 @shot
 def balloon_head():
@@ -352,29 +319,8 @@ def balloon_head():
         for j in range(2):puff(s,'photo-smoke-billow',a,X+170+80*j,Y-H+260,150,300+180*j,-90,.7,1,z=3,flip=j==1)
     s.put('butterfly',0,0,330,'mid',f=lambda t:(lambda p:dict(s=1+.6*(ss(9.0,9.15,t)+.15*spring(t-9.15,3,4)),x=p[0]+30*sin(7*t),y=p[1]+40*sin(9*t),show=t>6.4))(path([(6.4,3200,900),(8.2,1350,480),(8.7,X+40,Y-H+150),(9.8,X+40,Y-H+150)],t)),parts=dict(wing_left=flap(.35,6),wing_right=flap(.35,6)),z=5,rate=30)
     s.put('schoolgirl' if os.path.exists(A+'schoolgirl') else 'curtsy-girl',2330,2130,1000,f=lambda t:(lambda d:dict(turn=sin(t*2.2)-5*spring(t-go,1.5,1.5),sy=1-.2*d,sx=1+.1*d,y=-150*sin(pi*lin(go+.05,go+.5,t))))(max([ss(a-.3,a-.05,t)*(1-ss(a+.05,a+.3,t)) for a in pu+[9.0]])),z=6,rate=30)
-    s.cam=lambda t:(1440,mix(1080,1020,ss(1,4,t)),1.03+.05*ss(1,4.4,t)-.05*ss(go,go+1,t));s.save()
+    s.cam=lambda t:(1440,mix(1080,1020,ss(1,4,t)),1.03+.05*ss(1,4.4,t)-.05*ss(go,go+1,t));onbeat(s,4.00,5.00);s.save()
 
-@shot
-def drum_bounce():
-    b=60/108;s=Shot('drum-bounce',18*b,.86,(15,108));s.bg('sky-cloud',quiet=True,depth=.2,scale=1.3)
-    last=14;P=lambda q,ph:((q+ph)%2)/2;W0=[('acrobat',880,700,0,520),('unicyclist',1440,820,1,330),('harlequin',1990,820,0,600)]
-    dent=lambda t:sum(pulse(t,j*b,9) for j in range(0,last+1))*.6+1.7*pulse(t,last*b,5)
-    dr=flat('snare-drum');el=[(478+392*cos(i*pi/24),398+342*sin(i*pi/24)) for i in range(48)];skin=cutpoly(dr,el);al=skin.getchannel('A');deep=skin.convert('L').point(lambda v:int(v*.28)).convert('RGBA');deep.putalpha(al)
-    pic(s,'drum',[('case',dr,(478,1000),0),('deep',deep,(478,398),1,'case'),('skin',skin,(478,410),2,'case')],x=1440,y=2650,h=1720,f=lambda t:dict(sy=1-.03*dent(t),y=30*pulse(t,last*b,4)),parts=dict(skin=dict(f=lambda t:dict(scale=(1-.05*min(1.9,dent(t)),1-.11*min(1.9,dent(t))),move=(0,26*dent(t))),rate=30)),z=2,rate=30);top=1290
-    for i,(n,x,h,ph,up) in enumerate(W0):
-        def f(t,ph=ph,up=up,i=i):
-            q=t/b
-            if q<last:
-                u=P(q,ph);yy=-up*4*u*(1-u);sq=max(0,1-u/.12)+max(0,(u-.92)/.08);n_=int((q+ph)//2);tw=(360 if i==1 else -360)*ss(.15,.85,u)*(n_%2==1)
-                return dict(y=yy+70*sq,sy=1-.2*sq,sx=1+.1*sq,turn=tw+5*sin(q*2))
-            u=(q-last)*b;return dict(x=(i-1)*900*u,y=-2700*u+300*u*u,turn=(i-1)*300*u+90*u)
-        s.put(n,x,top+[90,150,90][i],h,f=f,z=3,rate=30)
-    # an elephant wants a turn
-    fall=lambda t:path([((last-2.2)*b,-2600),(last*b,0),(20*b,0)],t)[0]
-    s.put('elephant',1440,top+240,1150,f=lambda t:(lambda u:dict(y=-2600*(1-u*u) if t<last*b else -90*abs(sin((t-last*b)*7))*math.exp(-3*(t-last*b)),sy=1-.14*pulse(t,last*b,5),sx=1+.09*pulse(t,last*b,5),turn=6*sin(t*6)*(t<last*b),show=t/b>last-2.3))(lin((last-1.8)*b,last*b,t)),z=4,rate=30)
-    s.put('photo-smoke-low',1440,top+260,230,'foot',f=lambda t:dict(s=.5+2.2*ss(last*b,last*b+.7,t),show=last*b<t<last*b+1.0),z=1,rate=30)
-    s.put('parasol' if os.path.exists(A+'parasol') else 'parachutist',2350,900,560,'mid',f=lambda t:dict(y=-1500+520*max(0,t-15.6*b),turn=8*sin(t*2),show=t>15.4*b),z=5,rate=30)
-    s.cam=lambda t:(1440+22*pulse(t,last*b,3)*sin(t*70),1080-130*(1-ss(0,1.6,t))*0+22*pulse(t,last*b,3)*sin(t*85),1.02+.0*t);s.save()
 @shot
 def mouth_ball():
     b=60/84;s=Shot('mouth-ball',15*b,.12,(38,84));s.bg('stage',quiet=False,depth=.4,scale=1.5)
@@ -390,25 +336,6 @@ def mouth_ball():
     s.cam=lambda t:(1440,mix(1200,1080,ss(0,3,t)),mix(1.5,.98,ss(.6,3.4,t))+.03*chew(t));s.save()
 
 @shot
-def conductor_storm():
-    b=60/76;s=Shot('conductor-storm',15*b,.3,(91,76));s.bg('field-clouds',quiet=False,depth=.2,scale=1.25);hit=9*b
-    beats=[2,4,6,7,8];wave=lambda t:sin(pi*t/b)
-    boost=lambda t:ss(0,8*b,t)
-    bow=lambda t:ss(12*b,12.6*b,t)*(1-ss(13.6*b,14.3*b,t))
-    f=lambda t:dict(turn=3*wave(t)*(.5+boost(t))*(1-bow(t))+24*bow(t)+14*pulse(t,hit,2)*sin(t*40),y=-24*abs(wave(t))*boost(t)-120*pulse(t,hit,3),sy=1+.04*sin(2*pi*t/b)*boost(t))
-    flash=lambda t:hit<=t<hit+.75 and int((t-hit)*12)%2==0
-    s.put('conductor-high',960,2130,1880,f=lambda t:dict(f(t),show=not flash(t)),parts=dict(arm=lambda t:10*sin(2*pi*t/b),arm_baton=lambda t:-10*sin(2*pi*t/b+.5),leg=lambda t:5*wave(t),head=lambda t:6*sin(pi*t/b+1)),z=4,rate=30)
-    s.put('dancing-skeleton',960,2130,1350,f=lambda t:dict(y=-260+30*sin(t*50),turn=6*sin(t*44),show=flash(t)),z=5,rate=30)
-    for i,q in enumerate(beats):
-        X=[2350,1750,2500,2000,2300][i]
-        s.put('photo-cloud-big' if i%2 else 'cloud-hollar',X,[130,60,220,20,120][i],[620,520,700,600,760][i],'mid',f=(lambda q,i:lambda t:dict(x=1900*(1-ss((q-1.2)*b,q*b,t))+18*sin(t+i),y=330*ss(12.5*b,13.2*b,t)*(1-ss(14*b,14.6*b,t)),turn=(-7+3*i)*ss(12.5*b,13.2*b,t)*(1-ss(14*b,14.6*b,t)),sy=1+.12*spring(t-q*b,3,4),show=t>(q-1.3)*b))(q,i),z=1+(i%2),rate=30,name=f'cloud{i}')
-        s.put('photo-lightning',X-60,[330,260,400,220,330][i],1500,'top',f=(lambda q:lambda t:dict(show=q*b<=t<q*b+.34 and int((t-q*b)*15)!=2,sx=1 if (t-q*b)<.15 else -1))(q),z=1,rate=30,name=f'bolt{i}')
-    s.put('photo-lightning',960,-350,1700,'top',f=lambda t:dict(show=flash(t) or hit<=t<hit+.2),z=6,rate=30,name='big')
-    for i in range(6):puff(s,'photo-smoke-billow',hit+.7+.1*i,960+50*(i-3),500,210,60*(i-3),-260,1.5,1.2,z=7,flip=i%2==0)
-    s.put('goldenrod',2550,2330,820,f=lambda t:dict(turn=3*sin(t*2)+5*boost(t)*sin(t*5)),z=9,depth=1.2)
-    s.cam=lambda t:(1440+18*(sum(pulse(t,q*b,6) for q in beats)+2*pulse(t,hit,3))*sin(t*70),1080+14*(sum(pulse(t,q*b,6) for q in beats)+2*pulse(t,hit,3))*sin(t*83),1.03+.05*boost(t));s.save()
-
-@shot
 def soldier_dominoes():
     b=60/100;s=Shot('soldier-dominoes',10.8,.9,(20,100));s.bg('parlor',quiet=True,depth=.4,scale=1.25);N=5;push=2.5;d=.17
     back=5.7;fl=1960
@@ -422,7 +349,7 @@ def soldier_dominoes():
     s.put('rich-man',2360,fl+20,1330,(.55,1),f=lambda t:dict(y=-34*abs(spring(t-RF-.42,1.8,4)),sx=1+belly(t)+.03*ss(4.4,back-.2,t)*(t<back-.15)-.12*ss(4.6,back-.2,t)*(1-ss(back-.15,back-.05,t)),turn=5*pulse(t,push+5*d+.2,3)-9*pulse(t,back-.1,3)+sin(t*2)*(t<8.9)+rf(t),sy=1-.5*belly(t)),z=1,rate=30)
     f0=back+N*d
     dust(s,9.87,1650,2085,200,1.7)
-    s.cam=lambda t:(1440+60*ss(2.4,3.6,t)*(1-ss(6,7,t)),1130+24*pulse(t,9.87,5)*sin(t*62),1.0+.12*ss(3.4,5,t)*(1-ss(back,back+.8,t)));s.save()
+    s.cam=lambda t:(1440+60*ss(2.4,3.6,t)*(1-ss(6,7,t)),1130+24*pulse(t,9.87,5)*sin(t*62),1.0+.12*ss(3.4,5,t)*(1-ss(back,back+.8,t)));onbeat(s,3.57,5.63,9.93);s.save()
 
 @shot
 def telephone_shout():
@@ -437,7 +364,7 @@ def telephone_shout():
     for i in range(18):leaf(s,LV[(i*5)%14],X+300,Y-190,200,(lambda a,v,g:lambda t:(lambda u:dict(x=v*u,y=g*u+60*sin(8*u),turn=500*u,show=0<=t-a<2 and a<en))(max(0,t-a)))(sh+.1+i*.16,r.uniform(1300,2100),r.uniform(-650,700)),z=6)
     for i in range(3):s.put(('music-scrap','music-scrap-two')[i%2],X+300,Y-190,280,'mid',f=(lambda a,i:lambda t:(lambda u:dict(x=1500*u,y=(-300+300*i)*u,turn=200*u,s=min(1,.1+3*u),show=0<=t-a<2))(max(0,t-a)))(sh+.3+i*.8,i),z=6,rate=30)
     s.put('butterfly',X+230,Y-190,200,'mid',f=lambda t:(lambda u:dict(x=330*u,y=-60*sin(3*u)-90*u,s=min(1,.1+2*u),turn=10*sin(4*u),show=t>8.2))(max(0,t-8.2)),parts=dict(wing_left=flap(.3,6),wing_right=flap(.3,6)),z=7,rate=30)
-    s.cam=lambda t:(mix(1150,1440,ss(1.8,3.4,t))+20*out(t)*sin(t*60),1080+16*out(t)*sin(t*75),mix(1.3,1.02,ss(1.8,3.4,t)));s.save()
+    s.cam=lambda t:(mix(1150,1440,ss(1.8,3.4,t))+20*out(t)*sin(t*60),1080+16*out(t)*sin(t*75),mix(1.3,1.02,ss(1.8,3.4,t)));onbeat(s,0.70,1.77,2.60,4.60,8.63);onbeat(s,0.50,1.50,4.67);s.save()
 
 @shot
 def armor_guest():
@@ -449,7 +376,7 @@ def armor_guest():
     loose(s,'helm',n,'head',lambda t:(lambda q:(q[0]+30*up(t),q[1]-690*up(t),q[2],q[3]+4*sin(t*20)*jig(t)-14*ss(5,5.5,t)*(1-ss(8.5,8.7,t))))(G(t)),5)
     g=G(0)
     s.put('fox-face-front',g[0]+20,g[1]+250,760,'foot',f=lambda t:dict(y=0 if False else 80*ss(pk-.05,pk+.1,t)-900*ss(pk-.3,pk-.05,t)*0+900*ss(pk+.55,pk+.7,t)+(-900 if t>8.9 else 0)+900*(1-ss(5.0,5.45,t))-50*spring(t-5.45,2,3)+900*ss(8.35,8.6,t),x=26*sin(t*2.4),turn=-8*ss(6.0,6.3,t)*(1-ss(7,7.2,t))+9*ss(7,7.3,t)*(1-ss(8,8.2,t)),show=4.9<t<8.7 or pk-.05<t<pk+.72),z=1,rate=30)
-    s.cam=lambda t:(1440+60*ss(1,3,t),mix(1080,760,ss(.6,3.2,t))-170*ss(5,5.6,t)*(1-ss(8.6,9,t)),mix(1.0,1.36,ss(.6,3.4,t))-.06*ss(5,5.6,t));early(s,1.15);s.save()
+    s.cam=lambda t:(1440+60*ss(1,3,t),mix(1080,760,ss(.6,3.2,t))-170*ss(5,5.6,t)*(1-ss(8.6,9,t)),mix(1.0,1.36,ss(.6,3.4,t))-.06*ss(5,5.6,t));early(s,1.15);onbeat(s,2.27,3.97,7.57,8.97);s.save()
 @shot
 def clock_slap():
     s=Shot('clock-slap',10.8,.22,(47,120));s.bg('parlor-night',quiet=False,depth=.4,scale=1.4);X,Y,H=1440,1930,1450;k=H/1240
@@ -470,7 +397,7 @@ def clock_slap():
     s.put('open-hand',X,Y-230,1750,'top',f=lambda t:dict(show=t>=9.55,y=fy(t),x=-480*ss(7.5,7.6,t),turn=180+3*sin(t*4)*(t<3)+(6*sin(t*34)*math.exp(-3*(t-9.9)) if t>9.9 else 0)),z=1,name='under',rate=30)
     for i in range(6):puff(s,'photo-smoke-billow',hit,X+100*(i-2.5),Y-20,230,520*(i-2.5),-120,.9,1.2,z=7,flip=i%2==0)
     dust(s,8.57,X-480,Y+40,190,1.4)
-    s.cam=lambda t:(1440+20*(pulse(t,hit,4)+pulse(t,8.55,4)+.6*pulse(t,9.9,4))*sin(t*80),1080+20*(pulse(t,hit,4)+pulse(t,8.55,4)+.6*pulse(t,9.9,4))*sin(t*70),1.02+.06*ss(0,3,t)-.04*ss(7,8,t));s.save()
+    s.cam=lambda t:(1440+20*(pulse(t,hit,4)+pulse(t,8.55,4)+.6*pulse(t,9.9,4))*sin(t*80),1080+20*(pulse(t,hit,4)+pulse(t,8.55,4)+.6*pulse(t,9.9,4))*sin(t*70),1.02+.06*ss(0,3,t)-.04*ss(7,8,t));onbeat(s,1.70,5.27,7.13,9.37);onbeat(s,1.57,3.67,5.30,6.93,9.30);s.save()
 
 @shot
 def piano_float():
@@ -484,25 +411,7 @@ def piano_float():
     s.put('magician',610,2330,1500,f=mag,parts=dict(arm=lambda t:-10*ss(1.2,3,t)*(t<dr)+5*sin(t*7)*w(t),arm_low=lambda t:-8*ss(1.4,3,t)*(t<dr)+5*sin(t*7+1)*w(t),head=lambda t:-6*ss(2,3,t)*(t<dr-.8)+5*ss(6.2,6.5,t)*(t<dr)+6*ss(8,8.3,t)),z=5,rate=30)
     s.put('butterfly-dark',0,0,300,'mid',f=lambda t:(lambda p:dict(x=p[0]+30*sin(8*t)*(t<6.3),y=p[1]+40*sin(10*t)*(t<6.3)+(up(t)+740)*(6.4<t<dr),show=t<dr+.03 or t>7.6))(path([(3.8,3100,500),(5.4,2300,250),(6.4,1950,200),(dr,1950,200),(7.6,1950,500),(8.6,1200,520),(9.2,820,770),(10,800,770)],t)),parts=dict(lwing=flap(.35,6),rwing=flap(.35,6)),z=6,rate=30)
     for i in range(5):s.put(('music-scrap','music-scrap-two')[i%2],1900,1300,230,'mid',f=(lambda i:lambda t:(lambda u:dict(x=(-700+350*i)*u,y=-1500*u+1100*u*u,turn=250*u*(-1)**i,show=0<u<2.4))(max(0,t-dr-.33)))(i),z=7,rate=30)
-    s.cam=lambda t:(1440+24*pulse(t,dr+.32,3)*sin(t*75),1080+30*pulse(t,dr+.32,3)*sin(t*66)-60*ss(3,5,t)*(1-ss(dr,dr+.3,t)),1.03);s.save()
-
-@shot
-def gramophone_gulp():
-    s=Shot('gramophone-gulp',10.4,.9,(33,96));b=60/96;s.bg('hay-field',quiet=False,depth=.4,scale=1.3);hx,hy=1480,960
-    inh=lambda t:ss(4.2,4.7,t)*(1-ss(6.7,6.9,t));bp=8.3
-    s.put('gramophone',1980,2060,1420,f=lambda t:dict(turn=2*sin(2*pi*t/b/2)*(t<4)-3*inh(t)+1.2*sin(t*50)*inh(t)+4*pulse(t,6.85,4)+6*spring(t-bp,2,3),sx=1+.03*abs(sin(pi*t/b))*(t<4)+.05*inh(t)+.1*spring(t-6.85,2,2)+.12*pulse(t,bp,4),sy=1-.03*abs(sin(pi*t/b))*(t<4)+.06*spring(t-6.85,2,2)),parts=dict(horn=lambda t:5*sin(2*pi*t/b/2)),z=3,rate=30)
-    s.put('basset-hound',690,2080,900,f=lambda t:(lambda u:dict(x=(hx-690-150)*u**1.5,y=(hy-2080+350)*u**2-60*abs(sin(t*14))*(4.9<t<5.6),turn=-8*ss(4.7,5.3,t)*(1-u)-35*u,s=1-.86*u**1.6,sx=1+.5*sin(pi*u),show=u<1))(ss(5.5,6.75,t)**1.3),parts=dict(tail=lambda t:15*sin(2*pi*t/b)*(t<4.4)-15*ss(4.6,5,t),head=lambda t:7*sin(pi*t/b)*(t<4.4)),z=4,rate=30)
-    r=random.Random(2)
-    for i in range(14):
-        a=4.4+i*.15;x0,y0=r.uniform(-200,700),r.uniform(100,2200)
-        leaf(s,LV[(i*3)%14],0,0,210,(lambda a,x0,y0:lambda t:(lambda u:dict(x=mix(x0-500,hx-190,u**2),y=mix(y0,hy,u)+130*sin(5*u),turn=400*u,s=1-.8*u**3,show=0<u<1))(lin(a,a+.9,t)))(a,x0,y0),z=5)
-    for i in range(6):s.put(('music-scrap','music-scrap-two')[i%2],hx-150,hy,230,'mid',f=(lambda a,i:lambda t:(lambda u:dict(x=-560*u,y=(-260+110*(i%4))*u+50*sin(5*u),turn=15*sin(4*u+i),s=min(1,.1+2*u)*(1-ss(1.3,1.7,u))+.01,show=0<=t-a<1.7))(max(0,t-a)))(.3+i*b,i),z=5,rate=30)
-    # what comes back is not a dog
-    def hen(t):
-        u=max(0,t-bp);v=max(0,u-1.13)
-        return dict(x=-560*min(u,1.13),y=(-500*u+980*u*u if v==0 else 686-90*abs(sin(6*v))*math.exp(-3*v)),turn=360*min(1,u/1.13),s=min(1,.2+3*u),show=t>=bp)
-    s.put('hen',hx-330,hy,640,'mid',f=hen,parts=dict(head=lambda t:5*sin(t*9),tail=lambda t:4*sin(t*20)),z=6,flip=True,rate=30)
-    s.cam=lambda t:(1440+60*ss(4,5,t)*(1-ss(7,8,t))+10*inh(t)*sin(t*60),1080,1.02+.08*ss(4.2,6.6,t)*(1-ss(7,8,t)));s.save()
+    s.cam=lambda t:(1440+24*pulse(t,dr+.32,3)*sin(t*75),1080+30*pulse(t,dr+.32,3)*sin(t*66)-60*ss(3,5,t)*(1-ss(dr,dr+.3,t)),1.03);onbeat(s,7.33);s.save()
 
 @shot
 def typewriter_bugs():
@@ -523,21 +432,6 @@ def typewriter_bugs():
     s.put('rose-beetle',0,0,260,'mid',f=lambda t:(lambda p:dict(x=p[0],y=p[1]+20*sin(t*26)*(9.15<t<10.1)-70*sin(pi*lin(10.45,10.8,t)),turn=(-100 if t<9.1 else 90 if t<10.1 else 0)+9*sin(t*32)*(t<10.2),show=t>8.2))(W(t)),z=5,rate=30,name='writer')
     s.put('scroll-flourish',X-260,700,150,(0,.5),f=lambda t:dict(sx=max(.01,lin(9.15,10.1,t)),show=t>9.15),z=4,rate=30)
     s.cam=lambda t:(1440,1080+30*ss(6,7,t),1.06+.05*ss(1,5,t)-.07*ss(6.2,7.4,t));s.save()
-
-@shot
-def book_whale():
-    s=Shot('book-whale',10.8,.16,(41,66));s.bg('stage',quiet=False,depth=.4,scale=1.4);bgmove(s,150,-330);X=1440;gy=2110;fl=.40
-    bp=lambda t:.03*sin(t*30)*ss(1.0,2.2,t)*(1-ss(2.3,2.6,t))
-    s.put('open-book',X,gy,2050,f=lambda t:dict(sy=fl*(.12+.88*ss(.1,.7,t))+bp(t)*.4),z=1,rate=30)
-    up=lambda t,a:ss(a,a+.7,t)*(1+.12*spring(t-a-.7,1.6,1.8));sea=1890
-    for i,(x,h,a,fp,z) in enumerate(((X-560,620,2.2,False,2),(X+560,620,2.5,True,2),(X-330,460,2.8,False,6),(X+330,460,3.0,True,6))):
-        s.put('wave-kuniyoshi',x,sea+(0 if z==2 else 130),h,f=(lambda a,i:lambda t:dict(sy=max(.02,up(t,a)*(1+.07*sin(t*2.6+i*1.7))),x=36*sin(t*1.6+i*1.5),turn=2*sin(t*2+i),show=t>a))(a,i),z=z,flip=fp,rate=30,name=f'wave{i}')
-    g=lambda t:lin(4.6,6.7,t);E=lambda t:ss(8.0,9.0,t)
-    s.put('sperm-whale',X,1000,620,'mid',f=lambda t:(lambda u:dict(x=mix(-620,620,u),y=1080-4560*u*(1-u),turn=mix(-62,62,u),show=0<u<1))(g(t)) if t<7.5 else dict(x=0,y=1250-810*E(t)+22*sin(t*2.4),turn=-16+2*sin(t*2)),parts=dict(tail=lambda t:7*sin(t*7),jaw=lambda t:6*max(0,sin(t*2)),fin=lambda t:5*sin(t*6)),z=4,rate=30,flip=True)
-    boat=lambda t:sum(sin(pi*lin(q,q+.6,t)) for q in(4.6,6.6))
-    s.put('sailboat',X+40,1840,560,f=lambda t:dict(x=30*sin(t*1.7),y=(700*(1-ss(3.0,3.7,t))+20*sin(t*2.6)-190*boat(t))*(1-E(t))+(-610+22*sin(t*2.4))*E(t),turn=7*sin(t*1.9)+16*sin(t*7)*boat(t),s=.35+.65*ss(3.0,3.7,t),show=t>3.0),z=5,rate=30)
-    for i,(x,a) in enumerate(((X-560,4.55),(X+560,6.45),(X,8.05))):s.put('splash-crown',x,1880,620,f=(lambda a:lambda t:(lambda u:dict(sy=max(.03,sin(pi*min(1,u/.9))),sx=.7+.7*u,show=0<u<.9))(max(0,t-a)))(a),z=7,rate=30,name=f'sp{i}')
-    s.cam=lambda t:(1440+14*(pulse(t,6.5,4))*sin(t*70),mix(1330,1080,ss(1.8,3.4,t)),mix(1.32,1.02,ss(1.8,3.6,t)));s.save()
 
 @shot
 def scissors_moon():
@@ -573,7 +467,7 @@ def paperboy_race():
     s.put('tortoise',1500,2070,640,f=lambda t:dict(x=tx(t),y=-22*gait(t,2),turn=2.5*sin(pi*t/b*2)+7*kk(t),sy=1-.16*ld(t)+.10*sin(pi*kk(t))),parts={**{p:(lambda i:lambda t:12*sin(t*26+i*pi/2))(i) for i,p in enumerate(('front_leg_far','front_leg','hind_leg'))},'head':lambda t:8*sin(t*13)},z=3,rate=30)
     s.put('snail-roman',1500,2110,430,f=lambda t:dict(x=sn(t),turn=2*sin(t*31),sx=1+.12*abs(sin(t*16))),parts=dict(feeler=lambda t:6*sin(t*20)),z=6,flip=True,rate=30)
     for a in (2.6,5.0,9.5):s.put('photo-smoke-low',1500,2100,200,'foot',f=(lambda a:lambda t:(lambda u:dict(x=700*u,s=.4+1.1*u,show=0<u<.8))(max(0,t-a)))(a),z=5,rate=30,name=f'd{a}')
-    s.cam=lambda t:(1440,1080+14*sin(pi*t/b*2)*.5,1.04+.05*ss(6.5,8.5,t));early(s,.95);s.save()
+    s.cam=lambda t:(1440,1080+14*sin(pi*t/b*2)*.5,1.04+.05*ss(6.5,8.5,t));early(s,.95);onbeat(s,6.53,8.47);s.save()
 
 @shot
 def cabin_walk():
@@ -590,7 +484,7 @@ def cabin_walk():
     house('lean-to','small',400,2110,360,330,8,U2,lambda t:1-ss(jl-.1,jl,t),P2,dx=lambda t:mix(-900,0,ss(3.2,4.9,t))+60*sin(t*2)+(1120)*jump(t),dy=lambda t:-1410*ss(0,1,jump(t))-520*sin(pi*jump(t))+190*land(t,jl)*(t>jl)*.6,hop=34)
     for i in range(9):puff(s,'photo-smoke-billow',.9+i*1.05,1130,560,170,-330 if i>1 else -60,-190,1.6,1.2,z=2,spin=30,flip=i%2==0)
     s.put('fox-terrier',2350,2100,430,f=lambda t:dict(x=-(0)+path([(0,0),(1.4,0),(1.8,80),(3.4,1500)],t)[0],y=-160*sin(pi*lin(1.4,1.8,t))-40*abs(sin(t*14))*(t>1.8)),parts=dict(tail=lambda t:9*sin(t*14),head=lambda t:-7*ss(.6,.9,t)),z=9,rate=30)
-    s.cam=lambda t:(1440,1080-40*pulse(t,jl,3)*sin(t*50),1.03+.05*ss(2,4,t)-.09*ss(jl-1.1,jl,t));s.save()
+    s.cam=lambda t:(1440,1080-40*pulse(t,jl,3)*sin(t*50),1.03+.05*ss(2,4,t)-.09*ss(jl-1.1,jl,t));onbeat(s,8.67);s.save()
 
 @shot
 def sand_dance():
@@ -629,7 +523,7 @@ def ray_rug():
     for i in range(N):
         a=2*pi*i/N;x0,y0=X+330*cos(a)*(1+i%2*.4),Y+220*sin(a)*(1+i%2*.4);g=li+.9+r.uniform(0,.7);an=a+r.uniform(-.4,.4)
         s.put('bedbug',x0,y0,230,'mid',f=(lambda g,an:lambda t:(lambda u:dict(x=1500*cos(an)*u*min(1,1.5*u),y=1500*sin(an)*u*min(1,1.5*u),turn=math.degrees(an)+90+7*sin(t*34)*(u>0),show=t>li+.2))(max(0,t-g)))(g,an),parts=dict(leg_a=lambda t:8*sin(t*40)*(t>li+.7),leg_b=lambda t:-8*sin(t*40)*(t>li+.7),antennae=lambda t:5*sin(t*12)),z=2,rate=30,name=f'b{i}')
-    s.cam=lambda t:(1440,1080+16*pulse(t,ret,5)*sin(t*70),1.02+.06*ss(3,4,t)*(1-ss(4.5,5.5,t)));s.save()
+    s.cam=lambda t:(1440,1080+16*pulse(t,ret,5)*sin(t*70),1.02+.06*ss(3,4,t)*(1-ss(4.5,5.5,t)));onbeat(s,1.57,2.50,3.37,4.03,6.50);s.save()
 
 @shot
 def bald_rink():
@@ -647,29 +541,7 @@ def bald_rink():
     s.put('hockey',cx,cy,620,f=arc(lambda t:A2(t)-40*fly(t),lambda t:dict(turn=4*sin(t*8)*(t<sh)-420*fly(t),show=t>3.2 and fly(t)<1.6),lambda t:1500*fly(t)),z=5,rate=30)
     # she comes down on the nose and spins there
     s.put('bonnet-skater',cx,cy,640,f=arc(lambda t:path([(0,30),(8.3,24),(9.1,-8),(9.35,-8),(9.8,-16),(s2+.12,-4),(20,-4)],t)[0],lambda t:dict(sy=1-.16*pulse(t,8.3,6),turn=7*sin(t*7)*(t<s2)+720*ss(s2+.02,s2+.72,t),show=t>7.4),lambda t:2300*(1-ss(7.5,8.3,t))+640*sin(pi*lin(s2+.02,s2+.72,t))),parts=dict(leg=lambda t:8*sin(t*9)),z=6,rate=30,flip=True)
-    s.cam=lambda t:(1440+16*pulse(t,sh,3)*sin(t*60),mix(980,1060,ss(0,3,t)),mix(1.22,1.03,ss(0,3,t))+.14*ss(7.4,8.6,t)-.16*ss(9.6,s2+.2,t));early(s,.55);s.save()
-
-@shot
-def nose_diver():
-    s=Shot('nose-diver',10.4,.2,(48,96));s.bg('deep-water',quiet=False,depth=.2,scale=1.5);f=flat('grinning-head');L=[(0,868),(270,850),(330,890),(430,925),(560,935),(680,900),(770,835),(1014,850)]
-    jaw=cutpoly(f,L+[(1014,1340),(0,1340)]);top=cutpoly(f,L+[(1014,1340),(0,1340)],True);H=2050;k=H/1330;X,Y=1440,2030
-    big=lambda t:ss(5.9,6.5,t)*(1-ss(8.2,8.5,t));op=lambda t:ss(2.9,3.5,t)*(1-ss(4.35,4.5,t))+1.25*big(t)+.10*abs(sin(t*9))*(4.6<t<5.7)
-    hd=lambda t:dict(turn=2.5*sin(t*1.2)-4*ss(2.9,3.6,t)*(1-ss(4.3,4.5,t))+2*sin(t*24)*(5.2<t<6),y=-40*op(t)+18*sin(t*1.6),sy=1+.03*spring(t-4.5,3,4))
-    pic(s,'head',[('top',top,(520,860),2),('jaw',jaw,(520,900),6,'top')],x=X,y=Y,h=H,f=hd,parts=dict(jaw=dict(f=lambda t:dict(move=(0,185*op(t)),turn=2*sin(t*9)*(4.6<t<5.7)),rate=30)),z=0,rate=30)
-    for m in s.cast:
-        if m['name']=='head':m['z']=1
-    # the front of the jaw again, before the diver
-    pic(s,'lip',[('jaw',jaw,(520,900),0)],x=X,y=Y,h=H*(jaw.getbbox()[3]-jaw.getbbox()[1])/(f.getbbox()[3]-f.getbbox()[1]),f=lambda t:(lambda d:dict(y=185*k*op(t)+d['y'],turn=d['turn'],show=(2.9<t<4.5 or 5.9<t<8.5)))(hd(t)),z=5,rate=30)
-    dk=bgpic('night-path').crop((0,1500,1014,2160)).resize((1014,1340)).convert('L').point(lambda v:int(v*.3)).convert('RGBA');dk=cutpoly(dk,[(150,840),(880,840),(850,960),(740,1150),(600,1260),(420,1260),(280,1150),(180,960)])
-    pic(s,'throat',[('t',dk,(515,840),0)],x=X,y=Y-(1330-850)*k,h=420*k,pivot='top',f=lambda t:(lambda d:dict(turn=d['turn'],y=d['y'],sy=max(.02,.25+.62*op(t)),show=op(t)>.12))(hd(t)),z=0,rate=30)
-    mx,my=X,Y-(1330-900)*k
-    s.put('diver',0,0,520,'mid',f=lambda t:(lambda p:dict(x=p[0],y=p[1]+22*sin(t*5)*(t<3.3),turn=p[2]+4*sin(t*6),s=p[3],show=t<4.2))(path([(0,3300,500,8,1),(1.6,2250,420,2,1),(2.6,1500,330,-4,1),(3.2,1180,560,-30,.95),(3.6,1330,1050,-95,.7),(4.1,1440,1560,-92,.42),(4.2,1440,1560,-92,.42)],t)),parts=dict(legs=lambda t:5*sin(t*16),arm=lambda t:8*sin(t*8)),z=4,rate=30)
-    for i in range(9):s.put('photo-bubble',X-560+ (i%3)*40,1100,90+30*(i%3),'mid',f=(lambda a,i:lambda t:(lambda u:dict(x=30*sin(5*u+i),y=-520*u,show=0<u<2.6))(max(0,t-a)))(4.6+.16*i+(0 if i<6 else 3.8),i),z=8,rate=30,name=f'bub{i}')
-    # what comes out is bigger
-    M=lambda t:path([(6.2,1440,1480,.25),(7.2,1100,1200,.62),(8.2,500,900,1.0),(9.4,300,760,1.2),(10.4,-300,600,1.35)],t)
-    s.put('manatee',0,0,1150,'mid',f=lambda t:(lambda p:dict(x=p[0],y=p[1],s=p[2],turn=10*sin(t*2)+12,show=t>6.2))(M(t)),z=4,rate=30,name='cow')
-    s.put('diver',0,0,470,'mid',f=lambda t:(lambda p:dict(x=p[0]+620*p[2],y=p[1]-260*p[2]+20*sin(t*6),s=p[2],turn=10+6*sin(t*5),show=t>6.5))(M(t)),parts=dict(legs=lambda t:5*sin(t*16)),z=4,name='rider',rate=30)
-    s.cam=lambda t:(1440,1080+40*ss(3,4,t)*(1-ss(4.5,5,t)),1.10-.08*ss(0,2,t)+.12*ss(3,3.8,t)*(1-ss(4.4,5,t))-.04*ss(6,7,t));s.save()
+    s.cam=lambda t:(1440+16*pulse(t,sh,3)*sin(t*60),mix(980,1060,ss(0,3,t)),mix(1.22,1.03,ss(0,3,t))+.14*ss(7.4,8.6,t)-.16*ss(9.6,s2+.2,t));early(s,.55);onbeat(s,4.27,6.10,9.50);s.save()
 
 @shot
 def cow_lift():
@@ -705,7 +577,7 @@ def chimney_hog():
     s.put('stork',X,T+12,900,f=stork,parts=dict(leg=lambda t:16*sin(t*15)*(bo<t<7.6),leg_far=lambda t:-16*sin(t*15)*(bo<t<7.6),head=lambda t:-3+7*sin(t*3)),z=6 if 0 else 3,rate=30)
     s.put('raven',X+75,T-1065,360,f=lambda t:(lambda v:dict(x=mix(1900,0,v),y=mix(-500,0,v)-40*sin(t*12)*(1-v)-150*pulse(t,9.0,3)-out(t)*1.15,turn=mix(-14,0,v)-200*max(0,t-b3)))(ss(7.9,8.9,t)),parts=dict(tail=lambda t:12*sin(t*9),head=lambda t:8*sin(t*5)),z=7,rate=30,flip=True)
     for i,q in enumerate(hic+[bo,bo+.05,bo+.1,b3,b3+.04,b3+.08]):puff(s,'photo-smoke-billow',q,X+(0 if i<2 else ((i-2)%3-1)*260),T-10,420 if i<2 else 600,(0 if i<2 else ((i-2)%3-1)*420),-420,1.5,1.4,z=2,spin=30,flip=i%2==0)
-    s.cam=lambda t:(1440+18*(pulse(t,bo,3)+pulse(t,b3,3))*sin(t*70),1080-240*ss(6.6,8.2,t),1.10-.08*ss(3,5,t)-.07*ss(6.6,8.2,t));early(s,1.0);s.save()
+    s.cam=lambda t:(1440+18*(pulse(t,bo,3)+pulse(t,b3,3))*sin(t*70),1080-240*ss(6.6,8.2,t),1.10-.08*ss(3,5,t)-.07*ss(6.6,8.2,t));early(s,1.0);onbeat(s,0.60,1.70,3.13,8.00,9.00);s.save()
 
 @shot
 def genie_waiter():
@@ -724,7 +596,7 @@ def genie_waiter():
     for i,(q,e) in enumerate(((o1,c1),(o2,99))):
         s.put('photo-cloud-big',900,2010,430,'foot',f=(lambda q,e:lambda t:(lambda g:dict(x=mix(600,0,g)+20*sin(t*2)+(ch(t-.05) if q==o2 else 0),y=mix(-330,0,g),s=max(.05,g),show=q<t<e+.45))(ss(q,q+.6,t)*(1-ss(e,e+.45,t))))(q,e),z=6,rate=30,name=f'cl{i}')
         for j in range(4):puff(s,'photo-smoke-billow',q+.07*j,sx,sy,260,-260-130*j,-260+90*j,1.0,1.4,z=5,spin=-50,flip=j%2==0)
-    s.cam=lambda t:(1440+90*(1-ss(1.4,2.6,t)),1080+230*(1-ss(1.4,2.6,t)),1.42-.38*ss(1.4,2.7,t));s.save()
+    s.cam=lambda t:(1440+90*(1-ss(1.4,2.6,t)),1080+230*(1-ss(1.4,2.6,t)),1.42-.38*ss(1.4,2.7,t));onbeat(s,3.27,5.10,7.30,8.37,9.13,9.50);onbeat(s,7.30,8.50,9.03,9.40);s.save()
 
 @shot
 def sheep_pipes():
@@ -755,7 +627,7 @@ def mirror_walrus():
     s.put('walrus',C[0],C[1]+30,640,'mid',f=lambda t:dict(turn=wv(t)+3*sin(t*2),show=sw<=t<ex+.1,s=1+.35*ss(ex-.4,ex,t)),parts=dict(head=lambda t:4*sin(t*4)),z=2,flip=True,rate=30,name='wal')
     s.put('walrus',780,2160,1500,f=lambda t:(lambda v:dict(x=mix(C[0]-780,0,v),y=mix(-700,0,v)-420*sin(pi*v)-120*sin(pi*lin(tm-.02,tm+.2,t)),s=mix(.55,1,v),sy=1-.16*pulse(t,ex+.8,5)-.08*ss(tm-.25,tm-.03,t)*(t<tm)-.08*pulse(t,tm+.22,7),sx=(1-2*ss(tm,tm+.12,t))*(1+.05*pulse(t,ex+.8,5)),turn=-9*sin(pi*v)+2*sin(t*2.4)*(t>ex+1)+t2(t),show=t>=ex+.1) if True else 0)(lin(ex+.1,ex+.8,t)),parts=dict(head=lambda t:4*sin(t*4)),z=7,flip=True,rate=30,name='out')
     dust(s,ex+.8,780,2170,230,1.6,z=8)
-    s.cam=lambda t:(1440+90*ss(1,3,t)*(1-ss(ex,ex+.6,t))+16*pulse(t,ex+.8,4)*sin(t*70),1080+20*pulse(t,ex+.8,4)*sin(t*60),1.03+.08*ss(1,3,t)*(1-ss(ex,ex+.6,t)));s.save()
+    s.cam=lambda t:(1440+90*ss(1,3,t)*(1-ss(ex,ex+.6,t))+16*pulse(t,ex+.8,4)*sin(t*70),1080+20*pulse(t,ex+.8,4)*sin(t*60),1.03+.08*ss(1,3,t)*(1-ss(ex,ex+.6,t)));onbeat(s,3.03,4.97,6.97,7.70,8.30);onbeat(s,6.80,7.60,8.47);s.save()
 
 @shot
 def scale_bird():
@@ -770,6 +642,6 @@ def scale_bird():
     s.put('hummingbird-hovering',0,0,360,'mid',f=bird,parts=dict(wing=lambda t:16*sin(t*70)*hum(t),wing_far=lambda t:-14*sin(t*70)*hum(t),head=lambda t:4*sin(t*4)),z=6,rate=30,flip=True)
     s.put('rhinoceros',X,0,720,f=lambda t:dict(y=mix(-900,Y-H+100,lin(c-.4,c,t)**2) if t<c else top(min(t,e+.1))+72-4600*max(0,t-e-.1),sy=1-.12*pulse(t,c,6)-.45*ss(d,d+.12,t)*(1-ss(e,e+.12,t))+.2*ss(e+.05,e+.2,t),sx=1+.05*pulse(t,c,6)+.18*ss(d,d+.12,t)*(1-ss(e,e+.12,t)),turn=2*sin(t*2)*(c<t<d)-260*max(0,t-e-.1),show=t>c-.4 and t<e+.75),parts=dict(head=lambda t:4*sin(t*3)),z=5,rate=30)
     dust(s,a+.05,X,Y+20,210,1.4);dust(s,d+.05,X,Y+20,260,1.9)
-    s.cam=lambda t:(1440+18*(pulse(t,a,4)+pulse(t,d,4))*sin(t*70),1080+26*(pulse(t,a,4)+pulse(t,d,4))*sin(t*61),1.03);s.save()
+    s.cam=lambda t:(1440+18*(pulse(t,a,4)+pulse(t,d,4))*sin(t*70),1080+26*(pulse(t,a,4)+pulse(t,d,4))*sin(t*61),1.03);onbeat(s,2.13,3.67,5.00,7.73,9.33);s.save()
 if __name__=='__main__':
     for n in sys.argv[1:] or W:W[n]()

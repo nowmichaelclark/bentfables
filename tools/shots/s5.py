@@ -32,6 +32,21 @@ def at(x0,y0,h,w,g,u,v,pv=(.5,1)):
     a=math.radians(g.get('turn',0));dx=(u-pv[0])*w*g.get('sx',1)*g.get('s',1);dy=(v-pv[1])*h*g.get('sy',1)*g.get('s',1);return x0+g.get('x',0)+dx*cos(a)-dy*sin(a),y0+g.get('y',0)+dx*sin(a)+dy*cos(a)
 hopu=lambda t,q,d,h:(lambda u:arc(u,h) if 0<u<1 else 0)((t-q)/d)
 
+def onbeat(s,*hits):
+    """Bend the clock of the shot a little, so that each hit (its time as seen now) comes on the nearest half beat of the sound. The first beat sounds at 0.085 s."""
+    h=30/float(s.d['music']['request'].split('=')[1]);P=[(0,0)]
+    for t in hits:
+        n=.085+round((t-.085)/h)*h;a,b=P[-1]
+        if n>a+.05 and .7<(t-b)/(n-a)<1.45:P.append((n,t))
+    def g(t):
+        for (a,b),(c,d) in zip(P,P[1:]):
+            if t<=c:return b+(d-b)*(t-a)/(c-a)
+        return P[-1][1]+t-P[-1][0]
+    sh=lambda f:(lambda t:f(g(t)))
+    for m in s.cast:
+        a=list(m['_']);a[4]=sh(a[4]);a[5]={k:({**v,'f':sh(v['f'])} if isinstance(v,dict) and 'f' in v else sh(v) if callable(v) else v) for k,v in a[5].items()};m['_']=tuple(a)
+    s.cam=sh(s.cam);Q=[(b,a) for a,b in P]
+    s.cuts=[next((a+(c-a)*(q-b)/(d-b) for (b,a),(d,c) in zip(Q,Q[1:]) if q<=d),q-Q[-1][0]+Q[-1][1]) for q in s.cuts]
 @shot
 def snow_gears():
     s=Shot('snow-gears',7.2,.2,(301,120));b=.5;s.bg('leaves-ground',quiet=True,depth=1,scale=1.15);C=(1440,1080)
@@ -88,7 +103,7 @@ def mask_crab():
     s.put('spiny-lobster',2230,1180,1750,'mid',f=lob,parts=dict(tail=lambda t:4*sin(t*9)),z=5,rate=30)
     s.put('grape-branch' if 0 else 'royal-crown',2230,1180,520,'mid',f=lambda t:(lambda g:(lambda a:dict(x=g['x']+640*sin(a),y=g['y']-640*cos(a)-430*sin(pi*lin(off,off+.6,t)),turn=g['turn']+360*ss(off,off+.6,t)))(math.radians(g['turn'])))(lob(t)),z=6,rate=30)
     for i,(x,y,a) in enumerate(((330,300,-30),(2600,330,40),(420,1880,70),(2560,1900,200),(1440,170,10))):leaf(s,LV[7+i],x,y,430,(lambda a,i:lambda t:dict(turn=a+5*spring(t-up,2,2)+6*sin(t*1.5+i)))(a,i),z=0)
-    s.cam=lambda t:(1440+16*dec(t,up,6)*sin(t*70),1080,mix(1.25,1,ss(up-.05,up+.3,t))+.05*sin(t));s.save()
+    s.cam=lambda t:(1440+16*dec(t,up,6)*sin(t*70),1080,mix(1.25,1,ss(up-.05,up+.3,t))+.05*sin(t));onbeat(s,0.93,1.53,1.87,2.33,2.80,5.80,6.20,7.17);s.save()
 
 @shot
 def rake_face():
@@ -117,7 +132,7 @@ def rake_face():
     s.put('garden-rake',0,0,380,(.1,.6),f=tk,z=9,rate=30)
     for i in range(26):   # the laugh blows leaves out of his mouth
         t0=gig+.25+.1*i;a=r.uniform(-pi,0) if i%4 else r.uniform(0,pi);v=r.uniform(1500,2400);leaf(s,LV[7+i%5],1440,1330,420,(lambda t0,a,v,i:lambda t:(lambda q:dict(x=v*cos(a)*q,y=v*sin(a)*q+500*q*q,turn=600*q+i*40,s=.25+1.3*q,show=0<=q<1.6))(t-t0))(t0,a,v,i),z=6)
-    s.cam=lambda t:(1440,1080,1+.10*ss(b*5,tick,t)-.03*ss(gig,gig+.15,t));s.save()
+    s.cam=lambda t:(1440,1080,1+.10*ss(b*5,tick,t)-.03*ss(gig,gig+.15,t));onbeat(s,4.50);s.save()
 
 @shot
 def clown_face():
@@ -152,7 +167,7 @@ def clown_face():
     s.put('butterfly-dark',0,0,620,'mid',f=bow,parts=dict(lwing=fl(1),rwing=fl(-1)),z=6,rate=30)
     # the real clown looks in from the side, and squeezes the nose
     s.put('clown',2700,2500,1900,f=CL,parts=dict(head=lambda t:-7*ss(peek,peek+.2,t)+4*sin(t*11)*lau(t)*(t<honk+.6)),z=8,rate=30)
-    s.cam=lambda t:(1440,1090,.90+.05*ss(0,peek,t)-.05*ss(peek,peek+.4,t));s.save()
+    s.cam=lambda t:(1440,1090,.90+.05*ss(0,peek,t)-.05*ss(peek,peek+.4,t));onbeat(s,0.60,1.40,2.20,2.93,4.00,4.97,5.27,6.80);s.save()
 
 @shot
 def skull_flats():
@@ -184,7 +199,7 @@ def skull_flats():
         t0=bl+.1+b*i*1.1;s.put('star-shaded',N[0]+1150,N[1]+200,330,'mid',f=(lambda t0,i:lambda t:(lambda q:dict(x=(150+160*i)*q,y=-1000*q+200*q*q,turn=300*q,s=.3+q,show=0<=q<1.4))(t-t0))(t0,i),z=6,rate=30)
     for i,(p,t0) in enumerate(((R,play+.05),(R,play+b),(R,play+2*b),(R,play+3*b),(R,play+4.2*b),(R,play+5.2*b))):
         s.put('star-shaded',R[0]+330,R[1]-90,230,'mid',f=(lambda t0,i:lambda t:(lambda q:dict(x=520*q+60*sin(q*9),y=-(600+130*(i%3))*q,turn=260*q,s=.3+.8*q,show=0<=q<.9))(t-t0))(t0,i),z=4,rate=30)
-    s.cam=lambda t:(1440+30*sin(t*.9),1200,1.0+.12*ss(yell,boot,t)-.10*ss(bl-.2,bl+.1,t)+.02*0);s.save()
+    s.cam=lambda t:(1440+30*sin(t*.9),1200,1.0+.12*ss(yell,boot,t)-.10*ss(bl-.2,bl+.1,t)+.02*0);onbeat(s,0.63,3.33,6.17);s.save()
 
 @shot
 def flea_strong():
@@ -387,7 +402,7 @@ def stroller_chase():
     s2=lambda t:mix(-1500,560,ss(meet-.55,meet+.1,t))-60*spring(t-meet,2,2)
     s.put('stroller',0,GY,1280,(.45,1),f=lambda t:dict(x=s2(t),y=-20*abs(sin(t*17)),turn=9*spring(t-meet,2,2),show=t>meet-.6),z=6,rate=30,flip=False)
     s.put('kangaroo',0,1600,1000,(.5,.75),f=lambda t:dict(x=s2(t)+20,turn=8*sin(t*13),y=-20*abs(sin(t*17)),show=t>meet-.6),z=5,flip=True,rate=30)
-    s.cam=lambda t:(1440,1130,1.0+.08*ss(pop-.3,pop,t)-.08*ss(turn,turn+.5,t));s.save()
+    s.cam=lambda t:(1440,1130,1.0+.08*ss(pop-.3,pop,t)-.08*ss(turn,turn+.5,t));onbeat(s,2.70,3.43);s.save()
 
 @shot
 def dunce_rocket():
@@ -420,7 +435,7 @@ def dunce_rocket():
     puff(s,760,2080,pl,330,7,.8,g=2.2)
     s.put('photo-moon-crescent',1500,1560,760,'mid',f=lambda t:(lambda u:dict(y=mix(-2300,-60,u*u)-120*dec(t,pl+.75,4)*abs(sin((t-pl-.75)*11))-(3400*(t-tp)-900*(t-tp)**2)*(t>tp),turn=-300*max(0,t-tp)+200*(1-u)+(6*sin(t*5) if u>=1 else 0),show=t>=c2+.2))(lin(pl+.45,pl+.75,t)),z=4,rate=30)
     A=lambda t:(1440,1130+18*dec(t,up,4)*sin(t*70),1.0+.10*ss(0,up,t));Z=lambda t:(1440,1080,1);D=lambda t:(1300,1130+30*dec(t,pl,5)*sin(t*70),1.05)
-    s.cut([(0,A),(c1,Z),(c2,D)]);s.save()
+    s.cut([(0,A),(c1,Z),(c2,D)]);onbeat(s,2.97,4.90);s.save()
 
 @shot
 def rabbit_trick():
@@ -442,7 +457,7 @@ def rabbit_trick():
     j=lambda k:fin+.35+k*.33
     for k,(n,h) in enumerate((('goose',900),('photo-white-rabbit',700),('guinea-pig',420),('squab',560))):
         s.put(n,HX,HY-850,h,'mid',f=(lambda k:lambda t:(lambda q:dict(x=(-1 if k%2 else 1)*(500+90*k)*q,y=-1900*q+2300*q*q,turn=(-1)**k*330*q,s=min(1,.3+4*q),show=q>=0))(t-j(k)))(k),z=3 if k%2 else 5,rate=30,name=f'pop{k}')
-    s.cam=lambda t:(mix(1440,1360,ss(0,out,t)),1080+16*dec(t,out,5)*sin(t*60),1.0+.06*ss(b*3,out,t));s.save()
+    s.cam=lambda t:(mix(1440,1360,ss(0,out,t)),1080+16*dec(t,out,5)*sin(t*60),1.0+.06*ss(b*3,out,t));onbeat(s,2.33);s.save()
 
 @shot
 def pie_face():
@@ -592,7 +607,7 @@ def paper_lion():
     # beside him a small hole, and a small one who is louder
     s.put('hole-torn',2390,1640,760,'mid',f=lambda t:dict(s=max(.02,ss(kt-.03,kt+.09,t)+.15*spring(t-kt-.09,3,5)),show=t>kt-.03),z=4,rate=30,name='hole2')
     s.put('kitten-standing',2400,1890,620,f=lambda t:dict(s=max(.05,ss(kt,kt+.15,t))*(1+.55*me(t)),turn=6*sin(t*50)*me(t),show=t>kt),parts=dict(head=lambda t:6*sin(t*5),tail=lambda t:10*sin(t*8)),z=6,rate=30)
-    s.cam=lambda t:(1440+(26*roar(t)+60*me(t))*sin(t*83),1080+(20*roar(t)+46*me(t))*sin(t*71),1.0+.05*ss(0,B,t)-.05*ss(B,B+.2,t));s.save()
+    s.cam=lambda t:(1440+(26*roar(t)+60*me(t))*sin(t*83),1080+(20*roar(t)+46*me(t))*sin(t*71),1.0+.05*ss(0,B,t)-.05*ss(B,B+.2,t));onbeat(s,0.63,1.20,2.03,3.73,5.60,7.27);s.save()
 
 @shot
 def trunk_sneeze():
@@ -687,7 +702,7 @@ def roof_rope():
         if q>0:return dict(x=x,y=ry(x,boing)+18-4300*q+4300/AIR*q*q,turn=-360*ss(.1,AIR-.1,q)) if q<AIR else dict(x=x,y=ry(x,t)+18,turn=5*spring(q-AIR,2,3),**sq(.16*land(t,e2,6,2.6)))
         return dict(x=x,y=ry(x,t)+18,turn=4*sin(t*6),show=t>el-.75)
     s.put('elephant-on-ball',0,0,1180,f=ep,parts=dict(trunk=lambda t:5*sin(t*6),tail=lambda t:8*sin(t*8)),z=3,rate=30)
-    s.cam=lambda t:(1440,1080-60*ss(boing,boing+.3,t),1.0);s.save()
+    s.cam=lambda t:(1440,1080-60*ss(boing,boing+.3,t),1.0);onbeat(s,5.40);s.save()
 
 @shot
 def moon_tower():
@@ -715,7 +730,7 @@ def moon_tower():
     s.put('goose',1330,560,2300,f=tw(1330,560,lambda t:(lambda u:dict(x=mix(9000,0,u),y=mix(-4200,0,u),turn=-14*(1-u),show=t>end-.6,**sq(.15*land(t,end+.5,5,2.4))))(ss(end-.6,end+.5,t))),z=6,rate=30)
     def cam(t):
         q=ss(z1,z1+.9,t);r=ss(z2,z2+.9,t);zz=math.exp(mix(mix(0,math.log(.34),q),math.log(.124),r));cy=mix(mix(1130,3300,q),5950,r);return 1440+160*k(t)*sin(t*40),cy+120*k(t)*sin(t*47),zz
-    s.cam=cam;s.save()
+    s.cam=cam;onbeat(s,0.30,1.47,3.40);s.save()
 
 @shot
 def wire_kick():
@@ -740,7 +755,7 @@ def wire_kick():
             r=peck+.6+.16*i;u=ss(r-.5,r,t);X_=(1900,1500,1100)[i];return dict(x=mix(X_+(900 if i%2 else -700),X_,u),y=mix(-600,wy(X_,t)+8,u),turn=0,show=t>r-.5,sy=1-.2*land(t,r,6,2.6))
         s.put(n,0,0,(560,470,520)[i],(.5,.97),f=f,parts=dict(head=(lambda i:lambda t:6*sin(t*6+i))(i)),z=3,flip=fl,rate=30)
     s.put('condor-perched',cond,0,1230,(.5,.97),f=lambda t:dict(y=wy(cond,t)+14,turn=4*spring(t-K4,2,4)+26*ss(peck-.14,peck,t)*(1-ss(peck+.15,peck+.5,t))-9*ss(K4+.3,K4+.7,t)*(1-ss(peck-.2,peck-.1,t))),parts=dict(head=lambda t:-5*ss(K4+.3,K4+.6,t)*(t<peck-.1)+5*sin(t*3)*(t>peck+.6)),z=5,rate=30)
-    s.cam=lambda t:(1440,1080+0*t,mix(1.0,1.10,ss(K4,peck,t))-.10*ss(peck,peck+.3,t));s.save()
+    s.cam=lambda t:(1440,1080+0*t,mix(1.0,1.10,ss(K4,peck,t))-.10*ss(peck,peck+.3,t));onbeat(s,0.53,1.10,1.43,2.03,2.37,2.93,3.63,4.03,5.50);s.save()
 
 @shot
 def bull_run():
@@ -795,7 +810,7 @@ def odd_flock():
     q_=lambda t:max(0,t-fal)
     s.put('feather-ostrich',HX+60,HY-230,400,(.5,.95),f=inn(hp,0,0,fw(-1)),z=8,rate=30);s.put('feather-ostrich',HX+160,HY-200,400,(.5,.95),f=inn(hp,0,0,fw(1)),z=10,rate=30,name='fan2')
     for i in range(5):s.put('puff-ink',0,0,760+90*(i%3),'mid',f=(lambda i:lambda t:dict(x=-700+(1900*t+i*1300)%5200,y=2150-60*(i%2)))(i),z=12 if i%2 else -3,rate=30,name=f'cl{i}')
-    s.cam=lambda t:(mix(1250,1440,ss(b*2,hp,t)),mix(960,1080,ss(b*2,hp,t)),mix(1.22,1,ss(b*2,hp,t)));s.save()
+    s.cam=lambda t:(mix(1250,1440,ss(b*2,hp,t)),mix(960,1080,ss(b*2,hp,t)),mix(1.22,1,ss(b*2,hp,t)));onbeat(s,1.00,1.77,3.30);s.save()
 
 @shot
 def reef_hoop():
@@ -849,7 +864,7 @@ def sword_carve():
         s.put('star-burst',PX-60+90*i,1500+70*i,900,'mid',f=(lambda q:lambda t:dict(s=.6+4*(t-q),turn=40,show=0<=t-q<.13))(q),z=7,rate=30,name=f'flash{i}')
         for k in range(6):s.put('confetti-square' if k%2 else 'confetti-long',PX,1560,150,'mid',f=(lambda q,k:lambda t:(lambda p:dict(x=1400*p*cos(k+i),y=-900*p-300*(k%3)*p+2600*p*p,turn=600*p,show=0<=p<1.1))(t-q))(q,k),z=5,rate=30)
     for i,(x,h) in enumerate(((330,430),(1480,330),(2700,500))):s.put('jack-lantern-ink',x,G+90+20*i,h,f=(lambda i:lambda t:dict(y=-(190*abs(sin((t-on)*8+i)) if t>on+.1 else 0),turn=6*sin(t*8+i)*(t>on)))(i),z=8 if i!=1 else 2,rate=30,name=f'crowd{i}')
-    s.cam=lambda t:(1440+16*sum(dec(t,q,8) for q in S)*sin(t*70),1130,1.04+.08*ss(gr,jump,t)-.10*ss(jump,on,t));s.save()
+    s.cam=lambda t:(1440+16*sum(dec(t,q,8) for q in S)*sin(t*70),1130,1.04+.08*ss(gr,jump,t)-.10*ss(jump,on,t));onbeat(s,0.63,1.30,1.60,3.37,6.13);s.save()
 
 @shot
 def chimney_dive():
@@ -867,7 +882,7 @@ def chimney_dive():
     s.put('photo-dust-tall',B,TB+200,1900,f=lambda t:(lambda p:dict(sy=max(.02,ss(0,.15,p)*(1-ss(1.6,2.4,p))*(1+.05*sin(t*30))),sx=.8+.1*sin(t*23),show=p>=0))(t-blow),z=4,rate=30)
     for i,(n,h,vx,a) in enumerate((('header-diver',820,-900,-150),('plunging-diver',560,500,120),('salmon-leaping',480,-450,-60),('perch',330,800,200),('cat-crouching',420,-1100,160),('starfish',280,250,300))):
         s.put(n,B,TB,h,'mid',f=(lambda i,vx,a:lambda t:(lambda q:dict(x=vx*q,y=-2500*q+1900*q*q,turn=a*q*2,show=q>=0))(t-blow-.02-.13*i))(i,vx,a),z=4 if i%2 else 7,rate=30,name=f'out{i}')
-    s.cam=lambda t:(1440+22*dec(t,blow,3)*sin(t*66),1080,1.06-.06*ss(swl,blow,t));s.save()
+    s.cam=lambda t:(1440+22*dec(t,blow,3)*sin(t*66),1080,1.06-.06*ss(swl,blow,t));onbeat(s,3.23,5.60);s.save()
 
 if __name__=='__main__':
     for n in sys.argv[1:] or W:W[n]()

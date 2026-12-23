@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "drum-bounce-drumback",
+ "parts": [
+  {
+   "name": "d",
+   "file": "drum-bounce-drumback-d.png",
+   "pin": [
+    593,
+    1194
+   ],
+   "at": [
+    603,
+    1204
+   ],
+   "z": 0
+  }
+ ]
+}

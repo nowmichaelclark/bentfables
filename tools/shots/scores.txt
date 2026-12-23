@@ -65,6 +65,7 @@ dunce-rocket | wide, cut to sky | 1.8 1.7 1.8 1.9 1.6 | 8.8 | the witch is black
 paper-lion | extreme close-up | 1.8 1.7 1.8 1.9 1.6 | 8.8 | the lion cannot open his mouth, so the roar is only size and shake
 roof-rope | low angle | 1.8 1.7 1.8 1.8 1.7 | 8.8 | the walker has a rope piece of his own under his feet; he passes over the elephant in the air
 sword-carve | medium wide | 1.8 1.7 1.8 1.9 1.6 | 8.8 | the face appears in one flash after the third cut; the clown keeps one pose
+turtle-above | space, pull-out | 1.8 1.8 1.7 1.9 1.6 | 8.8 | the stone that hits is hard to see; the head touches the top edge
 planet-farm | tracking, pull-out | 1.9 1.8 1.7 1.8 1.5 | 8.7 | props pass close behind the tractor; the cow is pale in front of the moon; the tractor wheels do not turn
 frog-cloth | from above | 1.9 1.8 1.7 2 1.3 | 8.7 | the tongue is a plain drawn shape; no lump under the cloth
 scale-wren | schoolroom, front | 1.9 1.7 1.7 2 1.4 | 8.7 | the wren is small and pale; the beam can turn 8 degrees only
@@ -74,6 +75,10 @@ moon-clock | lake, night | 1.8 1.8 1.7 1.9 1.5 | 8.7 | the splash is large and s
 paperboy-race | tracking | 1.9 1.7 1.7 1.9 1.5 | 8.7 | one drawn pose, so he hops more than he runs; the street repeats
 chimney-hog | low view, sky | 1.8 1.7 1.7 1.9 1.6 | 8.7 | the smoke is small for such a push; the chimney looks clean and flat
 trunk-zoo | wide | 1.8 1.7 1.8 1.8 1.6 | 8.7 | the hinge side of the lid is unclear; busy wood behind the trunk
+trombone-moon | night, side | 1.8 1.7 1.7 1.9 1.6 | 8.7 | his face and hands do not move; the cut edge of the coat is near the frame edge
+whack-gopher | field, front | 1.7 1.8 1.7 1.9 1.6 | 8.7 | the hammer goes below the frame after the hit; the first gopher waits long on his hat
+storm-organ | field, wide | 1.7 1.8 1.7 1.9 1.6 | 8.7 | the man has one pose; the organ goes away while the bones dance
+drum-bounce | orchard, wide | 1.7 1.8 1.7 1.9 1.6 | 8.7 | frog and pig overlap in the air; for one frame the elephant stands before the drum
 odd-train | side, still | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the white bear is lost on the white table cloth for a second
 moon-bites | night, side | 2 1.9 1.6 1.9 1.2 | 8.6 | stiff legs in the hop; a cut foot edge shows in the lean
 armor-guest | push in to medium close | 1.9 1.8 1.6 1.9 1.4 | 8.6 | fox fur still shows past the collar on the right; the helmet leaves the frame
@@ -81,6 +86,10 @@ bald-rink | extreme close-up | 1.8 1.8 1.7 1.9 1.4 | 8.6 | the eyes do not follo
 clown-face | extreme close-up | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the end is crowded: the clown and his new nose cover the cheek
 smoke-bats | close-up | 1.8 1.7 1.7 1.7 1.7 | 8.6 | the last bat lies on the hat with open wings; the skull hardly moves
 space-door | space, side | 1.8 1.8 1.6 1.9 1.5 | 8.6 | the knock is small and does not touch the door; the open door shows only white
+creek-catfish | under water, side | 1.7 1.8 1.7 1.8 1.6 | 8.6 | the fish that make the shark are grey, not bright; its bites are small; the last second is quiet
+skull-wren | beach, side | 1.7 1.8 1.7 1.8 1.6 | 8.6 | the bird is a robin now; the snake comes from behind the skull, not out of the nose; a snake end shows under the jaw
+gramophone-gulp | field, side | 1.8 1.8 1.6 1.8 1.6 | 8.6 | the dog goes in one frame under the horn; the whole machine squashes when it chews
+book-whale | parlor, wide | 1.8 1.8 1.6 1.8 1.6 | 8.6 | it is a newspaper, and a book falls down later; the splash covers his face
 spider-hound | medium | 1.5 2 1.5 2 1.5 | 8.5 | the dog stands still for a while in the middle
 owl-moth | medium night | 2 2 1.5 2 1 | 8.5 | the moth is swallowed with no bite; the frame ends almost empty
 hummingbird-flower | close-up | 2 2 1.5 2 1 | 8.5 | the bird is out of the frame for one second
@@ -119,6 +128,9 @@ vulture-look | low close-up | 2 1.5 1.5 2 1.5 | 8.5 | the head is cut at the top
 apple-house | close-up, orchard, fall | 2 1.5 2 2 1 | 8.5 | the background is plain grey after the apple falls
 cotton-beast | extreme close-up, fall | 2 1.5 1.5 2 1.5 | 8.5 | the feet of the beast touch the lower edge; the first 0.4 s is quiet
 nest-emu | close-up, pull back, fall pond | 2 2 1.5 2 1 | 8.5 | the feet show below the nest from the start; the chick is hard to see in the first second
+dolphin-leap | lake, night | 1.7 1.7 1.7 1.8 1.6 | 8.5 | the first dolphin covers the moon when it hits; the splash is large and stiff
+conductor-storm | field, wide | 1.7 1.7 1.7 1.8 1.6 | 8.5 | the four poses are four different people; the storm goes away in one frame
+nose-diver | sea, side | 1.7 1.7 1.7 1.8 1.6 | 8.5 | the narwhal lies on the water like a card; the splash covers the elephant
 tuba-blast | medium | 1.5 1.9 1.6 2 1.4 | 8.4 | a still second before the blast; the car goes in very small
 jack-night | push-in | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the change of face is a hard swap
 mask-crab | overhead | 1.8 1.7 1.6 1.8 1.5 | 8.4 | legs are thin on the boards; the lobster only sways
@@ -132,6 +144,9 @@ starfish-revue | overhead | 1.8 1.6 1.7 1.7 1.5 | 8.3 | the stars cross the arms
 sea-call | under water, side | 1.9 1.7 1.6 2 1.1 | 8.3 | the flat black telephone covers the crab when it takes it
 tower-pigeon | low angle | 1.8 1.6 1.6 1.9 1.4 | 8.3 | the hippo misses the top; the pigeons do not quite stand on it
 reef-hoop | wide, under water | 1.7 1.6 1.7 1.8 1.5 | 8.3 | the reef is pale behind a pale bear; the fish pass before the ring, not through it
+sky-wheel | at the wheel | 1.7 1.7 1.7 1.7 1.5 | 8.3 | the hand lies before the wheel and does not hold a spoke; white sheet between the masts of the ship
+biplane-loop | sky, front | 1.8 1.6 1.7 1.7 1.5 | 8.3 | the first half second is empty; the flick of the fingers is small; three stiff smoke puffs
+sky-whale | sky, side | 1.8 1.6 1.6 1.8 1.5 | 8.3 | slow; they turn by a flat flip; the kiss moves little
 mouse-wolf | low wide | 1.8 1.6 1.5 1.8 1.5 | 8.2 | slow first two seconds
 cauldron-house | close, then wide | 1.7 1.6 1.6 1.8 1.5 | 8.2 | items leave the top of the frame in the throw
 fire-chase | tracking | 1.7 1.6 1.7 1.8 1.4 | 8.2 | the fire reads as a comet; shop signs may be readable
@@ -141,6 +156,8 @@ stroller-chase | tracking | 1.7 1.6 1.7 1.8 1.4 | 8.2 | the walrus hangs over th
 web-net | overhead | 1.7 1.7 1.7 1.7 1.4 | 8.2 | the web still has the spider of the engraving in it; its panel edge shows faintly
 trunk-sneeze | extreme close-up | 1.7 1.6 1.7 1.8 1.4 | 8.2 | grey elephant on a grey kitchen; the grains of pepper are hard to see
 bull-run | tracking | 1.7 1.6 1.7 1.8 1.4 | 8.2 | the fence and the grass hide the feet; the pale costume is weak on the pale sky
+fish-spout | sea, side | 1.6 1.7 1.7 1.7 1.5 | 8.2 | the spout looks like a big wave; the whale is a flat white shape in the last second
+city-octopus | city, wide | 1.7 1.6 1.7 1.7 1.5 | 8.2 | the two big arms end in the air; the city is grey and flat; the head is close to the top edge
 bear-hive | push-in | 1.6 1.6 1.6 1.9 1.4 | 8.1 | pale forest; the last half second is empty
 rain-umbrella | mid shot | 1.7 1.6 1.6 1.8 1.4 | 8.1 | cats are only heads
 weathercock-storm | low angle | 1.7 1.7 1.5 1.7 1.5 | 8.1 | the lightning is only a few frames long
@@ -149,6 +166,7 @@ humpty-hatch | mid shot | 1.7 1.6 1.6 1.8 1.4 | 8.1 | the swap hides behind thin
 skate-stack | tracking | 1.7 1.6 1.7 1.7 1.4 | 8.1 | wheels do not turn; busy cotton behind; slow first two seconds
 hole-dive | overhead | 1.7 1.6 1.6 1.8 1.4 | 8.1 | busy leaves; about a second of empty hole between the dives and the elephant
 ring-bugs | overhead | 1.7 1.6 1.6 1.8 1.4 | 8.1 | the load sits at the left edge at the end, with an empty right half; the frog is ink on ink
+octopus-juggle | under water, front | 1.7 1.6 1.7 1.6 1.5 | 8.1 | the things cross in front of each other; the arms do not follow the catches
 whale-sloop | wide, night | 2 2 1.5 1.5 1 | 8
 porch-jam | wide, then close pan | 2 1.5 1.5 2 1 | 8 | first 3 s are quiet; neck cuts show on the swapped heads
 pig-trampoline | crane up | 1.6 1.6 1.7 1.7 1.4 | 8.0 | the launch of the cow is small
@@ -199,6 +217,7 @@ two-lights | eye level, road at night, fall | 2 1.5 1.5 2 1 | 8 | no road to see
 tent-shadows | medium, night camp | 2 1.5 1.5 2 1 | 8 | the public is cut at the lower edge; the fire is a small picture
 fair-prize | table height, tracking, fall | 2 1.5 1.5 2 1 | 8 | the ribbon lies over the squash and is hard to read as a prize
 pecan-bank | medium, fall | 2 1.5 1.5 2 1 | 8 | acorns and cones, no pecans; the lower corner is full at the end
+beetle-march | overhead | 1.6 1.7 1.6 1.7 1.4 | 8.0 | side view boots on a ground seen from above; the boots hide most of the beetles
 truck-ride | tracking | 1.8 1.5 1.6 1.6 1.4 | 7.9 | the small jack that chases the truck is easy to miss
 sun-wig | wide | 1.6 1.6 1.6 1.7 1.4 | 7.9 | the wig reads as a straw hat
 cannon-dud | wide | 1.6 1.5 1.6 1.8 1.4 | 7.9 | the castle floats a little above the plain
@@ -207,29 +226,10 @@ fall-wreath | overhead | 1.6 1.5 1.6 1.6 1.5 | 7.8 | empty for a second after th
 cow-cloud | crane up | 1.6 1.5 1.5 1.8 1.4 | 7.8 | the last small bolt is out of the frame and does not read
 odd-flock | tracking | 1.6 1.5 1.6 1.7 1.4 | 7.8 | the feathers are dark lumps; the sky shows mirrored copies
 scarecrow-crows | wide | 1.6 1.4 1.6 1.6 1.4 | 7.6 | birds on the arms are lost against the corn
-octopus-juggle | under water, front | 2 1.5 1.5 1.5 1 | 7.5 | things still cross in front of the arms, not in them
-turtle-above | space, side | 2 2 1 1.5 1 | 7.5 | no strong turn in the story, a calm shot
-creek-catfish | under water, side | 1.5 1.5 1.5 2 1 | 7.5 | the small fish are fine lines, so the big fish shape is pale
-dolphin-leap | sea, side, wide | 2 1.5 1.5 1.5 1 | 7.5 | the steam is one thin column
-fish-spout | sea, wide | 2 1.5 1.5 1.5 1 | 7.5 | busy, no one clear subject
-sky-wheel | hills, front | 2 1.5 1.5 1.5 1 | 7.5 | the finger lies on the wheel, it does not grip
-beetle-march | from above | 1.5 1.5 1.5 2 1 | 7.5 | the frame is thin between the march and the claw
-skull-wren | extreme close-up | 1.5 2 1.5 1.5 1 | 7.5 | the wren is gray on a busy skull, and the feather is hard to see
 fox-hat | medium | 2 1.5 1.5 1.5 1 | 7.5 | the fox lands on the brim more than in the hat
 oak-grinder | medium | 2 1.5 1 2 1 | 7.5 | the crank swings and does not turn round; the acorn goes in fast
-city-octopus | wide city | 1.5 1.5 1.5 2 1 | 7.5 | the coil is loose round the streetcar; slow first 3 s
-trombone-moon | low view, night | 1.5 1.5 1.5 2 1 | 7.5 | the tube joints show twice; still end
-conductor-storm | medium | 1.5 1.5 1.5 2 1 | 7.5 | only the upper arm moves; the bow of the sky is short
-gramophone-gulp | medium | 1.5 1.5 1.5 2 1 | 7.5 | the dog shrinks on the horn, not into it; the end is quiet
-book-whale | wide stage | 1.5 1.5 1.5 2 1 | 7.5 | water stays small on a very white page; a lone splash foot shows
 ant-haul | overhead | 1.5 1.5 1.5 2 1 | 7.5 | the last ant is a little lost on the leaves; the cloth is bare for 1 s
 rocker-derby | tracking | 2 1 1.5 2 1 | 7.5 | the dog often covers the others; the animals sit stiffly; the field is dull
 hare-barrel | wide, porch, spare | 1.5 1.5 1.5 1.5 1.5 | 7.5 | about 0.7 s with only a barrel; the story is less clear
 own-snow | medium, hay field | 1.5 1.5 1.5 2 1 | 7.5 | the heap of snow is a cloud picture; the hay field is busy behind the flakes
-whack-gopher | wide | 1.4 1.4 1.5 1.8 1.2 | 7.3 | the pumpkins float on the forest strip; no real ground
-biplane-loop | sky, front | 1.5 1.5 1.5 1.5 1 | 7 | the trail is thin
-storm-organ | field, front | 2 1.5 1 1.5 1 | 7 | the crank hand does not turn
-sky-whale | city, high | 2 1.5 1 1.5 1 | 7 | the spout is cut by the top of the frame
-drum-bounce | drum from above, wide | 1.5 1.5 1.5 1.5 1 | 7 | the dent is small; the elephant stands still
-nose-diver | extreme close-up | 1.5 1.5 1.5 2 0.5 | 7 | the cut mouth looks crude; the white diver is lost on the face
 quilt-chase | overhead | 1.5 1.5 1.5 1.5 1 | 7 | fox and goose are small and near the grey of the patches; they stand at the end and do not lie down; first 0.6 s still
