@@ -141,6 +141,22 @@ pub struct Member {
     /// is farther away, 0 is fixed to the frame.
     #[serde(default = "default_depth")]
     pub depth: f32,
+    /// The part that the member sits on, as `who/part` (B-048). Its `at`
+    /// and its moves are then in the picture pixels of that part, and it
+    /// has no depth of its own.
+    pub on: Option<String>,
+    /// The opening that the member shows through (B-048).
+    pub inside: Option<Inside>,
+}
+
+/// An opening: the member shows only inside of it.
+#[derive(Deserialize, Debug, Clone, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct Inside {
+    /// The member that has the opening, such as a door. The points are in
+    /// its figure's pixels, and they move with it. None: stage pixels.
+    pub of: Option<String>,
+    pub points: Vec<[f32; 2]>,
 }
 
 pub fn default_depth() -> f32 {

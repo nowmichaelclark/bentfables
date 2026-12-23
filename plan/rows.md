@@ -25,13 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-048 Holes, frames and head changes
-
-A figure can have an opening that hides what is outside of it (a door, a
-hole, a page, a picture frame). A figure can change its head or its
-picture at a key, hidden by a squash. Both need a small addition to the
-format. Write it down first.
-
 ## B-049 A new puppet from a drawing
 
 The steps of `tools/puppets.py` in the app and in `bent cut`. The clear

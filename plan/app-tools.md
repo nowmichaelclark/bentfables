@@ -30,7 +30,7 @@ which row puts it into the app.
 | Longest still time, contact sheet, close film strip | Check in the app, `bent scene doctor`, `--sheet`, `bent strip` | done (B-045) |
 | Marks, weak spots, reels with names | Board in the app, `bent board`, `bent reel` | done (B-046) |
 | Rain, snow, leaves, smoke, splashes in number | Effects in the app, `bent scene effect` | done (B-047) |
-| A thing that comes out of a hole, a frame or a page; torn paper; a head change | `tools/shots/s6lib.py`, `s7lib.py` | B-048 |
+| A thing that comes out of a hole, a frame or a page; a head change | Together in the app, `bent scene cast on`, `cast inside`, `change` | done (B-048) |
 | Cut an ink drawing without a model, read points from a grid, joint it, test the limits | `tools/puppets.py` | B-049 |
 | Unused cut pictures, figures without a notice | `tools/shots/orphans.py` | B-050 |
 

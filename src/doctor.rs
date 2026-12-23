@@ -5,7 +5,7 @@
 //! away for good. `bent scene doctor` and the Check window of the app both use it.
 
 use crate::format::Scene;
-use bentfables::stage::{Stage, StageMember};
+use bentfables::stage::Stage;
 use std::path::Path;
 use tiny_skia::Pixmap;
 
@@ -133,8 +133,10 @@ fn pictures(stage: &Stage) -> Vec<Fault> {
 }
 
 /// How much of the frame a figure covers at `t`, from 0 to 1.
-fn covers(m: &StageMember, t: f32) -> f32 {
-    let Some(b) = m.bounds(t) else { return 0.0 };
+fn covers(stage: &Stage, mi: usize, t: f32) -> f32 {
+    let Some(b) = stage.bounds(mi, t) else {
+        return 0.0;
+    };
     let w = b[2].min(2880.0) - b[0].max(0.0);
     let h = b[3].min(2160.0) - b[1].max(0.0);
     w.max(0.0) * h.max(0.0) / (2880.0 * 2160.0)
@@ -146,12 +148,12 @@ fn figures(stage: &Stage) -> Vec<Fault> {
     let n = ((stage.length * RATE) as usize).max(1);
     let mut out = Vec::new();
     let mut main: Option<(f32, usize, &str)> = None;
-    for m in &stage.cast {
+    for (mi, m) in stage.cast.iter().enumerate() {
         // A prop or a background can be anywhere.
         if m.parts.len() < 2 {
             continue;
         }
-        let area: Vec<f32> = (0..n).map(|i| covers(m, i as f32 / RATE)).collect();
+        let area: Vec<f32> = (0..n).map(|i| covers(stage, mi, i as f32 / RATE)).collect();
         let Some(last) = area.iter().rposition(|&a| a > 0.0) else {
             out.push(Fault {
                 t: 0.0,

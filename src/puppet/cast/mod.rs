@@ -117,7 +117,22 @@ pub fn remove_member_json(
     cast.remove(i);
     let before = keys.len();
     keys.retain(|k| k.get("who").and_then(Value::as_str) != Some(name));
-    Ok(before - keys.len())
+    let mut gone = before - keys.len();
+    // An opening of it goes too, and so does what sits on it (B-048).
+    for m in cast.iter_mut().filter_map(Value::as_object_mut) {
+        let of = m.get("inside").and_then(|i| i.get("of"));
+        if of.and_then(Value::as_str) == Some(name) {
+            m.shift_remove("inside");
+        }
+    }
+    let rider = |m: &Value| {
+        let on = m.get("on").and_then(Value::as_str)?;
+        (on.split('/').next() == Some(name)).then(|| name_of(m).to_string())
+    };
+    while let Some(r) = cast.iter().find_map(rider) {
+        gone += remove_member_json(cast, keys, &r)?;
+    }
+    Ok(gone)
 }
 
 /// `base`, or `base-2`, `base-3` and on: the first name not in the cast.
@@ -350,6 +365,8 @@ impl Session {
             z: z as i32,
             pin: [0.0, 0.0],
             depth: format::default_depth(),
+            on: None,
+            inside: None,
         };
         let mut sm: StageMember = Stage::load_member(&self.scene, &member)?;
         sm.scale = same.unwrap_or([1.0, 1.0]);
@@ -466,6 +483,11 @@ impl Session {
             sm.z = m.z;
             sm.pin = m.pin;
             sm.depth = m.depth;
+            sm.on = m.on.as_ref().map(|on| {
+                let (who, part) = on.split_once('/').unwrap_or((on, ""));
+                (who.to_string(), part.to_string())
+            });
+            sm.inside = m.inside.clone();
             sm.cam = self.stage.camera.clone();
             cast.push(sm);
         }
@@ -478,6 +500,7 @@ impl Session {
         self.pose = None;
         self.pose_drag = None;
         self.stage.set_keys(&self.doc.keys()?)?;
+        self.stage.check_together()?;
 
         let kept: Vec<(PathBuf, String, Option<Limit>, Option<Limit>)> = self
             .joints
@@ -715,14 +738,17 @@ impl Session {
             self.step_cast_take(input, now_t)?;
         } else if let Some(drag) = &self.place_drag {
             if input.mouse_down {
-                let k = match self.stage.member(&drag.name) {
-                    Some(mi) => 1.0 / self.stage.picture_per_stage_of(mi, now_t, self.w),
-                    None => 1.0,
-                };
-                let at = [
-                    (drag.at[0] + (x - drag.from.0) * k).round(),
-                    (drag.at[1] + (y - drag.from.1) * k).round(),
-                ];
+                // The drag in the space of the place: the stage through the
+                // camera, or the part that the figure sits on.
+                let d = [x - drag.from.0, y - drag.from.1];
+                let d = self
+                    .stage
+                    .member(&drag.name)
+                    .and_then(|mi| self.stage.move_frame(mi, None, now_t, self.w).invert())
+                    .map_or(d, |b| {
+                        [b.sx * d[0] + b.kx * d[1], b.ky * d[0] + b.sy * d[1]]
+                    });
+                let at = [(drag.at[0] + d[0]).round(), (drag.at[1] + d[1]).round()];
                 let name = drag.name.clone();
                 let now = self.stage.member(&name).map(|mi| self.stage.cast[mi].at);
                 if now != Some(at) {
@@ -811,8 +837,7 @@ impl Session {
         }
         let m = &self.stage.cast[mi];
         let mut p = [tiny_skia::Point::from_xy(m.at[0], m.at[1])];
-        m.through_camera(t, self.stage.view_of(w))
-            .map_points(&mut p);
+        self.stage.move_frame(mi, None, t, w).map_points(&mut p);
         mark(
             &mut self.buf,
             w,

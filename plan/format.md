@@ -145,6 +145,8 @@ The fields of a cast member:
 
 | `pin` | no | The point of the figure that stands on `at`, in the figure's pixels (its feet, say). The member turns and scales around it. Default `[0, 0]`. |
 | `depth` | no | How much the camera moves the member: 1 (default) is the stage, 0.35 is far away, 0 is fixed to the frame. |
+| `on` | no | `man/head`: it sits on that part and moves with it (B-048). `at` and its moves are in the pixels of that part. It has no `depth`, and it hides with the part. |
+| `inside` | no | `{"of": "door", "points": [[x, y], ...]}`: it shows only inside these points, in the pixels of the figure `of`. No `of`: stage pixels, with its own `depth`. |
 
 ### The camera
 
@@ -251,9 +253,7 @@ writes each changed limit and its lock into its rig file, with the same
 layout as `bent cut`. It also adds a row to `plan/limits-log.md` (found
 in the folder of the scene or above it).
 
-So a take is ordinary keys. The render and the game need nothing new, and
-the same file still makes the same video. A script that writes a scene
-again must keep the keys that have a `take`, or the takes are lost.
+A script that writes a scene again must keep the keys that have a `take`.
 
 A save changes only `keys` and `cast` of the scene. It writes one line for
 each field, cast member and key, so that an edit is a small diff.
@@ -283,9 +283,6 @@ is a change of the `cast` list. Only Remove changes the keys too.
   too. No other member or key changes. Z puts both back.
   `bent scene cast remove` does the same.
 
-A cast member has no rule for its rig: the same rig can be in the cast
-two times, as two members.
-
 ### Time and frames
 
 The video has 30 frames each second. Frame `n` shows drawing
@@ -306,8 +303,6 @@ writes the folder:
 - `backdrop.json`: the source (path, page, author, licence, sha256), the
   crop box `[x0, y0, x1, y1]` in source pixels, `lift` and `soft`. The
   same source and numbers make the same pixels.
-
-The game reads only the rigs and the PNG files.
 
 ## A figure from a photo (`assets/<figure>/`)
 
@@ -361,9 +356,7 @@ no patch. A part can set `patch` in `cut.json`:
 - a number from 0 (black) to 1 (white): that grey.
 - `false`: the hole stays open.
 
-`bent cut parts` prints one line for each patch, for example `patch
-under larm: grey 0.14 (picked from around the hole), 8984 px`. The app
-reads these lines and shows the grey. A patch has no detail and no AI
+`bent cut parts` prints one line for each patch. A patch has no detail and no AI
 fill (D6).
 
 `bent cut limits` (D16) gives each part with a parent and no `limit` a

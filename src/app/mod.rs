@@ -32,6 +32,7 @@ mod parts;
 mod scenes;
 mod thumbs;
 mod timeline;
+mod together_window;
 mod video;
 mod view;
 #[cfg(test)]
@@ -83,6 +84,8 @@ struct App {
     show_moves: bool,
     /// The Effects window is open (B-047).
     show_effects: bool,
+    /// The Together window (B-048).
+    together: together_window::Together,
     /// The Check window (B-045).
     check: check_window::Check,
     video: video::Video,
@@ -147,6 +150,7 @@ impl App {
             show_keys: false,
             show_moves: false,
             show_effects: false,
+            together: together_window::Together::default(),
             check: check_window::Check::default(),
             video: video::Video::default(),
             picker: backdrop::Picker::default(),
@@ -422,6 +426,13 @@ impl App {
                 .clicked()
             {
                 self.show_moves = !self.show_moves;
+            }
+            if ui
+                .selectable_label(self.together.open, "Together")
+                .on_hover_text("A hat on a head, a face in a window, a new head")
+                .clicked()
+            {
+                self.together.open = !self.together.open;
             }
             if ui
                 .selectable_label(self.show_effects, "Effects")
@@ -925,6 +936,11 @@ impl App {
             && let Some(s) = &mut self.session
         {
             self.check.show(&ctx, s);
+        }
+        if self.together.open
+            && let Some(s) = &mut self.session
+        {
+            self.together.show(&ctx, s);
         }
         if self.show_effects
             && let Some(s) = &mut self.session

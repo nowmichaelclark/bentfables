@@ -104,6 +104,13 @@ pub const MOVES: [Ready; 10] = [
     ),
 ];
 
+/// The two halves of a change (`together::change`). They are not on the
+/// list of moves.
+const HALVES: [Ready; 2] = [
+    ready("out", "", "", 0.2, false),
+    ready("in", "", "", 0.3, false),
+];
+
 /// What to do: which move, when, how long, how strong and how far.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Do {
@@ -206,6 +213,18 @@ fn beats(d: &Do, body: &Body) -> Vec<Beat> {
             to(0.55, Linear, zero, squash(1.6 * q), 0.0);
             to(0.72, Inout, zero, squash(-0.4 * q), 0.0);
             to(0.86, Inout, zero, squash(0.2 * q), 0.0);
+            to(1.0, Inout, zero, still, 0.0);
+        }
+        "out" => {
+            to(1.0, Inout, zero, [1.25, 0.5], 0.0);
+            // It is hidden now: back to its size, for a change back.
+            to(1.0 + 0.04 / d.length, Ease::Step, zero, still, 0.0);
+        }
+        "in" => {
+            first.sc = [1.25, 0.5];
+            first.ease = Ease::Step;
+            to(0.45, Inout, zero, squash(-0.7 * q), 0.0);
+            to(0.75, Inout, zero, squash(0.25 * q), 0.0);
             to(1.0, Inout, zero, still, 0.0);
         }
         "ready" => {
@@ -336,7 +355,7 @@ pub struct Target<'a> {
 /// the same channels of the figure in that time go away. Returns the end
 /// of the move, in seconds.
 pub fn apply(s: Target, who: &str, d: &Do) -> Result<f32, String> {
-    let Some(ready) = MOVES.iter().find(|m| m.word == d.word) else {
+    let Some(ready) = MOVES.iter().chain(&HALVES).find(|m| m.word == d.word) else {
         let words: Vec<&str> = MOVES.iter().map(|m| m.word).collect();
         return Err(format!("no move {:?}: give {}", d.word, words.join(", ")));
     };
@@ -462,7 +481,7 @@ pub fn apply(s: Target, who: &str, d: &Do) -> Result<f32, String> {
     }
 
     // A figure that comes in is out of sight before the move.
-    if beats[0].ease == Ease::Step && whole.mov.is_empty() && t0 > 0.0 {
+    if beats[0].ease == Ease::Step && d.word != "in" && whole.mov.is_empty() && t0 > 0.0 {
         let away: Vec<_> = new.iter().filter(|k| k.2 == time(0.0)).cloned().collect();
         new.extend(away.into_iter().map(|k| (k.0, k.1, 0.0, k.3, k.4)));
     }

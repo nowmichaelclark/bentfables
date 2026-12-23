@@ -71,6 +71,9 @@ pub struct StageMember {
     pub depth: f32,
     /// The camera of the scene (B-042).
     pub cam: Arc<Camera>,
+    /// The member and the part that it sits on (B-048).
+    pub on: Option<(String, String)>,
+    pub inside: Option<format::Inside>,
 }
 
 pub struct Stage {
@@ -171,7 +174,120 @@ impl Stage {
             view: Zoom::default(),
         };
         stage.set_keys(&scene.keys)?;
+        stage.check_together()?;
         Ok(stage)
+    }
+
+    /// An error if a member sits on, or shows through, something that is
+    /// not there, or if members sit on each other in a circle (B-048).
+    pub fn check_together(&self) -> Result<(), String> {
+        for m in &self.cast {
+            if let Some(of) = m.inside.as_ref().and_then(|i| i.of.as_ref())
+                && (self.member(of).is_none() || *of == m.name)
+            {
+                return Err(format!("{}: no cast member {of:?} for its opening", m.name));
+            }
+            let mut at = m;
+            let mut steps = 0;
+            while let Some((who, part)) = &at.on {
+                let host = self.member(who).map(|i| &self.cast[i]);
+                let Some(host) = host.filter(|h| h.part(part).is_some()) else {
+                    return Err(format!(
+                        "{}: it is on {who}/{part}, which is not there",
+                        at.name
+                    ));
+                };
+                at = host;
+                steps += 1;
+                if steps > self.cast.len() {
+                    return Err(format!("{}: figures sit on each other in a circle", m.name));
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// What is outside of the figure's own place: the camera, or the part
+    /// that the member sits on. The flag is false if that part is hidden.
+    fn outside(&self, mi: usize, t: f32, view: Transform) -> (Transform, bool) {
+        let m = &self.cast[mi];
+        let host =
+            m.on.as_ref()
+                .and_then(|(who, part)| Some((self.member(who)?, part)))
+                .and_then(|(h, part)| Some((h, self.cast[h].part(part)?)));
+        match host {
+            Some((h, p)) => {
+                let (world, visible) = self.pose(h, t, view);
+                (world[p], visible[p])
+            }
+            None => (m.through_camera(t, view), true),
+        }
+    }
+
+    /// The transform of each part of a member at time `t`, and whether it
+    /// shows.
+    fn pose(&self, mi: usize, t: f32, view: Transform) -> (Vec<Transform>, Vec<bool>) {
+        let (outside, shows) = self.outside(mi, t, view);
+        let (world, mut visible) = pose_member(&self.cast[mi], t, outside, &self.live_for(mi));
+        if !shows {
+            visible.fill(false);
+        }
+        (world, visible)
+    }
+
+    /// Takes the figure's own pixels to the picture.
+    fn figure_to(&self, mi: usize, t: f32, view: Transform) -> Transform {
+        let (outside, _) = self.outside(mi, t, view);
+        member_base(&self.cast[mi], t, outside, &self.live_for(mi))
+    }
+
+    /// The opening of a member as a mask of a picture `w` by `h`.
+    fn opening(&self, mi: usize, t: f32, w: u32, h: u32) -> Option<tiny_skia::Mask> {
+        let i = self.cast[mi].inside.as_ref()?;
+        let view = self.view_of(w);
+        let to = match i.of.as_ref().and_then(|w| self.member(w)) {
+            Some(d) => self.figure_to(d, t, view),
+            None => self.outside(mi, t, view).0,
+        };
+        let mut mask = tiny_skia::Mask::new(w, h)?;
+        if let Some(path) = shape_path(&Shape::Polygon {
+            points: i.points.clone(),
+        }) {
+            mask.fill_path(&path, FillRule::Winding, true, to);
+        }
+        Some(mask)
+    }
+
+    /// The box around member `mi` in the frame at time `t`, also when it
+    /// sits on another one. None if no part shows.
+    pub fn bounds(&self, mi: usize, t: f32) -> Option<[f32; 4]> {
+        let (world, visible) = self.pose(mi, t, Transform::identity());
+        box_of(&self.cast[mi], &world, &visible)
+    }
+
+    /// The box around part `pi` and its children in the frame.
+    pub fn part_bounds(&self, mi: usize, pi: usize, t: f32) -> Option<[f32; 4]> {
+        let (world, mut visible) = self.pose(mi, t, Transform::identity());
+        for (v, keep) in visible.iter_mut().zip(self.cast[mi].branch(pi)) {
+            *v &= keep;
+        }
+        box_of(&self.cast[mi], &world, &visible)
+    }
+
+    /// Takes the space that the `at` of member `mi` is in to the frame:
+    /// the stage through the camera, or the part that it sits on.
+    pub fn space_of(&self, mi: usize, t: f32) -> Transform {
+        self.outside(mi, t, Transform::identity()).0
+    }
+
+    /// Takes the pixels of the whole figure to the frame.
+    pub fn figure_space(&self, mi: usize, t: f32) -> Transform {
+        self.figure_to(mi, t, Transform::identity())
+    }
+
+    /// Takes the pixels of part `pi` to the frame.
+    pub fn part_space(&self, mi: usize, pi: usize, t: f32) -> Transform {
+        self.pose(mi, t, Transform::identity()).0[pi]
     }
 
     /// Replaces all the keys. The pictures stay loaded.
@@ -253,7 +369,7 @@ impl Stage {
     /// Where the pin of a part is in a picture of width `out_w` at time `t`.
     pub fn pin_at(&self, member: usize, part: usize, t: f32, out_w: u32) -> (f32, f32) {
         let m = &self.cast[member];
-        let (world, _) = pose_member(m, t, self.view_of(out_w), &self.live_for(member));
+        let (world, _) = self.pose(member, t, self.view_of(out_w));
         let pin = m.parts[part].pin;
         let mut pt = [tiny_skia::Point::from_xy(pin[0], pin[1])];
         world[part].map_points(&mut pt);
@@ -263,8 +379,7 @@ impl Stage {
     /// True if the part shows mirrored at time `t` (a negative scale).
     /// Then a positive turn goes counterclockwise on the screen.
     pub fn is_mirrored(&self, member: usize, part: usize, t: f32) -> bool {
-        let m = &self.cast[member];
-        let (world, _) = pose_member(m, t, self.view_of(1000), &self.live_for(member));
+        let (world, _) = self.pose(member, t, self.view_of(1000));
         let w = world[part];
         w.sx * w.sy - w.kx * w.ky < 0.0
     }
@@ -296,19 +411,18 @@ impl Stage {
         let m = &self.cast[member];
         let view = self.view_of(out_w);
         let Some(pi) = part else {
-            return m.through_camera(t, view);
+            return self.outside(member, t, view).0;
         };
-        let live = self.live_for(member);
         match m.parts[pi].parent {
-            Some(pp) => pose_member(m, t, view, &live).0[pp],
-            None => member_base(m, t, view, &live),
+            Some(pp) => self.pose(member, t, view).0[pp],
+            None => self.figure_to(member, t, view),
         }
     }
 
     /// Where the pin of the figure is, in a picture of width `out_w`.
     pub fn origin_at(&self, member: usize, t: f32, out_w: u32) -> (f32, f32) {
         let m = &self.cast[member];
-        let b = member_base(m, t, self.view_of(out_w), &self.live_for(member));
+        let b = self.figure_to(member, t, self.view_of(out_w));
         let mut p = [tiny_skia::Point::from_xy(m.pin[0], m.pin[1])];
         b.map_points(&mut p);
         (p[0].x, p[0].y)
@@ -366,9 +480,16 @@ impl Stage {
     /// Returns false if the part does not show at `t`.
     pub fn draw_part(&self, mi: usize, pi: usize, t: f32, pix: &mut Pixmap) -> bool {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, self.view_of(pix.width()), &self.live_for(mi));
+        let (world, visible) = self.pose(mi, t, self.view_of(pix.width()));
         if visible[pi] {
-            draw_look(&m.parts[pi].look, world[pi], self.quality, pix);
+            let mask = self.opening(mi, t, pix.width(), pix.height());
+            draw_look(
+                &m.parts[pi].look,
+                world[pi],
+                self.quality,
+                mask.as_ref(),
+                pix,
+            );
         }
         visible[pi]
     }
@@ -376,10 +497,11 @@ impl Stage {
     /// Draws one cast member at time `t` on top of `pix`.
     pub fn draw_member(&self, mi: usize, t: f32, pix: &mut Pixmap) {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, self.view_of(pix.width()), &self.live_for(mi));
+        let (world, visible) = self.pose(mi, t, self.view_of(pix.width()));
+        let mask = self.opening(mi, t, pix.width(), pix.height());
         for &i in &m.draw_order {
             if visible[i] {
-                draw_look(&m.parts[i].look, world[i], self.quality, pix);
+                draw_look(&m.parts[i].look, world[i], self.quality, mask.as_ref(), pix);
             }
         }
     }
@@ -389,11 +511,11 @@ impl Stage {
     /// view of the app uses it (B-024).
     pub fn draw_branch(&self, mi: usize, pi: usize, t: f32, view: Transform, pix: &mut Pixmap) {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, view, &self.live_for(mi));
+        let (world, visible) = self.pose(mi, t, view);
         let keep = m.branch(pi);
         for &i in &m.draw_order {
             if visible[i] && keep[i] {
-                draw_look(&m.parts[i].look, world[i], self.quality, pix);
+                draw_look(&m.parts[i].look, world[i], self.quality, None, pix);
             }
         }
     }
@@ -404,7 +526,7 @@ impl Stage {
     /// (B-037).
     pub fn branch_part_at(&self, mi: usize, pi: usize, t: f32, at: [f32; 2]) -> Option<usize> {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, Transform::identity(), &self.live_for(mi));
+        let (world, visible) = self.pose(mi, t, Transform::identity());
         let keep = m.branch(pi);
         m.draw_order.iter().rev().copied().find(|&i| {
             let Some(inv) = world[i].invert() else {
@@ -440,7 +562,7 @@ impl Stage {
     /// part, to find the direction that it points in.
     pub fn branch_reach(&self, mi: usize, pi: usize, t: f32) -> ([f32; 2], f32, [f32; 2]) {
         let m = &self.cast[mi];
-        let (world, visible) = pose_member(m, t, Transform::identity(), &self.live_for(mi));
+        let (world, visible) = self.pose(mi, t, Transform::identity());
         let map = |i: usize, x: f32, y: f32| {
             let mut p = [tiny_skia::Point::from_xy(x, y)];
             world[i].map_points(&mut p);
@@ -500,10 +622,16 @@ impl StageMember {
         let view = Transform::from_translate(w / 2.0, h / 2.0)
             .pre_scale(k, k)
             .pre_translate(-(b[0] + b[2]) / 2.0, -(b[1] + b[3]) / 2.0);
-        let (world, visible) = pose_member(self, 0.0, view, &[]);
+        let (world, visible) = pose_member(self, 0.0, self.through_camera(0.0, view), &[]);
         for &i in &self.draw_order {
             if visible[i] {
-                draw_look(&self.parts[i].look, world[i], FilterQuality::Bilinear, pix);
+                draw_look(
+                    &self.parts[i].look,
+                    world[i],
+                    FilterQuality::Bilinear,
+                    None,
+                    pix,
+                );
             }
         }
     }
@@ -519,7 +647,8 @@ impl StageMember {
     /// The corners of each part in the frame at time `t`, with its name.
     /// None for a part that does not show. To compare two scenes.
     pub fn corners(&self, t: f32) -> Vec<(String, Option<[[f32; 2]; 4]>)> {
-        let (world, visible) = pose_member(self, t, Transform::identity(), &[]);
+        let (world, visible) =
+            pose_member(self, t, self.through_camera(t, Transform::identity()), &[]);
         let part = |i: usize| {
             let r = look_rect(&self.parts[i].look).filter(|_| visible[i])?;
             let (x0, y0, x1, y1) = (r.left(), r.top(), r.right(), r.bottom());
@@ -535,48 +664,18 @@ impl StageMember {
     }
 
     /// The box around the member at time `t`, in pixels of the frame:
-    /// `[x0, y0, x1, y1]`. None if no part shows.
+    /// `[x0, y0, x1, y1]`. None if no part shows. For a member that sits on
+    /// another one, use `Stage::bounds`.
     pub fn bounds(&self, t: f32) -> Option<[f32; 4]> {
-        let m = self;
-        let (world, visible) = pose_member(m, t, Transform::identity(), &[]);
-        let mut b: Option<[f32; 4]> = None;
-        for (i, p) in m.parts.iter().enumerate() {
-            if !visible[i] {
-                continue;
-            }
-            let r = match &p.look {
-                Look::Shape(path, _) => path.bounds(),
-                Look::Picture(pic) => {
-                    let f = (1u32 << pic.dropped) as f32;
-                    let l = &pic.levels[0];
-                    match Rect::from_xywh(0.0, 0.0, l.width() as f32 * f, l.height() as f32 * f) {
-                        Some(r) => r,
-                        None => continue,
-                    }
-                }
-            };
-            let mut pts = [
-                tiny_skia::Point::from_xy(r.left(), r.top()),
-                tiny_skia::Point::from_xy(r.right(), r.top()),
-                tiny_skia::Point::from_xy(r.left(), r.bottom()),
-                tiny_skia::Point::from_xy(r.right(), r.bottom()),
-            ];
-            world[i].map_points(&mut pts);
-            for pt in pts {
-                let v = b.get_or_insert([pt.x, pt.y, pt.x, pt.y]);
-                v[0] = v[0].min(pt.x);
-                v[1] = v[1].min(pt.y);
-                v[2] = v[2].max(pt.x);
-                v[3] = v[3].max(pt.y);
-            }
-        }
-        b
+        let outside = self.through_camera(t, Transform::identity());
+        let (world, visible) = pose_member(self, t, outside, &[]);
+        box_of(self, &world, &visible)
     }
 
     /// Drops the picture levels that are bigger than a picture of width
     /// `out_w` needs at time 0. Call it one time for each member.
     pub fn keep_small_levels(&mut self, out_w: u32) {
-        let (world, _) = pose_member(self, 0.0, view_of(out_w), &[]);
+        let (world, _) = pose_member(self, 0.0, self.through_camera(0.0, view_of(out_w)), &[]);
         for (p, tr) in self.parts.iter_mut().zip(world) {
             if let Look::Picture(pic) = &mut p.look {
                 let level = pic.level_for(tr);
@@ -590,6 +689,8 @@ impl StageMember {
     pub fn is_still(&self) -> bool {
         let camera_moves = !self.cam.is_empty() && self.depth != 0.0;
         !camera_moves
+            && self.on.is_none()
+            && self.inside.as_ref().is_none_or(|i| i.of.is_none())
             && self.parts.len() == 1
             && self.ch.is_empty()
             && self.parts.iter().all(|p| p.ch.is_empty())
@@ -612,6 +713,42 @@ impl StageMember {
     }
 }
 
+/// The box around the parts that show.
+fn box_of(m: &StageMember, world: &[Transform], visible: &[bool]) -> Option<[f32; 4]> {
+    let mut b: Option<[f32; 4]> = None;
+    for (i, p) in m.parts.iter().enumerate() {
+        if !visible[i] {
+            continue;
+        }
+        let r = match &p.look {
+            Look::Shape(path, _) => path.bounds(),
+            Look::Picture(pic) => {
+                let f = (1u32 << pic.dropped) as f32;
+                let l = &pic.levels[0];
+                match Rect::from_xywh(0.0, 0.0, l.width() as f32 * f, l.height() as f32 * f) {
+                    Some(r) => r,
+                    None => continue,
+                }
+            }
+        };
+        let mut pts = [
+            tiny_skia::Point::from_xy(r.left(), r.top()),
+            tiny_skia::Point::from_xy(r.right(), r.top()),
+            tiny_skia::Point::from_xy(r.left(), r.bottom()),
+            tiny_skia::Point::from_xy(r.right(), r.bottom()),
+        ];
+        world[i].map_points(&mut pts);
+        for pt in pts {
+            let v = b.get_or_insert([pt.x, pt.y, pt.x, pt.y]);
+            v[0] = v[0].min(pt.x);
+            v[1] = v[1].min(pt.y);
+            v[2] = v[2].max(pt.x);
+            v[3] = v[3].max(pt.y);
+        }
+    }
+    b
+}
+
 /// The stage to a picture of width `out_w`.
 fn view_of(out_w: u32) -> Transform {
     let s = out_w as f32 / format::STAGE_W;
@@ -632,10 +769,11 @@ fn pose_with(ch: &Channels, t: f32, me: Option<usize>, live: &[Live]) -> (f32, [
     (turn, mv, sc)
 }
 
-/// The transform of the figure's space of a member at time `t`.
-fn member_base(m: &StageMember, t: f32, view: Transform, live: &[Live]) -> Transform {
+/// The transform of the figure's space of a member at time `t`. `outside`
+/// is the camera, or the part that it sits on (`Stage::outside`).
+fn member_base(m: &StageMember, t: f32, outside: Transform, live: &[Live]) -> Transform {
     let (turn, mv, sc) = pose_with(&m.ch, t, None, live);
-    m.through_camera(t, view)
+    outside
         .pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
         .pre_concat(Transform::from_rotate(m.turn + turn))
         .pre_scale(m.scale[0] * sc[0], m.scale[1] * sc[1])
@@ -647,10 +785,10 @@ fn member_base(m: &StageMember, t: f32, view: Transform, live: &[Live]) -> Trans
 fn pose_member(
     m: &StageMember,
     t: f32,
-    view: Transform,
+    outside: Transform,
     live: &[Live],
 ) -> (Vec<Transform>, Vec<bool>) {
-    let base = member_base(m, t, view, live);
+    let base = member_base(m, t, outside, live);
 
     let shown = shown_parts(m, t);
     let mut world = vec![Transform::identity(); m.parts.len()];
@@ -701,14 +839,20 @@ fn shown_parts(m: &StageMember, t: f32) -> Vec<bool> {
     shown
 }
 
-fn draw_look(look: &Look, tr: Transform, quality: FilterQuality, pix: &mut Pixmap) {
+fn draw_look(
+    look: &Look,
+    tr: Transform,
+    quality: FilterQuality,
+    mask: Option<&tiny_skia::Mask>,
+    pix: &mut Pixmap,
+) {
     match look {
         Look::Shape(path, grey) => {
             let mut paint = Paint::default();
             let g = grey_byte(*grey);
             paint.set_color_rgba8(g, g, g, 255);
             paint.anti_alias = true;
-            pix.fill_path(path, &paint, FillRule::Winding, tr, None);
+            pix.fill_path(path, &paint, FillRule::Winding, tr, mask);
         }
         Look::Picture(pic) => {
             let level = pic.level_for(tr).max(pic.dropped);
@@ -723,7 +867,7 @@ fn draw_look(look: &Look, tr: Transform, quality: FilterQuality, pix: &mut Pixma
                 (*pic.levels[level - pic.dropped]).as_ref(),
                 &paint,
                 tr.pre_scale(f, f),
-                None,
+                mask,
             );
         }
     }
@@ -842,6 +986,12 @@ fn load_member(
         ch: Channels::default(),
         pin: m.pin,
         depth: m.depth,
+        on: m.on.as_ref().map(|on| {
+            // Without a `/` it is an unknown part (`check_together`).
+            let (who, part) = on.split_once('/').unwrap_or((on, ""));
+            (who.to_string(), part.to_string())
+        }),
+        inside: m.inside.clone(),
         cam: Arc::default(),
     })
 }
