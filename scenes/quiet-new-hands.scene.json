@@ -11,7 +11,7 @@
  ],
  "cast": [
   {"name": "background", "rig": "../assets/bg-porch/bg-quiet.rig.json", "at": [1440, 1080], "scale": 1.1, "z": -50, "pin": [1440, 1080], "depth": 0.7},
-  {"name": "knitting-hands", "rig": "../assets/knitting-hands/knitting-hands.rig.json", "at": [1440, 2240], "scale": 1.72, "z": 3, "pin": [900, 1467]}
+  {"name": "knitting-hands", "rig": "../assets/knitting-hands/knitting-hands.rig.json", "at": [1440, 2240], "scale": 0.5954, "z": 3, "pin": [900, 1467]}
  ],
  "keys": [
   {"t": 0, "who": "knitting-hands", "scale": [1, 1.0], "ease": "inout"},
