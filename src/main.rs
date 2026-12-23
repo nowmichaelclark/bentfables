@@ -13,6 +13,7 @@ mod commons;
 mod cut;
 mod doctor;
 mod effects;
+mod frames;
 mod library;
 mod moves;
 mod puppet;
@@ -30,6 +31,7 @@ const USAGE: &str = "\
 usage: bent                          open the app (the same as bent app)
        bent app [scene.scene.json]
        bent <scene.scene.json> [--out FILE.mp4] [--master|--upload] [--sheet FILE.png]
+            [--threads N]
        bent board list|notes|mark ...   (bent board --help)
        bent reel <out.mp4> <scene.scene.json> ...
        bent strip <scene.scene.json> [--from T] [--step S] [--out FILE.png]
@@ -48,6 +50,8 @@ usage: bent                          open the app (the same as bent app)
 A scene with music gets its sound in the MP4 (48 kHz, stereo).
   --sheet FILE   write a contact sheet: 12 frames, 1280 x 720
 At least one of --out and --sheet.
+  --threads N    draw the video on N cores (without it: from the cores and
+                 the free RAM). The video is the same for each N.
 
   puppet         play the scene in a window and move a joint like a puppet;
                  S saves the takes into the scene file as keys
@@ -59,6 +63,7 @@ struct Args {
     out: Option<PathBuf>,
     size: Size,
     sheet: Option<PathBuf>,
+    threads: Option<usize>,
 }
 
 /// The kind of MP4 (tech.md, "Output", D9).
@@ -73,10 +78,16 @@ fn parse_args() -> Result<Args, String> {
     let mut it = std::env::args().skip(1);
     let mut scene = None;
     let (mut out, mut size, mut sheet) = (None, Size::Draft, None);
+    let mut threads = None;
     while let Some(a) = it.next() {
         match a.as_str() {
             "--out" => out = Some(PathBuf::from(it.next().ok_or("--out needs a file")?)),
             "--sheet" => sheet = Some(PathBuf::from(it.next().ok_or("--sheet needs a file")?)),
+            "--threads" => {
+                let n = it.next().and_then(|v| v.parse().ok());
+                let n = n.filter(|n| (1..=64).contains(n));
+                threads = Some(n.ok_or("--threads needs a number from 1 to 64")?);
+            }
             "--master" | "--upload" if size != Size::Draft => {
                 return Err("give --master or --upload, not both".into());
             }
@@ -100,6 +111,7 @@ fn parse_args() -> Result<Args, String> {
         out,
         size,
         sheet,
+        threads,
     })
 }
 
@@ -277,7 +289,7 @@ fn run(args: &Args) -> Result<(), String> {
         eprintln!("bent: wrote {}", sheet.display());
     }
     if let Some(out) = &args.out {
-        write_video(&stage, out, args.size)?;
+        write_part(&stage, out, args.size, None, args.threads)?;
         eprintln!("bent: wrote {}", out.display());
     }
     Ok(())
@@ -336,16 +348,18 @@ fn sound(
     Ok(Some(s))
 }
 
-fn write_video(stage: &stage::Stage, out: &std::path::Path, size: Size) -> Result<(), String> {
-    write_part(stage, out, size, None)
-}
+/// The RAM to leave for ffmpeg: a draft, and a 4K file (tech.md, "RAM").
+const DRAFT_RAM: u64 = 300 << 20;
+const MASTER_RAM: u64 = 1400 << 20;
 
-/// A video, or a part of a reel with `label` in its corner.
+/// A video, or a part of a reel with `label` in its corner. Without
+/// `threads`, the cores and the free RAM give the number.
 fn write_part(
     stage: &stage::Stage,
     out: &std::path::Path,
     size: Size,
     label: Option<&str>,
+    threads: Option<usize>,
 ) -> Result<(), String> {
     let (w, h) = if size == Size::Draft {
         (960, 720)
@@ -399,27 +413,53 @@ fn write_part(
     let mut pipe = child.stdin.take().expect("piped stdin");
 
     let grain = grain::Grain::new(stage.seed, stage.grain, w, h);
-    let mut pix = Pixmap::new(w, h).expect("non-zero size");
     let frames = stage.frames();
+    let threads = threads.unwrap_or_else(|| {
+        let cores = std::thread::available_parallelism().map_or(1, |n| n.get());
+        let ffmpeg = if size == Size::Draft {
+            DRAFT_RAM
+        } else {
+            MASTER_RAM
+        };
+        frames::threads_for(cores, frames::free_ram(), ffmpeg, w, h)
+    });
+    // The drawings: the time of each, and the video frames that show it.
+    // A held drawing is sent again without drawing it again.
+    let mut drawings: Vec<(f32, std::ops::Range<u32>)> = Vec::new();
     let mut last_drawing = None;
     for n in 0..frames {
         let (d, t) = anim::drawing_of_frame(n, stage.drawn_fps);
-        // A held drawing is sent again without drawing it again.
         if last_drawing != Some(d) {
-            frame(stage, t, &mut pix, &grain);
-            if let Some(text) = label {
-                label_on(&mut pix, text);
-            }
+            drawings.push((t, n..n));
             last_drawing = Some(d);
         }
-        if let Err(e) = pipe.write_all(pix.data()) {
-            drop(pipe);
-            let _ = child.wait();
-            return Err(format!("ffmpeg stopped at frame {n}: {e}"));
-        }
-        if n % 30 == 29 {
-            eprint!("\rbent: {}/{} frames", n + 1, frames);
-        }
+        drawings.last_mut().expect("just pushed").1.end = n + 1;
+    }
+    let sent = frames::in_order(
+        drawings.len(),
+        threads,
+        (w, h),
+        |i, pix| {
+            frame(stage, drawings[i].0, pix, &grain);
+            if let Some(text) = label {
+                label_on(pix, text);
+            }
+        },
+        |i, pix| {
+            for n in drawings[i].1.clone() {
+                pipe.write_all(pix.data())
+                    .map_err(|e| format!("ffmpeg stopped at frame {n}: {e}"))?;
+                if n % 30 == 29 {
+                    eprint!("\rbent: {}/{} frames", n + 1, frames);
+                }
+            }
+            Ok(())
+        },
+    );
+    if let Err(e) = sent {
+        drop(pipe);
+        let _ = child.wait();
+        return Err(e);
     }
     eprintln!();
     drop(pipe);
@@ -452,7 +492,7 @@ fn reel(out: &std::path::Path, scenes: &[PathBuf]) -> Result<(), String> {
             }
             let part = format!("{i:03}.mp4");
             let stage = stage::Stage::load(scene)?;
-            write_part(&stage, &dir.join(&part), Size::Draft, Some(&label))?;
+            write_part(&stage, &dir.join(&part), Size::Draft, Some(&label), None)?;
             list += &format!("file '{part}'\n");
         }
         let text = dir.join("list.txt");
@@ -624,7 +664,7 @@ mod tests {
             .unwrap();
             let stage = stage::Stage::load(&scene).unwrap();
             let out = dir.join(format!("{name}.mp4"));
-            write_video(&stage, &out, Size::Draft).unwrap();
+            write_part(&stage, &out, Size::Draft, None, None).unwrap();
             let s = streams(&out).unwrap();
             assert!(s.contains("codec_type=video"), "{s}");
             if music.is_empty() {
@@ -643,6 +683,33 @@ mod tests {
                 .all(|e| !e.path().to_string_lossy().ends_with(".wav"))
         );
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Same input, same video, on each number of cores.
+    #[test]
+    fn four_threads_make_the_same_video_as_one() {
+        if Command::new("ffmpeg").arg("-version").output().is_err() {
+            eprintln!("no ffmpeg: skipped");
+            return;
+        }
+        let mut stage = stage::Stage::load(&app::root().join("scenes/shapes.scene.json")).unwrap();
+        stage.length = 1.0;
+        let make = |threads| {
+            let out =
+                std::env::temp_dir().join(format!("bent-{}-{threads}.mp4", std::process::id()));
+            write_part(&stage, &out, Size::Draft, None, Some(threads)).unwrap();
+            let bytes = std::fs::read(&out).unwrap();
+            let _ = std::fs::remove_file(&out);
+            bytes
+        };
+        // Drawings that differ, or the test shows nothing.
+        let picture = |t| {
+            let mut pix = Pixmap::new(96, 72).unwrap();
+            stage.draw(t, &mut pix);
+            pix.take()
+        };
+        assert_ne!(picture(0.0), picture(0.8));
+        assert!(make(1) == make(4), "the videos differ");
     }
 
     #[test]

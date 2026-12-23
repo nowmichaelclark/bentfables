@@ -1,0 +1,145 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "chipmunk",
+  "parts": [
+    {
+      "name": "tail_tip",
+      "file": "parts/tail_tip.png",
+      "parent": "tail_mid",
+      "pin": [
+        135,
+        145
+      ],
+      "at": [
+        368,
+        99
+      ],
+      "z": 1,
+      "limit": [
+        -28,
+        28
+      ]
+    },
+    {
+      "name": "tail_mid",
+      "file": "parts/tail_mid.png",
+      "parent": "tail",
+      "pin": [
+        111,
+        162
+      ],
+      "at": [
+        384,
+        131
+      ],
+      "z": 2,
+      "limit": [
+        -28,
+        28
+      ]
+    },
+    {
+      "name": "hind_foot",
+      "file": "parts/hind_foot.png",
+      "parent": "body",
+      "pin": [
+        183,
+        98
+      ],
+      "at": [
+        587,
+        664
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        14
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        85,
+        87
+      ],
+      "at": [
+        886,
+        592
+      ],
+      "z": 3,
+      "limit": [
+        -30,
+        30
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        450,
+        364
+      ],
+      "at": [
+        956,
+        845
+      ],
+      "z": 4
+    },
+    {
+      "name": "front_leg",
+      "file": "parts/front_leg.png",
+      "parent": "body",
+      "pin": [
+        209,
+        72
+      ],
+      "at": [
+        141,
+        519
+      ],
+      "z": 5,
+      "limit": [
+        -14,
+        14
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        538,
+        337
+      ],
+      "at": [
+        67,
+        220
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "parent": "head",
+      "pin": [
+        86,
+        165
+      ],
+      "at": [
+        483,
+        175
+      ],
+      "z": 7,
+      "limit": [
+        -14,
+        10
+      ]
+    }
+  ]
+}
