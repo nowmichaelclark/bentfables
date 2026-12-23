@@ -457,6 +457,27 @@ fn placed(d: &Do, dice: &mut Dice) -> Vec<Piece> {
     out
 }
 
+/// The poses with their times on drawings, each on another one. A piece
+/// lands one drawing before it jumps back, so that both have a key.
+fn on_drawings(poses: &[Pose], fps: f32) -> Vec<(f32, &Pose)> {
+    let mut out: Vec<(i32, &Pose)> = Vec::new();
+    for q in poses {
+        let d = (q.t * fps).round() as i32;
+        if let Some(&(before, o)) = out.last().filter(|o| o.0 >= d) {
+            if !q.jump {
+                continue;
+            }
+            out.pop();
+            // No free drawing: only the jump stays.
+            if before > 0 && out.last().is_none_or(|o| o.0 < before - 1) {
+                out.push((before - 1, o));
+            }
+        }
+        out.push((d, q));
+    }
+    out.into_iter().map(|(d, q)| (d as f32 / fps, q)).collect()
+}
+
 fn round(v: f32, k: f64) -> f64 {
     (f64::from(v) * k).round() / k
 }
@@ -524,12 +545,10 @@ pub fn add(s: Target, d: &Do) -> Result<String, String> {
             k
         };
         let mut old: Option<&Pose> = None;
-        for q in &p.poses {
-            // Times on drawings.
-            let t = (q.t * s.fps).round() / s.fps;
+        for (t, q) in on_drawings(&p.poses, s.fps) {
             if t > last {
                 // The keys end with the scene: this pose, on the way.
-                if let Some(o) = old.filter(|o| o.t < last && !q.jump) {
+                if let Some(o) = old.filter(|o| (o.t * s.fps).round() / s.fps < last && !q.jump) {
                     let a = (last - o.t) / (q.t - o.t);
                     let mix = |a0: f32, a1: f32| a0 + (a1 - a0) * a;
                     let mut k = key(last);
@@ -647,6 +666,29 @@ mod tests {
             assert_eq!((cast.len(), keys.len()), (2, 1));
         }
         assert!(effect_of("snow-bunting-2").is_none());
+    }
+
+    /// `bent scene check` refuses two keys of one channel at one time.
+    #[test]
+    fn no_two_keys_of_a_piece_have_the_same_time() {
+        for e in &EFFECTS {
+            for (from, seed) in [(0.0, 1), (0.0, 2), (1.0, 3), (2.5, 4)] {
+                let d = Do {
+                    seed,
+                    ..a(e.word, from)
+                };
+                let mut seen = std::collections::HashSet::new();
+                for k in make(&d, &[]).1 {
+                    for c in ["move", "scale", "turn", "show"] {
+                        if k.get(c).is_some() {
+                            let ms = (k["t"].as_f64().unwrap() * 1000.0).round() as i64;
+                            let slot = (k["who"].to_string(), c, ms);
+                            assert!(seen.insert(slot), "{} from {from}: {c} of {k}", e.word);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /// Some pieces are in the frame in each second, also when the camera
