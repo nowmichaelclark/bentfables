@@ -244,7 +244,7 @@ impl Stage {
     }
 
     /// The opening of a member as a mask of a picture `w` by `h`.
-    fn opening(&self, mi: usize, t: f32, w: u32, h: u32) -> Option<tiny_skia::Mask> {
+    fn opening(&self, mi: usize, t: f32, w: u32, h: u32) -> Option<Opening> {
         let i = self.cast[mi].inside.as_ref()?;
         let view = self.view_of(w);
         let to = match i.of.as_ref().and_then(|w| self.member(w)) {
@@ -252,12 +252,16 @@ impl Stage {
             None => self.outside(mi, t, view).0,
         };
         let mut mask = tiny_skia::Mask::new(w, h)?;
+        let mut area = None;
         if let Some(path) = shape_path(&Shape::Polygon {
             points: i.points.clone(),
         }) {
-            mask.fill_path(&path, FillRule::Winding, true, to);
+            area = pixels_of(path.bounds(), to, w, h);
+            if area.is_some() {
+                mask.fill_path(&path, FillRule::Winding, true, to);
+            }
         }
-        Some(mask)
+        Some(Opening { mask, area })
     }
 
     /// The box around member `mi` in the frame at time `t`, also when it
@@ -540,11 +544,25 @@ impl Stage {
             return;
         };
         self.draw_whole(mi, t, 1.0, &mut sheet);
-        let paint = PixmapPaint {
-            opacity: fade,
-            ..PixmapPaint::default()
+        // Only the part of the sheet that the figure covers.
+        let (w, h) = (pix.width(), pix.height());
+        let area = if m.run.is_some() {
+            Rect::from_xywh(0.0, 0.0, w as f32, h as f32)
+        } else {
+            let (world, visible) = self.pose(mi, t, self.view_of(w));
+            box_of(m, &world, &visible)
+                .and_then(|b| Rect::from_ltrb(b[0], b[1], b[2], b[3]))
+                .and_then(|b| pixels_of(b, Transform::identity(), w, h))
         };
-        pix.draw_pixmap(0, 0, sheet.as_ref(), &paint, Transform::identity(), None);
+        if let Some(area) = area {
+            let paint = picture_paint(
+                sheet.as_ref(),
+                FilterQuality::Nearest,
+                fade,
+                Transform::identity(),
+            );
+            pix.fill_rect(area, &paint, Transform::identity(), None);
+        }
     }
 
     /// Draws each part of a member that shows, with the same `opacity`.
@@ -1021,10 +1039,72 @@ fn draw_look(
     look: &Look,
     tr: Transform,
     quality: FilterQuality,
-    mask: Option<&tiny_skia::Mask>,
+    mask: Option<&Opening>,
     pix: &mut Pixmap,
 ) {
     draw_faint(look, tr, quality, mask, 1.0, pix);
+}
+
+/// The opening of a member (`inside`) as a mask of the picture, and the
+/// pixels that it can show. No area: it shows nothing.
+struct Opening {
+    mask: tiny_skia::Mask,
+    area: Option<Rect>,
+}
+
+/// The whole pixels of a picture `w` by `h` that `tr` puts `r` on, with a
+/// soft edge of 2 pixels. None if it is all outside of the picture.
+fn pixels_of(r: Rect, tr: Transform, w: u32, h: u32) -> Option<Rect> {
+    let mut p = [
+        tiny_skia::Point::from_xy(r.left(), r.top()),
+        tiny_skia::Point::from_xy(r.right(), r.top()),
+        tiny_skia::Point::from_xy(r.left(), r.bottom()),
+        tiny_skia::Point::from_xy(r.right(), r.bottom()),
+    ];
+    tr.map_points(&mut p);
+    let low = |v: fn(&tiny_skia::Point) -> f32| p.iter().map(v).fold(f32::INFINITY, f32::min);
+    let high = |v: fn(&tiny_skia::Point) -> f32| p.iter().map(v).fold(f32::NEG_INFINITY, f32::max);
+    Rect::from_ltrb(
+        (low(|p| p.x).floor() - 2.0).max(0.0),
+        (low(|p| p.y).floor() - 2.0).max(0.0),
+        (high(|p| p.x).ceil() + 2.0).min(w as f32),
+        (high(|p| p.y).ceil() + 2.0).min(h as f32),
+    )
+    .filter(|r| r.width() > 0.0 && r.height() > 0.0)
+}
+
+/// True if a picture that `tr` puts on the frame covers all of `area`, and
+/// one pixel more on each side.
+fn covers(picture: tiny_skia::PixmapRef, tr: Transform, area: Rect) -> bool {
+    let Some(back) = tr.invert() else {
+        return false;
+    };
+    let (l, t, r, b) = (
+        area.left() - 1.0,
+        area.top() - 1.0,
+        area.right() + 1.0,
+        area.bottom() + 1.0,
+    );
+    let mut p = [(l, t), (r, t), (l, b), (r, b)].map(|(x, y)| tiny_skia::Point::from_xy(x, y));
+    back.map_points(&mut p);
+    let (w, h) = (picture.width() as f32, picture.height() as f32);
+    p.iter()
+        .all(|p| p.x >= 0.0 && p.y >= 0.0 && p.x <= w && p.y <= h)
+}
+
+/// The paint that `Pixmap::draw_pixmap` uses for a picture, so that a part
+/// of it gets the same pixels.
+fn picture_paint(
+    picture: tiny_skia::PixmapRef,
+    quality: FilterQuality,
+    opacity: f32,
+    tr: Transform,
+) -> Paint {
+    Paint {
+        shader: tiny_skia::Pattern::new(picture, tiny_skia::SpreadMode::Pad, quality, opacity, tr),
+        anti_alias: false,
+        ..Paint::default()
+    }
 }
 
 /// Draws a look with an `opacity` of 0 to 1.
@@ -1032,10 +1112,17 @@ fn draw_faint(
     look: &Look,
     tr: Transform,
     quality: FilterQuality,
-    mask: Option<&tiny_skia::Mask>,
+    mask: Option<&Opening>,
     opacity: f32,
     pix: &mut Pixmap,
 ) {
+    // The part of the picture that the opening can show.
+    let area = match mask.map(|o| o.area) {
+        Some(None) => return,
+        Some(Some(area)) => Some(area),
+        None => None,
+    };
+    let mask = mask.map(|o| &o.mask);
     match look {
         Look::Shape(path, grey) => {
             let mut paint = Paint::default();
@@ -1049,19 +1136,21 @@ fn draw_faint(
         Look::Picture(pic) => {
             let level = pic.level_for(tr).max(pic.dropped);
             let f = (1u32 << level) as f32;
+            let picture = (*pic.levels[level - pic.dropped]).as_ref();
+            let tr = tr.pre_scale(f, f);
+            // A picture that covers the whole opening is drawn only there:
+            // the same pixels, but much faster.
+            if let Some(area) = area.filter(|a| covers(picture, tr, *a)) {
+                let paint = picture_paint(picture, quality, opacity, tr);
+                pix.fill_rect(area, &paint, Transform::identity(), mask);
+                return;
+            }
             let paint = PixmapPaint {
                 quality,
                 opacity,
                 ..PixmapPaint::default()
             };
-            pix.draw_pixmap(
-                0,
-                0,
-                (*pic.levels[level - pic.dropped]).as_ref(),
-                &paint,
-                tr.pre_scale(f, f),
-                mask,
-            );
+            pix.draw_pixmap(0, 0, picture, &paint, tr, mask);
         }
     }
 }
