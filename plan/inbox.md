@@ -24,3 +24,5 @@ Ideas for later, one line each.
 - `bent scene doctor` found 27 cut edges and 7 still times in the old shots. Look at them when the shots are lifted (2026-12-23).
 - Sparks as an effect: the library has no picture of a spark (B-047, 2026-12-23).
 - Torn paper as an opening: the edge of an opening is smooth now (B-048, 2026-12-23).
+- `tools/puppets.py add` makes many new figures from `assets/puppets.list.json`. The app makes one at a time (`bent cut new`, `bent cut ink`). A `bent` command for the list, and then the script can go (B-052, 2026-12-23).
+- Pillow 13 cuts off the fraction of a polygon point, but `pil_coord` rounds it. Whole points are the same, so no figure changes. Look at it when `cut.json` gets points with a fraction (B-052, 2026-12-23).

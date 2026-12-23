@@ -304,6 +304,22 @@ impl Editor {
         Ok(())
     }
 
+    /// Repairs the joints of the parts, with the mask at full size.
+    fn repair_joints(&mut self, root: &Path) -> Result<(), String> {
+        let dir = self.dir(root).ok_or("no figure folder")?;
+        let mut mask = read_png_file(&dir.join("mask.png"))?;
+        if (mask.w, mask.h, mask.ch) != (self.w, self.h, 1) {
+            return Err("mask.png does not fit the photo: Find the figure again".into());
+        }
+        brush::apply(&mut mask, &self.strokes);
+        let n = self.parts.as_mut().map_or(0, |p| p.repair(&mask));
+        self.line = Some(match n {
+            0 => "No new joint to repair. Make joints with the Joint tool (J) first.".into(),
+            n => format!("Repaired {n} joints. Z undoes it. Next: Cut the parts."),
+        });
+        Ok(())
+    }
+
     /// The small mask again, from the model's mask and all strokes.
     fn redo_mask(&mut self) {
         let Some(model) = &self.model else { return };

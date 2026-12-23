@@ -136,3 +136,35 @@ fn the_hole_of_a_joint_goes_into_cut_json_until_the_outline_changes() {
     p.list[1].outline = Outline::Points(vec![(0.0, 0.0), (9.0, 0.0), (8.0, 9.0)]);
     assert!(p.to_json()[1].get("hole").is_none());
 }
+
+/// A joint of the Joint tool is repaired one time, and Z takes it back.
+#[test]
+fn the_joints_are_repaired_one_time() {
+    let mut p = Parts::from_cut(&json!({"parts": [
+        {"name": "box", "polygon": "rest", "z": 0},
+        {"name": "head", "parent": "box", "pin": [1, 1], "z": 1, "polygon": [[0, 0], [9, 0], [9, 9]]}
+    ]}));
+    let square = [(270.0, 90.0), (490.0, 90.0), (490.0, 330.0), (270.0, 330.0)];
+    let (all, hole, _) = with_joint(&square, (270.0, 300.0), (490.0, 300.0)).unwrap();
+    p.list[1].outline = Outline::Points(all);
+    p.list[1].hole = Some(hole);
+    let before = p.list.clone();
+    let mut mask = crate::cut::pil::Img::new(700, 700, 1);
+    for y in 100..600 {
+        for x in 200..500 {
+            let head = (280..420).contains(&x);
+            let scrap = (460..480).contains(&x) && y < 140;
+            if y >= 300 || head || scrap {
+                mask.data[y * 700 + x] = 255;
+            }
+        }
+    }
+    assert_eq!(p.repair(&mask), 1);
+    assert_ne!(p.list, before);
+    assert_eq!(p.repair(&mask), 0, "one time");
+    p.undo();
+    assert_eq!(p.list, before);
+    // Also after the figure is opened again.
+    let mut again = Parts::from_cut(&json!({"parts": p.to_json()}));
+    assert_eq!(again.repair(&mask), 1);
+}

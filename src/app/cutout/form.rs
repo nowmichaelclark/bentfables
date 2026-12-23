@@ -260,6 +260,18 @@ impl Editor {
                 self.cut_parts(root);
             }
         });
+        let fix = egui::Button::new("Repair the joints");
+        if ui
+            .add_enabled(idle && self.model.is_some(), fix)
+            .on_hover_text(
+                "After the Joint tool: takes scraps of other parts out of each part, \
+                 and keeps paper under a head, so that nothing breaks when it turns",
+            )
+            .clicked()
+            && let Err(e) = self.repair_joints(root)
+        {
+            self.line = Some(e);
+        }
         if let Some((t, faults)) = &self.poses {
             ui.separator();
             ui.strong("The joints: at rest, lowest, highest");

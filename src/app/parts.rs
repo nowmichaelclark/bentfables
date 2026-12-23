@@ -368,6 +368,60 @@ impl Parts {
         self.tool = Tool::Outline;
     }
 
+    /// Repairs the joints of the Joint tool (B-052), as `bent cut joint`
+    /// does: no scrap of a neighbor comes with a part, and nothing breaks
+    /// when it turns. Returns the number of joints. A joint is repaired one
+    /// time: after that its outline has no straight cut.
+    pub fn repair(&mut self, mask: &crate::cut::pil::Img) -> usize {
+        use crate::cut::joint::{self, Limb, ROUND};
+        let rest = |n: &str| {
+            let p = self.list.iter().find(|p| p.name == n);
+            p.is_some_and(|p| p.outline == Outline::Rest)
+        };
+        let (mut at, mut limbs) = (Vec::new(), Vec::new());
+        for (i, p) in self.list.iter().enumerate() {
+            let Outline::Points(polygon) = &p.outline else {
+                continue;
+            };
+            if polygon.len() < 3 {
+                continue;
+            }
+            // The hole of the file belongs to the outline of the file.
+            let pairs = |k: &str| -> Option<Vec<(f64, f64)>> {
+                p.kept.get(k)?.as_array()?.iter().map(num_pair).collect()
+            };
+            let same = pairs("polygon").as_ref() == Some(polygon);
+            let hole = p.hole.clone().or_else(|| pairs("hole").filter(|_| same));
+            // A fresh joint: the hole, and then the round end.
+            let line = hole.as_ref().and_then(|h| {
+                let fresh = polygon.len() == h.len() + ROUND && polygon.starts_with(h);
+                fresh.then_some([*h.last()?, *h.first()?])
+            });
+            let first = crate::cut::limits::first(&p.name, 1.0);
+            let on_body = p.parent.as_deref().is_some_and(rest);
+            at.push(i);
+            limbs.push(Limb {
+                name: p.name.clone(),
+                parent: if on_body { "body" } else { "" }.into(),
+                polygon: polygon.clone(),
+                hole,
+                line,
+                most: first.lo.abs().max(first.hi.abs()) as f64,
+            });
+        }
+        let n = limbs.iter().filter(|l| l.line.is_some()).count();
+        if n > 0 {
+            self.keep();
+            joint::repair(mask, &mut limbs);
+            let done = at.into_iter().zip(limbs).filter(|(_, l)| l.line.is_some());
+            for (i, l) in done {
+                self.list[i].outline = Outline::Points(l.polygon);
+                self.list[i].hole = l.hole;
+            }
+        }
+        n
+    }
+
     fn delete_part(&mut self) {
         if self.list.len() <= 1 {
             return;
