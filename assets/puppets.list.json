@@ -10980,5 +10980,24 @@
   "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12078u.tif",
   "crop": ".31 .26 .95 .84",
   "model": true
+ },
+ "bear-calm": {
+  "picture": "~/.cache/bentfables/sources/puppets/bear-calm.png",
+  "page": "https://www.inaturalist.org/observations/9036909",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "black bear standing calm, its feet behind a bank, Ursus americanus, photo 12192928",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12192928/original.jpeg",
+  "crop": ".38 .22 1 .95",
+  "model": true
+ },
+ "fog-ground": {
+  "picture": "~/.cache/bentfables/sources/puppets/fog-ground.png",
+  "page": "https://images.nasa.gov/details/KSC-2014-2696",
+  "author": "NASA",
+  "what": "low bank of ground fog at the Kennedy Space Center",
+  "licence": "Public domain",
+  "url": "https://images-assets.nasa.gov/image/KSC-2014-2696/KSC-2014-2696~orig.jpg",
+  "crop": "0 .575 1 .80, then tools/soft.py fog-ground 118 180"
  }
 }

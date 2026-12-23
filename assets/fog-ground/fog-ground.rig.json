@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fog-ground",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1500,
+        224
+      ],
+      "at": [
+        1500,
+        224
+      ],
+      "z": 4
+    }
+  ]
+}
