@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fill the place under a moving part with the pixels beside it (B-055).
 
-    ~/.cache/bentfables/venv/bin/python -I tools/under.py FIGURE PART[:down] [PART...]
+    ~/.cache/bentfables/venv/bin/python -I tools/under.py FIGURE PART[:down|:near] [PART...]
 
 `bent cut parts` leaves a hole, or one flat grey, under a part that lies on
 the body. When the part turns, a crack or a jagged edge shows. This fills that
@@ -10,6 +10,7 @@ from its edge, and makes the edge of the part a little soft. Nothing is drawn
 or made up (D6, D39). For a figure that stands in its own photo
 (own_place.py), because the pixels beside the part can be the ground.
 `PART:down` fills from above and below: use it for an arm that lies sideways.
+`PART:near` fills only close to the body: use it for a wing that goes past it.
 Run it after `bent cut joint` or `bent cut parts`, one time.
 """
 
@@ -64,6 +65,11 @@ def main():
         for _ in range(3 * soft):
             page = page.filter(ImageFilter.MaxFilter(3))
         place = np.asarray(page) > 20
+        if way == "near":
+            reach = Image.fromarray(((alpha[window] > 200) * 255).astype(np.uint8))
+            for _ in range(max(1, round(img.width / 130))):
+                reach = reach.filter(ImageFilter.MaxFilter(9))
+            place &= np.asarray(reach) > 127
         under, base, where = near.copy(), near, place
         if way == "down":
             under, base, where = under.T, base.T, where.T

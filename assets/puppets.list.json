@@ -11079,5 +11079,15 @@
   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/683221573/original.jpg",
   "crop": "0 0 1 1, then tools/web_key.py",
   "alpha": true
+ },
+ "photo-bumblebee": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-bumblebee.png",
+  "page": "https://www.inaturalist.org/observations/346221458",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "common eastern bumble bee that feeds, Bombus impatiens, photo 631074586",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/631074586/original.jpg",
+  "crop": "480,120 to 1760,980 px",
+  "model": true
  }
 }
