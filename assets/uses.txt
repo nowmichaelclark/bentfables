@@ -1388,6 +1388,7 @@ weasel ground left
 weather-balloon air front
 weathercock item
 weaver ground left
+web-orb hang
 weeping-willow plant
 weimaraner ground left
 whale water left
