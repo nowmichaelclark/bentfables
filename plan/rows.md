@@ -25,14 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-043 Ready moves
-
-A list of moves that write plain keys: hop, land, get ready, look twice,
-shake, sway, drift, fall over, slide in and stop, breathe. Each has a
-strength and a length. `bent scene do <who> hop --at b3 --to X,Y`. In the
-app: a Moves menu on the picked figure, with a preview and one Undo.
-The keys stay few and can be changed by hand.
-
 ## B-044 The beat
 
 The timeline shows the beats and the bars of the scene's music. Keys snap

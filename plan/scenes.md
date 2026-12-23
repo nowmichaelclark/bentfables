@@ -51,6 +51,7 @@ picture is the video.
 | "Bigger", "more to the left" | `bent scene cast move <scene> <who> X,Y --scale S` |
 | "The background moves too much" | `bent scene cast depth <scene> background 0.2` |
 | "He should look up there" | `bent scene key pose` or `key add`, on the head |
+| "He should jump", "he shakes" | `bent scene do <scene> <who> hop <time>` |
 | "Later", "earlier" | `bent scene key move`, one key at a time |
 | "Another puppet" | `bent library find <word>`, then `cast remove` and `cast add` |
 | "Slower music" | the `music` line: `bpm=80` |

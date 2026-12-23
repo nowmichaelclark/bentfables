@@ -10,6 +10,7 @@ mod backdrop;
 mod commons;
 mod cut;
 mod library;
+mod moves;
 mod puppet;
 mod scene_cmd;
 
@@ -25,7 +26,7 @@ usage: bent                          open the app (the same as bent app)
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
        bent cut mask|parts|sheet|props|bigger <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
-       bent scene list|show|check|key|cast|camera ...   (bent scene --help)
+       bent scene list|show|check|key|cast|camera|do ...   (bent scene --help)
        bent library find|check ...   (bent library --help)
        bent commons <link> [--no-download]   (bent commons --help)
 

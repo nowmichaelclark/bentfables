@@ -1,7 +1,6 @@
 # Claude's tools
 
-Commands that let Claude read and edit Bent Fables files without
-hand-written JSON (D24). The file formats are in `format.md`.
+Commands to read and edit the files without hand-written JSON (D24). The file formats are in `format.md`.
 
 ## `bent scene`: read and edit a scene (B-038)
 
@@ -95,14 +94,9 @@ fails writes nothing.
 - `cast move` sets `at`, in whole stage pixels, and also `scale` and `z`
   if you give them.
 - `cast turn` sets the `turn` of a member, in degrees (to 0.01). The
-  whole member turns on its `at`. A turn of 0 takes the field away. The
-  app has no tool for this turn yet.
+  whole member turns on its `at`. A turn of 0 takes the field away.
 - `cast remove` takes a member out of the cast, with every key whose
-  `who` is that member. It does the same as Delete in Cast mode of the
-  app.
-
-A key that is replaced or moved goes to the end of the `keys` list, as in
-the app. The order of the list does not change the video.
+  `who` is that member.
 
 ### Example
 
@@ -126,6 +120,14 @@ puppets with no line in `assets/uses.txt`.
 
 `bent scene check` also prints `look:` lines. They are places to look
 at, such as a cut edge that shows. They are not errors.
+
+## `bent scene do`: ready moves (B-043)
+
+`bent scene do <scene> <who> hop b3 --by 400,0 --strength 1.5` writes a
+move as plain keys (label `hop-1`), from that time on. The moves are hop,
+land, ready, twice, shake, sway, drift, fall, slide and breathe. The figure
+moves on its feet. A move replaces the keys of its own time only. The
+Moves window of the app does the same.
 
 ## Claude's copy of a scene (B-039, D21)
 

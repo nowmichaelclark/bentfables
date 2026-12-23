@@ -11,6 +11,7 @@ mod doc;
 mod draw;
 mod keys;
 mod limits;
+mod ready;
 mod session;
 mod step;
 #[cfg(test)]
@@ -40,6 +41,7 @@ use tiny_skia::Pixmap;
 pub use doc::SceneDoc;
 use doc::*;
 use draw::*;
+pub use keys::next_label;
 use keys::*;
 pub(crate) use limits::today;
 use limits::*;
@@ -301,6 +303,10 @@ pub struct Session {
     cam_region_at: [f32; 2],
     /// Light the picked member in Camera mode.
     cam_light: bool,
+    /// The ready move that a person tries now (B-043).
+    trying: Option<ready::Try>,
+    /// A play of a ready move stops here, and goes back to its start.
+    stop_at: Option<(f32, f32)>,
     drawn: Option<Shown>,
     redraws: u32,
     rate: f32,
