@@ -24,7 +24,7 @@ first time in the cloud). Nothing else is needed. `ffmpeg` is there.
    new file must stay in `scenes/`, because it names its puppets from there.
 4. **Change it** with `bent scene` (`claude-tools.md`) or in the app. You
    can also edit the text: each cast member and each key is one line.
-5. **Check it:** `bent scene check <scene>`. Then make the sheet again.
+5. **Check it:** `bent scene check <scene>` and `bent scene doctor <scene>`. Then make the sheet again.
 6. **Send the video to Mikey:** `bent <scene> --out out/a.mp4`. The folder
    `out/` is not in git.
 7. **Save it:** commit the scene file. Git keeps each older version:

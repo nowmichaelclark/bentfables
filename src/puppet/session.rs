@@ -142,6 +142,12 @@ impl Session {
             .map(|s| crate::beat::hits(&s))
             .unwrap_or_default()
     }
+    /// The faults of the scene as it is now (`doctor::faults`, B-045).
+    pub fn faults(&mut self) -> Result<Vec<crate::doctor::Fault>, String> {
+        let scene: format::Scene =
+            serde_json::from_value(self.doc.root().clone()).map_err(|e| e.to_string())?;
+        crate::doctor::faults(&mut self.stage, &scene, &self.scene)
+    }
     /// Drawings each second.
     pub fn fps(&self) -> f32 {
         self.fps

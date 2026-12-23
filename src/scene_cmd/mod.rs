@@ -41,6 +41,7 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
        bent scene cast remove <scene> <name>
        bent scene cast depth <scene> <name> <depth>
        bent scene do <scene> <who> <move> <time> [--by X,Y] [--length S] [--strength F]
+       bent scene doctor <scene>
        bent scene beat check <scene>
        bent scene beat snap <scene>
        bent scene camera add <scene> <time> [--at X,Y] [--zoom Z] [--ease E]
@@ -86,7 +87,7 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
             let problems = check(Path::new(scene))?;
             // What looks wrong is a question for the eye, not an error.
             for l in crate::library::looks(Path::new(scene))? {
-                println!("look: {l}");
+                println!("look: {} at {:.2} s: {}", l.who, l.t, l.text);
             }
             if problems.is_empty() {
                 println!("check: no problems");
@@ -113,6 +114,16 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         ["cast", "turn", scene, name, turn] => edit(scene, &a, |s| s.cast_turn(name, turn)),
         ["cast", "remove", scene, name] => edit(scene, &a, |s| s.cast_remove(name)),
         ["cast", "depth", scene, name, d] => edit(scene, &a, |s| s.cast_depth(name, d)),
+        ["doctor", scene] => {
+            let path = Path::new(scene);
+            let mut stage = bentfables::stage::Stage::load(path)?;
+            let faults = crate::doctor::faults(&mut stage, &format::load_scene(path)?, path)?;
+            for f in &faults {
+                println!("{:>6.1} s  {}", f.t, f.text);
+            }
+            println!("doctor: {} faults", faults.len());
+            Ok(())
+        }
         ["beat", "check", scene] => {
             print!("{}", beat_check(Path::new(scene))?);
             Ok(())

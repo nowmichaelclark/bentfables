@@ -10,6 +10,7 @@ mod backdrop;
 mod beat;
 mod commons;
 mod cut;
+mod doctor;
 mod library;
 mod moves;
 mod puppet;
@@ -24,10 +25,11 @@ const USAGE: &str = "\
 usage: bent                          open the app (the same as bent app)
        bent app [scene.scene.json]
        bent <scene.scene.json> [--out FILE.mp4] [--master|--upload] [--sheet FILE.png]
+       bent strip <scene.scene.json> [--from T] [--step S] [--out FILE.png]
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
        bent cut mask|parts|sheet|props|bigger <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
-       bent scene list|show|check|key|cast|camera|do|beat ...   (bent scene --help)
+       bent scene list|show|check|key|cast|camera|do|beat|doctor ...   (bent scene --help)
        bent library find|check ...   (bent library --help)
        bent commons <link> [--no-download]   (bent commons --help)
 
@@ -161,6 +163,13 @@ fn main() {
             }
             eprintln!("{}", commons::USAGE);
             std::process::exit(if e.is_empty() { 2 } else { 1 });
+        }
+        return;
+    }
+    if first.as_deref() == Some("strip") {
+        if let Err(e) = strip(std::env::args().skip(2)) {
+            eprintln!("bent strip: {e}\n{USAGE}");
+            std::process::exit(1);
         }
         return;
     }
@@ -354,8 +363,51 @@ fn write_video(stage: &stage::Stage, out: &PathBuf, size: Size) -> Result<(), St
     Ok(())
 }
 
-/// 12 frames, from the first to the last, in 4 columns and 3 rows.
-fn write_sheet(stage: &stage::Stage, path: &PathBuf) -> Result<(), String> {
+/// `bent strip`: 12 frames close together, to judge the timing (B-045).
+fn strip(mut it: impl Iterator<Item = String>) -> Result<(), String> {
+    let (mut scene, mut from, mut step) = (None, 0.0f32, 0.1f32);
+    let mut out = PathBuf::from("out/strip.png");
+    while let Some(a) = it.next() {
+        let mut value = || it.next().ok_or(format!("{a} needs a value"));
+        let num = |v: String| {
+            v.parse::<f32>()
+                .map_err(|_| format!("{v:?} is not a number"))
+        };
+        match a.as_str() {
+            "--from" => from = num(value()?)?,
+            "--step" => step = num(value()?)?,
+            "--out" => out = PathBuf::from(value()?),
+            s if s.starts_with('-') => return Err(format!("unknown option {s}")),
+            s => scene = Some(PathBuf::from(s)),
+        }
+    }
+    let stage = stage::Stage::load(&scene.ok_or("give a scene file")?)?;
+    if let Some(dir) = out.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    }
+    let last = stage.frames().saturating_sub(1);
+    let at = |i: u32| (from + i as f32 * step) * format::VIDEO_FPS as f32;
+    let frames: Vec<u32> = (0..12)
+        .map(|i| (at(i).round().max(0.0) as u32).min(last))
+        .collect();
+    write_frames(&stage, &frames, &out)?;
+    eprintln!("bent: wrote {}", out.display());
+    Ok(())
+}
+
+/// 12 frames, from the first to the last.
+fn write_sheet(stage: &stage::Stage, path: &std::path::Path) -> Result<(), String> {
+    let last = stage.frames().saturating_sub(1);
+    let frames: Vec<u32> = (0..12).map(|i| (i * last + 5) / 11).collect();
+    write_frames(stage, &frames, path)
+}
+
+/// 12 frames in 4 columns and 3 rows.
+fn write_frames(
+    stage: &stage::Stage,
+    frames: &[u32],
+    path: &std::path::Path,
+) -> Result<(), String> {
     const COLS: u32 = 4;
     const ROWS: u32 = 3;
     const CW: u32 = 320;
@@ -363,11 +415,8 @@ fn write_sheet(stage: &stage::Stage, path: &PathBuf) -> Result<(), String> {
     let mut sheet = Pixmap::new(COLS * CW, ROWS * CH).expect("non-zero size");
     let mut cell = Pixmap::new(CW, CH).expect("non-zero size");
     let grain = grain::Grain::new(stage.seed, stage.grain, CW, CH);
-    let last = stage.frames().saturating_sub(1);
-    let count = COLS * ROWS;
     let mut shown = Vec::new();
-    for i in 0..count {
-        let n = (i * last + (count - 1) / 2) / (count - 1);
+    for (i, &n) in (0..COLS * ROWS).zip(frames) {
         let (_, t) = anim::drawing_of_frame(n, stage.drawn_fps);
         frame(stage, t, &mut cell, &grain);
         // A black line on the left and top of each cell.

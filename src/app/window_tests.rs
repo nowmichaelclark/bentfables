@@ -10,6 +10,7 @@
 mod beat;
 mod camera;
 mod cast;
+mod check;
 mod claude;
 mod joint_view;
 mod library;

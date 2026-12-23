@@ -15,6 +15,7 @@ use bentfables::camera::Camera;
 use std::path::Path;
 
 const W: f32 = 2880.0;
+const EDGE: &str = "its cut edge shows";
 const BOTTOM: f32 = 2160.0;
 /// Left, top, right, bottom.
 type Box4 = [f32; 4];
@@ -138,9 +139,23 @@ struct Figure<'a> {
     way: Vec<Place>,
 }
 
-/// The places to look at in the scene at `path`. A scene outside a repo
+/// A place to look at.
+pub struct Look {
+    pub t: f32,
+    pub who: String,
+    pub text: String,
+    /// It is a cut edge that shows: the viewer sees it for sure.
+    pub edge: bool,
+}
+
+/// The places to look at in the scene file at `path`.
+pub fn looks(path: &Path) -> Result<Vec<Look>, String> {
+    looks_of(path, &format::load_scene(path)?)
+}
+
+/// The same for a scene that is not saved yet. A scene outside a repo
 /// with an `assets/uses.txt` has none.
-pub fn looks(path: &Path) -> Result<Vec<String>, String> {
+pub fn looks_of(path: &Path, scene: &format::Scene) -> Result<Vec<Look>, String> {
     let root = crate::app::root();
     let Ok(text) = std::fs::read_to_string(root.join("assets/uses.txt")) else {
         return Ok(Vec::new());
@@ -149,7 +164,6 @@ pub fn looks(path: &Path) -> Result<Vec<String>, String> {
         entries: Vec::new(),
         lines: read_uses(&text)?,
     };
-    let scene = format::load_scene(path)?;
     let cam = Camera::new(&scene.camera);
     let mut ground: Option<(&super::Ground, &Member)> = None;
     let mut cast = Vec::new();
@@ -194,10 +208,17 @@ fn look_at(
     cast: &[Figure],
     ground: Option<(&super::Ground, &Member)>,
     cam: &Camera,
-    out: &mut Vec<String>,
+    out: &mut Vec<Look>,
 ) {
     let kind = u.kind.as_str();
-    let mut say = |t: f32, text: String| out.push(format!("{} at {t:.2} s: {text}", f.m.name));
+    let mut say = |t: f32, text: String| {
+        out.push(Look {
+            t,
+            who: f.m.name.clone(),
+            edge: text.starts_with(EDGE),
+            text,
+        })
+    };
     let on = |b: &Box4| b[2] > 0.0 && b[0] < W && b[3] > 0.0 && b[1] < BOTTOM;
     let seen: Vec<&Place> = f.way.iter().filter(|p| on(&p.frame)).collect();
     if kind == "cut" {
@@ -212,7 +233,7 @@ fn look_at(
             b[3] < BOTTOM && !behind
         });
         if let Some(p) = open {
-            say(p.t, format!("its cut edge shows at y {:.0}", p.frame[3]));
+            say(p.t, format!("{EDGE} at y {:.0}", p.frame[3]));
         }
     }
     let (Some(first), Some(last)) = (f.way.first(), f.way.last()) else {

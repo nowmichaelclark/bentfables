@@ -30,9 +30,8 @@ The words:
   `X,Y`) or `show` (`true` or `false`). The units are in `format.md`,
   "Keys".
 - `<time>` is seconds (`1.933`), a drawing (`d58`), a beat of the
-  music (`b5`, `b5.5`, from `b1`) or a bar and its beat (`2:1`). A drawing is
-  `d / drawn_fps` seconds. A beat needs `music` in the scene; the file
-  keeps seconds (`tech.md`, "Music"). Times are rounded to 0.001 s, as the app does.
+  music (`b5`, `b5.5`, from `b1`) or a bar and its beat (`2:1`). A beat needs `music` in the scene; the file
+  keeps seconds (`tech.md`, "Music").
 - `--out FILE` writes the result to `FILE` and keeps `<scene>` as it
   was. `FILE` must be in the folder of `<scene>`, so that the rig paths
   stay right. B-039 uses it for Claude's copy of a scene.
@@ -95,8 +94,7 @@ fails writes nothing.
   if you give them.
 - `cast turn` sets the `turn` of a member, in degrees (to 0.01). The
   whole member turns on its `at`. A turn of 0 takes the field away.
-- `cast remove` takes a member out of the cast, with every key whose
-  `who` is that member.
+- `cast remove` takes a member out, with all of its keys.
 
 ### Example
 
@@ -125,6 +123,13 @@ land, ready, twice, shake, sway, drift, fall, slide and breathe. The figure
 moves on its feet. A move replaces the keys of its own time only. The
 Moves window of the app does the same.
 
+## `bent scene doctor`: faults (B-045)
+
+`bent scene doctor <scene>` lists what a viewer sees: a time when nothing
+moves, an empty picture, a cut edge, a figure that goes away for good.
+`bent strip <scene> --from 3 --step 0.1` makes 12 frames close together in
+`out/strip.png`.
+
 ## `bent scene beat`: the music (B-044)
 
 `beat check <scene>` lists the hits (landings, cuts, jumps) and how far
@@ -142,13 +147,12 @@ it. Git does not keep these copies.
    with the change into the copy. It replaces an older copy.
 2. Make each next change on the copy itself:
    `bent scene key add scenes/s.claude.scene.json ...`.
-3. Tell Mikey that his scene has Claude's version now.
+3. Tell Mikey.
 
 In the app, a bar under the menu says "Claude has a version of this
 scene". "My version" and "Claude's version" switch between the two, also
-while the scene plays. The time, the play and the pick stay. While
-Claude's version shows, each change that Claude makes to the copy shows
-at once, with no click. If Mikey has unsaved changes in Claude's version,
+while the scene plays. The time, the play and the pick stay. Each change
+that Claude makes to the copy shows at once. If Mikey has unsaved changes in Claude's version,
 the app waits until he saves or undoes them. Save in Claude's version
 writes the copy, not Mikey's file.
 
@@ -158,8 +162,7 @@ writes the copy, not Mikey's file.
 - **Keep mine** shows his version and hides the bar, until Claude changes
   the copy again.
 
-Mikey's file changes only when he clicks "Take Claude's version" or
-saves his own version. Scene > Open does not list the copies.
+Mikey's file changes only when he takes Claude's version or saves his own.
 
 ## `bent commons`: the source of a picture
 
