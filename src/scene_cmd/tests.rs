@@ -112,6 +112,8 @@ fn a_command_refuses_a_wrong_key() {
         "key add {s} stick/arm turn 0 50",  // past the locked limit
         "key add {s} stick/arm spin 0 50",  // no such channel
         "key move {s} stick/arm turn 1 0",  // no key there
+        "key add {s} stick/arm fade 0 0.5", // a part cannot fade
+        "key add {s} stick fade 0 1.5",     // more than all of it
     ] {
         assert!(run(&bad.replace("{s}", &s)).is_err(), "{bad}");
     }
@@ -400,4 +402,81 @@ fn a_scene_goes_on_the_beat_of_its_music() {
     let after = beat_check(&scene).unwrap();
     assert!(after.contains("\n0 hits are off"), "{after}");
     std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// The grey of the picture at a stage point, at time `t`.
+fn grey_at(stage: &Stage, t: f32, x: u32, y: u32) -> u8 {
+    let mut pix = tiny_skia::Pixmap::new(720, 540).unwrap();
+    stage.draw(t, &mut pix);
+    pix.pixel(x / 4, y / 4).unwrap().red()
+}
+
+#[test]
+fn a_figure_fades_as_a_whole() {
+    let (dir, scene) = setup("fade");
+    let s = scene.display().to_string();
+    // A white arm over a black body: a faint arm must not let the body
+    // through.
+    let rig = dir.join("rigs/two.rig.json");
+    let text = format!(
+        r#"{{"format": "{}", "name": "two", "parts": [
+        {{"name": "body", "shape": {{"kind": "rect", "size": [400, 400]}}, "grey": 0, "pin": [200, 200]}},
+        {{"name": "arm", "shape": {{"kind": "rect", "size": [200, 200]}}, "grey": 1, "parent": "body",
+          "pin": [100, 100], "at": [200, 200], "z": 1}}]}}"#,
+        format::RIG_FORMAT
+    );
+    std::fs::write(&rig, text).unwrap();
+    run(&format!("cast add {s} {} --at 1000,1000", rig.display())).unwrap();
+    let paper = grey_at(&Stage::load(&scene).unwrap(), 0.0, 200, 200);
+    run(&format!("key add {s} two fade 0 0 --ease step")).unwrap();
+    run(&format!("key add {s} two fade 1 1 --ease linear")).unwrap();
+    assert!(check(&scene).unwrap().is_empty());
+    assert!(show(&scene).unwrap().contains("fade    1.000 s"));
+    let stage = Stage::load(&scene).unwrap();
+    let mix = |over: f32| f32::from(paper) + (over - f32::from(paper)) * 0.5;
+    let near = |a: u8, b: f32| (f32::from(a) - b).abs() <= 1.5;
+    // Nothing, then half, then all of it.
+    assert_eq!(grey_at(&stage, 0.0, 1000, 1000), paper);
+    assert_eq!(grey_at(&stage, 0.0, 840, 1000), paper);
+    assert!(near(grey_at(&stage, 0.5, 1000, 1000), mix(255.0)));
+    assert!(near(grey_at(&stage, 0.5, 840, 1000), mix(0.0)));
+    assert_eq!(grey_at(&stage, 1.5, 1000, 1000), 255);
+    assert_eq!(grey_at(&stage, 1.5, 840, 1000), 0);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_figure_fades_with_the_one_that_it_sits_on() {
+    let (dir, scene) = setup("fade-on");
+    let s = scene.display().to_string();
+    let rig = dir.join("rigs/stick.rig.json").display().to_string();
+    run(&format!("cast add {s} {rig} --at 1000,1000")).unwrap();
+    run(&format!("cast add {s} {rig} --at 1000,900 --name hat")).unwrap();
+    run(&format!("cast on {s} hat stick/body")).unwrap();
+    run(&format!("key add {s} stick fade 0 0.5")).unwrap();
+    run(&format!("key add {s} hat fade 0 0.5")).unwrap();
+    let stage = Stage::load(&scene).unwrap();
+    assert_eq!(stage.fade_of(stage.member("stick").unwrap(), 1.0), 0.5);
+    assert_eq!(stage.fade_of(stage.member("hat").unwrap(), 1.0), 0.25);
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn a_part_that_fades_is_an_error() {
+    let (dir, scene) = setup("fade-part");
+    let text = format!(
+        r#"{{"format": "{}", "length": 2.0, "cast": [
+              {{"name": "a", "rig": "../rigs/stick.rig.json"}}],
+             "keys": [
+              {{"t": 0, "who": "a", "part": "arm", "fade": 0.5}},
+              {{"t": 1, "who": "a", "fade": 2}}]}}"#,
+        format::SCENE_FORMAT
+    );
+    std::fs::write(&scene, text).unwrap();
+    let p = check(&scene).unwrap();
+    assert_eq!(p.len(), 2, "{p:#?}");
+    assert!(p[0].contains("only a whole figure can fade"));
+    assert!(p[1].contains("not 0 to 1"));
+    assert!(Stage::load(&scene).is_err());
+    std::fs::remove_dir_all(&dir).unwrap();
 }

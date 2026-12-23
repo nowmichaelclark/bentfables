@@ -94,11 +94,17 @@ pub struct Channels {
     pub scale: Track,
     /// `show` keys in time order: (time, show).
     pub show: Vec<(f32, bool)>,
+    /// How much of a whole member shows, 0 to 1 (B-057).
+    pub fade: Track,
 }
 
 impl Channels {
     pub fn is_empty(&self) -> bool {
-        self.turn.is_empty() && self.mov.is_empty() && self.scale.is_empty() && self.show.is_empty()
+        self.turn.is_empty()
+            && self.mov.is_empty()
+            && self.scale.is_empty()
+            && self.show.is_empty()
+            && self.fade.is_empty()
     }
 
     pub fn add(&mut self, k: &Key) {
@@ -114,12 +120,16 @@ impl Channels {
         if let Some(v) = k.show {
             self.show.push((k.t, v));
         }
+        if let Some(v) = k.fade {
+            self.fade.push(k.t, k.ease, [v, 0.0]);
+        }
     }
 
     pub fn finish(&mut self) {
         self.turn.finish();
         self.mov.finish();
         self.scale.finish();
+        self.fade.finish();
         self.show.sort_by(|a, b| a.0.total_cmp(&b.0));
     }
 
@@ -131,6 +141,11 @@ impl Channels {
             Channel::Move => &self.mov,
         };
         track.at(t, ch.start())
+    }
+
+    /// How much shows at time `t`, 0 to 1. All of it before the first key.
+    pub fn fade_at(&self, t: f32) -> f32 {
+        self.fade.at(t, [1.0, 0.0])[0].clamp(0.0, 1.0)
     }
 
     /// (turn, move, scale) at time `t`.

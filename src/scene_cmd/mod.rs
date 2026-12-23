@@ -58,7 +58,8 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
 
   <who>/<part>  a part of a cast member, as kurd-man/larm; <who> alone is
                 the whole member (show: only the keys of that member or part)
-  <channel>     turn (degrees), move (X,Y), scale (S or X,Y), show (true or false)
+  <channel>     turn (degrees), move (X,Y), scale (S or X,Y), show (true or false),
+                fade (0 to 1, only the whole member)
   <time>        seconds (1.933), a drawing (d58), a beat of the music (b5,
                 b5.5, from b1), or a bar and its beat (2:1, 3:2.5)
   --at X,Y      camera: the stage point in the middle of the frame
@@ -275,7 +276,7 @@ struct Edit {
 }
 
 /// The channels a key can set, in the order that `show` lists them.
-const CHANNELS: [&str; 4] = ["turn", "scale", "move", "show"];
+const CHANNELS: [&str; 5] = ["turn", "scale", "move", "show", "fade"];
 
 /// Two key times are the same if they are this close (the app rounds
 /// times to 0.001 s).
@@ -325,8 +326,15 @@ fn channel_json(ch: &str, v: &str) -> Result<Value, String> {
             "false" => Ok(json!(false)),
             _ => Err(format!("show: give true or false, not {v:?}")),
         },
+        "fade" => {
+            let f = num(v, "fade")?;
+            if !(0.0..=1.0).contains(&f) {
+                return Err(format!("fade: give 0 (nothing) to 1 (all), not {v}"));
+            }
+            Ok(json!(round_to(f, 1000.0)))
+        }
         _ => Err(format!(
-            "unknown channel {ch:?}: give turn, move, scale or show"
+            "unknown channel {ch:?}: give turn, move, scale, show or fade"
         )),
     }
 }

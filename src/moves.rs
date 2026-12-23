@@ -504,7 +504,7 @@ pub fn apply(s: Target, who: &str, d: &Do) -> Result<f32, String> {
                 o.shift_remove(*ch);
             }
         }
-        ["turn", "move", "scale", "show"]
+        ["turn", "move", "scale", "show", "fade"]
             .iter()
             .any(|c| o.contains_key(*c))
     });

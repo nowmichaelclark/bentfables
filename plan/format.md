@@ -168,6 +168,7 @@ the key moves the whole cast member.
 | `move` | `[dx, dy]` | Moves the pin, in the parent's picture pixels (stage pixels for a whole member). | `[0, 0]` |
 | `scale` | number or `[x, y]` | Scales the part around its pin. x and y apart, so that a belly can breathe. | `[1, 1]` |
 | `show` | `true`/`false` | Shows or hides the part. If the part is in a swap group, `true` hides the other parts of the group. | from the rig |
+| `fade` | 0 to 1 | How much of the whole member shows (B-057). Its parts do not show through each other. A member that is `on` another one fades with it. Not for a part. | 1 |
 
 `ease` says how a channel gets to this key from the key before it:
 
@@ -271,17 +272,14 @@ is a change of the `cast` list. Only Remove changes the keys too.
   it in half the stage, at most 1. Its `at` puts it in the middle of the
   stage.
 - **Move** (a drag) changes `at`, in whole stage pixels.
-- **Scale** (+ and -, or the mouse wheel) multiplies `scale` by 1.05 or
-  divides it by 1.05, rounded to 0.001. A `[x, y]` scale keeps its sign,
-  so a mirrored puppet stays mirrored.
+- **Scale** (+ and -, or the wheel) changes `scale` by a factor of 1.05,
+  to 0.001. A mirrored puppet stays mirrored.
 - **One step to the front or to the back** (Page Up, Page Down) changes
   places with the next member in the draw order. The member takes the `z`
   of that member, and goes just after it (or just before it) in the list.
   No other member changes.
-- **Remove** (Cast > Remove the puppet and its keys, or Delete) takes the
-  picked member out of the list. Each key whose `who` is that member goes
-  too. No other member or key changes. Z puts both back.
-  `bent scene cast remove` does the same.
+- **Remove** (Delete) takes the picked member and its keys out. Z puts
+  both back.
 
 ### Time and frames
 
