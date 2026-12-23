@@ -198,6 +198,8 @@ pub struct Key {
     pub move_: Option<[f32; 2]>,
     pub scale: Option<Pair>,
     pub show: Option<bool>,
+    /// How much of a whole member shows, 0 to 1 (B-057). Not for a part.
+    pub fade: Option<f32>,
     #[serde(default)]
     pub ease: Ease,
     /// The puppet take that wrote this key. The renderer ignores it.

@@ -278,6 +278,14 @@ pub fn check(path: &Path) -> Result<Vec<String>, String> {
                 ));
             }
         }
+        if let Some(f) = k.fade {
+            if k.part.is_some() {
+                problems.push(format!("{here}: only a whole figure can fade"));
+            }
+            if !(0.0..=1.0).contains(&f) {
+                problems.push(format!("{here}: fade {f} is not 0 to 1"));
+            }
+        }
         let Some(rig) = rigs.get(&k.who) else {
             problems.push(format!("{here}: {:?} is not in the cast", k.who));
             continue;
