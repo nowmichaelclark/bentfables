@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "bath-diver-diver",
+ "parts": [
+  {
+   "name": "p",
+   "file": "bath-diver-diver-p.png",
+   "pin": [
+    213.5,
+    654
+   ],
+   "at": [
+    582.5,
+    671
+   ],
+   "z": 0
+  }
+ ]
+}

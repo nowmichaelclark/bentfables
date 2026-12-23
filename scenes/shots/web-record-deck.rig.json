@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "web-record-deck",
+ "parts": [
+  {
+   "name": "p",
+   "file": "web-record-deck-p.png",
+   "pin": [
+    484.0,
+    497.0
+   ],
+   "at": [
+    494.0,
+    507.0
+   ],
+   "z": 0
+  }
+ ]
+}

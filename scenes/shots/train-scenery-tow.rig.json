@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "train-scenery-tow",
+ "parts": [
+  {
+   "name": "p",
+   "file": "train-scenery-tow-p.png",
+   "pin": [
+    0,
+    26
+   ],
+   "at": [
+    0,
+    26
+   ],
+   "z": 0
+  }
+ ]
+}

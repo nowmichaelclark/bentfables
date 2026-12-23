@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "door-dentist-back",
+ "parts": [
+  {
+   "name": "p",
+   "file": "door-dentist-back-p.png",
+   "pin": [
+    265.5,
+    1281
+   ],
+   "at": [
+    275.5,
+    1291
+   ],
+   "z": 0
+  }
+ ]
+}

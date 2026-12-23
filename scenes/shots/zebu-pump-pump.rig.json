@@ -1,0 +1,33 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "zebu-pump-pump",
+ "parts": [
+  {
+   "name": "body",
+   "file": "zebu-pump-pump-body.png",
+   "pin": [
+    488,
+    1124
+   ],
+   "at": [
+    648,
+    1250
+   ],
+   "z": 0
+  },
+  {
+   "name": "arm",
+   "file": "zebu-pump-pump-arm.png",
+   "pin": [
+    19,
+    70
+   ],
+   "at": [
+    518,
+    -46
+   ],
+   "z": 1,
+   "parent": "body"
+  }
+ ]
+}

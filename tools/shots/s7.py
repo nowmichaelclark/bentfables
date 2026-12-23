@@ -21,7 +21,7 @@ def jelly_umbrella():
     def mine(t):
         b=base(t);u=ss(1.0,got,t);return (X+b['x']-w*.41+(1-u)*500*sin(3*u+1),G-H*.98+b['y']+40-1700*(1-u),b['turn']*.6+14*sin(6*u)*(1-u))
     jelly('mine','jellyfish-frilled',1280,(.36,.93),mine,3,parts=dict(arms=lambda t:4*sin(t*4)))
-    RD=[('chimpanzee',760,.42,.02,'jellyfish-dark',1100,(.45,.97),-1180,-1750,.12),('alligator',420,.9,.55,'jellyfish-moon',760,(.45,.97),1300,-1800,.3),('opossum',520,.97,.62,'jellyfish-long-arms',1000,(.5,.95),-1120,-2900,.2),('tightrope-walker',900,.35,.2,'jellyfish-dark',1100,(.5,.97),1330,-2850,.05)]
+    RD=[('chimpanzee',760,.42,.02,'jellyfish-dark',1100,(.45,.97),-1180,-1750,.12),('alligator',420,.9,.55,'jellyfish-moon',760,(.45,.97),1300,-1800,.3),('opossum',520,.97,.62,'jellyfish-long-arms',1000,(.5,.95),-960,-2950,.2),('tightrope-walker',900,.35,.2,'jellyfish-dark',1100,(.5,.97),640,-3250,.05)]
     drop=7.0
     for i,(n,h,px,py,j,jh,jp,ox,oy,ph) in enumerate(RD):
         pos=(lambda ox,oy,ph,i:lambda t:(X+ox+70*sin(t*.9+i),G+1150+oy+300-(sum(400*(1-math.exp(-3.2*(t-p-ph)))-50*(t-p-ph) if t>=p+ph else 0 for p in PU)),5*sin(t*1.3+i),t>2.6))(ox,oy,ph,i)
@@ -71,13 +71,13 @@ def bat_wire():
 
 @shot
 def monkey_chain():
-    s=Shot('monkey-chain',9.4,.8,(603,108));WL=1640
-    s.bg('river-fog',quiet=False,depth=1,scale=1.25);s.cast[-1]['_']=(1440,560)+s.cast[-1]['_'][2:]
+    s=Shot('monkey-chain',9,.8,(603,108));WL=1640
+    s.bg('river-fog',quiet=True,depth=1,scale=1.25);s.cast[-1]['_']=(1440,560)+s.cast[-1]['_'][2:]
     H=640;w=H*712/720;V=(-.73*w,.80*H);Lm=math.hypot(*V);T0=math.degrees(math.atan2(-V[0],V[1]))
     mk=tn(flat('spider-monkey'),.0,.75);sn=2.0;grab=4.75;MX=1130
-    top=lambda t:path([(0,-2150),(1.25,-190),(1.7,-150),(sn-.04,-150),(sn+.22,-2300),(3.6,-2300),(4.45,-210),(grab,-190),(5.6,-900),(6.3,-900),(6.7,-740),(7.0,-740),(7.5,-3300),(9,-3300)],t)[0]
+    top=lambda t:path([(0,-2150),(1.25,-190),(1.7,-150),(sn-.04,-150),(sn+.22,-2300),(3.6,-2300),(4.45,-210),(grab,-190),(5.5,-1900),(6.15,-1900),(6.55,-1480),(6.9,-1480),(7.2,-4300),(9,-4300)],t)[0]
     ax=lambda t:path([(0,1180),(2.6,1180),(2.7,2360),(grab,2360),(5.5,2100),(6.5,MX+40),(9,MX)],t)[0]
-    ang=lambda t,i:(9-2*i)*sin(t*2.6-.45*i)*(1-.8*ss(1.2,1.6,t)*(t<2.4))*(1-.85*ss(4.2,4.6,t)*(1-ss(4.8,5.6,t)))-(1.2*(ax(t+.12)-ax(t-.12))*.1)*(t>4.8)+14*spring(t-sn,2,1.5)
+    ang=lambda t,i:(9-2*i)*sin(t*2.6-.45*i)*(1-.8*ss(1.2,1.6,t)*(t<2.4))*(1-.85*ss(4.2,4.6,t)*(1-ss(4.8,5.6,t)))-(1.2*(ax(t+.12)-ax(t-.12))*.035)*(t>4.8)+14*spring(t-sn,2,1.5)
     def joint(t,n):
         x,y=ax(t),top(t)
         for i in range(n):a=math.radians(ang(t,i));x-=Lm*sin(a);y+=Lm*cos(a)
@@ -88,14 +88,14 @@ def monkey_chain():
         def f(t,i=i,fl=fl):x,y=joint(t,i);return dict(x=x,y=y,turn=ang(t,i)+(T0 if fl else -T0))
         fig(s,f'm{i}',mk,0,0,H,(.745,.07),f=f,z=5-i*.0,rate=30,flip=fl)
     ga=tn(flat('alligator'),.0,.8);GH=500;Lg=GH*653/262
-    drop=7.75
+    drop=7.35
     def gator(t):
         if t<1.75:u=ss(.9,1.7,t);return dict(x=2700-250*u,y=WL+230-60*u,turn=-3)
-        if t<2.75:u=lin(1.8,2.6,t);return dict(x=mix(2450,2250,u)-300*sin(pi*u)*1.4,y=WL+170-620*sin(pi*u),turn=mix(24,-24,u) if u<1 else 0)
-        if t<grab:u=ss(2.75,3.6,t);return dict(x=mix(2250,2330,u),y=WL+170-20*u+8*sin(t*4),turn=-2+2*sin(t*2))
+        if t<2.75:u=lin(1.8,2.6,t);return dict(x=mix(2450,2250,u)-300*sin(pi*u)*1.4,y=WL+235-690*sin(pi*u),turn=mix(24,-24,u) if u<1 else 0)
+        if t<grab:u=ss(2.75,3.6,t);return dict(x=mix(2250,2330,u),y=WL+235-20*u+8*sin(t*4),turn=-2+2*sin(t*2))
         if t<drop-.25:
             x,y=joint(t,N);u=ss(grab,grab+.45,t);return dict(x=x,y=mix(WL+160,y,ss(grab,grab+.15,t)),turn=-90*u+ang(t,3)*u+9*sin(t*9)*(t<6.4),show=True)
-        v=t-drop;return dict(x=1720,y=WL+240-2600*(1-min(1,v/.3)**2) if v>0 else -900,turn=-12*(v<.3)+3*sin(t*3))
+        v=t-drop;return dict(x=1720,y=WL+290-2600*(1-min(1,v/.3)**2) if v>0 else -900,turn=-12*(v<.3)+3*sin(t*3))
     fig(s,'gator',ga,0,0,GH,(.985,.9),f=gator,z=3,rate=30)
     tk=6.85
     def mel(t):
@@ -103,7 +103,9 @@ def monkey_chain():
         g=gator(t);a=math.radians(g['turn']);vx,vy=-Lg*.97,-GH*.62;return dict(x=g['x']+vx*cos(a)-vy*sin(a),y=g['y']+vx*sin(a)+vy*cos(a),turn=g['turn']+90,show=t<drop-.3) if t<drop+.45 else dict(x=1130-160*ss(drop+.45,drop+.9,t),y=WL+75-420*sin(pi*lin(drop+.45,drop+.95,t)),turn=-300*ss(drop+.45,drop+.95,t))
     s.put('watermelon',0,0,330,'mid',f=mel,z=2.5 if 0 else 2,rate=30)
     slab(s,'river-fog',0,0) if 0 else None
-    WT=tn(flat('water-top-long'),.02,.42);fig(s,'wat1',WT,1440,WL+70,560,'top',z=6,f=lambda t:dict(x=30*sin(t*.8),y=8*sin(t*2)));fig(s,'wat2',WT,1700,WL+300,760,'top',z=7,f=lambda t:dict(x=-50*sin(t*.7),y=10*sin(t*2+1)))
+    wide(s,'photo-sea-swell',4300,WL-10,z=6,f=lambda t:dict(x=60*sin(t*.8),y=12*sin(t*2)),rate=30)
+    wide(s,'photo-sea-swell',4300,WL+45,z=6,flip=True,f=lambda t:dict(x=-40*sin(t*.8),y=10*sin(t*2+2)),rate=30)
+    wide(s,'photo-sea-waves',4600,WL+230,z=7,f=lambda t:dict(x=-80*sin(t*.7),y=16*sin(t*2+1)),rate=30)
     for q,x,h in((1.8,2350,620),(2.55,2050,760),(grab+.2,2300,520),(drop+.27,1150,1150)):
         s.put('splash-open-crown',x,WL+190,h,(.5,1),f=(lambda q:lambda t:(lambda u:dict(sx=.7+.6*u,sy=max(.03,1.2*max(0,sin(pi*clamp(u/.8)))**.6),show=0<=u<.8))(t-q))(q),z=5.5,rate=30)
     s.put('rind',0,0,1) if 0 else None

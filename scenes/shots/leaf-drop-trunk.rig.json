@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "leaf-drop-trunk",
+ "parts": [
+  {
+   "name": "p",
+   "file": "leaf-drop-trunk-p.png",
+   "pin": [
+    310,
+    180
+   ],
+   "at": [
+    478,
+    1140
+   ],
+   "z": 0
+  }
+ ]
+}

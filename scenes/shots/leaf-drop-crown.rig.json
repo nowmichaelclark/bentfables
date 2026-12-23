@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "leaf-drop-crown",
+ "parts": [
+  {
+   "name": "p",
+   "file": "leaf-drop-crown-p.png",
+   "pin": [
+    399,
+    908
+   ],
+   "at": [
+    478,
+    960
+   ],
+   "z": 0
+  }
+ ]
+}

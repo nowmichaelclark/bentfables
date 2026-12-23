@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "kitchen-weather-rain11",
+ "parts": [
+  {
+   "name": "p",
+   "file": "kitchen-weather-rain11-p.png",
+   "pin": [
+    47,
+    199
+   ],
+   "at": [
+    47,
+    200
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "kitchen-weather-snow7",
+ "parts": [
+  {
+   "name": "p",
+   "file": "kitchen-weather-snow7-p.png",
+   "pin": [
+    104.5,
+    118.0
+   ],
+   "at": [
+    106.5,
+    121.0
+   ],
+   "z": 0
+  }
+ ]
+}

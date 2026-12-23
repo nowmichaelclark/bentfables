@@ -17,6 +17,12 @@ def tiles(s,rig,w,y,v,n,x0=-1400,z=9,depth=1,**k):
     for i in range(n):
         b=mask(rig);s.put(rig,x0+(i*w if v<0 else -i*w)+(0 if v<0 else 4200),y,w*(b[3]-b[1])/(b[2]-b[0]),'foot',f=lambda t:dict(x=v*t),z=z,depth=depth,flip=bool(i%2),rate=30,**k)
 
+def early(s,d):
+    """Start the shot d seconds later in its own clock: all motion, all parts and the camera."""
+    sh=lambda f:(lambda t:f(t+d))
+    for m in s.cast:
+        a=list(m['_']);a[4]=sh(a[4]);a[5]={k:({**v,'f':sh(v['f'])} if isinstance(v,dict) and 'f' in v else sh(v) if callable(v) else v) for k,v in a[5].items()};m['_']=tuple(a)
+    s.cam=sh(s.cam)
 @shot
 def truck_ride():
     s=Shot('truck-ride',10,.88,(14,126));b=60/126*2;V=1500
@@ -541,19 +547,21 @@ def cannon_dud():
 
 @shot
 def smoke_bats():
-    s=Shot('smoke-bats',10.6,.1,(95,84));b=60/84;s.bg('night-stars',quiet=False,depth=.15,scale=1.15)
+    s=Shot('smoke-bats',8.6,.1,(95,84));b=60/84;s.bg('night-stars',quiet=False,depth=.15,scale=1.15)
     s.put('photo-moon-full',2250,520,820,'mid',z=-9,depth=.3)
-    P=[b*2,b*4,b*6,b*8];cough=b*10
+    P=[b*1.2,b*2.9,b*4.5];cough=b*6.3;sit=b*10.6
     puffk=lambda t:sum(ss(q-.6,q-.1,t)*(1-ss(q,q+.25,t)) for q in P)
-    s.put('skull-cigar',980,2360,1950,f=lambda t:dict(turn=-6*puffk(t)+2*sin(t*1.3)+(5*dec(t,cough,3)+5*dec(t,cough+.55,3))*sin(t*30),sy=1+.04*puffk(t)-.10*land(t,cough,5,2.5)-.08*land(t,cough+.55,5,2.5)),z=4,rate=30)
+    s.put('skull-cigar',980,2360,1950,f=lambda t:dict(turn=-6*puffk(t)+2*sin(t*1.3)+(5*dec(t,cough,3)+5*dec(t,cough+.55,3))*sin(t*30)-5*spring(t-sit,2.4,3),sy=1+.04*puffk(t)-.10*land(t,cough,5,2.5)-.08*land(t,cough+.55,5,2.5)-.05*land(t,sit,6,2.6)),z=4,rate=30)
     MX,MY=1775,1885
     for k,q in enumerate(P):
-        for j in range(3):
+        for j in range((1,3,5)[k]):
             def path_(u,k=k,j=j):return 150+230*u+(j-1)*260*u+110*sin(u*3+j),-560*u-60*u*u-(j%2)*160*u
             s.put('photo-smoke-low',MX,MY,115+20*j,(0,.5),f=(lambda q,j:lambda t:(lambda u:dict(x=70*max(0,u-.5)+j*30*u,y=-300*max(0,u-.45)-j*150*u,s=.12+.95*ss(0,.8,u)-.7*max(0,u-1),turn=-68+9*sin(u*4+j*2)-4*j,show=0<=u<1.6))(t-q-.1*j))(q,j),z=5,rate=30)
             s.put('bat-flying',MX,MY,330,'mid',f=(lambda q,j,p,k:lambda t:(lambda u:dict(x=p(u)[0]+(160*(u-1)**2*(1 if j else -1)),y=p(u)[1]-130*max(0,u-1)**2,s=.3+.7*ss(.9,1.4,u),turn=10*sin(u*6+j),show=u>=.95))(t-q-.1*j))(q,j,path_,k),parts=dict(lwing=dict(f=lambda t,j=j:2+12*sin(t*24+j),rate=30),rwing=dict(f=lambda t,j=j:-2-12*sin(t*24+j),rate=30)),z=6,rate=30)
     for j in range(5):s.put('photo-smoke-low',MX,MY,150,(0,.5),f=(lambda j:lambda t:(lambda u:dict(x=120*u,y=-120*u,s=.15+1.0*u,turn=-95+24*j+12*u,show=0<=u<.9))(t-cough-.55-.05*j))(j),z=7,rate=30)
-    s.put('witch-flying',MX,MY,900,'mid',flip=True,f=lambda t:(lambda u:dict(x=200+150*ss(0,.7,u)+330*max(0,u-.8)**2,y=-420*ss(0,.7,u)-640*max(0,u-.8)-60*sin(u*4),s=.15+.85*ss(0,.7,u),turn=-30*(1-ss(0,.7,u))+7*sin(u*5),show=u>0))(t-cough-.6),z=6,rate=30)
+    s.put('witch-flying',MX,MY,900,'mid',flip=True,f=lambda t:(lambda u:dict(x=200+275*ss(0,.8,u)+1100*max(0,u-1.7)**2,y=-900*ss(0,.8,u)-465*ss(.5,1.1,u)-200*max(0,u-1.7)-40*sin(u*4),s=.15+.85*ss(0,.7,u),turn=-30*(1-ss(0,.7,u))+7*sin(u*5),show=u>0))(t-cough-.6),z=6,rate=30)
+    # one bat stays: the hat is a good bed
+    s.put('bat-flying',900,560,430,'mid',f=lambda t:(lambda u:dict(x=mix(2300,0,u),y=mix(-500,0,u)-260*sin(pi*u)-60*abs(sin(t*9))*(1-u)+26*land(t,sit,6,2.6),turn=-16*sin(pi*u)-5*spring(t-sit,2.4,3),show=t>sit-1.1))(ss(sit-1.1,sit,t)),parts=dict(lwing=dict(f=lambda t:2+13*sin(t*24)*(t<sit)-10*ss(sit,sit+.2,t),rate=30),rwing=dict(f=lambda t:-2-13*sin(t*24)*(t<sit)+10*ss(sit,sit+.2,t),rate=30)),z=8,rate=30,name='sleeper')
     s.cam=lambda t:(1440,1080,mix(1.06,1,ss(0,b*4,t)));s.save()
 
 @shot
@@ -733,25 +741,26 @@ def tower_pigeon():
 
 @shot
 def mailbox_kong():
-    s=Shot('mailbox-kong',10.6,.9,(157,112));b=60/112*2;s.bg('ga-barn',quiet=False,depth=.55,scale=1.12)
-    out=b*5.2;cage=b*7.5
+    s=Shot('mailbox-kong',10.2,.9,(157,112));b=60/112*2;s.bg('ga-barn',quiet=False,depth=.55,scale=1.12)
+    out=b*5;cage=b*6.9;pl=b*8.8
+    rat=lambda t:(ss(cage+.35,cage+.5,t)*(1-ss(pl-.35,pl-.2,t))+ss(pl+.5,pl+.65,t))
     s.put('mailbox',1440,2330,1720,f=lambda t:dict(turn=.8*spring(t-cage,3,3)),z=2,rate=30)
     GX,GY=1440,640;sw=[b*1.5,b*3,b*4.5]
-    s.put('gorilla',GX,GY,560,f=lambda t:dict(y=-70*sum(sin(pi*lin(q-.15,q+.25,t)) for q in sw),turn=sum(-20*ss(q-.2,q,t)*(1-ss(q+.05,q+.35,t)) for q in sw)+3*sin(t*5)*(t<cage),sy=1-.12*sum(land(t,q+.25,7,2.6) for q in sw)-.2*land(t,cage,6,2.4)),parts=dict(head=lambda t:4*sin(t*4)),z=4,rate=30)
+    s.put('gorilla',GX,GY,560,f=lambda t:dict(y=-70*sum(sin(pi*lin(q-.15,q+.25,t)) for q in sw),turn=sum(-20*ss(q-.2,q,t)*(1-ss(q+.05,q+.35,t)) for q in sw)+3*sin(t*5)*(t<cage)+7*sin(t*21)*rat(t),x=26*sin(t*21)*rat(t),sy=1-.12*sum(land(t,q+.25,7,2.6) for q in sw)-.2*land(t,cage,6,2.4)),parts=dict(head=lambda t:4*sin(t*4)),z=4,rate=30)
     hit=b*4.5
     for i,(rx,ry,w,ph) in enumerate(((760,170,1.9,0),(900,230,1.6,2.2),(680,120,2.2,4.1))):
         def f(t,rx=rx,ry=ry,w=w,ph=ph,i=i):
             a=w*t+ph;x,y=rx*cos(a),ry*sin(a)-260-70*i;d=-sin(a);g=dict(x=x,y=y,sx=(1 if d<0 else -1)*max(.15,abs(d))**.5,turn=8*sin(a*2),s=1+.15*sin(a))
+            if i==1 and t>pl-1.1:k=ss(pl-1.1,pl,t);return dict(x=mix(x,0,k)+22*sin(t*21)*rat(t)*(t>pl),y=mix(y,-710,k)-190*sin(pi*k)+30*land(t,pl,6,2.6),sx=mix(g['sx'],1,k),turn=g['turn']*(1-k)-9*sin(pi*k)+4*sin(t*21)*rat(t)*(t>pl),s=1+.2*k)
             if i==0 and t>hit:a0=w*hit+ph;v=t-hit;return dict(x=rx*cos(a0)-700*v,y=ry*sin(a0)-260+1500*v*v-200*v,turn=-500*v,show=v<1.6)
             return g
-        def z_(i=i):return 5 if i!=1 else 3
+        def z_(i=i):return 5 if i!=1 else 7
         s.put('biplane-side',GX,GY,210,'mid',f=f,z=z_(),rate=30)
     for i in range(4):s.put('photo-smoke-low',GX,GY,60,(0,.5),f=(lambda i:lambda t:(lambda u:dict(x=760*cos(1.9*hit)-600*(u+.12*i),y=170*sin(1.9*hit)-260+1400*(u*.3+.12*i)**2,s=.3+u,turn=-80+20*i,show=0<=u<.8))(t-hit-.12*i))(i),z=5,rate=30)
-    s.put('birdcage-tall',GX,GY+35,690,f=lambda t:dict(y=-1900*(1-ss(cage-.5,cage,t)**2),turn=6*sin(t*4)*(1-ss(cage-.1,cage,t)),sy=1-.05*land(t,cage,6,2.6)),z=6,rate=30)
+    s.put('birdcage-tall',GX,GY+35,690,f=lambda t:dict(y=-1900*(1-ss(cage-.5,cage,t)**2),turn=6*sin(t*4)*(1-ss(cage-.1,cage,t))+2.6*sin(t*21+.6)*rat(t),x=14*sin(t*21)*rat(t),sy=1-.10*land(t,cage,6,2.6)-.08*land(t,pl,6,2.6)),z=6,rate=30)
     # last beat: now that he is in, one pilot lands on the cage
-    s.put('hen',2550,2120,520,f=lambda t:dict(turn=2*sin(t*2)),parts=dict(head=lambda t:5*sin(t*4)),z=3)
-    s.put('hand-card',560,2250,1500,(.3,1),f=lambda t:dict(x=-1500*(1-ss(out+.9,out+1.5,t))-1500*ss(b*9.1,b*9.7,t),y=0,turn=4*sin(t*2)),z=7,rate=30)
-    s.cam=lambda t:(1440,mix(440,1080,ss(out,out+1.1,t)),mix(2.1,1,ss(out,out+1.1,t)));s.save()
+    s.put('hen',2550,2120,520,f=lambda t:dict(turn=2*sin(t*2),y=hop(t,cage+.05,.45,260),sy=1-.14*land(t,cage+.5,6,2.6)),parts=dict(head=lambda t:5*sin(t*4)),z=3)
+    s.cam=lambda t:(1440,mix(mix(440,1080,ss(out,out+1.0,t)),520,ss(cage+.5,cage+1.5,t))+26*dec(t,cage,5)*sin(t*66),mix(mix(2.1,1,ss(out,out+1.0,t)),1.42,ss(cage+.5,cage+1.5,t)));s.save()
 
 @shot
 def dino_chase():
@@ -808,13 +817,13 @@ def humpty_hatch():
 
 @shot
 def trunk_zoo():
-    s=Shot('trunk-zoo',11,.9,(179,120));b=.5;s.bg('rail-fence',quiet=False,depth=.4,scale=1.15)
+    s=Shot('trunk-zoo',10.2,.9,(179,120));b=.5;s.bg('rail-fence',quiet=False,depth=.4,scale=1.15)
     TX,TY=1440,2090;Q=[(b*3,'kangaroo',-1,980),(b*5,'camel',1,1050),(b*7,'moose',-1,1150),(b*8.5,'hippopotamus',1,820),(b*10,'zebra',1,960)]
-    man=b*11;gulp=b*16.5;go=b*19
+    man=b*11;gulp=b*16.5;go=b*18.6;chew=[gulp+.45,gulp+.7,gulp+.95]
     op=lambda t:min(30,sum(30*ss(q-.12,q,t)*(1-ss(q+.35,q+.55,t)) for q,*_ in Q)+30*ss(gulp-1.1,gulp-.8,t)*(1-ss(gulp+.12,gulp+.2,t)))
     ant=lambda t:sum(ss(q-.5,q-.12,t)*(1-ss(q-.1,q,t)) for q,*_ in Q)
     def tr(t):
-        v=max(0,t-go);h=abs(sin(v*8.5));return dict(x=900*v+13*ant(t)*sin(t*60),y=-190*h*(v>0),turn=2.5*ant(t)*sin(t*47)+(7*sin(v*17)),sy=1-.16*ant(t)+.10*sum(spring(t-q,2.6,4) for q,*_ in Q)-.18*land(t,gulp+.2,6,2.4)*(t>gulp+.2)+.05*sin(v*17),sx=1+.05*ant(t))
+        v=max(0,t-go);h=abs(sin(v*8.5));return dict(x=900*v+13*ant(t)*sin(t*60),y=-190*h*(v>0),turn=2.5*ant(t)*sin(t*47)+(7*sin(v*17)),sy=1-.16*ant(t)+.10*sum(spring(t-q,2.6,4) for q,*_ in Q)-.18*land(t,gulp+.2,6,2.4)*(t>gulp+.2)+.05*sin(v*17)-.13*sum(land(t,q,9,2.4) for q in chew)-.12*ss(go-.25,go-.03,t)*(t<go),sx=1+.05*ant(t)+.06*sum(land(t,q,9,2.4) for q in chew))
     s.put('trunk',TX,TY,620,f=tr,parts=dict(lid=dict(f=op,rate=30)),z=5,rate=30)
     for i,(q,n,sd,h) in enumerate(Q):
         def f(t,q=q,sd=sd,i=i):
@@ -827,8 +836,8 @@ def trunk_zoo():
         u=ss(man,man+1.5,t);x=mix(2000,560,u);st=t<man+1.5;g=lin(gulp-.35,gulp+.1,t)
         return dict(x=mix(x,0,g),y=(-28*abs(sin(t*10)) if st else 0)+mix(0,-520,ss(0,.6,g)),turn=(4*sin(t*10) if st else -9*ss(gulp-1.0,gulp-.7,t)*(1-g))-200*g,s=1-.9*g**1.4,show=t>man and g<1)
     s.put('suitcase-man',TX,TY+20,1150,f=mn,parts=dict(head=lambda t:5*sin(t*4)),z=7,rate=30)
-    s.put('suitcase',TX,TY-520,240,'mid',f=lambda t:(lambda u:dict(x=-760*u,y=-900*u+1330*u*u+(0),turn=-420*u,show=0<u<1.05) if u<1.05 else dict(x=-800,y=520-120+0,turn=0))((t-gulp-.45)/.8),z=8,rate=30)
-    s.cam=lambda t:(mix(1440,1560,ss(go,11,t)),mix(1180,1080,ss(b*2,b*4,t)),mix(1.16,1,ss(b*2,b*3.2,t)));s.save()
+    s.put('suitcase',TX,TY-520,240,'mid',f=lambda t:(lambda u:dict(x=-760*u,y=-900*u+1330*u*u+(0),turn=-420*u,show=0<u<1.05) if u<1.05 else (lambda v:dict(x=-800+1150*v,y=400-170*abs(sin(v*11)),turn=9*sin(v*22),sy=1-.25*land(t,gulp+.45+.84,7,2.6)*(v<=0)-.15*(1-abs(sin(v*11)))*(v>0)))(max(0,t-go-.35)))((t-gulp-.45)/.8),z=8,rate=30)
+    s.cam=lambda t:(mix(1440,1560,ss(go,11,t)),mix(1180,1080,ss(b*2,b*4,t)),mix(1.16,1,ss(b*2,b*3.2,t)));early(s,.8);s.save()
 
 @shot
 def sword_kebab():

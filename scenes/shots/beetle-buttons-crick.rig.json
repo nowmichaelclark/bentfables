@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "beetle-buttons-crick",
+ "parts": [
+  {
+   "name": "p",
+   "file": "beetle-buttons-crick-p.png",
+   "pin": [
+    875.5,
+    738
+   ],
+   "at": [
+    1012.5,
+    902
+   ],
+   "z": 0
+  }
+ ]
+}

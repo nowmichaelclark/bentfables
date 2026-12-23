@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "rocker-derby-run2",
+ "parts": [
+  {
+   "name": "p",
+   "file": "rocker-derby-run2-p.png",
+   "pin": [
+    480.0,
+    360.0
+   ],
+   "at": [
+    480.0,
+    360.0
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "doctor-snake-snake",
+ "parts": [
+  {
+   "name": "p",
+   "file": "doctor-snake-snake-p.png",
+   "pin": [
+    3,
+    168.44
+   ],
+   "at": [
+    15,
+    180.44
+   ],
+   "z": 0
+  }
+ ]
+}

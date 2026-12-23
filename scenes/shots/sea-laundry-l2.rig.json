@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "sea-laundry-l2",
+ "parts": [
+  {
+   "name": "p",
+   "file": "sea-laundry-l2-p.png",
+   "pin": [
+    0,
+    26
+   ],
+   "at": [
+    0,
+    26
+   ],
+   "z": 0
+  }
+ ]
+}
