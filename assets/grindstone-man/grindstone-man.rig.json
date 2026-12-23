@@ -52,16 +52,16 @@
       ]
     },
     {
-      "name": "hand",
-      "file": "parts/hand.png",
+      "name": "forearm",
+      "file": "parts/forearm.png",
       "parent": "body",
       "pin": [
-        177,
-        215
+        222,
+        221
       ],
       "at": [
-        1518,
-        1868
+        971,
+        1223
       ],
       "z": 6,
       "limit": [
