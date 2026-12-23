@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "two-gleaners",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        664,
+        417
+      ],
+      "at": [
+        891,
+        788
+      ],
+      "z": 4
+    },
+    {
+      "name": "head_left",
+      "file": "parts/head_left.png",
+      "parent": "body",
+      "pin": [
+        227,
+        245
+      ],
+      "at": [
+        533,
+        76
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        4
+      ]
+    },
+    {
+      "name": "head_right",
+      "file": "parts/head_right.png",
+      "parent": "body",
+      "pin": [
+        121,
+        196
+      ],
+      "at": [
+        1063,
+        102
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "arm_left",
+      "file": "parts/arm_left.png",
+      "parent": "body",
+      "pin": [
+        285,
+        68
+      ],
+      "at": [
+        342,
+        272
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

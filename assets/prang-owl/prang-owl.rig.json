@@ -1,0 +1,121 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prang-owl",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        275,
+        200
+      ],
+      "at": [
+        418,
+        2950
+      ],
+      "z": 3,
+      "limit": [
+        -2,
+        3
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1654,
+        1882
+      ],
+      "at": [
+        1863,
+        3082
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        828,
+        1215
+      ],
+      "at": [
+        1651,
+        163
+      ],
+      "z": 6,
+      "limit": [
+        -7,
+        7
+      ]
+    },
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "parent": "head",
+      "pin": [
+        287,
+        371
+      ],
+      "at": [
+        287,
+        371
+      ],
+      "z": 7,
+      "limit": [
+        -8,
+        6
+      ]
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "parent": "head",
+      "pin": [
+        177,
+        345
+      ],
+      "at": [
+        1317,
+        346
+      ],
+      "z": 7,
+      "limit": [
+        -6,
+        8
+      ]
+    },
+    {
+      "name": "lid_left",
+      "file": "parts/lid_left.png",
+      "parent": "head",
+      "pin": [
+        161,
+        7
+      ],
+      "at": [
+        475,
+        573
+      ],
+      "z": 8,
+      "hidden": true
+    },
+    {
+      "name": "lid_right",
+      "file": "parts/lid_right.png",
+      "parent": "head",
+      "pin": [
+        151,
+        7
+      ],
+      "at": [
+        1037,
+        573
+      ],
+      "z": 8,
+      "hidden": true
+    }
+  ]
+}

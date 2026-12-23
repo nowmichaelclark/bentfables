@@ -1,0 +1,50 @@
+{
+ "format": "bentfables-scene 1",
+ "length": 6,
+ "drawn_fps": 30,
+ "seed": 33,
+ "paper": {"grey": 0.8, "grain": 0.05},
+ "music": {"seed": 33, "request": "bpm=68"},
+ "camera": [
+  {"t": 0, "at": [1440, 1080], "zoom": 1.0, "ease": "step"},
+  {"t": 6, "at": [1440, 1040], "zoom": 1.05, "ease": "inout"}
+ ],
+ "cast": [
+  {"name": "background", "rig": "../assets/bg-porch/bg-quiet.rig.json", "at": [1440, 1080], "scale": 1.1, "z": -50, "pin": [1440, 1080], "depth": 0.7},
+  {"name": "knitting-hands", "rig": "../assets/knitting-hands/knitting-hands.rig.json", "at": [1440, 2240], "scale": 1.72, "z": 3, "pin": [900, 1467]}
+ ],
+ "keys": [
+  {"t": 0, "who": "knitting-hands", "scale": [1, 1.0], "ease": "inout"},
+  {"t": 0, "who": "knitting-hands", "part": "hand_left", "turn": 0.3, "ease": "inout"},
+  {"t": 0, "who": "knitting-hands", "part": "hand_right", "turn": -0.2, "ease": "inout"},
+  {"t": 0.397, "who": "knitting-hands", "part": "hand_right", "turn": 0.547, "ease": "inout"},
+  {"t": 0.424, "who": "knitting-hands", "part": "hand_left", "turn": 1.058, "ease": "inout"},
+  {"t": 0.74, "who": "knitting-hands", "part": "hand_right", "turn": -1.087, "ease": "inout"},
+  {"t": 0.945, "who": "knitting-hands", "part": "hand_left", "turn": -0.538, "ease": "inout"},
+  {"t": 1.267, "who": "knitting-hands", "part": "hand_right", "turn": 0.636, "ease": "inout"},
+  {"t": 1.429, "who": "knitting-hands", "part": "hand_left", "turn": 1.0, "ease": "inout"},
+  {"t": 1.631, "who": "knitting-hands", "part": "hand_right", "turn": -0.898, "ease": "inout"},
+  {"t": 1.7, "who": "knitting-hands", "scale": [1, 1.004], "ease": "inout"},
+  {"t": 1.971, "who": "knitting-hands", "part": "hand_left", "turn": -0.558, "ease": "inout"},
+  {"t": 2.11, "who": "knitting-hands", "part": "hand_right", "turn": 0.672, "ease": "inout"},
+  {"t": 2.456, "who": "knitting-hands", "part": "hand_left", "turn": 1.061, "ease": "inout"},
+  {"t": 2.497, "who": "knitting-hands", "part": "hand_right", "turn": -1.045, "ease": "inout"},
+  {"t": 2.873, "who": "knitting-hands", "part": "hand_right", "turn": 0.699, "ease": "inout"},
+  {"t": 2.906, "who": "knitting-hands", "part": "hand_left", "turn": -0.383, "ease": "inout"},
+  {"t": 3.304, "who": "knitting-hands", "part": "hand_right", "turn": -1.032, "ease": "inout"},
+  {"t": 3.363, "who": "knitting-hands", "part": "hand_left", "turn": 1.1, "ease": "inout"},
+  {"t": 3.4, "who": "knitting-hands", "scale": [1, 1.0], "ease": "inout"},
+  {"t": 3.706, "who": "knitting-hands", "part": "hand_right", "turn": 0.658, "ease": "inout"},
+  {"t": 3.913, "who": "knitting-hands", "part": "hand_left", "turn": -0.457, "ease": "inout"},
+  {"t": 4.048, "who": "knitting-hands", "part": "hand_right", "turn": -1.093, "ease": "inout"},
+  {"t": 4.318, "who": "knitting-hands", "part": "hand_left", "turn": 1.13, "ease": "inout"},
+  {"t": 4.552, "who": "knitting-hands", "part": "hand_right", "turn": 0.532, "ease": "inout"},
+  {"t": 4.767, "who": "knitting-hands", "part": "hand_left", "turn": -0.588, "ease": "inout"},
+  {"t": 4.99, "who": "knitting-hands", "part": "hand_right", "turn": -1.072, "ease": "inout"},
+  {"t": 5.1, "who": "knitting-hands", "scale": [1, 1.004], "ease": "inout"},
+  {"t": 5.241, "who": "knitting-hands", "part": "hand_left", "turn": 1.034, "ease": "inout"},
+  {"t": 5.341, "who": "knitting-hands", "part": "hand_right", "turn": 0.673, "ease": "inout"},
+  {"t": 5.675, "who": "knitting-hands", "part": "hand_left", "turn": -0.41, "ease": "inout"},
+  {"t": 5.727, "who": "knitting-hands", "part": "hand_right", "turn": -1.087, "ease": "inout"}
+ ]
+}

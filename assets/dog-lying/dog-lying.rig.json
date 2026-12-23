@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dog-lying",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        709,
+        399
+      ],
+      "at": [
+        786,
+        659
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        381,
+        316
+      ],
+      "at": [
+        1058,
+        205
+      ],
+      "z": 5,
+      "limit": [
+        -2,
+        2
+      ]
+    },
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "parent": "head",
+      "pin": [
+        170,
+        193
+      ],
+      "at": [
+        90,
+        123
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "parent": "head",
+      "pin": [
+        84,
+        129
+      ],
+      "at": [
+        425,
+        123
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

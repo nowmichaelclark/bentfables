@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "knitting-hands",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        838,
+        731
+      ],
+      "at": [
+        887,
+        743
+      ],
+      "z": 4
+    },
+    {
+      "name": "hand_left",
+      "file": "parts/hand_left.png",
+      "parent": "body",
+      "pin": [
+        90,
+        246
+      ],
+      "at": [
+        495,
+        627
+      ],
+      "z": 5,
+      "limit": [
+        -2,
+        3
+      ]
+    },
+    {
+      "name": "hand_right",
+      "file": "parts/hand_right.png",
+      "parent": "body",
+      "pin": [
+        436,
+        210
+      ],
+      "at": [
+        1364,
+        645
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        2
+      ]
+    }
+  ]
+}

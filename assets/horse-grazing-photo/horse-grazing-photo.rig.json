@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "horse-grazing-photo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        393,
+        347
+      ],
+      "at": [
+        990,
+        440
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        395,
+        166
+      ],
+      "at": [
+        24,
+        188
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        56,
+        45
+      ],
+      "at": [
+        763,
+        92
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        4
+      ]
+    }
+  ]
+}
