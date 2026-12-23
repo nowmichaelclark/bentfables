@@ -1415,3 +1415,5 @@ reed-plume sprig
 hemlock-twig sprig
 willow-twig sprig
 bluestem plant
+prang-rabbit ground right
+prang-owl perch front

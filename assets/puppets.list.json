@@ -10910,5 +10910,25 @@
   "url": "https://openaccess-cdn.clevelandart.org/2009.120/2009.120_print.jpg",
   "model": true,
   "crop": ".5 0 1 1"
+ },
+ "prang-rabbit": {
+  "picture": "~/.cache/bentfables/sources/puppets/prang-rabbit.png",
+  "page": "https://www.loc.gov/pictures/item/2017660729/",
+  "author": "L. Prang & Co. (Library of Congress)",
+  "what": "gray rabbit crouching, from \"Gray rabbit - Lepus sylvaticus\" (1874), colour lithograph; rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12048u.tif",
+  "model": true,
+  "crop": ".025 .19 .945 .835"
+ },
+ "prang-owl": {
+  "picture": "~/.cache/bentfables/sources/puppets/prang-owl.png",
+  "page": "https://www.loc.gov/pictures/item/2017660744/",
+  "author": "L. Prang & Co. (Library of Congress)",
+  "what": "great horned owl on a branch, from \"Great horned owl. Bubo virginianus bon\" (1874), colour lithograph; rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12063u.tif",
+  "model": true,
+  "crop": ".12 .02 .88 .915"
  }
 }

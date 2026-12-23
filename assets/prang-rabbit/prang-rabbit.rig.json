@@ -1,0 +1,106 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prang-rabbit",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        2011,
+        1359
+      ],
+      "at": [
+        2403,
+        1510
+      ],
+      "z": 4
+    },
+    {
+      "name": "ear_far",
+      "file": "parts/ear_far.png",
+      "parent": "head",
+      "pin": [
+        419,
+        710
+      ],
+      "at": [
+        1110,
+        60
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        12
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        348,
+        502
+      ],
+      "at": [
+        33,
+        1913
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        646,
+        870
+      ],
+      "at": [
+        3482,
+        1468
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "ear_near",
+      "file": "parts/ear_near.png",
+      "parent": "head",
+      "pin": [
+        435,
+        878
+      ],
+      "at": [
+        856,
+        243
+      ],
+      "z": 7,
+      "limit": [
+        -12,
+        8
+      ]
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "head",
+      "pin": [
+        139,
+        9
+      ],
+      "at": [
+        1381,
+        466
+      ],
+      "z": 8,
+      "hidden": true
+    }
+  ]
+}
