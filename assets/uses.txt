@@ -106,6 +106,13 @@ bg-hands-place background none 2100 - : a dark room, made for the knitting hands
 bg-reader-place background none 2100 - : a plain light wall, made for the old reader
 chipmunk ground left
 chipmunk-nut ground left
+attic-beam air
+attic-dark air
+attic-dust air
+attic-lit-1 air
+attic-lit-2 air
+attic-lit-3 air
+attic-lit-4 air
 farm-hills background across 1500 - : drawn open hills
 farm-yard background across 1640 - : a drawn yard to lay before a far view
 
@@ -693,6 +700,10 @@ kettle item
 kicking-boy ground left
 killdeer ground right
 king-vulture ground right
+kitchen-dark air
+kitchen-pane-dark air
+kitchen-stove-dark air
+kitchen-sun air
 kitten-playing ground left
 kitten-standing ground front
 kittiwake-gliding air left
@@ -1218,6 +1229,10 @@ starling perch left
 starling-pecking ground right
 station-wagon wheels right
 steam-car ground front-right
+steam-wisp-1 air
+steam-wisp-2 air
+steam-wisp-3 air
+steam-wisp-4 air
 steamship float left
 steeple cut front
 step-ladder item

@@ -34,3 +34,4 @@ Ideas for later, one line each.
 - Night, or the end of a day: a dark sheet over the frame with a fade. The kit does it, the app has no button (D41, 2026-12-23).
 - Fog as an effect: `fog-ground` strips that drift at some depths. The kit makes them, `bent scene effect` cannot (D41, 2026-12-23).
 - A blink as a ready move, for a figure with a `lid` part. The kit has it, `bent scene do` does not (D41, 2026-12-23).
+- `bent scene effect add` with rain or leaves can write two keys at the same time, and `bent scene check` then lists them (seen on a copy of quiet-deer, 2026-12-23).

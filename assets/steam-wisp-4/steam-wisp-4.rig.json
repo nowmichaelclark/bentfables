@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "steam-wisp-4",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        260,
+        1000
+      ],
+      "at": [
+        260,
+        1000
+      ],
+      "z": 4
+    }
+  ]
+}
