@@ -1,0 +1,52 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prang-woodcock",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1249,
+        967
+      ],
+      "at": [
+        2375,
+        1485
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        1242,
+        518
+      ],
+      "at": [
+        283,
+        184
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "head",
+      "pin": [
+        73,
+        7
+      ],
+      "at": [
+        983,
+        73
+      ],
+      "z": 8,
+      "hidden": true
+    }
+  ]
+}

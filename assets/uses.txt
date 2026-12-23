@@ -204,6 +204,7 @@ black-snake-wavy ground left
 black-vulture perch left
 blackberry sprig
 blue-jay-perched perch right
+bluestem plant
 bobcat ground right
 bobwhite ground left
 bonnet-skater ground right
@@ -265,6 +266,7 @@ chimney-stone place
 chimney-stone-wide place
 chimpanzee ground left
 church-bell hang
+churn-woman ground front-left
 cicada air front
 cigar-walker ground left
 clapper-rail ground right
@@ -360,6 +362,7 @@ dodo ground left
 doe ground left
 doe-side ground left
 dog-black-sitting ground front
+dog-lying ground front
 dogcart wheels left
 dogfish water left
 dogwood sprig
@@ -368,6 +371,7 @@ dolphin-side water left
 donkey ground right
 donkey-rearing ground left
 door-carved place
+door-churner ground left
 door-frame place
 door-gothic place
 door-knocker hang
@@ -429,6 +433,7 @@ fence-poles place
 fence-wire place
 fencers ground right
 fern plant
+fern-rosette sprig
 fern-tall plant
 fiddlehead plant
 fiddler cut right
@@ -447,6 +452,7 @@ firework-one air
 fisher ground left
 fisherman ground left
 fishing-boy ground front
+fishwife-seated ground left
 flamingo ground right
 flat-iron-electric item
 flatcar wheels right
@@ -499,6 +505,7 @@ german-shepherd ground right
 geyser place
 giant-hand cut front
 giraffe ground right
+girl-on-straw ground front
 globe-man ground front-left
 gnat air front
 gnome-horn ground right
@@ -567,6 +574,7 @@ hand-sign cut right
 hand-stone-grab hang
 hand-sword cut left
 hand-two-fingers hang
+hand-woman cut left
 hands-open hang
 handstand ground right
 hansom wheels right
@@ -590,6 +598,7 @@ helicopter air right
 hellbender water left
 helmet-diver water front-right
 hemlock sprig
+hemlock-twig sprig
 hen ground left
 hereford ground right
 hermit-crab ground left
@@ -625,6 +634,7 @@ hornet air front
 horrified-man ground front
 horse ground left
 horse-foot-raised ground right
+horse-grazing-photo ground left
 horse-rider-galloping ground right
 horsefly air front
 hot-air-balloon air
@@ -673,6 +683,8 @@ kitten-playing ground left
 kitten-standing ground front
 kittiwake-gliding air left
 kiwi ground right
+knitting-girl cut front
+knitting-hands cut front
 labrador ground right
 langoustine flat
 langur ground left
@@ -742,6 +754,7 @@ moth air front
 motorboat float right
 motorcycle wheels front-left
 motorists wheels front-right
+mountain-knitter ground front
 mourning-dove perch right
 mouse ground right
 mud-puppy water right
@@ -777,8 +790,10 @@ old-man-cane ground front
 old-man-pointing ground left
 old-mill place
 old-nag-rider ground right
+old-reader cut left
 old-telephone item
 old-train wheels right
+old-walker ground front-right
 old-woman-cane ground left
 omnibus wheels left
 open-book item
@@ -951,6 +966,13 @@ potato-beetle flat
 potter ground left
 potter-man ground left
 prairie-chicken ground right
+prang-owl perch front
+prang-rabbit ground right
+prang-seal ground right
+prang-snipe ground right
+prang-squirrel ground right
+prang-woodchuck ground left
+prang-woodcock ground left
 prawn water front
 preacher ground front
 pronghorn ground left
@@ -965,6 +987,7 @@ pup-tent ground
 puppet-theater item
 quail ground right
 queen cut front-right
+rabbit-resting ground left
 raccoon ground left
 raccoon-walking ground right
 raft-boys float front
@@ -982,6 +1005,7 @@ recorder-girl cut front-right
 redbud sprig
 redstart perch right
 redwing ground left
+reed-plume sprig
 reeds-photo-long ground
 regal-moth air front
 reindeer ground left
@@ -1073,6 +1097,7 @@ shadow-man ground right
 shaggy-beast ground left
 shark water left
 sheep ground right
+sheep-lying ground left
 sheepshead water left
 sheldrake ground left
 shetland-pony ground right
@@ -1135,6 +1160,7 @@ sperm-whale water left
 spider flat
 spider-monkey ground left
 spider-web hang
+spindle-woman ground right
 spinner ground left
 spiny-lobster flat
 splash-bell float
@@ -1296,6 +1322,7 @@ turkey ground left
 turkey-buzzard perch left
 turkey-vulture-walking ground right
 turtle-dove perch left
+two-gleaners ground left
 typewriter item
 tyrannosaurus ground left
 ukulele-player cut front
@@ -1358,6 +1385,7 @@ whiting water left
 widgeon ground right
 wild-boar ground left
 willet ground left
+willow-twig sprig
 wind-cherub air
 windmill ground
 window-broken flat
@@ -1394,26 +1422,3 @@ yellowhammer perch left
 yorkshire ground front-right
 zebra ground right
 zebu ground right
-old-walker ground front-right
-two-gleaners ground left
-girl-on-straw ground front
-fishwife-seated ground left
-churn-woman ground front-left
-spindle-woman ground right
-old-reader cut left
-knitting-girl cut front
-mountain-knitter ground front
-door-churner ground left
-knitting-hands cut front
-hand-woman cut left
-dog-lying ground front
-sheep-lying ground left
-rabbit-resting ground left
-horse-grazing-photo ground left
-fern-rosette sprig
-reed-plume sprig
-hemlock-twig sprig
-willow-twig sprig
-bluestem plant
-prang-rabbit ground right
-prang-owl perch front

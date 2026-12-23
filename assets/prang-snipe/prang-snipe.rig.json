@@ -1,0 +1,70 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prang-snipe",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1108,
+        1090
+      ],
+      "at": [
+        1273,
+        1962
+      ],
+      "z": 4
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "parent": "body",
+      "pin": [
+        262,
+        467
+      ],
+      "at": [
+        1984,
+        98
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "neck",
+      "pin": [
+        191,
+        392
+      ],
+      "at": [
+        250,
+        59
+      ],
+      "z": 6,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "head",
+      "pin": [
+        47,
+        6
+      ],
+      "at": [
+        231,
+        62
+      ],
+      "z": 8,
+      "hidden": true
+    }
+  ]
+}

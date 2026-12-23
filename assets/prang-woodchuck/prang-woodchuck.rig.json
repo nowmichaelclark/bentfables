@@ -1,0 +1,88 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prang-woodchuck",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        409,
+        408
+      ],
+      "at": [
+        2116,
+        3904
+      ],
+      "z": 3,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1253,
+        2107
+      ],
+      "at": [
+        1883,
+        2773
+      ],
+      "z": 4
+    },
+    {
+      "name": "arm",
+      "file": "parts/arm.png",
+      "parent": "body",
+      "pin": [
+        481,
+        317
+      ],
+      "at": [
+        235,
+        1619
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        1292,
+        819
+      ],
+      "at": [
+        732,
+        342
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "head",
+      "pin": [
+        116,
+        7
+      ],
+      "at": [
+        623,
+        249
+      ],
+      "z": 8,
+      "hidden": true
+    }
+  ]
+}
