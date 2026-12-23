@@ -46,6 +46,7 @@ pub(crate) mod brush;
 pub mod font;
 pub(crate) mod fringe;
 pub(crate) mod ink;
+pub mod joint;
 pub(crate) mod limits;
 mod parts;
 pub(crate) mod patch;
@@ -73,6 +74,7 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
        bent cut limits <figure>
        bent cut sheet <figure>
        bent cut poses <figure>
+       bent cut joint <text file> [<figure> ...]   (bent cut joint --help)
        bent cut props <figure> [--part NAME]
        bent cut bigger <figure> --picture FILE
        bent cut fit <figure> <scene> --was WxH
@@ -91,6 +93,9 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
   sheet   write sheet.png to check the cut
   poses   write poses.png: the puppet at rest and at its limits, and print
           its faults
+  joint   cut and joint many figures from a text file, such as
+          assets/puppets.spec.txt, and repair the joints. Each one needs
+          its mask first (new, then ink or mask)
   props   write props/<part>.rig.json: one prop rig (one part) for each
           picture part. --part NAME names that one part (the leaves use leaf)
   bigger  move the figure to a bigger copy of its picture (B-029): scale
@@ -151,10 +156,13 @@ fn home() -> PathBuf {
 
 /// Runs `bent cut ...` with the arguments after `cut`.
 pub fn main(args: Vec<String>) -> Result<(), String> {
+    if args.first().is_some_and(|a| a == "joint") {
+        return joint::main(&crate::app::root(), &args[1..]);
+    }
     let mut it = args.into_iter();
-    let cmd = it
-        .next()
-        .ok_or("give new, mask, ink, preview, parts, limits, sheet, poses, props, bigger or fit")?;
+    let cmd = it.next().ok_or(
+        "give new, mask, ink, preview, parts, limits, sheet, poses, joint, props, bigger or fit",
+    )?;
     let (mut figure, mut grid, mut size) = (None, 250usize, 512usize);
     let (mut picture, mut was, mut scene) = (None, None, None);
     let mut gap = 4usize;

@@ -32,7 +32,7 @@ which row puts it into the app.
 | Rain, snow, leaves, smoke, splashes in number | Effects in the app, `bent scene effect` | done (B-047) |
 | A thing that comes out of a hole, a frame or a page; a head change | Together in the app, `bent scene cast on`, `cast inside`, `change` | done (B-048) |
 | Cut an ink drawing without a model, joint it, test the limits | Cut out in the app, `bent cut ink`, `bent cut poses` | done (B-049) |
-| The 1295 puppets again from `assets/puppets.spec.txt` | `tools/puppets.py joint` | B-052 |
+| Many puppets from a text file (`assets/puppets.spec.txt`), and the repair of joints | Repair the joints in Cut out, `bent cut joint` | done (B-052) |
 | Unused cut pictures, figures without a notice | Scene > Tidy in the app, `bent tidy` | done (B-050) |
 
 ## What we learned (keep this in the app's defaults)

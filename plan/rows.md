@@ -15,20 +15,8 @@ or a `/build` session turns his words into rows.
 
 Mikey asked for about 100 puppets that feel at home in Georgia. There are
 1295 in `assets/`, from public domain drawings on Wikimedia Commons. Their
-joints are in `assets/puppets.spec.txt`, and `tools/puppets.py` makes them
+joints are in `assets/puppets.spec.txt`, and `bent cut joint` cuts them
 again. Mikey adds a few to a scene with Cast > Add a puppet and moves
 them. He says which ones feel right and which ones look too crisp on a
 soft photo. The people also need his eye: a fiddler, a banjo player, a
 guitar player, a preacher, a logger and a spinner.
-
-The next rows put Claude's tools into the app (D41). Follow "The rule for
-each row" in `plan/app-tools.md`: one function, one `bent` command, one
-control in the app, tests, and the old script goes away.
-
-## B-052 The puppets from their text file
-
-`tools/puppets.py joint` reads `assets/puppets.spec.txt` and makes the
-1295 figures again. Put it into `bent cut joint`, with its repairs
-(`tighten`, `mend`, `drop_strays`). Done when 20 figures come out with the
-same parts, pixel by pixel. Then the script can go. The ink cut, the joint
-by two clicks and the pose test are done (B-049).

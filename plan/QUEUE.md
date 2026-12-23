@@ -1,6 +1,6 @@
 # The queue
 
-Updated: 2026-12-23 (B-041 to B-051 are done: the library, the camera, the ready moves, the beat, the check, the board, the effects, figures that belong together, puppets from a drawing, tidy and a background that runs past). Write this
+Updated: 2026-12-23 (B-041 to B-052 are done: the library, the camera, the ready moves, the beat, the check, the board, the effects, figures that belong together, puppets from a drawing, tidy, a background that runs past and many puppets from a text file). Write this
 file again each time. One line for each row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -11,7 +11,7 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **Next: `/build B-052`** (the 1295 puppets in Rust), the last of the tools that go into the app (D41, `app-tools.md`).
+- The tools of D41 are all in the app (B-041 to B-052, `app-tools.md`). The Build table is empty: `/birdseye` with Mikey fills it, from `inbox.md`.
 - **The short scenes** (`scenes/shot-*`, 241 of them) are opened and changed with `scenes.md`, and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat (`bent scene beat snap`). New scenes can start now, in small sets made with the app's own tools.
 - Mikey gives marks and notes on the Board page. Read them with `bent board notes`.
 - Mikey tries the app (B-028) and looks at the puppets (B-040) and the reels when he likes.
@@ -31,4 +31,3 @@ Run them in this order, one at a time. Each is one app control and one `bent` co
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-052 | The 1295 puppets from their text file, in Rust | Opus 5.5, high | **ready** |

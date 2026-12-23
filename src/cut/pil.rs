@@ -105,6 +105,7 @@ impl Img {
 
 #[derive(Clone, Copy)]
 pub enum Filter {
+    Box,
     Bilinear,
     Bicubic,
     Lanczos,
@@ -113,6 +114,7 @@ pub enum Filter {
 impl Filter {
     fn support(self) -> f64 {
         match self {
+            Filter::Box => 0.5,
             Filter::Bilinear => 1.0,
             Filter::Bicubic => 2.0,
             Filter::Lanczos => 3.0,
@@ -128,6 +130,7 @@ impl Filter {
             x.sin() / x
         }
         match self {
+            Filter::Box => f64::from(u8::from(x > -0.5 && x <= 0.5)),
             Filter::Bilinear => {
                 let x = x.abs();
                 if x < 1.0 { 1.0 - x } else { 0.0 }
