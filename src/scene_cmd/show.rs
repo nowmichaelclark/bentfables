@@ -69,6 +69,9 @@ pub fn show_only(path: &Path, only: Option<&str>) -> Result<String, String> {
             named(k, "who") && (only_part.is_none() || k["part"].as_str() == only_part)
         });
     }
+    if only_who.is_none() {
+        out += &super::camera::show_camera(&e.root);
+    }
     let mut order: Vec<usize> = (0..cast.len()).collect();
     order.sort_by_key(|&i| cast[i]["z"].as_i64().unwrap_or(0));
     out += match only_who {
@@ -80,7 +83,7 @@ pub fn show_only(path: &Path, only: Option<&str>) -> Result<String, String> {
         let m = &cast[i];
         let name = m["name"].as_str().unwrap_or("?").to_string();
         let mut line = format!("  {name}: rig {}", m["rig"].as_str().unwrap_or("?"));
-        for f in ["at", "turn", "scale", "z"] {
+        for f in ["at", "turn", "scale", "z", "pin", "depth"] {
             if let Some(v) = m.get(f) {
                 line += &format!(", {f} {}", n(v));
             }
@@ -205,7 +208,7 @@ pub fn show_only(path: &Path, only: Option<&str>) -> Result<String, String> {
 pub fn check(path: &Path) -> Result<Vec<String>, String> {
     let e = Edit::load(path)?;
     let length = e.length();
-    let mut problems = Vec::new();
+    let mut problems = super::camera::check_camera(&e.root, length);
     let cast = e.root["cast"].as_array().cloned().unwrap_or_default();
     let mut rigs: HashMap<String, Option<format::Rig>> = HashMap::new();
     for (i, m) in cast.iter().enumerate() {

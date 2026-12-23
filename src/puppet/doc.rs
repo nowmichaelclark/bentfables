@@ -67,18 +67,65 @@ impl SceneDoc {
             .collect()
     }
 
-    /// Writes the file with one space of indent, as the scene scripts do.
-    /// It writes a new file first, then renames it, so a crash cannot
-    /// leave half a scene.
+    /// Writes the file with one line for each field, cast member and key,
+    /// as the scene scripts do, so that an edit is a small diff. It writes
+    /// a new file first, then renames it, so a crash cannot leave half a
+    /// scene.
     pub fn save(&self, path: &Path) -> Result<(), String> {
-        let mut out = Vec::new();
-        let fmt = serde_json::ser::PrettyFormatter::with_indent(b" ");
-        let mut ser = serde_json::Serializer::with_formatter(&mut out, fmt);
-        serde::Serialize::serialize(&self.root, &mut ser).map_err(|e| e.to_string())?;
-        out.push(b'\n');
+        let out = scene_text(&self.root)?;
         let tmp = path.with_extension("json.tmp");
         std::fs::write(&tmp, &out).map_err(|e| format!("{}: {e}", tmp.display()))?;
         std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))
+    }
+}
+
+/// The text of a scene file: one line for each field, and one line for
+/// each item of a list of objects (`cast`, `camera`, `keys`).
+fn scene_text(root: &Value) -> Result<String, String> {
+    let line = |v: &Value| -> Result<String, String> {
+        let mut out = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(&mut out, OneLine);
+        serde::Serialize::serialize(v, &mut ser).map_err(|e| e.to_string())?;
+        String::from_utf8(out).map_err(|e| e.to_string())
+    };
+    let fields = root.as_object().ok_or("the scene is not a JSON object")?;
+    let mut rows = Vec::new();
+    for (k, v) in fields {
+        let name = line(&Value::String(k.clone()))?;
+        let text = match v {
+            Value::Array(a) if a.iter().any(Value::is_object) => {
+                let items: Result<Vec<String>, String> = a.iter().map(line).collect();
+                format!("[\n  {}\n ]", items?.join(",\n  "))
+            }
+            _ => line(v)?,
+        };
+        rows.push(format!(" {name}: {text}"));
+    }
+    Ok(format!("{{\n{}\n}}\n", rows.join(",\n")))
+}
+
+/// JSON on one line, with a space after each `,` and `:`.
+struct OneLine;
+
+impl serde_json::ser::Formatter for OneLine {
+    fn begin_array_value<W: ?Sized + std::io::Write>(
+        &mut self,
+        w: &mut W,
+        first: bool,
+    ) -> std::io::Result<()> {
+        if first { Ok(()) } else { w.write_all(b", ") }
+    }
+
+    fn begin_object_key<W: ?Sized + std::io::Write>(
+        &mut self,
+        w: &mut W,
+        first: bool,
+    ) -> std::io::Result<()> {
+        if first { Ok(()) } else { w.write_all(b", ") }
+    }
+
+    fn begin_object_value<W: ?Sized + std::io::Write>(&mut self, w: &mut W) -> std::io::Result<()> {
+        w.write_all(b": ")
     }
 }
 

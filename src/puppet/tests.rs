@@ -8,14 +8,20 @@ fn repo(rel: &str) -> PathBuf {
 fn a_save_without_takes_keeps_the_file() {
     // A scene that a script wrote. A save writes a hand-written scene
     // in the same layout as the scripts.
-    let scene = "scenes/skunk.scene.json";
-    let path = repo(scene);
-    let doc = SceneDoc::load(&path).unwrap();
-    let out = std::env::temp_dir().join(format!("bent-puppet-test-{}.json", std::process::id()));
-    doc.save(&out).unwrap();
-    let same = std::fs::read(&out).unwrap() == std::fs::read(&path).unwrap();
-    std::fs::remove_file(&out).unwrap();
-    assert!(same, "{scene} changed");
+    // One has a camera (B-042).
+    for scene in [
+        "scenes/skunk.scene.json",
+        "scenes/shot-lips-stage.scene.json",
+    ] {
+        let path = repo(scene);
+        let doc = SceneDoc::load(&path).unwrap();
+        let out =
+            std::env::temp_dir().join(format!("bent-puppet-test-{}.json", std::process::id()));
+        doc.save(&out).unwrap();
+        let same = std::fs::read(&out).unwrap() == std::fs::read(&path).unwrap();
+        std::fs::remove_file(&out).unwrap();
+        assert!(same, "{scene} changed");
+    }
 }
 
 #[test]

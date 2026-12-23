@@ -37,12 +37,10 @@ scroll with no stutter on the laptop and both sides give the same list.
 
 ## B-042 The camera
 
-An optional `camera` in the scene file: keys for the middle, the zoom and
-a cut, and a `depth` for each cast member. The renderer, the app and the
-puppet window use it. The app shows a frame that a person drags and
-scales, and a camera lane on the timeline. `bent scene camera add|move|
-delete`. A background can repeat for a chase. An old scene draws the same
-pixels as before. Write the format down first, because the game reads it.
+Done: `camera`, `depth` and `pin` in the scene file (`format.md`), the
+renderer, `bent scene camera add|move|delete`, and the app plays them.
+Left: the app shows a frame that a person drags and scales, and a camera
+lane on the timeline. A background can repeat for a chase.
 
 ## B-043 Ready moves
 

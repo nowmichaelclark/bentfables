@@ -6,6 +6,7 @@
 //! `default-features = false`. The `bent` app is the binary.
 
 pub mod anim;
+pub mod camera;
 pub mod format;
 pub mod grain;
 pub mod music;

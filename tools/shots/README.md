@@ -7,7 +7,9 @@ change. `plan/app-tools.md` says which of these steps move into the app.
 
 - `shot.py` is the kit. `a.py` to `e.py` and `s1.py` to `s10.py` hold the
   shots. Files with `b`, `c` or `lib` in the name are loaded by them.
-- One shot is one function. `python3 s8.py leaf-drop` writes its scene.
+- One shot is one function. `python3 s8.py leaf-drop` writes a new scene.
+  It stops if the scene is there, because the scene file is the original
+  (`plan/scenes.md`). `AGAIN=1` writes it again and loses each edit.
 - `scores.txt` has the scale, the marks and the weak spot of each shot.
 
 ## Steps

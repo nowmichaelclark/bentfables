@@ -46,8 +46,9 @@ impl Session {
             // Keep the middle of the box where it was.
             let m = &self.stage.cast[mi];
             if let (Some(b), Some(a)) = (before, m.bounds(self.t)) {
-                let dx = (b[0] + b[2]) / 2.0 - (a[0] + a[2]) / 2.0;
-                let dy = (b[1] + b[3]) / 2.0 - (a[1] + a[3]) / 2.0;
+                let k = 1.0 / m.cam.scale(self.t, m.depth);
+                let dx = ((b[0] + b[2]) / 2.0 - (a[0] + a[2]) / 2.0) * k;
+                let dy = ((b[1] + b[3]) / 2.0 - (a[1] + a[3]) / 2.0) * k;
                 let at = [m.at[0] + dx, m.at[1] + dy];
                 self.set_place_of(name, Some(at), None);
             }

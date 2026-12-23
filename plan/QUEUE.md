@@ -11,8 +11,8 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **Next: `/build B-041`**, the first of the tools that go into the app (D41, `app-tools.md`). Until PR 33 is merged, start from its branch, `claude/hopeful-darwin-f47fvk`.
-- **The short scenes** (`scenes/shot-*`, 241 of them) are made and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat. New scenes wait for B-042 and B-043, because those make each scene faster to write.
+- **Next: `/build B-041`**, the first of the tools that go into the app (D41, `app-tools.md`).
+- **The short scenes** (`scenes/shot-*`, 241 of them) are opened and changed with `scenes.md`, and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat. New scenes wait for B-042 and B-043, because those make each scene faster to write.
 - Mikey tries the app (B-028) and looks at the puppets (B-040) and the reels when he likes.
 
 ## Waits on Mikey
@@ -31,7 +31,7 @@ Run them in this order, one at a time. Each is one app control and one `bent` co
 | # | Row | Model, effort | Status |
 |---|---|---|---|
 | B-041 | The library: find a figure or a background by what it can do | Opus 5.5, medium | free |
-| B-042 | A camera in the scene: pan, zoom, cut, depth | Opus 5.5, high | free |
+| B-042 | The camera in the app: a frame to drag, a lane on the timeline (the file and the commands are done) | Opus 5.5, medium | free |
 | B-043 | Ready moves: hop, land, look twice, shake, drift | Opus 5.5, medium | after B-042 |
 | B-044 | The beat: marks on the timeline, snap, check | Opus 5.5, medium | free |
 | B-045 | The scene doctor: still time, hidden figures, film strip | Opus 5.5, medium | after B-041 |
