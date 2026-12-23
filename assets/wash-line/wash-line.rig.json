@@ -7,7 +7,7 @@
       "file": "parts/sheet.png",
       "z": 4,
       "pin": [
-        366,
+        343,
         91
       ],
       "at": [
@@ -16,18 +16,108 @@
       ]
     },
     {
-      "name": "sheet_low",
-      "file": "parts/sheet_low.png",
+      "name": "sheet_2",
+      "file": "parts/sheet_2.png",
       "z": 5,
       "pin": [
-        406,
-        25
+        366,
+        19
+      ],
+      "at": [
+        343,
+        297
+      ],
+      "parent": "sheet",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "sheet_3",
+      "file": "parts/sheet_3.png",
+      "z": 6,
+      "pin": [
+        354,
+        20
       ],
       "at": [
         366,
-        574
+        139
       ],
-      "parent": "sheet",
+      "parent": "sheet_2",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "sheet_4",
+      "file": "parts/sheet_4.png",
+      "z": 7,
+      "pin": [
+        370,
+        19
+      ],
+      "at": [
+        354,
+        139
+      ],
+      "parent": "sheet_3",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "sheet_5",
+      "file": "parts/sheet_5.png",
+      "z": 8,
+      "pin": [
+        386,
+        19
+      ],
+      "at": [
+        370,
+        139
+      ],
+      "parent": "sheet_4",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "sheet_6",
+      "file": "parts/sheet_6.png",
+      "z": 9,
+      "pin": [
+        406,
+        20
+      ],
+      "at": [
+        386,
+        139
+      ],
+      "parent": "sheet_5",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "sheet_7",
+      "file": "parts/sheet_7.png",
+      "z": 10,
+      "pin": [
+        404,
+        19
+      ],
+      "at": [
+        406,
+        139
+      ],
+      "parent": "sheet_6",
       "limit": [
         -6,
         6
@@ -38,12 +128,48 @@
       "file": "parts/sock.png",
       "z": 4,
       "pin": [
-        54,
+        47,
         14
       ],
       "at": [
         4334,
         1537
+      ]
+    },
+    {
+      "name": "sock_2",
+      "file": "parts/sock_2.png",
+      "z": 5,
+      "pin": [
+        49,
+        19
+      ],
+      "at": [
+        47,
+        196
+      ],
+      "parent": "sock",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "sock_3",
+      "file": "parts/sock_3.png",
+      "z": 6,
+      "pin": [
+        54,
+        19
+      ],
+      "at": [
+        49,
+        114
+      ],
+      "parent": "sock_2",
+      "limit": [
+        -6,
+        6
       ]
     },
     {
@@ -60,18 +186,72 @@
       ]
     },
     {
-      "name": "cloth_low",
-      "file": "parts/cloth_low.png",
+      "name": "cloth_2",
+      "file": "parts/cloth_2.png",
       "z": 5,
       "pin": [
-        233,
-        24
+        234,
+        20
       ],
       "at": [
         242,
-        220
+        174
       ],
       "parent": "cloth",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "cloth_3",
+      "file": "parts/cloth_3.png",
+      "z": 6,
+      "pin": [
+        224,
+        19
+      ],
+      "at": [
+        234,
+        87
+      ],
+      "parent": "cloth_2",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "cloth_4",
+      "file": "parts/cloth_4.png",
+      "z": 7,
+      "pin": [
+        198,
+        19
+      ],
+      "at": [
+        224,
+        86
+      ],
+      "parent": "cloth_3",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "cloth_5",
+      "file": "parts/cloth_5.png",
+      "z": 8,
+      "pin": [
+        -39,
+        20
+      ],
+      "at": [
+        198,
+        87
+      ],
+      "parent": "cloth_4",
       "limit": [
         -6,
         6
@@ -91,18 +271,72 @@
       ]
     },
     {
-      "name": "towel_low",
-      "file": "parts/towel_low.png",
+      "name": "towel_2",
+      "file": "parts/towel_2.png",
       "z": 5,
       "pin": [
-        157,
-        25
+        145,
+        20
       ],
       "at": [
         145,
-        194
+        147
       ],
       "parent": "towel",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "towel_3",
+      "file": "parts/towel_3.png",
+      "z": 6,
+      "pin": [
+        152,
+        19
+      ],
+      "at": [
+        145,
+        70
+      ],
+      "parent": "towel_2",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "towel_4",
+      "file": "parts/towel_4.png",
+      "z": 7,
+      "pin": [
+        157,
+        19
+      ],
+      "at": [
+        152,
+        70
+      ],
+      "parent": "towel_3",
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "towel_5",
+      "file": "parts/towel_5.png",
+      "z": 8,
+      "pin": [
+        157,
+        19
+      ],
+      "at": [
+        157,
+        70
+      ],
+      "parent": "towel_4",
       "limit": [
         -6,
         6

@@ -20,15 +20,16 @@ sys.path.insert(0, str(ROOT / "tools"))
 from own_place import fill  # noqa: E402
 
 SRC = Path("~/.cache/bentfables/sources").expanduser()
-# name: outline, the pin on the line, the height of the fold (or None), the
+# name: outline, the pin on the line, the number of strips from top to bottom
+# (each hangs on the one above, so a wave can run down), the
 # darkest grey that is still cloth (or None: the outline alone)
 CLOTHS = {
     "sheet": ([(46, 247), (180, 220), (184, 222), (201, 372), (193, 381), (130, 394), (54, 408),
-               (50, 390), (37, 387), (42, 330)], (113, 236), 322, 95),
-    "sock": ([(789, 281), (807, 281), (817, 345), (812, 352), (799, 350), (788, 342)], (798, 283), None, 85),
+               (50, 390), (37, 387), (42, 330)], (113, 236), 7, 95),
+    "sock": ([(789, 281), (807, 281), (817, 345), (812, 352), (799, 350), (788, 342)], (798, 283), 3, 85),
     "cloth": ([(836, 286), (927, 295), (925, 350), (918, 369), (899, 364), (869, 337), (848, 354),
-               (836, 326)], (881, 291), 325, 80),
-    "towel": ([(930, 297), (988, 299), (982, 362), (930, 362)], (959, 299), 330, 70),
+               (836, 326)], (881, 291), 5, 80),
+    "towel": ([(930, 297), (988, 299), (982, 362), (930, 362)], (959, 299), 5, 70),
 }
 ARMS = [(362, 318), (376, 306), (392, 316), (402, 338), (418, 350), (441, 358), (449, 364), (449, 376),
         (445, 392), (449, 466), (399, 466), (398, 384), (408, 378), (404, 368), (384, 356), (364, 343)]
@@ -73,17 +74,25 @@ def main():
         return p | ({"parent": parent, "limit": [-6, 6]} if parent else {})
 
     hung = np.zeros(light.shape, bool)
-    for name, (points, pin, fold, dark) in CLOTHS.items():
+    for name, (points, pin, strips, dark) in CLOTHS.items():
         m = mask(points, dark)
         hung |= m
         gone |= m
-        box = save(m, d, name, low=fold + 6 if fold else 1e9)
-        parts.append(part(name, box, pin, 4, None, [round(v * k) for v in pin]))
-        if fold:
-            low = save(m, d, f"{name}_low", top=fold)
-            at = (pin[0], fold + 3)
-            parts.append(part(f"{name}_low", low, at, 5, name,
-                              [round(at[0] * k) - box[0], round(at[1] * k) - box[1]]))
+        ys = np.nonzero(m.any(axis=1))[0] / k
+        # The first strip is higher, because the top edge of a cloth slants.
+        cuts = np.linspace(max(ys[0] + 12, pin[1] + 14), ys[-1], strips + 1)[:-1]
+        parent, above = None, None
+        for i in range(strips):
+            top = cuts[i] if i else 0
+            low = cuts[i + 1] + 4 if i + 1 < strips else 1e9
+            part_name = f"{name}_{i + 1}" if i else name
+            box = save(m, d, part_name, top, low)
+            at = (pin[0], top + 2) if i else pin
+            spot = [round(v * k) for v in at]
+            if above:
+                spot = [spot[0] - above[0], spot[1] - above[1]]
+            parts.append(part(part_name, box, at, 4 + i, parent, spot))
+            parent, above = part_name, box
     e = ROOT / "assets/wash-arms/parts"
     e.mkdir(parents=True, exist_ok=True)
     m = mask(ARMS, None)
