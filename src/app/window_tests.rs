@@ -18,6 +18,7 @@ mod joint_view;
 mod library;
 mod moves;
 mod open_path;
+mod tidy;
 mod together;
 
 use super::App;

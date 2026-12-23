@@ -100,8 +100,8 @@ bent scene check scenes/s.scene.json
 the name, what it can do and the rig file of each figure that fits. `bent library --help` has the kinds. `bent library check` finds
 puppets with no line in `assets/uses.txt`.
 
-`bent scene check` also prints `look:` lines. Look at these places,
-such as a cut edge that shows. They are not errors.
+`bent scene check` also prints `look:` lines. Look there.
+They are not errors.
 
 ## `bent scene do`: ready moves (B-043)
 
@@ -157,10 +157,9 @@ it. Git does not keep these copies.
    `bent scene key add scenes/s.claude.scene.json ...`.
 3. Tell Mikey.
 
-In the app, a bar under the menu says "Claude has a version of this
-scene". "My version" and "Claude's version" switch between the two, also
-while the scene plays. The time, the play and the pick stay. Each change
-that Claude makes to the copy shows at once. If Mikey has unsaved changes in Claude's version,
+In the app, a bar says "Claude has a version of this scene". "My
+version" and "Claude's version" switch between the two. Each change that
+Claude makes to the copy shows at once. If Mikey has unsaved changes in Claude's version,
 the app waits until he saves or undoes them. Save in Claude's version
 writes the copy, not Mikey's file.
 
@@ -170,7 +169,10 @@ writes the copy, not Mikey's file.
 - **Keep mine** shows his version and hides the bar, until Claude changes
   the copy again.
 
-Mikey's file changes only when he takes Claude's version or saves his own.
+## `bent tidy`: leftovers (B-050)
+
+`bent tidy` lists cut pictures that no scene uses and figures without a
+notice. After Mikey's yes: `bent tidy away --yes`. `bent tidy back` undoes it.
 
 ## `bent commons`: the source of a picture
 

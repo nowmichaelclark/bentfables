@@ -25,12 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-050 Tidy
-
-`bent tidy` and an app page list the pictures that no scene uses and the
-figures without a line in `THIRD-PARTY-NOTICES.md`. It deletes only after
-a yes.
-
 ## B-051 A background that repeats
 
 For a chase, the background goes on and on behind a runner who stays in

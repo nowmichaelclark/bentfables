@@ -36,7 +36,7 @@ pub struct Panel {
 }
 
 /// Draws a rig on light paper, small.
-fn small_picture(rig: &Path) -> Option<egui::ColorImage> {
+pub fn small_picture(rig: &Path) -> Option<egui::ColorImage> {
     let m = format::Member {
         name: String::new(),
         rig: rig.file_name()?.to_string_lossy().into_owned(),
