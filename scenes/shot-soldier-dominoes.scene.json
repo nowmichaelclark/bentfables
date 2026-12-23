@@ -14,8 +14,8 @@
   {"name": "s3", "rig": "../assets/toy-soldier/toy-soldier.rig.json", "at": [1453.86, 812.54], "turn": 0.0, "scale": [0.83141, 0.83141], "z": 5},
   {"name": "s4", "rig": "../assets/toy-soldier/toy-soldier.rig.json", "at": [1753.86, 812.54], "turn": 0.0, "scale": [0.83141, 0.83141], "z": 6},
   {"name": "rich-man", "rig": "../assets/rich-man/rich-man.rig.json", "at": [1919.05, 579.54], "turn": 0.0, "scale": [1.02308, 1.02308], "z": 1},
-  {"name": "photo-smoke-low", "rig": "../assets/photo-smoke-low/photo-smoke-low.rig.json", "at": [1187.84, 1850.07], "turn": 0, "scale": [0.25876, 0.25876], "z": 7},
-  {"name": "photo-smoke-low_", "rig": "../assets/photo-smoke-low/photo-smoke-low.rig.json", "at": [2112.16, 1850.07], "turn": 0, "scale": [-0.25876, 0.25876], "z": 7}
+  {"name": "photo-smoke-low", "rig": "../assets/photo-smoke-low/photo-smoke-low.rig.json", "at": [1187.84, 1955.07], "turn": 0, "scale": [0.25876, 0.25876], "z": 7},
+  {"name": "photo-smoke-low_", "rig": "../assets/photo-smoke-low/photo-smoke-low.rig.json", "at": [2112.16, 1955.07], "turn": 0, "scale": [-0.25876, 0.25876], "z": 7}
  ],
  "keys": [
   {"t": 0.0, "who": "background", "move": [0.0, 0.0], "scale": [1.0, 1.0], "turn": 0, "ease": "step", "take": "camera"},

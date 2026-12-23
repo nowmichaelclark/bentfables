@@ -411,7 +411,7 @@ def soldier_dominoes():
     RF=9.45;rf=lambda t:-9*ss(8.9,9.15,t)*(1-ss(9.15,9.4,t))+7*ss(9.1,9.35,t)*(1-ss(9.35,9.5,t))-58*lin(RF,RF+.42,t)**2+7*abs(spring(t-RF-.42,1.8,3.5))
     s.put('rich-man',2360,fl+20,1330,(.55,1),f=lambda t:dict(y=-34*abs(spring(t-RF-.42,1.8,4)),sx=1+belly(t)+.03*ss(4.4,back-.2,t)*(t<back-.15)-.12*ss(4.6,back-.2,t)*(1-ss(back-.15,back-.05,t)),turn=5*pulse(t,push+5*d+.2,3)-9*pulse(t,back-.1,3)+sin(t*2)*(t<8.9)+rf(t),sy=1-.5*belly(t)),z=1,rate=30)
     f0=back+N*d
-    dust(s,9.87,1650,1980,200,1.7)
+    dust(s,9.87,1650,2085,200,1.7)
     s.cam=lambda t:(1440+60*ss(2.4,3.6,t)*(1-ss(6,7,t)),1130+24*pulse(t,9.87,5)*sin(t*62),1.0+.12*ss(3.4,5,t)*(1-ss(back,back+.8,t)));s.save()
 
 @shot
@@ -695,7 +695,7 @@ def chimney_hog():
 
 @shot
 def genie_waiter():
-    s=Shot('genie-waiter',10.6,.88,(17,104));s.bg('beach-waves',quiet=False,depth=.4,scale=1.3);f=flat('genie-lamp');lamp=cutpoly(f,[(80,975),(300,985),(380,960),(420,850),(560,850),(640,960),(690,850),(863,800),(863,1100),(640,1270),(400,1270),(230,1090),(80,1010)])
+    s=Shot('genie-waiter',10.2,.88,(17,104));s.bg('beach-waves',quiet=False,depth=.4,scale=1.3);f=flat('genie-lamp');lamp=cutpoly(f,[(80,975),(300,985),(380,960),(420,850),(560,850),(640,960),(690,850),(863,800),(863,1100),(640,1270),(400,1270),(230,1090),(80,1010)])
     X,Y=1960,2010;sx,sy=1500,1640;o1,c1,o2=1.7,5.0,5.45;run=8.3;ch=lambda t:-130*ss(run+.75,run+1.1,t)+2300*max(0,t-run-1.1)**2
     rub=lambda t:ss(.3,.5,t)*(1-ss(1.6,1.8,t))+ss(c1+.1,c1+.2,t)*(1-ss(o2,o2+.1,t))
     lx=lambda t:0 if t<run else 1500*(t-run)**2+350*(t-run)
@@ -754,7 +754,7 @@ def scale_bird():
         return dict(x=p[0]+14*sin(t*5)*(1-on),y=mix(p[1]+30*sin(t*4),sit,on),turn=5*sin(t*3))
     hum=lambda t:1 if not(a<t<b_-.1 or d<t<e-.1) else .25
     s.put('hummingbird-hovering',0,0,360,'mid',f=bird,parts=dict(wing=lambda t:16*sin(t*70)*hum(t),wing_far=lambda t:-14*sin(t*70)*hum(t),head=lambda t:4*sin(t*4)),z=6,rate=30,flip=True)
-    s.put('rhinoceros',X,0,720,f=lambda t:dict(y=mix(-900,Y-H+30,lin(c-.4,c,t)**2) if t<c else top(min(t,e+.1))-4600*max(0,t-e-.1),sy=1-.12*pulse(t,c,6)-.45*ss(d,d+.12,t)*(1-ss(e,e+.12,t))+.2*ss(e+.05,e+.2,t),sx=1+.05*pulse(t,c,6)+.18*ss(d,d+.12,t)*(1-ss(e,e+.12,t)),turn=2*sin(t*2)*(c<t<d)-260*max(0,t-e-.1),show=t>c-.4 and t<e+.75),parts=dict(head=lambda t:4*sin(t*3)),z=5,rate=30)
+    s.put('rhinoceros',X,0,720,f=lambda t:dict(y=mix(-900,Y-H+100,lin(c-.4,c,t)**2) if t<c else top(min(t,e+.1))+72-4600*max(0,t-e-.1),sy=1-.12*pulse(t,c,6)-.45*ss(d,d+.12,t)*(1-ss(e,e+.12,t))+.2*ss(e+.05,e+.2,t),sx=1+.05*pulse(t,c,6)+.18*ss(d,d+.12,t)*(1-ss(e,e+.12,t)),turn=2*sin(t*2)*(c<t<d)-260*max(0,t-e-.1),show=t>c-.4 and t<e+.75),parts=dict(head=lambda t:4*sin(t*3)),z=5,rate=30)
     dust(s,a+.05,X,Y+20,210,1.4);dust(s,d+.05,X,Y+20,260,1.9)
     s.cam=lambda t:(1440+18*(pulse(t,a,4)+pulse(t,d,4))*sin(t*70),1080+26*(pulse(t,a,4)+pulse(t,d,4))*sin(t*61),1.03);s.save()
 if __name__=='__main__':

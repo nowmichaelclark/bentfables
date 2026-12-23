@@ -8,35 +8,38 @@
 #   finish    2 = no fault that a viewer can see
 # 9 or 10 = ready to publish. 6 = a good test. Under 6 = make it again.
 # The threads that made the shots gave most marks; they run up to half a point kind. Last part = weak spot.
-mouth-ball | extreme close-up | 2 2 2 2 1.5 | 9.5 | the flat closed mouth is a little stiff
-teapot-boil | slow push in to close-up | 2 2 2 1.5 1.5 | 9 | the smoke column is short; the lid is dark on a busy stove
+mouth-ball | extreme close-up | 2 2 1.8 2 1.4 | 9.2 | the closed mouth is the open one pressed flat, and it stands for two seconds
+clock-slap | medium | 2 2 1.9 2 1.3 | 9.2 | the flat wrist edge of the hand shows
+pull-plug | sea to field | 2 1.9 1.7 2 1.5 | 9.1 | the turn of the tub round the hole is quick; the ship tips behind the sailor's line of sight only
+cut-sky | field, front | 2 1.9 1.7 2 1.5 | 9.1 | cow and goat stand on nothing when the sky is gone; the turn of the cow is a paper flip
+look-behind | sea, close to wide | 2 2 1.8 2 1.3 | 9.1 | the sailor has one part, so the turn is a fast paper flip
+bell-legs | church yard, front | 1.9 1.9 1.8 2 1.5 | 9.1 | the grey dove is weak against the trees
+moon-tailor | wide | 1.9 1.9 1.8 1.9 1.6 | 9.1 | the thin last crescent is a squeezed copy
+soldier-dominoes | full figures | 2 1.9 1.8 2 1.4 | 9.1 | the feet pass through each other in the lean
+sheep-pipes | medium, tilt up | 2 2 1.8 2 1.3 | 9.1 | the smoke of the sheep is small scraps
+mirror-walrus | medium | 2 1.9 1.7 2 1.5 | 9.1 | dark lady on a dark room
+scale-bird | full figures | 2 1.7 1.9 2 1.5 | 9.1 | the needle does not move
 skeleton-dance | wide stage, skull to the lens | 1.5 2 2 2 1.5 | 9 | the chandelier sits behind one dancer
 moth-kaleidoscope | overhead pattern, into the mouth | 2 2 2 2 1 | 9 | dark moths on a dark sky
-pull-plug | sea to field | 2 2 1.5 2 1.5 | 9 | the ship slides a little over the grass
-cut-sky | field, front | 2 2 1.5 2 1.5 | 9 | the photographer is still after the flash
-look-behind | sea, close to wide | 2 2 2 2 1 | 9 | the turn is a flat paper turn, the back is not seen
-wind-ship | sea, wide | 2 2 1.5 2 1.5 | 9 | the face leaves fast
-bell-legs | church yard, front | 2 2 1.5 2 1.5 | 9 | the dove is hidden until late
-moon-tailor | wide | 1.9 1.8 1.7 1.9 1.7 | 9.0 | the thin last crescent is a squeezed copy
-soldier-dominoes | full figures | 2 2 2 2 1 | 9 | the feet pass through each other in the lean
-clock-slap | medium | 2 2 2 2 1 | 9 | small smoke scraps at the second slap
-cabin-walk | tracking | 2 2 1.5 2 1.5 | 9 | the small house is far behind for a while
-cow-lift | low view, sky | 2 2 1.5 2 1.5 | 9 | the cow does not hang in a strap
-genie-waiter | push out to wide | 2 2 1.5 2 1.5 | 9 | empty beach for a moment between the two genies
-sheep-pipes | medium, tilt up | 2 2 2 2 1 | 9 | the sheep sits a little above the pipes
-mirror-walrus | medium | 2 2 1.5 2 1.5 | 9 | dark lady on a dark room
-scale-bird | full figures | 2 1.5 2 2 1.5 | 9 | the needle does not move
+wind-ship | sea, wide | 2 1.9 1.7 1.9 1.5 | 9.0 | the splash hides the goose for half a second
+cow-lift | low view, sky | 2 2 1.6 2 1.4 | 9.0 | the rope ends on the back of the cow, with no strap; not changed
+genie-waiter | push out to wide | 2 1.9 1.6 2 1.5 | 9.0 | the cloud has a straight cut side when the bill runs
 moon-tower | low angle, pull-out | 1.9 1.8 1.7 1.9 1.7 | 9.0 | the last goose comes in at the top edge and is easy to miss
-banker-tickle | extreme close-up | 1.9 1.8 1.7 1.8 1.7 | 8.9 | the change of face is a hard swap
-planet-farm | tracking, pull-out | 1.9 1.8 1.7 1.8 1.6 | 8.8 | some props overlap the tractor
+banker-tickle | extreme close-up | 1.9 1.8 1.8 1.8 1.7 | 9.0 | the change of face is still a swap, now inside a squash
+fly-nose | extreme close-up | 1.8 1.8 1.8 1.9 1.7 | 9.0 | his two hands are the same picture
+hammock-nap | close-up, pull back | 2 2 1.6 1.9 1.5 | 9.0 | the pale butterfly is small when it sits on the nose
+cloud-shark | sky, side | 1.9 1.9 1.8 2 1.4 | 9.0 | the first fin is grey on grey clouds; the end is calm
+hornet-head | extreme close-up | 2 1.9 1.7 2 1.4 | 9.0 | only the jaw of the face can move
 rake-face | overhead | 1.9 1.8 1.7 1.8 1.6 | 8.8 | the change to the laughing head is a hard swap
-odd-train | side, still | 1.8 1.7 1.7 1.8 1.7 | 8.7 | the train stands for two seconds
-fly-nose | extreme close-up | 1.8 1.8 1.7 1.8 1.6 | 8.7 | both hands are the same picture
+hen-pumpkin | close, then wide | 1.8 1.8 1.7 1.9 1.6 | 8.8 | the faint of the rooster is a stiff turn
+teapot-boil | slow push in to close-up | 2 1.9 1.7 1.6 1.5 | 8.7 | the smoke is gone in one step; the lid lies half in the stove
+cabin-walk | tracking | 2 1.9 1.5 2 1.3 | 8.7 | small mirrored clouds; the feet slide a little
+planet-farm | tracking, pull-out | 1.9 1.8 1.7 1.8 1.5 | 8.7 | props pass close behind the tractor; the cow is pale in front of the moon; the tractor wheels do not turn
 skull-flats | extreme close-up | 1.8 1.8 1.6 1.9 1.6 | 8.7 | the angry man stands before the socket, not in it; the trumpet has no player
 jack-dive | extreme close-up | 1.8 1.8 1.7 1.8 1.6 | 8.7 | the divers go in over the teeth; the mouth does not move
-smoke-bats | close-up | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the smoke leaves the cigar as one lump
-starfish-revue | overhead | 1.8 1.8 1.7 1.7 1.6 | 8.6 | the jellyfish of the background sits under the dancers
-mailbox-kong | low angle, pull-out | 1.9 1.7 1.6 1.8 1.6 | 8.6 | the hand with the card has no real job
+frog-cloth | from above | 1.9 1.8 1.7 2 1.3 | 8.7 | the tongue is a plain drawn shape; no lump under the cloth
+scale-wren | schoolroom, front | 1.9 1.7 1.7 2 1.4 | 8.7 | the wren is small and pale; the beam can turn 8 degrees only
+odd-train | side, still | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the white bear is lost on the white table cloth for a second
 high-striker | low angle, crane up | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the last second is almost still; the hammer shows beside the bell
 dunce-rocket | wide, cut to sky | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the crescent on the chair is small; readable DU on the hat
 pie-face | medium close | 1.8 1.8 1.7 1.7 1.6 | 8.6 | the chef has no real reaction to the first pie
@@ -44,28 +47,19 @@ string-up | crane up | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the knots do not close round 
 paper-lion | extreme close-up | 1.8 1.7 1.7 1.9 1.5 | 8.6 | the lion cannot open his mouth; the scraps are greyer than the wall
 roof-rope | low angle | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the walker has a rope piece of his own under his feet
 sword-carve | medium wide | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the pumpkin changes in one flash after the third cut
-tuba-blast | medium | 1.5 2 1.5 2 1.5 | 8.5 | the stuck car is hard to see before the blast
+moon-bites | night, side | 2 1.9 1.6 1.9 1.2 | 8.6 | stiff legs in the hop; a cut foot edge shows in the lean
 spider-hound | medium | 1.5 2 1.5 2 1.5 | 8.5 | the dog stands still for a while in the middle
 owl-moth | medium night | 2 2 1.5 2 1 | 8.5 | the moth is swallowed with no bite; the frame ends almost empty
 hummingbird-flower | close-up | 2 2 1.5 2 1 | 8.5 | the bird is out of the frame for one second
-hammock-nap | close-up, pull back | 2 2 1 2 1.5 | 8.5 | little happens after the reveal
 grebe-lake | lake, side | 2 2 1.5 2 1 | 8.5 | the front water is a flat plain strip
 sun-moon | field, wide | 2 2 1.5 2 1 | 8.5 | the big cloud shows a mirror line
 teapot-sea | field, wide | 2 2 1.5 2 1 | 8.5 | the poured water is stiff
 moon-clock | lake, night | 2 2 1.5 2 1 | 8.5 | the splash is large and stiff
-cloud-shark | sky, side | 2 2 1.5 2 1 | 8.5 | the clouds are mirror pairs, and you can see it
-moon-bites | night, side | 2 2 1.5 2 1 | 8.5 | at the far bite the feet slide
-frog-cloth | from above | 2 2 1.5 2 1 | 8.5 | the tongue is a plain drawn shape
-hornet-head | extreme close-up | 2 2 1.5 2 1 | 8.5 | the face itself does not react much
-snail-express | tracking, side | 2 2 1.5 2 1 | 8.5 | the wheels stop a little suddenly
-sea-call | under water, side | 2 2 1.5 2 1 | 8.5 | the telephone is a flat black shape
-scale-wren | schoolroom, front | 2 2 1.5 2 1 | 8.5 | the beam moves only a little
 snail-fast | close-up, pull back | 2 2 1.5 2 1 | 8.5 | the mirrored clouds show in the wide part
 cuckoo-house | wide | 2 2 1.5 2 1 | 8.5 | the first cuckoo is grey on a grey cloud
 leaf-shark | medium | 2 2 1.5 2 1 | 8.5 | one empty second before the squirrel comes back
 frog-serenade | medium, night | 2 2 1.5 2 1 | 8.5 | the four coyotes are one picture
 bird-watcher | medium | 2 2 1.5 2 1 | 8.5 | the beak holds the man at the head only by overlap
-hen-pumpkin | close, then wide | 1.8 1.7 1.7 1.8 1.5 | 8.5 | the last second is still
 graveyard-band | wide | 1.8 1.7 1.7 1.8 1.5 | 8.5 | only the middle player drums; its long arms cross the others
 telephone-shout | close-up, then medium | 2 1.5 1.5 2 1.5 | 8.5 | white coat on busy brick; paper scraps
 armor-guest | push in to medium close | 2 2 1.5 2 1 | 8.5 | the helmet leaves the frame; fox fur shows past the collar
@@ -76,6 +70,7 @@ bald-rink | extreme close-up | 1.5 2 2 2 1 | 8.5 | the eyes do not follow the sk
 chimney-hog | low view, sky | 2 2 1.5 2 1 | 8.5 | the smoke is small; the raven is cut at the top
 clown-face | extreme close-up | 1.8 1.7 1.7 1.8 1.5 | 8.5 | the clown covers part of the face at the end
 flea-strong | close, low | 1.8 1.7 1.7 1.8 1.5 | 8.5 | the drum is dark on a dark stage; the drop does not break the drum
+tuba-blast | medium | 1.5 1.9 1.6 2 1.4 | 8.4 | a still second before the blast; the car goes in very small
 jack-night | push-in | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the change of face is a hard swap
 trunk-zoo | wide | 1.8 1.6 1.7 1.8 1.5 | 8.4 | the animals show before the lid is really open
 mask-crab | overhead | 1.8 1.7 1.6 1.8 1.5 | 8.4 | legs are thin on the boards; the lobster only sways
@@ -84,8 +79,13 @@ robot-key | low angle | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the bow of the key touches t
 trapeze-hippo | wide, over the roofs | 1.7 1.7 1.7 1.8 1.5 | 8.4 | the pale girl is weak against white clouds; the flyer does not really hold the hippo
 sky-traffic | low angle, wide | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the cop is black on dark; he stands still for a second before the hit
 wire-kick | low angle | 1.7 1.7 1.7 1.8 1.5 | 8.4 | the wire is a thick grey rope; her kick is a turn of the whole figure
+smoke-bats | close-up | 1.8 1.7 1.6 1.7 1.5 | 8.3 | the same puff and bats three times, no last turn in the part that was looked at
+starfish-revue | overhead | 1.8 1.6 1.7 1.7 1.5 | 8.3 | the stars cross the arms of the octopus; the jellyfish of the background sits under the dancers
+sea-call | under water, side | 1.9 1.7 1.6 2 1.1 | 8.3 | the flat black telephone covers the crab when it takes it
 tower-pigeon | low angle | 1.8 1.6 1.6 1.9 1.4 | 8.3 | the hippo misses the top; the pigeons do not quite stand on it
 reef-hoop | wide, under water | 1.7 1.6 1.7 1.8 1.5 | 8.3 | the reef is pale behind a pale bear; the fish pass before the ring, not through it
+mailbox-kong | low angle, pull-out | 1.9 1.7 1.5 1.8 1.3 | 8.2 | the hand with the empty card has no job; the planes slide past in a line
+snail-express | tracking, side | 1.8 1.8 1.5 1.9 1.2 | 8.2 | mirrored cloud in the sky; three seconds with little change before the small snails
 mouse-wolf | low wide | 1.8 1.6 1.5 1.8 1.5 | 8.2 | slow first two seconds
 cauldron-house | close, then wide | 1.7 1.6 1.6 1.8 1.5 | 8.2 | items leave the top of the frame in the throw
 fire-chase | tracking | 1.7 1.6 1.7 1.8 1.4 | 8.2 | the fire reads as a comet; shop signs may be readable

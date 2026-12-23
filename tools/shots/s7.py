@@ -107,7 +107,7 @@ def monkey_chain():
     for q,x,h in((1.8,2350,620),(2.55,2050,760),(grab+.2,2300,520),(drop+.27,1150,1150)):
         s.put('splash-crown',x,WL+190,h,(.5,1),f=(lambda q:lambda t:(lambda u:dict(sx=.7+.6*u,sy=max(.03,1.2*max(0,sin(pi*clamp(u/.8)))**.6),show=0<=u<.8))(t-q))(q),z=5.5,rate=30)
     s.put('rind',0,0,1) if 0 else None
-    s.cam=lambda t:(1440+50*ss(4,4.8,t)*(1-ss(5.6,6.4,t)),1080+26*spring(t-drop-.27,3,4),1.0+.06*ss(3,4.6,t)*(1-ss(5,5.8,t)));s.save()
+    s.cam=lambda t:(1440+50*ss(4,4.8,t)*(1-ss(5.6,6.4,t)),1080+26*spring(t-drop-.27,3,4),1.0+.06*ss(3,4.6,t)*(1-ss(5,5.8,t)));zi(s)
 
 @shot
 def mosquito_melon():
@@ -136,7 +136,7 @@ def mosquito_melon():
     m2=mosq('two',1300,tip2,5.2,(4300,1900),lambda t:1.25*full(t,S1)*(1-.5*full(t,S2)),z=5)
     def tip3(t):q=m2(t);return (q['x']+1300*.52*926/688/2*1.25*(1-.5*full(t,S2))-20,q['y'])
     mosq('three',900,tip3,7.9,(4700,300),lambda t:.6*full(t,S2),z=7)
-    s.cam=lambda t:(*path([(0,1300,1090),(1.3,1620,1090),(2.2,1660,1090),(4.4,1840,1090),(5.2,2250,1090),(7.2,2350,1090),(8,2560,1090)],t),path([(0,1.0),(1.3,1.75),(2.2,1.75),(4.4,1.05),(7.2,.98)],t)[0]);s.save()
+    s.cam=lambda t:(*path([(0,1300,1090),(1.3,1620,1090),(2.2,1660,1090),(4.4,1840,1090),(5.2,2250,1090),(7.2,2350,1090),(8,2560,1090)],t),path([(0,1.0),(1.3,1.75),(2.2,1.75),(4.4,1.05),(7.2,.98)],t)[0]);zi(s)
 
 @shot
 def lightning_photo():
