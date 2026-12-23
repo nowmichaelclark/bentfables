@@ -3,7 +3,7 @@
 //! The formats are in `plan/format.md`, the output in `plan/tech.md`.
 
 // The scene player is the library (src/lib.rs), shared with Broken Friends.
-use bentfables::{anim, format, grain, music, stage};
+use bentfables::{anim, camera, format, grain, music, stage};
 
 mod app;
 mod backdrop;
@@ -24,7 +24,7 @@ usage: bent                          open the app (the same as bent app)
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
        bent cut mask|parts|sheet|props|bigger <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
-       bent scene show|check|key|cast <scene> ...   (bent scene --help)
+       bent scene list|show|check|key|cast|camera ...   (bent scene --help)
        bent commons <link> [--no-download]   (bent commons --help)
 
   --out FILE     write the MP4 (the draft, 960 x 720, unless --master)

@@ -43,7 +43,7 @@ impl KeyId {
 /// reads it. Each key has one channel, and the first key is at 0 s.
 const CLIP_FORMAT: &str = "bentfables-keys 1";
 
-const CHANNELS: [Lane; 4] = [Lane::Turn, Lane::Scale, Lane::Move, Lane::Show];
+const CHANNELS: [Lane; 5] = Lane::ALL;
 
 fn round3(t: f64) -> f64 {
     (t * 1000.0).round() / 1000.0

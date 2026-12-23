@@ -5,6 +5,7 @@
 //! or of the whole puppet (B-025).
 //! A joint can have a limit, a range of motion (B-014, D13).
 
+mod camera;
 mod cast;
 mod doc;
 mod draw;
@@ -22,6 +23,7 @@ mod tests_props;
 mod tests_zoom;
 mod window;
 
+pub use camera::{CAMERA_HELP, CAMERA_WHO, Grab};
 use cast::Snap;
 pub use cast::{CAST_HELP, remove_member_json, rig_files};
 
@@ -290,6 +292,15 @@ pub struct Session {
     /// Cast mode: false holds the background still, so a click on an
     /// empty part of the stage picks it but a drag does not move it.
     bg_free: bool,
+    /// Camera work (B-042): on, the mouse moves the camera's frame.
+    camera_on: bool,
+    cam_drag: Option<camera::CamDrag>,
+    /// What the overview of Camera mode shows: its width and its top left
+    /// corner, in stage pixels.
+    cam_region: f32,
+    cam_region_at: [f32; 2],
+    /// Light the picked member in Camera mode.
+    cam_light: bool,
     drawn: Option<Shown>,
     redraws: u32,
     rate: f32,

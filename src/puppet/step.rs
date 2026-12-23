@@ -40,6 +40,9 @@ impl Session {
         if input.has(Act::AutoKey) {
             self.set_auto_key(!self.auto_key);
         }
+        if self.camera_on {
+            return self.step_camera(input);
+        }
         if self.place {
             return self.step_place(input);
         }

@@ -18,4 +18,4 @@ Ideas for later, one line each.
 - Red-team 2026-12-13: try `bent commons` once on Mikey's laptop with a real Commons link. The cloud cannot reach Commons, so the API field names are still [unverified] (`tech.md`, "Fill in from Commons"), and the Commons buttons depend on them.
 - Puppets still missing because Commons has only small drawings (under 960 px): alligator, cardinal, catfish and bullfrog. Look on Openverse or in old plates (2026-12-22).
 - The fiddler's bow and the grasshopper's jumping leg cross the body, so they do not move. The cutter needs a way to paint the body behind a part that cuts it in two (2026-12-22).
-- A camera in the scene file (pan, zoom, cut, and a depth for each cast member). The `shot-*` scenes write the camera into the keys of each figure, so those files are big and hard to change by hand (2026-12-22).
+- `bent scene ... d58` rounds the time to 0.001 s, so a `step` key at some drawings (2, 5, 8 ...) shows one drawing late. The app's camera marks round down (2026-12-23).

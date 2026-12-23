@@ -10,11 +10,13 @@
 //! `window_tests.rs` drives the whole window in tests (B-033),
 //! `video.rs` makes a draft video, `backdrop.rs` makes a background from a
 //! picture (B-018), `cutout.rs` cuts out a new puppet from a photo
-//! (B-020) and `parts.rs` draws its parts and pins (B-021). The Cast menu adds a puppet and Cast mode moves,
+//! (B-020) and `parts.rs` draws its parts and pins (B-021).
+//! `camera_panel.rs` is the panel of Camera mode (B-042). The Cast menu adds a puppet and Cast mode moves,
 //! scales and removes the puppets (B-019, `puppet::cast`). Puppet work itself is
 //! `puppet::Session`, which `bent puppet` drives too.
 
 mod backdrop;
+mod camera_panel;
 mod claude;
 mod commons;
 mod cutout;
@@ -43,6 +45,8 @@ pub enum Mode {
     Puppet,
     /// Add, move and scale the cast members (B-019).
     Cast,
+    /// Move the camera (B-042).
+    Camera,
 }
 
 /// An action that waits for an answer, because changes are not saved.
@@ -177,6 +181,10 @@ impl App {
 
     fn set_mode(&mut self, mode: Mode) {
         self.mode = mode;
+        if mode == Mode::Camera {
+            // The camera's frame needs the picture without a zoom.
+            self.view.reset_zoom();
+        }
         if let Some(s) = &mut self.session {
             apply_mode(s, mode);
         }
@@ -416,6 +424,11 @@ impl App {
                     Mode::Cast,
                     "Cast: move, scale and stack the puppets",
                 );
+                ui.radio_value(
+                    &mut mode,
+                    Mode::Camera,
+                    "Camera: choose what the viewer sees",
+                );
                 if mode != self.mode {
                     self.set_mode(mode);
                 }
@@ -476,7 +489,7 @@ impl App {
                 ui.label(state);
             }
             ui.label(format!("{t:.2} / {length:.1} s"));
-            if s.has_joints() && !s.auto_key() {
+            if s.has_joints() && !s.auto_key() && self.mode != Mode::Camera {
                 // A clear sign (B-036, D22): nothing is keyed now.
                 ui.separator();
                 ui.colored_label(egui::Color32::from_rgb(230, 40, 40), s.auto_key_text());
@@ -601,6 +614,7 @@ fn figures(root: &Path) -> Vec<PathBuf> {
 fn apply_mode(s: &mut Session, mode: Mode) {
     s.set_tools(mode == Mode::Puppet);
     s.set_place(mode == Mode::Cast);
+    s.set_camera_mode(mode == Mode::Camera);
 }
 
 impl eframe::App for App {
@@ -735,8 +749,11 @@ impl App {
                 .default_size(230.0)
                 .show(ui, |ui| self.timeline.show(ui, s))
                 .inner;
-            if let Some(go) = go {
-                self.timeline.apply(go, s);
+            if let Some(go) = go
+                && self.timeline.apply(go, s)
+                && self.mode != Mode::Camera
+            {
+                self.set_mode(Mode::Camera);
             }
         }
         // The joint view beside the stage (B-024, D19). It shows the
@@ -752,6 +769,17 @@ impl App {
                     egui::ScrollArea::vertical().show(ui, |ui| self.joint.show(ui, s));
                 });
         }
+        if self.mode == Mode::Camera
+            && let Some(s) = &mut self.session
+        {
+            egui::Panel::right("camera")
+                .resizable(true)
+                .default_size(300.0)
+                .show(ui, |ui| {
+                    egui::ScrollArea::vertical()
+                        .show(ui, |ui| camera_panel::show(ui, s, &mut self.acts));
+                });
+        }
         egui::CentralPanel::default().show(ui, |ui| {
             let Some(s) = &mut self.session else {
                 ui.centered_and_justified(|ui| {
@@ -760,7 +788,9 @@ impl App {
                 return;
             };
             let mut input = self.view.show(ui, s, self.mode, self.pending.is_none());
-            s.set_view(self.view.zoom());
+            if self.mode != Mode::Camera {
+                s.set_view(self.view.zoom());
+            }
             if self.mode == Mode::Puppet && self.pending.is_none() {
                 self.joint.steer(&mut input);
             }
@@ -786,6 +816,8 @@ impl App {
                     ui.monospace(puppet::HELP);
                     ui.separator();
                     ui.monospace(puppet::CAST_HELP);
+                    ui.separator();
+                    ui.monospace(puppet::CAMERA_HELP);
                 });
         }
     }

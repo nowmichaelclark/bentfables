@@ -6,6 +6,7 @@
 
 use crate::anim::Track;
 use crate::format::{CameraKey, STAGE_W};
+use serde_json::{Map, Value, json};
 use tiny_skia::Transform;
 
 /// The middle of the stage: where a camera without keys looks.
@@ -61,10 +62,150 @@ impl Camera {
     }
 }
 
+/// The channels of a camera key in the scene file.
+pub const CHANNELS: [&str; 2] = ["at", "zoom"];
+
+/// Two camera keys have the same time if they are this close.
+const SAME_T: f64 = 0.0005;
+
+fn round_to(v: f64, k: f64) -> f64 {
+    (v * k).round() / k
+}
+
+/// The time of a camera key, in seconds.
+pub fn key_time(k: &Value) -> f64 {
+    k.get("t").and_then(Value::as_f64).unwrap_or(f64::NAN)
+}
+
+fn near(k: &Value, t: f64) -> bool {
+    (key_time(k) - t).abs() <= SAME_T
+}
+
+/// Puts the camera keys in time order.
+pub fn sort_keys(keys: &mut [Value]) {
+    keys.sort_by(|a, b| key_time(a).total_cmp(&key_time(b)));
+}
+
+/// Sets the camera at time `t` in the `camera` list of a scene: `at`,
+/// `zoom` or both. A value that is there already at that time is
+/// replaced. The app and `bent scene camera add` both use it.
+pub fn set_key(
+    keys: &mut Vec<Value>,
+    t: f64,
+    at: Option<[f64; 2]>,
+    zoom: Option<f64>,
+    ease: &str,
+) -> Result<(), String> {
+    if at.is_none() && zoom.is_none() {
+        return Err("a camera key needs a place, a zoom or both".into());
+    }
+    if zoom.is_some_and(|z| z <= 0.0) {
+        return Err("the zoom must be above 0".into());
+    }
+    let mut new = Map::new();
+    new.insert("t".into(), json!(t));
+    if let Some([x, y]) = at {
+        new.insert("at".into(), json!([round_to(x, 100.0), round_to(y, 100.0)]));
+    }
+    if let Some(z) = zoom {
+        new.insert("zoom".into(), json!(round_to(z, 10000.0)));
+    }
+    new.insert("ease".into(), json!(ease));
+    for k in keys.iter_mut().filter(|k| near(k, t)) {
+        if let Some(k) = k.as_object_mut() {
+            k.retain(|f, _| !(CHANNELS.contains(&f.as_str()) && new.contains_key(f)));
+        }
+    }
+    keys.retain(|k| CHANNELS.iter().any(|c| k.get(*c).is_some()));
+    keys.push(Value::Object(new));
+    sort_keys(keys);
+    Ok(())
+}
+
+/// Moves the camera key at time `t` to time `to`.
+pub fn move_key(keys: &mut [Value], t: f64, to: f64) -> Result<(), String> {
+    if (t - to).abs() > SAME_T && keys.iter().any(|k| near(k, to)) {
+        return Err(format!("there is a camera key at {to} s already"));
+    }
+    let mut n = 0;
+    for k in keys.iter_mut().filter(|k| near(k, t)) {
+        k["t"] = json!(to);
+        n += 1;
+    }
+    if n == 0 {
+        return Err(format!("no camera key at {t} s"));
+    }
+    sort_keys(keys);
+    Ok(())
+}
+
+/// Takes the camera key at time `t` away.
+pub fn delete_key(keys: &mut Vec<Value>, t: f64) -> Result<(), String> {
+    let before = keys.len();
+    keys.retain(|k| !near(k, t));
+    if keys.len() == before {
+        return Err(format!("no camera key at {t} s"));
+    }
+    Ok(())
+}
+
+/// Sets how much the camera moves member `name` of the `cast` list: 1 is
+/// the stage, less is farther away, 0 is fixed to the frame. Returns the
+/// depth as the scene keeps it. The app and `bent scene cast depth` use
+/// it.
+pub fn set_depth(cast: &mut [Value], name: &str, depth: f64) -> Result<f64, String> {
+    let d = round_to(depth, 1000.0);
+    let m = cast
+        .iter_mut()
+        .find(|m| m.get("name").and_then(Value::as_str) == Some(name))
+        .and_then(Value::as_object_mut)
+        .ok_or(format!("no cast member {name:?}"))?;
+    if d == 1.0 {
+        m.remove("depth");
+    } else {
+        m.insert("depth".into(), json!(d));
+    }
+    Ok(d)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::format::Ease;
+
+    #[test]
+    fn the_keys_of_the_scene_file_are_set_moved_and_deleted() {
+        let mut k = Vec::new();
+        set_key(&mut k, 2.0, None, Some(2.0), "step").unwrap();
+        set_key(&mut k, 1.0, Some([10.0, 20.0]), Some(1.5), "inout").unwrap();
+        // A new zoom replaces only the zoom at that time.
+        set_key(&mut k, 1.0, None, Some(3.0), "linear").unwrap();
+        assert_eq!(
+            k,
+            [
+                json!({"t": 1.0, "at": [10.0, 20.0], "ease": "inout"}),
+                json!({"t": 1.0, "zoom": 3.0, "ease": "linear"}),
+                json!({"t": 2.0, "zoom": 2.0, "ease": "step"}),
+            ]
+        );
+        assert!(set_key(&mut k, 1.0, None, None, "step").is_err());
+        assert!(set_key(&mut k, 1.0, None, Some(0.0), "step").is_err());
+        assert!(move_key(&mut k, 1.0, 2.0).is_err());
+        move_key(&mut k, 1.0, 3.0).unwrap();
+        delete_key(&mut k, 3.0).unwrap();
+        assert_eq!(k, [json!({"t": 2.0, "zoom": 2.0, "ease": "step"})]);
+        assert!(delete_key(&mut k, 3.0).is_err());
+    }
+
+    #[test]
+    fn a_depth_of_1_takes_the_field_away() {
+        let mut cast = vec![json!({"name": "owl"})];
+        assert_eq!(set_depth(&mut cast, "owl", 0.35004).unwrap(), 0.35);
+        assert_eq!(cast[0]["depth"], 0.35);
+        set_depth(&mut cast, "owl", 1.0).unwrap();
+        assert_eq!(cast[0], json!({"name": "owl"}));
+        assert!(set_depth(&mut cast, "cat", 1.0).is_err());
+    }
 
     fn key(t: f32, at: Option<[f32; 2]>, zoom: Option<f32>, ease: Ease) -> CameraKey {
         CameraKey { t, at, zoom, ease }

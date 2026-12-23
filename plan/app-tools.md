@@ -22,8 +22,8 @@ which row puts it into the app.
 | Technique | Now | Row |
 |---|---|---|
 | Find a figure by kind, side and subject; know which background fits it | `assets/uses.txt`, `tools/uses.py` | B-041 |
-| Camera moves: push in, pull back, track, cut, depth of layers | `Shot.cam`, `Shot.cut`, `depth` in `tools/shots/shot.py` | B-042 |
-| Endless background for a chase | `Shot.scroll` | B-042 |
+| Camera moves: push in, pull back, track, cut, depth of layers | Camera mode of the app, `bent scene camera`, `cast depth` | done (B-042) |
+| Endless background for a chase | `Shot.scroll` | B-051 |
 | Hop, squash, get ready, overshoot, shake, sway | `path`, `spring`, `noise` and the helpers in `tools/shots/s4lib.py` and `s6lib.py` | B-043 |
 | Fewer keys with the same motion | `Shot.thin` | B-043 |
 | Hits on the beat of the music | `tools/shots/beat.py`, `onbeat` in `tools/shots/s4lib.py` | B-044 |

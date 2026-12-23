@@ -30,6 +30,9 @@
   limits to find loose parts (`check`). Its doc comment has the format.
 - `shots/`: the scripts that write and judge the `scenes/shot-*` scenes. Read
   its `README.md`. Do not edit those scene files by hand.
+- `window-drive.py`: opens the real app window in the cloud (Xvfb), sends
+  clicks, drags and keys, and takes pictures of it. Its doc comment has
+  the setup.
 - `uses.py`: checks that each figure and background has a line in
   `assets/uses.txt`, which says how it can be used (for example `cut`,
   `perch`, or a road that goes `away`). Give it scene files, and it lists

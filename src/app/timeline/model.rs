@@ -10,10 +10,18 @@ pub enum Lane {
     Scale,
     Move,
     Show,
+    /// The camera (B-042). It has one row of its own.
+    Camera,
 }
 
 impl Lane {
-    pub(super) const ALL: [Lane; 4] = [Lane::Turn, Lane::Scale, Lane::Move, Lane::Show];
+    pub(in crate::app) const ALL: [Lane; 5] = [
+        Lane::Turn,
+        Lane::Scale,
+        Lane::Move,
+        Lane::Show,
+        Lane::Camera,
+    ];
 
     /// The name of the channel in a key.
     pub(in crate::app) fn key(self) -> &'static str {
@@ -22,6 +30,7 @@ impl Lane {
             Lane::Scale => "scale",
             Lane::Move => "move",
             Lane::Show => "show",
+            Lane::Camera => "camera",
         }
     }
     pub(super) fn name(self) -> &'static str {
@@ -30,6 +39,7 @@ impl Lane {
             Lane::Scale => "squash and stretch",
             Lane::Move => "move",
             Lane::Show => "show",
+            Lane::Camera => "camera",
         }
     }
     pub(super) fn channel(self) -> Option<Channel> {
@@ -37,7 +47,7 @@ impl Lane {
             Lane::Turn => Some(Channel::Turn),
             Lane::Scale => Some(Channel::Scale),
             Lane::Move => Some(Channel::Move),
-            Lane::Show => None,
+            Lane::Show | Lane::Camera => None,
         }
     }
 }
@@ -118,6 +128,9 @@ pub fn model(keys: &[Value], members: &[String], parts: &[(String, String)]) -> 
             }
         }
     };
+    // The camera is the first row, also with no keys, so that a person
+    // finds it.
+    puppet(&mut out, CAMERA_WHO);
     for m in members {
         if parts.iter().any(|(w, _)| w == m) {
             puppet(&mut out, m);
@@ -153,7 +166,10 @@ pub fn model(keys: &[Value], members: &[String], parts: &[(String, String)]) -> 
         };
         for lane in Lane::ALL {
             let Some(v) = k.get(lane.key()) else { continue };
-            let mut tip = format!("{} {}", lane.name(), short(v));
+            let mut tip = match lane {
+                Lane::Camera => camera_tip(v),
+                _ => format!("{} {}", lane.name(), short(v)),
+            };
             if let Some(take) = take {
                 tip += &format!(", {take}");
             }
@@ -161,7 +177,10 @@ pub fn model(keys: &[Value], members: &[String], parts: &[(String, String)]) -> 
                 id: KeyId::new(who, part.as_deref(), lane, t),
                 t: t as f32,
                 lane,
-                kind: Kind::of(take),
+                kind: match lane {
+                    Lane::Camera => Kind::Pose,
+                    _ => Kind::of(take),
+                },
                 tip,
             });
         }
@@ -169,12 +188,26 @@ pub fn model(keys: &[Value], members: &[String], parts: &[(String, String)]) -> 
     for p in &mut out {
         // The whole puppet keeps its track only with keys.
         p.tracks
-            .retain(|tr| tr.part.is_some() || !tr.marks.is_empty());
+            .retain(|tr| tr.part.is_some() || !tr.marks.is_empty() || p.who == CAMERA_WHO);
         for tr in &mut p.tracks {
             tr.marks.sort_by(|a, b| a.t.total_cmp(&b.t));
         }
     }
     out
+}
+
+/// What a camera mark sets, as text.
+fn camera_tip(v: &Value) -> String {
+    let mut out = Vec::new();
+    for k in v.as_array().into_iter().flatten() {
+        if let Some(at) = k.get("at") {
+            out.push(format!("looks at {}", short(at)));
+        }
+        if let Some(z) = k.get("zoom") {
+            out.push(format!("zoom {}", short(z)));
+        }
+    }
+    out.join(", ")
 }
 
 /// A value of a key as short text.
@@ -192,6 +225,7 @@ pub(super) fn short(v: &Value) -> String {
 /// The name of a track: the part, or "all of" the puppet.
 pub(super) fn track_name(who: &str, part: Option<&str>) -> String {
     match part {
+        None if who == CAMERA_WHO => who.to_string(),
         Some(p) => p.to_string(),
         None => format!("all of {who}"),
     }
@@ -200,6 +234,9 @@ pub(super) fn track_name(who: &str, part: Option<&str>) -> String {
 /// The name of a key for the window tests and for screen readers, such
 /// as "larm of kurd-man, turn key at 1.93 s (pose)".
 pub fn key_label(who: &str, part: Option<&str>, m: &Mark) -> String {
+    if m.lane == Lane::Camera {
+        return format!("camera mark at {:.2} s", m.t);
+    }
     let target = match part {
         Some(p) => format!("{p} of {who}"),
         None => format!("all of {who}"),
@@ -222,6 +259,9 @@ pub struct GoTo {
 
 impl GoTo {
     pub fn apply(&self, s: &mut Session) {
+        if self.who == CAMERA_WHO {
+            return s.go_to(self.t);
+        }
         s.go_to_key(self.t, &self.who, self.part.as_deref(), self.ch);
     }
 }

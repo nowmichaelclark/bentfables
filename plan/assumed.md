@@ -164,3 +164,14 @@ picks for inbox lines; ask him when he tries the app.
   that Ballad Falls can reach, with a crossfade (default 1 s). The keys'
   beats and bars follow the first music only. Ask Mikey: should beats
   after a change follow the new tempo?
+
+## The camera in the app (B-042), 2026-12-23
+
+- **The frame shows while the scene is paused.** While it plays, the
+  picture is what the viewer sees. Ask Mikey: does he want to see the
+  frame move over the stage too?
+- **A drag of the frame always sets a mark**, also with auto-key off (D22
+  is about poses). Ask Mikey: is that right?
+- **A new mark is smooth.** The camera starts slowly and stops slowly.
+- **The words** are "smooth", "even" and "cut", and "on the screen",
+  "far", "middle" and "near". Ask Mikey: are they clear?

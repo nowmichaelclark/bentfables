@@ -33,6 +33,16 @@ first time in the cloud). Nothing else is needed. `ffmpeg` is there.
 
 A big change, such as another story, is a new scene with a new name.
 
+## The camera in the app
+
+Click "Camera" in the timeline (or Mode > Camera) and pause. The yellow
+frame is what the viewer sees. A drag moves it, and a corner or the mouse
+wheel goes closer. Each change sets a mark at the time on the screen.
+The marks are the row "Camera" of the timeline: click, drag, Delete, and Z
+to undo. A click on the ruler goes to a time. "Near or far" in the panel
+sets the depth of the thing that you click. While the scene plays, the
+picture is the video.
+
 ## What to change for what
 
 | Mikey says | Change |

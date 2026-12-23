@@ -3,7 +3,7 @@
 //! `bent puppet` (`puppet::HELP`), except Esc: the app quits from its menu.
 
 use super::Mode;
-use crate::puppet::{Act, Input, Session};
+use crate::puppet::{Act, Grab, Input, Session};
 use eframe::egui;
 
 #[derive(Default)]
@@ -16,6 +16,9 @@ pub struct View {
     /// The point of the picture in the middle of the view, from 0 to 1.
     /// None is the middle of the picture.
     centre: Option<egui::Pos2>,
+    /// Where the picture is in the window, from the last frame.
+    #[cfg(test)]
+    rect: Option<egui::Rect>,
 }
 
 /// The largest zoom of the stage.
@@ -47,6 +50,11 @@ impl View {
     pub fn reset_zoom(&mut self) {
         self.zoom = 1.0;
         self.centre = None;
+    }
+
+    #[cfg(test)]
+    pub fn picture_rect(&self) -> egui::Rect {
+        self.rect.expect("the view was shown")
     }
 
     /// The zoom, as text for the status line. Empty at no zoom.
@@ -130,6 +138,10 @@ impl View {
         let size = egui::vec2(s.w as f32 * scale, s.h as f32 * scale);
         let (rect, response) = ui.allocate_exact_size(room, egui::Sense::click_and_drag());
         let rect = egui::Rect::from_center_size(rect.center(), size);
+        #[cfg(test)]
+        {
+            self.rect = Some(rect);
+        }
         // Zoom and pan (B-024): the wheel zooms in Play and Puppet mode
         // (in Cast mode it scales the puppet), a drag with the right or
         // the middle button moves the view, and 0 shows all.
@@ -150,7 +162,7 @@ impl View {
                     })
                     .collect()
             });
-            if mode != Mode::Cast
+            if !matches!(mode, Mode::Cast | Mode::Camera)
                 && let Some(at) = at
             {
                 for d in wheel {
@@ -183,6 +195,9 @@ impl View {
         if let Some(t) = &self.texture {
             ui.painter().image(t.id(), rect, all, egui::Color32::WHITE);
         }
+        if let Some(f) = s.camera_frame() {
+            paint_frame(ui.painter(), rect, f, s.w as f32, s.h as f32);
+        }
         // The mouse position in picture pixels.
         let to_picture = |p: egui::Pos2| {
             let x = (p.x - rect.left()) / rect.width() * s.w as f32;
@@ -214,6 +229,7 @@ impl View {
         }
         let puppet = mode == Mode::Puppet;
         let cast = mode == Mode::Cast;
+        let camera = mode == Mode::Camera;
         ui.input(|i| {
             for e in &i.events {
                 let egui::Event::Key {
@@ -230,9 +246,10 @@ impl View {
                     input.acts.push(act);
                 }
             }
-            // The mouse wheel scales the picked puppet (B-019).
+            // The mouse wheel scales the picked puppet (B-019), or takes the
+            // camera closer (B-042).
             // One step for each wheel event, so one notch is one step.
-            if cast && response.hovered() {
+            if (cast || camera) && response.hovered() {
                 for e in &i.events {
                     if let egui::Event::MouseWheel { delta, .. } = e {
                         if delta.y > 0.0 {
@@ -260,6 +277,27 @@ impl View {
                 ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
             }
         }
+        if camera {
+            input.mouse_down = left_down;
+            if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
+                (input.mouse_x, input.mouse_y) = to_picture(p);
+                let held = s.camera_dragging();
+                let over = held.or_else(|| {
+                    s.camera_grab(input.mouse_x, input.mouse_y)
+                        .filter(|_| response.hovered())
+                });
+                match over {
+                    Some(Grab::Corner(x, y)) if x == y => {
+                        ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeNwSe)
+                    }
+                    Some(Grab::Corner(..)) => {
+                        ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeNeSw)
+                    }
+                    Some(Grab::Frame) => ui.ctx().set_cursor_icon(egui::CursorIcon::Move),
+                    None => {}
+                }
+            }
+        }
         if puppet {
             input.mouse_down = left_down;
             if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
@@ -279,15 +317,71 @@ impl View {
     }
 }
 
+/// The camera's frame on the stage (B-042): dark outside of it, a yellow
+/// line around it and a handle at each corner. `f` is left, top, width
+/// and height in picture pixels, in a picture of `w` by `h`.
+fn paint_frame(p: &egui::Painter, rect: egui::Rect, f: [f32; 4], w: f32, h: f32) {
+    let at = |x: f32, y: f32| {
+        egui::pos2(
+            rect.left() + x / w * rect.width(),
+            rect.top() + y / h * rect.height(),
+        )
+    };
+    let frame = egui::Rect::from_min_max(at(f[0], f[1]), at(f[0] + f[2], f[1] + f[3]));
+    let p = p.with_clip_rect(rect);
+    let inner = frame.intersect(rect);
+    let dark = egui::Color32::from_black_alpha(130);
+    if inner.is_positive() {
+        for (min, max) in [
+            (rect.min, egui::pos2(rect.right(), inner.top())),
+            (egui::pos2(rect.left(), inner.bottom()), rect.max),
+            (
+                egui::pos2(rect.left(), inner.top()),
+                egui::pos2(inner.left(), inner.bottom()),
+            ),
+            (
+                egui::pos2(inner.right(), inner.top()),
+                egui::pos2(rect.right(), inner.bottom()),
+            ),
+        ] {
+            p.rect_filled(egui::Rect::from_min_max(min, max), 0.0, dark);
+        }
+    }
+    let yellow = egui::Color32::from_rgb(255, 212, 0);
+    // A dark line under the yellow one, so that it shows on white paper.
+    for (width, colour) in [(4.0, egui::Color32::from_black_alpha(160)), (2.0, yellow)] {
+        p.rect_stroke(
+            frame,
+            0.0,
+            egui::Stroke::new(width, colour),
+            egui::StrokeKind::Middle,
+        );
+    }
+    for c in [
+        frame.left_top(),
+        frame.right_top(),
+        frame.left_bottom(),
+        frame.right_bottom(),
+    ] {
+        p.circle(
+            c,
+            6.0,
+            yellow,
+            egui::Stroke::new(1.5, egui::Color32::from_black_alpha(200)),
+        );
+    }
+}
+
 /// The act of a key. A held key repeats only the acts that step.
 fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> {
     use egui::Key as K;
     let cast = mode == Mode::Cast;
+    let camera = mode == Mode::Camera;
     let act = match key {
         K::PageUp if cast => Act::Front,
         K::PageDown if cast => Act::Behind,
-        K::Plus | K::Equals if cast => Act::Bigger,
-        K::Minus if cast => Act::Smaller,
+        K::Plus | K::Equals if cast || camera => Act::Bigger,
+        K::Minus if cast || camera => Act::Smaller,
         K::Delete if cast => Act::Remove,
         K::R if cast && shift => Act::TurnLeft,
         K::R if cast => Act::TurnRight,
@@ -350,10 +444,22 @@ fn act_of(key: egui::Key, shift: bool, repeat: bool, mode: Mode) -> Option<Act> 
             | Act::Save
             | Act::Light
     );
+    let camera_act = matches!(
+        act,
+        Act::LastKey
+            | Act::NextKey
+            | Act::SetKey
+            | Act::DeleteKey
+            | Act::Bigger
+            | Act::Smaller
+            | Act::Undo
+            | Act::Save
+    );
     let ok = match mode {
         Mode::Play => play,
         Mode::Puppet => true,
         Mode::Cast => play || cast_act,
+        Mode::Camera => play || camera_act,
     };
     ok.then_some(act)
 }
