@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "web-orb",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        825,
+        850
+      ],
+      "at": [
+        825,
+        850
+      ],
+      "z": 4
+    },
+    {
+      "name": "spider",
+      "file": "parts/spider.png",
+      "parent": "body",
+      "pin": [
+        125,
+        160
+      ],
+      "at": [
+        825,
+        850
+      ],
+      "z": 5,
+      "limit": [
+        -20,
+        20
+      ]
+    }
+  ]
+}
