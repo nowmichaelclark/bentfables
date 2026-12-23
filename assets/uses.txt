@@ -166,6 +166,7 @@ bathtub item
 batter ground right
 beach-photo-long ground
 beagle ground right
+bear-calm cut front
 bear-cub ground left
 bear-cub-standing ground right
 bear-dancing ground right
@@ -469,6 +470,7 @@ flying-fish air right
 flying-fish-gliding air right
 flying-squirrel air left
 flywheel-engine item
+fog-ground air
 football-runner ground left
 forest-front place
 forest-lake place
