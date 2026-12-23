@@ -11079,5 +11079,24 @@
   "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/683221573/original.jpg",
   "crop": "0 0 1 1, then tools/web_key.py",
   "alpha": true
+ },
+ "chipmunk": {
+  "picture": "~/.cache/bentfables/sources/puppets/chipmunk.png",
+  "page": "https://www.inaturalist.org/observations/62253421",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "eastern chipmunk on all fours, Tamias striatus, photo 99715362, with the hind foot and the tail of photo 383789605 (https://www.inaturalist.org/observations/216978815, CC0)",
+  "licence": "CC0",
+  "crop": "tools/shots/chipmunk.py",
+  "mask": "~/.cache/bentfables/sources/puppets/chipmunk-mask.png",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/99715362/original.jpg"
+ },
+ "chipmunk-nut": {
+  "picture": "~/.cache/bentfables/sources/puppets/chipmunk-nut.png",
+  "page": "https://www.inaturalist.org/observations/216978815",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "eastern chipmunk that sits and eats a nut, Tamias striatus, photo 383789605",
+  "licence": "CC0",
+  "model": true,
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/383789605/original.jpg"
  }
 }

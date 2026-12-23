@@ -104,6 +104,8 @@ bg-pea-porch background none 2100 - : the porch of an old wooden house with a ta
 bg-grind-yard background none 1950 - : a yard with trees and a horse, made for the man at the grindstone
 bg-hands-place background none 2100 - : a dark room, made for the knitting hands
 bg-reader-place background none 2100 - : a plain light wall, made for the old reader
+chipmunk ground left
+chipmunk-nut ground left
 attic-beam air
 attic-dark air
 attic-dust air
