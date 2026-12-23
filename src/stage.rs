@@ -238,6 +238,18 @@ impl Stage {
         load_member(m, &format::beside(scene_path, &m.rig), &mut Pictures::new())
     }
 
+    /// Loads some members. Members with the same rig share its pictures.
+    pub fn load_members(
+        scene_path: &Path,
+        members: &[&format::Member],
+    ) -> Result<Vec<StageMember>, String> {
+        let mut pictures = Pictures::new();
+        members
+            .iter()
+            .map(|m| load_member(m, &format::beside(scene_path, &m.rig), &mut pictures))
+            .collect()
+    }
+
     /// Where the pin of a part is in a picture of width `out_w` at time `t`.
     pub fn pin_at(&self, member: usize, part: usize, t: f32, out_w: u32) -> (f32, f32) {
         let m = &self.cast[member];

@@ -13,6 +13,7 @@ mod camera;
 mod cast;
 mod check;
 mod claude;
+mod effects;
 mod joint_view;
 mod library;
 mod moves;

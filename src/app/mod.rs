@@ -22,6 +22,7 @@ mod check_window;
 mod claude;
 mod commons;
 mod cutout;
+mod effects_window;
 mod joint;
 mod key_edit;
 mod library_panel;
@@ -38,7 +39,7 @@ mod window_tests;
 
 use crate::puppet::{self, Act, Session};
 use eframe::egui;
-pub use scenes::root;
+pub use scenes::{root, root_of};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
@@ -80,6 +81,8 @@ struct App {
     show_keys: bool,
     /// The Moves window is open (B-043).
     show_moves: bool,
+    /// The Effects window is open (B-047).
+    show_effects: bool,
     /// The Check window (B-045).
     check: check_window::Check,
     video: video::Video,
@@ -143,6 +146,7 @@ impl App {
             error: None,
             show_keys: false,
             show_moves: false,
+            show_effects: false,
             check: check_window::Check::default(),
             video: video::Video::default(),
             picker: backdrop::Picker::default(),
@@ -418,6 +422,13 @@ impl App {
                 .clicked()
             {
                 self.show_moves = !self.show_moves;
+            }
+            if ui
+                .selectable_label(self.show_effects, "Effects")
+                .on_hover_text("Rain, snow, leaves, smoke, dust and splashes")
+                .clicked()
+            {
+                self.show_effects = !self.show_effects;
             }
             if ui
                 .selectable_label(self.check.open, "Check")
@@ -914,6 +925,11 @@ impl App {
             && let Some(s) = &mut self.session
         {
             self.check.show(&ctx, s);
+        }
+        if self.show_effects
+            && let Some(s) = &mut self.session
+        {
+            self.show_effects = effects_window::show(&ctx, s);
         }
         if self.show_moves
             && let Some(s) = &mut self.session

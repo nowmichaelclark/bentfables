@@ -25,12 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-047 Effects
-
-Rain, snow, falling leaves, dust, smoke, sparks and splashes from the
-real cut pictures (D39). A person picks the effect, the place, the amount
-and the time. `bent scene effect add`. The same seed gives the same frames.
-
 ## B-048 Holes, frames and head changes
 
 A figure can have an opening that hides what is outside of it (a door, a

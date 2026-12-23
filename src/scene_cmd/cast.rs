@@ -3,6 +3,56 @@
 use super::*;
 
 impl Edit {
+    /// `effect add`: rain, snow and others (`effects::add`, B-047).
+    pub(super) fn effect_add(&mut self, word: &str, t: &str, a: &Args) -> Result<String, String> {
+        use crate::effects;
+        let from = self.time(t)? as f32;
+        let or = |name: &str, v: f32| match a.opt(name) {
+            Some(x) => num(x, name).map(|x| x as f32),
+            None => Ok(v),
+        };
+        let d = effects::Do {
+            word: word.to_string(),
+            from,
+            until: match a.opt("until") {
+                Some(t) => self.time(t)? as f32,
+                None => self.length() as f32,
+            },
+            amount: or("amount", 1.0)?,
+            size: or("size", 1.0)?,
+            at: match a.opt("at") {
+                Some(v) => pair(v, "--at")?.map(|x| x as f32),
+                None => [1440.0, 1700.0],
+            },
+            seed: or("seed", 1.0)? as u32,
+        };
+        let scene: format::Scene =
+            serde_json::from_value(self.root.clone()).map_err(|e| e.to_string())?;
+        let mut keys = std::mem::take(self.list("keys"));
+        let path = self.path.clone();
+        let label = effects::add(
+            effects::Target {
+                root: &crate::app::root_of(&path.canonicalize().unwrap_or(path.clone())),
+                scene: &path,
+                cast: self.list("cast"),
+                keys: &mut keys,
+                camera: &scene.camera,
+                length: scene.length,
+                fps: scene.drawn_fps as f32,
+            },
+            &d,
+        )?;
+        *self.list("keys") = keys;
+        Ok(format!("effect: added {label}"))
+    }
+
+    pub(super) fn effect_remove(&mut self, label: &str) -> Result<String, String> {
+        let mut keys = std::mem::take(self.list("keys"));
+        let n = crate::effects::remove(self.list("cast"), &mut keys, label)?;
+        *self.list("keys") = keys;
+        Ok(format!("effect: removed {label} ({n} pieces)"))
+    }
+
     /// `do`: a ready move as plain keys (`moves::apply`, B-043).
     pub(super) fn ready_move(
         &mut self,

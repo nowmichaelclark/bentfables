@@ -20,6 +20,14 @@ pub fn root() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("."))
 }
 
+/// The repo folder of a scene: the folder above it that has `assets/`, or
+/// else `root()`.
+pub fn root_of(scene: &Path) -> PathBuf {
+    let up = scene.ancestors().skip(1);
+    let mut up = up.filter(|d| d.join("assets").is_dir());
+    up.next().map_or_else(root, Path::to_path_buf)
+}
+
 /// The scene files in `root/scenes`, by name, without Claude's copies.
 pub fn list(root: &Path) -> Vec<PathBuf> {
     let mut out: Vec<PathBuf> = std::fs::read_dir(root.join("scenes"))

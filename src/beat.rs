@@ -56,6 +56,10 @@ pub fn hits(scene: &Scene) -> Vec<Hit> {
     let cam = Camera::new(&scene.camera);
     let mut most = vec![0.0f32; n];
     for m in &scene.cast {
+        // A drop of rain is no hit (B-047).
+        if crate::effects::effect_of(&m.name).is_some() {
+            continue;
+        }
         let mut ch = Channels::default();
         for k in &scene.keys {
             if k.who == m.name && k.part.is_none() {

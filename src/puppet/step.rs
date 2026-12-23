@@ -120,7 +120,19 @@ impl Session {
             }
         }
         if self.take.is_none() && input.has(Act::Undo) {
+            let n = self.stage.cast.len();
             self.undo_once()?;
+            if self.stage.cast.len() != n {
+                // Figures came or went, so the picked part (`j`) is of the
+                // old cast. The next step goes on with the new one.
+                let d = (self.playhead * fps + 1e-3).floor() as u32;
+                let d = d.min((length * fps) as u32 - 1);
+                self.t = d as f32 / fps;
+                self.was_down = input.mouse_down;
+                out.redrawn = self.draw(d);
+                self.count_rate(out.redrawn);
+                return Ok(out);
+            }
         }
         if self.take.is_none() && input.has(Act::Save) {
             self.save()?;

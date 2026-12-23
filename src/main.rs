@@ -12,6 +12,7 @@ mod board;
 mod commons;
 mod cut;
 mod doctor;
+mod effects;
 mod library;
 mod moves;
 mod puppet;
@@ -32,7 +33,7 @@ usage: bent                          open the app (the same as bent app)
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
        bent cut mask|parts|sheet|props|bigger <figure>   (bent cut --help)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
-       bent scene list|show|check|key|cast|camera|do|beat|doctor ...   (bent scene --help)
+       bent scene list|show|check|key|cast|camera|do|effect|beat|doctor ...   (bent scene --help)
        bent library find|check ...   (bent library --help)
        bent commons <link> [--no-download]   (bent commons --help)
 
