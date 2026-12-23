@@ -30,26 +30,29 @@ guitar player, a preacher, a logger and a spinner.
   photo looks pasted on (the porch, the potter).
 - Ask of each figure: is this the side that we would really see? Does it do
   only what its picture already does? Look at frames and at a strip.
-- Make one small set, send Mikey the videos, and stop. No second set
-  before his notes. He has not said yet how the four samples feel.
+- The bar is the skunk, a 6. The goal is 9 (D45, `tools/shots/README.md`).
+- Do not wait for notes. Work on one scene at a time until it is there,
+  then take the next one, until Mikey says stop. Any length is right.
+- The conductor marks each scene with fresh eyes and sends Mikey the good
+  ones. New figures and props are welcome at any time.
 - One branch and one draft pull request for each set. Claude merges it when
   the checks are green (D43).
 
 ## B-053 Quiet scenes: forest and weather
 
-About four scenes: woods, animals at rest, wind, leaves, light rain, snow
+Woods, animals at rest, wind, leaves, light rain, snow
 or fog. Each one has another place, light, distance and animal. Do not
 copy the deer sample. Files: new `scenes/quiet-*.scene.json` only.
 
 ## B-054 Quiet scenes: water and birds
 
-About four scenes: a marsh, a pond, a creek or the sea, with wading birds,
-frogs, fish or turtles. Do not copy the heron sample. It starts after
-Mikey's notes on B-053. Files: new `scenes/quiet-*.scene.json` only.
+Scenes at a marsh, a pond, a creek or the sea, with wading birds,
+frogs, fish or turtles. Do not copy the heron sample. It follows B-053
+in the same thread. Files: new `scenes/quiet-*.scene.json` only.
 
 ## B-055 Quiet scenes: everyday people
 
-About four simple vignettes of people at work, at rest and at home. No
+Simple vignettes of people at work, at rest and at home. No
 jokes. It uses the people that B-056 found, and old ones only if they fit.
 Files: new `scenes/quiet-*.scene.json` only.
 

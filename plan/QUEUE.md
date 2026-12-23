@@ -11,7 +11,7 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **The quiet scenes** (D44) run now: B-053 and B-056 first. A conductor thread opens B-054 and B-055 later. At most two threads run at once. Each one stops after its first small set and waits for Mikey's notes.
+- **The quiet scenes** (D44, D45) run until Mikey says stop. One thread does B-053 and then B-054. The other does B-056 and then B-055. A conductor thread marks each scene and sends Mikey the good ones.
 - The tools of D41 are all in the app (B-041 to B-052, `app-tools.md`).
 - **The short scenes** (`scenes/shot-*`, 241 of them) are opened and changed with `scenes.md`, and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat (`bent scene beat snap`). New scenes can start now, in small sets made with the app's own tools.
 - Mikey gives marks and notes on the Board page. Read them with `bent board notes`.
@@ -32,7 +32,7 @@ The four avenues of the quiet scenes (D44). Two at once, at most. Only B-056 cha
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-053 | Quiet scenes: forest and weather, about four | the default, medium | **ready**, waits for Mikey's notes |
+| B-053 | Quiet scenes: forest and weather | the default, medium | **ready** |
 | B-056 | New material: calm people, plants for the front, resting animals, the backs of hands | the default, medium | **ready** |
-| B-054 | Quiet scenes: water and birds, about four | the default, medium | waiting on B-053 |
-| B-055 | Quiet scenes: everyday people, about four | the default, medium | waiting on B-056 |
+| B-054 | Quiet scenes: water and birds | the default, medium | waiting on B-053 |
+| B-055 | Quiet scenes: everyday people | the default, medium | waiting on B-056 |
