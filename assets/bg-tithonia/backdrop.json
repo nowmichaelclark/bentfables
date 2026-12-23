@@ -1,0 +1,24 @@
+{
+  "name": "bg-tithonia",
+  "source": {
+    "path": "~/.cache/bentfables/sources/tithonia-empty.png",
+    "page": "https://www.inaturalist.org/observations/346221458",
+    "author": "an iNaturalist observer (no rights reserved)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "c9433b6b0f40fdd643537f95affcac63ebfdf896a1199be4936d537665c2519c"
+  },
+  "crop": [
+    0,
+    0,
+    2048,
+    1536
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}
