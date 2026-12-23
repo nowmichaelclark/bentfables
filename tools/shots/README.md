@@ -21,6 +21,21 @@ change. `plan/app-tools.md` says which of these steps move into the app.
 5. Fix and look again, at most 3 rounds. Then write the mark with `bent board mark`.
 6. `bent tidy` lists cut pictures that no scene uses (B-050).
 
+## Quiet scenes (D44)
+
+Mikey likes many of the shots, but they have "too much cartoon logic". The
+next scenes feel natural. Look at `scenes/quiet-*` first.
+
+- **With the grain:** a figure does what its picture already does. A deer
+  that grazes keeps grazing. A cat with a tail that hangs down sits on a rail.
+- **The side that we would see:** the back of a hand that slaps, not its palm.
+- **One place, one figure, small movements:** breath, a look, a step, the wind.
+  Long pauses are right, also when `bent scene doctor` says "almost nothing moves".
+- **A story is not needed.** No joke, no giant hand, no change into another thing.
+- **Look through something:** leaves or reeds in front, close to the camera.
+- **The quiet copy** of a background (`bg-quiet`) is like mist, and an ink
+  figure stands out on it. Hide cut feet in leaves or reeds.
+
 ## The scale (D40)
 
 A mark is the sum of five marks from 0 to 2:

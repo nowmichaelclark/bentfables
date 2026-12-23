@@ -12,7 +12,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D6 | No AI-generated pictures. | Mikey, 2026-12-07 |
 | D7 | The first videos need no music. Mikey can add music himself when he uploads them to YouTube. The Ballad Falls music (B-002) comes later. | Mikey, 2026-12-07 |
 | D8 | Each video has its own feel. The first video is gentle and looks somewhat natural: a skunk lies among fallen leaves, opens its mouth and moves its paws, legs or belly a little. | Mikey, 2026-12-07 |
-| D9 | The YouTube videos are 4:3 at 4K, 30 fps, in high quality. Mikey's export settings show the target (`tech.md`, "Output"). The settings can change. | Mikey, 2026-12-07 |
+| D9 | The YouTube videos are 4:3 at 4K, 30 fps, in high quality. The settings are in `tech.md`, "Output", and can change. | Mikey, 2026-12-07 |
 | D10 | Tools are written in Rust where a good Rust option exists, to keep them fast and light on the laptop. Python stays only where Rust has no good option (for example the one-time PyTorch export of a model). | Mikey, 2026-12-08 |
 | D11 | The skunk video uses 30 drawn fps ("Let's stick with 30fps for now"). | Mikey, 2026-12-08 |
 | D12 | Puppet keyframes are pose by pose: Mikey pauses the scene, sets the pose of a part, and sets a key at that time. | Mikey, 2026-12-08 |
@@ -22,12 +22,12 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D16 | Claude sets the first joint limits of a puppet, and Mikey can change them easily in the app. | Mikey, 2026-12-08 |
 | D17 | The white hair edge in the skunk v4 video (B-015) is good enough for now. Some white still shows on the fine hairs. Make it better later ("I would love for it to be even better at some point"). | Mikey, 2026-12-09 |
 | D18 | A hole under a cut part (for example an arm cut out of the chest) gets a paper patch. The app picks a first colour from the pixels around the cut, and Mikey can change it with a colour picker. A part can also keep its hole ("allowing a hole as well might make sense in some instances"). | Mikey, 2026-12-09 |
-| D19 | The app has a joint viewport: a panel beside the 4:3 stage that shows the picked joint's part up close, apart from the scene that plays. | Mikey, 2026-12-09 |
-| D20 | The app gets a full timeline under the stage, the full width of the window. It shows every key. Mikey can show one joint alone, or one kind of key. | Mikey, 2026-12-10 |
-| D21 | When Claude changes a scene that Mikey has open, Claude's version is a separate copy. Mikey can go back and forth between his version and Claude's easily. | Mikey, 2026-12-10 |
+| D19 | The app has a joint viewport beside the stage: the picked joint's part up close. | Mikey, 2026-12-09 |
+| D20 | The app gets a full timeline under the stage. It shows every key, one joint alone, or one kind of key. | Mikey, 2026-12-10 |
+| D21 | When Claude changes a scene that Mikey has open, Claude's version is a separate copy. Mikey can switch between them. | Mikey, 2026-12-10 |
 | D22 | Auto-keying is a mode that Mikey turns on and off. When it is off, no pose is saved, and he can move and turn parts freely, also while the scene plays, "so I can just play around". This adds to D12. | Mikey, 2026-12-10 |
 | D23 | Mikey can pose the joints in the joint viewport (D19), not only look at them. | Mikey, 2026-12-10 |
-| D24 | Tonight's run (done): the timeline rows and Claude's new tools. | Mikey, 2026-12-10 |
+| D24 | Done: the timeline rows and `bent scene`. | Mikey, 2026-12-10 |
 | D25 | Prose uses American English, as in Ballad Falls, Broken Friends and the hub ("Add it to all three"). Identifiers and data fields keep their spelling. | Mikey, 2026-12-11 |
 | D26 | One-part figures (props, such as the leaves) can be picked and posed in the app, apart from the puppets, so that "we don't have to press tab hundreds of times". Claude's pick: Tab steps through the puppets, P through the props (Shift goes back). | Mikey, 2026-12-16 (the keys: Claude) |
 | D27 | A drag in Cast mode while the scene plays records move keys of the whole puppet (a take, as in Puppet mode), "but only if autokeying is turned on". With auto-key off, or while paused, the drag places the puppet for the whole scene, as before. | Mikey, 2026-12-16 |
@@ -46,7 +46,8 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D41 | "Any tools or techniques" that Claude uses go into the app, for "humans using the app" and for Claude (`plan/app-tools.md`). | Mikey, 2026-12-23 |
 | D42 | The scene file is the original: sessions "can open and edit scenes in the cloud", with no "large mp4 files" (`plan/scenes.md`). | Mikey, 2026-12-23 |
 | D43 | Claude merges its own pull requests when the checks are green: "you don't need to ask me". | Mikey, 2026-12-23 |
+| D44 | More scenes that feel natural: a forest, "simple vignettes of every day people". No story is needed. Less "cartoon logic" and fewer jokes; use each puppet and prop "with the grain". The how: `tools/shots/README.md`. | Mikey, 2026-12-23 |
 
 ## Decided against
 
-None yet. The technical choices are in `tech.md`.
+None yet.
