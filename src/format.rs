@@ -147,6 +147,9 @@ pub struct Member {
     pub on: Option<String>,
     /// The opening that the member shows through (B-048).
     pub inside: Option<Inside>,
+    /// It goes on and on to both sides, and runs past by this many stage
+    /// pixels each second: above 0 to the right, below 0 to the left (B-051).
+    pub run: Option<f32>,
 }
 
 /// An opening: the member shows only inside of it.

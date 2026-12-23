@@ -76,6 +76,29 @@ impl Session {
         self.note = format!("{note} (Z undoes it)");
     }
 
+    /// How fast a member runs past. None: it stands still (B-051).
+    pub fn run_of(&self, who: &str) -> Option<f32> {
+        self.stage.cast[self.stage.member(who)?].run
+    }
+
+    /// Lets member `who` run past, or stops it. A `drag` of the speed is
+    /// one change for Z.
+    pub fn set_run(&mut self, who: &str, speed: Option<f32>, drag: bool) {
+        let group = drag.then(|| format!("{who} runs"));
+        let same = drag && self.scaling == group;
+        let had = self.undo.len();
+        self.tie(&crate::run::text(who, speed), |stage, _, cast, keys, _| {
+            crate::run::set(stage, cast, keys, who, speed).map(|_| ())
+        });
+        if self.undo.len() > had {
+            if same {
+                self.undo.pop();
+                self.unsaved -= 1;
+            }
+            self.scaling = group;
+        }
+    }
+
     /// Puts the picked figure on a part (`man/head`), or takes it off.
     pub fn put_on(&mut self, host: Option<&str>) {
         let Some(who) = self.move_figure() else {

@@ -136,17 +136,17 @@ The fields of a cast member:
 
 | Field | Need | Meaning |
 |---|---|---|
-| `name` | yes | A name that is unique in the cast. Keys use it. |
+| `name` | yes | A unique name. Keys use it. |
 | `rig` | yes | The rig file, relative to the scene file. |
-| `at` | no | Where the figure's space starts, in stage pixels. Default `[0, 0]`. |
+| `at` | no | Where the figure starts, in stage pixels. Default `[0, 0]`. |
 | `turn` | no | Degrees. Default 0. |
 | `scale` | no | One number or `[x, y]`. Default 1. |
-| `z` | no | A higher `z` draws on top of a lower one. Default 0. Same `z`: the order in the cast list. Inside a figure, the parts use the rig's `z`. |
-
+| `z` | no | A higher `z` draws on top of a lower one. Default 0. Same `z`: the order in the cast list. Inside a figure, the rig's `z` counts. |
 | `pin` | no | The point of the figure that stands on `at`, in the figure's pixels (its feet, say). The member turns and scales around it. Default `[0, 0]`. |
 | `depth` | no | How much the camera moves the member: 1 (default) is the stage, 0.35 is far away, 0 is fixed to the frame. |
 | `on` | no | `man/head`: it sits on that part and moves with it (B-048). `at` and its moves are in the pixels of that part. It has no `depth`, and it hides with the part. |
 | `inside` | no | `{"of": "door", "points": [[x, y], ...]}`: it shows only inside these points, in the pixels of the figure `of`. No `of`: stage pixels, with its own `depth`. |
+| `run` | no | It repeats to both sides without end (each second copy mirrored) and moves by this many stage pixels a second (below 0: left) (B-051). |
 
 ### The camera
 

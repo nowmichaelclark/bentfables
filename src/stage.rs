@@ -74,6 +74,8 @@ pub struct StageMember {
     /// The member and the part that it sits on (B-048).
     pub on: Option<(String, String)>,
     pub inside: Option<format::Inside>,
+    /// It repeats to both sides and runs past, in stage pixels a second (B-051).
+    pub run: Option<f32>,
 }
 
 pub struct Stage {
@@ -262,7 +264,12 @@ impl Stage {
     /// sits on another one. None if no part shows.
     pub fn bounds(&self, mi: usize, t: f32) -> Option<[f32; 4]> {
         let (world, visible) = self.pose(mi, t, Transform::identity());
-        box_of(&self.cast[mi], &world, &visible)
+        let mut b = box_of(&self.cast[mi], &world, &visible)?;
+        if self.cast[mi].run.is_some() {
+            // Its copies fill the frame from side to side.
+            (b[0], b[2]) = (0.0, format::STAGE_W);
+        }
+        Some(b)
     }
 
     /// The box around part `pi` and its children in the frame.
@@ -497,11 +504,27 @@ impl Stage {
     /// Draws one cast member at time `t` on top of `pix`.
     pub fn draw_member(&self, mi: usize, t: f32, pix: &mut Pixmap) {
         let m = &self.cast[mi];
-        let (world, visible) = self.pose(mi, t, self.view_of(pix.width()));
+        let view = self.view_of(pix.width());
         let mask = self.opening(mi, t, pix.width(), pix.height());
-        for &i in &m.draw_order {
-            if visible[i] {
-                draw_look(&m.parts[i].look, world[i], self.quality, mask.as_ref(), pix);
+        let size = [pix.width() as f32, pix.height() as f32];
+        let mut one = |world: &[Transform], visible: &[bool]| {
+            for &i in &m.draw_order {
+                if visible[i] {
+                    draw_look(&m.parts[i].look, world[i], self.quality, mask.as_ref(), pix);
+                }
+            }
+        };
+        if m.run.is_none() {
+            let (world, visible) = self.pose(mi, t, view);
+            one(&world, &visible);
+            return;
+        }
+        let (outside, shows) = self.outside(mi, t, view);
+        let live = self.live_for(mi);
+        for copy in copies(m, t, outside, &live, size) {
+            let (world, visible) = pose_member(m, t, copy, &live);
+            if shows {
+                one(&world, &visible);
             }
         }
     }
@@ -687,6 +710,16 @@ impl StageMember {
         off
     }
 
+    /// The box around all the parts at rest, through `base`.
+    fn rest_box(&self, base: Transform) -> Option<[f32; 4]> {
+        let mut world = Vec::with_capacity(self.parts.len());
+        for p in &self.parts {
+            let up = p.parent.map_or(base, |i: usize| world[i]);
+            world.push(up.pre_translate(p.at[0] - p.pin[0], p.at[1] - p.pin[1]));
+        }
+        box_of(self, &world, &vec![true; self.parts.len()])
+    }
+
     /// `view` with the camera before it, as this member sees it.
     pub fn through_camera(&self, t: f32, view: Transform) -> Transform {
         if self.cam.is_empty() {
@@ -740,6 +773,7 @@ impl StageMember {
     pub fn is_still(&self) -> bool {
         let camera_moves = !self.cam.is_empty() && self.depth != 0.0;
         !camera_moves
+            && self.run.is_none_or(|v| v == 0.0)
             && self.on.is_none()
             && self.inside.as_ref().is_none_or(|i| i.of.is_none())
             && self.parts.len() == 1
@@ -762,6 +796,51 @@ impl StageMember {
     pub fn part(&self, name: &str) -> Option<usize> {
         self.parts.iter().position(|p| p.name == name)
     }
+}
+
+/// At most this many copies of a member are drawn side by side.
+const COPIES: usize = 200;
+
+/// The places of the copies of a running member that a picture of `size`
+/// shows, as what is outside of each (B-051). Each second copy is mirrored,
+/// so that the same edges meet and no line shows.
+fn copies(
+    m: &StageMember,
+    t: f32,
+    outside: Transform,
+    live: &[Live],
+    size: [f32; 2],
+) -> Vec<Transform> {
+    let base = member_base(m, t, Transform::identity(), live);
+    let (Some(b), Some(back)) = (m.rest_box(base), outside.invert()) else {
+        return Vec::new();
+    };
+    let (w, middle) = (b[2] - b[0], (b[0] + b[2]) / 2.0);
+    if w < 1.0 {
+        return Vec::new();
+    }
+    // What the picture shows, in the space that the member stands in.
+    let mut p = [[0.0, 0.0], [size[0], 0.0], [0.0, size[1]], size]
+        .map(|[x, y]| tiny_skia::Point::from_xy(x, y));
+    back.map_points(&mut p);
+    let lo = p.iter().map(|p| p.x).fold(f32::INFINITY, f32::min);
+    let hi = p.iter().map(|p| p.x).fold(f32::NEG_INFINITY, f32::max);
+    // Each copy is 1.5 pixels of the picture wider, so that no paper shows
+    // between two soft edges.
+    let pixel = outside.sx.hypot(outside.ky).max(1e-6);
+    let wide = 1.0 + 1.5 / (pixel * w);
+    let first = ((lo - b[2]) / w).ceil() as i32;
+    let last = ((hi - b[0]) / w).floor() as i32;
+    (first..=last)
+        .take(COPIES)
+        .map(|i| {
+            let flip = if i.rem_euclid(2) == 1 { -wide } else { wide };
+            outside
+                .pre_translate(middle + i as f32 * w, 0.0)
+                .pre_scale(flip, 1.0)
+                .pre_translate(-middle, 0.0)
+        })
+        .collect()
 }
 
 /// The box around the parts that show.
@@ -824,8 +903,9 @@ fn pose_with(ch: &Channels, t: f32, me: Option<usize>, live: &[Live]) -> (f32, [
 /// is the camera, or the part that it sits on (`Stage::outside`).
 fn member_base(m: &StageMember, t: f32, outside: Transform, live: &[Live]) -> Transform {
     let (turn, mv, sc) = pose_with(&m.ch, t, None, live);
+    let run = m.run.unwrap_or(0.0) * t;
     outside
-        .pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
+        .pre_translate(m.at[0] + mv[0] + run, m.at[1] + mv[1])
         .pre_concat(Transform::from_rotate(m.turn + turn))
         .pre_scale(m.scale[0] * sc[0], m.scale[1] * sc[1])
         .pre_translate(-m.pin[0], -m.pin[1])
@@ -1043,6 +1123,7 @@ fn load_member(
             (who.to_string(), part.to_string())
         }),
         inside: m.inside.clone(),
+        run: m.run,
         cam: Arc::default(),
     })
 }

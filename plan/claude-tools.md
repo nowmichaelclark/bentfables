@@ -1,6 +1,6 @@
 # Claude's tools
 
-Commands to read and edit the files (D24). The file formats are in `format.md`.
+Commands to read and edit the files (`format.md`, D24).
 
 ## `bent scene`: read and edit a scene (B-038)
 
@@ -17,6 +17,7 @@ bent scene cast move <scene> <name> <X,Y> [--scale S] [--z Z]
 bent scene cast turn <scene> <name> <degrees>
 bent scene cast remove <scene> <name>
 bent scene cast depth <scene> <name> <depth>
+bent scene cast run <scene> <name> <speed>|none
 bent scene camera add <scene> <time> [--at X,Y] [--zoom Z] [--ease E]
 bent scene camera move <scene> <time> <new time>
 bent scene camera delete <scene> <time>
@@ -100,15 +101,14 @@ bent scene check scenes/s.scene.json
 the name, what it can do and the rig file of each figure that fits. `bent library --help` has the kinds. `bent library check` finds
 puppets with no line in `assets/uses.txt`.
 
-`bent scene check` also prints `look:` lines. Look there.
-They are not errors.
+`bent scene check` also prints `look:` lines. They are not errors.
 
 ## `bent scene do`: ready moves (B-043)
 
 `bent scene do <scene> <who> hop b3 --by 400,0 --strength 1.5` writes a
 move as plain keys (label `hop-1`), from that time on. The moves are hop,
 land, ready, twice, shake, sway, drift, fall, slide and breathe. The figure
-moves on its feet. A move replaces the keys of its own time only.
+moves on its feet. A move replaces only the keys of its time.
 
 ## `bent scene doctor`: faults (B-045)
 

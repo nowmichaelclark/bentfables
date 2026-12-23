@@ -25,14 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-051 A background that repeats
-
-For a chase, the background goes on and on behind a runner who stays in
-the frame. Now `Shot.scroll` in `tools/shots/shot.py` does it with keys.
-One `bent scene` command, and one control in the app: the speed and the
-side. The two ends of the picture must not show a line. (It was a part
-of B-042.)
-
 ## B-052 The puppets from their text file
 
 `tools/puppets.py joint` reads `assets/puppets.spec.txt` and makes the

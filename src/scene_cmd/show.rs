@@ -83,7 +83,7 @@ pub fn show_only(path: &Path, only: Option<&str>) -> Result<String, String> {
         let m = &cast[i];
         let name = m["name"].as_str().unwrap_or("?").to_string();
         let mut line = format!("  {name}: rig {}", m["rig"].as_str().unwrap_or("?"));
-        for f in ["at", "turn", "scale", "z", "pin", "depth"] {
+        for f in ["at", "turn", "scale", "z", "pin", "depth", "run"] {
             if let Some(v) = m.get(f) {
                 line += &format!(", {f} {}", n(v));
             }

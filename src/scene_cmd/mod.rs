@@ -40,6 +40,7 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
        bent scene cast turn <scene> <name> <degrees>
        bent scene cast remove <scene> <name>
        bent scene cast depth <scene> <name> <depth>
+       bent scene cast run <scene> <name> <speed>|none
        bent scene do <scene> <who> <move> <time> [--by X,Y] [--length S] [--strength F]
        bent scene cast on <scene> <who> <figure>/<part> [--time T]
        bent scene cast off <scene> <who> [--time T]
@@ -68,6 +69,8 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
   <move>        hop, land, ready, twice, shake, sway, drift, fall, slide, breathe
   --by X,Y      hop, drift: how far it goes, in stage pixels (400,0 is to the right)
   --length S    do: how long the move is; --strength F: 1 is normal
+  <speed>       the background goes on and on and runs past, in stage pixels a second:
+                900 to the right, -900 to the left; none: it stands still
   <depth>       1 moves with the camera, 0.35 is far away, 0 is fixed
   --ease E      step, linear or inout (default inout, as a pose key of the app)
   --take LABEL  the label of the key (default <part>-pose, as the app)
@@ -123,6 +126,13 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         ["cast", "move", scene, name, at] => edit(scene, &a, |s| s.cast_move(name, at, &a)),
         ["cast", "turn", scene, name, turn] => edit(scene, &a, |s| s.cast_turn(name, turn)),
         ["cast", "remove", scene, name] => edit(scene, &a, |s| s.cast_remove(name)),
+        ["cast", "run", scene, who, v] => edit(scene, &a, |s| {
+            let v = match *v {
+                "none" => None,
+                v => Some(num(v, "speed")? as f32),
+            };
+            s.together(&a, |st, c, k, _| crate::run::set(st, c, k, who, v))
+        }),
         ["cast", "depth", scene, name, d] => edit(scene, &a, |s| s.cast_depth(name, d)),
         ["doctor", scene] => {
             let path = Path::new(scene);
