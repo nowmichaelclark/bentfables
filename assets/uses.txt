@@ -97,6 +97,7 @@ bg-graveyard-night background none 2000 - : white trees and tall gravestones beh
 bg-rail-fence-night background none 1950 - : split-rail fences before a farmhouse, at night
 bg-covered-bridge-night background none 1800 - : an old covered bridge in the woods, at night
 bg-whittler-wall background none 1950 - : a clapboard house wall in the sun, with a tub and a hen, made for the whittler
+bg-girl-wall background none 2000 - : an old stone and brick wall, a bright street behind it, made for the knitting girl
 farm-hills background across 1500 - : drawn open hills
 farm-yard background across 1640 - : a drawn yard to lay before a far view
 

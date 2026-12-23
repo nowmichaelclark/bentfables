@@ -28,6 +28,7 @@ def pts(text):
 
 def lid(line):
     head, shift, outline = (s.strip() for s in line.split(":"))
+    shift, dim = [*shift.split(), "1"][:2]
     figure, name, parent, z = head.split()
     d = ROOT / "assets" / figure
     rig_path = d / f"{figure}.rig.json"
@@ -50,7 +51,7 @@ def lid(line):
         sys.exit(f"{figure}/{name}: the fur is not all inside {parent}: change dx,dy")
     shape = Image.new("L", fur.size, 0)
     ImageDraw.Draw(shape).polygon([(x - x0, y - y0) for x, y in eye], fill=255)
-    out = Image.merge("LA", (fur.getchannel("L"), shape.filter(ImageFilter.GaussianBlur(soft))))
+    out = Image.merge("LA", (fur.getchannel("L").point(lambda v: round(v * float(dim))), shape.filter(ImageFilter.GaussianBlur(soft))))
     file = f"parts/{name}.png"
     out.save(d / file, optimize=True)
     top = min(p[1] for p in eye)

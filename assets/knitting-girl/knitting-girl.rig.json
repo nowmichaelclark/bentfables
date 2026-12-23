@@ -6,11 +6,11 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        1224,
+        1647,
         1756
       ],
       "at": [
-        1992,
+        2415,
         3352
       ],
       "z": 4
@@ -50,6 +50,54 @@
         -2,
         3
       ]
+    },
+    {
+      "name": "hand_right",
+      "file": "parts/hand_right.png",
+      "parent": "body",
+      "pin": [
+        240,
+        646
+      ],
+      "at": [
+        1979,
+        1459
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "lid_left",
+      "file": "parts/lid_left.png",
+      "parent": "head",
+      "pin": [
+        131,
+        7
+      ],
+      "at": [
+        399,
+        794
+      ],
+      "z": 8,
+      "hidden": true
+    },
+    {
+      "name": "lid_right",
+      "file": "parts/lid_right.png",
+      "parent": "head",
+      "pin": [
+        122,
+        7
+      ],
+      "at": [
+        723,
+        725
+      ],
+      "z": 8,
+      "hidden": true
     }
   ]
 }
