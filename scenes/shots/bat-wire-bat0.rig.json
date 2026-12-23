@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "bat-wire-bat0",
+ "parts": [
+  {
+   "name": "p",
+   "file": "bat-wire-bat0-p.png",
+   "pin": [
+    574.5,
+    226.5
+   ],
+   "at": [
+    596.5,
+    246.5
+   ],
+   "z": 0
+  }
+ ]
+}

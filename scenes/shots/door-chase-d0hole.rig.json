@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "door-chase-d0hole",
+ "parts": [
+  {
+   "name": "p",
+   "file": "door-chase-d0hole-p.png",
+   "pin": [
+    281.5,
+    1408
+   ],
+   "at": [
+    291.5,
+    1418
+   ],
+   "z": 0
+  }
+ ]
+}

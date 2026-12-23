@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "comb-eyes-i13",
+ "parts": [
+  {
+   "name": "p",
+   "file": "comb-eyes-i13-p.png",
+   "pin": [
+    265,
+    258
+   ],
+   "at": [
+    673,
+    290
+   ],
+   "z": 0
+  }
+ ]
+}

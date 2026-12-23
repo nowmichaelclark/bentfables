@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "window-hands-lady",
+ "parts": [
+  {
+   "name": "p",
+   "file": "window-hands-lady-p.png",
+   "pin": [
+    129,
+    315
+   ],
+   "at": [
+    150,
+    330
+   ],
+   "z": 0
+  }
+ ]
+}

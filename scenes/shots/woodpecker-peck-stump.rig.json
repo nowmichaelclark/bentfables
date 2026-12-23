@@ -1,0 +1,58 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "woodpecker-peck-stump",
+ "parts": [
+  {
+   "name": "stump0",
+   "file": "woodpecker-peck-stump-stump0.png",
+   "pin": [
+    589,
+    22.88285714285712
+   ],
+   "at": [
+    600,
+    1554.8828571428571
+   ],
+   "z": 0
+  },
+  {
+   "name": "stump1",
+   "file": "woodpecker-peck-stump-stump1.png",
+   "pin": [
+    589,
+    22.88285714285712
+   ],
+   "at": [
+    600,
+    1554.8828571428571
+   ],
+   "z": 1
+  },
+  {
+   "name": "stump2",
+   "file": "woodpecker-peck-stump-stump2.png",
+   "pin": [
+    589,
+    22.88285714285712
+   ],
+   "at": [
+    600,
+    1554.8828571428571
+   ],
+   "z": 2
+  },
+  {
+   "name": "stump3",
+   "file": "woodpecker-peck-stump-stump3.png",
+   "pin": [
+    589,
+    22.88285714285712
+   ],
+   "at": [
+    600,
+    1554.8828571428571
+   ],
+   "z": 3
+  }
+ ]
+}

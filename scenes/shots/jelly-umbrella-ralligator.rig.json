@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "jelly-umbrella-ralligator",
+ "parts": [
+  {
+   "name": "p",
+   "file": "jelly-umbrella-ralligator-p.png",
+   "pin": [
+    331.0,
+    135.5
+   ],
+   "at": [
+    351.0,
+    166.5
+   ],
+   "z": 0
+  }
+ ]
+}

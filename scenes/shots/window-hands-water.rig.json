@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "window-hands-water",
+ "parts": [
+  {
+   "name": "p",
+   "file": "window-hands-water-p.png",
+   "pin": [
+    74,
+    0
+   ],
+   "at": [
+    75,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

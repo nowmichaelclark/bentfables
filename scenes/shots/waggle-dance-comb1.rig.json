@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "waggle-dance-comb1",
+ "parts": [
+  {
+   "name": "p",
+   "file": "waggle-dance-comb1-p.png",
+   "pin": [
+    466.0,
+    596.0
+   ],
+   "at": [
+    466.0,
+    596.0
+   ],
+   "z": 0
+  }
+ ]
+}

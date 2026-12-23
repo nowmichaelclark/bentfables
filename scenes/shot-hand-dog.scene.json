@@ -13,8 +13,8 @@
   {"name": "theatre-front", "rig": "../assets/theatre-front/theatre-front.rig.json", "at": [-121.82, -745.8], "turn": 0, "scale": [1.224, 1.224], "z": 6},
   {"name": "beast", "rig": "shots/hand-dog-beast.rig.json", "at": [627.51, 2112.62], "turn": 0.01, "scale": [1.6828, 1.6828], "z": 2},
   {"name": "scotch-terrier", "rig": "../assets/scotch-terrier/scotch-terrier.rig.json", "at": [3775.15, 1418.29], "turn": 0.0, "scale": [-0.89196, 0.89196], "z": 8},
-  {"name": "hand-fingers-up", "rig": "../assets/hand-fingers-up/hand-fingers-up.rig.json", "at": [129.6, 1757.93], "turn": 0.0, "scale": [1.10596, 1.10596], "z": 9},
-  {"name": "hand-fingers-up_", "rig": "../assets/hand-fingers-up/hand-fingers-up.rig.json", "at": [2750.4, 1757.93], "turn": -0.0, "scale": [-1.10596, 1.10596], "z": 9}
+  {"name": "hand-fingers-up", "rig": "../assets/hand-fingers-up/hand-fingers-up.rig.json", "at": [0.0, 1757.93], "turn": 0.0, "scale": [1.10596, 1.10596], "z": 9},
+  {"name": "hand-fingers-up_", "rig": "../assets/hand-fingers-up/hand-fingers-up.rig.json", "at": [2880.0, 1757.93], "turn": -0.0, "scale": [-1.10596, 1.10596], "z": 9}
  ],
  "keys": [
   {"t": 0.0, "who": "back", "move": [0.0, 0.0], "scale": [1.0, 1.0], "turn": 0, "ease": "step", "take": "camera"},
