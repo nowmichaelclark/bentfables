@@ -10930,5 +10930,55 @@
   "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12063u.tif",
   "model": true,
   "crop": ".12 .02 .88 .915"
+ },
+ "prang-squirrel": {
+  "picture": "~/.cache/bentfables/sources/puppets/prang-squirrel.png",
+  "page": "https://www.loc.gov/pictures/item/2017660730/",
+  "author": "L. Prang & Co. (Library of Congress)",
+  "what": "gray squirrel sitting with a nut, from \"Gray squirrel, Northern gray, Sciurus migratorius\" (1874), colour lithograph; rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12049u.tif",
+  "crop": ".06 .01 .91 .885",
+  "model": true
+ },
+ "prang-woodchuck": {
+  "picture": "~/.cache/bentfables/sources/puppets/prang-woodchuck.png",
+  "page": "https://www.loc.gov/pictures/item/2017660742/",
+  "author": "L. Prang & Co. (Library of Congress)",
+  "what": "woodchuck sitting up, from \"Woodchuck - Arctomys monax\" (1874), colour lithograph; rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12061u.tif",
+  "crop": ".065 .06 .975 .905",
+  "model": true
+ },
+ "prang-seal": {
+  "picture": "~/.cache/bentfables/sources/puppets/prang-seal.png",
+  "page": "https://www.loc.gov/pictures/item/2017660724/",
+  "author": "L. Prang & Co. (Library of Congress)",
+  "what": "harbor seal lying on a rock, from \"Common harbor seal - Phoca vitulina linn\" (1874), colour lithograph; rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12043u.tif",
+  "crop": ".025 .35 .98 .82",
+  "model": true
+ },
+ "prang-snipe": {
+  "picture": "~/.cache/bentfables/sources/puppets/prang-snipe.png",
+  "page": "https://www.loc.gov/pictures/item/2017660746/",
+  "author": "L. Prang & Co. (Library of Congress)",
+  "what": "snipe standing, from \"1. Wilson's snipe. 2. American woodcock\" (1874), colour lithograph; rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12078u.tif",
+  "crop": ".06 .04 .635 .73",
+  "model": true
+ },
+ "prang-woodcock": {
+  "picture": "~/.cache/bentfables/sources/puppets/prang-woodcock.png",
+  "page": "https://www.loc.gov/pictures/item/2017660746/",
+  "author": "L. Prang & Co. (Library of Congress)",
+  "what": "woodcock standing, from \"1. Wilson's snipe. 2. American woodcock\" (1874), colour lithograph; rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/pga/12000/12078u.tif",
+  "crop": ".31 .26 .95 .84",
+  "model": true
  }
 }

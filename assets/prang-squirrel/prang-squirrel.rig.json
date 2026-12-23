@@ -1,0 +1,178 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prang-squirrel",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        1049,
+        752
+      ],
+      "at": [
+        277,
+        2814
+      ],
+      "z": 0,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "tail_2",
+      "file": "parts/tail_2.png",
+      "parent": "tail",
+      "pin": [
+        404,
+        1205
+      ],
+      "at": [
+        306,
+        82
+      ],
+      "z": 1,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "tail_3",
+      "file": "parts/tail_3.png",
+      "parent": "tail_2",
+      "pin": [
+        434,
+        1591
+      ],
+      "at": [
+        409,
+        94
+      ],
+      "z": 2,
+      "limit": [
+        -6,
+        6
+      ]
+    },
+    {
+      "name": "tail_tip",
+      "file": "parts/tail_tip.png",
+      "parent": "tail_3",
+      "pin": [
+        1258,
+        351
+      ],
+      "at": [
+        136,
+        333
+      ],
+      "z": 3,
+      "limit": [
+        -8,
+        8
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1119,
+        1519
+      ],
+      "at": [
+        3166,
+        2406
+      ],
+      "z": 4
+    },
+    {
+      "name": "arms",
+      "file": "parts/arms.png",
+      "parent": "body",
+      "pin": [
+        259,
+        746
+      ],
+      "at": [
+        1755,
+        937
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        4
+      ]
+    },
+    {
+      "name": "ear_far",
+      "file": "parts/ear_far.png",
+      "parent": "head",
+      "pin": [
+        226,
+        267
+      ],
+      "at": [
+        705,
+        268
+      ],
+      "z": 5,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        301,
+        927
+      ],
+      "at": [
+        1636,
+        181
+      ],
+      "z": 6,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "ear_near",
+      "file": "parts/ear_near.png",
+      "parent": "head",
+      "pin": [
+        175,
+        450
+      ],
+      "at": [
+        480,
+        450
+      ],
+      "z": 7,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "head",
+      "pin": [
+        133,
+        10
+      ],
+      "at": [
+        899,
+        395
+      ],
+      "z": 8,
+      "hidden": true
+    }
+  ]
+}

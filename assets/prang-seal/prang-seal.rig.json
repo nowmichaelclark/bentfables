@@ -1,0 +1,88 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "prang-seal",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        2101,
+        764
+      ],
+      "at": [
+        2463,
+        1087
+      ],
+      "z": 4
+    },
+    {
+      "name": "flipper",
+      "file": "parts/flipper.png",
+      "parent": "body",
+      "pin": [
+        343,
+        283
+      ],
+      "at": [
+        3713,
+        982
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        5
+      ]
+    },
+    {
+      "name": "hind",
+      "file": "parts/hind.png",
+      "parent": "body",
+      "pin": [
+        738,
+        446
+      ],
+      "at": [
+        404,
+        998
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        477,
+        838
+      ],
+      "at": [
+        3973,
+        599
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "head",
+      "pin": [
+        86,
+        9
+      ],
+      "at": [
+        1024,
+        241
+      ],
+      "z": 8,
+      "hidden": true
+    }
+  ]
+}
