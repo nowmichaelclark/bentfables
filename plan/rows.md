@@ -25,14 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-049 A new puppet from a drawing
-
-The steps of `tools/puppets.py` in the app and in `bent cut`. The clear
-paper of an ink drawing goes away without a model. A person clicks the
-joints on the picture. A sheet of poses tests the limits. It
-reads and writes `assets/puppets.spec.txt`, so the 1295 figures stay
-repeatable.
-
 ## B-050 Tidy
 
 `bent tidy` and an app page list the pictures that no scene uses and the
@@ -46,3 +38,11 @@ the frame. Now `Shot.scroll` in `tools/shots/shot.py` does it with keys.
 One `bent scene` command, and one control in the app: the speed and the
 side. The two ends of the picture must not show a line. (It was a part
 of B-042.)
+
+## B-052 The puppets from their text file
+
+`tools/puppets.py joint` reads `assets/puppets.spec.txt` and makes the
+1295 figures again. Put it into `bent cut joint`, with its repairs
+(`tighten`, `mend`, `drop_strays`). Done when 20 figures come out with the
+same parts, pixel by pixel. Then the script can go. The ink cut, the joint
+by two clicks and the pose test are done (B-049).

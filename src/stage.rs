@@ -636,6 +636,57 @@ impl StageMember {
         }
     }
 
+    /// Draws the member alone in the middle of `pix`, with room round it, and
+    /// each part turned by `turn` of its name (`bent cut poses`). Returns
+    /// the parts whose pin is not on their own paper, or not on the paper
+    /// of their parent.
+    pub fn draw_turned(&self, turn: &dyn Fn(&str) -> f32, pix: &mut Pixmap) -> Vec<String> {
+        let Some(b) = self.bounds(0.0) else {
+            return Vec::new();
+        };
+        let side = pix.width().min(pix.height()) as f32;
+        let k = side / ((b[2] - b[0]).max(b[3] - b[1]).max(1.0) * 1.25);
+        let view = Transform::from_translate(side / 2.0, side / 2.0)
+            .pre_scale(k, k)
+            .pre_translate(-(b[0] + b[2]) / 2.0, -(b[1] + b[3]) / 2.0);
+        let live: Vec<Live> = (0..self.parts.len())
+            .map(|i| Live {
+                member: 0,
+                part: Some(i),
+                channel: Channel::Turn,
+                v: [turn(&self.parts[i].name), 0.0],
+            })
+            .collect();
+        let (world, visible) = pose_member(self, 0.0, view, &live);
+        let one = |i: usize, pix: &mut Pixmap| {
+            let q = FilterQuality::Bilinear;
+            draw_look(&self.parts[i].look, world[i], q, None, pix);
+        };
+        for &i in self.draw_order.iter().filter(|&&i| visible[i]) {
+            one(i, pix);
+        }
+        let mut off = Vec::new();
+        for (i, p) in self.parts.iter().enumerate() {
+            let Some(up) = p.parent else { continue };
+            let mut pin = [tiny_skia::Point::from_xy(p.pin[0], p.pin[1])];
+            world[i].map_points(&mut pin);
+            // The parent has a round socket there, so look farther out.
+            for (part, far) in [(i, side / 60.0), (up, side / 8.0)] {
+                let mut alone = Pixmap::new(pix.width(), pix.height()).expect("a size");
+                one(part, &mut alone);
+                let w = alone.width();
+                let near = alone.pixels().iter().enumerate().any(|(n, c)| {
+                    let (x, y) = ((n as u32 % w) as f32, (n as u32 / w) as f32);
+                    c.alpha() > 128 && (x - pin[0].x).hypot(y - pin[0].y) <= far.max(3.0)
+                });
+                if !near && !off.contains(&p.name) {
+                    off.push(p.name.clone());
+                }
+            }
+        }
+        off
+    }
+
     /// `view` with the camera before it, as this member sees it.
     pub fn through_camera(&self, t: f32, view: Transform) -> Transform {
         if self.cam.is_empty() {

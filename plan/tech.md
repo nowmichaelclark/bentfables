@@ -175,14 +175,10 @@ then reads the text that the window shows. Use one for each app row:
 its "Done when" can then be tested without Mikey.
 
 - **The tool: egui_kittest 0.38** (MIT OR Apache-2.0), a dev-dependency
-  only, so it is not in `bent`. It has no default features: no GPU, no
-  real window and no pictures of the window. egui runs the frames in
+  only, so it is not in `bent`. No GPU and no real window. egui runs the frames in
   memory. It gives the AccessKit tree, and the test finds each widget in
-  it by its text. The
-  `eframe` feature is not used: it pulls in about 70 more crates (D-Bus,
-  Windows) for no gain.
-- **Cost.** The B-030 test takes 2.2 s and at most 40 MB of RAM
-  (debug build). `cargo test` runs it, so `tools/check.sh` does too.
+  it by its text.
+- `cargo test` runs it, so `tools/check.sh` does too.
 - **How it reaches the app.** `App::new(root)` makes the app.
   `App::show(ui)` draws one frame of the whole window. eframe calls
   `show`. The test calls it too, at the same window size (1320 × 820).
@@ -371,6 +367,10 @@ Cut out > Fix the edge of a figure opens a figure that has a cut.json.
   colour there too.
 
 ## Cut out a puppet in the app, part 2: the parts (B-021)
+
+An ink drawing needs no model (B-049): `bent cut ink` fills the paper from
+the edge up to the ink. The Joint tool gives a part a round end and a pin
+with two clicks. After each cut, `bent cut poses` shows the limits.
 
 The cut-out editor has two steps: "1. The edge" (B-020) and "2. The
 parts". The parts step edits the `parts` list of `cut.json`

@@ -31,7 +31,8 @@ which row puts it into the app.
 | Marks, weak spots, reels with names | Board in the app, `bent board`, `bent reel` | done (B-046) |
 | Rain, snow, leaves, smoke, splashes in number | Effects in the app, `bent scene effect` | done (B-047) |
 | A thing that comes out of a hole, a frame or a page; a head change | Together in the app, `bent scene cast on`, `cast inside`, `change` | done (B-048) |
-| Cut an ink drawing without a model, read points from a grid, joint it, test the limits | `tools/puppets.py` | B-049 |
+| Cut an ink drawing without a model, joint it, test the limits | Cut out in the app, `bent cut ink`, `bent cut poses` | done (B-049) |
+| The 1295 puppets again from `assets/puppets.spec.txt` | `tools/puppets.py joint` | B-052 |
 | Unused cut pictures, figures without a notice | `tools/shots/orphans.py` | B-050 |
 
 ## What we learned (keep this in the app's defaults)

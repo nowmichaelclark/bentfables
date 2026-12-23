@@ -86,3 +86,53 @@ fn a_moved_outline_drops_its_hole() {
     parts.list[1].outline = Outline::Points(vec![(0.0, 0.0), (6.0, 0.0), (0.0, 5.0)]);
     assert!(parts.to_json()[1].get("hole").is_none());
 }
+
+/// Two clicks on a neck (B-049): the part stops at the line with a round
+/// end past it, the hole stops at the line, and the pin is in the middle.
+#[test]
+fn a_joint_makes_a_round_end_and_a_pin() {
+    // A head on a neck: the outline goes down to y 200 past the joint.
+    let pts = [
+        (0.0, 0.0),
+        (100.0, 0.0),
+        (100.0, 90.0),
+        (70.0, 200.0),
+        (30.0, 200.0),
+        (0.0, 90.0),
+    ];
+    for (a, b) in [
+        ((20.0, 150.0), (80.0, 150.0)),
+        ((80.0, 150.0), (20.0, 150.0)),
+    ] {
+        let (all, hole, pin) = with_joint(&pts, a, b).unwrap();
+        assert_eq!(pin, (50.0, 150.0));
+        assert_eq!(hole.len(), 6, "{hole:?}");
+        assert!(hole.iter().all(|p| p.1 <= 150.0 + 1e-6));
+        let low = all.iter().map(|p| p.1).fold(0.0, f64::max);
+        assert!((low - 180.0).abs() < 0.5, "half of 60 past the line: {low}");
+        // The outline does not cross itself: its area is head and half disc.
+        let n = all.len();
+        let area = (0..n).map(|i| {
+            let (p, q) = (all[i], all[(i + 1) % n]);
+            p.0 * q.1 - q.0 * p.1
+        });
+        let area = area.sum::<f64>().abs() / 2.0;
+        let want = 9000.0 + (100.0 + 60.0) / 2.0 * 60.0 + std::f64::consts::PI * 450.0;
+        assert!((area - want).abs() < 60.0, "{area} {want}");
+    }
+    assert!(with_joint(&pts, (0.0, 500.0), (10.0, 500.0)).is_none());
+}
+
+#[test]
+fn the_hole_of_a_joint_goes_into_cut_json_until_the_outline_changes() {
+    let mut p = Parts::from_cut(&json!({"parts": [
+        {"name": "body", "polygon": "rest", "z": 0},
+        {"name": "head", "parent": "body", "pin": [1, 1], "z": 1,
+         "polygon": [[0, 0], [9, 0], [9, 9]]}
+    ]}));
+    p.list[1].hole = Some(vec![(0.0, 0.0), (9.0, 0.0), (9.0, 5.0)]);
+    assert_eq!(p.to_json()[1]["hole"], json!([[0, 0], [9, 0], [9, 5]]));
+    p.list[1].hole = None;
+    p.list[1].outline = Outline::Points(vec![(0.0, 0.0), (9.0, 0.0), (8.0, 9.0)]);
+    assert!(p.to_json()[1].get("hole").is_none());
+}

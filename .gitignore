@@ -7,3 +7,5 @@ __pycache__/
 *.wav
 # Claude's copies of scenes (B-039): scratch, not the source.
 /scenes/*.claude.scene.json
+# The pose test of a puppet (B-049): `bent cut poses` makes it again.
+/assets/*/poses.png
