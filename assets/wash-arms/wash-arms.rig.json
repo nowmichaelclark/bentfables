@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wash-arms",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "z": 4,
+      "pin": [
+        64,
+        73
+      ],
+      "at": [
+        2020,
+        1727
+      ]
+    }
+  ]
+}
