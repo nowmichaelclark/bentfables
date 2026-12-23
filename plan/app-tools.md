@@ -23,7 +23,7 @@ which row puts it into the app.
 |---|---|---|
 | Find a figure by kind, side and subject; know which background fits it | Library in the app, `bent library find`, the `look:` lines of `bent scene check` | done (B-041) |
 | Camera moves: push in, pull back, track, cut, depth of layers | Camera mode of the app, `bent scene camera`, `cast depth` | done (B-042) |
-| Endless background for a chase | `Shot.scroll` | B-051 |
+| Endless background for a chase | Background > Let it run past in the app, `bent scene cast run` | done (B-051) |
 | Hop, squash, get ready, overshoot, shake, sway | Moves in the app, `bent scene do` | done (B-043) |
 | Fewer keys with the same motion | `Shot.thin`; takes are thinned already, and ready moves write few keys | done (B-043) |
 | Hits on the beat of the music | The beat lines and buttons of the timeline, `bent scene beat` | done (B-044) |

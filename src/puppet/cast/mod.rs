@@ -367,6 +367,7 @@ impl Session {
             depth: format::default_depth(),
             on: None,
             inside: None,
+            run: None,
         };
         let mut sm: StageMember = Stage::load_member(&self.scene, &member)?;
         sm.scale = same.unwrap_or([1.0, 1.0]);
@@ -488,6 +489,7 @@ impl Session {
                 (who.to_string(), part.to_string())
             });
             sm.inside = m.inside.clone();
+            sm.run = m.run;
             sm.cam = self.stage.camera.clone();
             cast.push(sm);
         }

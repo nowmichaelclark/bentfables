@@ -56,6 +56,7 @@ picture is the video.
 | "Another puppet" | `bent library find <word>`, then `cast remove` and `cast add` |
 | "Not on the beat" | `bent scene beat snap <scene>` |
 | "Give him a cat's head" | `bent scene change <scene> man/head cat <time>` |
+| "Let them race past the field" | `bent scene cast run <scene> background -900` |
 | "Make it rain" | `bent scene effect add <scene> rain 0` |
 | "Slower music" | the `music` line: `bpm=80` |
 

@@ -16,6 +16,7 @@ mod effects;
 mod library;
 mod moves;
 mod puppet;
+mod run;
 mod scene_cmd;
 mod tidy;
 mod together;

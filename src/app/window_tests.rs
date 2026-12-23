@@ -18,6 +18,7 @@ mod joint_view;
 mod library;
 mod moves;
 mod open_path;
+mod run;
 mod tidy;
 mod together;
 

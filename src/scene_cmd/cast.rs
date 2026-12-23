@@ -200,6 +200,7 @@ impl Edit {
             depth: format::default_depth(),
             on: None,
             inside: None,
+            run: None,
         };
         let mut sm = Stage::load_member(&self.path, &member)?;
         let given = a.opt("scale").map(scale_json).transpose()?;

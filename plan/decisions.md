@@ -27,7 +27,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D21 | When Claude changes a scene that Mikey has open, Claude's version is a separate copy. Mikey can go back and forth between his version and Claude's easily. | Mikey, 2026-12-10 |
 | D22 | Auto-keying is a mode that Mikey turns on and off. When it is off, no pose is saved, and he can move and turn parts freely, also while the scene plays, "so I can just play around". This adds to D12. | Mikey, 2026-12-10 |
 | D23 | Mikey can pose the joints in the joint viewport (D19), not only look at them. | Mikey, 2026-12-10 |
-| D24 | Tonight's run: split `src/puppet.rs` first, then all the timeline rows and all of Claude's new tools (`bent scene`, live reload, a test that drives the app window). | Mikey, 2026-12-10 |
+| D24 | Tonight's run (done): the timeline rows and Claude's new tools. | Mikey, 2026-12-10 |
 | D25 | Prose uses American English, as in Ballad Falls, Broken Friends and the hub ("Add it to all three"). Identifiers and data fields keep their spelling. | Mikey, 2026-12-11 |
 | D26 | One-part figures (props, such as the leaves) can be picked and posed in the app, apart from the puppets, so that "we don't have to press tab hundreds of times". Claude's pick: Tab steps through the puppets, P through the props (Shift goes back). | Mikey, 2026-12-16 (the keys: Claude) |
 | D27 | A drag in Cast mode while the scene plays records move keys of the whole puppet (a take, as in Puppet mode), "but only if autokeying is turned on". With auto-key off, or while paused, the drag places the puppet for the whole scene, as before. | Mikey, 2026-12-16 |
@@ -45,8 +45,8 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D40 | The goal is "hundreds of short scenes that all rate 9/10 or higher", on a harder scale "where 9/10 is really more like a 6/10". Claude's pick: five marks of 0 to 2, in `tools/shots/scores.txt`. | Mikey, 2026-12-22 (the marks: Claude) |
 | D41 | "Any tools or techniques" that Claude uses go into the app, for "humans using the app" and for Claude (`plan/app-tools.md`). | Mikey, 2026-12-23 |
 | D42 | The scene file is the original: sessions "can open and edit scenes in the cloud", with no "large mp4 files" (`plan/scenes.md`). | Mikey, 2026-12-23 |
+| D43 | Claude merges its own pull requests when the checks are green: "you don't need to ask me". | Mikey, 2026-12-23 |
 
 ## Decided against
 
-None yet. The technical choices that are not Mikey's decisions are in
-`tech.md`.
+None yet. The technical choices are in `tech.md`.

@@ -29,6 +29,7 @@ mod library_panel;
 mod moves_window;
 mod new_scene;
 mod parts;
+mod run_window;
 mod scenes;
 mod thumbs;
 mod tidy_window;
@@ -85,6 +86,8 @@ struct App {
     show_moves: bool,
     /// The Effects window is open (B-047).
     show_effects: bool,
+    /// The Run past window is open (B-051).
+    show_run: bool,
     /// The Together window (B-048).
     together: together_window::Together,
     /// The Check window (B-045).
@@ -153,6 +156,7 @@ impl App {
             show_keys: false,
             show_moves: false,
             show_effects: false,
+            show_run: false,
             together: together_window::Together::default(),
             check: check_window::Check::default(),
             tidy: None,
@@ -499,6 +503,14 @@ impl App {
                     && let Err(e) = self.picker.start("A picture for the background")
                 {
                     self.error = Some(e);
+                }
+                let b = egui::Button::new("Let it run past ...");
+                if ui
+                    .add_enabled(has_scene, b)
+                    .on_hover_text("For a chase: the background goes on and on behind the runner")
+                    .clicked()
+                {
+                    self.show_run = true;
                 }
             });
             ui.menu_button("Play", |ui| {
@@ -959,6 +971,11 @@ impl App {
             && let Some(s) = &mut self.session
         {
             self.together.show(&ctx, s);
+        }
+        if self.show_run
+            && let Some(s) = &mut self.session
+        {
+            self.show_run = run_window::show(&ctx, s);
         }
         if self.show_effects
             && let Some(s) = &mut self.session
