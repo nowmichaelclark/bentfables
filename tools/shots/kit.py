@@ -11,7 +11,7 @@
 Beats: `python3 beat.py NAME`. Unused cut pictures: `bent tidy`.
 It needs ffmpeg, Pillow and NumPy, and `cargo build --release` first.
 """
-import collections, pathlib, re, subprocess, sys
+import collections, json, pathlib, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -48,11 +48,13 @@ def grey(n, w, h, fps):
 
 
 def marks():
+    """The view and the mark of each shot, from the Board. Mikey's mark wins."""
+    rows = json.loads((ROOT / "scenes/board.json").read_text())["scenes"]
     m = {}
-    for line in (ROOT / "tools/shots/scores.txt").read_text().splitlines():
-        c = [x.strip() for x in line.split("|")]
-        if len(c) > 3 and not line.startswith("#"):
-            m[c[0]] = (c[1], float(c[3]))
+    for r in rows:
+        mark = r.get("mikey", r.get("claude"))
+        if r["scene"].startswith("shot-") and mark is not None:
+            m[r["scene"][5:]] = (r.get("view", ""), float(mark))
     return m
 
 

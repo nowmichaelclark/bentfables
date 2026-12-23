@@ -10,8 +10,7 @@ change. `plan/app-tools.md` says which of these steps move into the app.
 - One shot is one function. `python3 s8.py leaf-drop` writes a new scene.
   It stops if the scene is there, because the scene file is the original
   (`plan/scenes.md`). `AGAIN=1` writes it again and loses each edit.
-- `scores.txt` has the scale and the old marks. The marks are now in
-  `scenes/board.json` (`bent board`, B-046).
+- The marks are in `scenes/board.json` (`bent board`, B-046).
 
 ## Steps
 
@@ -21,6 +20,20 @@ change. `plan/app-tools.md` says which of these steps move into the app.
 4. `kit.py still NAME` (at most 1 s) and `python3 beat.py NAME`.
 5. Fix and look again, at most 3 rounds. Then write the mark with `bent board mark`.
 6. `bent tidy` lists cut pictures that no scene uses (B-050).
+
+## The scale (D40)
+
+A mark is the sum of five marks from 0 to 2:
+
+- **Pictures:** 2 is all cut from real pictures, in layers. 0 is mostly drawn.
+- **Frame:** 2 is a frame to hang on a wall: a clear subject, depth, light
+  against dark.
+- **Motion:** 2 is weight, timing and small second movements.
+- **Idea:** 2 is a turn or a joke that a viewer tells a friend about.
+- **Finish:** 2 is no fault that a viewer can see.
+
+9 or 10 is ready to publish. 6 is a good test. Under 6: make it again.
+The first marks run up to half a point kind. Mikey's word wins.
 
 ## Rules
 

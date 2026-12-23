@@ -42,7 +42,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D37 | A creature moves in the way that fits it, not mostly with a walk cycle. Scenes also use "overhead shots, medium shots, close ups". | Mikey, 2026-12-22 |
 | D38 | Pictures can come from any site, not only those of D5: "you can use art, pictures, clip art, etc. just have it be free to use stuff". The licence must allow changes and commercial use. D6 stays. | Mikey, 2026-12-22 |
 | D39 | Use real pictures, not drawn shapes, for backgrounds, props and small effects: "I would prefer you not draw things unless you have to as the pictures or art look much better". | Mikey, 2026-12-22 |
-| D40 | The goal is "hundreds of short scenes that all rate 9/10 or higher", on a harder scale "where 9/10 is really more like a 6/10". Claude's pick: five marks of 0 to 2, in `tools/shots/scores.txt`. | Mikey, 2026-12-22 (the marks: Claude) |
+| D40 | The goal is "hundreds of short scenes that all rate 9/10 or higher", on a harder scale "where 9/10 is really more like a 6/10". Claude's pick: five marks of 0 to 2, in `tools/shots/README.md`. | Mikey, 2026-12-22 (the marks: Claude) |
 | D41 | "Any tools or techniques" that Claude uses go into the app, for "humans using the app" and for Claude (`plan/app-tools.md`). | Mikey, 2026-12-23 |
 | D42 | The scene file is the original: sessions "can open and edit scenes in the cloud", with no "large mp4 files" (`plan/scenes.md`). | Mikey, 2026-12-23 |
 | D43 | Claude merges its own pull requests when the checks are green: "you don't need to ask me". | Mikey, 2026-12-23 |

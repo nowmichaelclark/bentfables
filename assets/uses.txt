@@ -1,5 +1,5 @@
 # How to use each figure and each background in a scene (B-040).
-# tools/puppets.py scene FILE.scene.json checks a scene against these lines.
+# `bent scene check` and `bent library check` read these lines.
 #
 # A figure: NAME KIND [FACES]. FACES is the side it looks to: left, right or front.
 # front-left and front-right are seen at an angle. Only a front figure can come
