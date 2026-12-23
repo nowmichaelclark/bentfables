@@ -77,6 +77,8 @@ What worked:
 - **A sunbeam or a moon glow** is 8 to 24 thin sheets of white paper, one
   in the other, each with a low `fade`. One sheet has a hard edge.
 - **Feet:** put them under a water line, or in grass, sticks or fog.
+- Look first for what is already hidden in one good photo. One real place and
+  one small true event beat many layers.
 
 What failed:
 
