@@ -1,0 +1,25 @@
+{
+  "figure": "pea-pod",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pea-pod-flat.png",
+    "page": "https://www.loc.gov/pictures/item/2017736960/",
+    "author": "Lee, Russell, 1903-1986 (Library of Congress)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "7d8616f33393600b922e306c4d179593f62a48a6a57956b4708aa61a75872aee"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false,
+    "jointed": "f5ae281ddad433fc02da4ea0b2a5f50b9b9d564ede001a391443b56fa6d6a4b3"
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ],
+  "trim": null
+}

@@ -835,6 +835,7 @@ partridge ground right
 party-mask item
 passenger-liner water right
 passionflower sprig
+pea-pod item
 pea-sheller cut front-right
 peach sprig
 peach-branch sprig
@@ -971,6 +972,7 @@ poodle-on-stool ground front
 poodle-sitting ground front
 porch place
 porch-rocker item
+porch-rocker-shade flat
 porch-swing ground front
 porcupine ground right
 porpoise water left
