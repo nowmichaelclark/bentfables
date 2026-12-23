@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "gnat-scale-plate",
+ "parts": [
+  {
+   "name": "p",
+   "file": "gnat-scale-plate-p.png",
+   "pin": [
+    463,
+    1281
+   ],
+   "at": [
+    545,
+    1300
+   ],
+   "z": 0
+  }
+ ]
+}

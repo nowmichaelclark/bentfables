@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "family-flash-fl0",
+ "parts": [
+  {
+   "name": "p",
+   "file": "family-flash-fl0-p.png",
+   "pin": [
+    4,
+    3
+   ],
+   "at": [
+    4,
+    3
+   ],
+   "z": 0
+  }
+ ]
+}

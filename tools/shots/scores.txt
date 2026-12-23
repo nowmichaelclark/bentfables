@@ -55,6 +55,9 @@ swing-porch | medium, turning room (for floor-doors) | 2 2 2 1.5 1.5 | 9 | the s
 long-legs | wide, swamp by day | 1.5 2 2 2 1.5 | 9 | only legs in the frame for about 1 s, on purpose
 long-catch | wide, lake | 2 2 2 2 1 | 9 | the water line has a ragged cut edge
 leaf-return | wide, fall | 2 2 2 2 1 | 9 | the last leaf is small on his hat
+lighthouse-hat | wide, beach | 2 2 1.5 2 1.5 | 9 | the smoke scraps are small
+book-flamingo | close, a book | 2 2 1.5 2 1.5 | 9 | the shut book is a plain cloth cover
+peacock-frame | medium, museum wall | 2 2 1.5 2 1.5 | 9 | 0.8 s is nearly still at the start
 rake-face | overhead | 1.9 1.8 1.8 1.8 1.6 | 8.9 | the two heads differ in face and size, so the change still shows
 teapot-boil | slow push in to close-up | 1.9 1.8 1.8 1.8 1.6 | 8.9 | the lid lies a little over the stove edge; the pot and lid cross in the air for a moment
 pie-face | medium close | 1.8 1.8 1.8 1.8 1.7 | 8.9 | the face never changes: only the head and body react
@@ -131,6 +134,12 @@ nest-emu | close-up, pull back, fall pond | 2 2 1.5 2 1 | 8.5 | the feet show be
 dolphin-leap | lake, night | 1.7 1.7 1.7 1.8 1.6 | 8.5 | the first dolphin covers the moon when it hits; the splash is large and stiff
 conductor-storm | field, wide | 1.7 1.7 1.7 1.8 1.6 | 8.5 | the four poses are four different people; the storm goes away in one frame
 nose-diver | sea, side | 1.7 1.7 1.7 1.8 1.6 | 8.5 | the narwhal lies on the water like a card; the splash covers the elephant
+family-flash | medium, light room | 2 1.5 1.5 2 1.5 | 8.5 | the flash is a full white frame; the heads change in one step
+sew-mountain | wide, mountains | 2 1.5 1.5 2 1.5 | 8.5 | the tear is a flat grey field
+map-spill | overhead, table | 2 1.5 1.5 2 1.5 | 8.5 | the edge of the spill is a hard white line
+globe-kick | medium, school | 2 1.5 1.5 2 1.5 | 8.5 | the small body under the globe is hard to read
+two-lights | wide, night road | 2 1.5 1.5 2 1.5 | 8.5 | the lights are soft drawn spots
+own-snow | wide, hay field | 2 1.5 1.5 2 1.5 | 8.5 | the cotton coat is one block
 tuba-blast | medium | 1.5 1.9 1.6 2 1.4 | 8.4 | a still second before the blast; the car goes in very small
 jack-night | push-in | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the change of face is a hard swap
 mask-crab | overhead | 1.8 1.7 1.6 1.8 1.5 | 8.4 | legs are thin on the boards; the lobster only sways
@@ -213,11 +222,17 @@ zebu-pump | wide, gas station | 2 1.5 1.5 2 1 | 8 | rings show in the dark sky; 
 periscope-bird | close-up on the water, then below | 1.5 1.5 1.5 2 1.5 | 8 | the light of the water picture is stronger at the right
 mole-express | tracking, below the ground | 2 1.5 1.5 2 1 | 8 | the inside of the tunnel is plain; no figure in the tunnel for a moment after the train
 cock-sun | low, barn at dawn, fall | 1.5 2 1.5 2 1 | 8 | the sky changes in four steps; the sun is a grey disk
-two-lights | eye level, road at night, fall | 2 1.5 1.5 2 1 | 8 | no road to see, so it is a wood; the engine is a flat drawing next to photos
 tent-shadows | medium, night camp | 2 1.5 1.5 2 1 | 8 | the public is cut at the lower edge; the fire is a small picture
-fair-prize | table height, tracking, fall | 2 1.5 1.5 2 1 | 8 | the ribbon lies over the squash and is hard to read as a prize
+fair-prize | medium, fair table, fall | 2 1.5 1.5 1.5 1.5 | 8 | the raccoon behind the pumpkin is hard to see
 pecan-bank | medium, fall | 2 1.5 1.5 2 1 | 8 | acorns and cones, no pecans; the lower corner is full at the end
 beetle-march | overhead | 1.6 1.7 1.6 1.7 1.4 | 8.0 | side view boots on a ground seen from above; the boots hide most of the beetles
+hat-crush | medium, station | 2 1.5 1.5 1.5 1.5 | 8 | a top hat again
+telescope-loop | medium, ship cabin | 2 1.5 1.5 2 1 | 8 | life rings stand in for portholes
+gnat-scale | medium, kitchen | 2 1.5 1.5 2 1 | 8 | the kitchen is in many shots
+queen-card | extreme close-up | 1.5 1.5 1.5 2 1.5 | 8 | the second queen is another drawing
+squash-date | wide, pumpkin field, fall | 2 1.5 1.5 2 1 | 8 | the squash stands on legs in one frame
+ant-haul | overhead | 2 1.5 1.5 1.5 1.5 | 8 | the one white ant is a little lost on the leaves
+quilt-chase | overhead | 2 1.5 1.5 1.5 1.5 | 8 | the gray patches are still close to the animals
 truck-ride | tracking | 1.8 1.5 1.6 1.6 1.4 | 7.9 | the small jack that chases the truck is easy to miss
 sun-wig | wide | 1.6 1.6 1.6 1.7 1.4 | 7.9 | the wig reads as a straw hat
 cannon-dud | wide | 1.6 1.5 1.6 1.8 1.4 | 7.9 | the castle floats a little above the plain
@@ -228,8 +243,9 @@ odd-flock | tracking | 1.6 1.5 1.6 1.7 1.4 | 7.8 | the feathers are dark lumps; 
 scarecrow-crows | wide | 1.6 1.4 1.6 1.6 1.4 | 7.6 | birds on the arms are lost against the corn
 fox-hat | medium | 2 1.5 1.5 1.5 1 | 7.5 | the fox lands on the brim more than in the hat
 oak-grinder | medium | 2 1.5 1 2 1 | 7.5 | the crank swings and does not turn round; the acorn goes in fast
-ant-haul | overhead | 1.5 1.5 1.5 2 1 | 7.5 | the last ant is a little lost on the leaves; the cloth is bare for 1 s
 rocker-derby | tracking | 2 1 1.5 2 1 | 7.5 | the dog often covers the others; the animals sit stiffly; the field is dull
 hare-barrel | wide, porch, spare | 1.5 1.5 1.5 1.5 1.5 | 7.5 | about 0.7 s with only a barrel; the story is less clear
-own-snow | medium, hay field | 1.5 1.5 1.5 2 1 | 7.5 | the heap of snow is a cloud picture; the hay field is busy behind the flakes
-quilt-chase | overhead | 1.5 1.5 1.5 1.5 1 | 7 | fox and goose are small and near the grey of the patches; they stand at the end and do not lie down; first 0.6 s still
+phone-swan | medium | 1.5 1.5 1.5 1.5 1.5 | 7.5 | a flat black telephone on a plain wall
+stairs-sink | wide | 1.5 1.5 1.5 2 1 | 7.5 | an empty wall; the man is small
+iron-capybara | medium, kitchen | 2 1.5 1 1.5 1.5 | 7.5 | the squash is one stretched picture
+chess-horse | overhead | 1.5 1 1.5 1.5 1 | 6.5 | the pieces are side views on a board seen from above, and the joke is hard to follow

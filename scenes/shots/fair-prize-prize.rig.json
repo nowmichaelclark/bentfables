@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "fair-prize-prize",
+ "parts": [
+  {
+   "name": "p",
+   "file": "fair-prize-prize-p.png",
+   "pin": [
+    216.0,
+    379.0
+   ],
+   "at": [
+    216.0,
+    379.0
+   ],
+   "z": 0
+  }
+ ]
+}

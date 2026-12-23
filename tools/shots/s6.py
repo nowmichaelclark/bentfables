@@ -300,31 +300,6 @@ def eye_pool():
     h=shake((el,1.3));s.cam=lambda t:(1440+h(t)[0],1080+h(t)[1],1.03+.05*ss(0,1.3,t)*(1-ss(5.3,5.8,t)));s.save()
 
 @shot
-def floor_doors():
-    s=Shot('floor-doors',7.4,.4,(621,108));A=(2130,1080);B=(720,1080);ka,kb=.98,1.38
-    ra=[(A[0]-272,A[1]-685),(A[0]+272,A[1]-685),(A[0]+272,A[1]+685),(A[0]-272,A[1]+685)];rb=[(B[0]-333,B[1]-655),(B[0]+333,B[1]-655),(B[0]+333,B[1]+655),(B[0]-333,B[1]+655)]
-    at(s,'../assets/bg-sky-cloud/bg-sky-cloud.rig.json',(1440,1080),1440,1000,1.25,f=lambda t:D(x=-60*t,y=14*t),z=0,name='heaven') if 0 else sky(s,tone(fit(src('sky-cloud'),1440,1080,.55),1.1),z=0,f=lambda t:D(x=-30*t,s=1.12))
-    room(s,tone(fit(src('boards'),1440,1080,.62,1),.43),holes=[ra,rb],z=2,light=(.5,.5,.55,.8))
-    a1,a2,b1,b2,a3,a4,b3=1.55,2.45,2.75,4.0,4.5,5.95,6.3
-    pa=lambda t:ss(a1,a1+.14,t)*(1-ss(a2,a2+.14,t))+ss(a3,a3+.16,t)*(1-ss(a4,a4+.12,t));pb=lambda t:ss(b1,b1+.16,t)*(1-ss(b2,b2+.14,t))+.62*ss(b3,b3+.2,t)
-    at(s,'door-carved',(571,715),A[0]+275,A[1],ka,f=lambda t:D(sx=1-.86*pa(t)),z=3,rate=30);at(s,'door-leaf',(12,490),B[0]-338,B[1],kb,f=lambda t:D(sx=1-.86*pb(t)),z=3,rate=30)
-    wig=lambda t:t*13
-    def newt(t):
-        if t<a1+.1:return D(x=mix(3400,A[0]-20,lin(0,a1-.1,t)),y=1080,turn=4*sin(wig(t)))
-        if t<2.4:u=lin(a1+.1,2.35,t);return D(x=A[0]-20,y=1080+60*u,turn=-420*u*u,s=max(.05,1-.95*u**.7),show=t<2.35)
-        if t<3.9:u=lin(3.1,3.75,t);return D(x=mix(B[0],1400,u),y=1080+arc(u,120),turn=-360*(1-u),s=.08+1.05*u,show=t>=3.1)
-        if t<4.95:return D(x=1400+10*sin(t*40)*(t>4.55),y=1080,turn=16*spring(t-3.9,2,3)-0*t,s=1.13)
-        if t<6.3:u=ss(4.98,5.75,t);return D(x=mix(1400,A[0],u),y=1080,turn=20*sin(t*30)*(1-u),s=1.13*(1-.55*u),show=t<5.8)
-        u=ss(6.45,6.75,t);return D(x=B[0]+190-90*u,y=1000+20*sin(t*3),turn=-6*sin(t*6),s=.35+.75*u)
-    pts=D(hind_leg=lambda t:14*sin(wig(t)),hind_leg_far=lambda t:-14*sin(wig(t)),tail=lambda t:11*sin(wig(t)*.6),head=lambda t:7*sin(wig(t)*.5)+0)
-    s.put('newt',0,0,520,'mid',f=lambda t:{**newt(t),'show':newt(t).get('show',True) and t<6.3},parts=pts,z=6,rate=30)
-    s.put('newt',0,0,520,'mid',f=lambda t:{**newt(t),'show':t>=6.4},parts=pts,z=2 and 6,rate=30,name='newt2')
-    s.put('swift-gliding',0,0,1100,'mid',f=lambda t:(lambda u:D(x=mix(B[0],1500,u),y=mix(1080,-900,u*u),turn=60+10*sin(t*3),s=.06+1.2*u,show=on(t,2.8,3.8)))(lin(2.8,3.8,t)),parts=D(wing=lambda t:7*sin(t*18),wing_far=lambda t:-7*sin(t*18)),z=8,rate=30)
-    sq_=lambda t:ss(4.6,4.95,t)*(1-ss(5.0,5.8,t))
-    s.put('squid-above',0,0,1500,(.5,.03),f=lambda t:D(x=mix(A[0]+30,1560,sq_(t)),y=1080+12*sin(t*9),turn=-90+4*sin(t*8),s=.12+.88*sq_(t),show=on(t,4.6,5.82)),parts=D(ltent=lambda t:3*sin(t*14),rtent=lambda t:-3*sin(t*14)),z=5,rate=30)
-    h=shake((a2+.14,.8),(b2+.14,.8),(a4+.12,1.2));s.cam=lambda t:(1440+h(t)[0],1080+h(t)[1],1.03);s.save()
-
-@shot
 def comb_eyes():
     s=Shot('comb-eyes',7.6,.1,(622,116));k=3.05;im=flat('honeycomb-sheet').crop((14,500,954,1214)).convert('L').filter(ImageFilter.GaussianBlur(.8));v=np.asarray(im)/255.
     one(s,'comb',grey(tone(v,.8)*vig(940,714,.5,.5,.5,.8)),(470,357),1440,1080,k*1.02,z=0)

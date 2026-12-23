@@ -29,30 +29,6 @@ def kitchen_weather():
     h=shake((lt,1.4));s.cam=lambda t:(1440+h(t)[0]+40*ss(4,5.5,t),1080+h(t)[1],1.03+.05*ss(5.0,6.5,t));s.save()
 
 @shot
-def hare_barrel():
-    s=Shot('hare-barrel',7.6,.6,(802,126));dimbg(s,'porch',.42,1.05)
-    BX,BY,BH=1180,2110,820;p1,dv,p2=1.65,3.65,4.8
-    rum=lambda t:on(t,.4,1.5)*(.4+.6*lin(.4,1.5,t))+on(t,dv+.35,p2)*1.5
-    ex=6.1;wk=lambda t:max(0,t-ex);bx=lambda t:-520*wk(t)**1.3;by=lambda t:-70*abs(sin(wk(t)*13))-26*abs(sin(t*21))*rum(t)
-    s.put('barrel-oak',BX,BY,BH,f=lambda t:D(x=bx(t)+5*sin(t*40)*rum(t),y=by(t),turn=3.2*sin(t*26)*rum(t)+6*sin(wk(t)*13),sy=1-.05*pulse(t,p1,7)-.08*pulse(t,p2,6)-.06*pulse(t,dv+.3,8)),z=4,rate=30)
-    up=lambda t:ss(p1,p1+.16,t)*(1-ss(2.75,3.0,t))+ss(p2,p2+.18,t)+.12*spring(t-p1-.16,2.2,3.4)*(t<2.75)+.12*spring(t-p2-.18,2.2,3)
-    s.put('donkey-rearing',BX-10,BY-330,1100,f=lambda t:D(x=bx(t),y=by(t)+1000*(1-up(t)),turn=4*sin(t*4),show=t>p1-.05 and (up(t)>.02)),parts=D(head=lambda t:5*sin(t*6),forelegs=lambda t:7*sin(t*11)),z=2,rate=30)
-    HX=2240
-    def hare(t):
-        if t<dv+.4:
-            sc=ss(p1,p1+.12,t);x=130*sc*(1-ss(3.05,3.35,t))-470*ss(3.05,3.35,t);y=-190*sin(pi*lin(p1+.02,p1+.32,t))-60*abs(sin(t*18))*on(t,3.05,3.35)
-            return D(x=x,y=y,turn=-9*sc*(1-ss(2.7,3,t))-12*ss(3.35,3.5,t),sy=1-.16*sin(pi*lin(dv-.2,dv,t)),show=t<dv)
-        return D(show=False)
-    ear=D(ear=lambda t:6*sin(t*17)*(t<3.4),farear=lambda t:-6*sin(t*15)*(t<3.4),head=lambda t:4*sin(t*3))
-    s.put('hare-porter',HX,2120,1250,f=hare,parts=ear,z=6,rate=30)
-    def div(t):u=lin(dv,dv+.45,t);return D(x=mix(HX-470,BX,ss(0,.8,u)),y=1495-760*sin(pi*min(u/.9,1)*.62)+1500*max(0,u-.55)**1.3*1.9,turn=-175*ss(.1,.75,u),s=1-.3*u)
-    for nm,z_,a_,b_ in(('diva',6,dv,dv+.24),('divb',3,dv+.24,dv+.45)):s.put('hare-porter',0,0,1250,'mid',f=(lambda a_,b_:lambda t:{**div(t),'show':a_<=t<b_})(a_,b_),parts=ear,z=z_,rate=30,name=nm)
-    s.put('hare-porter',BX+50,0,640,f=lambda t:D(x=bx(t),y=BY-330-1050+by(t)+1000*(1-up(t))+14*sin(t*8),turn=7*sin(t*8),show=t>p2,sy=1-.12*pulse(t,p2+.2,6)),parts=ear,z=3,rate=30,name='rider')
-    for q,n in((p1,3),(p2,5)):
-        for i in range(n):puff(s,'photo-smoke-billow',q+.02*i,BX-150+100*i,BY-BH+60,230,(i-n/2)*380,-330,.9,1.3,z=5,flip=i%2==0)
-    h=shake((p1,.5),(p2,.8));s.cam=lambda t:(1440-60*ss(3.2,5,t)+h(t)[0],1080-60*ss(p2,p2+.4,t)+h(t)[1],1.04);s.save()
-
-@shot
 def llama_barber():
     s=Shot('llama-barber',7.8,.75,(803,96));asis(s,'hay-fog',k=1.15)
     PX,PY,PH=1080,2130,1720;hx,hy,k=pt('poodle-sitting',(478,60),PX,PY,PH);B=(1.55,2.35,3.1);nod=lambda t:6*beat(t,B,.3)
@@ -157,18 +133,19 @@ def ink_rooster():
     sc=lambda t:.35+.65*ss(out,ld,t)
     GX,GH=1810,1560;kg=GH/(mask('game-cock')[3]-mask('game-cock')[1])
     def cock(t):
-        u=lin(out,ld,t);st=beat(t,(3.0,3.4,3.8),.3);cr=ss(4.35,4.55,t)*(1-ss(5.5,5.7,t));x=mix(X+20,GX,u)+90*(ss(3,3.3,t)+ss(3.4,3.7,t)+ss(3.8,4.1,t))*.55;y=mix(yl+330,2120,u)+arc(u,900)-50*st
+        u=lin(out,ld,t);st=beat(t,(3.0,3.4,3.8),.3)+1.6*beat(t,(4.75,5.2,5.65),.3);cr=ss(4.35,4.55,t)*(1-ss(5.5,5.7,t));x=mix(X+20,GX,u)+90*(ss(3,3.3,t)+ss(3.4,3.7,t)+ss(3.8,4.1,t))*.55;y=mix(yl+330,2120,u)+arc(u,900)-50*st
         return D(x=x,y=y,s=sc(t),turn=(30*sin(pi*u) if u<1 else 0)+7*cr+4*sin(t*9)*on(t,3,4.2)+3*sin(t*50)*cr,sy=1-.15*land(t,ld,7)+.06*cr,show=t>out)
     s.put('game-cock',0,0,GH,f=cock,parts=D(head=lambda t:7*ss(4.35,4.5,t)*(1-ss(5.5,5.7,t))-7*beat(t,(3.0,3.4,3.8),.3),tail=lambda t:5*sin(t*8)),z=4,flip=True,rate=30)
     s.cast[-1]['z']=6
     def plume(t):
         if t<out:w=ss(.8,1.0,t);return D(x=X+30,y=yl-26+20*sin(t*30)*w*.5,turn=5*sin(t*2)*(1-w)+9*sin(t*27)*w,s=1.12)
         c=cock(t);a=math.radians(c['turn']);b=mask('game-cock');dx=-(TK[0]-90-(b[0]+b[2])/2)*kg*c['s'];dy=(TK[1]-60-b[3])*kg*c['s']*c['sy'];u=lin(out,ld,t)
-        return D(x=c['x']+dx*cos(a)-dy*sin(a),y=c['y']+dx*sin(a)+dy*cos(a),turn=-20*u+c['turn']+5*sin(t*8+.6),sx=mix(1,-1,ss(.15,.5,u)),s=1.12*mix(1,.88,u))
+        return D(x=c['x']+dx*cos(a)-dy*sin(a),y=c['y']+dx*sin(a)+dy*cos(a),turn=-20*u+c['turn']+5*sin(t*8+.6)-17*beat(t,(4.68,5.13,5.58),.3),sx=mix(1,-1,ss(.15,.5,u)),s=1.12*mix(1,.88,u))
     one(s,'plume',pl,(165,585),0,0,k*.95,f=plume,z=3,rate=30)
     r=random.Random(2)
     ab=[(r.uniform(-1000,1000),r.uniform(-1900,-900)) for _ in range(12)]
     drops(s,'ink',12,lambda i,t:(lambda u:D(x=X+ab[i][0]*u,y=yl+ab[i][1]*u+3200*u*u,turn=math.degrees(math.atan2(-ab[i][0],ab[i][1]+6400*u)),show=0<u<1.1))(t-out),.6,z=7,g=.02)
+    drops(s,'flick',15,lambda i,t:(lambda u:D(x=X-60+(-900+150*(i%5)+60*(i//5))*u,y=yl-(1500+130*(i%4))*u+3000*u*u,turn=math.degrees(math.atan2(700,-1500+6000*u))*1.0,show=0<u<.95))(t-(4.85,5.3,5.75)[i//5]),.75,z=7,g=.02)
     e=6.0;own(s,'chick',halo(flat('chick-hatching'),6),760,X+10,yl+130,f=lambda t:(lambda u:D(y=700*(1-u)-40*spring(t-e-.2,2.5,3),show=t>e-.05,turn=6*sin(t*14)))(ss(e-.05,e+.2,t)),z=4)
     s.cam=lambda t:(1440+60*ss(2,3,t)*(1-ss(5.8,6.2,t)),1080,1.03+.05*ss(4.2,4.6,t)*(1-ss(5.6,6.1,t)));s.save()
 
@@ -256,9 +233,10 @@ def beetle_buttons():
 
 @shot
 def doctor_snake():
-    s=Shot('doctor-snake',7.8,.08,(811,94));dimbg(s,'parlor',.36,1);BX,BY,BH=1910,2110,980;mx,my,kb=pt('sleeper-small-bed',(452,140),BX,BY,BH)
+    s=Shot('doctor-snake',7.8,.08,(811,94));dimbg(s,'parlor',.66,.85,light=(.5,.5,.7,.9));BX,BY,BH=1910,2110,980;mx,my,kb=pt('sleeper-small-bed',(452,140),BX,BY,BH)
     sick=lambda t:1-ss(4.0,4.2,t)
-    s.put('sleeper-small-bed',BX,BY,BH,f=lambda t:D(sy=1+.02*sin(t*5)*sick(t)+.012*sin(t*2.5)-.05*pulse(t,4.0,5),turn=.8*sin(t*23)*sick(t)*on(t,.0,1.0)+1.0*sin(t*30)*on(t,3.0,4.0)),parts=D(head=lambda t:4*sin(t*9)*sick(t)+4*sin(t*2)*(1-sick(t)),),z=3,rate=30)
+    JP=lambda t:-190*sin(pi*lin(4.02,4.36,t))-90*sin(pi*lin(4.42,4.66,t))-120*sin(pi*lin(6.5,6.78,t))-34*abs(sin(t*19))*on(t,3.1,4.0)-26*abs(sin(t*21))*(t>6.9)
+    s.put('sleeper-small-bed',BX,BY,BH,f=lambda t:D(y=JP(t),x=-90*ss(3.1,3.4,t)*(1-ss(4.0,4.2,t))-12*sin(t*42)*(t>6.8),sy=1+.02*sin(t*5)*sick(t)+.012*sin(t*2.5)-.05*pulse(t,4.0,5),turn=-7*sin(pi*lin(4.02,4.36,t))+.8*sin(t*23)*sick(t)*on(t,.0,1.0)+1.0*sin(t*30)*on(t,3.0,4.0)),parts=D(head=lambda t:4*sin(t*9)*sick(t)+4*sin(t*2)*(1-sick(t)),),z=3,rate=30)
     F=lit(flat('secretary-bird'),1.7);cutp=[(700,232),(745,222),(775,215),(840,225),(840,540),(690,540)];bare=cutpoly(F,cutp,True)
     SX,SY,SK=640,2130,1.5;ft=(560,1070);bk=(770,205)
     def bird(t):
@@ -281,8 +259,8 @@ def doctor_snake():
 @shot
 def rocker_derby():
     s=Shot('rocker-derby',7.8,.6,(812,138));b=60/138;V=1250;rolld(s,'ga-cotton',lambda t:-V*t,.55)
-    R=[('rocker-ladder-back','opossum',1380,1900,1100,2,True,520,.47),('rocker-spindle','cat-tabby-sitting',700,2060,1120,4,False,780,.50),('rocking-chair','dog-black-sitting',2050,2150,1200,6,False,800,.50)]
-    lane=[lambda t:path([(0,1380),(2,2250),(4,1500),(5.3,1520),(7.8,1250)],t)[0],lambda t:path([(0,640),(2,1350),(4,2300),(5.3,900),(7.8,560)],t)[0],lambda t:path([(0,2200),(2,620),(4,700),(5.3,2200),(7.8,2420)],t)[0]]
+    R=[('rocker-ladder-back','opossum',1380,1820,900,2,True,440,.47),('rocker-spindle','cat-tabby-sitting',700,1990,900,4,False,640,.50),('rocking-chair','dog-black-sitting',2050,2140,960,6,False,660,.50)]
+    lane=[lambda t:path([(0,1420),(1.5,1400),(2.1,2350),(3.2,2330),(3.8,1480),(ov,1400),(6.0,820),(7.8,760)],t)[0],lambda t:path([(0,520),(1.5,540),(3.2,560),(3.8,2330),(ov+.1,2300),(6.0,1330),(7.8,1240)],t)[0],lambda t:path([(0,2330),(1.5,2350),(2.1,1420),(3.2,1440),(3.8,540),(ov,500),(6.0,330),(7.8,300)],t)[0]];ov=5.0
     ov=5.0;stp=lambda t:ss(6.6,7.0,t)
     for i,(c,a,_,y,h,z,fl,ah,sf) in enumerate(R):
         def f(t,i=i,y=y):
@@ -293,7 +271,7 @@ def rocker_derby():
         pr={'cat-tabby-sitting':{},'dog-black-sitting':{},'opossum':D(tail=lambda t:18*sin(t*8),head=lambda t:9*sin(t*7)),'x':{}}[a]
         s.put(a,0,0,ah,f=g,parts=pr,z=z+1,flip=fl,rate=30)
     # the sofa wins
-    sx=lambda t:path([(ov-.2,-1500),(6.2,1300),(7.8,1950)],t)[0]
+    sx=lambda t:path([(ov-.2,-1500),(6.2,1900),(7.8,2080)],t)[0]
     so=lambda t:D(x=sx(t)+60*sin(t*2*pi/b),y=2300-120*abs(sin(t*2*pi/b/2)),turn=7*sin(t*2*pi/b/1),show=t>ov-.2)
     s.put('sofa',0,0,1000,f=so,z=9,rate=30)
     s.put('donkey',0,0,1250,f=lambda t:(lambda q:D(x=q['x']+30,y=q['y']-330-50*abs(sin(t*2*pi/b/2+.5)),turn=q['turn']*.7,show=q['show']))(so(t)),parts=D(head=lambda t:9*sin(t*9),tail=lambda t:12*sin(t*12),front_leg=lambda t:14*sin(t*14),hind_leg=lambda t:-14*sin(t*14),front_leg_far=lambda t:-14*sin(t*14),hind_leg_far=lambda t:14*sin(t*14)),z=10,rate=30)
@@ -347,7 +325,7 @@ def leaf_drop():
 
 @shot
 def zebu_pump():
-    s=Shot('zebu-pump',8.0,.7,(815,108));dimbg(s,'gas-road',.42,1.05);S=[1.7,2.45,3.2,3.95];fl=4.7
+    s=Shot('zebu-pump',8.0,.7,(815,108));dimbg(s,'gas-road',.72,1.0,light=(.5,.5,.92,.98));S=[1.7,2.45,3.2,3.95];fl=4.7;S2=[6.75,7.25]
     ZX,ZY,ZH=1010,2090,900;zf=flat('zebu');b=mask('zebu');k=ZH/(b[3]-b[1]);hp=[(573+80*cos(i*pi/20),96+56*sin(i*pi/20)) for i in range(40)];hump=cutpoly(zf,hp)
     g=lambda t:sum(ss(a+.18,a+.42,t)*w for a,w in zip(S,(.6,.9,1.1,1.2)))+sum(.18*spring(t-a-.42,2.6,4) for a in S)
     def zz(t):
@@ -357,17 +335,17 @@ def zebu_pump():
     one(s,'hump',hump,(573,120),0,0,k,f=hm,z=5,rate=30)
     PX,PY,PK=2130,2110,1.0;pf=flat('yard-pump').transpose(Image.FLIP_LEFT_RIGHT);w=pf.width;X=lambda x:w-x
     hd=[(X(0),0),(X(655),0),(X(655),60),(X(610),110),(X(470),250),(X(380),420),(X(200),1100),(X(0),1100)]
-    pc(s,'pump',[('body',cutpoly(pf,hd,True),(X(630),1250),0),('arm',cutpoly(pf,hd),(X(600),80),1,'body')],(X(630),1250),PX,PY,PK,f=lambda t:D(turn=1.2*sin(t*30)*beat(t,S,.4)),parts=D(arm=lambda t:-24*beat(t,S,.45)),z=6,rate=30)
+    pc(s,'pump',[('body',cutpoly(pf,hd,True),(X(630),1250),0),('arm',cutpoly(pf,hd),(X(600),80),1,'body')],(X(630),1250),PX,PY,PK,f=lambda t:D(turn=1.2*sin(t*30)*beat(t,S+S2,.4)),parts=D(arm=lambda t:-24*beat(t,S+S2,.45)),z=6,rate=30)
     # who works the pump
     def rac(t):
-        u=beat(t,S,.45);w_=ss(.3,1.2,t);j=ss(1.2,1.5,t);x=mix(3300,PX+590,w_);y=mix(2110,1880,j)-arc(j,300)*-1 if 0 else mix(2110,1840,j)+(arc(j,260) if 0<j<1 else 0)
+        u=beat(t,S+S2,.45);w_=ss(.3,1.2,t);j=ss(1.2,1.5,t);x=mix(3300,PX+590,w_);y=mix(2110,1880,j)-arc(j,300)*-1 if 0 else mix(2110,1840,j)+(arc(j,260) if 0<j<1 else 0)
         r_=max(0,t-fl-.4);return D(x=x-60*u,y=y+190*u-20*abs(sin(t*13))*(w_<1),turn=-8*u+4*sin(t*4),sy=1-.12*u,sx=1)
     s.put('raccoon-walking',0,0,470,f=rac,z=7,flip=True,rate=30)
     s.put('water-ripple',PX-560,2110,110,'mid',f=lambda t:(lambda u:D(s=.3+u,show=0<u<1))((t*1.6)%1 if t<fl else -1),z=3,rate=30)
     for i,q in enumerate(S):s.put('splash-swoop',PX-470,1560,260,f=(lambda q:lambda t:(lambda u:D(s=max(.05,sin(pi*u)),y=220*u,x=-60*u,show=0<u<1))(lin(q+.1,q+.5,t)))(q),z=5,rate=30)
     # the next customer
-    tx=lambda t:path([(5.1,-600),(7.0,1330),(8,1400)],t)[0]
-    s.put('box-turtle',0,2110,520,f=lambda t:D(x=tx(t),y=-22*abs(sin(t*17))*on(t,5.1,6.9),turn=2.5*sin(t*17)*on(t,5.1,6.9)-5*ss(6.9,7.1,t)),parts=D(head=lambda t:-8*ss(6.8,7,t)+5*sin(t*6),front_leg=lambda t:13*sin(t*17)*on(t,5.1,6.9),hind_leg=lambda t:-11*sin(t*17)*on(t,5.1,6.9)),z=8,rate=30)
+    tx=lambda t:path([(4.8,-600),(6.5,1330),(8,1400)],t)[0]
+    s.put('box-turtle',0,2110,520,f=lambda t:D(x=tx(t),y=-22*abs(sin(t*17))*on(t,4.8,6.5)-130*ss(7.5,8.1,t),s=1+.35*ss(6.95,7.15,t)+.45*ss(7.45,7.65,t)+.08*spring(t-7.15,2.6,4)+.08*spring(t-7.65,2.6,4),turn=2.5*sin(t*17)*on(t,4.8,6.5)-5*ss(6.9,7.1,t)),parts=D(head=lambda t:-8*ss(6.8,7,t)+5*sin(t*6),front_leg=lambda t:13*sin(t*17)*on(t,4.8,6.5),hind_leg=lambda t:-11*sin(t*17)*on(t,4.8,6.5)),z=8,rate=30)
     s.cam=lambda t:(1440,1080-50*ss(fl,fl+.8,t)*(1-ss(6,7,t)),1.03);s.save()
 
 @shot

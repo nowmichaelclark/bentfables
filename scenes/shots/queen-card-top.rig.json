@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "queen-card-top",
+ "parts": [
+  {
+   "name": "p",
+   "file": "queen-card-top-p.png",
+   "pin": [
+    204,
+    506
+   ],
+   "at": [
+    384,
+    512
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "iron-capybara-board",
+ "parts": [
+  {
+   "name": "p",
+   "file": "iron-capybara-board-p.png",
+   "pin": [
+    480,
+    0
+   ],
+   "at": [
+    480,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -28,10 +28,8 @@
   from one short text file (`joint`, `assets/puppets.spec.txt`), draws
   the grid to read the points from (`look`), and poses each puppet at its
   limits to find loose parts (`check`). Its doc comment has the format.
-- `shots/`: the scripts that write the `scenes/shot-*` scenes. `shot.py` has a
-  camera (pan, zoom, cut) and writes it into plain scene keys. To change a
-  shot, edit its function and run `python3 a.py NAME` in that folder (or `b`,
-  `c`, `d`). It needs Pillow. Do not edit these scene files by hand.
+- `shots/`: the scripts that write and judge the `scenes/shot-*` scenes. Read
+  its `README.md`. Do not edit those scene files by hand.
 - `uses.py`: checks that each figure and background has a line in
   `assets/uses.txt`, which says how it can be used (for example `cut`,
   `perch`, or a road that goes `away`). Give it scene files, and it lists

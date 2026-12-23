@@ -32,21 +32,7 @@ def at(x0,y0,h,w,g,u,v,pv=(.5,1)):
     a=math.radians(g.get('turn',0));dx=(u-pv[0])*w*g.get('sx',1)*g.get('s',1);dy=(v-pv[1])*h*g.get('sy',1)*g.get('s',1);return x0+g.get('x',0)+dx*cos(a)-dy*sin(a),y0+g.get('y',0)+dx*sin(a)+dy*cos(a)
 hopu=lambda t,q,d,h:(lambda u:arc(u,h) if 0<u<1 else 0)((t-q)/d)
 
-def onbeat(s,*hits):
-    """Bend the clock of the shot a little, so that each hit (its time as seen now) comes on the nearest half beat of the sound. The first beat sounds at 0.085 s."""
-    h=30/float(s.d['music']['request'].split('=')[1]);P=[(0,0)]
-    for t in hits:
-        n=.085+round((t-.085)/h)*h;a,b=P[-1]
-        if n>a+.05 and .7<(t-b)/(n-a)<1.45:P.append((n,t))
-    def g(t):
-        for (a,b),(c,d) in zip(P,P[1:]):
-            if t<=c:return b+(d-b)*(t-a)/(c-a)
-        return P[-1][1]+t-P[-1][0]
-    sh=lambda f:(lambda t:f(g(t)))
-    for m in s.cast:
-        a=list(m['_']);a[4]=sh(a[4]);a[5]={k:({**v,'f':sh(v['f'])} if isinstance(v,dict) and 'f' in v else sh(v) if callable(v) else v) for k,v in a[5].items()};m['_']=tuple(a)
-    s.cam=sh(s.cam);Q=[(b,a) for a,b in P]
-    s.cuts=[next((a+(c-a)*(q-b)/(d-b) for (b,a),(d,c) in zip(Q,Q[1:]) if q<=d),q-Q[-1][0]+Q[-1][1]) for q in s.cuts]
+from s4lib import onbeat
 @shot
 def snow_gears():
     s=Shot('snow-gears',7.2,.2,(301,120));b=.5;s.bg('leaves-ground',quiet=True,depth=1,scale=1.15);C=(1440,1080)

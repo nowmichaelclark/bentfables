@@ -38,11 +38,12 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D32 | A new background goes into the open scene from the Background panel ("background into the open scene sounds good"). Claude's pick: it takes the place of the old background, or comes in at `z` -1. The panel offers the plain or the quiet copy. | Mikey, 2026-12-19 (the details: Claude) |
 | D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box under Scene > Open takes a pasted path. | Mikey, 2026-12-19 (the box: Claude) |
 | D35 | No grain that changes with each drawing ("We don't need film grain"). The paper grain stays the same in every drawing; the `paper.boil` option of PR 30 is taken out again. | Mikey, 2026-12-19 |
-| D36 | Each figure and each background says how it can be used: hide the cut edge of a figure that is "only from the waist up", no vehicles "back and forth" on a road that goes away, and puppets come toward the camera only "if they are orientated that way". The kinds in `assets/uses.txt` and the check in `tools/uses.py` are Claude's pick. | Mikey, 2026-12-22 (the kinds: Claude) |
-| D37 | A creature moves in the way that fits it, not mostly with a walk cycle ("a bit too often you lean towards making creatures have a walk cycle instead of doing some other sort of movement"). Scenes also use "overhead shots, medium shots, close ups". | Mikey, 2026-12-22 |
+| D36 | Each figure and each background says how it can be used: hide the cut edge of a figure that is "only from the waist up", no vehicles "back and forth" on a road that goes away, and puppets come toward the camera only "if they are orientated that way". The kinds are Claude's pick (`assets/uses.txt`). | Mikey, 2026-12-22 (the kinds: Claude) |
+| D37 | A creature moves in the way that fits it, not mostly with a walk cycle. Scenes also use "overhead shots, medium shots, close ups". | Mikey, 2026-12-22 |
 | D38 | Pictures can come from any site, not only those of D5: "you can use art, pictures, clip art, etc. just have it be free to use stuff". The licence must allow changes and commercial use. D6 stays. | Mikey, 2026-12-22 |
 | D39 | Use real pictures, not drawn shapes, for backgrounds, props and small effects: "I would prefer you not draw things unless you have to as the pictures or art look much better". | Mikey, 2026-12-22 |
 | D40 | The goal is "hundreds of short scenes that all rate 9/10 or higher", on a harder scale "where 9/10 is really more like a 6/10". Claude's pick: five marks of 0 to 2, in `tools/shots/scores.txt`. | Mikey, 2026-12-22 (the marks: Claude) |
+| D41 | "Any tools or techniques" that Claude uses go into the app, for "humans using the app" and for Claude (`plan/app-tools.md`). | Mikey, 2026-12-23 |
 
 ## Decided against
 

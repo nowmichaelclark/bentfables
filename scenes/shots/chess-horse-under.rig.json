@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "chess-horse-under",
+ "parts": [
+  {
+   "name": "p",
+   "file": "chess-horse-under-p.png",
+   "pin": [
+    8,
+    6
+   ],
+   "at": [
+    8,
+    6
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -142,17 +142,17 @@ def woodpecker_peck():
 
 @shot
 def ant_haul():
-    s=Shot('ant-haul',9.6,.8,(3,112));go=5.0
+    s=Shot('ant-haul',9.6,.8,(3,112));go=3.97
     slab(s,'boards',-300,-60,scale=1.25,quiet=False)
-    pull2=7.75
-    g2=lambda t:(lambda u:-(500*u+3400*u*u))(max(0,t-pull2))+5*sin(t*50)*(7.45<t<pull2)
+    pull2=6.65
+    g2=lambda t:(lambda u:-(500*u+3400*u*u))(max(0,t-pull2))+5*sin(t*50)*(6.35<t<pull2)
     s.bg('leaves-ground',False,1,1.25);m=s.cast[-1];q=list(m['_']);q[4]=lambda t:dict(x=g2(t));q[8]=30;m['_']=tuple(q);m['z']=-40;m['name']='leaves'
-    mv=lambda t:(lambda u:1500*u*u*(u<.6)+(540+1850*(u-.6))*(u>=.6))(max(0,t-go))+6*sin(t*40)*(4.6<t<go)
+    mv=lambda t:(lambda u:1500*u*u*(u<.6)+(540+1850*(u-.6))*(u>=.6))(max(0,t-go))+6*sin(t*40)*(3.5<t<go)
     s.bg('cloth-check',True,1,.96);m=s.cast[-1];q=list(m['_']);q[4]=lambda t:dict(x=mv(t),turn=.6*sin(t*20)*(t>go));q[8]=30;m['_']=tuple(q);m['z']=-30;m['name']='cloth'
     A_=tn(flat('ant'),.0,.42);b=mask('ant')
     parts=[('body',A_,(480,600),0)]
     def ant(name,f,h=400,z=5):pic(s,name,parts,x=0,y=0,h=h,pivot='mid',f=f,z=z,rate=30)
-    I=[('apple',760,1200,760,-12,2.3,6),('wooden-spoon',900,2060,560,70,.9,3),('pocket-watch',560,820,1500,-14,2.4,4),('rag-doll',860,1960,1500,64,1.2,5)]
+    I=[('apple',760,1200,760,-12,1.7,6),('wooden-spoon',900,2060,560,70,.35,3),('pocket-watch',560,820,1500,-14,1.9,4),('rag-doll',860,1960,1500,64,.75,5)]
     for j,(n,h,x,y,a,t0,k) in enumerate(I):
         off=lambda t,t0=t0:720*max(0,t-t0)
         s.put(n,x,y,h,'mid',f=(lambda off,a,t0:lambda t:dict(x=off(t),y=10*sin(t*21)*(t>t0-.4),turn=a+3.5*sin(t*13)*(t>t0-.4),s=1+.04*(t>t0-.3)))(off,a,t0),z=4,rate=30)
@@ -164,13 +164,19 @@ def ant_haul():
     for i in range(14):   # the cloth goes too
         y=170+(i%7)*300;x=(2820 if i<7 else 150)
         def g(t,x=x,y=y,i=i):
-            arr=4.5+.03*(i%7);u=lin(arr-1.1,arr,t);return dict(x=mix(-300,x,u)+mv(t)+8*sin(t*27+i),y=y+9*sin(t*33+i),turn=90+8*sin(t*25+i),show=t>arr-1.1)
+            arr=3.5+.03*(i%7);u=lin(arr-1.1,arr,t);return dict(x=mix(-300,x,u)+mv(t)+8*sin(t*27+i),y=y+9*sin(t*33+i),turn=90+8*sin(t*25+i),show=t>arr-1.1)
         ant(f'antc{i}',g,z=6)
-    s.put('toad-from-above',1440,1130,760,'mid',f=lambda t:dict(turn=-12*ss(8.5,8.6,t)+24*ss(8.75,8.85,t)-12*ss(9.0,9.1,t),s=1-.1*ss(9.05,9.15,t)+.1*spring(t-8.2,3,5)),parts=dict(lfore=lambda t:-8*ss(8.3,8.4,t),rfore=lambda t:8*ss(8.3,8.4,t)),z=-55,rate=30)
+    tg=8.12   # and then they take the toad too
+    tx_=lambda t:620*max(0,t-tg)+260*max(0,t-tg)**2
+    s.put('toad-from-above',1440,1130,1050,'mid',f=lambda t:dict(x=tx_(t),y=12*sin(t*21)*(t>tg),turn=-10*ss(7.2,7.3,t)+20*ss(7.45,7.55,t)-10*ss(7.75,7.85,t)+3.5*sin(t*13)*(t>tg),s=1+.05*(t>tg)),parts=dict(lfore=lambda t:-3*sin(t*17)*(t>tg),rfore=lambda t:3*sin(t*17)*(t>tg)),z=4,rate=30);s.cast[-1]['z']=-55
+    for i in range(8):
+        def g(t,i=i):
+            arr=tg-.35+.04*i;ax_=1440+((i//2+.5)/4-.5)*900;ay=1130+(610 if i%2 else -610);u=1-(1-lin(arr-.7,arr,t))**1.4;return dict(x=mix(ax_-2300,ax_,u)+tx_(t)+9*sin(t*27+i),y=ay+8*sin(t*31+2*i),turn=90+9*sin(t*23+i),show=t>arr-.7)
+        ant(f'antt{i}',g,z=-54)
     # the last one comes, sees that nothing is left, and takes the ground
     lt=tn(flat('ant'),.0,1)
     def late(t):
-        u=t-5.9
+        u=t-4.55
         if t<pull2-.45:x=-300+2300*ss(0,.95,u);tu=90+(40*sin((u-.95)*9) if u>.95 else 8*sin(t*25));return dict(x=x,y=1100+8*sin(t*31)*(u<.95),turn=tu,show=u>0)
         return dict(x=2000+g2(t)+6*sin(t*40),y=1100+8*sin(t*31),turn=mix(90,-90,ss(pull2-.45,pull2-.25,t))+7*sin(t*30),show=True)
     pic(s,'late',[('body',lt,(480,600),0)],x=0,y=0,h=820,pivot='mid',f=late,z=8,rate=30)

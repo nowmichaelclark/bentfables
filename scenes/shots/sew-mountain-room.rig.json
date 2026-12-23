@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "sew-mountain-room",
+ "parts": [
+  {
+   "name": "p",
+   "file": "sew-mountain-room-p.png",
+   "pin": [
+    480.0,
+    360.0
+   ],
+   "at": [
+    480.0,
+    360.0
+   ],
+   "z": 0
+  }
+ ]
+}

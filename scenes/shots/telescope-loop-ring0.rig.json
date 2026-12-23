@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "telescope-loop-ring0",
+ "parts": [
+  {
+   "name": "p",
+   "file": "telescope-loop-ring0-p.png",
+   "pin": [
+    331.9,
+    328.59999999999997
+   ],
+   "at": [
+    466.9,
+    467.59999999999997
+   ],
+   "z": 0
+  }
+ ]
+}

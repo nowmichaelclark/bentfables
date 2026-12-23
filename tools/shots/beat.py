@@ -1,11 +1,11 @@
 """beat.py NAME... or sN: how far the big hits of the picture are from the beats of the sound.
-Reads NAME.raw.mp4 and the bpm in the scene file. Three processes at most.
+Reads the video that `kit.py render NAME` made, and the bpm in the scene file. Three processes at most.
 Sound: onsets are peaks of the spectral flux. The beat grid is 60/bpm; its start is fitted to the onsets.
 Picture: a hit is a peak in the rise of the frame-to-frame change (a small grey picture, 30 a second)."""
 import sys,json,re,subprocess
 from multiprocessing import Pool
 import numpy as np
-SC='/home/user/bentfables/scenes/shot-%s.scene.json';HOP=.005
+import pathlib;HERE=pathlib.Path(__file__).resolve();SC=str(HERE.parents[2])+"/scenes/shot-%s.scene.json";WORK=str(pathlib.Path.home())+"/.cache/bentfables/shots/";HOP=.005
 def raw(*a):return subprocess.run(['ffmpeg','-v','error','-threads','1',*a,'-'],capture_output=True).stdout
 def onsets(fn):
     a=np.frombuffer(raw('-i',fn,'-vn','-ac','1','-ar','16000','-f','s16le'),'<i2')/32768.;w=512;h=int(16000*HOP);a=np.pad(a,(w//2,w))
@@ -35,7 +35,7 @@ def hits(fn):
         j=i+int(np.argmax(dd[i:i+5]));o.append(((j+1 if dd[j]>.8*r[i] and j>i else i)/30,float(r[i])))
     return sorted(sorted(o,key=lambda q:-q[1])[:12])
 def one(n):
-    fn=n+'.raw.mp4';bpm=float(re.search(r'bpm=([\d.]+)',json.load(open(SC%n))['music']['request'])[1]);b=60/bpm;f=onsets(fn);B=phase(f,b)
+    fn=WORK+n+'.raw.mp4';bpm=float(re.search(r'bpm=([\d.]+)',json.load(open(SC%n))['music']['request'])[1]);b=60/bpm;f=onsets(fn);B=phase(f,b)
     near=[i for i in range(len(B)) if .04<=i*HOP<=.125];P=near[int(np.argmax([B[i] for i in near]))]*HOP;s=B[int(round(P/HOP))]/max(B)
     on=[i*HOP for i in peaks(f,16,.35*np.percentile(f,99.5))];h=b/2;out=[]
     for t,z in hits(fn):
@@ -43,7 +43,7 @@ def one(n):
     return n,bpm,b,P,s,on,out
 if __name__=='__main__':
     A=sys.argv[1:];v='-v' in A;A=[a for a in A if a[0]!='-'];N=[];tot=0
-    for a in A:N+=re.findall(r"Shot\('([\w-]+)'",open(a+'.py').read()) if re.fullmatch(r's\d\w?',a) else [a]
+    for a in A:N+=re.findall(r"Shot\('([\w-]+)'",open(str(HERE.parent)+"/"+a+'.py').read()) if re.fullmatch(r's\d\w?',a) else [a]
     print('* = main hit (at least half of the biggest). OFF = more than 0.08 s from a half beat and 0.05 s from an onset.')
     with Pool(3) as p:
         for n,bpm,b,P,s,on,out in p.imap(one,N):

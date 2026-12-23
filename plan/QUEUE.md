@@ -1,8 +1,7 @@
 # The queue
 
-Updated: 2026-12-19 (D28 no skunk music, D29 the Rust tool owns the
-skunk scenes; B-002 done on `12-10-26-test-music`). Write this file again each time. One line for each
-row. The full text of each row is in `rows.md`.
+Updated: 2026-12-23 (D41: every tool goes into the app, B-041 to B-050). Write this
+file again each time. One line for each row. The full text of each row is in `rows.md`.
 
 ## Phase
 
@@ -12,7 +11,9 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **Next: Mikey tries the app (B-028).** The D24 run is done (B-029 to B-039): the timeline, auto-key, keys while playing, posing in the joint view, Claude's copy and the bigger kurd-man. His scenes `12-10-26-test` and `skunk-30` are fitted to the bigger kurd-man (B-029). B-007 is done: Mikey saw the draft demos of `skunk-30` and `12-10-26-test` on 2026-12-16 ("Everything you showed me in the demos looks fine"): the skunk's motion, the hair edge, the kurd-man on the skunk and by the waterfall. B-002 is done (2026-12-18): `12-10-26-test-music` has music (seed 1, `bpm=100`) and the arm waves on each beat. The skunk scene stays silent (D28). The skunk scenes are edited only with the app and `bent scene` (D29).
+- **Next: `/build B-041`**, the first of the tools that go into the app (D41, `app-tools.md`). Until PR 33 is merged, start from its branch, `claude/hopeful-darwin-f47fvk`.
+- **The short scenes** (`scenes/shot-*`, 241 of them) are made and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat. New scenes wait for B-042 and B-043, because those make each scene faster to write.
+- Mikey tries the app (B-028) and looks at the puppets (B-040) and the reels when he likes.
 
 ## Waits on Mikey
 
@@ -25,8 +26,17 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 ## Build
 
-Run order (D24): B-032 first. Then the app chain one at a time: B-033,
-B-034, B-035, B-036, B-031, B-037, B-039, B-029 (all done). B-038 (`bent scene`)
-is done: see `claude-tools.md`, with Claude's copy (B-039).
+Run them in this order, one at a time. Each is one app control and one `bent` command (D41).
 
-No row is free now.
+| # | Row | Model, effort | Status |
+|---|---|---|---|
+| B-041 | The library: find a figure or a background by what it can do | Opus 5.5, medium | free |
+| B-042 | A camera in the scene: pan, zoom, cut, depth | Opus 5.5, high | free |
+| B-043 | Ready moves: hop, land, look twice, shake, drift | Opus 5.5, medium | after B-042 |
+| B-044 | The beat: marks on the timeline, snap, check | Opus 5.5, medium | free |
+| B-045 | The scene doctor: still time, hidden figures, film strip | Opus 5.5, medium | after B-041 |
+| B-046 | The shot board: all scenes, marks, notes, reels | Opus 5.5, medium | free |
+| B-047 | Effects: rain, snow, leaves, puffs, splashes | Opus 5.5, medium | after B-043 |
+| B-048 | Holes, frames and head changes | Opus 5.5, high | after B-042 |
+| B-049 | A new puppet from an ink drawing, with joints | Opus 5.5, high | free |
+| B-050 | Tidy: unused pictures and missing notices | Sonnet 5.5, medium | free |

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cock-sun-halo",
+ "parts": [
+  {
+   "name": "p",
+   "file": "cock-sun-halo-p.png",
+   "pin": [
+    128.0,
+    128.0
+   ],
+   "at": [
+    130.0,
+    130.0
+   ],
+   "z": 0
+  }
+ ]
+}

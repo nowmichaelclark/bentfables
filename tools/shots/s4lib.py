@@ -63,3 +63,18 @@ def loose(s,name,fig,part,f,z,rate=30):
     """A part on its own, pinned at its pin: f(t) = (X, Y, scale, turn)."""
     p=next(p for p in rigof(fig) if p['name']==part);im=Image.open(f"{A}{fig}/{p['file']}").convert('RGBA');b=im.getchannel('A').getbbox()
     pic(s,name,[(part,im,tuple(p['pin']),0)],x=0,y=0,h=b[3]-b[1],pivot=((p['pin'][0]-b[0])/(b[2]-b[0]),(p['pin'][1]-b[1])/(b[3]-b[1])),z=z,rate=rate,f=lambda t:(lambda q:dict(x=q[0],y=q[1],s=q[2],turn=q[3]))(f(t)));return b[3]-b[1]
+def onbeat(s,*hits):
+    """Bend the clock of the shot a little, so that each hit (its time as seen now) comes on the nearest half beat of the sound. The first beat sounds at 0.085 s."""
+    h=30/float(s.d['music']['request'].split('=')[1]);P=[(0,0)]
+    for t in hits:
+        n=.085+round((t-.085)/h)*h;a,b=P[-1]
+        if n>a+.05 and .7<(t-b)/(n-a)<1.45:P.append((n,t))
+    def g(t):
+        for (a,b),(c,d) in zip(P,P[1:]):
+            if t<=c:return b+(d-b)*(t-a)/(c-a)
+        return P[-1][1]+t-P[-1][0]
+    sh=lambda f:(lambda t:f(g(t)))
+    for m in s.cast:
+        a=list(m['_']);a[4]=sh(a[4]);a[5]={k:({**v,'f':sh(v['f'])} if isinstance(v,dict) and 'f' in v else sh(v) if callable(v) else v) for k,v in a[5].items()};m['_']=tuple(a)
+    s.cam=sh(s.cam);Q=[(b,a) for a,b in P]
+    s.cuts=[next((a+(c-a)*(q-b)/(d-b) for (b,a),(d,c) in zip(Q,Q[1:]) if q<=d),q-Q[-1][0]+Q[-1][1]) for q in s.cuts]

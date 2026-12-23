@@ -325,13 +325,16 @@ def raccoon_moon():
         return g
     s.put('raccoon',1990,1990,1130,(.45,1),f=ra,parts=dict(front_leg=lambda t:(8*sin(t*16) if 1<t<3.2 else -10*ss(3.7,grab,t)*(1-ss(grab,out,t))),head=lambda t:3*sin(t*2)+6*ss(grab+.1,out,t),tail=lambda t:10*sin(t*2.4)-3),z=3,rate=30)
     def held(t):
-        k=ss(grab+.05,out,t);g=ra(t);a=math.radians(g['turn']);d=g.get('sx',1);vx,vy=-560*d,-640
+        k=ss(grab+.05,out,t);g=ra(t);a=math.radians(g['turn']);d=g.get('sx',1);vx,vy=-430*d,-330
         hx,hy=1990+g['x']+vx*cos(a)-vy*sin(a),1990+g['y']+vx*sin(a)+vy*cos(a)
         if t>7.2:hy-=170*ss(7.2,7.5,t);hx-=0
         return dict(x=mix(MX,hx,k),y=mix(W0,hy,k)-240*sin(pi*k),turn=170-150*k+(6*sin(t*4)),sy=mix(.45,1,k),show=t>=grab+.1)
     s.put('photo-moon-full',0,0,560,'mid',f=held,z=4,rate=30,name='caught')
     for i,(n,h,x) in enumerate((('splash-crown',520,MX),('splash-wing',420,MX+290),('splash-swoop',420,MX-300))):
         s.put(n,x,W0+60,h,(.5,1),f=lambda t:(lambda u:dict(sy=max(.02,1.2*sin(pi*clamp(u/.8))**.6),sx=.7+.6*max(0,u),show=0<=u<.8))(t-grab-.05),z=2,rate=30)
+    # a small new moon looks out from behind the hills; he comes back for it
+    s.put('photo-moon-full',760,1560,300,'mid',f=lambda t:dict(y=-430*ss(8.5,9.0,t)-170*ss(9.0,9.2,t)*0+520*ss(9.75,9.95,t),turn=20,x=16*sin(t*40)*(9.45<t<9.8),show=t>8.45),z=-30,rate=30,name='moon2')
+    s.put('raccoon',1990,1990,1130,(.45,1),f=lambda t:dict(x=1500*(1-ss(9.3,9.6,t)),turn=-6*ss(9.6,9.8,t),show=t>9.25),z=3,rate=30,name='again')
     s.put('owl-flying',0,0,260,'mid',f=lambda t:(lambda u:dict(x=3300-1700*u,y=640+60*sin(u*5),turn=-5*cos(u*5)))(t-7.9),parts=dict(wing=dict(f=lambda t:18*sin(t*8),rate=30),wing_far=dict(f=lambda t:-18*sin(t*8),rate=30)),z=-10,rate=30)
     s.put('sedges',220,2420,1650,f=lambda t:dict(turn=2*sin(t*1.1)+3*rip(t)),z=9,depth=1.25);s.put('sedges',430,2480,1250,f=lambda t:dict(turn=2*sin(t*1.4+1)+3*rip(t)),z=9,depth=1.25,flip=True)
     s.cam=lambda t:(mix(1540,1440,ss(.5,2,t)),mix(1200,1080,ss(3.6,5.2,t)),mix(1.22,1.0,ss(3.6,5.4,t))+.0*t);s.save()
@@ -388,19 +391,19 @@ def fox_hat():
     s=Shot('fox-hat',10,.84,(35,112));b=60/112
     s.bg('ga-woods',quiet=True,depth=.4,scale=1.2);G=1900
     slab(s,'leaves-ground',1720,-8,scale=1.25)
-    HX,HH=1330,900;rim=G-HH*.80
-    inn=2.35;pops=[(4.0,'photo-white-rabbit',640,-1),(4.85,'squirrel-eating',560,1),(5.7,'hen',560,-1)]
-    out=7.4
+    HX,HH=1330,1180;rim=G-HH*.60
+    inn=2.23;pops=[(3.84,'photo-white-rabbit',640,-1),(4.91,'squirrel-eating',560,1),(5.98,'hen',560,-1)]
+    out=7.59
     def hat(t):
         k=spring(t-inn,1.8,2)*.16-sum(.16*spring(t-a,2.4,3.5) for a,*_ in pops)-.2*spring(t-out,2,3)
         q=sum(ss(a-.45,a-.05,t)*(1-ss(a-.05,a,t)) for a in [p[0] for p in pops]+[out]);sh=sin(t*46)*(ss(2.9,3.4,t)*(t<out))
-        return dict(turn=180+1.6*sh+3*q*sin(t*50),sx=1+.10*q-.5*k,sy=1-.14*q+k)
-    s.put('top-hat',HX,G-HH/2+20,HH,'mid',f=hat,z=3,rate=30)
+        return dict(turn=1.6*sh+3*q*sin(t*50),sx=1+.10*q-.5*k,sy=1-.14*q+k)
+    s.put('basket',HX,G-HH/2+20,HH,'mid',f=hat,z=3,rate=30)
     def fox(t):
         if t<out-.5:
             u=lin(1.35,inn,t);r=ss(.95,1.3,t)
             if t<1.35:
-                x=mix(3700,2620,lin(0,1.0,t));return dict(x=x,y=G-60*abs(sin(t*11))*(t<1),turn=16*r-0,sy=1-.12*r,sx=1+.05*r)
+                x=mix(3150,2620,lin(0,.9,t));return dict(x=x,y=G-60*abs(sin(t*11))*(t<1),turn=16*r-0,sy=1-.12*r,sx=1+.05*r)
             return dict(x=mix(2620,HX+110,u),y=G-1000*sin(pi*u*.80)-0*u+(-(G-rim)*0+ (320*u*u)),turn=mix(16,-52,u),show=u<1)
         u=max(0,t-out);return dict(x=HX-90-1250*u-600*u*u,y=rim+500-2300*u+2500*u*u if t>=out else 5000,turn=mix(30,-34,clamp(u/.8)),show=t>=out and u<1.6)
     s.put('fox-jumping',0,0,900,(.5,1),f=fox,parts=dict(tail=lambda t:8*sin(t*13),fore=lambda t:12*sin(t*15),hind=lambda t:-10*sin(t*15),forefar=lambda t:-12*sin(t*15),hindfar=lambda t:10*sin(t*15)),z=1,rate=30)
@@ -413,7 +416,7 @@ def fox_hat():
         s.put(n,0,0,h,(.5,1),flip=(d>0) if n!='hen' else True,f=f,z=1.5 if 0 else 2,rate=30)
     s.put('fern',2700,2380,1000,f=lambda t:dict(turn=2*sin(t*1.2)),z=9,depth=1.2);s.put('fern-tall',90,2420,1100,f=lambda t:dict(turn=2*sin(t*1.4)),z=9,depth=1.2)
     # last of all: the hen looks back in
-    s.put('hen',0,0,470,(.5,1),f=lambda t:dict(x=HX+30,y=rim+520-330*ss(8.7,8.85,t)-12*spring(t-8.85,3,3),show=t>8.6),parts=dict(head=lambda t:5*sin(t*11)*(noise(t,3,.4)>0)),z=2,rate=30,name='late-hen')
+    s.put('hen',0,0,470,(.5,1),f=lambda t:dict(x=HX+30,y=rim+520-330*ss(8.7,8.85,t)-12*spring(t-8.85,3,3)-40*abs(sin(t*7))*(t>9.1),turn=8*sin(t*7)*(t>9.1),show=t>8.6),parts=dict(head=lambda t:5*sin(t*11)*(noise(t,3,.4)>0)),z=2,rate=30,name='late-hen')
     s.cam=lambda t:(1440-60*ss(8.2,9,t),1130-70*ss(8.2,9,t)+22*spring(t-inn,3,3),1.08+.2*ss(8.2,9.2,t));s.save()
 
 @shot
@@ -453,14 +456,15 @@ def oak_grinder():
     s.bg('hay-field',quiet=False,depth=.3,scale=1.2);G=1880
     slab(s,'boards',1760,-4,scale=1.25)
     GX=1900;GH=1300
-    drops=[1.2+b*2*i for i in range(4)];ch=lambda t:sum(spring(t-a-.02,2.6,4) for a in drops)
-    big=6.1
-    crank=lambda t:-15+30*sin(2*pi*t/(2*b))*(1-ss(big+.4,big+.6,t))
+    drops=[.085+b*(1+2*i) for i in range(5)];ch=lambda t:sum(spring(t-a-.02,2.6,4) for a in drops)
+    big=.085+b*11
+    ca=lambda t:2*pi*min(t,big)/(2*b)+.6*math.exp(-3*max(0,t-big))
+    def crank(t):c=cos(ca(t));return dict(sy=c if abs(c)>.12 else .12*(1 if c>=0 else -1),turn=5*sin(ca(t)))
     st=lambda t:ss(4.9,big,t)*(1-ss(big,big+.08,t))
     s.put('meat-grinder',GX,G,GH,(.5,1),f=lambda t:dict(turn=1.6*sin(2*pi*t/(2*b))*(t<big)+2.5*st(t)*sin(t*45),sx=1+.08*st(t)-.05*ch(t),sy=1-.05*st(t)+.05*ch(t)),parts=dict(crank=dict(f=crank,rate=30)),z=4,rate=30)
     fun=(GX+10,G-GH*.62);mouth=(GX-.36*GH*1.0,G-GH*.32)
     for i,a in enumerate(drops):
-        s.put('photo-acorn',fun[0],fun[1],200,'mid',f=(lambda a:lambda t:(lambda u:dict(y=-1500*(1-min(1,u/.5)**2)+170*ss(.5,.62,u),turn=130*(u-.5),show=0<u<.64))(t-a+.5))(a),z=3,rate=30,name=f'in{i}')
+        s.put('photo-acorn',fun[0],fun[1],200,'mid',f=(lambda a:lambda t:(lambda u:dict(y=-1500*(1-min(1,u/.8)**2)+170*ss(.8,.95,u),turn=130*(u-.8),show=0<u<.97))(t-a+.8))(a),z=3,rate=30,name=f'in{i}')
     n=26
     for i in range(n):  # leaves come out
         t0=1.6+i*.15;v=ru(i,520,1000);dy=ru(i+5,-160,160)

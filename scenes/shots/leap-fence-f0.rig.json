@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "leap-fence-f0",
+ "parts": [
+  {
+   "name": "p",
+   "file": "leap-fence-f0-p.png",
+   "pin": [
+    119.5,
+    590
+   ],
+   "at": [
+    210.5,
+    697
+   ],
+   "z": 0
+  }
+ ]
+}

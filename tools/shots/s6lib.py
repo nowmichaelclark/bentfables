@@ -62,3 +62,13 @@ def trim(im,dx,dy):
 def halo(im,n):
     """A white paper edge round the figure, as if it was cut out by hand."""
     a=im.getchannel('A').filter(ImageFilter.GaussianBlur(n/2)).point(lambda v:255 if v>18 else 0).filter(ImageFilter.GaussianBlur(1));o=Image.new('RGBA',im.size,(242,242,242,255));o.putalpha(a);o.alpha_composite(im);return o
+
+# the hits of the picture on the half beats of the sound: mybeats.json has the times of the hits, as beat.py saw them before
+try:MYBEATS=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mybeats.json')))
+except FileNotFoundError:MYBEATS={}
+import shot as _shot
+_save=_shot.Shot.save
+def _beatsave(s):
+    if MYBEATS.get(s.name):onbeat(s,*MYBEATS[s.name])
+    return _save(s)
+_shot.Shot.save=_beatsave

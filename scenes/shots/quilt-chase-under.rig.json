@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "quilt-chase-under",
+ "parts": [
+  {
+   "name": "p",
+   "file": "quilt-chase-under-p.png",
+   "pin": [
+    300.0,
+    300.0
+   ],
+   "at": [
+    300.0,
+    300.0
+   ],
+   "z": 0
+  }
+ ]
+}

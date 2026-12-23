@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "sew-mountain-hands",
+ "parts": [
+  {
+   "name": "p",
+   "file": "sew-mountain-hands-p.png",
+   "pin": [
+    671,
+    620
+   ],
+   "at": [
+    690,
+    640
+   ],
+   "z": 0
+  }
+ ]
+}

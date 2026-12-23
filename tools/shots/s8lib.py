@@ -50,3 +50,20 @@ def rolld(s,n,X,gain,z=-50,W=960,H=720):
     a=tone(fit(np.asarray(Image.fromarray((src(n)*255).astype('uint8')).resize((W,H),Image.LANCZOS)).astype(float)/255,W,H,1,0,0,0),gain,1.05)*np.linspace(.7,1.15,H)[:,None];im=grey(np.clip(a+np.random.default_rng(2).uniform(-.005,.005,a.shape),0,1));w=W*3.12
     c=math.ceil((abs(X(s.L))+3400)/w)+1
     for i in range(c):one(s,f'run{i}',im,(W/2,H/2),0,1080,3.13,f=(lambda i:lambda t:D(x=1440+i*w+X(t)))(i),z=z,rate=30,**({'flip':True} if i%2 else {}))
+def shade(im,g):
+    """The same picture, all greys times g."""
+    a=im.getchannel('A');o=im.convert('L').point(lambda v:int(v*g)).convert('RGBA');o.putalpha(a);return o
+def lightroom(s,wall='old-paper',gain=.86,floor='boards',fy=1760,con=.9,**k):dimbg(s,wall,gain,con,floor=floor,fy=fy,light=(.5,.45,.82,.95),**k)
+def photo(n,w,h,k=.4,x=0,y=0,gain=1,con=1,rot=0):
+    """A w x h piece of a background photo as a picture."""
+    return grey(tone(fit(src(n),w,h,k,rot,x,y),gain,con))
+def ragged(im,sides='LRTB',a=10,seed=1,edge=9):
+    """Torn paper: ragged sides with a white edge."""
+    w,h=im.size;r=random.Random(seed);wob=lambda n:[sum(r.uniform(-1,1) for _ in range(2)) for _ in range(n)]
+    def prof(n):
+        p=wob(n//14+3);return [mix(p[i//14],p[i//14+1],(i%14)/14)*a/2+a+r.uniform(-1,1) for i in range(n)]
+    m=np.ones((h,w));e=np.zeros((h,w));Y,X=np.mgrid[0:h,0:w]
+    for c,d,n in(('L',X,h),('R',w-1-X,h),('T',Y,w),('B',h-1-Y,w)):
+        if c not in sides:continue
+        p=np.array(prof(n));p=p[:,None] if c in 'LR' else p[None,:];m[d<p]=0;e[d<p+edge]=1
+    g=np.asarray(im.convert('L')).astype(float)/255;g=np.where(e>0,.95,g);return grey(g,m*np.asarray(im.getchannel('A'))/255.)

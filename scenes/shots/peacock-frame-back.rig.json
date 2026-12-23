@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "peacock-frame-back",
+ "parts": [
+  {
+   "name": "p",
+   "file": "peacock-frame-back-p.png",
+   "pin": [
+    303,
+    443
+   ],
+   "at": [
+    350,
+    500
+   ],
+   "z": 0
+  }
+ ]
+}

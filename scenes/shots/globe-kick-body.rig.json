@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "globe-kick-body",
+ "parts": [
+  {
+   "name": "p",
+   "file": "globe-kick-body-p.png",
+   "pin": [
+    115,
+    484
+   ],
+   "at": [
+    430,
+    1320
+   ],
+   "z": 0
+  }
+ ]
+}

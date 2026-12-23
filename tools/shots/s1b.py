@@ -27,9 +27,9 @@ wig=lambda a,w,p=0:dict(f=lambda t:a*sin(t*w+p),rate=30)
 @shot
 def biplane_loop():
     s=Shot('biplane-loop',8.2,.7,(32,132));T=beat(132);b=60/132;s.bg('sky-cloud',quiet=False,depth=.25,scale=1.2)
-    X,TIP=1400,760;up=T(1.5);fl=T(11);back=T(14)
+    X,TIP=1400,760;up=T(1);fl=T(11);back=T(14)
     fy=lambda t:1900*(1-ss(up-.35,up,t))-60*spring(t-up,2.4,3)
-    hand=lambda t:D(x=26*sin(6.2*(t-up))*(up<t<fl),y=fy(t)+70*ss(fl-.4,fl-.06,t)*(1-ss(fl-.06,fl+.04,t))-90*dec(t,fl,5),turn=(3*sin(t*9)*(up+.3<t<fl))-9*ss(fl-.4,fl-.06,t)*(1-ss(fl-.06,fl+.05,t))+13*spring(t-fl,2.2,3.2)+(5*sin(t*15)*(t>back)))
+    hand=lambda t:D(x=26*sin(6.2*(t-up))*(up<t<fl),y=fy(t)+70*ss(fl-.4,fl-.06,t)*(1-ss(fl-.06,fl+.04,t))-90*dec(t,fl,5),turn=(3*sin(t*9)*(up+.3<t<fl))-17*ss(fl-.4,fl-.06,t)*(1-ss(fl-.06,fl+.04,t))+24*spring(t-fl,2.2,3.2)+(5*sin(t*15)*(t>back)))
     s.put('hand-two-fingers',X+20,2700,2000,(.45,1),f=hand,z=2,rate=30)
     # n turns round the fingers, faster and faster; the far half of a turn is behind them
     def orb(t,a0,ph,R,h):
@@ -37,18 +37,18 @@ def biplane_loop():
     def pl(front,a0,out,ph,R,yo,ent):
         def f(t):
             if t<a0:
-                u=lin(a0-ent,a0,t);x0,y0,_=orb(a0,a0,ph,R,150);return D(x=mix(2900,x0,u),y=mix(-420,y0+yo,ss(0,1,u))-60*sin(u*5),turn=-5+5*sin(t*6),show=front and u>0)
+                u=lin(a0-ent,a0,t);x0,y0,_=orb(a0,a0,ph,R,150);return D(x=mix(2650 if ent>1 else 2900,x0,u),y=mix(40 if ent>1 else -420,y0+yo,ss(0,1,u))-60*sin(u*5),turn=-5+5*sin(t*6),show=front and u>0)
             if t>=out:
                 q=t-out;return D(x=-300-3300*q,y=yo-900*q+900*q*q,turn=-500*q,s=1+.6*q,show=front and q<1.3)
             x,y,a=orb(t,a0,ph,R,150);v=sin(a);fr=sin(a)>=0   # near half: sin>0, and the plane flies to the left there
             k=v if abs(v)>.14 else .14*(1 if v>=0 else -1);return D(x=x+hand(t)['x'],y=y+yo+10*sin(t*20),sx=abs(k)**.5*(1 if k>0 else -1),s=1+.22*v,turn=8*cos(a),show=fr==front)
         return f
     for fr,z in((True,4),(False,1)):
-        s.put('bi-plane',X,TIP,400,'mid',f=pl(fr,T(4),fl,.0,760,0,1.6),z=z,rate=30,name='plane'+str(z))
+        s.put('bi-plane',X,TIP,400,'mid',f=pl(fr,T(4),fl,.0,760,0,1.85),z=z,rate=30,name='plane'+str(z))
     # he is back, with three friends: all want a turn
     for i in range(4):
         for fr,z in((True,4),(False,1)):s.put('bi-plane' if i%2==0 else 'biplane-side',X,TIP,(300,260)[i%2],'mid',f=pl(fr,back+.24*i,99,0,820-70*i,(-190,60,250,-60)[i],.8),z=z,rate=30,name=f'p{i}{z}')
-    for i in range(3):billow(s,'photo-smoke-billow',fl+.06*i,X-260-240*i,TIP-40*i,330,-500,-60,.9,1.4,z=3)
+    for i in range(8):billow(s,'photo-smoke-billow',fl+.045*i,X-300-150*i,TIP-45*i+12*i*i*.4,200+24*(i%3),-420+60*(i%3),(-1)**i*70,.55+.07*i,1.7,z=3,spin=150*(-1)**i)
     for i,(x,y,h,z) in enumerate(((560,2240,900,6),(2650,2280,1000,7))):s.put('photo-cloud-big',x if i else 250,y,h,'mid',flip=i==0,name=f'cl{i}',f=lambda t,x=x:D(x=30*sin(t*.8+x)),z=z,depth=1.1)
     s.cam=lambda t:(1440+18*dec(t,fl,4)*sin(t*70),1080+16*dec(t,up,5)*sin(t*66),1+.06*ss(T(5),fl,t)-.06*ss(fl,fl+.2,t));s.save()
 
@@ -410,7 +410,7 @@ def beetle_march():
     def bt(t):
         u=lin(bang-.4,bang,t);q=t-lift;k=up(t) if q>0 else 0;f=k-math.floor(k)
         return D(s=mix(2.6,1,u*u),x=mix(500,0,u),y=mix(-2600,0,u*u)+by(t)-60*ss(lift,lift+.2,t)-60*sin(pi*f)*(q>0),turn=mix(-20,0,u)+(3*sin(t*50)*ss(lift-.8,lift-.1,t)*(t<lift))+7*sin(pi*f)*(-1)**math.floor(k)*(q>0),show=u>0,**sq(.16*land(t,bang,7)))
-    s.put('old-boots',X,Y+870,1640,f=bt,z=5,rate=30)
+    s.put('giant-hand',X-60,Y,2750,(.42,.40),f=lambda t:{**bt(t),'turn':180+bt(t).get('turn',0)},z=5,rate=30)
     dust(s,X,Y+760,bang,700,6,.8,1100)
     for i in range(8):
         a=i*pi/4+.2;s.put('photo-smoke-low',X,Y+500,260,'mid',f=(lambda a:lambda t:(lambda q:D(x=1300*cos(a)*q**.6,y=900*sin(a)*q**.6,s=.4+1.1*q,turn=math.degrees(a),show=0<=q<.6))(t-bang))(a),z=6,rate=30)
@@ -446,7 +446,7 @@ def cityline(s):
     lift=lambda im:im.convert('L').point(lambda v:int(min(255,34+232*(v/255)**.62))).convert('RGBA');c=lift(bgpic('city-dusk'));w,h=c.size;k=w/800
     pic(s,'back',[('b',c,(w/2,h/2),0)],x=1440,y=1080,h=2160*1.15,pivot='mid',z=-49,depth=.5,rate=15)
     sky=[(0,0),(0,232),(80,245),(84,198),(108,196),(110,124),(148,124),(149,222),(188,220),(189,262),(225,234),(250,232),(249,118),(258,95),(272,95),(288,120),(289,270),(308,268),(308,134),(335,134),(336,296),(344,296),(344,200),(372,200),(400,215),(430,200),(456,200),(456,262),(472,262),(474,195),(498,193),(503,206),(522,206),(522,139),(565,139),(566,186),(600,195),(604,108),(618,90),(629,72),(641,90),(656,108),(658,252),(685,238),(720,228),(755,236),(788,236),(789,210),(800,209),(800,0)]
-    return cutpoly(c,[(x*k,y*k) for x,y in sky],True),w,h
+    fr=c.convert('L').point(lambda v:int(255*clamp((v/255-.30)*1.75))).convert('RGBA');return cutpoly(fr,[(x*k,y*k) for x,y in sky],True),w,h
 @shot
 def city_octopus():
     s=Shot('city-octopus',8.6,.5,(29,100));T=beat(100);s.bg('city-dusk',quiet=False,depth=.5,scale=1.15);front,w,h=cityline(s)
@@ -470,7 +470,7 @@ def city_octopus():
     hold=lambda t:ss(gr-.45,gr,t)*(1-ss(go,go+.25,t));ps=lambda t:land(t,sq1,5)+land(t,sq2,5)+ss(go-.35,go-.03,t)
     for j,(x,fl_) in enumerate(((1060,True),(1960,False))):
         d=-1 if fl_ else 1;s.put('octopus-curling' if 0 else 'octopus-round',x,1500,1,'mid',f=lambda t:D(show=False)) if 0 else None
-        bb=ai.getbbox();pic(s,f'hold{j}',[('a',ai,(115,205),0)],x=x,y=920,h=900,pivot='mid',f=(lambda d:lambda t:D(x=d*(700*(1-hold(t))-70*ps(t)),y=1100*(1-hold(t))+16*sin(t*3),turn=d*(40*(1-hold(t))+5*sin(t*3)),show=hold(t)>.02))(d),flip=fl_,z=6,rate=30)
+        bb=ai.getbbox();pic(s,f'hold{j}',[('a',ai,(115,205),0)],x=x,y=1500,h=1500,pivot='mid',f=(lambda d:lambda t:D(x=d*(200+700*(1-hold(t))-70*ps(t)),y=1100*(1-hold(t))+16*sin(t*3),turn=d*(40*(1-hold(t))+5*sin(t*3)),show=hold(t)>.02))(d),flip=fl_,z=6,rate=30)
     s.put('star-burst',1720,560,620,'mid',f=lambda t:D(s=.6+4*(t-hit),turn=20,show=0<=t-hit<.1),z=7,rate=30)
     for i in range(6):s.put('star-shaded',1600,620,150,'mid',f=(lambda i:lambda t:(lambda q:D(x=900*q*cos(-.3-i*.5),y=900*q*sin(-.3-i*.5)+500*q*q,turn=400*q,show=0<=q<1))(t-hit))(i),z=6,rate=30)
     s.cam=lambda t:(1440+(12*sum(dec(t,q,6) for q in R_)+16*dec(t,hit,5))*sin(t*70),1080+(14*sum(dec(t,q,6) for q in R_)+12*dec(t,hit,5))*sin(t*61),1.0+.08*ss(T(4),go,t)-.08*ss(go,go+.3,t));s.save()
@@ -481,7 +481,8 @@ def trombone_moon():
     f=flat('trombone-man');cut=[(492,185),(960,185),(960,300),(492,300)];sl=cutpoly(f,cut);bd=cutpoly(f,cut,True);bb=f.getbbox();k=1150/(bb[3]-bb[1]);bw=1150*(bb[2]-bb[0])/(bb[3]-bb[1])
     H_=[(T(1),130),(T(2.5),330),(T(4),640)];last=T(6);dn=T(7.5);hd=T(9.5);E=1080
     ext=lambda t:sum(d*(ss(a-.1,a,t)-ss(a+.45,a+.75,t)) for a,d in H_)+E*(ss(last-.1,last,t)-ss(hd+.1,hd+.5,t))+90*sum(sin(pi*lin(q-.08,q+.3,t)) for q in(T(11),T(12),T(13)))
-    fm=lambda t:dict(turn=-17-3*ext(t)/1300+5*spring(t-hd,2.2,3),y=-14*abs(sin((t-.085)*pi/b))-16*ext(t)/1300,sy=1+.03*sin(pi*(t-.085)/b)-.16*land(t,hd,6)*(t>hd))
+    sag=lambda t:ss(hd+.12,hd+.4,t)*(1-ss(T(10.6),T(11)-.04,t))
+    fm=lambda t:dict(turn=-17-3*ext(t)/1300+5*spring(t-hd,2.2,3)+17*sag(t)+3*sin(t*34)*sag(t)*ss(T(10.1),T(10.4),t)-7*ss(T(12.6),T(13)-.05,t),y=-14*abs(sin((t-.085)*pi/b))-16*ext(t)/1300,sy=1+.03*sin(pi*(t-.085)/b)-.16*land(t,hd,6)*(t>hd))
     mv=lambda r:dict(f=lambda t:dict(move=(ext(t)/k*r,ext(t)/k*r*.095)),rate=30)
     pic(s,'man',[('body',bd,(200,480),4),('tube',sl,(492,240),0,'body'),('slide',sl,(492,240),1,'body'),('mid',sl,(492,240),2,'body'),('near',sl,(492,240),3,'body')],x=560,y=2200,h=1150,pivot=(.18,1),f=fm,parts=dict(tube=lambda t:0,slide=mv(1),mid=mv(.66),near=mv(.33)),z=5,rate=30)
     pt=lambda t,px,py:at(560,2200,1150,bw,fm(t),(px-bb[0])/bw*(1150/k/ (bb[3]-bb[1]))*k if 0 else (px-bb[0])/(bb[2]-bb[0]),(py-bb[1])/(bb[3]-bb[1]),(.18,1))
@@ -494,12 +495,13 @@ def trombone_moon():
             u=lin(last,dn,t);e=on_(930+E/k*.93);return D(x=mix(M0[0]+90*sin(pi*u),e[0],ss(.2,1,u)),y=mix(M0[1],e[1],u*u)-190*sin(pi*u),turn=160*u)
         if t<hd:
             u=lin(dn,hd,t);v=u*u*.75+.25*u;px=mix(930+E/k*.93,455,v);e=on_(px);h=hdp(t);w_=ss(.86,1,u);return D(x=mix(e[0],h[0],w_),y=mix(e[1],h[1],w_)-60*sin(pi*w_),turn=160-760*v)
-        q=t-hd;h=hdp(t);jump=sum(sin(pi*lin(a,a+.42,t))*(230+60*i) for i,a in enumerate((T(11),T(12),T(13))));return D(x=h[0],y=h[1]-240*abs(sin(5.2*q))*math.exp(-2.6*q)*(q<1.3)-jump,turn=-600+6*sin(t*3)+100*(1-math.exp(-3*q)),**sq(.18*land(t,hd,7)))
+        q=t-hd;h=hdp(t);jump=sum(sin(pi*lin(a,a+.42,t))*(190,330,0)[i] for i,a in enumerate((T(11),T(12),T(13))))+900*sin(pi*lin(T(13),T(13)+.72,t));return D(x=h[0],y=h[1]-240*abs(sin(5.2*q))*math.exp(-2.6*q)*(q<1.3)-jump,turn=-600+6*sin(t*3)+100*(1-math.exp(-3*q)),**sq(.18*land(t,hd,7)))
     s.put('photo-moon-full',0,0,2*RR,'mid',f=mo,z=6,rate=30)
     s.put('star-burst',2090,790,520,'mid',f=lambda t:D(s=.5+4*(t-last),turn=20,show=0<=t-last<.1),z=7,rate=30)
     for i in range(8):s.put('star-shaded',2100,760,130,'mid',f=(lambda i:lambda t:(lambda u:dict(x=900*cos(i*.78)*u,y=900*sin(i*.78)*u+500*u*u,turn=300*u,s=1-.4*u,show=t>last and u<1.2))(max(0,t-last)))(i),z=4,rate=30)
     for j,a in enumerate([q for q,_ in H_]+[last,T(11),T(12),T(13)]):
         for i in range(2):s.put(('music-scrap','music-scrap-two')[i%2],1420,1230,230,'mid',f=(lambda a,i:lambda t:(lambda u:dict(x=(60+190*i)*u,y=-620*u+40*sin(6*u+i),turn=-20+20*i+15*sin(5*u),s=min(1,.1+3*u)*(1-ss(1.0,1.4,u))+.01,show=0<=t-a<1.4))(max(0,t-a)))(a+.08*i,i),z=3,rate=30)
+    for i in range(5):s.put('star-shaded',0,0,150,'mid',f=(lambda i:lambda t:(lambda h:D(x=h[0]+330*cos(t*5+i*1.257),y=h[1]+RR-10+70*sin(t*5+i*1.257),turn=200*t,s=max(.02,ss(hd,hd+.15,t)*(1-ss(T(10.8),T(11),t))),show=hd<t<T(11)))(hdp(t)))(i),z=7,rate=30,name=f'daze{i}')
     s.cam=lambda t:(1440+12*dec(t,hd,5)*sin(t*66),1080+12*dec(t,hd,5)*sin(t*60),1.0);s.save()
 
 @shot

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "family-flash-hdgg",
+ "parts": [
+  {
+   "name": "p",
+   "file": "family-flash-hdgg-p.png",
+   "pin": [
+    92,
+    266
+   ],
+   "at": [
+    288,
+    285
+   ],
+   "z": 0
+  }
+ ]
+}

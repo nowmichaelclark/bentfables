@@ -124,3 +124,61 @@ def headless(s,name,figure,part,x,y,h,pivot,f,hf,z=2,flip=False,body={},rate=30)
 def about(t,*q,d=.12):
     """1, and -1 after each odd time of q: a figure that turns round, thin in the middle."""
     a=sum(ss(x-d,x+d,t) for x in q);c=cos(pi*a);return c if abs(c)>.08 else (.08 if c>=0 else -.08)
+from s4lib import onbeat
+@shot
+def grebe_lake():
+    s=Shot('grebe-lake',11,.6,(71,72));b=60/72
+    s.bg('marsh',quiet=False,depth=.2,scale=1.14)
+    wl=1560
+    # a small grebe, a man in a boat
+    def small(t):
+        d=ss(3.0,3.35,t);return D(x=-330*lin(0,3,t),y=8*sin(t*2.4)-60*sin(pi*lin(2.75,3.1,t))+520*ss(3.05,3.5,t),turn=-62*ss(2.95,3.35,t),show=t<3.6)
+    s.put('grebe',1180,wl+70,430,f=small,parts=D(head=lambda t:6*sin(t*2.1)),z=-4,rate=30)
+    splash(s,'splash-open-crown',800,wl+30,260,3.25,z=-3,L=.8)
+    up0,up1=5.0,6.3;R0=lambda t:ss(up0,up1,t);dn=lambda t:ss(9.3,10.2,t)
+    look=lambda t:6*sin((t-6.6)*1.9)*ss(6.6,7,t)
+    def big(t):
+        r=R0(t);return D(y=2050*(1-r)-34*spring(t-up1,.9,1.7)+10*sin(t*1.6)*r+1350*dn(t),turn=2*sin(t*1.3)*r)
+ONB={
+    'quilt-chase':(0.87, 1.6, 1.8, 2.4, 2.87, 3.37, 3.87, 4.17, 5.13, 7.6, 8.1, 8.63),
+    'own-snow':(4.37, 7.33),
+    'fair-prize':(0.4, 0.97, 1.47, 2.33, 3.73, 5.8, 7.67),
+    'two-lights':(3.13, 6.2, 6.47),
+    'tent-shadows':(1.73, 4.5, 6.03, 8.23),
+    'cock-sun':(1.13, 5.0, 5.4, 6.73),
+    'pecan-bank':(2.5, 3.33, 4.2, 5.13, 8.1),
+    'cotton-beast':(0.6, 1.63, 2.37, 2.87, 3.23, 6.23),
+    'long-legs':(0.4, 1.1, 1.73, 2.3, 3.0, 3.43, 7.97),
+    'fox-hat':(2.27, 3.83, 4.73, 5.97),
+    'cat-moons':(3.5, 7.83),
+    'snail-fast':(0.5, 1.07, 3.63, 4.2, 4.5, 5.3),
+    'snake-strike':(4.23, 5.77),
+    'frog-tongue':(6.0, 7.37),
+    'cuckoo-house':(1.37, 2.83, 4.03, 7.33),
+    'bird-watcher':(1.43, 2.97, 3.9, 4.37, 6.1, 7.1, 7.63, 8.07),
+    'woodpecker-peck':(2.5, 4.2, 4.8, 6.6, 8.3, 8.43),
+    'bat-wire':(1.17, 1.67, 2.17, 2.87, 6.4),
+    'mosquito-melon':(0.17, 0.97, 1.63, 2.03, 2.47, 2.9, 3.63, 4.5, 6.57, 7.2, 7.4, 8.13),
+    'lightning-photo':(1.17, 1.53, 2.0, 2.53, 2.8, 3.33, 3.7, 4.0, 4.6, 7.0),
+    'owl-screw':(0.6, 1.07, 1.47, 1.87, 2.27, 3.53, 6.1),
+    'periscope-bird':(4.7, 6.2),
+    'jelly-cancan':(3.03, 5.97, 6.47),
+    'cloud-wring':(0.63, 4.2, 5.3, 6.1),
+    'mole-express':(2.5, 2.8, 3.73, 4.1, 4.97, 5.07, 6.07),
+    'apple-house':(1.0, 1.4, 3.7, 4.33, 4.67, 5.27),
+    'long-catch':(1.0, 1.17, 3.13, 3.63, 4.13, 4.63, 5.13, 5.63, 6.13, 6.93),
+    'leaf-return':(3.0, 3.9, 5.3, 6.43, 7.17, 7.33),
+    }   # shot name -> times (as the shot is written) of the hits that go onto the beat
+import shot as _sh
+if not hasattr(_sh.Shot,'_save0'):
+    _sh.Shot._save0=_sh.Shot.save
+    def _sv(s,*a,**k):
+        if s.name in ONB:onbeat(s,*ONB[s.name])
+        return _sh.Shot._save0(s,*a,**k)
+    _sh.Shot.save=_sv
+def dk2(s,which,g=.5,con=1.1,depth=.3,scale=1.25,x=1440,y=1080,name='back',f=None,z=-50,mid=.5):
+    """The WHOLE background, darker or lighter (dk in s9.py shows only its top left quarter)."""
+    plate(s,name,tone(fit(src(which),1440,1080,.5),g,con,mid),x,y,2880*scale,2160*scale,z=z,depth=depth,f=f)
+def edge(im,r=9,v=250):
+    """A white paper edge round a cut picture."""
+    p=Image.new('RGBA',(im.width+4*r,im.height+4*r));p.paste(im,(2*r,2*r));a=p.getchannel('A').filter(ImageFilter.MaxFilter(2*r+1));o=Image.new('RGBA',p.size,(v,v,v,255));o.putalpha(a);o.alpha_composite(p);return o

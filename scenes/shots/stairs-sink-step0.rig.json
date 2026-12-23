@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "stairs-sink-step0",
+ "parts": [
+  {
+   "name": "p",
+   "file": "stairs-sink-step0-p.png",
+   "pin": [
+    95,
+    0
+   ],
+   "at": [
+    95,
+    0
+   ],
+   "z": 0
+  }
+ ]
+}
