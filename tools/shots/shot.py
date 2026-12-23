@@ -1,5 +1,6 @@
 """Shots: figures move by functions of time, seen by a camera. Bakes to plain scene keys."""
 import json,math,random,os,glob
+import numpy as np
 from functools import lru_cache
 from PIL import Image
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))+'/';pi=math.pi;sin=math.sin;cos=math.cos
@@ -70,32 +71,47 @@ class Shot:
             return g(t)
         s.cam=cam
     def place(s,m,t):
-        x,y,k,v,f,_,flip,d,_r=m['_'];g=f(t);cx,cy,z=s.cam(t)[:3]
-        X,Y=x+g.get('x',0),y+g.get('y',0);zz=z**d if d else 1
-        sx=k*g.get('sx',1)*g.get('s',1)*zz*(-1 if flip else 1);sy=k*g.get('sy',1)*g.get('s',1)*zz;a=math.radians(g.get('turn',0))
-        PX=1440+(X-1440-(cx-1440)*d)*zz;PY=1080+(Y-1080-(cy-1080)*d)*zz
-        q=(v[0]*sx,v[1]*sy)
-        return (PX-(q[0]*cos(a)-q[1]*sin(a)),PY-(q[0]*sin(a)+q[1]*cos(a)),sx,sy,g.get('turn',0))
+        """Where the member is on the stage. The camera is not in it: the scene file has the camera (B-042)."""
+        x,y,k,v,f,_,flip,d,_r=m['_'];g=f(t)
+        X,Y=x+g.get('x',0),y+g.get('y',0)
+        sx=k*g.get('sx',1)*g.get('s',1)*(-1 if flip else 1);sy=k*g.get('sy',1)*g.get('s',1)
+        return (X,Y,sx,sy,g.get('turn',0))
     def times(s,r):
         n=round(s.L*r);T={round(i/r,4) for i in range(n+1)}
         for c in s.cuts:T|={round(c,4),round(c-1/30,4)}
         return sorted(T)
     def thin(s,T,V,tol):
-        """Few keys, so that lines between them stay within tol."""
-        keep=[0];i=0
-        while i<len(T)-1:
-            j=i+1
-            while j+1<len(T) and not any(abs(T[j]-c)<1e-3 or abs(T[j]-c+1/30)<1e-3 for c in s.cuts):
-                ok=True
-                for m in range(i+1,j+1):
-                    u=(T[m]-T[i])/(T[j+1]-T[i])
-                    if any(abs(mix(a,b,u)-c)>e for a,b,c,e in zip(V[i],V[j+1],V[m],tol)):ok=False;break
-                if not ok:break
-                j+=1
-            keep.append(j);i=j
-        return keep
+        """Few keys (index, ease), so that the lines and the smooth curves between them stay within tol of V."""
+        V=np.asarray(V,float).reshape(len(T),-1);t=np.asarray(T);e=np.asarray(tol,float);n=len(T);out=[(0,'step')];i=0
+        cut={k for k in range(n) if any(abs(T[k]-c)<1e-3 for c in s.cuts)}
+        if (abs(V-V[0])<=e/4).all():return out
+        while i<n-1:
+            if i+1 in cut:i+=1;out.append((i,'step'));continue
+            end=min([k for k in cut if k>i]+[n])-1;best=(i+1,'linear')
+            for kind in('linear','inout'):
+                miss=0
+                for j in range(i+2,end+1):
+                    u=((t[i+1:j]-t[i])/(t[j]-t[i]))[:,None];u=u*u*(3-2*u) if kind=='inout' else u
+                    if (abs(V[i]+(V[j]-V[i])*u-V[i+1:j])<=e).all():
+                        miss=0
+                        if j>best[0]:best=(j,kind)
+                    else:
+                        miss+=1
+                        if miss>(45 if kind=='inout' else 2):break
+            i=best[0];out.append(best)
+        return out
+    def camera(s):
+        T=s.times(30);V=[tuple(s.cam(t)[:3]) for t in T];s.close=max(1,*(v[2] for v in V))
+        if all(abs(a-b)<e for v in V for a,b,e in zip(v,(1440,1080,1),(.01,.01,1e-5))):return []
+        out={}
+        for ch,a,b,tol in(('at',0,2,.5),('zoom',2,3,.0005)):
+            W=[v[a:b] for v in V]
+            for i,e in s.thin(T,W,tol):out.setdefault((T[i],e),dict(t=T[i]))[ch]=[round(x,2) for x in W[i]] if ch=='at' else round(W[i][0],4)
+        return [dict(**k,ease=e) for (t,e),k in sorted(out.items(),key=lambda q:q[0][0])]
     def save(s):
-        out=[];ks=[];st=lambda t:'step' if any(abs(t-c)<1e-3 for c in s.cuts) else 'linear'
+        fn=f'{R}scenes/shot-{s.name}.scene.json'
+        if os.path.exists(fn) and os.environ.get('AGAIN')!='1':raise SystemExit(f'{fn} is there already. The scene file is the original: edit it with `bent scene` or the app. To write it again from the script and lose those edits: AGAIN=1')
+        s.d['camera']=s.camera();out=[];ks=[];st=lambda t:'step' if any(abs(t-c)<1e-3 for c in s.cuts) else 'linear'
         for m in s.cast:
             parts,r=m['_'][5],m['_'][8];T=s.times(r);V=[s.place(m,t) for t in T];on=[m['_'][4](t).get('show',True) for t in T]
             if any(on) and not all(on):  # hidden figures hold still, so they need no keys
@@ -106,12 +122,12 @@ class Shot:
                         nx=on[i+1:].index(True)+i+1 if True in on[i+1:] else None;hold=V[nx] if nx else hold
                         V[i]=hold
             o=V[0];w=m['name']
-            out.append({'name':w,'rig':m['rig'],'at':[round(o[0],2),round(o[1],2)],'turn':round(o[4],2),'scale':[round(o[2],5),round(o[3],5)],'z':m['z']})
-            W=[(a-o[0],b-o[1],c/o[2],d/o[3],e-o[4]) for a,b,c,d,e in V]
-            K=s.thin(T,W,(.5,.5,.0015,.0015,.08))
-            if any(abs(a-b)>1e-6 for v in W for a,b in zip(v,W[0])):
-                for i in K:
-                    a,b,c,d,e=W[i];ks.append(dict(t=T[i],who=w,move=[round(a,2),round(b,2)],scale=[round(c,4),round(d,4)],turn=round(e,2),ease=st(T[i]) if i else 'step',take='camera'))
+            out.append({'name':w,'rig':m['rig'],'at':[round(o[0],2),round(o[1],2)],'turn':round(o[4],2),'scale':[round(o[2],5),round(o[3],5)],'z':m['z'],**({'pin':[round(x,2) for x in m['_'][3]]} if any(m['_'][3]) else {}),**({'depth':m['_'][7]} if m['_'][7]!=1 else {})})
+            for ch,W,tol,dec in(('move',[(a[0]-o[0],a[1]-o[1]) for a in V],.8/s.close,1),('scale',[(a[2]/o[2],a[3]/o[3]) for a in V],.002,4),('turn',[(a[4]-o[4],) for a in V],.12,2)):
+                K=s.thin(T,W,tol)
+                if len(K)>1:
+                    for i,e in K:
+                        q=[round(x,dec) for x in W[i]];ks.append({'t':T[i],'who':w,ch:q[0] if len(q)==1 or ch=='scale' and q[0]==q[1] else q,'ease':e})
             sh=None
             for t in T:
                 g=m['_'][4](t).get('show',True)
@@ -125,19 +141,20 @@ class Shot:
                 else:r2=r;f2=f
                 T2=s.times(r2);G=[f2(t) for t in T2];G=[g if isinstance(g,dict) else dict(turn=g) for g in G]
                 if lim.get(p):G=[{**g,'turn':clamp(g['turn'],*lim[p])} if 'turn' in g else g for g in G]
-                V=[(g.get('turn',0),*(g.get('scale') or (1,1)),*(g.get('move') or (0,0))) for g in G];ch=G[0].keys()
-                for i in s.thin(T2,V,(.15,.004,.004,.4,.4)):
-                    v=V[i];k=dict(t=T2[i],who=w,part=p)
-                    if 'turn' in ch:k['turn']=round(v[0],2)
-                    if 'scale' in ch:k['scale']=[round(v[1],4),round(v[2],4)]
-                    if 'move' in ch:k['move']=[round(v[3],2),round(v[4],2)]
-                    if 'show' in ch:k['show']=G[i]['show']
-                    k['ease']='linear' if i else 'step';ks.append(k)
+                ch=G[0].keys()
+                for c,tol in(('turn',.2),('scale',.004),('move',.5)):
+                    if c not in ch:continue
+                    W=[(g['turn'],) if c=='turn' else tuple(g.get(c) or ((1,1) if c=='scale' else (0,0))) for g in G]
+                    for i,e in s.thin(T2,W,tol):ks.append({'t':T2[i],'who':w,'part':p,c:round(W[i][0],2) if c=='turn' else [round(x,4 if c=='scale' else 1) for x in W[i]],'ease':e})
+                if 'show' in ch:
+                    h=None
+                    for i,g in enumerate(G):
+                        if g.get('show')!=h:h=g.get('show');ks.append(dict(t=T2[i],who=w,part=p,show=h,ease='step'))
         ks.sort(key=lambda k:k['t']);s.d['cast']=out;s.d['keys']=ks
-        fn=f'{R}scenes/shot-{s.name}.scene.json'
         with open(fn,'w') as h:
-            q=dict(s.d);h.write('{\n');ks=q.pop('keys');cs=q.pop('cast')
+            q=dict(s.d);h.write('{\n');ks=q.pop('keys');cs=q.pop('cast');cm=q.pop('camera')
             for a,b in q.items():h.write(f' {json.dumps(a)}: {json.dumps(b)},\n')
+            if cm:h.write(' "camera": [\n  '+',\n  '.join(json.dumps(c) for c in cm)+'\n ],\n')
             h.write(' "cast": [\n  '+',\n  '.join(json.dumps(c) for c in cs)+'\n ],\n "keys": [\n  '+',\n  '.join(json.dumps(k) for k in ks)+'\n ]\n}\n')
         print(s.name,len(cs),'cast',len(ks),'keys')
 rect=lambda w,h:dict(kind='rect',size=[w,h])

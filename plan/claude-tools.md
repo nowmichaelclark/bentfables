@@ -6,6 +6,7 @@ hand-written JSON (D24). The file formats are in `format.md`.
 ## `bent scene`: read and edit a scene (B-038)
 
 ```
+bent scene list [<word> ...]
 bent scene show <scene> [<who>[/<part>]]
 bent scene check <scene>
 bent scene key add <scene> <who>[/<part>] <channel> <time> <value> [--ease E] [--take LABEL]
@@ -16,6 +17,10 @@ bent scene cast add <scene> <rig file> [--name N] [--at X,Y] [--scale S] [--z Z]
 bent scene cast move <scene> <name> <X,Y> [--scale S] [--z Z]
 bent scene cast turn <scene> <name> <degrees>
 bent scene cast remove <scene> <name>
+bent scene cast depth <scene> <name> <depth>
+bent scene camera add <scene> <time> [--at X,Y] [--zoom Z] [--ease E]
+bent scene camera move <scene> <time> <new time>
+bent scene camera delete <scene> <time>
 ```
 
 The words:

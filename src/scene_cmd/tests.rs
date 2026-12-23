@@ -329,3 +329,54 @@ fn a_key_can_fall_on_a_beat_or_a_bar_of_the_music() {
     assert_eq!(stage.music.as_ref().map(|m| m.seed), Some(1));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn the_camera_and_the_depth_of_a_member_can_be_edited() {
+    let (dir, scene) = setup("camera");
+    let s = scene.display().to_string();
+    let rig = dir.join("rigs/stick.rig.json").display().to_string();
+    run(&format!("cast add {s} {rig} --at 500,700")).unwrap();
+    run(&format!("cast add {s} {rig} --name far --at 500,700")).unwrap();
+    run(&format!("cast depth {s} far 0")).unwrap();
+    run(&format!(
+        "camera add {s} 1 --at 500,700 --zoom 2 --ease step"
+    ))
+    .unwrap();
+    run(&format!("camera add {s} 0 --zoom 1")).unwrap();
+    assert!(check(&scene).unwrap().is_empty());
+    let stage = Stage::load(&scene).unwrap();
+    let at = |name: &str, t: f32| stage.origin_at(stage.member(name).unwrap(), t, 2880);
+    assert_eq!(at("stick", 0.5), (500.0, 700.0));
+    assert_eq!(at("stick", 1.5), (1440.0, 1080.0));
+    assert_eq!(at("far", 1.5), (500.0, 700.0));
+
+    // The same time keeps the other value, and a key can move and go.
+    run(&format!("camera add {s} 1 --zoom 3")).unwrap();
+    let (look, zoom) = Stage::load(&scene).unwrap().camera.at(1.5);
+    assert_eq!((look, zoom), ([500.0, 700.0], 3.0));
+    assert!(run(&format!("camera add {s} 1")).is_err());
+    assert!(run(&format!("camera add {s} 1 --zoom 0")).is_err());
+    assert!(run(&format!("camera move {s} 0 1")).is_err());
+    run(&format!("camera move {s} 1 1.5")).unwrap();
+    run(&format!("camera delete {s} 1.5")).unwrap();
+    run(&format!("camera delete {s} 0")).unwrap();
+    assert!(root_of(&scene).get("camera").is_none());
+    std::fs::remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn an_edit_changes_only_its_own_lines_of_the_file() {
+    let (dir, scene) = setup("lines");
+    let s = scene.display().to_string();
+    let rig = dir.join("rigs/stick.rig.json").display().to_string();
+    run(&format!("cast add {s} {rig}")).unwrap();
+    run(&format!("key add {s} stick/arm turn 0 -30")).unwrap();
+    run(&format!("key add {s} stick/arm turn 1 30")).unwrap();
+    let before = std::fs::read_to_string(&scene).unwrap();
+    run(&format!("cast move {s} stick 900,901")).unwrap();
+    let after = std::fs::read_to_string(&scene).unwrap();
+    let changed = before.lines().zip(after.lines()).filter(|(a, b)| a != b);
+    assert_eq!(changed.count(), 1);
+    assert_eq!(before.lines().count(), after.lines().count());
+    std::fs::remove_dir_all(&dir).unwrap();
+}

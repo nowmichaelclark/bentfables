@@ -5,9 +5,8 @@ Version 1. The renderer (`src/`) reads these files. The cutting tool
 both. So keep them small and plain. The game links the scene player
 as a library (`src/lib.rs`, with `default-features = false`).
 
-Both files are JSON. Each file starts with a `format` field. A reader must
-refuse a file with a format that it does not know. Unknown fields are
-errors too, so that a typing mistake does not pass in silence.
+Both files are JSON and start with a `format` field. A reader refuses an
+unknown format and an unknown field, so that a typing mistake shows.
 
 ## Units
 
@@ -128,6 +127,7 @@ The top fields:
 | `drawn_fps` | no | The drawings for each second: 30, 15 or 10. The video is always 30 fps, so each drawing holds for 1, 2 or 3 frames. Default 15. |
 | `seed` | no | The seed of the paper grain. Default 0. |
 | `paper` | no | The paper behind the cast: `grey` (default 0.92) and `grain`, the strength of the grain (default 0.05). The grain covers the whole frame. |
+| `camera` | no | The camera keys (B-042), see "The camera". |
 | `cast` | yes | The figures and props on the stage. A prop is a rig with one part. |
 | `keys` | no | The keys, in any order. |
 | `music` | no | The music (B-002): `{ "seed": 1, "request": "bpm=100" }`, a Ballad Falls seed and a request in Ballad Falls' words (`""` asks for nothing). `changes` (optional) lists changes in time order: `{ "at": 4.0, "seed": 3, "request": "bpm=80", "moment": "bar", "fade": 1.5 }` asks at `at` s for a new loop, which starts at the next `moment` (now, beat, bar, phrase or pass; default bar) that Ballad Falls can still reach (about 0.7 s on), in a crossfade of `fade` s (default 1). Beats and bars of keys follow the first music. The sound is made again at each render, never kept as a file. See `tech.md`, "Music". |
@@ -142,6 +142,18 @@ The fields of a cast member:
 | `turn` | no | Degrees. Default 0. |
 | `scale` | no | One number or `[x, y]`. Default 1. |
 | `z` | no | A higher `z` draws on top of a lower one. Default 0. Same `z`: the order in the cast list. Inside a figure, the parts use the rig's `z`. |
+
+| `pin` | no | The point of the figure that stands on `at`, in the figure's pixels (its feet, say). The member turns and scales around it. Default `[0, 0]`. |
+| `depth` | no | How much the camera moves the member: 1 (default) is the stage, 0.35 is far away, 0 is fixed to the frame. |
+
+### The camera
+
+`{ "t": 1.0, "at": [900, 1200], "zoom": 1.8, "ease": "inout" }`: `at` is
+the stage point in the middle of the frame, and `zoom` 2 is twice as close.
+A key sets one or both. The start values are `[1440, 1080]` and 1. `ease`
+works as in "Keys", so `step` is a cut. With `d` = `depth`, a member scales
+by `z = zoom^d`, and stage point `p` shows at
+`m + (p - m - (at - m) × d) × z`, where `m` is `[1440, 1080]`.
 
 ### Keys
 
@@ -243,8 +255,8 @@ So a take is ordinary keys. The render and the game need nothing new, and
 the same file still makes the same video. A script that writes a scene
 again must keep the keys that have a `take`, or the takes are lost.
 
-A save changes only `keys` and `cast` of the scene, and writes the file with
-one space of indent, as the scene scripts do.
+A save changes only `keys` and `cast` of the scene. It writes one line for
+each field, cast member and key, so that an edit is a small diff.
 
 ### Cast work in the app
 

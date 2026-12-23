@@ -10,6 +10,7 @@
 //! changes (`Edit`), `keys.rs` and `cast.rs` are the commands that
 //! change it, and `show.rs` has `show` and `check`.
 
+mod camera;
 mod cast;
 mod keys;
 mod show;
@@ -26,7 +27,8 @@ use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
 
 pub const USAGE: &str = "\
-usage: bent scene show <scene> [<who>[/<part>]]
+usage: bent scene list [<word> ...]      the scenes of the folder scenes/
+       bent scene show <scene> [<who>[/<part>]]
        bent scene check <scene>
        bent scene key add <scene> <who>[/<part>] <channel> <time> <value> [--ease E] [--take LABEL]
        bent scene key move <scene> <who>[/<part>] <channel> <time> <new time>
@@ -36,12 +38,19 @@ usage: bent scene show <scene> [<who>[/<part>]]
        bent scene cast move <scene> <name> <X,Y> [--scale S] [--z Z]
        bent scene cast turn <scene> <name> <degrees>
        bent scene cast remove <scene> <name>
+       bent scene cast depth <scene> <name> <depth>
+       bent scene camera add <scene> <time> [--at X,Y] [--zoom Z] [--ease E]
+       bent scene camera move <scene> <time> <new time>
+       bent scene camera delete <scene> <time>
 
   <who>/<part>  a part of a cast member, as kurd-man/larm; <who> alone is
                 the whole member (show: only the keys of that member or part)
   <channel>     turn (degrees), move (X,Y), scale (S or X,Y), show (true or false)
   <time>        seconds (1.933), a drawing (d58), a beat of the music (b5,
                 b5.5, from b1), or a bar and its beat (2:1, 3:2.5)
+  --at X,Y      camera: the stage point in the middle of the frame
+  --zoom Z      camera: 1 shows the whole stage, 2 is twice as close
+  <depth>       1 moves with the camera, 0.35 is far away, 0 is fixed
   --ease E      step, linear or inout (default inout, as a pose key of the app)
   --take LABEL  the label of the key (default <part>-pose, as the app)
   --channel C   key pose: the channel of every part (default turn)
@@ -54,6 +63,10 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
     let a = Args::parse(args)?;
     let pos: Vec<&str> = a.pos.iter().map(String::as_str).collect();
     match pos.as_slice() {
+        ["list", words @ ..] => {
+            print!("{}", camera::list(Path::new("scenes"), words)?);
+            Ok(())
+        }
         ["show", scene] => {
             print!("{}", show(Path::new(scene))?);
             Ok(())
@@ -88,6 +101,10 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         ["cast", "move", scene, name, at] => edit(scene, &a, |s| s.cast_move(name, at, &a)),
         ["cast", "turn", scene, name, turn] => edit(scene, &a, |s| s.cast_turn(name, turn)),
         ["cast", "remove", scene, name] => edit(scene, &a, |s| s.cast_remove(name)),
+        ["cast", "depth", scene, name, d] => edit(scene, &a, |s| s.cast_depth(name, d)),
+        ["camera", "add", scene, t] => edit(scene, &a, |s| s.camera_add(t, &a)),
+        ["camera", "move", scene, t, to] => edit(scene, &a, |s| s.camera_move(t, to)),
+        ["camera", "delete", scene, t] => edit(scene, &a, |s| s.camera_delete(t)),
         [] => Err(String::new()),
         _ => Err(format!("unknown command: bent scene {}", pos.join(" "))),
     }
@@ -101,7 +118,9 @@ struct Args {
 
 impl Args {
     fn parse(args: Vec<String>) -> Result<Args, String> {
-        const OPTS: [&str; 8] = ["ease", "take", "out", "name", "at", "scale", "z", "channel"];
+        const OPTS: [&str; 9] = [
+            "ease", "take", "out", "name", "at", "scale", "z", "channel", "zoom",
+        ];
         let mut it = args.into_iter();
         let (mut pos, mut opts) = (Vec::new(), HashMap::new());
         while let Some(a) = it.next() {

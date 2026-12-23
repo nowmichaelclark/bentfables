@@ -82,6 +82,9 @@ pub struct Scene {
     pub seed: u64,
     #[serde(default)]
     pub paper: Paper,
+    /// The camera keys (B-042). None: the frame shows the whole stage.
+    #[serde(default)]
+    pub camera: Vec<CameraKey>,
     pub cast: Vec<Member>,
     #[serde(default)]
     pub keys: Vec<Key>,
@@ -130,6 +133,30 @@ pub struct Member {
     pub scale: Option<Pair>,
     #[serde(default)]
     pub z: i32,
+    /// The point of the figure that stands on `at`, in the figure's own
+    /// pixels (its feet, say). The member turns and scales around it.
+    #[serde(default)]
+    pub pin: [f32; 2],
+    /// How much the camera moves the member (B-042): 1 is the stage, less
+    /// is farther away, 0 is fixed to the frame.
+    #[serde(default = "default_depth")]
+    pub depth: f32,
+}
+
+pub fn default_depth() -> f32 {
+    1.0
+}
+
+/// One key of the camera: the stage point in the middle of the frame, the
+/// zoom, or both.
+#[derive(Deserialize, Debug, Clone)]
+#[serde(deny_unknown_fields)]
+pub struct CameraKey {
+    pub t: f32,
+    pub at: Option<[f32; 2]>,
+    pub zoom: Option<f32>,
+    #[serde(default)]
+    pub ease: Ease,
 }
 
 #[derive(Deserialize, Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -212,6 +239,17 @@ pub fn load_scene(path: &Path) -> Result<Scene, String> {
     }
     if scene.length.is_nan() || scene.length <= 0.0 {
         return Err(format!("{}: length must be above 0", path.display()));
+    }
+    if let Some(k) = scene
+        .camera
+        .iter()
+        .find(|k| k.zoom.is_some_and(|z| z.is_nan() || z <= 0.0))
+    {
+        return Err(format!(
+            "{}: the camera key at t={} needs a zoom above 0",
+            path.display(),
+            k.t
+        ));
     }
     Ok(scene)
 }

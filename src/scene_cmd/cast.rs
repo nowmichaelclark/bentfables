@@ -47,6 +47,8 @@ impl Edit {
             turn: 0.0,
             scale: None,
             z: z as i32,
+            pin: [0.0, 0.0],
+            depth: format::default_depth(),
         };
         let mut sm = Stage::load_member(&self.path, &member)?;
         let given = a.opt("scale").map(scale_json).transpose()?;

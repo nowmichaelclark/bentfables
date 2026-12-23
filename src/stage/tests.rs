@@ -101,3 +101,20 @@ fn a_branch_is_a_part_and_the_parts_under_it() {
     let (_, r1, _) = stage.branch_reach(mi, leaf, 0.0);
     assert!((r0 - r1).abs() < 0.01, "{r0} {r1}");
 }
+
+#[test]
+fn a_member_turns_and_scales_around_its_pin() {
+    let mut stage = test_scene();
+    let m = &mut stage.cast[0];
+    (m.at, m.pin) = ([1000.0, 900.0], [120.0, 40.0]);
+    let pin = |stage: &Stage| {
+        let m = &stage.cast[0];
+        let mut p = [tiny_skia::Point::from_xy(m.pin[0], m.pin[1])];
+        member_base(m, 0.0, Transform::identity(), &[]).map_points(&mut p);
+        (p[0].x.round(), p[0].y.round())
+    };
+    let before = pin(&stage);
+    stage.cast[0].turn += 90.0;
+    stage.cast[0].scale = [2.0, 0.5];
+    assert_eq!(pin(&stage), before);
+}

@@ -1,6 +1,7 @@
 //! A scene with its rigs and pictures loaded, ready to draw.
 
 use crate::anim::{Channel, Channels};
+use crate::camera::Camera;
 use crate::format::{self, Key, Pair, Scene, Shape};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -65,6 +66,11 @@ pub struct StageMember {
     /// The parts in draw order.
     pub draw_order: Vec<usize>,
     pub ch: Channels,
+    /// The point that stands on `at` (B-042).
+    pub pin: [f32; 2],
+    pub depth: f32,
+    /// The camera of the scene (B-042).
+    pub cam: Arc<Camera>,
 }
 
 pub struct Stage {
@@ -75,6 +81,7 @@ pub struct Stage {
     pub grain: f32,
     /// The music of the scene, if it has one (B-002).
     pub music: Option<crate::music::Music>,
+    pub camera: Arc<Camera>,
     /// In draw order.
     pub cast: Vec<StageMember>,
     /// The puppet window's live value. It replaces one channel of one
@@ -137,12 +144,15 @@ impl Stage {
         let mut cast = Vec::new();
         let mut names: HashMap<String, usize> = HashMap::new();
         let mut pictures = Pictures::new();
+        let camera = Arc::new(Camera::new(&scene.camera));
         for m in &scene.cast {
             if names.insert(m.name.clone(), cast.len()).is_some() {
                 return Err(format!("cast member {:?} is in the cast twice", m.name));
             }
             let rig_path = format::beside(scene_path, &m.rig);
-            cast.push(load_member(m, &rig_path, &mut pictures)?);
+            let mut sm = load_member(m, &rig_path, &mut pictures)?;
+            sm.cam = camera.clone();
+            cast.push(sm);
         }
         // A stable sort: same z, the order of the file.
         cast.sort_by_key(|m| m.z);
@@ -153,6 +163,7 @@ impl Stage {
             paper_grey: scene.paper.grey,
             grain: scene.paper.grain,
             music: scene.music.clone(),
+            camera,
             cast,
             live: None,
             free: Vec::new(),
@@ -213,7 +224,8 @@ impl Stage {
     }
 
     /// Loads one cast member of the scene at `scene_path` (the app adds
-    /// a puppet with it, B-019). Its keys come from `set_keys`.
+    /// a puppet with it, B-019). Its keys come from `set_keys`, and its
+    /// `cam` from the stage.
     pub fn load_member(scene_path: &Path, m: &format::Member) -> Result<StageMember, String> {
         load_member(m, &format::beside(scene_path, &m.rig), &mut Pictures::new())
     }
@@ -263,7 +275,9 @@ impl Stage {
     pub fn move_frame(&self, member: usize, part: Option<usize>, t: f32, out_w: u32) -> Transform {
         let m = &self.cast[member];
         let view = self.view_of(out_w);
-        let Some(pi) = part else { return view };
+        let Some(pi) = part else {
+            return m.through_camera(t, view);
+        };
         let live = self.live_for(member);
         match m.parts[pi].parent {
             Some(pp) => pose_member(m, t, view, &live).0[pp],
@@ -271,11 +285,13 @@ impl Stage {
         }
     }
 
-    /// Where the figure's space starts, in a picture of width `out_w`.
+    /// Where the pin of the figure is, in a picture of width `out_w`.
     pub fn origin_at(&self, member: usize, t: f32, out_w: u32) -> (f32, f32) {
         let m = &self.cast[member];
         let b = member_base(m, t, self.view_of(out_w), &self.live_for(member));
-        (b.tx, b.ty)
+        let mut p = [tiny_skia::Point::from_xy(m.pin[0], m.pin[1])];
+        b.map_points(&mut p);
+        (p[0].x, p[0].y)
     }
 
     /// Takes stage pixels to the pixels of a picture `out_w` wide, through
@@ -297,6 +313,12 @@ impl Stage {
     /// Picture pixels for each stage pixel, in a picture `out_w` wide.
     pub fn picture_per_stage(&self, out_w: u32) -> f32 {
         out_w as f32 / format::STAGE_W * self.view.zoom
+    }
+
+    /// The same for member `member` at time `t`, through the camera.
+    pub fn picture_per_stage_of(&self, member: usize, t: f32, out_w: u32) -> f32 {
+        let m = &self.cast[member];
+        self.picture_per_stage(out_w) * m.cam.scale(t, m.depth)
     }
 
     /// The number of video frames.
@@ -449,7 +471,33 @@ fn look_rect(look: &Look) -> Option<Rect> {
 }
 
 impl StageMember {
-    /// The box around the member at time `t`, in stage pixels:
+    /// `view` with the camera before it, as this member sees it.
+    pub fn through_camera(&self, t: f32, view: Transform) -> Transform {
+        if self.cam.is_empty() {
+            return view;
+        }
+        view.pre_concat(self.cam.view(t, self.depth))
+    }
+
+    /// The corners of each part in the frame at time `t`, with its name.
+    /// None for a part that does not show. To compare two scenes.
+    pub fn corners(&self, t: f32) -> Vec<(String, Option<[[f32; 2]; 4]>)> {
+        let (world, visible) = pose_member(self, t, Transform::identity(), &[]);
+        let part = |i: usize| {
+            let r = look_rect(&self.parts[i].look).filter(|_| visible[i])?;
+            let (x0, y0, x1, y1) = (r.left(), r.top(), r.right(), r.bottom());
+            Some([[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(|[x, y]| {
+                let mut p = [tiny_skia::Point::from_xy(x, y)];
+                world[i].map_points(&mut p);
+                [p[0].x, p[0].y]
+            }))
+        };
+        (0..self.parts.len())
+            .map(|i| (self.parts[i].name.clone(), part(i)))
+            .collect()
+    }
+
+    /// The box around the member at time `t`, in pixels of the frame:
     /// `[x0, y0, x1, y1]`. None if no part shows.
     pub fn bounds(&self, t: f32) -> Option<[f32; 4]> {
         let m = self;
@@ -503,7 +551,11 @@ impl StageMember {
 
     /// A member with no keys and one part looks the same at each time.
     pub fn is_still(&self) -> bool {
-        self.parts.len() == 1 && self.ch.is_empty() && self.parts.iter().all(|p| p.ch.is_empty())
+        let camera_moves = !self.cam.is_empty() && self.depth != 0.0;
+        !camera_moves
+            && self.parts.len() == 1
+            && self.ch.is_empty()
+            && self.parts.iter().all(|p| p.ch.is_empty())
     }
 
     /// True for part `pi` and each part under it (its children, their
@@ -546,9 +598,11 @@ fn pose_with(ch: &Channels, t: f32, me: Option<usize>, live: &[Live]) -> (f32, [
 /// The transform of the figure's space of a member at time `t`.
 fn member_base(m: &StageMember, t: f32, view: Transform, live: &[Live]) -> Transform {
     let (turn, mv, sc) = pose_with(&m.ch, t, None, live);
-    view.pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
+    m.through_camera(t, view)
+        .pre_translate(m.at[0] + mv[0], m.at[1] + mv[1])
         .pre_concat(Transform::from_rotate(m.turn + turn))
         .pre_scale(m.scale[0] * sc[0], m.scale[1] * sc[1])
+        .pre_translate(-m.pin[0], -m.pin[1])
 }
 
 /// The transform of each part of a member at time `t`, and whether it
@@ -749,6 +803,9 @@ fn load_member(
         parts,
         draw_order,
         ch: Channels::default(),
+        pin: m.pin,
+        depth: m.depth,
+        cam: Arc::default(),
     })
 }
 

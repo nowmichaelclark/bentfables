@@ -11,7 +11,9 @@ files for its cutscenes. We started it on 2026-12-07.
 2. Read `plan/tech.md` and `.claude/skills/cycle/SKILL.md` (the rules of
    every session). Mikey starts a session type with `/<type>`, or several
    sessions with `/cycle start`.
-3. Do not edit `plan/MIKEY.md` if it exists. It is Mikey's file.
+3. To open or change a scene, read `plan/scenes.md`. The scene file is the
+   original. Do not commit videos.
+4. Do not edit `plan/MIKEY.md` if it exists. It is Mikey's file.
 
 ## The most important rules
 

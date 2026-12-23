@@ -342,6 +342,8 @@ impl Session {
             turn: 0.0,
             scale: None,
             z: z as i32,
+            pin: [0.0, 0.0],
+            depth: format::default_depth(),
         };
         let mut sm: StageMember = Stage::load_member(&self.scene, &member)?;
         sm.scale = same.unwrap_or([1.0, 1.0]);
@@ -357,11 +359,14 @@ impl Session {
         };
         let fit = round3(fit) as f32;
         sm.scale = [sm.scale[0] * fit, sm.scale[1] * fit];
+        // In the middle of what the camera shows now.
+        let (look, _) = self.stage.camera.at(self.t);
         let at = [
-            (STAGE_W / 2.0 - (b[0] + b[2]) / 2.0 * fit).round(),
-            (stage_h / 2.0 - (b[1] + b[3]) / 2.0 * fit).round(),
+            (look[0] - (b[0] + b[2]) / 2.0 * fit).round(),
+            (look[1] - (b[1] + b[3]) / 2.0 * fit).round(),
         ];
         sm.at = at;
+        sm.cam = self.stage.camera.clone();
         sm.keep_small_levels(sharp_width(self.w));
         let mut entry = json!({ "name": name, "rig": rel, "at": at_json(at) });
         if sm.scale != [1.0, 1.0] {
@@ -455,6 +460,9 @@ impl Session {
             sm.turn = m.turn;
             sm.scale = m.scale.unwrap_or(Pair::One(1.0)).xy();
             sm.z = m.z;
+            sm.pin = m.pin;
+            sm.depth = m.depth;
+            sm.cam = self.stage.camera.clone();
             cast.push(sm);
         }
         // A stable sort: same z, the order of the list.
@@ -703,7 +711,10 @@ impl Session {
             self.step_cast_take(input, now_t)?;
         } else if let Some(drag) = &self.place_drag {
             if input.mouse_down {
-                let k = 1.0 / self.stage.picture_per_stage(self.w);
+                let k = match self.stage.member(&drag.name) {
+                    Some(mi) => 1.0 / self.stage.picture_per_stage_of(mi, now_t, self.w),
+                    None => 1.0,
+                };
                 let at = [
                     (drag.at[0] + (x - drag.from.0) * k).round(),
                     (drag.at[1] + (y - drag.from.1) * k).round(),
@@ -794,9 +805,10 @@ impl Session {
             self.stage.draw_member(mi, t, &mut self.mask);
             highlight(&mut self.buf, w, h, &self.mask);
         }
-        let at = self.stage.cast[mi].at;
-        let mut p = [tiny_skia::Point::from_xy(at[0], at[1])];
-        self.stage.view_of(w).map_points(&mut p);
+        let m = &self.stage.cast[mi];
+        let mut p = [tiny_skia::Point::from_xy(m.at[0], m.at[1])];
+        m.through_camera(t, self.stage.view_of(w))
+            .map_points(&mut p);
         mark(
             &mut self.buf,
             w,
