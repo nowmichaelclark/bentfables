@@ -19,6 +19,11 @@ impl Session {
         let saved = rig_limits(scene, &doc.cast()?, &stage, &joints)?;
         let limits = saved.iter().map(|(_, l)| *l).collect();
         let fps = stage.drawn_fps as f32;
+        // Music that cannot be read has no beats: the scene still opens.
+        let beats = stage
+            .music
+            .as_ref()
+            .and_then(|m| crate::music::grid(m).ok());
         Ok(Session {
             scene: scene.to_path_buf(),
             doc,
@@ -39,6 +44,7 @@ impl Session {
             h,
             buf: vec![0u32; (w * h) as usize],
             fps,
+            grid: beats,
             playing: true,
             playhead: 0.0,
             take: None,
@@ -125,6 +131,16 @@ impl Session {
     pub fn picked_target(&self) -> Option<(String, Option<String>)> {
         let j = self.joints.get(self.ji)?;
         Some((j.who.clone(), (!self.whole).then(|| j.name.clone())))
+    }
+    /// The beats of the music of the scene, if it has music (B-044).
+    pub fn grid(&self) -> Option<Grid> {
+        self.grid
+    }
+    /// The hits of the scene as it is now (`beat::hits`).
+    pub fn hits(&self) -> Vec<crate::beat::Hit> {
+        serde_json::from_value(self.doc.root().clone())
+            .map(|s| crate::beat::hits(&s))
+            .unwrap_or_default()
     }
     /// Drawings each second.
     pub fn fps(&self) -> f32 {

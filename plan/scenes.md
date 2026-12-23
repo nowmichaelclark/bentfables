@@ -54,6 +54,7 @@ picture is the video.
 | "He should jump", "he shakes" | `bent scene do <scene> <who> hop <time>` |
 | "Later", "earlier" | `bent scene key move`, one key at a time |
 | "Another puppet" | `bent library find <word>`, then `cast remove` and `cast add` |
+| "Not on the beat" | `bent scene beat snap <scene>` |
 | "Slower music" | the `music` line: `bpm=80` |
 
 ## The scripts in `tools/shots/`

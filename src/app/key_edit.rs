@@ -11,8 +11,10 @@
 //! part, ease and label joins that key again.
 
 use super::timeline::Lane;
+use crate::beat::Hit;
+use crate::music::Grid;
 use serde_json::{Map, Value, json};
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// One mark of the timeline: one channel of one key of one target.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -169,6 +171,71 @@ pub fn retime(keys: &mut Vec<Value>, ids: &HashSet<KeyId>, dt: f64) -> Vec<KeyId
     put_in(keys, items)
 }
 
+/// Puts the marks `ids` on the half beats of the music (B-044). The keys
+/// of one take or one ready move go together: their biggest hit goes on
+/// the beat. Other keys go alone, with the keys of the same time. A key
+/// stays where it is if a key that is not with it is there already.
+/// Returns the marks, and how many keys or groups moved.
+pub fn on_beat(
+    keys: &mut Vec<Value>,
+    ids: &HashSet<KeyId>,
+    grid: &Grid,
+    hits: &[Hit],
+    end: f64,
+) -> (Vec<KeyId>, usize) {
+    // The groups, in time order: a take by its label, or a time.
+    let mut groups: BTreeMap<(i64, String), HashSet<KeyId>> = BTreeMap::new();
+    let mut takes: HashMap<String, i64> = HashMap::new();
+    let mut sorted: Vec<&KeyId> = ids.iter().collect();
+    sorted.sort_by_key(|i| i.ms);
+    for id in sorted {
+        let take = keys
+            .iter()
+            .filter_map(Value::as_object)
+            .find(|k| is(k, id))
+            .and_then(|k| k.get("take")?.as_str())
+            .filter(|t| !t.ends_with("-pose"))
+            .map(|t| format!("{}/{t}", id.who));
+        let group = match take {
+            Some(t) => (*takes.entry(t.clone()).or_insert(id.ms), t),
+            None => (id.ms, String::new()),
+        };
+        groups.entry(group).or_default().insert(id.clone());
+    }
+    let mut out = Vec::new();
+    let mut moved = 0;
+    for ids in groups.into_values() {
+        let (lo, hi) = ids
+            .iter()
+            .fold((f64::MAX, 0.0f64), |(a, b), i| (a.min(i.t()), b.max(i.t())));
+        let hit = hits
+            .iter()
+            .filter(|h| h.t >= lo - 0.02 && h.t <= hi + 0.02)
+            .max_by(|a, b| a.size.total_cmp(&b.size))
+            .filter(|_| hi > lo);
+        let at = hit.map_or(lo, |h| h.t);
+        let dt = grid.nearest_half(at) - at;
+        let there: HashSet<KeyId> = ids
+            .iter()
+            .map(|i| KeyId {
+                ms: ((i.t() + dt) * 1000.0).round() as i64,
+                ..i.clone()
+            })
+            .collect();
+        let taken = keys
+            .iter()
+            .filter_map(Value::as_object)
+            .any(|k| there.iter().any(|i| !ids.contains(i) && is(k, i)));
+        if taken || dt.abs() < 0.001 || lo + dt < 0.0 || hi + dt > end {
+            out.extend(ids);
+            continue;
+        }
+        moved += 1;
+        out.extend(retime(keys, &ids, dt));
+    }
+    (out, moved)
+}
+
 /// Deletes the marks `ids`. Returns how many went away.
 pub fn delete(keys: &mut Vec<Value>, ids: &HashSet<KeyId>) -> usize {
     take_out(keys, ids).len()
@@ -286,6 +353,34 @@ mod tests {
             k[2],
             json!({"t": 1.0, "who": "s", "part": "body", "move": [1, 2], "scale": [1.1, 1.0]})
         );
+    }
+
+    #[test]
+    fn a_move_goes_on_the_beat_as_one_and_a_key_goes_alone() {
+        let grid = Grid {
+            bpm: 120.0,
+            beats_per_bar: 4.0,
+        };
+        // Half beats: 0.085, 0.335, 0.585, 0.835, 1.085 ...
+        let mut k = vec![
+            json!({"t": 0.4, "who": "s", "move": [0, 0], "take": "hop-1"}),
+            json!({"t": 0.7, "who": "s", "move": [0, -9], "take": "hop-1"}),
+            json!({"t": 0.9, "who": "s", "move": [0, 0], "take": "hop-1"}),
+            json!({"t": 2.0, "who": "s", "turn": 5, "take": "s-pose"}),
+            json!({"t": 2.1, "who": "s", "turn": 7, "take": "s-pose"}),
+        ];
+        let mut all: HashSet<KeyId> = [0.4, 0.7, 0.9]
+            .map(|t| KeyId::new("s", None, Lane::Move, t))
+            .into();
+        all.extend([2.0, 2.1].map(|t| KeyId::new("s", None, Lane::Turn, t)));
+        let hits = [Hit { t: 0.9, size: 50.0 }];
+        let (marks, moved) = on_beat(&mut k, &all, &grid, &hits, 5.0);
+        let mut t: Vec<f64> = k.iter().map(|k| k["t"].as_f64().unwrap()).collect();
+        t.sort_by(f64::total_cmp);
+        // The landing at 0.9 goes to 0.835 with its move. The key at 2.1
+        // stays: the key at 2.0 took its half beat.
+        assert_eq!(t, [0.335, 0.635, 0.835, 2.085, 2.1]);
+        assert_eq!((marks.len(), moved), (5, 2));
     }
 
     #[test]

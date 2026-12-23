@@ -26,7 +26,7 @@ which row puts it into the app.
 | Endless background for a chase | `Shot.scroll` | B-051 |
 | Hop, squash, get ready, overshoot, shake, sway | Moves in the app, `bent scene do` | done (B-043) |
 | Fewer keys with the same motion | `Shot.thin`; takes are thinned already, and ready moves write few keys | done (B-043) |
-| Hits on the beat of the music | `tools/shots/beat.py`, `onbeat` in `tools/shots/s4lib.py` | B-044 |
+| Hits on the beat of the music | The beat lines and buttons of the timeline, `bent scene beat` | done (B-044) |
 | Longest still time, contact sheet, close film strip | `tools/shots/kit.py` | B-045 |
 | Marks, weak spots, reels with names | `tools/shots/kit.py`, `scores.txt` | B-046 |
 | Rain, snow, leaves, smoke, splashes in number | loops in the shot scripts | B-047 |

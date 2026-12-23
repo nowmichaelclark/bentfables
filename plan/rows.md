@@ -25,13 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-044 The beat
-
-The timeline shows the beats and the bars of the scene's music. Keys snap
-to them (a switch). "Put on the beat" moves the picked hits to the
-nearest half beat. `bent scene beat check|snap`. Use the real start of the
-first beat (about 0.085 s).
-
 ## B-045 The scene doctor
 
 `bent scene doctor` and a Check panel list faults that a viewer sees.

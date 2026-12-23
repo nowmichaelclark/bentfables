@@ -190,3 +190,8 @@ picks for inbox lines; ask him when he tries the app.
   shots. Ask Mikey: which move is too much, and which is too little?
 - **A click plays the move** and then goes back to its start.
 - **"Look twice" turns the head.** A figure with no `head` leans as a whole.
+
+## The beat (B-044), 2026-12-23
+
+- **Half beats.** Keys go to half beats, not only to whole ones.
+- **The switch is off at first.** Ask Mikey: should it start on?

@@ -316,7 +316,7 @@ fn a_key_can_fall_on_a_beat_or_a_bar_of_the_music() {
     // A beat past the end of the scene is outside it, as a time is.
     assert!(run(&format!("key add {s} stick/arm turn b9 5")).is_err());
 
-    // The file keeps seconds: beat 2 at 120 bpm is 0.05 + 0.5 s.
+    // The file keeps seconds: beat 2 at 120 bpm is 0.085 + 0.5 s.
     let root: Value = serde_json::from_str(&std::fs::read_to_string(&scene).unwrap()).unwrap();
     let times: Vec<f64> = root["keys"]
         .as_array()
@@ -324,7 +324,7 @@ fn a_key_can_fall_on_a_beat_or_a_bar_of_the_music() {
         .iter()
         .map(|k| k["t"].as_f64().unwrap())
         .collect();
-    assert_eq!(times, vec![0.55, 1.55]);
+    assert_eq!(times, vec![0.585, 1.585]);
     let stage = Stage::load(&scene).unwrap();
     assert_eq!(stage.music.as_ref().map(|m| m.seed), Some(1));
     let _ = std::fs::remove_dir_all(&dir);
@@ -379,4 +379,25 @@ fn an_edit_changes_only_its_own_lines_of_the_file() {
     assert_eq!(changed.count(), 1);
     assert_eq!(before.lines().count(), after.lines().count());
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+/// `beat snap` moves the hits to half beats, and `beat check` then finds
+/// none off the beat (B-044).
+#[test]
+fn a_scene_goes_on_the_beat_of_its_music() {
+    let (dir, scene) = setup("beat-snap");
+    let mut root = root_of(&scene);
+    root["music"] = json!({"seed": 1, "request": "bpm=120"});
+    root["length"] = json!(6.0);
+    root["keys"] = json!([]);
+    root["cast"] = json!([{"name": "a", "rig": "../rigs/stick.rig.json", "at": [1440, 1080]}]);
+    root["camera"] = json!([{"t": 0.0, "zoom": 1.0}, {"t": 2.2, "zoom": 1.6}]);
+    std::fs::write(&scene, root.to_string()).unwrap();
+    let s = scene.display();
+    let before = beat_check(&scene).unwrap();
+    assert!(before.contains("\n1 hits are off"), "{before}");
+    run(&format!("beat snap {s}")).unwrap();
+    let after = beat_check(&scene).unwrap();
+    assert!(after.contains("\n0 hits are off"), "{after}");
+    std::fs::remove_dir_all(dir).unwrap();
 }

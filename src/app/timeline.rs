@@ -69,8 +69,11 @@ pub struct Timeline {
     /// A box that picks keys: where the drag started, and whether Shift
     /// adds to the keys that are picked.
     boxing: Option<(egui::Pos2, bool)>,
-    /// A drag of the picked keys: the x where it started.
-    moving: Option<f32>,
+    /// A drag of the picked keys: the x where it started, and the time of
+    /// the key under the mouse.
+    moving: Option<(f32, f32)>,
+    /// Keys that are dragged go to the half beats of the music (B-044).
+    snap: bool,
 }
 
 /// What a row shows.
@@ -213,6 +216,7 @@ impl Timeline {
         }
         let puppets = self.cache.as_ref().map(|c| c.2.clone()).unwrap_or_default();
         let picked = s.picked_target();
+        let grid = s.grid();
         self.bar(ui, &puppets);
         let mut out = self.edit_bar(ui, s);
         if out.is_none() {
@@ -298,14 +302,24 @@ impl Timeline {
                     |t: f32| lanes_x.0 + (t / length).clamp(0.0, 1.0) * (lanes_x.1 - lanes_x.0);
                 // The move of a drag now, in whole drawings.
                 let dt = match (self.moving, pointer) {
-                    (Some(x0), Some(p)) => {
-                        let dt = ((p.x - x0) / per_s * fps).round() / fps;
+                    (Some((x0, t0)), Some(p)) => {
+                        let mut to = t0 + (p.x - x0) / per_s;
+                        if let Some(g) = grid.filter(|_| self.snap && p.x != x0) {
+                            to = g.nearest_half(to as f64) as f32;
+                        }
+                        // The mark of the drawing at that time.
+                        let dt = match self.snap && grid.is_some() {
+                            true => to - t0,
+                            false => ((to - t0) * fps).round() / fps,
+                        };
                         (dt as f64).clamp(-sel_lo, last - sel_hi)
                     }
                     _ => 0.0,
                 };
                 let top = ruler.top();
                 let mut bottom = ruler.bottom();
+                // Under the keys, from the ruler to the last row.
+                let under = ui.painter().add(egui::Shape::Noop);
                 for (ri, row) in rows.iter().enumerate() {
                     let (rect, _) = ui.allocate_exact_size(
                         egui::vec2(ui.available_width(), ROW_H),
@@ -472,7 +486,7 @@ impl Timeline {
                             self.moving = ui
                                 .input(|i| i.pointer.press_origin())
                                 .or(r.interact_pointer_pos())
-                                .map(|p| p.x);
+                                .map(|p| (p.x, m.t));
                         }
                         if r.drag_stopped() {
                             if dt != 0.0 && !self.sel.is_empty() {
@@ -502,6 +516,10 @@ impl Timeline {
                             }
                         }
                     }
+                }
+                if let Some(g) = grid {
+                    let lines = beat_lines(ui, &g, length, per_s, &x_of, (top, bottom));
+                    ui.painter().set(under, egui::Shape::Vec(lines));
                 }
                 // The playhead: the drawing on the stage now.
                 let x = x_of(t_now);
@@ -600,7 +618,26 @@ impl Timeline {
                     }
                 }
             });
-            ui.weak("Drag a key to move it. Z undoes.");
+            let Some(grid) = s.grid() else {
+                ui.weak("Drag a key to move it. Z undoes.");
+                return;
+            };
+            ui.separator();
+            ui.checkbox(&mut self.snap, "Snap to the beat")
+                .on_hover_text("A key that you drag goes to the nearest half beat of the music");
+            let tip = if n > 0 {
+                "Moves the picked keys to the nearest half beat. A ready move stays in one piece"
+            } else {
+                "Bends the time of the scene a little, so that landings and cuts are on the beat"
+            };
+            let word = if n > 0 {
+                "Put the picked keys on the beat"
+            } else {
+                "Put the scene on the beat"
+            };
+            if ui.button(word).on_hover_text(tip).clicked() {
+                out = Some(Out::Edit(Edit::Beat(self.sel.clone(), grid, s.hits())));
+            }
         });
         out
     }
@@ -705,6 +742,38 @@ impl Timeline {
         }
         (axis, time)
     }
+}
+
+/// The lines of the beats and the bars, for the rows of the timeline. Beats
+/// that would touch each other are left out.
+fn beat_lines(
+    ui: &egui::Ui,
+    g: &crate::music::Grid,
+    length: f32,
+    per_s: f32,
+    x_of: &dyn Fn(f32) -> f32,
+    (top, bottom): (f32, f32),
+) -> Vec<egui::Shape> {
+    let colour = ui.visuals().text_color();
+    let beats = per_s * 60.0 / g.bpm as f32 >= 7.0;
+    let mut out = Vec::new();
+    for i in 0.. {
+        let t = g.beat(1.0 + i as f64) as f32;
+        if t > length || i > 5000 {
+            break;
+        }
+        let bar = i as f64 % g.beats_per_bar < 0.5;
+        if bar || beats {
+            let stroke =
+                egui::Stroke::new(1.0, colour.gamma_multiply(if bar { 0.32 } else { 0.12 }));
+            let x = x_of(t);
+            out.push(egui::Shape::line_segment(
+                [egui::pos2(x, top), egui::pos2(x, bottom)],
+                stroke,
+            ));
+        }
+    }
+    out
 }
 
 /// Paints a key: a diamond for a pose, a dot for a take, a square for

@@ -4,8 +4,9 @@
 //! made again at each render and never kept as a file (CLAUDE.md).
 //!
 //! The beat grid: the loop's first step falls `START` (0.05 s) after the
-//! start, a beat is four steps, and a bar is `steps_per_bar` steps. So
-//! beat 1 is at 0.05 s and beat `n` at 0.05 + (n - 1) × 60 / bpm.
+//! start, a beat is four steps, and a bar is `steps_per_bar` steps. A
+//! person hears it 0.035 s later (`HEARD`). So beat 1 is at 0.085 s and
+//! beat `n` at 0.085 + (n - 1) × 60 / bpm.
 
 use dlcore::Core;
 use dlcore::player::{CROSSFADE, Handover, Moment, Player, Request};
@@ -80,10 +81,24 @@ pub struct Grid {
     pub beats_per_bar: f64,
 }
 
+/// A beat is heard this long after its step: the drum needs a moment to
+/// get loud (measured on the shots, B-044).
+const HEARD: f64 = 0.035;
+/// The time at which the first beat is heard.
+const FIRST: f64 = dlcore::player::START + HEARD;
+
 impl Grid {
-    /// The time of beat `beat` (from 1, may have a fraction), in seconds.
+    /// The time of beat `beat` (from 1, may have a fraction), in seconds,
+    /// as a person hears it.
     pub fn beat(&self, beat: f64) -> f64 {
-        dlcore::player::START + (beat - 1.0) * 60.0 / self.bpm
+        FIRST + (beat - 1.0) * 60.0 / self.bpm
+    }
+
+    /// The half beat that is nearest to time `t`, in seconds. The first
+    /// is beat 1.
+    pub fn nearest_half(&self, t: f64) -> f64 {
+        let half = 30.0 / self.bpm;
+        FIRST + ((t - FIRST) / half).round().max(0.0) * half
     }
 
     /// The time of beat `beat` of bar `bar` (both from 1), in seconds.
@@ -269,8 +284,8 @@ mod tests {
             bpm: 120.0,
             beats_per_bar: 4.0,
         };
-        assert!((g.beat(1.0) - 0.05).abs() < 1e-12);
-        assert!((g.beat(3.0) - 1.05).abs() < 1e-12);
+        assert!((g.beat(1.0) - 0.085).abs() < 1e-12);
+        assert!((g.beat(3.0) - 1.085).abs() < 1e-12);
         assert!((g.bar(2.0, 1.0) - g.beat(5.0)).abs() < 1e-12);
     }
 
@@ -306,7 +321,7 @@ mod tests {
             begun[0] >= 2.0 + 0.6 && begun[0] <= 2.0 + 0.7 + bar,
             "{begun:?}"
         );
-        let steps = (begun[0] - g.beat(1.0)) / (bar / 4.0);
+        let steps = (begun[0] - dlcore::player::START) / (bar / 4.0);
         assert!(
             (steps - steps.round()).abs() < 1e-6,
             "not on a beat: {begun:?}"

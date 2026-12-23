@@ -7,6 +7,7 @@
 //! Claude's copy (`claude.rs`, B-039), and the tests of the joint view
 //! (`joint_view.rs`, B-037) and of Camera mode (`camera.rs`, B-042).
 
+mod beat;
 mod camera;
 mod cast;
 mod claude;

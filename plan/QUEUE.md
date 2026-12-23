@@ -1,6 +1,6 @@
 # The queue
 
-Updated: 2026-12-23 (B-041 to B-043 are done: the library, the camera and the ready moves). Write this
+Updated: 2026-12-23 (B-041 to B-044 are done: the library, the camera, the ready moves and the beat). Write this
 file again each time. One line for each row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -11,8 +11,8 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **Next: `/build B-044`** (the beat), the next of the tools that go into the app (D41, `app-tools.md`).
-- **The short scenes** (`scenes/shot-*`, 241 of them) are opened and changed with `scenes.md`, and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat. New scenes can start now, in small sets made with the app's own tools.
+- **Next: `/build B-045`** (the scene doctor), the next of the tools that go into the app (D41, `app-tools.md`).
+- **The short scenes** (`scenes/shot-*`, 241 of them) are opened and changed with `scenes.md`, and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat (`bent scene beat snap`). New scenes can start now, in small sets made with the app's own tools.
 - Mikey tries the app (B-028) and looks at the puppets (B-040) and the reels when he likes.
 
 ## Waits on Mikey
@@ -30,7 +30,6 @@ Run them in this order, one at a time. Each is one app control and one `bent` co
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-044 | The beat: marks on the timeline, snap, check | Opus 5.5, medium | free |
 | B-045 | The scene doctor: still time, hidden figures, film strip | Opus 5.5, medium | **ready** |
 | B-046 | The shot board: all scenes, marks, notes, reels | Opus 5.5, medium | free |
 | B-047 | Effects: rain, snow, leaves, puffs, splashes | Opus 5.5, medium | **ready** |
