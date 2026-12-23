@@ -21,7 +21,7 @@ which row puts it into the app.
 
 | Technique | Now | Row |
 |---|---|---|
-| Find a figure by kind, side and subject; know which background fits it | `assets/uses.txt`, `tools/uses.py` | B-041 |
+| Find a figure by kind, side and subject; know which background fits it | Library in the app, `bent library find`, the `look:` lines of `bent scene check` | done (B-041) |
 | Camera moves: push in, pull back, track, cut, depth of layers | Camera mode of the app, `bent scene camera`, `cast depth` | done (B-042) |
 | Endless background for a chase | `Shot.scroll` | B-051 |
 | Hop, squash, get ready, overshoot, shake, sway | `path`, `spring`, `noise` and the helpers in `tools/shots/s4lib.py` and `s6lib.py` | B-043 |

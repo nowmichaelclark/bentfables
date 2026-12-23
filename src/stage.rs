@@ -479,6 +479,23 @@ fn look_rect(look: &Look) -> Option<Rect> {
 }
 
 impl StageMember {
+    /// Draws the member alone, with no keys and no camera, in the middle
+    /// of `pix`, as large as it fits. For a small picture of a rig.
+    pub fn draw_fitted(&self, pix: &mut Pixmap) {
+        let Some(b) = self.bounds(0.0) else { return };
+        let (w, h) = (pix.width() as f32, pix.height() as f32);
+        let k = (w / (b[2] - b[0]).max(1.0)).min(h / (b[3] - b[1]).max(1.0));
+        let view = Transform::from_translate(w / 2.0, h / 2.0)
+            .pre_scale(k, k)
+            .pre_translate(-(b[0] + b[2]) / 2.0, -(b[1] + b[3]) / 2.0);
+        let (world, visible) = pose_member(self, 0.0, view, &[]);
+        for &i in &self.draw_order {
+            if visible[i] {
+                draw_look(&self.parts[i].look, world[i], FilterQuality::Bilinear, pix);
+            }
+        }
+    }
+
     /// `view` with the camera before it, as this member sees it.
     pub fn through_camera(&self, t: f32, view: Transform) -> Transform {
         if self.cam.is_empty() {

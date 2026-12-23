@@ -11,6 +11,7 @@ mod camera;
 mod cast;
 mod claude;
 mod joint_view;
+mod library;
 mod open_path;
 
 use super::App;

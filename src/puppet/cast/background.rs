@@ -7,6 +7,13 @@
 use super::*;
 
 impl Session {
+    /// The rig file of the background: the member that is drawn behind
+    /// all the others.
+    pub fn background_rig(&self) -> Option<PathBuf> {
+        let m = self.stage.cast.first().filter(|m| m.z < 0)?;
+        Some(format::beside(&self.scene, &m.rig))
+    }
+
     /// Puts the background rig at `rig` into the scene. Z takes it back.
     pub fn set_background(&mut self, rig: &Path) -> Result<String, String> {
         format::load_rig(rig)?;

@@ -116,6 +116,17 @@ bent scene check scenes/s.scene.json
 bent scene show scenes/s.scene.json
 ```
 
+## `bent library`: find a figure (B-041)
+
+`bent library find owl --kind perches --faces left --for bg-ga-oaks` prints
+the name, what it can do and the rig file of each figure that fits. Each
+part of the command is optional. `bent library --help` has the kinds. The
+Library panel of the app gives the same list. `bent library check` finds
+puppets with no line in `assets/uses.txt`.
+
+`bent scene check` also prints `look:` lines. They are places to look
+at, such as a cut edge that shows. They are not errors.
+
 ## Claude's copy of a scene (B-039, D21)
 
 When Mikey has a scene open, Claude does not change his file. Claude

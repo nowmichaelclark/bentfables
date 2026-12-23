@@ -207,6 +207,10 @@ impl View {
                 y.clamp(0.0, s.h as f32 - 1.0),
             )
         };
+        // A press on the stage takes the keys back from a text box.
+        if response.is_pointer_button_down_on() {
+            response.request_focus();
+        }
         // The view keeps the keys: Tab and the arrows do not move the
         // focus to the menu.
         if keys {

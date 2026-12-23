@@ -175,3 +175,11 @@ picks for inbox lines; ask him when he tries the app.
 - **A new mark is smooth.** The camera starts slowly and stops slowly.
 - **The words** are "smooth", "even" and "cut", and "on the screen",
   "far", "middle" and "near". Ask Mikey: are they clear?
+
+## The library (B-041), 2026-12-23
+
+- **The groups** are Stands, Drives, Cut at the waist, Perches, Flies, On
+  water, Hangs, Plants, Things, Places and Backgrounds. Ask Mikey: are
+  these the words that he looks for?
+- **A click adds the figure** in the middle of the picture, at half the
+  height of the stage at most.
