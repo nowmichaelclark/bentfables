@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "kitchen-sun",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        280,
+        260
+      ],
+      "at": [
+        280,
+        260
+      ],
+      "z": 4
+    }
+  ]
+}

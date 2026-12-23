@@ -691,6 +691,10 @@ kettle item
 kicking-boy ground left
 killdeer ground right
 king-vulture ground right
+kitchen-dark air
+kitchen-pane-dark air
+kitchen-stove-dark air
+kitchen-sun air
 kitten-playing ground left
 kitten-standing ground front
 kittiwake-gliding air left
@@ -1216,6 +1220,10 @@ starling perch left
 starling-pecking ground right
 station-wagon wheels right
 steam-car ground front-right
+steam-wisp-1 air
+steam-wisp-2 air
+steam-wisp-3 air
+steam-wisp-4 air
 steamship float left
 steeple cut front
 step-ladder item
