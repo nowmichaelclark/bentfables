@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "attic-lit-4",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        330,
+        270
+      ],
+      "at": [
+        330,
+        270
+      ],
+      "z": 4
+    }
+  ]
+}

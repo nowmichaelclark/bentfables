@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "attic-beam",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1000,
+        150
+      ],
+      "at": [
+        1000,
+        150
+      ],
+      "z": 4
+    }
+  ]
+}
