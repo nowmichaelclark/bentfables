@@ -195,3 +195,7 @@ picks for inbox lines; ask him when he tries the app.
 
 - **Half beats.** Keys go to half beats, not only to whole ones.
 - **The switch is off at first.** Ask Mikey: should it start on?
+
+## The board (B-046), 2026-12-23
+
+- **A mark is a whole number** from 0 to 10. Ask Mikey: is that enough?

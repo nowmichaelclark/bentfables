@@ -43,7 +43,7 @@
 
 pub(crate) mod bigger;
 pub(crate) mod brush;
-mod font;
+pub mod font;
 pub(crate) mod fringe;
 pub(crate) mod limits;
 mod parts;

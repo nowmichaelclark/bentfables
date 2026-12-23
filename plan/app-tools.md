@@ -28,7 +28,7 @@ which row puts it into the app.
 | Fewer keys with the same motion | `Shot.thin`; takes are thinned already, and ready moves write few keys | done (B-043) |
 | Hits on the beat of the music | The beat lines and buttons of the timeline, `bent scene beat` | done (B-044) |
 | Longest still time, contact sheet, close film strip | Check in the app, `bent scene doctor`, `--sheet`, `bent strip` | done (B-045) |
-| Marks, weak spots, reels with names | `tools/shots/kit.py`, `scores.txt` | B-046 |
+| Marks, weak spots, reels with names | Board in the app, `bent board`, `bent reel` | done (B-046) |
 | Rain, snow, leaves, smoke, splashes in number | loops in the shot scripts | B-047 |
 | A thing that comes out of a hole, a frame or a page; torn paper; a head change | `tools/shots/s6lib.py`, `s7lib.py` | B-048 |
 | Cut an ink drawing without a model, read points from a grid, joint it, test the limits | `tools/puppets.py` | B-049 |

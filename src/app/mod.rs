@@ -16,6 +16,7 @@
 //! `puppet::Session`, which `bent puppet` drives too.
 
 mod backdrop;
+mod board_page;
 mod camera_panel;
 mod check_window;
 mod claude;
@@ -28,6 +29,7 @@ mod moves_window;
 mod new_scene;
 mod parts;
 mod scenes;
+mod thumbs;
 mod timeline;
 mod video;
 mod view;
@@ -91,6 +93,9 @@ struct App {
     new_scene: Option<new_scene::Form>,
     /// Scene > Open: the box for a path outside `scenes/` (D33).
     path_box: scenes::PathBox,
+    /// The Board page, and whether it shows (B-046).
+    board: Option<board_page::Page>,
+    show_board: bool,
     /// The Library panel, when it is open (B-041).
     library: Option<library_panel::Panel>,
     /// Claude's copy of the open scene (B-039, D21).
@@ -146,6 +151,8 @@ impl App {
             cutout: None,
             new_scene: None,
             path_box: scenes::PathBox::default(),
+            board: None,
+            show_board: false,
             library: None,
             claude: claude::Claude::default(),
             last: Instant::now(),
@@ -380,6 +387,17 @@ impl App {
                     }
                 }
             });
+            let board = ui.selectable_label(self.show_board, "Board");
+            if board
+                .on_hover_text("All the scenes as small moving pictures, with marks and notes")
+                .clicked()
+            {
+                self.show_board = !self.show_board;
+                match &mut self.board {
+                    Some(b) => b.read(&self.root),
+                    None => self.board = Some(board_page::Page::open(&self.root, ui.ctx())),
+                }
+            }
             let open = self.library.is_some();
             if ui
                 .selectable_label(open, "Library")
@@ -786,6 +804,24 @@ impl App {
                         }
                     }
                 }
+            }
+            self.video.poll(&ctx);
+            self.ask(&ctx);
+            return;
+        }
+        // The board takes the place of the scene while it is open (B-046).
+        if self.show_board
+            && let Some(board) = &mut self.board
+        {
+            let ask = board.show(ui, &self.root, self.video.busy());
+            match ask {
+                Some(board_page::Ask::Open(path)) => {
+                    self.show_board = false;
+                    self.set_mode(Mode::Play);
+                    self.ask_open(path);
+                }
+                Some(board_page::Ask::Reel(scenes)) => self.video.start_reel(&self.root, &scenes),
+                None => {}
             }
             self.video.poll(&ctx);
             self.ask(&ctx);

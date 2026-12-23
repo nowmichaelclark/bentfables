@@ -39,8 +39,8 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tiny_skia::Pixmap;
 
-pub use doc::SceneDoc;
 use doc::*;
+pub use doc::{SceneDoc, scene_text};
 use draw::*;
 pub use keys::next_label;
 use keys::*;

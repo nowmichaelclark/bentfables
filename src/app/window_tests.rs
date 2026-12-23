@@ -8,6 +8,7 @@
 //! (`joint_view.rs`, B-037) and of Camera mode (`camera.rs`, B-042).
 
 mod beat;
+mod board;
 mod camera;
 mod cast;
 mod check;

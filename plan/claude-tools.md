@@ -86,14 +86,11 @@ fails writes nothing.
   `key add` makes it. The channel is `turn`, or the one of `--channel`.
   If one part, value or limit is wrong, nothing is written.
 - `cast add` adds a rig as Cast > Add a puppet does (`format.md`, "Cast
-  work in the app"). The new member gets a free name. It goes on top of
-  the others, in the middle of the stage. A rig in the cast already gets its scale. Another rig
-  gets a scale that fits it in half the stage, at most 1. The options
-  change the name, the place, the scale and the `z`.
+  work in the app"). The options change the name, the place, the scale
+  and the `z`.
 - `cast move` sets `at`, in whole stage pixels, and also `scale` and `z`
   if you give them.
-- `cast turn` sets the `turn` of a member, in degrees (to 0.01). The
-  whole member turns on its `at`. A turn of 0 takes the field away.
+- `cast turn` sets the `turn` of a member, in degrees, on its `at`.
 - `cast remove` takes a member out, with all of its keys.
 
 ### Example
@@ -108,8 +105,7 @@ bent scene check scenes/s.scene.json
 ## `bent library`: find a figure (B-041)
 
 `bent library find owl --kind perches --faces left --for bg-ga-oaks` prints
-the name, what it can do and the rig file of each figure that fits. `bent library --help` has the kinds. The
-Library panel of the app gives the same list. `bent library check` finds
+the name, what it can do and the rig file of each figure that fits. `bent library --help` has the kinds. `bent library check` finds
 puppets with no line in `assets/uses.txt`.
 
 `bent scene check` also prints `look:` lines. Look at these places,
@@ -120,8 +116,7 @@ such as a cut edge that shows. They are not errors.
 `bent scene do <scene> <who> hop b3 --by 400,0 --strength 1.5` writes a
 move as plain keys (label `hop-1`), from that time on. The moves are hop,
 land, ready, twice, shake, sway, drift, fall, slide and breathe. The figure
-moves on its feet. A move replaces the keys of its own time only. The
-Moves window of the app does the same.
+moves on its feet. A move replaces the keys of its own time only.
 
 ## `bent scene doctor`: faults (B-045)
 
@@ -135,6 +130,14 @@ moves, an empty picture, a cut edge, a figure that goes away for good.
 `beat check <scene>` lists the hits (landings, cuts, jumps) and how far
 each one is from a half beat. `beat snap <scene>` bends the time of the
 scene a little, so that the hits are on half beats. The length stays.
+
+## `bent board`: marks and notes (B-046)
+
+`bent board notes` prints what Mikey wrote on the Board page. Read it
+before you change scenes. `bent board list` has all the marks, and `bent
+board mark <scene> 8.5 --weak "..."` sets Claude's. Mikey's mark wins. The
+file is `scenes/board.json`: commit it. `bent reel out/reel.mp4 <scene> ...`
+makes one video with names.
 
 ## Claude's copy of a scene (B-039, D21)
 

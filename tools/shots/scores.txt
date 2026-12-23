@@ -1,3 +1,4 @@
+# OLD: the marks are now in scenes/board.json (`bent board`, B-046). The scale below still counts.
 # Scores of the shots (D40). Claude gives them from still frames; Mikey's word wins.
 # NAME | VIEW | PICTURES FRAME MOTION IDEA FINISH | TOTAL
 # Each mark is 0, 0.5, 1, 1.5 or 2:

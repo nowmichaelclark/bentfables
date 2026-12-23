@@ -25,14 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-046 The shot board
-
-A page of the app with every scene as a small moving picture. Mikey plays
-one, gives a mark and writes a note. Claude reads the notes with
-`bent board notes`. Pick scenes and make a reel with names (`bent
-reel`). The marks of `tools/shots/scores.txt` move into it. Mikey's mark
-wins over Claude's.
-
 ## B-047 Effects
 
 Rain, snow, falling leaves, dust, smoke, sparks and splashes from the

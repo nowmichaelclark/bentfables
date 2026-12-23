@@ -8,6 +8,7 @@ use bentfables::{anim, camera, format, grain, music, stage};
 mod app;
 mod backdrop;
 mod beat;
+mod board;
 mod commons;
 mod cut;
 mod doctor;
@@ -25,6 +26,8 @@ const USAGE: &str = "\
 usage: bent                          open the app (the same as bent app)
        bent app [scene.scene.json]
        bent <scene.scene.json> [--out FILE.mp4] [--master|--upload] [--sheet FILE.png]
+       bent board list|notes|mark ...   (bent board --help)
+       bent reel <out.mp4> <scene.scene.json> ...
        bent strip <scene.scene.json> [--from T] [--step S] [--out FILE.png]
        bent puppet <scene.scene.json> [--width PIXELS] [--bench]
        bent cut mask|parts|sheet|props|bigger <figure>   (bent cut --help)
@@ -166,6 +169,29 @@ fn main() {
         }
         return;
     }
+    if first.as_deref() == Some("board") {
+        if let Err(e) = board::main(std::env::args().skip(2).collect()) {
+            if !e.is_empty() {
+                eprintln!("bent board: {e}");
+                std::process::exit(1);
+            }
+            eprintln!("{}", board::USAGE);
+            std::process::exit(2);
+        }
+        return;
+    }
+    if first.as_deref() == Some("reel") {
+        let files: Vec<PathBuf> = std::env::args().skip(2).map(PathBuf::from).collect();
+        let done = match files.split_first() {
+            Some((out, scenes)) if !scenes.is_empty() => reel(out, scenes),
+            _ => Err("give an MP4 file and the scenes".into()),
+        };
+        if let Err(e) = done {
+            eprintln!("bent reel: {e}");
+            std::process::exit(1);
+        }
+        return;
+    }
     if first.as_deref() == Some("strip") {
         if let Err(e) = strip(std::env::args().skip(2)) {
             eprintln!("bent strip: {e}\n{USAGE}");
@@ -257,13 +283,25 @@ impl Drop for Sound {
     }
 }
 
-fn sound(stage: &stage::Stage, out: &std::path::Path) -> Result<Option<Sound>, String> {
-    let Some(m) = &stage.music else {
-        return Ok(None);
-    };
+/// `silent`: a scene with no music gets silence, so that all parts of a
+/// reel have sound.
+fn sound(
+    stage: &stage::Stage,
+    out: &std::path::Path,
+    silent: bool,
+) -> Result<Option<Sound>, String> {
     let seconds = f64::from(stage.frames()) / f64::from(format::VIDEO_FPS);
-    eprintln!("bent: making the music (seed {}, {seconds} s)", m.seed);
-    let (samples, begun) = music::render_with_changes(m, seconds)?;
+    let (samples, begun) = match &stage.music {
+        Some(m) => {
+            eprintln!("bent: making the music (seed {}, {seconds} s)", m.seed);
+            music::render_with_changes(m, seconds)?
+        }
+        None if silent => {
+            let n = (seconds * f64::from(music::RATE)) as usize;
+            (vec![0.0; n * usize::from(music::CHANNELS)], Vec::new())
+        }
+        None => return Ok(None),
+    };
     for (i, t) in begun.iter().enumerate() {
         eprintln!("bent: the music changes ({}) at {t:.3} s", i + 2);
     }
@@ -282,7 +320,17 @@ fn sound(stage: &stage::Stage, out: &std::path::Path) -> Result<Option<Sound>, S
     Ok(Some(s))
 }
 
-fn write_video(stage: &stage::Stage, out: &PathBuf, size: Size) -> Result<(), String> {
+fn write_video(stage: &stage::Stage, out: &std::path::Path, size: Size) -> Result<(), String> {
+    write_part(stage, out, size, None)
+}
+
+/// A video, or a part of a reel with `label` in its corner.
+fn write_part(
+    stage: &stage::Stage,
+    out: &std::path::Path,
+    size: Size,
+    label: Option<&str>,
+) -> Result<(), String> {
     let (w, h) = if size == Size::Draft {
         (960, 720)
     } else {
@@ -294,7 +342,7 @@ fn write_video(stage: &stage::Stage, out: &PathBuf, size: Size) -> Result<(), St
         Size::Master => ("slow", "10"),
         Size::Upload => ("slow", "15"),
     };
-    let sound = sound(stage, out)?;
+    let sound = sound(stage, out, label.is_some())?;
     let mut cmd = Command::new("ffmpeg");
     cmd.args(["-hide_banner", "-loglevel", "error", "-y"])
         .args(["-f", "rawvideo", "-pix_fmt", "rgba"])
@@ -343,6 +391,9 @@ fn write_video(stage: &stage::Stage, out: &PathBuf, size: Size) -> Result<(), St
         // A held drawing is sent again without drawing it again.
         if last_drawing != Some(d) {
             frame(stage, t, &mut pix, &grain);
+            if let Some(text) = label {
+                label_on(&mut pix, text);
+            }
             last_drawing = Some(d);
         }
         if let Err(e) = pipe.write_all(pix.data()) {
@@ -361,6 +412,74 @@ fn write_video(stage: &stage::Stage, out: &PathBuf, size: Size) -> Result<(), St
         return Err(format!("ffmpeg failed: {status}"));
     }
     Ok(())
+}
+
+/// `bent reel`: draft videos of the scenes one after the other, each with
+/// its number, its name and its mark in the corner (B-046).
+fn reel(out: &std::path::Path, scenes: &[PathBuf]) -> Result<(), String> {
+    let rows = board::load(&app::root())?;
+    let dir = out
+        .parent()
+        .filter(|d| !d.as_os_str().is_empty())
+        .unwrap_or(std::path::Path::new("."))
+        .join(format!(".reel-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let make = || -> Result<(), String> {
+        let mut list = String::new();
+        for (i, scene) in scenes.iter().enumerate() {
+            let name = board::name_of(&scene.to_string_lossy());
+            eprintln!("bent: reel {} of {}: {name}", i + 1, scenes.len());
+            let words = name.trim_start_matches("shot-").replace('-', " ");
+            let mut label = format!("{}. {words}", i + 1);
+            if let Some(m) = rows.iter().find(|r| r.scene == name).and_then(|r| r.mark()) {
+                label += &format!("  {m}/10");
+            }
+            let part = format!("{i:03}.mp4");
+            let stage = stage::Stage::load(scene)?;
+            write_part(&stage, &dir.join(&part), Size::Draft, Some(&label))?;
+            list += &format!("file '{part}'\n");
+        }
+        let text = dir.join("list.txt");
+        std::fs::write(&text, list).map_err(|e| e.to_string())?;
+        let status = Command::new("ffmpeg")
+            .args(["-hide_banner", "-loglevel", "error", "-y"])
+            .args(["-f", "concat", "-safe", "0", "-i"])
+            .arg(&text)
+            .args(["-c", "copy", "-movflags", "+faststart"])
+            .arg(out)
+            .status()
+            .map_err(|e| format!("cannot start ffmpeg: {e}"))?;
+        status
+            .success()
+            .then_some(())
+            .ok_or(format!("ffmpeg failed: {status}"))
+    };
+    let done = make();
+    // Only the parts that this run made.
+    let _ = std::fs::remove_dir_all(&dir);
+    done?;
+    eprintln!("bent: wrote {}", out.display());
+    Ok(())
+}
+
+/// Writes `text` on white in the bottom left corner of a picture.
+fn label_on(pix: &mut Pixmap, text: &str) {
+    const K: u32 = 3;
+    let (w, h) = (pix.width(), pix.height());
+    let (bw, bh) = ((text.chars().count() as u32 * 6 + 5) * K, 13 * K);
+    let top = h - bh;
+    let mut put = |x: u32, y: u32, v: u8| {
+        if x < w && y < h {
+            let i = ((y * w + x) * 4) as usize;
+            pix.data_mut()[i..i + 4].copy_from_slice(&[v, v, v, 255]);
+        }
+    };
+    for y in top..h {
+        for x in 0..bw {
+            put(x, y, 245);
+        }
+    }
+    cut::font::big(text, K, |x, y| put(x + 3 * K, y + top + 3 * K, 15));
 }
 
 /// `bent strip`: 12 frames close together, to judge the timing (B-045).
@@ -508,5 +627,14 @@ mod tests {
                 .all(|e| !e.path().to_string_lossy().ends_with(".wav"))
         );
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_label_is_in_the_bottom_left_corner() {
+        let mut pix = Pixmap::new(400, 100).unwrap();
+        label_on(&mut pix, "1. owl 9/10");
+        let at = |x: u32, y: u32| pix.pixel(x, y).unwrap().red();
+        assert_eq!((at(0, 99), at(399, 99), at(0, 0)), (245, 0, 0));
+        assert!(pix.pixels().iter().any(|p| p.red() == 15), "it has letters");
     }
 }
