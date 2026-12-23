@@ -1438,6 +1438,9 @@ and licence. Each one must allow commercial use (D1).
 | Light: the dark over a stove, a soft sheet that `tools/shots/kettle.py` computes to lie over the kitchen photo (`bg-kitchen`). No picture in it | https://www.loc.gov/item/2020743489/ | Public domain | `assets/kitchen-stove-dark/` |
 | Light: the night in a window, a soft sheet that `tools/shots/kettle.py` computes to lie over the kitchen photo (`bg-kitchen`). No picture in it | https://www.loc.gov/item/2020743489/ | Public domain | `assets/kitchen-pane-dark/` |
 | Light: a patch of sun, a soft sheet that `tools/shots/kettle.py` computes to lie over the kitchen photo (`bg-kitchen`). No picture in it | https://www.loc.gov/item/2020743489/ | Public domain | `assets/kitchen-sun/` |
+| Picture: four cloths on a washing line, from "Two Female Peasants Standing, Doing Laundry" (late 1870s) by Auguste Giraudon's Artist (Cleveland Museum of Art), cut out by `tools/shots/washday.py`. Checked: not AI-made | https://clevelandart.org/art/2010.10 | CC0 | `assets/wash-line/` |
+| Picture: arms with a cloth over the tub, from "Two Female Peasants Standing, Doing Laundry" (late 1870s) by Auguste Giraudon's Artist (Cleveland Museum of Art), cut out by `tools/shots/washday.py`. Checked: not AI-made | https://clevelandart.org/art/2010.10 | CC0 | `assets/wash-arms/` |
+| Picture: Two Female Peasants Standing, Doing Laundry (late 1870s), without four cloths and one pair of arms, filled with pixels from beside them by Auguste Giraudon's Artist (Cleveland Museum of Art), 5431 x 3938 px; `bent backdrop` (B-018) cropped it to 4:3, made it grey, and made a lighter, softer copy (`bg-quiet.png`). Checked: not AI-made | https://clevelandart.org/art/2010.10 | CC0 | `assets/bg-washday/` |
 
 ## Credits for CC BY pictures
 

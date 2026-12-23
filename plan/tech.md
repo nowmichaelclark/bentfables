@@ -302,15 +302,16 @@ What the renderer makes from them:
   need it. ffmpeg uses BT.601 for RGB input unless told [checked:
   ffmpeg 6.1.1, 2026-12-16: red gave Y 81, or Y 62 with bt709].
 - **RAM.** Measured on the 5 second test scene (B-001, ffmpeg 9.0.2):
-  with all threads, x264 at 4K with `preset slow` peaked at 1.79 GB. With
-  `-threads 4` it peaks at 1.38 GB and takes the same time (28 s). So
-  `bent` uses 4 threads. The draft peaks at 0.22 GB. Run a 4K render
-  alone, not beside a second session's build or model.
+  x264 at 4K peaked at 1.79 GB with all threads, and at 1.38 GB with
+  `-threads 4` in the same time. So `bent` gives it 4. The draft peaks at
+  0.22 GB. Run a 4K render alone, not beside a build or a model.
+- **Cores.** `src/frames.rs` draws on several threads (`--threads N`), with
+  the same bytes. The pond draft: 204 MB with 1 thread, 222 MB with 4.
 - **Tags.** In ffmpeg 9.0.2 the output options `-color_trc` and
   `-color_primaries` did not reach the file (ffprobe showed "unknown").
   The `setparams` filter writes them. `bent` uses it.
-- **Same bytes.** `bent` gives ffmpeg `+bitexact`. Two renders of the test
-  scene gave the same MP4 bytes, for the draft and for the master.
+- **Same bytes.** `bent` gives ffmpeg `+bitexact`. Two renders gave the
+  same MP4 bytes (draft and master).
 - **Pictures for 4K.** A part on the screen needs about as many pixels as
   it fills in the frame. Pick photos where the main subject is at least
   about 2000 px across. BiRefNet-lite works at about 1024 px [checked: the
