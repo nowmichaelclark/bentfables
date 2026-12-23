@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "churn-woman",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        416,
+        631
+      ],
+      "at": [
+        618,
+        1084
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        114,
+        300
+      ],
+      "at": [
+        368,
+        37
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "dasher",
+      "file": "parts/dasher.png",
+      "parent": "body",
+      "pin": [
+        30,
+        177
+      ],
+      "at": [
+        83,
+        254
+      ],
+      "z": 5,
+      "limit": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "body",
+      "pin": [
+        66,
+        95
+      ],
+      "at": [
+        155,
+        721
+      ],
+      "z": 6,
+      "limit": [
+        0,
+        0
+      ]
+    }
+  ]
+}

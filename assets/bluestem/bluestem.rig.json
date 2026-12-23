@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bluestem",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        99,
+        587
+      ],
+      "at": [
+        150,
+        1194
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        20,
+        579
+      ],
+      "at": [
+        194,
+        2
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "side",
+      "file": "parts/side.png",
+      "parent": "body",
+      "pin": [
+        21,
+        456
+      ],
+      "at": [
+        64,
+        593
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "old-walker",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        335,
+        676
+      ],
+      "at": [
+        473,
+        1009
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        107,
+        208
+      ],
+      "at": [
+        345,
+        16
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "stick",
+      "file": "parts/stick.png",
+      "parent": "body",
+      "pin": [
+        160,
+        40
+      ],
+      "at": [
+        115,
+        463
+      ],
+      "z": 5,
+      "limit": [
+        -2,
+        3
+      ]
+    }
+  ]
+}

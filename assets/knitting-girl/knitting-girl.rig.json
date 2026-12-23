@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "knitting-girl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        427,
+        612
+      ],
+      "at": [
+        689,
+        1160
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        198,
+        456
+      ],
+      "at": [
+        409,
+        21
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "hand_left",
+      "file": "parts/hand_left.png",
+      "parent": "body",
+      "pin": [
+        54,
+        272
+      ],
+      "at": [
+        357,
+        573
+      ],
+      "z": 5,
+      "limit": [
+        -2,
+        3
+      ]
+    }
+  ]
+}

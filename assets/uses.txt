@@ -1394,3 +1394,24 @@ yellowhammer perch left
 yorkshire ground front-right
 zebra ground right
 zebu ground right
+old-walker ground front-right
+two-gleaners ground left
+girl-on-straw ground front
+fishwife-seated ground left
+churn-woman ground front-left
+spindle-woman ground right
+old-reader cut left
+knitting-girl cut front
+mountain-knitter ground front
+door-churner ground left
+knitting-hands cut front
+hand-woman cut left
+dog-lying ground front
+sheep-lying ground left
+rabbit-resting ground left
+horse-grazing-photo ground left
+fern-rosette sprig
+reed-plume sprig
+hemlock-twig sprig
+willow-twig sprig
+bluestem plant

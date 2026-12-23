@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rabbit-resting",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        769,
+        528
+      ],
+      "at": [
+        961,
+        1183
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        440,
+        480
+      ],
+      "at": [
+        312,
+        137
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "parent": "head",
+      "pin": [
+        129,
+        409
+      ],
+      "at": [
+        656,
+        170
+      ],
+      "z": 6,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}

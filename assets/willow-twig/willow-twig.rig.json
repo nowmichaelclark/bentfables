@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "willow-twig",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        372,
+        419
+      ],
+      "at": [
+        838,
+        925
+      ],
+      "z": 4
+    },
+    {
+      "name": "top",
+      "file": "parts/top.png",
+      "parent": "body",
+      "pin": [
+        289,
+        630
+      ],
+      "at": [
+        353,
+        124
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "right_leaves",
+      "file": "parts/right_leaves.png",
+      "parent": "body",
+      "pin": [
+        112,
+        503
+      ],
+      "at": [
+        506,
+        187
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "left_leaf",
+      "file": "parts/left_leaf.png",
+      "parent": "body",
+      "pin": [
+        297,
+        300
+      ],
+      "at": [
+        146,
+        277
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

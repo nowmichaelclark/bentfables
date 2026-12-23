@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hemlock-twig",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        900,
+        581
+      ],
+      "at": [
+        900,
+        599
+      ],
+      "z": 4
+    },
+    {
+      "name": "twig",
+      "file": "parts/twig.png",
+      "parent": "body",
+      "pin": [
+        138,
+        488
+      ],
+      "at": [
+        828,
+        522
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

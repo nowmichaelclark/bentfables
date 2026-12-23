@@ -26,4 +26,5 @@ Ideas for later, one line each.
 - Torn paper as an opening: the edge of an opening is smooth now (B-048, 2026-12-23).
 - `tools/puppets.py add` makes many new figures from `assets/puppets.list.json`. The app makes one at a time (`bent cut new`, `bent cut ink`). A `bent` command for the list, and then the script can go (B-052, 2026-12-23).
 - Pillow 13 cuts off the fraction of a polygon point, but `pil_coord` rounds it. Whole points are the same, so no figure changes. Look at it when `cut.json` gets points with a fraction (B-052, 2026-12-23).
+- Quiet nature sounds (B-056 looked): Yellowstone's sound library and many `aporee` items on archive.org are public domain, and BigSoundBank is CC0. A scene would need a `sounds` list. Mikey has not said yet if he wants it.
 - The app plays a `fade` key, but it has no row in the timeline and no slider for it (B-057, 2026-12-23).

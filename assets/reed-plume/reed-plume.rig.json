@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "reed-plume",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        201,
+        96
+      ],
+      "at": [
+        1598,
+        145
+      ],
+      "z": 4
+    },
+    {
+      "name": "plume",
+      "file": "parts/plume.png",
+      "parent": "body",
+      "pin": [
+        1403,
+        39
+      ],
+      "at": [
+        11,
+        153
+      ],
+      "z": 5,
+      "limit": [
+        -8,
+        8
+      ]
+    }
+  ]
+}
