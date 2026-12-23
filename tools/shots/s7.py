@@ -6,7 +6,7 @@ HIDE=dict(show=False)
 @shot
 def jelly_umbrella():
     s=Shot('jelly-umbrella',8.4,.1,(601,100));G=1980
-    s.bg('marsh-night',quiet=False,depth=.55,scale=1.5);s.cast[-1]['_']=(1440,860)+s.cast[-1]['_'][2:]
+    s.bg('marsh-night',quiet=False,depth=.3,scale=1.6);s.cast[-1]['_']=(1440,620)+s.cast[-1]['_'][2:]
     got=2.2;PU=[3.0,3.75,4.5,5.25,6.0,6.75,7.5]
     lift=lambda t:sum(430*(1-math.exp(-3.2*(t-p)))-70*(t-p) if t>=p else 0 for p in PU)*(t>=PU[0])
     pulse_=lambda t:sum(math.exp(-4.5*(t-p)) for p in PU if t>=p)
@@ -21,7 +21,7 @@ def jelly_umbrella():
     def mine(t):
         b=base(t);u=ss(1.0,got,t);return (X+b['x']-w*.41+(1-u)*500*sin(3*u+1),G-H*.98+b['y']+40-1700*(1-u),b['turn']*.6+14*sin(6*u)*(1-u))
     jelly('mine','jellyfish-frilled',1280,(.36,.93),mine,3,parts=dict(arms=lambda t:4*sin(t*4)))
-    RD=[('chimpanzee',760,.42,.02,'jellyfish-dark',1100,(.45,.97),-1250,-1500,.12),('alligator',420,.9,.55,'jellyfish-moon',760,(.45,.97),1390,-1230,.3),('opossum',520,.97,.62,'jellyfish-long-arms',1000,(.5,.95),-1120,-2900,.2),('tightrope-walker',900,.35,.2,'jellyfish-dark',1100,(.5,.97),1330,-2850,.05)]
+    RD=[('chimpanzee',760,.42,.02,'jellyfish-dark',1100,(.45,.97),-1180,-1750,.12),('alligator',420,.9,.55,'jellyfish-moon',760,(.45,.97),1300,-1800,.3),('opossum',520,.97,.62,'jellyfish-long-arms',1000,(.5,.95),-1120,-2900,.2),('tightrope-walker',900,.35,.2,'jellyfish-dark',1100,(.5,.97),1330,-2850,.05)]
     drop=7.0
     for i,(n,h,px,py,j,jh,jp,ox,oy,ph) in enumerate(RD):
         pos=(lambda ox,oy,ph,i:lambda t:(X+ox+70*sin(t*.9+i),G+1150+oy+300-(sum(400*(1-math.exp(-3.2*(t-p-ph)))-50*(t-p-ph) if t>=p+ph else 0 for p in PU)),5*sin(t*1.3+i),t>2.6))(ox,oy,ph,i)
@@ -35,7 +35,7 @@ def jelly_umbrella():
         jelly(f'j{i}',j,jh,jp,pos,1.5 if 0 else 2,ph=ph)
     rain(s,-3,seed=3,g=.55,name='back',size=(120,260));rain(s,6,lambda t:dict(show=t<got),seed=5,n=34,g=.8,name='front')
     s.put('reeds-photo-long',1440,2330,520,'foot',f=lambda t:dict(turn=.6*sin(t*2)),z=5,depth=1.15)
-    s.cam=lambda t:(1440,1080-lift(t)*.97*ss(3.0,3.5,t)-120*ss(4.4,5.4,t),mix(mix(1.18,1.08,ss(1,2,t)),.62,ss(4.2,5.4,t)));s.save()
+    s.cam=lambda t:(1440,1080-lift(t)*.97*ss(3.0,3.5,t)-60*ss(4.4,5.4,t),mix(mix(1.18,1.08,ss(1,2,t)),.72,ss(4.2,5.4,t)));s.save()
 
 @shot
 def bat_wire():
@@ -67,7 +67,7 @@ def bat_wire():
         m=man(t);k=ss(7.35,7.75,t);a=math.radians(m['turn']);hx,hy=-560,-360;x=m['x']+hx*cos(a)-hy*sin(a);y=m['y']+hx*sin(a)+hy*cos(a)
         return dict(x=mix(-500,x,k),y=mix(300,y,k),turn=180*ss(7.6,7.85,t)+8*spring(t-7.85,1.2,1),sx=(.7+.3*sin(t*34))*(t<7.7) or .36,show=t>7.2)
     fig(s,'late',bt,0,0,360,(.5,.97),f=last,z=6,rate=30)
-    s.cam=lambda t:(mix(1560,1400,ss(.5,3,t)),mix(960,1080,ss(2.6,3.4,t))-150*ss(off,off+.6,t)+0*t,mix(1.15,1.0,ss(2.4,3.4,t))+.1*ss(7,8.4,t));s.save()
+    s.cam=lambda t:(mix(1560,1400,ss(.5,3,t)),mix(850,1080,ss(2.6,3.4,t))-150*ss(off,off+.6,t)+0*t,mix(1.15,1.0,ss(2.4,3.4,t))+.1*ss(7,8.4,t));s.save()
 
 @shot
 def monkey_chain():
@@ -88,7 +88,7 @@ def monkey_chain():
         def f(t,i=i,fl=fl):x,y=joint(t,i);return dict(x=x,y=y,turn=ang(t,i)+(T0 if fl else -T0))
         fig(s,f'm{i}',mk,0,0,H,(.745,.07),f=f,z=5-i*.0,rate=30,flip=fl)
     ga=tn(flat('alligator'),.0,.8);GH=500;Lg=GH*653/262
-    drop=8.15
+    drop=7.75
     def gator(t):
         if t<1.75:u=ss(.9,1.7,t);return dict(x=2700-250*u,y=WL+230-60*u,turn=-3)
         if t<2.75:u=lin(1.8,2.6,t);return dict(x=mix(2450,2250,u)-300*sin(pi*u)*1.4,y=WL+170-620*sin(pi*u),turn=mix(24,-24,u) if u<1 else 0)
@@ -100,14 +100,14 @@ def monkey_chain():
     tk=6.85
     def mel(t):
         if t<tk:return dict(x=MX-10+14*sin(t*1.3),y=WL+75+9*sin(t*2.2),turn=6*sin(t*1.7))
-        g=gator(t);a=math.radians(g['turn']);vx,vy=-Lg*.97,-GH*.62;return dict(x=g['x']+vx*cos(a)-vy*sin(a),y=g['y']+vx*sin(a)+vy*cos(a),turn=g['turn']+90,show=t<drop-.3)
+        g=gator(t);a=math.radians(g['turn']);vx,vy=-Lg*.97,-GH*.62;return dict(x=g['x']+vx*cos(a)-vy*sin(a),y=g['y']+vx*sin(a)+vy*cos(a),turn=g['turn']+90,show=t<drop-.3) if t<drop+.45 else dict(x=1130-160*ss(drop+.45,drop+.9,t),y=WL+75-420*sin(pi*lin(drop+.45,drop+.95,t)),turn=-300*ss(drop+.45,drop+.95,t))
     s.put('watermelon',0,0,330,'mid',f=mel,z=2.5 if 0 else 2,rate=30)
     slab(s,'river-fog',0,0) if 0 else None
-    wide(s,'water-top-long',4200,WL+70,z=6,f=lambda t:dict(x=30*sin(t*.8),y=8*sin(t*2)));wide(s,'water-top-long',5200,WL+290,z=7,f=lambda t:dict(x=-50*sin(t*.7),y=10*sin(t*2+1)),name='water2')
+    WT=tn(flat('water-top-long'),.02,.42);fig(s,'wat1',WT,1440,WL+70,560,'top',z=6,f=lambda t:dict(x=30*sin(t*.8),y=8*sin(t*2)));fig(s,'wat2',WT,1700,WL+300,760,'top',z=7,f=lambda t:dict(x=-50*sin(t*.7),y=10*sin(t*2+1)))
     for q,x,h in((1.8,2350,620),(2.55,2050,760),(grab+.2,2300,520),(drop+.27,1150,1150)):
-        s.put('splash-crown',x,WL+190,h,(.5,1),f=(lambda q:lambda t:(lambda u:dict(sx=.7+.6*u,sy=max(.03,1.2*max(0,sin(pi*clamp(u/.8)))**.6),show=0<=u<.8))(t-q))(q),z=5.5,rate=30)
+        s.put('splash-open-crown',x,WL+190,h,(.5,1),f=(lambda q:lambda t:(lambda u:dict(sx=.7+.6*u,sy=max(.03,1.2*max(0,sin(pi*clamp(u/.8)))**.6),show=0<=u<.8))(t-q))(q),z=5.5,rate=30)
     s.put('rind',0,0,1) if 0 else None
-    s.cam=lambda t:(1440+50*ss(4,4.8,t)*(1-ss(5.6,6.4,t)),1080+26*spring(t-drop-.27,3,4),1.0+.06*ss(3,4.6,t)*(1-ss(5,5.8,t)));zi(s)
+    s.cam=lambda t:(1440+50*ss(4,4.8,t)*(1-ss(5.6,6.4,t)),1080+26*spring(t-drop-.27,3,4),1.08);zi(s)
 
 @shot
 def mosquito_melon():
@@ -136,7 +136,7 @@ def mosquito_melon():
     m2=mosq('two',1300,tip2,5.2,(4300,1900),lambda t:1.25*full(t,S1)*(1-.5*full(t,S2)),z=5)
     def tip3(t):q=m2(t);return (q['x']+1300*.52*926/688/2*1.25*(1-.5*full(t,S2))-20,q['y'])
     mosq('three',900,tip3,7.9,(4700,300),lambda t:.6*full(t,S2),z=7)
-    s.cam=lambda t:(*path([(0,1300,1090),(1.3,1620,1090),(2.2,1660,1090),(4.4,1840,1090),(5.2,2250,1090),(7.2,2350,1090),(8,2560,1090)],t),path([(0,1.0),(1.3,1.75),(2.2,1.75),(4.4,1.05),(7.2,.98)],t)[0]);zi(s)
+    s.cam=lambda t:(*path([(0,1300,1090),(1.3,1620,1090),(2.2,1660,1090),(4.4,1840,1090),(5.2,2250,1090),(7.2,2350,1090),(8,2560,1090)],t),path([(0,1.0),(1.3,1.75),(2.2,1.75),(4.4,1.05),(6.4,1.0),(7.4,1.15)],t)[0]);zi(s)
 
 @shot
 def lightning_photo():
@@ -204,7 +204,7 @@ def firefly_batter():
             if t<q:u=lin(q-1.1,q,t);x=mix(-300,C[0],u);y=C[1]+150*sin(u*9)*(1-u);sc=1
             else:e=1-(1-lin(q,q+.6,t))**2;x=mix(C[0],ST[i][0],e);y=mix(C[1],ST[i][1],e);sc=mix(1,.42,e)
             return x,y,sc
-        def glow(t,f=f,i=i,q=q):x,y,sc=f(t);h=q+.6;return dict(x=x,y=y,s=(.62+.16*sin(t*21+i) if t<h else (.75*tw(t,i)+1.3*pulse(t,h,5))),turn=t*(200 if t<h else 25),show=t>q-1.1)
+        def glow(t,f=f,i=i,q=q):x,y,sc=f(t);h=q+.6;return dict(x=x,y=y,s=(.62+.16*sin(t*21+i) if t<h else (.75*tw(t,i)+1.0*pulse(t,h,6))),turn=t*(200 if t<h else 25),show=t>q-1.1)
         def bug(t,f=f,q=q):x,y,sc=f(t);return dict(x=x,y=y,s=sc,turn=(90+14*sin(t*13) if t<q else -900*min(.6,t-q)),show=t>q-1.1)
         fig(s,f'glow{i}',im,0,0,480,f=glow,z=1,rate=30);s.put('firefly',0,0,330,'mid',f=bug,z=2,rate=30,name=f'fly{i}')
     fig(s,'glow3',im,ST[3][0],ST[3][1],480,f=lambda t:dict(s=.75*tw(t,3)+1.5*pulse(t,pay+.75,5),turn=t*25,show=t>pay+.75),z=1,rate=30)
@@ -222,13 +222,13 @@ def owl_screw():
     im=flat('great-horned-owl');K=2.15;ln=[(0,350),(120,380),(165,408),(250,428),(345,436),(450,428),(545,408),(600,372),(960,330)]
     hd=cutpoly(im,[(0,0),(960,0)]+ln[::-1]);bd=cutpoly(im,[(0,1494),(960,1494)]+ln[::-1]);N=(345,420);NX,NY=1440,1290
     one(s,'body',bd,N,NX,NY,K,z=4,f=lambda t:dict(sy=1+.008*sin(t*2)+.03*spring(t-6.95,3,4),sx=1-.02*spring(t-6.95,3,4)),rate=30)
-    s.rig('neck',[('hole',ell(760,150),.03,(0,0),(0,0),0)],z=1,x=NX,y=NY-8,rate=30)
+    s.rig('neck',[('hole',ell(760,150),.03,(0,0),(0,0),0)],z=1,x=NX-380,y=NY-95,rate=30)
     n1,n2,n3=1.7,3.3,6.35;end=7.0
     ph=lambda t:(-.55*ss(.5,.65,t)+1.1*ss(1.0,1.15,t)-.55*ss(1.4,1.5,t)) if t<n1 else (2*pi*3*lin(n1,n2,t)**1.7 if t<n3 else 2*pi*3-2*pi*2.0*lin(n3+.0,end,t))
     lift=lambda t:270*lin(n1,n2,t)**1.7*(1-lin(n3,end,t)**1.0)
     def head(t):
         c=cos(ph(t));c=c if abs(c)>.1 else .1*(1 if c>=0 else -1);op=ss(3.45,3.75,t)*(1-ss(6.05,6.3,t))
-        ud=180*(ss(6.05,6.3,t));g=dict(sx=c,y=-lift(t)-330*op-(60*sin(pi*lin(6.05,6.3,t))),x=700*op,turn=64*op-ud,sy=1-.08*spring(t-end,2.4,4))
+        ud=180*(ss(6.05,6.3,t));g=dict(sx=c,y=-lift(t)-330*op-(60*sin(pi*lin(6.05,6.3,t))),x=850*op,turn=64*op-ud,sy=1-.08*spring(t-end,2.4,4))
         g['y']-=ss(6.05,6.3,t)*640
         return g
     one(s,'head',hd,N,NX,NY,K,z=5,f=head,rate=30)
@@ -239,7 +239,7 @@ def owl_screw():
         a=[1]+[cos(pi*lin(q-.07,q+.07,t)) for q in(4.75,5.35)];k=a[1] if t<5.1 else -a[2]
         k=k if abs(k)>.08 else .08;return dict(y=1080*(1-u)+30-30*sin(t*3)*u,sx=k,turn=5*sin(t*4)*u-7*ss(5.45,5.6,t),show=3.7<t<6.1)
     s.put('beetle-lookout',NX+30,NY+260,960,(.68,1),f=bug,parts=dict(head=lambda t:6*sin(t*5)),z=2,rate=30)
-    s.cam=lambda t:(1440+120*ss(3.4,3.9,t)*(1-ss(6,6.4,t)),mix(960,850,ss(2.4,3.6,t))+30*spring(t-end,3,4),mix(1.35,1.0,ss(2.2,3.5,t))+.22*ss(7.05,8.4,t));s.save()
+    s.cam=lambda t:(1440+120*ss(3.4,3.9,t)*(1-ss(6,6.4,t)),mix(1010,900,ss(2.4,3.6,t))+30*spring(t-end,3,4),mix(1.6,1.1,ss(2.0,3.4,t))+.3*ss(6.9,8.2,t));s.save()
 exec(open('s7b.py').read()) if os.path.exists('s7b.py') else None
 if __name__=='__main__':
     for n in sys.argv[1:] or W:W[n]()

@@ -1,17 +1,17 @@
 {
  "format": "bentfables-rig 1",
- "name": "frame-crow-neck",
+ "name": "vulture-look-v1",
  "parts": [
   {
    "name": "p",
-   "file": "frame-crow-neck-p.png",
+   "file": "vulture-look-v1-p.png",
    "pin": [
-    898,
-    270
+    448.0,
+    555.0
    ],
    "at": [
-    900,
-    270
+    480.0,
+    575.0
    ],
    "z": 0
   }

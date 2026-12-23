@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "cloud-wring-mid",
+ "parts": [
+  {
+   "name": "p",
+   "file": "cloud-wring-mid-p.png",
+   "pin": [
+    260.0,
+    454.0
+   ],
+   "at": [
+    760.0,
+    464.0
+   ],
+   "z": 0
+  }
+ ]
+}

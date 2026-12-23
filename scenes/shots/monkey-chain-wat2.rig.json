@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "monkey-chain-wat2",
+ "parts": [
+  {
+   "name": "p",
+   "file": "monkey-chain-wat2-p.png",
+   "pin": [
+    1893.0,
+    220.0
+   ],
+   "at": [
+    1893.0,
+    220.0
+   ],
+   "z": 0
+  }
+ ]
+}

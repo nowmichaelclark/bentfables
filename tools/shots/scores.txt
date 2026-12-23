@@ -30,6 +30,16 @@ fly-nose | extreme close-up | 1.8 1.8 1.8 1.9 1.7 | 9.0 | his two hands are the 
 hammock-nap | close-up, pull back | 2 2 1.6 1.9 1.5 | 9.0 | the pale butterfly is small when it sits on the nose
 cloud-shark | sky, side | 1.9 1.9 1.8 2 1.4 | 9.0 | the first fin is grey on grey clouds; the end is calm
 hornet-head | extreme close-up | 2 1.9 1.7 2 1.4 | 9.0 | only the jaw of the face can move
+door-eye | medium, slow push | 2 2 2 2 1 | 9 | the blink is a thin line; the end is one pair of boots on the floor
+coffin-oven | medium, low, night | 2 1.5 2 2 1.5 | 9 | dark coffin on dark trees in the first 1.5 s; two hand pictures used twice
+hand-dog | theatre, wide | 2 2 1.5 2 1.5 | 9 | the two hands do not make the elephant that we saw; the bird shadow is a rough shape
+frame-tilt | medium | 2 2 1.5 2 1.5 | 9 | the waterfall is cut straight at its side
+lips-stage | extreme close-up | 2 2 1.5 2 1.5 | 9 | the players are small in the mouth; the chewing is short
+bed-under | low angle, close | 2 2 1.5 2 1.5 | 9 | about 1 s with only a shaking bed
+eye-pool | extreme close-up | 2 2 1.5 2 1.5 | 9 | the ripple is a solid plate; the elephant covers the brow
+comb-eyes | overhead, extreme close-up | 2 2 1.5 2 1.5 | 9 | the tongue is fast (0.4 s)
+crown-fit | low angle, sky | 2 2 2 2 1 | 9 | the small crown hangs a little beside the kitten's head
+spider-ring | overhead | 2 2 1.5 2 1.5 | 9 | the spider leaves the frame a little at the first slap
 rake-face | overhead | 1.9 1.8 1.7 1.8 1.6 | 8.8 | the change to the laughing head is a hard swap
 hen-pumpkin | close, then wide | 1.8 1.8 1.7 1.9 1.6 | 8.8 | the faint of the rooster is a stiff turn
 teapot-boil | slow push in to close-up | 2 1.9 1.7 1.6 1.5 | 8.7 | the smoke is gone in one step; the lid lies half in the stove
@@ -70,6 +80,7 @@ bald-rink | extreme close-up | 1.5 2 2 2 1 | 8.5 | the eyes do not follow the sk
 chimney-hog | low view, sky | 2 2 1.5 2 1 | 8.5 | the smoke is small; the raven is cut at the top
 clown-face | extreme close-up | 1.8 1.7 1.7 1.8 1.5 | 8.5 | the clown covers part of the face at the end
 flea-strong | close, low | 1.8 1.7 1.7 1.8 1.5 | 8.5 | the drum is dark on a dark stage; the drop does not break the drum
+door-chase | tracking | 2 1.5 1.5 2 1.5 | 8.5 | about 0.7 s with only doors; one running pose
 tuba-blast | medium | 1.5 1.9 1.6 2 1.4 | 8.4 | a still second before the blast; the car goes in very small
 jack-night | push-in | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the change of face is a hard swap
 trunk-zoo | wide | 1.8 1.6 1.7 1.8 1.5 | 8.4 | the animals show before the lid is really open
@@ -138,6 +149,10 @@ typewriter-bugs | close-up | 2 1.5 1.5 2 1 | 8 | the signature is small and pale
 scissors-moon | wide night | 2 1.5 1.5 2 1 | 8 | stars and scissors fight in the corner
 sand-dance | overhead | 2 1.5 1.5 2 1 | 8 | crab is low in contrast; the ring is crowded at the end
 chimney-dive | wide, over the roofs | 1.6 1.6 1.7 1.8 1.3 | 8.0 | white cloud on white clouds; the base of the plume is wider than the chimney
+frame-crow | medium on the wall | 2 1.5 1.5 2 1 | 8 | the raven keeps its branch stump when it hops; the slap covers its beak
+bed-skates | tracking, night | 2 1.5 1.5 2 1 | 8 | the clock drives past, but nothing ends the chase; the arm is too big for the sleeper
+ring-dunk | low angle, sky | 1.5 1.5 2 2 1 | 8 | the player is small; the dunk through the ring is quick
+window-hands | low angle, wall | 1.5 1.5 1.5 2 1.5 | 8 | the water is a straight strip; much brick
 truck-ride | tracking | 1.8 1.5 1.6 1.6 1.4 | 7.9 | the small jack that chases the truck is easy to miss
 sun-wig | wide | 1.6 1.6 1.6 1.7 1.4 | 7.9 | the wig reads as a straw hat
 cannon-dud | wide | 1.6 1.5 1.6 1.8 1.4 | 7.9 | the castle floats a little above the plain
@@ -162,6 +177,7 @@ trombone-moon | low view, night | 1.5 1.5 1.5 2 1 | 7.5 | the tube joints show t
 conductor-storm | medium | 1.5 1.5 1.5 2 1 | 7.5 | only the upper arm moves; the bow of the sky is short
 gramophone-gulp | medium | 1.5 1.5 1.5 2 1 | 7.5 | the dog shrinks on the horn, not into it; the end is quiet
 book-whale | wide stage | 1.5 1.5 1.5 2 1 | 7.5 | water stays small on a very white page; a lone splash foot shows
+floor-doors | overhead | 1.5 1.5 1.5 2 1 | 7.5 | it can read as a wall and not a floor; the newt is drawn from the side
 whack-gopher | wide | 1.4 1.4 1.5 1.8 1.2 | 7.3 | the pumpkins float on the forest strip; no real ground
 waggle-dance | overhead, then wide | 1.5 1.5 1.5 1.5 1 | 7 | the bees turn as flat cards; the floor is bare
 ant-haul | overhead | 1.5 1 1.5 2 1 | 7 | the pale ants are hard to see; the teapot and the skillet are side views

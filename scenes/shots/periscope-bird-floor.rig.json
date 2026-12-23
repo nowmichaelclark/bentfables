@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "periscope-bird-floor",
+ "parts": [
+  {
+   "name": "p",
+   "file": "periscope-bird-floor-p.png",
+   "pin": [
+    720.0,
+    210.0
+   ],
+   "at": [
+    720.0,
+    210.0
+   ],
+   "z": 0
+  }
+ ]
+}

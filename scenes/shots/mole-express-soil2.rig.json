@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "mole-express-soil2",
+ "parts": [
+  {
+   "name": "p",
+   "file": "mole-express-soil2-p.png",
+   "pin": [
+    720,
+    410
+   ],
+   "at": [
+    720,
+    410
+   ],
+   "z": 0
+  }
+ ]
+}

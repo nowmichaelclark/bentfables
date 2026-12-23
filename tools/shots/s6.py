@@ -224,7 +224,7 @@ def bed_under():
 
 @shot
 def ring_dunk():
-    s=Shot('ring-dunk',8.2,.4,(619,124));s.bg('sky-dusk',quiet=False,depth=.25,scale=1.35)
+    s=Shot('ring-dunk',8.0,.4,(619,124));s.bg('sky-dusk',quiet=False,depth=.25,scale=1.35)
     gy=2120;A=flat('basketball-player');bc,br=(178,265),163;ball=disc(A,bc,br-4);kp=.66;pl=cutpoly(A,[(bc[0]+br*1.0*cos(i*pi/30),bc[1]+br*1.0*sin(i*pi/30)) for i in range(60)],True)
     kh=1.95;H=(1240,700);j=1.35;th=1.75;ring=2.45;gb=3.15;hit=4.35;top=5.15;fall=6.35
     dip=lambda t:90*spring(t-ring,2.4,4)+230*ss(top,top+.12,t)+30*spring(t-top-.12,3,4)+2600*ss(fall,fall+.45,t)**1.5

@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "vulture-look-v5",
+ "parts": [
+  {
+   "name": "p",
+   "file": "vulture-look-v5-p.png",
+   "pin": [
+    303.0,
+    405.0
+   ],
+   "at": [
+    322.0,
+    423.0
+   ],
+   "z": 0
+  }
+ ]
+}
