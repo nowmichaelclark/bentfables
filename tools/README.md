@@ -33,3 +33,5 @@
 - `window-drive.py`: opens the real app window in the cloud (Xvfb), sends
   clicks, drags and keys, and takes pictures of it. Its doc comment has
   the setup.
+- `eyelid.py`: gives a figure eyelids from its own fur, so that it can blink.
+  It reads `assets/puppets.lids.txt`. Run it again after `bent cut parts`.
