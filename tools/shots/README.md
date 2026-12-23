@@ -49,16 +49,43 @@ What the skunk has and the samples do not (Claude's reading):
 - **A picture with very fine detail.** Each hair shows. Do not enlarge a
   small picture.
 - **A built place.** It lies IN about 200 leaves, some behind it and some
-  in front. The deer has one row of leaves along the edge.
+  in front.
 - **Movement that runs through a body:** a slow wave in a tail of three
   parts, breath, and one leaf that stirs. Not one part that turns.
 
 Its fault is "a strange mouth opening". Do not open a mouth, unless the
 picture itself shows it open.
 
-A scene can take 10 seconds or 3 minutes, as it needs. A long one needs
-changes to look at: the light, the weather, the distance, who comes by.
-Fewer and better: work on one scene until it is there, or drop it.
+A scene can take 10 seconds or 3 minutes, as it needs. Fewer and better:
+work on one scene until it is there, or drop it.
+
+## What the first night taught (B-053, B-054)
+
+These are Claude's marks, from sheets and strips. Mikey's word wins. Look
+at `quiet-bear-in-fog`, `quiet-owl-moon` and `quiet-rabbit-dawn` first.
+
+What worked:
+
+- **One light event and one camera move**, then long quiet. The moon comes
+  out, or one beam finds the rabbit. The rest stays dark.
+- **Hide and reveal.** Something is there, it looks at us, it is gone.
+- **An animal that looks back.** A slow blink can carry the end of a scene.
+- **Depth in layers:** pale sheets and `fog-ground` between the trees, each
+  with its own `fade`.
+- **Plants of the photo move:** a second copy of the background, `inside`
+  the outline of one plant, turns about 1 degree on its foot.
+- **A sunbeam or a moon glow** is 8 to 24 thin sheets of white paper, one
+  in the other, each with a low `fade`. One sheet has a hard edge.
+- **Feet:** put them under a water line, or in grass, sticks or fog.
+
+What failed:
+
+- A figure that lies on top of its ground like a sticker (the seal).
+- Snow as an even white line along a body. Use broken patches on flat places.
+- One photo repeated or mirrored side by side: the eye finds the seam.
+- Too many leaf beds, and "close, wide, close" each time.
+- A pose in mid-step that stands still (the first fox).
+- A key for each flake in each second. Keep a scene file near 1 MB.
 
 ## The scale (D40)
 
