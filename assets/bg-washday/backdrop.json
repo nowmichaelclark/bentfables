@@ -1,0 +1,24 @@
+{
+  "name": "bg-washday",
+  "source": {
+    "path": "~/.cache/bentfables/sources/washday-place.png",
+    "page": "https://clevelandart.org/art/2010.10",
+    "author": "Auguste Giraudon's Artist (Cleveland Museum of Art)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "646854cdb370ca18d23ee2daabbbe10267e8ec699fca8168a8fd83887d17b0b3"
+  },
+  "crop": [
+    90,
+    0,
+    5338,
+    3936
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}
