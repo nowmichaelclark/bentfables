@@ -6,8 +6,8 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        2410,
-        2099
+        2406,
+        2095
       ],
       "at": [
         2561,
@@ -20,12 +20,12 @@
       "file": "parts/hand_left.png",
       "parent": "body",
       "pin": [
-        249,
-        704
+        223,
+        555
       ],
       "at": [
-        1422,
-        1800
+        1305,
+        1784
       ],
       "z": 5,
       "limit": [
@@ -38,17 +38,71 @@
       "file": "parts/hand_right.png",
       "parent": "body",
       "pin": [
-        1253,
-        602
+        1098,
+        535
       ],
       "at": [
-        3931,
-        1852
+        3853,
+        1862
       ],
       "z": 5,
       "limit": [
         -3,
         2
+      ]
+    },
+    {
+      "name": "needle_left",
+      "file": "parts/needle_left.png",
+      "parent": "hand_left",
+      "pin": [
+        780,
+        24
+      ],
+      "at": [
+        566,
+        847
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "needle_right",
+      "file": "parts/needle_right.png",
+      "parent": "hand_right",
+      "pin": [
+        47,
+        52
+      ],
+      "at": [
+        926,
+        863
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "strand",
+      "file": "parts/strand.png",
+      "parent": "body",
+      "pin": [
+        367,
+        62
+      ],
+      "at": [
+        1757,
+        2076
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
       ]
     }
   ]
