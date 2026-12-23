@@ -9,7 +9,8 @@
     "sha256": "15b40e18563ceb4f6e7dad5617c0c1f9dc78d96025e8973845097dceee82fef3"
   },
   "options": {
-    "jointed": "087cba154cb7a892da563d46820f88e66063d44822915b8d76c1c6db7314ac85"
+    "jointed": "087cba154cb7a892da563d46820f88e66063d44822915b8d76c1c6db7314ac85",
+    "fringe": false
   },
   "parts": [
     {
