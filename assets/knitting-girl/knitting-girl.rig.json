@@ -16,6 +16,24 @@
       "z": 4
     },
     {
+      "name": "yarn",
+      "file": "parts/yarn.png",
+      "parent": "body",
+      "pin": [
+        109,
+        462
+      ],
+      "at": [
+        1292,
+        2028
+      ],
+      "z": 4,
+      "limit": [
+        -2,
+        2
+      ]
+    },
+    {
       "name": "head",
       "file": "parts/head.png",
       "parent": "body",
@@ -38,7 +56,7 @@
       "file": "parts/hand_left.png",
       "parent": "body",
       "pin": [
-        144,
+        149,
         775
       ],
       "at": [
@@ -67,6 +85,24 @@
       "limit": [
         -3,
         3
+      ]
+    },
+    {
+      "name": "needle",
+      "file": "parts/needle.png",
+      "parent": "body",
+      "pin": [
+        48,
+        47
+      ],
+      "at": [
+        1796,
+        1358
+      ],
+      "z": 6,
+      "limit": [
+        -2,
+        2
       ]
     }
   ]

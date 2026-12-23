@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "leaf-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1100,
+        872
+      ],
+      "at": [
+        1100,
+        872
+      ],
+      "z": 4
+    }
+  ]
+}

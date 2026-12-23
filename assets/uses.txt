@@ -706,6 +706,7 @@ leaf-big sprig
 leaf-fig sprig
 leaf-hawthorn sprig
 leaf-rake item
+leaf-shade air
 lean-to place
 leaning-tower ground
 lectern item
