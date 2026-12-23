@@ -30,6 +30,8 @@
   limits to find loose parts (`check`). Its doc comment has the format.
 - `shots/`: the scripts that write and judge the `scenes/shot-*` scenes. Read
   its `README.md`. Do not edit those scene files by hand.
+  `shots/quiet.py` is the kit of the quiet scenes: fade, openings, light and
+  fog. Its doc comment has the use and an example.
 - `window-drive.py`: opens the real app window in the cloud (Xvfb), sends
   clicks, drags and keys, and takes pictures of it. Its doc comment has
   the setup.

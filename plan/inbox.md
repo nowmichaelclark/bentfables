@@ -28,3 +28,9 @@ Ideas for later, one line each.
 - Pillow 13 cuts off the fraction of a polygon point, but `pil_coord` rounds it. Whole points are the same, so no figure changes. Look at it when `cut.json` gets points with a fraction (B-052, 2026-12-23).
 - Quiet nature sounds (B-056 looked): Yellowstone's sound library and many `aporee` items on archive.org are public domain, and BigSoundBank is CC0. A scene would need a `sounds` list. Mikey has not said yet if he wants it.
 - The app plays a `fade` key, but it has no row in the timeline and no slider for it (B-057, 2026-12-23).
+- A glow round a moon or a sun, made of thin discs one in the other. `tools/shots/quiet.py` makes it, the app cannot (D41, 2026-12-23).
+- A sunbeam with a soft edge, made of thin sheets. The kit makes it, the app cannot (D41, 2026-12-23).
+- A plant of the background photo that moves: draw round it, set its foot, and it sways. The kit does it with a second copy of the photo (D41, 2026-12-23).
+- Night, or the end of a day: a dark sheet over the frame with a fade. The kit does it, the app has no button (D41, 2026-12-23).
+- Fog as an effect: `fog-ground` strips that drift at some depths. The kit makes them, `bent scene effect` cannot (D41, 2026-12-23).
+- A blink as a ready move, for a figure with a `lid` part. The kit has it, `bent scene do` does not (D41, 2026-12-23).
