@@ -3,6 +3,46 @@
 use super::*;
 
 impl Edit {
+    /// `do`: a ready move as plain keys (`moves::apply`, B-043).
+    pub(super) fn ready_move(
+        &mut self,
+        who: &str,
+        word: &str,
+        t: &str,
+        a: &Args,
+    ) -> Result<String, String> {
+        use crate::moves;
+        let t = self.time(t)? as f32;
+        let normal = moves::MOVES.iter().find(|m| m.word == word);
+        let or = |name: &str, v: f32| match a.opt(name) {
+            Some(x) => num(x, name).map(|x| x as f32),
+            None => Ok(v),
+        };
+        let d = moves::Do {
+            word: word.to_string(),
+            t,
+            length: or("length", normal.map_or(1.0, |m| m.length))?,
+            strength: or("strength", 1.0)?,
+            far: match a.opt("by") {
+                Some(v) => pair(v, "--by")?.map(|x| x as f32),
+                None => [0.0, 0.0],
+            },
+        };
+        let (length, fps) = (self.length() as f32, self.drawn_fps() as f32);
+        let mut keys = std::mem::take(self.list("keys"));
+        let path = self.path.clone();
+        let target = moves::Target {
+            scene: &path,
+            cast: self.list("cast"),
+            keys: &mut keys,
+            length,
+            fps,
+        };
+        let end = moves::apply(target, who, &d)?;
+        *self.list("keys") = keys;
+        Ok(format!("do: {who} {word}, {t} s to {end:.3} s"))
+    }
+
     /// Adds a rig to the cast as the app's Cast > Add a puppet does
     /// (`plan/format.md`, "Cast work in the app"). The options change
     /// the name, the place, the scale and the z.

@@ -430,7 +430,7 @@ impl Session {
     /// and sorts them in draw order. Then the joints, the limits and the
     /// still layers again. A limit change that is not saved stays, also
     /// when its puppet leaves the cast and Z brings it back.
-    fn sync_cast(&mut self) -> Result<(), String> {
+    pub(super) fn sync_cast(&mut self) -> Result<(), String> {
         let members = self.doc.cast()?;
         for (i, m) in members.iter().enumerate() {
             if members[..i].iter().any(|o| o.name == m.name) {

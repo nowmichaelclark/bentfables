@@ -7,7 +7,7 @@ mod looks;
 #[cfg(test)]
 mod tests;
 
-pub use looks::looks;
+pub use looks::{looks, rest_box};
 
 use crate::puppet::rig_files;
 use std::collections::{HashMap, HashSet};
@@ -218,6 +218,12 @@ fn fits(u: &Use, g: &Ground) -> bool {
         "background" => false,
         _ => true,
     }
+}
+
+/// The line of the rig file `rig` in the `uses.txt` of the repo.
+pub fn line_of(rig: &Path) -> Option<Use> {
+    let text = std::fs::read_to_string(crate::app::root().join("assets/uses.txt")).ok()?;
+    read_uses(&text).ok()?.remove(&home(rig))
 }
 
 impl Library {

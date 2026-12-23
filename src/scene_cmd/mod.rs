@@ -39,6 +39,7 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
        bent scene cast turn <scene> <name> <degrees>
        bent scene cast remove <scene> <name>
        bent scene cast depth <scene> <name> <depth>
+       bent scene do <scene> <who> <move> <time> [--by X,Y] [--length S] [--strength F]
        bent scene camera add <scene> <time> [--at X,Y] [--zoom Z] [--ease E]
        bent scene camera move <scene> <time> <new time>
        bent scene camera delete <scene> <time>
@@ -50,6 +51,9 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
                 b5.5, from b1), or a bar and its beat (2:1, 3:2.5)
   --at X,Y      camera: the stage point in the middle of the frame
   --zoom Z      camera: 1 shows the whole stage, 2 is twice as close
+  <move>        hop, land, ready, twice, shake, sway, drift, fall, slide, breathe
+  --by X,Y      hop, drift: how far it goes, in stage pixels (400,0 is to the right)
+  --length S    do: how long the move is; --strength F: 1 is normal
   <depth>       1 moves with the camera, 0.35 is far away, 0 is fixed
   --ease E      step, linear or inout (default inout, as a pose key of the app)
   --take LABEL  the label of the key (default <part>-pose, as the app)
@@ -106,6 +110,7 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         ["cast", "turn", scene, name, turn] => edit(scene, &a, |s| s.cast_turn(name, turn)),
         ["cast", "remove", scene, name] => edit(scene, &a, |s| s.cast_remove(name)),
         ["cast", "depth", scene, name, d] => edit(scene, &a, |s| s.cast_depth(name, d)),
+        ["do", scene, who, word, t] => edit(scene, &a, |s| s.ready_move(who, word, t, &a)),
         ["camera", "add", scene, t] => edit(scene, &a, |s| s.camera_add(t, &a)),
         ["camera", "move", scene, t, to] => edit(scene, &a, |s| s.camera_move(t, to)),
         ["camera", "delete", scene, t] => edit(scene, &a, |s| s.camera_delete(t)),
@@ -122,8 +127,9 @@ struct Args {
 
 impl Args {
     fn parse(args: Vec<String>) -> Result<Args, String> {
-        const OPTS: [&str; 9] = [
-            "ease", "take", "out", "name", "at", "scale", "z", "channel", "zoom",
+        const OPTS: [&str; 12] = [
+            "ease", "take", "out", "name", "at", "scale", "z", "channel", "zoom", "by", "length",
+            "strength",
         ];
         let mut it = args.into_iter();
         let (mut pos, mut opts) = (Vec::new(), HashMap::new());

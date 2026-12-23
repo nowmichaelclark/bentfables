@@ -39,7 +39,7 @@ fn png_size(path: &Path) -> Option<[f32; 2]> {
 }
 
 /// The box of a rig in its rest pose, in the figure's pixels.
-fn rest_box(path: &Path, rig: &Rig) -> Option<Box4> {
+pub fn rest_box(path: &Path, rig: &Rig) -> Option<Box4> {
     let mut out: Option<Box4> = None;
     let mut corner: Vec<[f32; 2]> = Vec::new();
     for p in &rig.parts {

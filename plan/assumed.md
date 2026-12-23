@@ -183,3 +183,10 @@ picks for inbox lines; ask him when he tries the app.
   these the words that he looks for?
 - **A click adds the figure** in the middle of the picture, at half the
   height of the stage at most.
+
+## Ready moves (B-043), 2026-12-23
+
+- **The feel of each move is a first guess**, from the scripts of the old
+  shots. Ask Mikey: which move is too much, and which is too little?
+- **A click plays the move** and then goes back to its start.
+- **"Look twice" turns the head.** A figure with no `head` leans as a whole.

@@ -18,6 +18,15 @@ impl Session {
             }
         }
 
+        if let Some((end, start)) = self.stop_at
+            && (self.playhead >= end || wrapped || !self.playing)
+        {
+            // The play of a ready move is over (B-043).
+            self.stop_at = None;
+            self.playing = false;
+            self.playhead = start;
+        }
+
         // Acts that act once.
         if input.has(Act::PlayPause) {
             self.playing = !self.playing;

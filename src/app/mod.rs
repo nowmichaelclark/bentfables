@@ -23,6 +23,7 @@ mod cutout;
 mod joint;
 mod key_edit;
 mod library_panel;
+mod moves_window;
 mod new_scene;
 mod parts;
 mod scenes;
@@ -74,6 +75,8 @@ struct App {
     closing: bool,
     error: Option<String>,
     show_keys: bool,
+    /// The Moves window is open (B-043).
+    show_moves: bool,
     video: video::Video,
     /// The file dialog for a background picture, and the crop editor.
     picker: backdrop::Picker,
@@ -131,6 +134,7 @@ impl App {
             closing: false,
             error: None,
             show_keys: false,
+            show_moves: false,
             video: video::Video::default(),
             picker: backdrop::Picker::default(),
             backdrop: None,
@@ -385,6 +389,13 @@ impl App {
                         Err(e) => self.error = Some(e),
                     }
                 }
+            }
+            if ui
+                .selectable_label(self.show_moves, "Moves")
+                .on_hover_text("Ready moves for the picked figure: hop, shake, look twice ...")
+                .clicked()
+            {
+                self.show_moves = !self.show_moves;
             }
             ui.menu_button("Cut out", |ui| {
                 let free = self.backdrop.is_none() && self.cutout.is_none();
@@ -852,6 +863,11 @@ impl App {
         });
         self.video.poll(&ctx);
         self.ask(&ctx);
+        if self.show_moves
+            && let Some(s) = &mut self.session
+        {
+            self.show_moves = moves_window::show(&ctx, s);
+        }
         if self.show_keys {
             egui::Window::new("Keys and mouse")
                 .open(&mut self.show_keys)

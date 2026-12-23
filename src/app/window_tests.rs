@@ -12,6 +12,7 @@ mod cast;
 mod claude;
 mod joint_view;
 mod library;
+mod moves;
 mod open_path;
 
 use super::App;

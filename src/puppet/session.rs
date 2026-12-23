@@ -67,6 +67,8 @@ impl Session {
             cam_region: STAGE_W,
             cam_region_at: [0.0, 0.0],
             cam_light: false,
+            trying: None,
+            stop_at: None,
             drawn: None,
             redraws: 0,
             rate: 0.0,
