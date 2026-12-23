@@ -98,6 +98,7 @@ bg-rail-fence-night background none 1950 - : split-rail fences before a farmhous
 bg-covered-bridge-night background none 1800 - : an old covered bridge in the woods, at night
 bg-whittler-wall background none 1950 - : a clapboard house wall in the sun, with a tub and a hen, made for the whittler
 bg-girl-wall background none 2000 - : an old stone and brick wall, a bright street behind it, made for the knitting girl
+bg-porch-chair background none 1500 - : a porch with rocking chairs, without the front one (porch-rocker)
 bg-pea-porch background none 2100 - : the porch of an old wooden house with a table, made for the pea sheller
 bg-grind-yard background none 1950 - : a yard with trees and a horse, made for the man at the grindstone
 bg-hands-place background none 2100 - : a dark room, made for the knitting hands
@@ -970,6 +971,8 @@ poodle ground left
 poodle-on-stool ground front
 poodle-sitting ground front
 porch place
+porch-rocker item
+porch-rocker-shade flat
 porch-swing ground front
 porcupine ground right
 porpoise water left
