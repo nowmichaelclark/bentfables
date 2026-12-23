@@ -21,3 +21,4 @@ Ideas for later, one line each.
 - `bent scene ... d58` rounds the time to 0.001 s, so a `step` key at some drawings (2, 5, 8 ...) shows one drawing late. The app's camera marks round down (2026-12-23).
 - `look:` lines (`bent scene check`) say "it moves backwards" about 200 times in the old shots. Look at ten of them and make the rule better (2026-12-23).
 - The app shows the beats, but it does not play the music and cannot give a scene its music (2026-12-23).
+- `bent scene doctor` found 27 cut edges and 7 still times in the old shots. Look at them when the shots are lifted (2026-12-23).

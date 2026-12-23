@@ -17,6 +17,7 @@
 
 mod backdrop;
 mod camera_panel;
+mod check_window;
 mod claude;
 mod commons;
 mod cutout;
@@ -77,6 +78,8 @@ struct App {
     show_keys: bool,
     /// The Moves window is open (B-043).
     show_moves: bool,
+    /// The Check window (B-045).
+    check: check_window::Check,
     video: video::Video,
     /// The file dialog for a background picture, and the crop editor.
     picker: backdrop::Picker,
@@ -135,6 +138,7 @@ impl App {
             error: None,
             show_keys: false,
             show_moves: false,
+            check: check_window::Check::default(),
             video: video::Video::default(),
             picker: backdrop::Picker::default(),
             backdrop: None,
@@ -396,6 +400,13 @@ impl App {
                 .clicked()
             {
                 self.show_moves = !self.show_moves;
+            }
+            if ui
+                .selectable_label(self.check.open, "Check")
+                .on_hover_text("Find faults that a viewer sees, such as a time when nothing moves")
+                .clicked()
+            {
+                self.check.open = !self.check.open;
             }
             ui.menu_button("Cut out", |ui| {
                 let free = self.backdrop.is_none() && self.cutout.is_none();
@@ -863,6 +874,11 @@ impl App {
         });
         self.video.poll(&ctx);
         self.ask(&ctx);
+        if self.check.open
+            && let Some(s) = &mut self.session
+        {
+            self.check.show(&ctx, s);
+        }
         if self.show_moves
             && let Some(s) = &mut self.session
         {

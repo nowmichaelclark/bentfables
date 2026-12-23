@@ -25,13 +25,6 @@ The next rows put Claude's tools into the app (D41). Follow "The rule for
 each row" in `plan/app-tools.md`: one function, one `bent` command, one
 control in the app, tests, and the old script goes away.
 
-## B-045 The scene doctor
-
-`bent scene doctor` and a Check panel list faults that a viewer sees.
-These are: still for more than 1 s, an empty frame, a cut edge that shows,
-a slow start. Also a figure that leaves the frame, and a weak end. A click goes to
-that time. `bent strip <scene> --from T --step S` makes a small film strip.
-
 ## B-046 The shot board
 
 A page of the app with every scene as a small moving picture. Mikey plays

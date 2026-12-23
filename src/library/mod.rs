@@ -7,7 +7,7 @@ mod looks;
 #[cfg(test)]
 mod tests;
 
-pub use looks::{looks, rest_box};
+pub use looks::{looks, looks_of, rest_box};
 
 use crate::puppet::rig_files;
 use std::collections::{HashMap, HashSet};
