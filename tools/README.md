@@ -35,3 +35,4 @@
   the setup.
 - `eyelid.py`: gives a figure eyelids from its own fur, so that it can blink.
   It reads `assets/puppets.lids.txt`. Run it again after `bent cut parts`.
+- `soft.py`: makes a soft strip of fog from a photo. Run it again after `bent cut parts`.

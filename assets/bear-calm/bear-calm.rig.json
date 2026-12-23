@@ -1,0 +1,103 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bear-calm",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        562,
+        369
+      ],
+      "at": [
+        666,
+        675
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        219,
+        329
+      ],
+      "at": [
+        210,
+        123
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "parent": "head",
+      "pin": [
+        65,
+        87
+      ],
+      "at": [
+        92,
+        103
+      ],
+      "z": 7,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "parent": "head",
+      "pin": [
+        67,
+        90
+      ],
+      "at": [
+        348,
+        90
+      ],
+      "z": 7,
+      "limit": [
+        -10,
+        10
+      ]
+    },
+    {
+      "name": "lid_left",
+      "file": "parts/lid_left.png",
+      "parent": "head",
+      "pin": [
+        27,
+        3
+      ],
+      "at": [
+        155,
+        169
+      ],
+      "z": 8,
+      "hidden": true
+    },
+    {
+      "name": "lid_right",
+      "file": "parts/lid_right.png",
+      "parent": "head",
+      "pin": [
+        27,
+        4
+      ],
+      "at": [
+        268,
+        171
+      ],
+      "z": 8,
+      "hidden": true
+    }
+  ]
+}

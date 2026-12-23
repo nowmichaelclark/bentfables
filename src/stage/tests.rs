@@ -118,3 +118,54 @@ fn a_member_turns_and_scales_around_its_pin() {
     stage.cast[0].scale = [2.0, 0.5];
     assert_eq!(pin(&stage), before);
 }
+
+/// A picture with a different grey in each pixel.
+fn busy(w: u32, h: u32) -> Pixmap {
+    let mut p = Pixmap::new(w, h).unwrap();
+    for (i, c) in p.pixels_mut().iter_mut().enumerate() {
+        let v = (i * 37 % 251) as u8;
+        *c = tiny_skia::PremultipliedColorU8::from_rgba(v, v, v, 255).unwrap();
+    }
+    p
+}
+
+#[test]
+fn a_picture_in_an_opening_has_the_same_pixels_as_the_whole_picture() {
+    let look = Look::Picture(Picture {
+        levels: vec![Arc::new(busy(400, 300))],
+        dropped: 0,
+    });
+    let hole = shape_path(&Shape::Polygon {
+        points: vec![[60.0, 40.0], [130.0, 55.0], [90.0, 120.0]],
+    })
+    .unwrap();
+    for turn in [0.0, 7.0] {
+        let tr = Transform::from_rotate(turn)
+            .pre_scale(0.9, 0.9)
+            .pre_translate(-60.0, -70.0);
+        let open = |area| {
+            let mut mask = tiny_skia::Mask::new(200, 150).unwrap();
+            mask.fill_path(&hole, FillRule::Winding, true, Transform::identity());
+            Opening { mask, area }
+        };
+        let area = pixels_of(hole.bounds(), Transform::identity(), 200, 150);
+        assert!(covers(busy(400, 300).as_ref(), tr, area.unwrap()));
+        // The whole frame as the area: then it is drawn the long way.
+        let all = Rect::from_xywh(-500.0, -500.0, 1200.0, 1200.0);
+        let draw = |area| {
+            let mut pix = busy(200, 150);
+            let q = FilterQuality::Bicubic;
+            draw_faint(&look, tr, q, Some(&open(area)), 0.4, &mut pix);
+            pix
+        };
+        assert_eq!(draw(area).data(), draw(all).data());
+    }
+}
+
+#[test]
+fn an_opening_out_of_the_picture_has_no_pixels() {
+    let r = Rect::from_xywh(10.0, 10.0, 50.0, 50.0).unwrap();
+    assert!(pixels_of(r, Transform::from_translate(900.0, 0.0), 200, 150).is_none());
+    let half = pixels_of(r, Transform::from_translate(170.0, 0.0), 200, 150).unwrap();
+    assert_eq!((half.left(), half.right()), (178.0, 200.0));
+}

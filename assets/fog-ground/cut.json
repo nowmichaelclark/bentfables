@@ -1,0 +1,23 @@
+{
+  "figure": "fog-ground",
+  "source": {
+    "path": "~/.cache/bentfables/sources/fog-ground-flat.png",
+    "page": "https://images.nasa.gov/details/KSC-2014-2696",
+    "author": "NASA",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "5957001afa783097c582ed9bdbca66e9f1e4a9e39b7a37667547997823e523f5"
+  },
+  "options": {
+    "mask": "fill from the edge, gap 4",
+    "fringe": false
+  },
+  "parts": [
+    {
+      "name": "body",
+      "polygon": "rest",
+      "z": 4,
+      "pad_px": 2
+    }
+  ]
+}
