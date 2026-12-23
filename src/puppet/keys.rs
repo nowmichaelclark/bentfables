@@ -143,7 +143,7 @@ pub(super) fn same_target(k: &Map<String, Value>, who: &str, part: Option<&str>)
 }
 
 /// The channels a key can set.
-pub(super) const CHANNELS: [&str; 4] = ["turn", "move", "scale", "show"];
+pub(super) const CHANNELS: [&str; 5] = ["turn", "move", "scale", "show", "fade"];
 
 #[cfg(test)]
 /// Takes the `turn` of `part` away from the keys at time `t`. A key that

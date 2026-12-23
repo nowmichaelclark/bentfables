@@ -139,7 +139,8 @@ fn covers(stage: &Stage, mi: usize, t: f32) -> f32 {
     };
     let w = b[2].min(2880.0) - b[0].max(0.0);
     let h = b[3].min(2160.0) - b[1].max(0.0);
-    w.max(0.0) * h.max(0.0) / (2880.0 * 2160.0)
+    // A figure that is faint counts less (B-057).
+    w.max(0.0) * h.max(0.0) / (2880.0 * 2160.0) * stage.fade_of(mi, t)
 }
 
 /// Figures that nobody sees, and the biggest figure if it goes away for

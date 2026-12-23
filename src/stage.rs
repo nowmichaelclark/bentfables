@@ -309,6 +309,12 @@ impl Stage {
             let mi = self
                 .member(&k.who)
                 .ok_or_else(|| format!("a key at t={} names {:?}, not in the cast", k.t, k.who))?;
+            if k.fade.is_some() && k.part.is_some() {
+                return Err(format!(
+                    "a key at t={} fades a part of {:?}: only a whole figure can fade",
+                    k.t, k.who
+                ));
+            }
             let member = &mut self.cast[mi];
             match &k.part {
                 None => member.ch.add(k),
@@ -501,8 +507,48 @@ impl Stage {
         visible[pi]
     }
 
+    /// How much of a member shows at time `t`, 0 to 1 (B-057). A member
+    /// that sits on another one fades with it.
+    pub fn fade_of(&self, mi: usize, t: f32) -> f32 {
+        let mut at = &self.cast[mi];
+        let mut fade = at.ch.fade_at(t);
+        // `check_together` lets no circle through. The count is for safety.
+        for _ in 0..self.cast.len() {
+            let host = at.on.as_ref().and_then(|(who, _)| self.member(who));
+            let Some(h) = host else { break };
+            at = &self.cast[h];
+            fade *= at.ch.fade_at(t);
+        }
+        fade
+    }
+
     /// Draws one cast member at time `t` on top of `pix`.
     pub fn draw_member(&self, mi: usize, t: f32, pix: &mut Pixmap) {
+        let fade = self.fade_of(mi, t);
+        if fade <= 0.0 {
+            return;
+        }
+        let m = &self.cast[mi];
+        // One part lies on nothing of its own, so it can go straight on
+        // the picture. More parts first make one whole figure, so that
+        // they do not show through each other.
+        if fade >= 1.0 || (m.parts.len() == 1 && m.run.is_none()) {
+            self.draw_whole(mi, t, fade, pix);
+            return;
+        }
+        let Some(mut sheet) = Pixmap::new(pix.width(), pix.height()) else {
+            return;
+        };
+        self.draw_whole(mi, t, 1.0, &mut sheet);
+        let paint = PixmapPaint {
+            opacity: fade,
+            ..PixmapPaint::default()
+        };
+        pix.draw_pixmap(0, 0, sheet.as_ref(), &paint, Transform::identity(), None);
+    }
+
+    /// Draws each part of a member that shows, with the same `opacity`.
+    fn draw_whole(&self, mi: usize, t: f32, opacity: f32, pix: &mut Pixmap) {
         let m = &self.cast[mi];
         let view = self.view_of(pix.width());
         let mask = self.opening(mi, t, pix.width(), pix.height());
@@ -510,7 +556,8 @@ impl Stage {
         let mut one = |world: &[Transform], visible: &[bool]| {
             for &i in &m.draw_order {
                 if visible[i] {
-                    draw_look(&m.parts[i].look, world[i], self.quality, mask.as_ref(), pix);
+                    let look = &m.parts[i].look;
+                    draw_faint(look, world[i], self.quality, mask.as_ref(), opacity, pix);
                 }
             }
         };
@@ -977,11 +1024,25 @@ fn draw_look(
     mask: Option<&tiny_skia::Mask>,
     pix: &mut Pixmap,
 ) {
+    draw_faint(look, tr, quality, mask, 1.0, pix);
+}
+
+/// Draws a look with an `opacity` of 0 to 1.
+fn draw_faint(
+    look: &Look,
+    tr: Transform,
+    quality: FilterQuality,
+    mask: Option<&tiny_skia::Mask>,
+    opacity: f32,
+    pix: &mut Pixmap,
+) {
     match look {
         Look::Shape(path, grey) => {
             let mut paint = Paint::default();
             let g = grey_byte(*grey);
-            paint.set_color_rgba8(g, g, g, 255);
+            let mut color = tiny_skia::Color::from_rgba8(g, g, g, 255);
+            color.apply_opacity(opacity);
+            paint.set_color(color);
             paint.anti_alias = true;
             pix.fill_path(path, &paint, FillRule::Winding, tr, mask);
         }
@@ -990,6 +1051,7 @@ fn draw_look(
             let f = (1u32 << level) as f32;
             let paint = PixmapPaint {
                 quality,
+                opacity,
                 ..PixmapPaint::default()
             };
             pix.draw_pixmap(

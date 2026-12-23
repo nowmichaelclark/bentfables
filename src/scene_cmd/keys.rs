@@ -30,6 +30,11 @@ impl Edit {
     ) -> Result<Value, String> {
         let rig = self.rig_of(who, part)?;
         let value = channel_json(ch, v)?;
+        if ch == "fade" && part.is_some() {
+            return Err(format!(
+                "fade: only a whole figure can fade: give {who} alone"
+            ));
+        }
         if ch == "turn"
             && let Some(p) = part
             && let Some(l) = rig
