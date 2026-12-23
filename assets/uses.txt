@@ -508,6 +508,7 @@ geyser place
 giant-hand cut front
 giraffe ground right
 girl-on-straw ground front
+girl-reading ground left
 globe-man ground front-left
 gnat air front
 gnome-horn ground right
@@ -543,6 +544,7 @@ green-turtle water right
 greyhound ground left
 griffin ground left
 grindstone ground left
+grindstone-man ground right
 grinning-head cut front
 grizzly-bear ground right
 grosbeak perch right
@@ -825,6 +827,7 @@ partridge ground right
 party-mask item
 passenger-liner water right
 passionflower sprig
+pea-sheller cut front-right
 peach sprig
 peach-branch sprig
 peacock ground front
@@ -882,6 +885,7 @@ photo-moon-gibbous air
 photo-moon-half air
 photo-mushroom plant
 photo-mushroom-round plant
+photo-nutria ground right
 photo-oak-broken plant
 photo-opossum ground left
 photo-osprey-fish air right
@@ -1384,6 +1388,7 @@ whippet ground left
 whippoorwill perch right
 whitefish water left
 whiting water left
+whittler cut right
 widgeon ground right
 wild-boar ground left
 willet ground left

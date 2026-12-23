@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "girl-reading",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        870,
+        626
+      ],
+      "at": [
+        914,
+        1312
+      ],
+      "z": 4
+    },
+    {
+      "name": "book",
+      "file": "parts/book.png",
+      "parent": "body",
+      "pin": [
+        819,
+        240
+      ],
+      "at": [
+        885,
+        840
+      ],
+      "z": 5,
+      "limit": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        466,
+        668
+      ],
+      "at": [
+        996,
+        132
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grindstone-man",
+  "parts": [
+    {
+      "name": "stand",
+      "file": "parts/stand.png",
+      "parent": "body",
+      "pin": [
+        505,
+        204
+      ],
+      "at": [
+        1735,
+        2074
+      ],
+      "z": 3,
+      "limit": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1141,
+        1970
+      ],
+      "at": [
+        1250,
+        2817
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        392,
+        869
+      ],
+      "at": [
+        1326,
+        226
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "hand",
+      "file": "parts/hand.png",
+      "parent": "body",
+      "pin": [
+        177,
+        215
+      ],
+      "at": [
+        1518,
+        1868
+      ],
+      "z": 6,
+      "limit": [
+        -2,
+        2
+      ]
+    }
+  ]
+}

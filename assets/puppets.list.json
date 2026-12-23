@@ -10999,5 +10999,55 @@
   "licence": "Public domain",
   "url": "https://images-assets.nasa.gov/image/KSC-2014-2696/KSC-2014-2696~orig.jpg",
   "crop": "0 .575 1 .80, then tools/soft.py fog-ground 118 180"
+ },
+ "whittler": {
+  "picture": "~/.cache/bentfables/sources/puppets/whittler.png",
+  "page": "https://www.loc.gov/pictures/item/2017763731/",
+  "author": "Lee, Russell, 1903-1986 (Library of Congress)",
+  "what": "man in overalls whittling, from \"Tip Estes, hired man, whittling. Near Fowler, Indiana\" (1937); rights: No known restrictions",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/fsa/8b30000/8b30200/8b30240a.tif",
+  "crop": ".27 .29 .62 .935",
+  "model": true
+ },
+ "grindstone-man": {
+  "picture": "~/.cache/bentfables/sources/puppets/grindstone-man.png",
+  "page": "https://www.loc.gov/pictures/item/2017786690/",
+  "author": "Lee, Russell, 1903-1986 (Library of Congress)",
+  "what": "old man in a hat sharpening a knife on a grindstone, from \"Faro Caudill's father sharpening his knife. Pie Town, New Mexico\" (1940); rights: No known restrictions",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/fsa/8b25000/8b25100/8b25144u.tif",
+  "crop": ".27 .18 .88 .91",
+  "model": true
+ },
+ "girl-reading": {
+  "picture": "~/.cache/bentfables/sources/puppets/girl-reading.png",
+  "page": "https://www.loc.gov/pictures/item/2004676251/",
+  "author": "Sch\u00fctze, Eva Watson, 1867-1935 (Library of Congress)",
+  "what": "little girl sitting and reading a book, from \"Girl sitting with legs folded, reading a book\" (ca. 1900); rights: No known restrictions",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/cph/3f00000/3f05000/3f05900/3f05999u.tif",
+  "crop": ".22 .23 .9 .75",
+  "model": true
+ },
+ "pea-sheller": {
+  "picture": "~/.cache/bentfables/sources/puppets/pea-sheller.png",
+  "page": "https://www.loc.gov/pictures/item/2017736960/",
+  "author": "Lee, Russell, 1903-1986 (Library of Congress)",
+  "what": "woman shelling peas at a table, from \"Wife of FSA client shelling peas on porch\" (1938); rights: No known restrictions",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/fsa/8a23000/8a23200/8a23204u.tif",
+  "crop": ".2 .16 .72 .97",
+  "model": true
+ },
+ "photo-nutria": {
+  "picture": "~/.cache/bentfables/sources/puppets/photo-nutria.png",
+  "page": "https://pixnio.com/fauna-animals/beavers-pictures/wildlife-nature-rodent-beaver-water-rodent-animal-fur-daylight-wild",
+  "author": "Pixnio (no author named)",
+  "what": "rodent eating with its front paws, the page says beaver",
+  "licence": "CC0",
+  "url": "https://pixnio.com/free-images/2017/08/25/2017-08-25-05-15-22.jpg",
+  "crop": ".07 .18 .64 1",
+  "model": true
  }
 }

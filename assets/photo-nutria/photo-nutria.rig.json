@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-nutria",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1066,
+        1207
+      ],
+      "at": [
+        1213,
+        1341
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        635,
+        582
+      ],
+      "at": [
+        1646,
+        732
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "paws",
+      "file": "parts/paws.png",
+      "parent": "body",
+      "pin": [
+        108,
+        233
+      ],
+      "at": [
+        1972,
+        1395
+      ],
+      "z": 7,
+      "limit": [
+        -5,
+        5
+      ]
+    }
+  ]
+}

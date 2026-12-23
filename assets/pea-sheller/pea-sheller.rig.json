@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pea-sheller",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        975,
+        958
+      ],
+      "at": [
+        1036,
+        1455
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        230,
+        471
+      ],
+      "at": [
+        925,
+        52
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "hand_left",
+      "file": "parts/hand_left.png",
+      "parent": "body",
+      "pin": [
+        86,
+        107
+      ],
+      "at": [
+        685,
+        697
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "hand_right",
+      "file": "parts/hand_right.png",
+      "parent": "body",
+      "pin": [
+        243,
+        102
+      ],
+      "at": [
+        1064,
+        689
+      ],
+      "z": 6,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}
