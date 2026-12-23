@@ -51,8 +51,24 @@ fn glyph(c: char) -> [u8; 7] {
         l @ 'a'..='z' => LETTERS[l as usize - 'a' as usize],
         '_' => [0, 0, 0, 0, 0, 0, 31],
         '-' => [0, 0, 0, 31, 0, 0, 0],
+        '.' => [0, 0, 0, 0, 0, 12, 12],
+        '/' => [1, 1, 2, 4, 8, 16, 16],
         ' ' => [0; 7],
         _ => [31, 17, 17, 17, 17, 17, 31],
+    }
+}
+
+/// Writes `text` with squares of `k` pixels, by calling `put` for each
+/// pixel. The text is `6 * k` pixels wide for each character.
+pub fn big(text: &str, k: u32, mut put: impl FnMut(u32, u32)) {
+    for (i, c) in text.chars().enumerate() {
+        for (row, bits) in glyph(c).iter().enumerate() {
+            for col in (0..5u32).filter(|col| bits & (16 >> col) != 0) {
+                for d in 0..k * k {
+                    put((i as u32 * 6 + col) * k + d % k, row as u32 * k + d / k);
+                }
+            }
+        }
     }
 }
 

@@ -6,14 +6,13 @@
 //! The small pictures are drawn by two threads, only for the rows that
 //! show, so a scroll never waits for a file.
 
+use super::thumbs::Thumbs;
 use crate::library::{Entry, GROUPS, Library, Want};
 use crate::puppet::Session;
 use bentfables::format;
 use bentfables::stage::Stage;
 use eframe::egui;
-use std::collections::{HashMap, HashSet, VecDeque};
-use std::path::{Path, PathBuf};
-use std::sync::{Arc, Condvar, Mutex};
+use std::path::Path;
 use tiny_skia::Pixmap;
 
 /// The side of a small picture, in window points.
@@ -25,19 +24,6 @@ const CARD_H: f32 = SIDE + 18.0;
 /// At most this many small pictures stay in memory (about 50 KB each).
 const KEEP: usize = 400;
 
-/// What the threads and the panel share.
-#[derive(Default)]
-struct Desk {
-    /// The rigs that show now and have no picture yet.
-    wanted: VecDeque<PathBuf>,
-    busy: HashSet<PathBuf>,
-    /// None: the rig does not draw.
-    done: Vec<(PathBuf, Option<egui::ColorImage>)>,
-    closed: bool,
-}
-
-type Shared = Arc<(Mutex<Desk>, Condvar)>;
-
 pub struct Panel {
     lib: Library,
     want: Want,
@@ -46,19 +32,7 @@ pub struct Panel {
     /// The names that `want` finds, as numbers of `lib.entries`.
     found: Vec<usize>,
     found_for: Option<Want>,
-    /// The pictures, with the last frame that showed them.
-    pictures: HashMap<PathBuf, (u64, Option<egui::TextureHandle>)>,
-    frame: u64,
-    desk: Shared,
-}
-
-impl Drop for Panel {
-    fn drop(&mut self) {
-        if let Ok(mut d) = self.desk.0.lock() {
-            d.closed = true;
-        }
-        self.desk.1.notify_all();
-    }
+    thumbs: Thumbs,
 }
 
 /// Draws a rig on light paper, small.
@@ -85,56 +59,21 @@ fn small_picture(rig: &Path) -> Option<egui::ColorImage> {
     ))
 }
 
-fn work(desk: &Shared, ctx: &egui::Context) {
-    loop {
-        let rig = {
-            let Ok(mut d) = desk.0.lock() else { return };
-            loop {
-                if d.closed {
-                    return;
-                }
-                if let Some(r) = d.wanted.pop_front() {
-                    d.busy.insert(r.clone());
-                    break r;
-                }
-                match desk.1.wait(d) {
-                    Ok(g) => d = g,
-                    Err(_) => return,
-                }
-            }
-        };
-        let picture = small_picture(&rig);
-        if let Ok(mut d) = desk.0.lock() {
-            d.busy.remove(&rig);
-            d.done.push((rig, picture));
-        }
-        ctx.request_repaint();
-    }
-}
-
 impl Panel {
     pub fn open(root: &Path, ctx: &egui::Context) -> Result<Panel, String> {
-        let desk = Shared::default();
-        for _ in 0..2 {
-            let (desk, ctx) = (desk.clone(), ctx.clone());
-            std::thread::spawn(move || work(&desk, &ctx));
-        }
         Ok(Panel {
             lib: Library::load(root)?,
             want: Want::default(),
             fits: false,
             found: Vec::new(),
             found_for: None,
-            pictures: HashMap::new(),
-            frame: 0,
-            desk,
+            thumbs: Thumbs::new(ctx, 2, KEEP, small_picture),
         })
     }
 
     /// Shows the panel. Returns the figure that was clicked.
     pub fn show(&mut self, ui: &mut egui::Ui, s: Option<&Session>) -> Option<Entry> {
-        self.frame += 1;
-        self.take_pictures(ui.ctx());
+        self.thumbs.begin(ui.ctx());
         ui.add(
             egui::TextEdit::singleline(&mut self.want.words)
                 .hint_text("Search: owl, boat, pumpkin ...")
@@ -192,7 +131,6 @@ impl Panel {
         let wide = ui.available_width() - ui.spacing().scroll.allocated_width();
         let across = ((wide + gap) / (SIDE + gap)).floor().max(1.0) as usize;
         let rows = self.found.len().div_ceil(across);
-        let mut missing = VecDeque::new();
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])
             .show_rows(ui, CARD_H, rows, |ui, range| {
@@ -201,49 +139,16 @@ impl Panel {
                         let end = ((row + 1) * across).min(self.found.len());
                         for i in row * across..end {
                             let e = &self.lib.entries[self.found[i]];
-                            let picture = match self.pictures.get_mut(&e.rig) {
-                                Some((at, p)) => {
-                                    *at = self.frame;
-                                    p.as_ref()
-                                }
-                                None => {
-                                    missing.push_back(e.rig.clone());
-                                    None
-                                }
-                            };
-                            if card(ui, e, picture) && can_add {
+                            let picture = self.thumbs.get(&e.rig);
+                            if card(ui, e, picture.as_ref()) && can_add {
                                 clicked = Some(e.clone());
                             }
                         }
                     });
                 }
             });
-        if let Ok(mut d) = self.desk.0.lock() {
-            // Rows that went out of view are not wanted any more.
-            missing.retain(|r| !d.busy.contains(r) && !d.done.iter().any(|(p, _)| p == r));
-            d.wanted = missing;
-        }
-        self.desk.1.notify_all();
+        self.thumbs.end();
         clicked
-    }
-
-    /// Takes the pictures that are ready, and drops the oldest ones.
-    fn take_pictures(&mut self, ctx: &egui::Context) {
-        let done = match self.desk.0.lock() {
-            Ok(mut d) => std::mem::take(&mut d.done),
-            Err(_) => return,
-        };
-        for (rig, image) in done {
-            let name = rig.to_string_lossy().into_owned();
-            let t = image.map(|i| ctx.load_texture(name, i, egui::TextureOptions::LINEAR));
-            self.pictures.insert(rig, (self.frame, t));
-        }
-        if self.pictures.len() > KEEP {
-            let mut at: Vec<u64> = self.pictures.values().map(|p| p.0).collect();
-            at.sort_unstable();
-            let old = at[self.pictures.len() - KEEP * 3 / 4];
-            self.pictures.retain(|_, p| p.0 >= old);
-        }
     }
 }
 

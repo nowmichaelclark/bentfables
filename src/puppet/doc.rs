@@ -106,7 +106,7 @@ impl SceneDoc {
 
 /// The text of a scene file: one line for each field, and one line for
 /// each item of a list of objects (`cast`, `camera`, `keys`).
-fn scene_text(root: &Value) -> Result<String, String> {
+pub fn scene_text(root: &Value) -> Result<String, String> {
     let line = |v: &Value| -> Result<String, String> {
         let mut out = Vec::new();
         let mut ser = serde_json::Serializer::with_formatter(&mut out, OneLine);

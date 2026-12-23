@@ -24,12 +24,34 @@ impl Video {
             .join("out")
             .join(format!("{}-draft.mp4", super::scenes::name(scene)));
         let _ = std::fs::create_dir_all(root.join("out"));
+        let args = [scene.as_os_str(), "--out".as_ref(), out.as_os_str()];
+        self.run(&args, out.clone());
+    }
+
+    /// Makes a reel of scenes with their names (B-046): `bent reel`.
+    pub fn start_reel(&mut self, root: &Path, scenes: &[PathBuf]) {
+        let out = root.join("out/reel.mp4");
+        let _ = std::fs::create_dir_all(root.join("out"));
+        let mut args = vec!["reel".as_ref(), out.as_os_str()];
+        args.extend(scenes.iter().map(|s| s.as_os_str()));
+        self.run(&args, out.clone());
+    }
+
+    /// Runs `bent` with `args`, which makes the video `out`.
+    fn run(&mut self, args: &[&std::ffi::OsStr], out: PathBuf) {
         let exe = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("bent"));
-        let cmd = format!("bent {} --out {}", scene.display(), out.display());
+        let words: Vec<_> = args.iter().map(|a| a.to_string_lossy()).collect();
+        let mut cmd = format!("bent {}", words.join(" "));
+        if words.len() > 5 {
+            cmd = format!(
+                "bent {} {} and {} scenes",
+                words[0],
+                words[1],
+                words.len() - 2
+            );
+        }
         match Command::new(exe)
-            .arg(scene)
-            .arg("--out")
-            .arg(&out)
+            .args(args)
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
