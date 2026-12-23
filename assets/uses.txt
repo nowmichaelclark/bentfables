@@ -105,6 +105,8 @@ bg-grind-yard background none 1950 - : a yard with trees and a horse, made for t
 bg-hands-place background none 2100 - : a dark room, made for the knitting hands
 bg-reader-place background none 2100 - : a plain light wall, made for the old reader
 bg-tithonia background none - - : a large open flower from very near, for a bee or a fly (photo-bumblebee)
+chipmunk ground left
+chipmunk-nut ground left
 attic-beam air
 attic-dark air
 attic-dust air

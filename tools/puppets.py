@@ -10,7 +10,7 @@ Run it with the shared venv (Pillow and NumPy) after `cargo build --release`:
     $PY -I tools/puppets.py check OUT.png FIGURE...   # poses at the limits, and faults
 
 A LIST is {"fox": {"picture": FILE, "page": URL, "author": TEXT, "what": TEXT,
-"licence": TEXT, "url": URL, "model": false}}. An ink drawing has white fur or
+"licence": TEXT, "url": URL, "model": false}}. `"mask": FILE` gives a soft mask. An ink drawing has white fur or
 feathers on white paper, and the model (BiRefNet) takes them for background. So
 `add` uses the picture's own clear background. A picture without one is
 filled from its edge up to the ink. `gap` closes gaps in the outline, in px of
@@ -105,7 +105,9 @@ def add(list_path, only):
             bad += 1
             continue
         if not v.get("model"):
-            if v.get("alpha"):  # the picture is cut already
+            if v.get("mask"):  # a script made the picture and its soft mask
+                mask, how = Image.open(Path(v["mask"]).expanduser()).convert("L"), "given"
+            elif v.get("alpha"):  # the picture is cut already
                 mask, how = img.getchannel("A").point(lambda a: 255 if a > 127 else 0), "alpha"
             else:
                 mask, how = silhouette(img, v.get("gap", 4))
