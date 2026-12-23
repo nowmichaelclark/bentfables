@@ -1,0 +1,24 @@
+{
+  "name": "bg-pea-porch",
+  "source": {
+    "path": "~/.cache/bentfables/sources/pea-porch-tone.png",
+    "page": "https://www.loc.gov/pictures/item/2017736960/",
+    "author": "Lee, Russell, 1903-1986 (Library of Congress)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "55bbd00ff5d955ec9786aa4d5e3146e14f693e9edbfbd6bece193137485ee97e"
+  },
+  "crop": [
+    0,
+    0,
+    3688,
+    2766
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}
