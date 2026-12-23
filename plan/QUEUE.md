@@ -33,6 +33,6 @@ The four avenues of the quiet scenes (D44). Two at once, at most. Only B-056 cha
 | # | Row | Model, effort | Status |
 |---|---|---|---|
 | B-053 | Quiet scenes: forest and weather | the default, medium | **ready** |
-| B-056 | New material: calm people, plants for the front, resting animals, the backs of hands | the default, medium | **ready** |
+| B-056 | New material: calm people, plants for the front, resting animals, the backs of hands | the default, medium | **ready**: 21 figures are in, finer ones come next |
 | B-054 | Quiet scenes: water and birds | the default, medium | waiting on B-053 |
 | B-055 | Quiet scenes: everyday people | the default, medium | waiting on B-056 |

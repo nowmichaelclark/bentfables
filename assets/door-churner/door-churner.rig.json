@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "door-churner",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        250,
+        451
+      ],
+      "at": [
+        643,
+        1047
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        88,
+        161
+      ],
+      "at": [
+        281,
+        24
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "dasher",
+      "file": "parts/dasher.png",
+      "parent": "body",
+      "pin": [
+        120,
+        133
+      ],
+      "at": [
+        473,
+        84
+      ],
+      "z": 5,
+      "limit": [
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "book_hand",
+      "file": "parts/book_hand.png",
+      "parent": "body",
+      "pin": [
+        156,
+        162
+      ],
+      "at": [
+        154,
+        210
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "lid",
+      "file": "parts/lid.png",
+      "parent": "body",
+      "pin": [
+        95,
+        83
+      ],
+      "at": [
+        410,
+        535
+      ],
+      "z": 6,
+      "limit": [
+        0,
+        0
+      ]
+    }
+  ]
+}

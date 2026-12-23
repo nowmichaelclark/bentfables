@@ -10706,5 +10706,209 @@
   "what": "Zebu (PSF)",
   "licence": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Zebu_%28PSF%29.png/960px-Zebu_%28PSF%29.png"
+ },
+ "old-walker": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-walker.png",
+  "page": "https://clevelandart.org/art/2010.7",
+  "author": "Auguste Giraudon's Artist (Cleveland Museum of Art)",
+  "what": "old man standing with a walking stick, from \"Man with Walking Stick\" (late 1870s)",
+  "licence": "CC0",
+  "url": "https://openaccess-cdn.clevelandart.org/2010.7/2010.7_print.jpg",
+  "model": true,
+  "crop": ".2 .1 .78 .86"
+ },
+ "two-gleaners": {
+  "picture": "~/.cache/bentfables/sources/puppets/two-gleaners.png",
+  "page": "https://clevelandart.org/art/2000.34.1",
+  "author": "Auguste Giraudon's Artist (Cleveland Museum of Art)",
+  "what": "two country girls sitting on the ground, from \"Two Peasant Girls Seated\" (1870s)",
+  "licence": "CC0",
+  "url": "https://openaccess-cdn.clevelandart.org/2000.34.1/2000.34.1_print.jpg",
+  "model": true,
+  "crop": ".1 .33 .8 .8"
+ },
+ "girl-on-straw": {
+  "picture": "~/.cache/bentfables/sources/puppets/girl-on-straw.png",
+  "page": "https://clevelandart.org/art/1998.273",
+  "author": "Edmond Bacot (Cleveland Museum of Art)",
+  "what": "girl resting on straw against a basket, from \"Young Girl Seated on Straw, Leaning on a Basket\" (1862)",
+  "licence": "CC0",
+  "url": "https://openaccess-cdn.clevelandart.org/1998.273/1998.273_print.jpg",
+  "model": true,
+  "crop": ".02 .3 1 .84"
+ },
+ "fishwife-seated": {
+  "picture": "~/.cache/bentfables/sources/puppets/fishwife-seated.png",
+  "page": "https://clevelandart.org/art/1987.18",
+  "author": "David Octavius Hill (Cleveland Museum of Art)",
+  "what": "woman sitting in a striped skirt, from \"Newhaven Fishwives, Jeanie Wilson and Annie Linton\" (1845)",
+  "licence": "CC0",
+  "url": "https://openaccess-cdn.clevelandart.org/1987.18/1987.18_print.jpg",
+  "model": true,
+  "crop": ".48 .26 1 .96"
+ },
+ "churn-woman": {
+  "picture": "~/.cache/bentfables/sources/puppets/churn-woman.png",
+  "page": "https://www.loc.gov/pictures/item/2017805082/",
+  "author": "Wolcott, Marion Post, 1910-1990 (Library of Congress)",
+  "what": "woman sitting with a butter churn, from \"Untitled photo, possibly related to: Mountain woman churning butter on the steps of front\" (1940 Sept.); rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/fsa/8c13000/8c13500/8c13533u.tif",
+  "model": true,
+  "crop": ".22 .18 .66 .64"
+ },
+ "spindle-woman": {
+  "picture": "~/.cache/bentfables/sources/puppets/spindle-woman.png",
+  "page": "https://www.loc.gov/pictures/item/2025710506/",
+  "author": "Unknown (Library of Congress)",
+  "what": "old woman spinning by hand on a spindle, from \"Woman hand spinning on a spindle while carrying bundle of twigs on her back\" (between 1900 and 1930); rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/pcrd/1b00000/1b07000/1b07700/1b07706u.tif",
+  "model": true,
+  "crop": ".2 .27 .9 .92"
+ },
+ "old-reader": {
+  "picture": "~/.cache/bentfables/sources/puppets/old-reader.png",
+  "page": "https://www.loc.gov/pictures/item/2004676226/",
+  "author": "Bundy, H.L. (Horace L.), active 1860s-1890s (Library of Congress)",
+  "what": "old woman reading a book in a chair, from \"Elderly woman seated and reading a book with knitting in her lap\" (1895.); rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/cph/3f00000/3f06000/3f06000/3f06025u.tif",
+  "model": true,
+  "crop": ".1 .2 .88 .8, contrast 0.3"
+ },
+ "knitting-girl": {
+  "picture": "~/.cache/bentfables/sources/puppets/knitting-girl.png",
+  "page": "https://www.loc.gov/pictures/item/2017667991/",
+  "author": "Unknown (Library of Congress)",
+  "what": "girl knitting a sock, from \"Yvonne Laurance is knitting a pair of socks to send to some of her American Godfathers, th\" (September 1918.); rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/anrc/02000/02003u.tif",
+  "model": true,
+  "crop": ".2 .08 .7 .97"
+ },
+ "mountain-knitter": {
+  "picture": "~/.cache/bentfables/sources/puppets/mountain-knitter.png",
+  "page": "https://www.loc.gov/pictures/item/2024667892/",
+  "author": "Unknown (Library of Congress)",
+  "what": "old woman sitting and knitting, from \"Mountain woman knitting\" (1920.); rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/cph/3a50000/3a51000/3a51300/3a51371u.tif",
+  "model": true
+ },
+ "door-churner": {
+  "picture": "~/.cache/bentfables/sources/puppets/door-churner.png",
+  "page": "https://www.loc.gov/pictures/item/2012645666/",
+  "author": "Dunn, J. W. (Library of Congress)",
+  "what": "woman reading while she churns, from \"Woman churning milk to butter\" (c1897.); rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/cph/3a20000/3a24000/3a24600/3a24613u.tif",
+  "model": true
+ },
+ "knitting-hands": {
+  "picture": "~/.cache/bentfables/sources/puppets/knitting-hands.png",
+  "page": "https://www.loc.gov/pictures/item/2017765570/",
+  "author": "Vachon, John, 1914-1975 (Library of Congress)",
+  "what": "hands that knit, seen from the back, from \"Woman knitting. Washington, D.C.\" (1941.); rights: No known restrictions on publication",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/fsa/8b15000/8b15100/8b15170u.tif",
+  "model": true,
+  "crop": ".06 .03 .92 .95"
+ },
+ "dog-lying": {
+  "picture": "~/.cache/bentfables/sources/puppets/dog-lying.png",
+  "page": "https://www.inaturalist.org/observations/366892846",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "dog lying down, Canis familiaris, photo 669934633",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/669934633/original.jpg",
+  "model": true,
+  "crop": ".05 .17 .82 .9"
+ },
+ "sheep-lying": {
+  "picture": "~/.cache/bentfables/sources/puppets/sheep-lying.png",
+  "page": "https://www.inaturalist.org/observations/120093484",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "sheep lying down, Ovis aries, photo 203078293",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/203078293/original.jpg",
+  "model": true,
+  "crop": ".07 .2 .9 .86"
+ },
+ "rabbit-resting": {
+  "picture": "~/.cache/bentfables/sources/puppets/rabbit-resting.png",
+  "page": "https://www.inaturalist.org/observations/400622020",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "rabbit resting in the grass, Sylvilagus, photo 735209664",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/735209664/original.jpg",
+  "model": true
+ },
+ "horse-grazing-photo": {
+  "picture": "~/.cache/bentfables/sources/puppets/horse-grazing-photo.png",
+  "page": "https://www.inaturalist.org/observations/191144746",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "horse grazing, Equus caballus, photo 335251815",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/335251815/original.jpeg",
+  "model": true,
+  "crop": ".1 .1 .92 .68"
+ },
+ "fern-rosette": {
+  "picture": "~/.cache/bentfables/sources/puppets/fern-rosette.png",
+  "page": "https://www.inaturalist.org/observations/236548033",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "Christmas fern, seen from above, Polystichum acrostichoides, photo 420844573",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/420844573/original.jpeg",
+  "model": true,
+  "crop": "0 .1 1 .95"
+ },
+ "reed-plume": {
+  "picture": "~/.cache/bentfables/sources/puppets/reed-plume.png",
+  "page": "https://www.inaturalist.org/observations/58328159",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "reed plume, Phragmites, photo 93109444",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93109444/original.jpeg",
+  "model": true
+ },
+ "hemlock-twig": {
+  "picture": "~/.cache/bentfables/sources/puppets/hemlock-twig.png",
+  "page": "https://www.inaturalist.org/observations/32010533",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "hemlock twig, Tsuga canadensis, photo 50162075",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50162075/original.jpg",
+  "model": true
+ },
+ "willow-twig": {
+  "picture": "~/.cache/bentfables/sources/puppets/willow-twig.png",
+  "page": "https://www.inaturalist.org/observations/35534093",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "willow twig with leaves, Salix, photo 56040707",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56040707/original.jpeg",
+  "model": true
+ },
+ "bluestem": {
+  "picture": "~/.cache/bentfables/sources/puppets/bluestem.png",
+  "page": "https://www.inaturalist.org/observations/388833903",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "stem of bluestem grass, Andropogon gerardi, photo 712190691",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/712190691/original.jpg",
+  "alpha": true,
+  "crop": ".42 .13 .8 1, sky keyed out by brightness"
+ },
+ "hand-woman": {
+  "picture": "~/.cache/bentfables/sources/puppets/hand-woman.png",
+  "page": "https://clevelandart.org/art/2009.120",
+  "author": "Th\u00e9odule Ribot (Cleveland Museum of Art)",
+  "what": "back of a woman's hand, from \"Study of Hands (recto); Study of a Woman's Hand (verso)\" (1800s)",
+  "licence": "CC0",
+  "url": "https://openaccess-cdn.clevelandart.org/2009.120/2009.120_print.jpg",
+  "model": true,
+  "crop": ".5 0 1 1"
  }
 }

@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fern-rosette",
+  "parts": [
+    {
+      "name": "frond_top",
+      "file": "parts/frond_top.png",
+      "parent": "body",
+      "pin": [
+        181,
+        363
+      ],
+      "at": [
+        599,
+        330
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        742,
+        614
+      ],
+      "at": [
+        742,
+        706
+      ],
+      "z": 4
+    },
+    {
+      "name": "frond_low",
+      "file": "parts/frond_low.png",
+      "parent": "body",
+      "pin": [
+        200,
+        136
+      ],
+      "at": [
+        791,
+        891
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "frond_left",
+      "file": "parts/frond_left.png",
+      "parent": "body",
+      "pin": [
+        691,
+        107
+      ],
+      "at": [
+        691,
+        641
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "frond_right",
+      "file": "parts/frond_right.png",
+      "parent": "body",
+      "pin": [
+        123,
+        218
+      ],
+      "at": [
+        1083,
+        561
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

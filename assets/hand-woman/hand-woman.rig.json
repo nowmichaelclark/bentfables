@@ -1,0 +1,37 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hand-woman",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        654,
+        351
+      ],
+      "at": [
+        681,
+        913
+      ],
+      "z": 4
+    },
+    {
+      "name": "finger",
+      "file": "parts/finger.png",
+      "parent": "body",
+      "pin": [
+        406,
+        142
+      ],
+      "at": [
+        404,
+        241
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        4
+      ]
+    }
+  ]
+}

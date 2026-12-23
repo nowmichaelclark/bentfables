@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "spindle-woman",
+  "parts": [
+    {
+      "name": "far_hand",
+      "file": "parts/far_hand.png",
+      "parent": "body",
+      "pin": [
+        64,
+        125
+      ],
+      "at": [
+        664,
+        412
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        6
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        378,
+        729
+      ],
+      "at": [
+        456,
+        991
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        142,
+        247
+      ],
+      "at": [
+        550,
+        75
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "spindle",
+      "file": "parts/spindle.png",
+      "parent": "body",
+      "pin": [
+        76,
+        37
+      ],
+      "at": [
+        646,
+        511
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mountain-knitter",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        273,
+        517
+      ],
+      "at": [
+        460,
+        999
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        85,
+        202
+      ],
+      "at": [
+        268,
+        13
+      ],
+      "z": 5,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "hand_left",
+      "file": "parts/hand_left.png",
+      "parent": "body",
+      "pin": [
+        45,
+        175
+      ],
+      "at": [
+        168,
+        246
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "hand_right",
+      "file": "parts/hand_right.png",
+      "parent": "body",
+      "pin": [
+        108,
+        158
+      ],
+      "at": [
+        368,
+        241
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    }
+  ]
+}

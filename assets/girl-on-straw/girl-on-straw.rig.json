@@ -1,0 +1,55 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "girl-on-straw",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        749,
+        367
+      ],
+      "at": [
+        843,
+        699
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        173,
+        251
+      ],
+      "at": [
+        662,
+        37
+      ],
+      "z": 5,
+      "limit": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "foot",
+      "file": "parts/foot.png",
+      "parent": "body",
+      "pin": [
+        42,
+        99
+      ],
+      "at": [
+        1434,
+        604
+      ],
+      "z": 5,
+      "limit": [
+        -6,
+        8
+      ]
+    }
+  ]
+}
