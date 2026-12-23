@@ -1450,6 +1450,8 @@ and licence. Each one must allow commercial use (D1).
 | Light: the dim of a cloud, a soft sheet that `tools/shots/attic.py` computes to lie over the room photo (`bg-attic-room`). No picture in it | https://www.loc.gov/item/2011631850/ | Public domain | `assets/attic-dark/` |
 | Light: the sun through a window, a soft sheet that `tools/shots/attic.py` computes to lie over the room photo (`bg-attic-room`). No picture in it | https://www.loc.gov/item/2011631850/ | Public domain | `assets/attic-beam/` |
 | Picture: small stars out of the Milky Way photo of `bg-night-stars` by unknown (Pixnio), as dust in the sun, made by `tools/shots/attic.py`. Checked: not AI-made | https://pixnio.com/nature-landscapes/night/cosmos-galaxy-wallpaper-night-silhouette-sky-stars-tree | CC0 | `assets/attic-dust/` |
+| Picture: common eastern bumble bee that feeds, Bombus impatiens, photo 631074586 by an iNaturalist observer (no rights reserved), 1280 x 860 px; `bent cut` (B-020) cut the figure out of it, cut it into parts and made them black and white. Checked: not AI-made | https://www.inaturalist.org/observations/346221458 | CC0 | `assets/photo-bumblebee/` |
+| Picture: Mexican sunflower (Tithonia), photo 631074586, without its bumble bee, filled with the photo's own pixels by tools/shots/bee.py by an iNaturalist observer (no rights reserved), 2048 x 1536 px; `bent backdrop` (B-018) cropped it to 4:3, made it grey, and made a lighter, softer copy (`bg-quiet.png`). Checked: not AI-made | https://www.inaturalist.org/observations/346221458 | CC0 | `assets/bg-tithonia/` |
 
 ## Credits for CC BY pictures
 

@@ -1,0 +1,91 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "photo-bumblebee",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        125,
+        62
+      ],
+      "at": [
+        64,
+        295
+      ],
+      "z": 3,
+      "limit": [
+        -5,
+        5
+      ]
+    },
+    {
+      "name": "abdomen",
+      "file": "parts/abdomen.png",
+      "parent": "body",
+      "pin": [
+        157,
+        184
+      ],
+      "at": [
+        469,
+        334
+      ],
+      "z": 3,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        261,
+        292
+      ],
+      "at": [
+        464,
+        334
+      ],
+      "z": 4
+    },
+    {
+      "name": "mid_leg",
+      "file": "parts/mid_leg.png",
+      "parent": "body",
+      "pin": [
+        358,
+        60
+      ],
+      "at": [
+        236,
+        495
+      ],
+      "z": 5,
+      "limit": [
+        -4,
+        4
+      ]
+    },
+    {
+      "name": "wing",
+      "file": "parts/wing.png",
+      "parent": "body",
+      "pin": [
+        50,
+        164
+      ],
+      "at": [
+        294,
+        221
+      ],
+      "z": 7,
+      "limit": [
+        -5,
+        4
+      ]
+    }
+  ]
+}

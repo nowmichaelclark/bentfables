@@ -104,6 +104,7 @@ bg-pea-porch background none 2100 - : the porch of an old wooden house with a ta
 bg-grind-yard background none 1950 - : a yard with trees and a horse, made for the man at the grindstone
 bg-hands-place background none 2100 - : a dark room, made for the knitting hands
 bg-reader-place background none 2100 - : a plain light wall, made for the old reader
+bg-tithonia background none - - : a large open flower from very near, for a bee or a fly (photo-bumblebee)
 chipmunk ground left
 chipmunk-nut ground left
 attic-beam air
@@ -876,6 +877,7 @@ photo-bear ground right
 photo-beaver ground right
 photo-brown-bear ground right
 photo-bubble air
+photo-bumblebee air left
 photo-candle-flame item
 photo-cloud-big air
 photo-comet air
