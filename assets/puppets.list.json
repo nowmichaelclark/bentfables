@@ -11049,5 +11049,15 @@
   "url": "https://pixnio.com/free-images/2017/08/25/2017-08-25-05-15-22.jpg",
   "crop": ".07 .18 .64 1",
   "model": true
+ },
+ "pea-pod": {
+  "picture": "~/.cache/bentfables/sources/puppets/pea-pod.png",
+  "page": "https://www.loc.gov/pictures/item/2017736960/",
+  "author": "Lee, Russell, 1903-1986 (Library of Congress)",
+  "what": "one pea pod from the bowl, from \"Wife of FSA client shelling peas on porch\" (1938); rights: No known restrictions",
+  "licence": "Public domain",
+  "url": "https://tile.loc.gov/storage-services/master/pnp/fsa/8a23000/8a23200/8a23204u.tif",
+  "crop": "one pod of the bowl, cut by hand points",
+  "alpha": true
  }
 }

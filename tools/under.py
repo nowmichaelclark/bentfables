@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fill the place under a moving part with the pixels beside it (B-055).
 
-    ~/.cache/bentfables/venv/bin/python -I tools/under.py FIGURE PART [PART...]
+    ~/.cache/bentfables/venv/bin/python -I tools/under.py FIGURE PART[:down] [PART...]
 
 `bent cut parts` leaves a hole, or one flat grey, under a part that lies on
 the body. When the part turns, a crack or a jagged edge shows. This fills that
@@ -9,8 +9,7 @@ place in the body with the photo's own pixels from beside the part, mirrored
 from its edge, and makes the edge of the part a little soft. Nothing is drawn
 or made up (D6, D39). For a figure that stands in its own photo
 (own_place.py), because the pixels beside the part can be the ground.
-It suits an arm that hangs in the open. For hands across a patterned dress the
-flat grey looks better: compare both.
+`PART:down` fills from above and below: use it for an arm that lies sideways.
 Run it after `bent cut joint` or `bent cut parts`, one time.
 """
 
@@ -49,7 +48,8 @@ def main():
     k, c = np.polyfit(photo[see][::97], grey[see][::97], 1)
     photo = np.clip(k * photo + c, 0, 255)
     soft = max(2, round(img.width / 1000))
-    for name in sys.argv[2:]:
+    for word in sys.argv[2:]:
+        name, _, way = word.partition(":")
         p = parts[name]
         file = d / p["file"]
         limb = Image.open(file).convert("LA")
@@ -58,13 +58,17 @@ def main():
         page.paste(limb.getchannel("A"), (x0, y0))
         size = 2 * (3 * soft) + 1
         place = np.asarray(page.filter(ImageFilter.MaxFilter(size))) > 20
-        under = photo.copy()
-        for y in np.nonzero(place.any(axis=1))[0]:
-            xs = np.nonzero(place[y])[0]
+        under, base, where = photo.copy(), photo, place
+        if way == "down":
+            under, base, where = under.T, base.T, where.T
+        for y in np.nonzero(where.any(axis=1))[0]:
+            xs = np.nonzero(where[y])[0]
             for run in np.split(xs, np.nonzero(np.diff(xs) > 1)[0] + 1):
-                got = fill(photo[y], run)
+                got = fill(base[y], run)
                 if got is not None:
                     under[y, run] = got
+        if way == "down":
+            under = under.T
         t = np.asarray(Image.fromarray((place * 255).astype(np.uint8))
                        .filter(ImageFilter.GaussianBlur(soft)), float) / 255
         t[place] = 1
