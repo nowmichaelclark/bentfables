@@ -67,7 +67,7 @@ pub fn set(
             }
         }
         let says = |k: &Value| {
-            ["turn", "move", "scale", "show"]
+            ["turn", "move", "scale", "show", "fade"]
                 .iter()
                 .any(|c| k.get(c).is_some())
         };

@@ -28,8 +28,8 @@ The words:
 - `<who>/<part>` is a part of a cast member, for example `kurd-man/larm`.
   `<who>` alone is the whole member.
 - `<channel>` is `turn` (degrees), `move` (`X,Y`), `scale` (`S` or
-  `X,Y`) or `show` (`true` or `false`). The units are in `format.md`,
-  "Keys".
+  `X,Y`), `show` (`true` or `false`) or `fade` (0 to 1, the whole member
+  only). See `format.md`, "Keys".
 - `<time>` is seconds (`1.933`), a drawing (`d58`), a beat of the
   music (`b5`, `b5.5`, from `b1`) or a bar and its beat (`2:1`). A beat needs `music` in the scene; the file
   keeps seconds (`tech.md`, "Music").
@@ -81,10 +81,9 @@ fails writes nothing.
 - `cast add` adds a rig as Cast > Add a puppet does (`format.md`, "Cast
   work in the app"). The options change the name, the place, the scale
   and the `z`.
-- `cast move` sets `at`, in whole stage pixels, and also `scale` and `z`
-  if you give them.
+- `cast move` sets `at`, in whole stage pixels, and also `scale` and `z`.
 - `cast turn` sets the `turn` of a member, in degrees, on its `at`.
-- `cast remove` takes a member out, with all of its keys.
+- `cast remove` takes a member and its keys out.
 
 ### Example
 
