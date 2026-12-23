@@ -36,6 +36,30 @@ next scenes feel natural. Look at `scenes/quiet-*` first.
 - **The quiet copy** of a background (`bg-quiet`) is like mist, and an ink
   figure stands out on it. Hide cut feet in leaves or reeds.
 
+## The bar: the skunk (D45)
+
+Mikey: none of the four quiet samples was "as good as the original skunk
+one". The skunk "at its best was still 6/10 or so". The goal is 9.
+Look at `scenes/skunk.scene.json` (without the man) before you mark. A
+scene that is not clearly better than the skunk is a 6 or less.
+
+What the skunk has and the samples do not (Claude's reading):
+
+- **One big animal** that fills half of the frame, dark on pale mist.
+- **A picture with very fine detail.** Each hair shows. Do not enlarge a
+  small picture.
+- **A built place.** It lies IN about 200 leaves, some behind it and some
+  in front. The deer has one row of leaves along the edge.
+- **Movement that runs through a body:** a slow wave in a tail of three
+  parts, breath, and one leaf that stirs. Not one part that turns.
+
+Its fault is "a strange mouth opening". Do not open a mouth, unless the
+picture itself shows it open.
+
+A scene can take 10 seconds or 3 minutes, as it needs. A long one needs
+changes to look at: the light, the weather, the distance, who comes by.
+Fewer and better: work on one scene until it is there, or drop it.
+
 ## The scale (D40)
 
 A mark is the sum of five marks from 0 to 2:
