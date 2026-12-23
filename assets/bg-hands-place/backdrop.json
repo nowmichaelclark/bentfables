@@ -1,0 +1,24 @@
+{
+  "name": "bg-hands-place",
+  "source": {
+    "path": "~/.cache/bentfables/sources/hands-place.png",
+    "page": "https://www.loc.gov/pictures/item/2017765570/",
+    "author": "Vachon, John, 1914-1975 (Library of Congress)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "fff162b083f75757615582ccbb17bf0bc460dfd1867379b4d4f1c36505e8553f"
+  },
+  "crop": [
+    0,
+    0,
+    3812,
+    2859
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

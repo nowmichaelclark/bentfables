@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Give a figure eyelids, cut from its own fur, so that it can blink (B-056).
+For animals and drawn figures. Never for a photo of a real person.
 
     ~/.cache/bentfables/venv/bin/python -I tools/eyelid.py [FIGURE...]
 

@@ -2,6 +2,7 @@
 # FIGURE NAME PARENT Z : dx,dy : the outline of the eye, inside its dark rim
 # Points are in thousandths of the picture's width, as in puppets.spec.txt.
 # The fur comes from the same part of the same picture, dx,dy away.
+# Animals and drawn figures only: never make eyelids for a photo of a real person.
 prang-rabbit lid head 8 : -20,50 : 844,240 850,232 860,229 872,229 882,234 889,242 891,252 892,260 884,263 872,264 860,262 850,256 844,248
 prang-owl lid_left head 8 : -45,58 : 383,214 400,206 425,204 448,208 460,214 462,228 459,243 452,255 440,263 425,266 408,262 396,252 387,236
 prang-owl lid_right head 8 : 45,58 : 545,218 560,208 582,204 605,206 625,212 625,228 620,243 611,256 598,265 582,266 565,260 553,248 546,234
