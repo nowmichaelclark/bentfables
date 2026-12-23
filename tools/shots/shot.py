@@ -27,6 +27,7 @@ def noise(t,seed,per=1):
     u=t/per+seed*17.3;i=math.floor(u);f=u-i;f=f*f*(3-2*f);r=lambda k:random.Random(k*7919+seed*104729).uniform(-1,1)
     return mix(r(i),r(i+1),f)
 class Shot:
+    kind='shot'
     def __init__(s,name,length,grey=.9,music=None,rate=15,fps=30,grain=.05):
         s.name=name;s.L=length;s.rate=rate;s.n=0;s.cast=[];s.keys=[];s.cam=lambda t:(1440,1080,1);s.cuts=[]
         s.d=dict(format='bentfables-scene 1',length=length,drawn_fps=fps,seed=1,paper=dict(grey=grey,grain=grain))
@@ -109,7 +110,7 @@ class Shot:
             for i,e in s.thin(T,W,tol):out.setdefault((T[i],e),dict(t=T[i]))[ch]=[round(x,2) for x in W[i]] if ch=='at' else round(W[i][0],4)
         return [dict(**k,ease=e) for (t,e),k in sorted(out.items(),key=lambda q:q[0][0])]
     def save(s):
-        fn=f'{R}scenes/shot-{s.name}.scene.json'
+        fn=f'{R}scenes/{s.kind}-{s.name}.scene.json'
         if os.path.exists(fn) and os.environ.get('AGAIN')!='1':raise SystemExit(f'{fn} is there already. The scene file is the original: edit it with `bent scene` or the app. To write it again from the script and lose those edits: AGAIN=1')
         s.d['camera']=s.camera();out=[];ks=[];st=lambda t:'step' if any(abs(t-c)<1e-3 for c in s.cuts) else 'linear'
         for m in s.cast:
