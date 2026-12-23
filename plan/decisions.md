@@ -13,15 +13,15 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D7 | The first videos need no music. Mikey can add music himself when he uploads them to YouTube. The Ballad Falls music (B-002) comes later. | Mikey, 2026-12-07 |
 | D8 | Each video has its own feel. The first video is gentle and looks somewhat natural: a skunk lies among fallen leaves, opens its mouth and moves its paws, legs or belly a little. | Mikey, 2026-12-07 |
 | D9 | The YouTube videos are 4:3 at 4K, 30 fps, in high quality. The settings are in `tech.md`, "Output", and can change. | Mikey, 2026-12-07 |
-| D10 | Tools are written in Rust where a good Rust option exists, to keep them fast and light on the laptop. Python stays only where Rust has no good option (for example the one-time PyTorch export of a model). | Mikey, 2026-12-08 |
+| D10 | Tools are written in Rust where a good Rust option exists, to keep them fast and light on the laptop. Python stays only where Rust has no good option. | Mikey, 2026-12-08 |
 | D11 | The skunk video uses 30 drawn fps ("Let's stick with 30fps for now"). | Mikey, 2026-12-08 |
 | D12 | Puppet keyframes are pose by pose: Mikey pauses the scene, sets the pose of a part, and sets a key at that time. | Mikey, 2026-12-08 |
-| D13 | Each joint can have a range of motion (a limit). Claude sets a first limit for each joint of a puppet. Mikey can change a limit, lock it or unlock it in puppet mode. Claude and the tools learn his preferences for limits from his changes over time. | Mikey, 2026-12-08 |
+| D13 | Each joint can have a range of motion (a limit). Claude sets a first limit for each joint of a puppet. Mikey can change, lock or unlock it in puppet mode. Claude learns his limits from his changes. | Mikey, 2026-12-08 |
 | D14 | Delete the Python cutting tool `tools/cut.py`: `bent cut` (B-012) makes the same files ("Can delete it"). | Mikey, 2026-12-08 |
 | D15 | Bent Fables becomes an app on Mikey's computer, made in Rust, only for cut-out animation. Mikey uses it himself. Claude and the local tools use the same files and commands. | Mikey, 2026-12-08 |
 | D16 | Claude sets the first joint limits of a puppet, and Mikey can change them easily in the app. | Mikey, 2026-12-08 |
 | D17 | The white hair edge in the skunk v4 video (B-015) is good enough for now. Some white still shows on the fine hairs. Make it better later ("I would love for it to be even better at some point"). | Mikey, 2026-12-09 |
-| D18 | A hole under a cut part (for example an arm cut out of the chest) gets a paper patch. The app picks a first colour from the pixels around the cut, and Mikey can change it with a colour picker. A part can also keep its hole ("allowing a hole as well might make sense in some instances"). | Mikey, 2026-12-09 |
+| D18 | A hole under a cut part gets a paper patch. The app picks a first colour from the pixels around the cut, and Mikey can change it. A part can also keep its hole. | Mikey, 2026-12-09 |
 | D19 | The app has a joint viewport beside the stage: the picked joint's part up close. | Mikey, 2026-12-09 |
 | D20 | The app gets a full timeline under the stage. It shows every key, one joint alone, or one kind of key. | Mikey, 2026-12-10 |
 | D21 | When Claude changes a scene that Mikey has open, Claude's version is a separate copy. Mikey can switch between them. | Mikey, 2026-12-10 |
@@ -30,12 +30,12 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D24 | Done: the timeline rows and `bent scene`. | Mikey, 2026-12-10 |
 | D25 | Prose uses American English, as in Ballad Falls, Broken Friends and the hub ("Add it to all three"). Identifiers and data fields keep their spelling. | Mikey, 2026-12-11 |
 | D26 | One-part figures (props, such as the leaves) can be picked and posed in the app, apart from the puppets, so that "we don't have to press tab hundreds of times". Claude's pick: Tab steps through the puppets, P through the props (Shift goes back). | Mikey, 2026-12-16 (the keys: Claude) |
-| D27 | A drag in Cast mode while the scene plays records move keys of the whole puppet (a take, as in Puppet mode), "but only if autokeying is turned on". With auto-key off, or while paused, the drag places the puppet for the whole scene, as before. | Mikey, 2026-12-16 |
+| D27 | A drag in Cast mode while the scene plays records move keys of the whole puppet (a take, as in Puppet mode), "but only if autokeying is turned on". With auto-key off, or while paused, the drag places the puppet for the whole scene. | Mikey, 2026-12-16 |
 | D28 | The skunk scene gets no music ("Skip adding music to the skunk scene"). | Mikey, 2026-12-19 |
 | D29 | The Rust tool owns the skunk scenes: they are changed with the app and `bent scene`, and `scenes/skunk_scene.py` is gone ("make the rust tool the only owner"). | Mikey, 2026-12-19 |
 | D30 | A zoom of the stage stays sharp: the app draws the stage again at the zoom, down to the pictures' own pixels ("sharp zoom is also a good idea"). | Mikey, 2026-12-19 |
 | D31 | The app turns and flips a whole cast member ("turn and flip would also be a good idea"). Claude's pick, in Cast mode: R and Shift+R turn it 5 degrees, F flips it. | Mikey, 2026-12-19 (the keys: Claude) |
-| D32 | A new background goes into the open scene from the Background panel ("background into the open scene sounds good"). Claude's pick: it takes the place of the old background, or comes in at `z` -1. The panel offers the plain or the quiet copy. | Mikey, 2026-12-19 (the details: Claude) |
+| D32 | A new background goes into the open scene from the Background panel ("background into the open scene sounds good"). Claude's pick: it takes the place of the old background, or comes in at `z` -1. | Mikey, 2026-12-19 (the details: Claude) |
 | D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box under Scene > Open takes a pasted path. | Mikey, 2026-12-19 (the box: Claude) |
 | D35 | No grain that changes with each drawing ("We don't need film grain"). The paper grain stays the same in every drawing; the `paper.boil` option of PR 30 is taken out again. | Mikey, 2026-12-19 |
 | D36 | Each figure and each background says how it can be used: hide the cut edge of a figure that is "only from the waist up", no vehicles "back and forth" on a road that goes away, and puppets come toward the camera only "if they are orientated that way". The kinds are Claude's pick (`assets/uses.txt`). | Mikey, 2026-12-22 (the kinds: Claude) |
@@ -51,3 +51,4 @@ Only Mikey makes decisions. Each row has his name and the date.
 ## Decided against
 
 None yet.
+| D45 | The bar is the first skunk (without the man), "at its best" 6/10. Aim for 9/10, at any length, and "iterate on one if it's close". Run all night until Mikey says stop. Make new puppets and props "as you see fit". | Mikey, 2026-12-23 |
