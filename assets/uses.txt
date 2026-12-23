@@ -104,6 +104,8 @@ bg-pea-porch background none 2100 - : the porch of an old wooden house with a ta
 bg-grind-yard background none 1950 - : a yard with trees and a horse, made for the man at the grindstone
 bg-hands-place background none 2100 - : a dark room, made for the knitting hands
 bg-reader-place background none 2100 - : a plain light wall, made for the old reader
+chipmunk ground left
+chipmunk-nut ground left
 farm-hills background across 1500 - : drawn open hills
 farm-yard background across 1640 - : a drawn yard to lay before a far view
 

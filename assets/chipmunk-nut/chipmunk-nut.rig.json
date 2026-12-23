@@ -1,0 +1,109 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "chipmunk-nut",
+  "parts": [
+    {
+      "name": "tail_tip",
+      "file": "parts/tail_tip.png",
+      "parent": "tail",
+      "pin": [
+        440,
+        104
+      ],
+      "at": [
+        171,
+        376
+      ],
+      "z": 2,
+      "limit": [
+        -24,
+        18
+      ]
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "parent": "body",
+      "pin": [
+        88,
+        87
+      ],
+      "at": [
+        723,
+        817
+      ],
+      "z": 3,
+      "limit": [
+        -14,
+        20
+      ]
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        448,
+        481
+      ],
+      "at": [
+        1113,
+        741
+      ],
+      "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "parent": "body",
+      "pin": [
+        378,
+        272
+      ],
+      "at": [
+        258,
+        141
+      ],
+      "z": 6,
+      "limit": [
+        -4,
+        5
+      ]
+    },
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "parent": "head",
+      "pin": [
+        94,
+        127
+      ],
+      "at": [
+        441,
+        127
+      ],
+      "z": 7,
+      "limit": [
+        -14,
+        10
+      ]
+    },
+    {
+      "name": "paws",
+      "file": "parts/paws.png",
+      "parent": "body",
+      "pin": [
+        155,
+        89
+      ],
+      "at": [
+        59,
+        342
+      ],
+      "z": 7,
+      "limit": [
+        -7,
+        6
+      ]
+    }
+  ]
+}
