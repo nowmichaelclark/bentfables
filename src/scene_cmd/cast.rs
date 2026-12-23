@@ -2,7 +2,66 @@
 
 use super::*;
 
+/// The points of an opening: two are the corners of a box or an oval.
+pub(super) fn opening(points: &[&str], a: &Args) -> Result<Vec<[f32; 2]>, String> {
+    let p: Result<Vec<[f32; 2]>, String> = points
+        .iter()
+        .map(|p| Ok(pair(p, "a point")?.map(|v| v as f32)))
+        .collect();
+    let p = p?;
+    let oval = match a.opt("shape") {
+        None | Some("box") => false,
+        Some("oval") => true,
+        Some(s) => return Err(format!("--shape: box or oval, not {s:?}")),
+    };
+    Ok(match p.as_slice() {
+        [x, y] => crate::together::shape(*x, *y, oval),
+        _ => p,
+    })
+}
+
 impl Edit {
+    /// Runs `f` with the stage, the cast, the keys and `--time` (B-048).
+    pub(super) fn together(
+        &mut self,
+        a: &Args,
+        f: impl FnOnce(
+            &bentfables::stage::Stage,
+            &mut Vec<Value>,
+            &mut Vec<Value>,
+            f32,
+        ) -> Result<String, String>,
+    ) -> Result<String, String> {
+        let t = a.opt("time").map(|t| self.time(t)).transpose()?;
+        let stage = bentfables::stage::Stage::load(&self.path)?;
+        let mut keys = std::mem::take(self.list("keys"));
+        let note = f(
+            &stage,
+            self.list("cast"),
+            &mut keys,
+            t.unwrap_or(0.0) as f32,
+        )?;
+        *self.list("keys") = keys;
+        Ok(note)
+    }
+
+    /// `change`: a figure or a part of it turns into another figure.
+    pub(super) fn change(&mut self, from: &str, into: &str, t: &str) -> Result<String, String> {
+        let t = self.time(t)?;
+        let stage = bentfables::stage::Stage::load(&self.path)?;
+        let mut keys = std::mem::take(self.list("keys"));
+        let path = self.path.clone();
+        let target = crate::together::Target {
+            stage: &stage,
+            scene: &path,
+            cast: self.list("cast"),
+            keys: &mut keys,
+        };
+        crate::together::change(target, from, into, t as f32)?;
+        *self.list("keys") = keys;
+        Ok(format!("change: {from} is {into} from {t} s"))
+    }
+
     /// `effect add`: rain, snow and others (`effects::add`, B-047).
     pub(super) fn effect_add(&mut self, word: &str, t: &str, a: &Args) -> Result<String, String> {
         use crate::effects;
@@ -139,6 +198,8 @@ impl Edit {
             z: z as i32,
             pin: [0.0, 0.0],
             depth: format::default_depth(),
+            on: None,
+            inside: None,
         };
         let mut sm = Stage::load_member(&self.path, &member)?;
         let given = a.opt("scale").map(scale_json).transpose()?;

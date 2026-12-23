@@ -17,6 +17,7 @@ mod library;
 mod moves;
 mod puppet;
 mod scene_cmd;
+mod together;
 
 use std::io::Write;
 use std::path::PathBuf;

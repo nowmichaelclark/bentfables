@@ -11,6 +11,7 @@ mod doc;
 mod draw;
 mod keys;
 mod limits;
+mod openings;
 mod ready;
 mod session;
 mod step;
@@ -306,6 +307,8 @@ pub struct Session {
     cam_region_at: [f32; 2],
     /// Light the picked member in Camera mode.
     cam_light: bool,
+    /// A person draws an opening on the picture (B-048).
+    drawing: Option<openings::Drawing>,
     /// The ready move that a person tries now (B-043).
     trying: Option<ready::Try>,
     /// A play of a ready move stops here, and goes back to its start.

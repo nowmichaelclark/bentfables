@@ -23,3 +23,4 @@ Ideas for later, one line each.
 - The app shows the beats, but it does not play the music and cannot give a scene its music (2026-12-23).
 - `bent scene doctor` found 27 cut edges and 7 still times in the old shots. Look at them when the shots are lifted (2026-12-23).
 - Sparks as an effect: the library has no picture of a spark (B-047, 2026-12-23).
+- Torn paper as an opening: the edge of an opening is smooth now (B-048, 2026-12-23).

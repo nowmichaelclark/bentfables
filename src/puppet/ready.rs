@@ -179,7 +179,7 @@ impl Session {
             return middle;
         };
         let m = &self.stage.cast[mi];
-        let Some(b) = m.bounds(self.t).filter(|_| m.z >= 0) else {
+        let Some(b) = self.stage.bounds(mi, self.t).filter(|_| m.z >= 0) else {
             return middle;
         };
         // From the frame back to the stage.

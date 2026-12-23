@@ -1,6 +1,6 @@
 # Claude's tools
 
-Commands to read and edit the files without hand-written JSON (D24). The file formats are in `format.md`.
+Commands to read and edit the files (D24). The file formats are in `format.md`.
 
 ## `bent scene`: read and edit a scene (B-038)
 
@@ -38,7 +38,7 @@ The words:
 
 ### Read
 
-`show` prints a plain list:
+`show` prints:
 
 - The length, the drawings each second and the seed.
 - The cast from the back to the front, with `at`, `turn`, `scale` and
@@ -124,6 +124,12 @@ feathers, smoke, dust or a splash, and prints its name, such as `rain-1`.
 `effect remove <scene> rain-1` takes it out. Smoke, dust and splash take
 `--at X,Y`.
 
+## Figures that belong together (B-048)
+
+- `bent scene cast on <scene> hat man/head`: the hat moves with the head.
+- `cast inside <scene> owl 900,400 1500,1100 --of door`: it shows only there.
+- `bent scene change <scene> man/head cat 2.5`: the head becomes the cat.
+
 ## `bent scene beat`: the music (B-044)
 
 `beat check <scene>` lists the hits (landings, cuts, jumps) and how far
@@ -168,14 +174,8 @@ Mikey's file changes only when he takes Claude's version or saves his own.
 
 ## `bent commons`: the source of a picture
 
-```
-bent commons <link> [--no-download]
-```
-
-It reads a Wikimedia Commons file page and prints one JSON object. The
-object has the page, the author, `what` (the title) and `licence` (an
-allowed license, or empty). It also has `on_commons`, a `note`, the size
-and `picture`. Then
-it downloads the original file to `~/.cache/bentfables/sources/`. Use
-`picture` with `bent cut new --picture` or `bent backdrop`. Read `note`
-first: it says why `licence` is empty (CC BY-SA asks Mikey first).
+`bent commons <link> [--no-download]` reads a Wikimedia Commons page. It
+prints the page, author, `licence` (empty if it is not allowed: read
+`note`) and `picture`, and downloads the file to
+`~/.cache/bentfables/sources/`. Use `picture` with `bent cut new` or
+`bent backdrop`.

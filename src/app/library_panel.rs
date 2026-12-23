@@ -46,6 +46,8 @@ fn small_picture(rig: &Path) -> Option<egui::ColorImage> {
         z: 0,
         pin: [0.0, 0.0],
         depth: 1.0,
+        on: None,
+        inside: None,
     };
     let sm = Stage::load_member(rig, &m).ok()?;
     let mut pix = Pixmap::new(PIXELS, PIXELS)?;

@@ -41,6 +41,11 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
        bent scene cast remove <scene> <name>
        bent scene cast depth <scene> <name> <depth>
        bent scene do <scene> <who> <move> <time> [--by X,Y] [--length S] [--strength F]
+       bent scene cast on <scene> <who> <figure>/<part> [--time T]
+       bent scene cast off <scene> <who> [--time T]
+       bent scene cast inside <scene> <who> <X,Y> <X,Y> ... [--of FIGURE] [--shape oval] [--time T]
+       bent scene cast inside <scene> <who> none
+       bent scene change <scene> <who>[/<part>] <who> <time>
        bent scene effect add <scene> <effect> <time> [--until T] [--amount A] [--size S] [--at X,Y] [--seed N]
        bent scene effect remove <scene> <name>
        bent scene doctor <scene>
@@ -57,6 +62,8 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
                 b5.5, from b1), or a bar and its beat (2:1, 3:2.5)
   --at X,Y      camera: the stage point in the middle of the frame
   --zoom Z      camera: 1 shows the whole stage, 2 is twice as close
+  inside        two points are a box (or an oval), more are a shape, as the frame shows
+                them at --time (default 0); --of: the opening moves with that figure
   <effect>      rain, snow, leaves, feathers, smoke, dust, splash (--at: smoke, dust, splash)
   <move>        hop, land, ready, twice, shake, sway, drift, fall, slide, breathe
   --by X,Y      hop, drift: how far it goes, in stage pixels (400,0 is to the right)
@@ -135,6 +142,34 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         }
         ["beat", "snap", scene] => edit(scene, &a, Edit::beat_snap),
         ["do", scene, who, word, t] => edit(scene, &a, |s| s.ready_move(who, word, t, &a)),
+        ["cast", "on", scene, who, host] => edit(scene, &a, |s| {
+            s.together(&a, |st, c, k, t| {
+                together::put_on(st, c, k, who, Some(host), t)?;
+                Ok(format!("cast: {who} sits on {host}"))
+            })
+        }),
+        ["cast", "off", scene, who] => edit(scene, &a, |s| {
+            s.together(&a, |st, c, k, t| {
+                together::put_on(st, c, k, who, None, t)?;
+                Ok(format!("cast: {who} is on its own"))
+            })
+        }),
+        ["cast", "inside", scene, who, "none"] => edit(scene, &a, |s| {
+            s.together(&a, |st, c, _, t| {
+                together::inside(st, c, who, None, t)?;
+                Ok(format!("cast: {who} shows everywhere"))
+            })
+        }),
+        ["cast", "inside", scene, who, points @ ..] => {
+            let points = opening(points, &a)?;
+            edit(scene, &a, |s| {
+                s.together(&a, |st, c, _, t| {
+                    together::inside(st, c, who, Some((&points, a.opt("of"))), t)?;
+                    Ok(format!("cast: {who} shows only in the opening"))
+                })
+            })
+        }
+        ["change", scene, from, into, t] => edit(scene, &a, |s| s.change(from, into, t)),
         ["camera", "add", scene, t] => edit(scene, &a, |s| s.camera_add(t, &a)),
         ["camera", "move", scene, t, to] => edit(scene, &a, |s| s.camera_move(t, to)),
         ["camera", "delete", scene, t] => edit(scene, &a, |s| s.camera_delete(t)),
@@ -149,13 +184,15 @@ struct Args {
     opts: HashMap<String, String>,
 }
 
+use crate::together;
 use beats::beat_check;
+use cast::opening;
 
 impl Args {
     fn parse(args: Vec<String>) -> Result<Args, String> {
-        const OPTS: [&str; 16] = [
+        const OPTS: [&str; 19] = [
             "ease", "take", "out", "name", "at", "scale", "z", "channel", "zoom", "by", "length",
-            "strength", "until", "amount", "size", "seed",
+            "strength", "until", "amount", "size", "seed", "of", "time", "shape",
         ];
         let mut it = args.into_iter();
         let (mut pos, mut opts) = (Vec::new(), HashMap::new());

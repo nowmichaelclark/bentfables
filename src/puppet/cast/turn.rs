@@ -36,7 +36,8 @@ impl Session {
         }
         if input.has(Act::Flip) {
             let m = &self.stage.cast[mi];
-            let before = m.bounds(self.t);
+            // One that sits on another flips on its pin.
+            let before = m.bounds(self.t).filter(|_| m.on.is_none());
             let s = [-m.scale[0], m.scale[1]];
             self.undo.push(self.snap());
             self.unsaved += 1;

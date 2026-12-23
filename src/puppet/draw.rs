@@ -294,6 +294,7 @@ impl Session {
                 key_strip(&mut self.buf, w, h, &keys, self.stage.length, self.fps, d);
             }
         }
+        self.draw_opening();
         time_bar(&mut self.buf, w, h, t / self.stage.length);
         self.drawn = Some(state);
         true

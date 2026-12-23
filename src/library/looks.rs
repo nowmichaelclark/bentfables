@@ -42,17 +42,21 @@ fn png_size(path: &Path) -> Option<[f32; 2]> {
 /// The box of a rig in its rest pose, in the figure's pixels.
 pub fn rest_box(path: &Path, rig: &Rig) -> Option<Box4> {
     let mut out: Option<Box4> = None;
-    let mut corner: Vec<[f32; 2]> = Vec::new();
+    // Where the picture of a part starts. A parent can come later in the
+    // file. A circle of parents ends after as many steps as there are parts.
+    let corner = |p: &format::Part| {
+        let mut c = [0.0, 0.0];
+        let mut now = Some(p);
+        for _ in 0..=rig.parts.len() {
+            let Some(q) = now else { break };
+            c = [c[0] + q.at[0] - q.pin[0], c[1] + q.at[1] - q.pin[1]];
+            let up = q.parent.as_ref();
+            now = up.and_then(|u| rig.parts.iter().find(|r| r.name == *u));
+        }
+        c
+    };
     for p in &rig.parts {
-        // The parent can come later in the file: then it counts as [0, 0].
-        let up = p
-            .parent
-            .as_ref()
-            .and_then(|q| rig.parts.iter().position(|r| r.name == *q))
-            .and_then(|i| corner.get(i).copied())
-            .unwrap_or([0.0, 0.0]);
-        let c = [up[0] + p.at[0] - p.pin[0], up[1] + p.at[1] - p.pin[1]];
-        corner.push(c);
+        let c = corner(p);
         let (lo, hi) = match (&p.file, &p.shape) {
             (Some(f), _) => ([0.0; 2], png_size(&format::beside(path, f))?),
             (_, Some(format::Shape::Polygon { points })) => {
@@ -172,6 +176,10 @@ pub fn looks_of(path: &Path, scene: &format::Scene) -> Result<Vec<Look>, String>
         let line = lib.line(&file);
         if let Some(g) = line.and_then(|u| u.ground.as_ref()) {
             ground = Some((g, m));
+            continue;
+        }
+        // The place of one that sits on another is in that one's pixels.
+        if m.on.is_some() {
             continue;
         }
         let Some(b) = format::load_rig(&file)

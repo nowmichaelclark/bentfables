@@ -66,3 +66,20 @@ fn find_keeps_what_fits() {
         .is_err()
     );
 }
+
+/// The ears of the cat come before its head in the file.
+#[test]
+fn the_box_of_a_rig_does_not_need_the_parent_first() {
+    let file = repo().join("assets/cat-face-black/cat-face-black.rig.json");
+    let rig = crate::format::load_rig(&file).unwrap();
+    let b = rest_box(&file, &rig).unwrap();
+    let m = serde_json::from_value(
+        serde_json::json!({"name": "cat", "rig": "cat-face-black.rig.json"}),
+    );
+    let sm = bentfables::stage::Stage::load_member(&file, &m.unwrap()).unwrap();
+    let real = sm.bounds(0.0).unwrap();
+    assert!(
+        (0..4).all(|i| (b[i] - real[i]).abs() < 1.0),
+        "{b:?} {real:?}"
+    );
+}

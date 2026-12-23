@@ -272,7 +272,7 @@ impl View {
         // Only the left button poses and moves: the others pan.
         let left_down = response.is_pointer_button_down_on()
             && ui.input(|i| i.pointer.button_down(egui::PointerButton::Primary));
-        if cast {
+        if cast || (s.is_drawing() && !puppet && !camera) {
             input.mouse_down = left_down;
             if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
                 (input.mouse_x, input.mouse_y) = to_picture(p);
