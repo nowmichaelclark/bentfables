@@ -105,7 +105,7 @@ def monkey_chain():
     slab(s,'river-fog',0,0) if 0 else None
     wide(s,'water-top-long',4200,WL+70,z=6,f=lambda t:dict(x=30*sin(t*.8),y=8*sin(t*2)));wide(s,'water-top-long',5200,WL+290,z=7,f=lambda t:dict(x=-50*sin(t*.7),y=10*sin(t*2+1)),name='water2')
     for q,x,h in((1.8,2350,620),(2.55,2050,760),(grab+.2,2300,520),(drop+.27,1150,1150)):
-        s.put('splash-crown',x,WL+190,h,(.5,1),f=(lambda q:lambda t:(lambda u:dict(sx=.7+.6*u,sy=max(.03,1.2*sin(pi*min(1,u/.8))**.6),show=0<=u<.8))(t-q))(q),z=5.5,rate=30)
+        s.put('splash-crown',x,WL+190,h,(.5,1),f=(lambda q:lambda t:(lambda u:dict(sx=.7+.6*u,sy=max(.03,1.2*max(0,sin(pi*clamp(u/.8)))**.6),show=0<=u<.8))(t-q))(q),z=5.5,rate=30)
     s.put('rind',0,0,1) if 0 else None
     s.cam=lambda t:(1440+50*ss(4,4.8,t)*(1-ss(5.6,6.4,t)),1080+26*spring(t-drop-.27,3,4),1.0+.06*ss(3,4.6,t)*(1-ss(5,5.8,t)));s.save()
 

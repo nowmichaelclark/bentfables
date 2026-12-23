@@ -26,18 +26,24 @@ genie-waiter | push out to wide | 2 2 1.5 2 1.5 | 9 | empty beach for a moment b
 sheep-pipes | medium, tilt up | 2 2 2 2 1 | 9 | the sheep sits a little above the pipes
 mirror-walrus | medium | 2 2 1.5 2 1.5 | 9 | dark lady on a dark room
 scale-bird | full figures | 2 1.5 2 2 1.5 | 9 | the needle does not move
+moon-tower | low angle, pull-out | 1.9 1.8 1.7 1.9 1.7 | 9.0 | the last goose comes in at the top edge and is easy to miss
 banker-tickle | extreme close-up | 1.9 1.8 1.7 1.8 1.7 | 8.9 | the change of face is a hard swap
 planet-farm | tracking, pull-out | 1.9 1.8 1.7 1.8 1.6 | 8.8 | some props overlap the tractor
 rake-face | overhead | 1.9 1.8 1.7 1.8 1.6 | 8.8 | the change to the laughing head is a hard swap
 odd-train | side, still | 1.8 1.7 1.7 1.8 1.7 | 8.7 | the train stands for two seconds
 fly-nose | extreme close-up | 1.8 1.8 1.7 1.8 1.6 | 8.7 | both hands are the same picture
 skull-flats | extreme close-up | 1.8 1.8 1.6 1.9 1.6 | 8.7 | the angry man stands before the socket, not in it; the trumpet has no player
+jack-dive | extreme close-up | 1.8 1.8 1.7 1.8 1.6 | 8.7 | the divers go in over the teeth; the mouth does not move
 smoke-bats | close-up | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the smoke leaves the cigar as one lump
 starfish-revue | overhead | 1.8 1.8 1.7 1.7 1.6 | 8.6 | the jellyfish of the background sits under the dancers
 mailbox-kong | low angle, pull-out | 1.9 1.7 1.6 1.8 1.6 | 8.6 | the hand with the card has no real job
 high-striker | low angle, crane up | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the last second is almost still; the hammer shows beside the bell
 dunce-rocket | wide, cut to sky | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the crescent on the chair is small; readable DU on the hat
 pie-face | medium close | 1.8 1.8 1.7 1.7 1.6 | 8.6 | the chef has no real reaction to the first pie
+string-up | crane up | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the knots do not close round the hands; the rope lies over the squirrel's face
+paper-lion | extreme close-up | 1.8 1.7 1.7 1.9 1.5 | 8.6 | the lion cannot open his mouth; the scraps are greyer than the wall
+roof-rope | low angle | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the walker has a rope piece of his own under his feet
+sword-carve | medium wide | 1.8 1.7 1.7 1.8 1.6 | 8.6 | the pumpkin changes in one flash after the third cut
 tuba-blast | medium | 1.5 2 1.5 2 1.5 | 8.5 | the stuck car is hard to see before the blast
 spider-hound | medium | 1.5 2 1.5 2 1.5 | 8.5 | the dog stands still for a while in the middle
 owl-moth | medium night | 2 2 1.5 2 1 | 8.5 | the moth is swallowed with no bite; the frame ends almost empty
@@ -74,20 +80,29 @@ jack-night | push-in | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the change of face is a hard 
 trunk-zoo | wide | 1.8 1.6 1.7 1.8 1.5 | 8.4 | the animals show before the lid is really open
 mask-crab | overhead | 1.8 1.7 1.6 1.8 1.5 | 8.4 | legs are thin on the boards; the lobster only sways
 rabbit-trick | medium | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the magician holds for two seconds; the ear crosses the hat
-string-up | crane up | 1.8 1.7 1.6 1.8 1.5 | 8.4 | strings end near the hands, not in them; strings are drawn
+robot-key | low angle | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the bow of the key touches the edge of the frame; the squirrel is grey on grey
+trapeze-hippo | wide, over the roofs | 1.7 1.7 1.7 1.8 1.5 | 8.4 | the pale girl is weak against white clouds; the flyer does not really hold the hippo
+sky-traffic | low angle, wide | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the cop is black on dark; he stands still for a second before the hit
+wire-kick | low angle | 1.7 1.7 1.7 1.8 1.5 | 8.4 | the wire is a thick grey rope; her kick is a turn of the whole figure
 tower-pigeon | low angle | 1.8 1.6 1.6 1.9 1.4 | 8.3 | the hippo misses the top; the pigeons do not quite stand on it
+reef-hoop | wide, under water | 1.7 1.6 1.7 1.8 1.5 | 8.3 | the reef is pale behind a pale bear; the fish pass before the ring, not through it
 mouse-wolf | low wide | 1.8 1.6 1.5 1.8 1.5 | 8.2 | slow first two seconds
 cauldron-house | close, then wide | 1.7 1.6 1.6 1.8 1.5 | 8.2 | items leave the top of the frame in the throw
 fire-chase | tracking | 1.7 1.6 1.7 1.8 1.4 | 8.2 | the fire reads as a comet; shop signs may be readable
 porcupine-balloon | wide | 1.7 1.6 1.7 1.8 1.4 | 8.2 | the flat balloon lands on the nose and is small
 snow-gears | overhead | 1.7 1.6 1.7 1.7 1.5 | 8.2 | flakes overlap and do not truly mesh; frog and toad are busy ink on ink
 stroller-chase | tracking | 1.7 1.6 1.7 1.8 1.4 | 8.2 | the walrus hangs over the stroller; mirrored corn shows a pattern
+web-net | overhead | 1.7 1.7 1.7 1.7 1.4 | 8.2 | the web still has the spider of the engraving in it; its panel edge shows faintly
+trunk-sneeze | extreme close-up | 1.7 1.6 1.7 1.8 1.4 | 8.2 | grey elephant on a grey kitchen; the grains of pepper are hard to see
+bull-run | tracking | 1.7 1.6 1.7 1.8 1.4 | 8.2 | the fence and the grass hide the feet; the pale costume is weak on the pale sky
 bear-hive | push-in | 1.6 1.6 1.6 1.9 1.4 | 8.1 | pale forest; the last half second is empty
 rain-umbrella | mid shot | 1.7 1.6 1.6 1.8 1.4 | 8.1 | cats are only heads
 weathercock-storm | low angle | 1.7 1.7 1.5 1.7 1.5 | 8.1 | the lightning is only a few frames long
 dino-chase | tracking | 1.6 1.6 1.7 1.8 1.4 | 8.1 | the riders are thin and pale; wheels do not turn
 humpty-hatch | mid shot | 1.7 1.6 1.6 1.8 1.4 | 8.1 | the swap hides behind thin smoke
 skate-stack | tracking | 1.7 1.6 1.7 1.7 1.4 | 8.1 | wheels do not turn; busy cotton behind; slow first two seconds
+hole-dive | overhead | 1.7 1.6 1.6 1.8 1.4 | 8.1 | busy leaves; about a second of empty hole between the dives and the elephant
+ring-bugs | overhead | 1.7 1.6 1.6 1.8 1.4 | 8.1 | the load sits at the left edge at the end, with an empty right half; the frog is ink on ink
 whale-sloop | wide, night | 2 2 1.5 1.5 1 | 8
 porch-jam | wide, then close pan | 2 1.5 1.5 2 1 | 8 | first 3 s are quiet; neck cuts show on the swapped heads
 pig-trampoline | crane up | 1.6 1.6 1.7 1.7 1.4 | 8.0 | the launch of the cow is small
@@ -122,15 +137,14 @@ balloon-head | full figures | 1.5 1.5 1.5 2 1.5 | 8 | the breath puffs are tiny;
 typewriter-bugs | close-up | 2 1.5 1.5 2 1 | 8 | the signature is small and pale
 scissors-moon | wide night | 2 1.5 1.5 2 1 | 8 | stars and scissors fight in the corner
 sand-dance | overhead | 2 1.5 1.5 2 1 | 8 | crab is low in contrast; the ring is crowded at the end
-robot-key | low angle | 1.7 1.6 1.6 1.7 1.4 | 8.0 | the bow of the key is behind the squirrel, so the key is hard to read
-trapeze-hippo | low angle | 1.6 1.5 1.7 1.8 1.4 | 8.0 | figures are small and near the edges; the ropes are drawn
-sky-traffic | low angle, wide | 1.7 1.6 1.5 1.8 1.4 | 8.0 | the last witch is dark on dark; the cop stands still for a second before the hit
+chimney-dive | wide, over the roofs | 1.6 1.6 1.7 1.8 1.3 | 8.0 | white cloud on white clouds; the base of the plume is wider than the chimney
 truck-ride | tracking | 1.8 1.5 1.6 1.6 1.4 | 7.9 | the small jack that chases the truck is easy to miss
 sun-wig | wide | 1.6 1.6 1.6 1.7 1.4 | 7.9 | the wig reads as a straw hat
 cannon-dud | wide | 1.6 1.5 1.6 1.8 1.4 | 7.9 | the castle floats a little above the plain
 sword-kebab | side | 1.7 1.5 1.6 1.7 1.4 | 7.9 | the food bunches up and hides the sword
 fall-wreath | overhead | 1.6 1.5 1.6 1.6 1.5 | 7.8 | empty for a second after the sneeze
 cow-cloud | crane up | 1.6 1.5 1.5 1.8 1.4 | 7.8 | the last small bolt is out of the frame and does not read
+odd-flock | tracking | 1.6 1.5 1.6 1.7 1.4 | 7.8 | the feathers are dark lumps; the sky shows mirrored copies
 scarecrow-crows | wide | 1.6 1.4 1.6 1.6 1.4 | 7.6 | birds on the arms are lost against the corn
 octopus-juggle | under water, front | 2 1.5 1.5 1.5 1 | 7.5 | things still cross in front of the arms, not in them
 turtle-above | space, side | 2 2 1 1.5 1 | 7.5 | no strong turn in the story, a calm shot

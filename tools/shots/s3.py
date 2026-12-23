@@ -274,13 +274,13 @@ def planet_farm():
     for i in range(16):
         t0=.2+i*.62;s.put('photo-smoke-low',CX+20,CY-RR-430,70,'mid',f=(lambda t0:lambda t:(lambda u:dict(x=-420*u,y=-240*u,s=.4+1.1*u,turn=-20*u,show=0<=u<1.1))(t-t0))(t0),z=3,rate=30)
     for i in range(9):   # a pumpkin for every beat, laid behind the tractor
-        t0=b*2*(i+1);s.put('photo-pumpkin-little',CX,CY+14,130,f=(lambda t0:lambda t:(lambda a:dict(x=RR*sin(a),y=-RR*cos(a),turn=math.degrees(a),sy=1-.3*land(t,t0,6,3),show=t>=t0))(math.radians(-9+w*(t-t0))))(t0),z=2,rate=30)
+        t0=b*2*(i+1);s.put('photo-pumpkin-little',CX,CY+14,130,f=(lambda t0:lambda t:(lambda a:dict(x=RR*sin(a),y=-RR*cos(a),turn=math.degrees(a),s=.25+.75*lin(t0,t0+.12,t),sy=1-.3*land(t,t0+.12,6,3),show=t>=t0))(math.radians(-9+w*(t-t0))))(t0),z=2,rate=30)
     J=b*11   # the cow over the tractor
     def cow(t):
         u=(t-J)/1.5;a=math.radians(-0+12);
-        if u<=0:q=math.radians(26+w*(t-J));return dict(x=RR*sin(q),y=-RR*cos(q),turn=26+w*(t-J))
-        if u<1:q=math.radians(mix(26,-26,u));L=RR+4*760*u*(1-u);return dict(x=L*sin(q),y=-L*cos(q),turn=mix(26,-26,u)+18*(u-.5)*2*-1)
-        q=math.radians(-26+w*(t-J-1.5));return dict(x=RR*sin(q),y=-RR*cos(q),turn=-26+w*(t-J-1.5),sy=1-.15*land(t,J+1.5))
+        if u<=0:q=math.radians(26+w*(t-J));return dict(x=RR*sin(q),y=-RR*cos(q),turn=26+w*(t-J)+5*ss(J-.45,J-.08,t),sy=1-.24*ss(J-.45,J-.08,t),sx=1+.1*ss(J-.45,J-.08,t))
+        if u<1:q=math.radians(mix(26,-26,u));L=RR+4*760*u*(1-u);return dict(x=L*sin(q),y=-L*cos(q),turn=mix(26,-26,u)+(18*(u-.5)*2*-1+5)*sin(pi*min(u*3,.5))+(-18+0)*0,sy=mix(.76,1,min(1,u*8))*1,sx=1+.08*sin(pi*u))
+        q=math.radians(-26+w*(t-J-1.5));return dict(x=RR*sin(q),y=-RR*cos(q),turn=-26+w*(t-J-1.5)-13*math.exp(-9*(t-J-1.5)),sy=1-.24*land(t,J+1.5,5,2.4))
     s.put('guernsey-cow',CX,CY+18,330,f=cow,parts=dict(front_leg=lambda t:14*sin(t*9),hind_leg=lambda t:-10*sin(t*9),tail=lambda t:9*sin(t*6)),z=5,rate=30)
     s.put('moon-face',2380,560,420,'mid',f=lambda t:dict(turn=5*sin(t),x=-60*t),z=-8,depth=.35)
     s.cam=lambda t:(1440,mix(1130,2700,ss(8.2,10.6,t)),mix(1.25,1,ss(0,3,t))*mix(1,.46,ss(8.2,10.6,t)));s.save()
@@ -373,13 +373,16 @@ def mouse_wolf():
 def hen_pumpkin():
     s=Shot('hen-pumpkin',10,.9,(12,112));b=60/112;s.bg('hay-fog',quiet=False,depth=.4,scale=1.18)
     lay=b*7;roo=b*11;faint=b*14
-    s.put('haystack',1500,2130,640,z=5)
+    s.put('haystack',1500,2130,640,f=lambda t:dict(sy=1-.42*ss(8.68,8.8,t)+.1*spring(t-8.8,2.6,4),sx=1+.22*ss(8.68,8.8,t)),z=5,rate=30)
     grow=lambda t:ss(lay,lay+.35,t)+.18*spring(t-lay-.35,2.6,3.2)
     def hen(t):
         st=ss(b*2.5,lay-.1,t)*(1 if t<lay else 0);sq=.28*st;g=grow(t)
-        return dict(y=-815*g+70*st*0,sy=1-sq+.10*land(t,lay+.35,4,2.5)+.02*sin(t*5),sx=1+.8*sq*.6,x=9*st*sin(t*60),turn=5*sin(t*3)*(1 if t<b*2.5 else 0)+9*spring(t-lay-.3,1.4,1.8))
+        return dict(y=-815*g+(1050*sqz(t) if t<HA else -430*sin(pi*lin(HA,HA+.55,t))),sy=1-sq+.10*land(t,lay+.35,4,2.5)+.02*sin(t*5),sx=1+.8*sq*.6,x=9*st*sin(t*60),turn=5*sin(t*3)*(1 if t<b*2.5 else 0)+9*spring(t-lay-.3,1.4,1.8)+wb(t)*1.2+10*sin(t*30)*(HA<t<HA+.55))
     s.put('hen',1500,1720,880,(.5,1),f=hen,parts=dict(head=lambda t:5*sin(t*5) if t<lay+1 else -5+3*sin(t*2),tail=lambda t:4*sin(t*9)),z=4,rate=30)
-    s.put('photo-pumpkin-tall-stem',1500,1840,1050,f=lambda t:(lambda g:dict(s=max(.03,g),show=t>lay,turn=4*spring(t-lay-.35,1.5,2)))(grow(t)),z=3,rate=30)
+    # last beat: it hatches, in its way
+    HA=8.7;wb=lambda t:sum((5+3*k)*spring(t-q,3.2,5) for k,q in enumerate((7.75,8.25)));sqz=lambda t:.13*ss(HA-.25,HA-.02,t)*(t<HA)
+    s.put('photo-pumpkin-tall-stem',1500,1840,1050,f=lambda t:(lambda g:dict(s=max(.03,g),show=lay<t<HA,turn=4*spring(t-lay-.35,1.5,2)+wb(t),sy=1-sqz(t),sx=1+.6*sqz(t)))(grow(t)),z=3,rate=30)
+    s.put('photo-jack-yell',1500,1840,1050,f=lambda t:dict(show=t>=HA,sy=1+.22*spring(t-HA+.03,2.4,4),sx=1-.14*spring(t-HA+.03,2.4,4),turn=3*sin(t*22)*dec(t,HA,1.5)),z=3,rate=30)
     def rs(t):
         u=ss(roo,roo+1.1,t);f=ss(faint,faint+.45,t)
         return dict(x=1300*(1-u),y=-50*abs(sin(t*10))*(1-u)-770*f-120*sin(pi*f)-40*abs(land(t,faint+.45,4,1.5))*(t>faint+.45),turn=180*f**1.5+7*land(t,faint+.45,4,2)*(1 if t>faint+.45 else 0)-10*ss(roo+1.3,roo+1.5,t)*(1-f))
@@ -493,8 +496,8 @@ def sky_crossing():
 
 @shot
 def odd_train():
-    s=Shot('odd-train',11,.9,(73,116));b=60/116*2;s.bg('depot',quiet=False,depth=.6,scale=1.2)
-    GY=1880;st=b*5.5;go=b*8.2
+    s=Shot('odd-train',9.8,.9,(73,116));b=60/116*2;s.bg('depot',quiet=False,depth=.6,scale=1.2)
+    GY=1880;st=b*4.6;go=b*6.6
     C=[('locomotive',0,900),('bathtub',1330,470),('sofa',2330,560),('grand-piano',3240,760),('banquet-table',4150,560),('cottage',5080,820)]
     def X(t):
         u=lin(0,st,t);d=6100*(1-(1-u)**1.7);g=max(0,t-go);return -1500+d+390*g*g
@@ -508,8 +511,9 @@ def odd_train():
     for i in range(22):
         t0=.05+i*.5;s.put('photo-smoke-low',0,GY-900,150,'mid',f=(lambda t0,i:lambda t:(lambda u:dict(x=X(t0)+330+(60*sin(i))-160*u,y=-430*u,s=.4+1.7*u,turn=-20*u,show=0<=u<1.4))(t-t0))(t0,i),z=3,rate=30)
     # last beat: one more passenger, on foot
-    T0=go+.9
-    s.put('teddy-piper',0,2050,620,f=lambda t:(lambda u:dict(x=-350+1050*u,y=-50*abs(sin(u*11)),turn=6*sin(u*11),show=u>0))(max(0,t-T0)),z=8,flip=True,rate=30)
+    T0=st+.1;T1=go-.1;T2=go+1.0   # it runs up, is almost there, and the train leaves
+    rx=lambda t:-350+1050*ss(T0,T1,t)*.98+720*max(0,t-T2)*ss(T2,T2+.25,t);rn=lambda t:(T0<t<T1-.1) or t>T2
+    s.put('teddy-piper',0,2050,620,f=lambda t:dict(x=rx(t),y=-60*abs(sin(t*11))*rn(t)-50*sin(pi*lin(go+.12,go+.4,t)),turn=6*sin(t*11)*rn(t)-7*ss(T1-.2,T1,t)*(1-ss(T1+.05,T1+.3,t))+8*ss(T2-.3,T2,t),sy=1-.12*ss(T2-.3,T2-.02,t)*(1-ss(T2,T2+.1,t))-.1*spring(t-go-.4,2.6,4),show=t>T0),z=8,flip=True,rate=30)
     s.cam=lambda t:(1440,1080+4*sin(t*31)*(1 if t<st or t>go else 0),1.0);s.save()
 
 @shot
@@ -583,7 +587,7 @@ def moon_tailor():
     MO=['photo-moon-full','photo-moon-gibbous','photo-moon-crescent','photo-moon-crescent']
     for i,n in enumerate(MO):
         a=S[i-1] if i else -1;z=S[i] if i<3 else 99
-        s.put(n,X,Y,980,'mid',f=(lambda a,z:lambda t:dict(show=a<=t<z,turn=7*spring(t-a,1.6,2) if a>0 else 0,sx=.55 if z==99 else 1))(a,z),z=1,rate=30)
+        s.put(n,X,Y,980,'mid',f=(lambda a,z:lambda t:dict(show=a<=t<z,turn=9*spring(t-a,1.6,2) if a>0 else 0,x=-70*spring(t-a,1.2,2.4) if a>0 else 0,y=10*sin(t*1.3)*0,sx=.55 if z==99 else 1))(a,z),z=1,rate=30)
     def sc(t):
         x,y=path([(0,3500,300),(S[0]-.5,2150,640),(S[0],2050,650),(S[0]+.5,2150,900),(S[1]-.3,2130,820),(S[1],1990,800),(S[1]+.5,2100,900),(S[2]-.3,2050,700),(S[2],1900,700),(S[2]+.8,2150,800),(10.6,3900,100)],t)
         return dict(x=x,y=y,turn=6*sin(t*2.2)+(-14 if t<S[2]+.6 else 0))
@@ -596,9 +600,12 @@ def moon_tailor():
         s.put('splash-crown',px+190*sin(1.35*4.2)+120*i-120,1830,520,f=(lambda L:lambda t:(lambda u:dict(sx=.5+.9*u,sy=1.2*sin(pi*min(1,max(0,u))),show=0<u<1))((t-L)/.6))(L),z=4,rate=30)
     # last beat: a fish wears the last piece
     F=S[2]+2.3
-    s.put('photo-koi-mouth',2180,2500,1250,'foot',f=lambda t:(lambda u:dict(y=1500*(1-u)+16*sin(t*3),turn=4*sin(t*2)))(ss(F,F+.8,t)),z=6,rate=30)
-    s.put('photo-moon-crescent',2230,1110,560,'mid',f=lambda t:(lambda u:dict(y=1500*(1-u)+16*sin(t*3),turn=-105+6*sin(t*2),show=u>0))(ss(F,F+.8,t)),z=7,rate=30)
-    s.put('splash-ring',2180,2130,420,f=lambda t:(lambda u:dict(sx=1+1.0*u,sy=1.1*sin(pi*min(1,max(0,u))),show=0<u<1))((t-F-.1)/.9),z=8,rate=30)
+    DV=F+1.5;W0=DV+.5   # it dives; the hat waits, then falls and floats as a boat
+    dv=lambda t:-70*sin(pi*lin(DV-.25,DV+.05,t))+1750*lin(DV,DV+.4,t)**1.6
+    s.put('photo-koi-mouth',2180,2500,1250,'foot',f=lambda t:(lambda u:dict(y=1500*(1-u)+16*sin(t*3)-60*spring(t-F-.8,1.3,3)+dv(t),turn=4*sin(t*2)+3*spring(t-F-.8,1.5,3)))(ss(F,F+.8,t)),z=6,rate=30)
+    s.put('photo-moon-crescent',2230,1110,560,'mid',f=lambda t:(lambda u:dict(y=1500*(1-u)+(16*sin(t*3)-60*spring(t-F-.92,1.3,3) if t<DV else 16*sin(DV*3)*(1-lin(DV,DV+.1,t)))-70*sin(pi*lin(DV-.25,DV+.05,t))+820*lin(DV+.22,W0,t)**2-70*spring(t-W0,1.3,2),turn=-105+6*sin(t*2)*(t<DV)+6*sin(DV*2)*(t>=DV)*(1-lin(DV,W0,t))+15*lin(DV,W0,t)+22*spring(t-W0,1.0,1.4),show=u>0))(ss(F,F+.8,t)),z=7,rate=30)
+    for tt,xx,hh in((DV+.12,2180,520),(W0,2050,300),(W0+.04,2420,260)):s.put('splash-crown',xx,2060 if hh>400 else 1990,hh,f=(lambda tt:lambda t:(lambda u:dict(sx=.6+.9*u,sy=1.2*sin(pi*clamp(u)),show=0<u<1))((t-tt)/.6))(tt),z=8 if hh<400 else 6,rate=30)
+    s.put('splash-open-crown',2180,2160,620,f=lambda t:(lambda u:dict(sx=1+1.0*u,sy=1.1*sin(pi*min(1,max(0,u))),show=0<u<1))((t-F-.1)/.9),z=8,rate=30)
     s.cam=lambda t:(1440,mix(1000,1080,ss(S[0],S[0]+1,t)),mix(1.08,1,ss(0,S[0],t)));s.save()
 @shot
 def king_me():
@@ -657,12 +664,12 @@ def starfish_revue():
 @shot
 def fly_nose():
     s=Shot('fly-nose',9.8,.9,(139,88));b=60/88;s.bg('brick-wall',quiet=False,depth=.3,scale=1.15)
-    NX,NY=1450,1330;S1=b*4;S2=b*7;S3=b*10;S4=b*12.2
+    NX,NY=1450,1330;S1=b*4;S2=b*7;S3=b*10;S4=b*11.8;S5=9.0
     def face(t):
-        k=.10*sum(land(t,q,6,2.6) for q in(S1,S2,S3,S4));tw=lambda q:ss(q-.9,q-.8,t)*(1-ss(q-.2,q-.1,t))
+        k=.10*sum(land(t,q,6,2.6) for q in(S1,S2,S3,S4))+.24*land(t,S5,5,2.4)+.05*ss(S5,S5+.05,t);tw=lambda q:ss(q-.9,q-.8,t)*(1-ss(q-.2,q-.1,t))
         w=sum(tw(q) for q in(S1,S2,S3));return dict(sy=1-k+.012*w*sin(t*38),sx=1+k+.03*w*sin(t*31),turn=2.2*w*sin(t*17)+5*spring(t-S1,1.5,3)-5*spring(t-S2,1.5,3),x=60*spring(t-S1,1.5,3)-60*spring(t-S2,1.5,3))
     s.put('tough-guy',1440,2560,2620,f=face,z=1,rate=30)
-    F=[(0,3200,300,0),(.5,2300,700,1),(.9,1000,500,1),(1.4,NX,NY,0),(S1-.08,NX,NY,0),(S1+.15,2300,350,1),(S1+.8,1100,250,1),(S1+1.15,NX,NY-20,0),(S2-.08,NX,NY-20,0),(S2+.15,600,350,1),(S2+.8,1900,300,1),(S2+1.15,NX,NY,0),(S3-.08,NX,NY,0),(S3+.2,2000,500,1),(S3+.75,1500,NY-150,0),(S4-.07,1500,NY-150,0),(S4+.2,1500,350,1),(S4+.6,1420,NY-330,0),(9.8,1420,NY-330,0)]
+    F=[(0,3200,300,0),(.5,2300,700,1),(.9,1000,500,1),(1.4,NX,NY,0),(S1-.2,NX,NY,0),(S1+.06,2300,350,1),(S1+.8,1100,250,1),(S1+1.15,NX,NY-20,0),(S2-.2,NX,NY-20,0),(S2+.06,600,350,1),(S2+.8,1900,300,1),(S2+1.15,NX,NY,0),(S3-.2,NX,NY,0),(S3+.08,2000,500,1),(S3+.75,1500,NY-150,0),(S4-.2,1500,NY-150,0),(S4+.06,1500,350,1),(S4+.5,1420,NY-330,0),(S5-.2,1420,NY-330,0),(S5+.04,2500,420,1),(S5+.5,1560,800,0),(9.8,1560,800,0)]
     def fly(t):
         x,y,a=path(F,t);return dict(x=x+a*70*sin(t*31),y=y+a*60*sin(t*27),turn=80+(50*sin(t*9)*a)+4*sin(t*33)*(1-a))
     s.put('house-fly',0,0,500,'mid',f=fly,parts=dict(wing=dict(f=lambda t:6*sin(t*50),rate=30),wing_far=dict(f=lambda t:-6*sin(t*50),rate=30)),z=9,rate=30)
@@ -673,7 +680,9 @@ def fly_nose():
         return f
     s.put('open-hand',NX+120,NY+900,1500,(.5,1),f=hand(S1,1),z=5,rate=30);s.put('open-hand',NX-120,NY+900,1500,(.5,1),f=hand(S2,-1),z=5,flip=True,rate=30)
     s.put('open-hand',NX+100,NY+850,1500,(.5,1),f=hand(S3,1,1),z=6,rate=30);s.put('open-hand',NX-60,NY+760,1500,(.5,1),f=hand(S4,-1,1),z=7,flip=True,rate=30)
-    s.cam=lambda t:(1440+16*sum(dec(t,q,7) for q in(S1,S2,S3,S4))*sin(t*70),1080+.0,mix(1.0,1.12,ss(0,S1,t)));s.save()
+    # the last hand is not his
+    s.put('giant-hand',1500,60,2350,'mid',f=lambda t:dict(y=-2300*(1-ss(S5-.22,S5,t))-120*(1-ss(S5-.22,S5,t))+60*ss(S5,S5+.05,t)-30*land(t,S5,5,2.4),turn=180+3*spring(t-S5,2,4),show=t>S5-.24),z=8,rate=30)
+    s.cam=lambda t:(1440+16*sum(dec(t,q,7) for q in(S1,S2,S3,S4,S5))*sin(t*70),1080+34*dec(t,S5,6)*sin(t*62),mix(1.0,1.12,ss(0,S1,t)));s.save()
 
 @shot
 def banker_tickle():
@@ -681,9 +690,9 @@ def banker_tickle():
     a1=b*4;blow=b*8;a2=b*12.2
     lau=lambda t:a1<=t<blow or t>=a2
     sh=lambda t:(1 if lau(t) else 0)
-    body=lambda t:dict(y=-34*abs(sin(t*21))*sh(t),sx=1+.02*sin(t*21)*sh(t),sy=1+.03*sin(t*42)*sh(t)-.06*land(t,blow,5,2),turn=1.5*sin(t*10)*sh(t))
+    body=lambda t:dict(y=-34*abs(sin(t*21))*sh(t),sx=1+.02*sin(t*21)*sh(t),sy=1+.03*sin(t*42)*sh(t)-.06*land(t,blow,5,2)-.07*sum(ss(q-.24,q-.02,t)*(t<q) for q in(a1,a2))+.10*sum(spring(t-q,2.6,5) for q in(a1,a2))+.05*ss(blow-.3,blow-.03,t)*(t<blow),turn=1.5*sin(t*10)*sh(t))
     tw=lambda t:ss(b*2.2,b*2.6,t)*(t<a1)+ss(blow+1.2,blow+1.6,t)*(t<a2)
-    s.put('sad-banker',1300,2330,2050,f=lambda t:{**body(t),'show':not lau(t)},parts=dict(head=dict(f=lambda t:2*sin(t*1.4)+5*tw(t)*sin(t*24),rate=30)),z=2,rate=30)
+    s.put('sad-banker',1300,2330,2050,f=lambda t:{**body(t),'show':not lau(t)},parts=dict(head=dict(f=lambda t:2*sin(t*1.4)+5*tw(t)*sin(t*24)+4*spring(t-blow,1.6,3),rate=30)),z=2,rate=30)
     s.put('laughing-banker',1300,2330,2130,f=lambda t:{**body(t),'show':lau(t)},parts=dict(head=dict(f=lambda t:5*sin(t*21),rate=30)),z=2,rate=30)
     NX,NY=1560,1230
     def fe(t):

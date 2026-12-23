@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "owl-screw-body",
+ "parts": [
+  {
+   "name": "p",
+   "file": "owl-screw-body-p.png",
+   "pin": [
+    308,
+    47
+   ],
+   "at": [
+    345,
+    420
+   ],
+   "z": 0
+  }
+ ]
+}

@@ -1,19 +1,19 @@
 {
  "format": "bentfables-rig 1",
- "name": "string-up-sc0",
+ "name": "owl-screw-neck",
  "parts": [
   {
-   "name": "t",
+   "name": "hole",
    "shape": {
-    "kind": "rect",
+    "kind": "ellipse",
     "size": [
-     9,
-     2000
+     760,
+     150
     ]
    },
-   "grey": 0.92,
+   "grey": 0.03,
    "pin": [
-    4,
+    0,
     0
    ],
    "at": [

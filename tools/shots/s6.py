@@ -12,7 +12,7 @@ def door_eye():
     look=lambda t:path([(o1,210),(1.9,210),(2.1,-230),(2.45,-230),(2.6,-60),(3.3,-60)],t)[0]
     bl=lambda t:1-.93*(sin(pi*lin(2.78,2.98,t))+sin(pi*lin(3.04,3.2,t)))
     s.put('eye-round',X(640),Y(900),600*k*.62,'mid',f=lambda t:D(x=look(t),y=20*sin(t*3)+30*ss(2.45,2.6,t),sy=bl(t),s=1+.12*ss(2.45,2.6,t),show=on(t,o1-.05,c1)),z=1,rate=30)
-    tg=flat('tongue');b=tg.getbbox();tg=fade(cutpoly(tg,[(0,400),(637,400),(637,1118),(0,1118)]),400,620,'y')
+    tg=trim(flat('tongue'),-34,-10);b=tg.getbbox();tg=fade(cutpoly(tg,[(0,400),(637,400),(637,1118),(0,1118)]),400,620,'y')
     L=lambda t:ss(4.45,4.75,t)*(1-ss(4.98,5.25,t));tip=lambda t:X(760)-L(t)*1500
     one(s,'tongue',tg,(318,430),X(800),Y(1010),1.9,f=lambda t:D(turn=90+7*sin(t*22)*(1-ss(4.7,4.8,t)),sy=.05+1.13*L(t),sx=.8+.25*L(t),show=on(t,4.4,5.3)),z=6,rate=30)
     lean=lambda t:sum(9*pulse(t,q,11) for q in kn)
@@ -44,7 +44,7 @@ def coffin_oven():
         s.put(n,x,2240,h,f=(lambda i,t0,got,h:lambda t:D(y=h*(1-ss(t0,t0+.25,t))-70*spring(t-got,2,4)+h*ss(cl+.35+.1*i,cl+.8+.1*i,t),turn=8*sin(t*7+i)*on(t,t0,got)+3*sin(t*3+i),show=t>t0))(i,t0,got,h),z=8+i%2,flip=fl,rate=30)
         def bun(t,i=i,x=x,h=h,got=got):
             u=lin(got-.45,got,t);tx,ty=x+(30 if i%2 else 60)*(1 if i in(0,3) else -1),2240-h-40
-            return D(x=mix(1500,tx,u),y=mix(1150,ty,u)+arc(u,420)-70*spring(t-got,2,4)+h*ss(cl+.35+.1*i,cl+.8+.1*i,t),turn=360*u*(1 if i%2 else -1),show=t>got-.45)
+            return D(x=mix(1500,tx,u),y=mix(1150,ty,u)+arc(u,420)-70*spring(t-got,2,4)+h*ss(cl+.35+.1*i,cl+.8+.1*i,t),turn=360*u*(1 if i%2 else -1),show=on(t,got-.45,cl+.78+.1*i))
         s.put('bread-loaf',0,0,190,'mid',f=bun,z=11,rate=30)
     for i in range(7):puff(s,'photo-smoke-billow',o+.15+i*.5,1300+(i*173)%500,900,260,(-1)**i*160,-420,1.4,1.4,z=2,flip=i%2==0)
     dust(s,cl,1500,2080,260,2.2,z=9)
@@ -111,32 +111,27 @@ def frame_crow():
     piv=(A0[0],A0[1]-900)
     def hang(x,y,t):a=math.radians(sw(t));dx,dy=x-piv[0],y-piv[1];return piv[0]+dx*cos(a)-dy*sin(a),piv[1]+dx*sin(a)+dy*cos(a)
     def ride(X,Y):return lambda t:D(x=hang(X,Y,t)[0]-X,y=hang(X,Y,t)[1]-Y,turn=sw(t))
-    bw,bh=1000,1260;pb=tone(fit(src('sky-dusk'),bw,bh,.7),1.25)*np.linspace(.12,1.1,bw)[None,:]
+    bw,bh=1000,1260;pb=tone(fit(src('old-paper'),bw,bh,.7),.86)*vig(bw,bh,.5,.42,.5,.8)
     one(s,'night',grey(pb),(500,630),*A0,k,f=ride(*A0),z=3,rate=30);at(s,'frame-leaves',(696,844),*A0,k,f=ride(*A0),z=4,rate=30)
     B0=(2130,1000);kb=1.22
     one(s,'still',disc(grey(tone(fit(src('old-paper'),900,640,.4),.55)),(450,320),420,300),(450,320),*B0,kb*.98,z=3)
     at(s,'frame-oval',(672,495),*B0,kb,f=lambda t:D(turn=4*spring(t-g,3,3)),z=6,rate=30)
     ck=flat('cake-and-pie');cp=[(0,0),(668,0),(668,330),(600,420),(560,573),(0,573)];kc=.62;P0=(B0[0]-20,B0[1]+20)
     one(s,'pie',cutpoly(ck,cp,True),(632,286),*P0,kc,z=5)
-    # crow: head, and a neck made of its own feathers
-    cr=flat('crow-face');kn=1.12;J=[(300,430),(620,440),(1164,330),(1164,480),(300,560)]
-    nn=cr.crop((90,60,230,600)).resize((900,540),Image.LANCZOS)
-    ex=lambda t:ss(r0,g,t)*(1-ss(g+.12,bk+.2,t));beak=lambda t:14*(ss(r0+.2,g-.1,t)*(1-ss(g-.04,g+.03,t)))+8*max(0,sin(t*17))*on(t,bk+.4,4.7)
-    hx=lambda t:(A0[0]-120+640*ex(t)-60*ss(1.2,r0,t)*(1-ss(r0,r0+.2,t)),A0[1]+20*sin(t*3)-60*sin(pi*ex(t)))
+    F0=(920,1410);F1=(1560,1450);kr=.98;h1,h2,b1,b2=1.7,2.15,2.75,3.25;bkx,bky=349*kr,-510*kr
+    def feet(t):
+        u=lin(h1,h2,t)-lin(b1,b2,t);return mix(F0[0],F1[0],u),mix(F0[1],F1[1],u)+(arc(u,330) if 0<u<1 else 0)
     def crow(t):
-        x,y=hx(t);q=hang(x,y,t);return D(x=q[0],y=q[1],turn=sw(t)+(5*sin(t*3) if t<r0 else 0)+8*spring(t-g-.1,3,4)+20*ss(6.4,6.7,t))
-    Lx=L(218,0)[0]
-    s.put('crow-face',0,0,609*kn*.9,(.3,.55),f=crow,parts=D(jaw=beak),z=5,rate=30)
-    W0=560
-    def neck(t):
-        x,y=hx(t);w=max(20,x-190-Lx);q=hang(Lx+w/2,y,t);return D(x=q[0],y=q[1],sx=1,turn=sw(t))
-    ns=fade(nn.crop((0,0,900,540)),0,260);one(s,'neck',ns,(900,270),0,0,1,f=lambda t:(lambda x,y,q:D(x=q[0],y=q[1],sx=max(.02,(x-150-Lx-10)/900),sy=.98,turn=sw(t)))(*hx(t),hang(hx(t)[0]-150,hx(t)[1],t)),z=5,rate=30)
+        x,y=feet(t);x,y=hang(x,y,t) if t>sl else (x,y);cr=.16*sin(pi*lin(h1-.35,h1,t))+.14*land(t,h2,8)+.14*land(t,b2,8)
+        pk=16*ss(h2+.1,g-.05,t)*(1-ss(g+.05,b1,t));return D(x=x,y=y,turn=sw(t)+pk+8*sin(pi*(lin(h1,h2,t)-lin(b1,b2,t)))*(1 if t<g else -1)-6*sin(t*15)*on(t,3.6,4.3)+18*ss(6.4,6.65,t),sy=1-cr,sx=1+.4*cr)
+    s.put('raven-perched',0,0,10,f=crow,parts=D(head=lambda t:-(7*sin(t*2.2)*(t<1.3)+6*sin(t*15)*on(t,3.6,4.3)+7*ss(6.4,6.6,t))),z=7,flip=True,rate=30);fix(s,(369,640),0,0,kr)
     def cake(t):
-        if t<g:return D(x=P0[0],y=P0[1])
-        c=crow(t);a=math.radians(c['turn']);u=lin(bk+.4,4.7,t)
-        if t<sl+.05:return D(x=c['x']+430*cos(a),y=c['y']+430*sin(a)+60,turn=c['turn']-12,s=1)
-        v=t-sl-.05;fy=min(900*v+2300*v*v*.9,1990-crow(sl)['y']-60);return D(x=c['x']*0+crow(sl)['x']+430+260*min(v,.6),y=crow(sl)['y']+60+fy,turn=-12-0*v)
-    one(s,'cake',cutpoly(ck,cp),(330,260),0,0,kc,f=cake,z=7,rate=30)
+        if t<g:return D(x=P0[0]-302*kc,y=P0[1]-16)
+        def held(t):c=crow(t);a=math.radians(c['turn']);dx,dy=bkx+120,bky*c['sy']+70;return c['x']+dx*cos(a)-dy*sin(a),c['y']+dx*sin(a)+dy*cos(a),c['turn']
+        x,y,a=held(min(t,sl+.05))
+        if t<sl+.05:return D(x=x,y=y,turn=a*.6)
+        v=t-sl-.05;return D(x=x+260*min(v,.6),y=min(y+900*v+2300*v*v*.9,1930),turn=a*.6)
+    one(s,'cake',cutpoly(ck,cp),(330,260),0,0,kc,f=cake,z=8,rate=30)
     am=flat('arm-reaching');am=fade(am,1552,1150,'y')
     wd=lambda t:ss(4.0,4.4,t);sp=lambda t:-62*ss(sl-.12,sl,t)+34*ss(4.4,4.75,t)*1.0
     one(s,'arm',am,(300,1500),B0[0]-60,B0[1]+230,.88,f=lambda t:D(y=900*(1-wd(t))*0,sy=.05+.95*wd(t)*(1-ss(5.7,6.2,t)),sx=.6+.4*wd(t),turn=sp(t)+(5*sin(t*14) if on(t,5.4,5.8) else 0),show=on(t,4.0,6.2)),z=8,rate=30)
@@ -148,23 +143,22 @@ def frame_crow():
 def lips_stage():
     s=Shot('lips-stage',7.6,.03,(659,112));f0=flat('stone-lips');k=2.3;X,Y=1440,1010;pt=(660,712)
     line=[(402,712),(470,712),(560,703),(620,700),(700,712),(780,712),(860,722),(950,752)]
-    jawp=line+[(950,1206),(402,1206)]
+    jawp=[(-20,560),(90,585),(200,618),(300,660),(360,694)]+line+[(1020,742),(1110,712),(1264,660),(1264,1216),(-20,1216)]
     o1,c1=.9,3.15;ch=(3.6,3.95,4.3);o2=4.9
     op=lambda t:ss(o1,o1+.35,t)*(1-ss(c1-.1,c1,t))+sum(.16*sin(pi*lin(q,q+.3,t)) for q in ch)+.95*ss(o2,o2+.1,t)*(1-ss(5.75,6.0,t))+.05*spring(t-o1-.35,2,3)+ss(6.2,6.5,t)
     sm=lambda t:ss(6.1,6.4,t)
     b=tone(fit(src('sky-dusk'),1440,1080,.6),.3)
     one(s,'night',grey(b*vig(1440,1080,.5,.5,.4,.7)),(720,540),1440,1080,K,z=0)
-    one(s,'throat',ink(cutpoly(f0,[(395,690),(960,690),(960,1100),(395,1100)]),.03),pt,X,Y,k,z=1)
+    one(s,'throat',ink(cutpoly(f0,[(0,500),(1244,500),(1244,900),(0,900)]),.03),pt,X,Y,k,z=1)
     hit=shake((c1,1.5),*[(q+.3,.4) for q in ch])
     ref=lambda t:D(turn=1.2*sin(t*1.3)-3*sm(t),y=-26*pulse(t,c1,6)+10*op(t))
     one(s,'face',cutpoly(f0,jawp,True),pt,X,Y,k,f=lambda t:D(y=-26*pulse(t,c1,6)),z=2,rate=30)
-    one(s,'jaw',cutpoly(f0,jawp),pt,X,Y,k,f=lambda t:D(y=440*op(t)-26*pulse(t,c1,6)),z=5,rate=30)
+    one(s,'jaw',cutpoly(f0,jawp),pt,X,Y,k,f=lambda t:D(y=440*op(t)-26*pulse(t,c1,6),turn=-2.5*op(t)),z=5,rate=30)
     bow=lambda t:ss(1.95,2.2,t)*(1-ss(2.6,2.85,t))
     s.put('pierrot',X+10,Y+490,620,f=lambda t:D(y=560*(1-ss(o1+.2,o1+.7,t))-0*t+420*(1-op(t))*(t>c1-.2),turn=26*bow(t)+3*sin(t*5),sy=1-.12*bow(t),show=on(t,o1+.1,c1)),parts=D(arm=lambda t:8*sin(t*12)*on(t,1.4,1.95)+8*bow(t)),z=4,rate=30)
     def out(t):
         u=lin(o2+.05,5.75,t);return D(x=mix(X,1700,u),y=mix(Y+200,1150,u)+arc(u,260),s=.25+2.6*u*u,turn=-380*u,show=on(t,o2+.05,5.75))
     s.put('pierrot',0,0,620,'mid',f=out,z=8,rate=30,name='out')
-    for i in range(5):puff(s,'photo-smoke-billow',o2+.02+.05*i,X-200+100*i,Y+260,300,(i-2)*420,-160+90*i,.9,1.3,z=6,flip=i%2==0)
     s.put('hoop-skirt',X,Y+500,560,f=lambda t:D(y=560*(1-ss(6.4,6.75,t)),turn=5*sin(t*7),show=t>6.3),z=4)
     s.cam=lambda t:(1440+hit(t)[0],1080+hit(t)[1]+60*ss(o1,o1+.4,t),1.02+.05*ss(1.2,3,t)*(1-ss(c1,c1+.1,t)));s.save()
 def sky(s,a,z=0,name='sky',**k):one(s,name,grey(a),(720,540),1440,1080,K,z=z,**k)
@@ -176,12 +170,13 @@ def bed_skates():
     roll(s,'corn-stalks-night',X,depth=1,scale=1.25,y=-120)
     k=1.56;fy=1990;sl=4*b*2+.36;pz=5.0
     bob=lambda t,ph=0:12*sin(t*2*pi/b+ph)
-    bx=lambda t:1560+60*sin(t*1.1)+330*ss(1.8,2.6,t)*(1-ss(sl,sl+1,t))+520*ss(pz,pz+.9,t)
+    bx=lambda t:1560+60*sin(t*1.1)+330*ss(1.8,2.6,t)*(1-ss(sl,sl+1,t))+330*ss(pz+.3,pz+1.4,t)
     ln=lambda t:-3.5*ss(1.7,2.1,t)*(1-ss(sl,sl+.5,t))-7*ss(pz,pz+.3,t)+1.6*sin(t*2*pi/b)
     def bed(px,py,t):a=math.radians(ln(t));dx,dy=(px-560)*k,(py-767)*k;return bx(t)+dx*cos(a)-dy*sin(a),fy-205+bob(t)+dx*sin(a)+dy*cos(a)
     at(s,'bed-iron-sleeper',(560,767),0,0,k,f=lambda t:D(x=bx(t),y=fy-205+bob(t),turn=ln(t)),parts=D(head=lambda t:4*sin(t*9)),z=5,rate=30)
+    sk0=halo(flat('roller-skate'),10);bs=mask('roller-skate')
     for i,(px,py,z) in enumerate(((45,752,6),(969,762,7),(1201,585,4))):
-        s.put('roller-skate',0,0,470 if i<2 else 360,(.33,.42),f=(lambda px,py,i:lambda t:(lambda p:D(x=p[0],y=p[1],turn=ln(t)+3*sin(t*23+i)))(bed(px,py,t)))(px,py,i),z=z,rate=30,name=f'skate{i}')
+        one(s,f'skate{i}',sk0,(bs[0]+(bs[2]-bs[0])*.33,bs[1]+(bs[3]-bs[1])*.42),0,0,(470 if i<2 else 360)/(bs[3]-bs[1]),f=(lambda px,py,i:lambda t:(lambda p:D(x=p[0],y=p[1],turn=ln(t)+3*sin(t*23+i)))(bed(px,py,t)))(px,py,i),z=z,rate=30)
     # the clock
     hop=lambda t:abs(sin(pi*t/b));cx=lambda t:path([(1.0,-500),(1.9,330),(2.8,470),(sl,520)],t)[0]
     def clock(t):
@@ -191,11 +186,10 @@ def bed_skates():
     am=flat('arm-reaching');am=fade(am,1552,1250,'y');up=lambda t:ss(sl-.95,sl-.6,t)*(1-ss(sl+.45,sl+.8,t))
     one(s,'arm',am,(260,1540),0,0,1.0,f=lambda t:(lambda p:D(x=p[0],y=p[1]+60,sy=max(.03,up(t)),turn=ln(t)+34*ss(sl-.45,sl-.14,t)-98*ss(sl-.12,sl+.02,t)+30*ss(sl+.1,sl+.4,t),show=up(t)>.02))(bed(330,430,t)),z=5.5 and 6,rate=30)
     s.put('star-shaded',cx(sl)+150,1300,520,'mid',f=lambda t:D(s=.4+1.1*lin(sl,sl+.14,t),turn=200*(t-sl),show=on(t,sl,sl+.2)),z=9,rate=30)
-    # the great watch rolls in
-    R=1050;wx=lambda t:path([(pz,-1300),(6.2,60),(7.6,560)],t)[0]
-    pw=flat('pocket-watch');bb=pw.getbbox();cw=((bb[0]+bb[2])/2,bb[3]-(bb[2]-bb[0])/2)
-    one(s,'watch',pw,cw,0,0,2*R/(bb[2]-bb[0]),f=lambda t:D(x=wx(t),y=fy+20-R-30*abs(sin(t*9)),turn=230*(t-pz),show=t>pz),z=3,rate=30)
-    q=lambda t:7*ss(pz+.2,pz+1,t)
+    gx=lambda t:path([(pz,-700),(6.3,760),(7.6,1180)],t)[0]
+    one(s,'skate9',sk0,(478,450),0,0,.95,f=lambda t:D(x=gx(t),y=fy-40-10*abs(sin(t*21)),turn=2*sin(t*23),show=t>pz),z=9,rate=30)
+    at(s,'alarm-clock',(496,1235),0,0,.72,f=lambda t:D(x=gx(t)-20,y=fy-150-10*abs(sin(t*21)),turn=7*sin(t*62)-6*(1-ss(6.2,6.6,t)),show=t>pz),z=10,rate=30,name='back')
+    q=lambda t:3*ss(pz+.2,pz+1,t)
     s.cam=lambda t:(1440+26*pulse(t,sl,6)*sin(t*70)+q(t)*sin(t*50),1080+26*pulse(t,sl,6)*sin(t*60)+q(t)*sin(t*61),1.03);s.save()
 
 @shot
@@ -208,7 +202,7 @@ def bed_under():
     fl=4.45;eo=lambda t:ss(.6,.75,t)*(1-.95*sin(pi*lin(1.0,1.16,t)))*(1-ss(3.0,3.1,t))+ss(4.7,4.8,t)
     lx=lambda t:110*ss(1.2,1.35,t)-260*0
     ex=lambda t:2600*max(0,t-5.05)**1.5*1.6
-    for i,x in enumerate((760,1330)):
+    for i,x in enumerate((740,1400)):
         s.put('eye-round',x,1570,265,'mid',f=(lambda i:lambda t:D(x=lx(t)*(t<4)+ex(t)+(14*sin(t*40) if t>4.7 else 0),y=(150 if t>5.05 else 0)*lin(5.05,5.2,t)-60*abs(sin(t*18))*(t>5.1),sy=max(.03,eo(t)),s=1+.18*(t>4.7),show=(.6<t<3.12 or t>4.7) and ex(t)<2600))(i),z=2 if 1 else 0,flip=bool(i),rate=30)
         q=s.cast[-1];q['z']=2
     hd=lit(flat('hand-hanging'),1.7);hd=fade(hd,60,420)
@@ -230,13 +224,14 @@ def bed_under():
 
 @shot
 def ring_dunk():
-    s=Shot('ring-dunk',7.6,.4,(619,124));s.bg('sky-dusk',quiet=False,depth=.25,scale=1.35)
+    s=Shot('ring-dunk',8.2,.4,(619,124));s.bg('sky-dusk',quiet=False,depth=.25,scale=1.35)
     gy=2120;A=flat('basketball-player');bc,br=(178,265),163;ball=disc(A,bc,br-4);kp=.66;pl=cutpoly(A,[(bc[0]+br*1.0*cos(i*pi/30),bc[1]+br*1.0*sin(i*pi/30)) for i in range(60)],True)
     kh=1.95;H=(1240,700);j=1.35;th=1.75;ring=2.45;gb=3.15;hit=4.35;top=5.15;fall=6.35
     dip=lambda t:90*spring(t-ring,2.4,4)+230*ss(top,top+.12,t)+30*spring(t-top-.12,3,4)+2600*ss(fall,fall+.45,t)**1.5
     at(s,'hand-ring-fingers',(325,170),*H,kh,f=lambda t:D(y=dip(t)+14*sin(t*1.7),turn=-2*sin(t*1.3)-6*ss(top,top+.12,t)-14*sin(t*30)*0+1.6*sin(t*45)*on(t,top+.3,fall)),z=5,rate=30)
     def man(t):
         J=lin(j,j+.85,t);sqh=.2*sin(pi*lin(j-.35,j,t))+.18*land(t,j+.85,7);y=arc(J,760)
+        if t>=7.05:u=lin(7.05,7.5,t);return D(x=-150*u,y=arc(u,420)-40*u,turn=-(360+88)*u if t<7.5 else -88+5*sin((t-7.5)*16)*math.exp(-1.5*(t-7.5)),sy=1-.12*land(t,7.5,8))
         if t>=hit:return D(x=0,y=0,sy=max(.07,.07+.93*ss(5.9,6.05,t)+.25*spring(t-6.05,2.4,3.5)),sx=1.9-.9*ss(5.9,6.05,t))
         cel=on(t,2.75,4.1)*abs(sin((t-2.75)*7));return D(y=y-150*cel,turn=-6*sin(pi*J)+6*sin((t-2.75)*7)*on(t,2.75,4.1),sy=1-sqh,sx=1+.4*sqh)
     pc(s,'man',[('p',pl,(420,1320),0)],(420,1320),470,gy,kp,f=man,z=7,flip=True,rate=30)
@@ -257,7 +252,7 @@ def ring_dunk():
     one(s,'big',ball,bc,0,0,RB/br,f=big,z=6,rate=30)
     b=mask('grass-photo-long');s.put('grass-photo-long',1440,1960,None,'top',z=9);q=list(s.cast[-1]['_']);q[2]=3300/(b[2]-b[0]);s.cast[-1]['_']=tuple(q)
     dust(s,hit,520,2110,240,1.8,z=8)
-    s.put('hand-two-fingers',2050,2700,1750,f=lambda t:D(y=1500*(1-ss(6.75,6.95,t))-90*spring(t-6.95,2.5,4),turn=7*sin((t-6.9)*11)*(t>6.95),show=t>6.7),z=8,rate=30)
+    s.put('hand-two-fingers',2050,2700,1750,f=lambda t:D(y=1500*(1-ss(6.75,6.95,t))-90*spring(t-6.95,2.5,4),turn=7*sin((t-6.9)*11)*on(t,6.95,7.5)+16*ss(7.6,7.8,t),show=t>6.7),z=8,rate=30)
     h=shake((hit,1.8),(top+.1,.8));s.cam=lambda t:(1440+h(t)[0],1080+h(t)[1],1.03);s.save()
 
 @shot
@@ -271,10 +266,19 @@ def eye_pool():
         s.put('water-ripple',IR[0],IR[1],330,'mid',f=(lambda t0,w:lambda t:(lambda u:D(s=max(.05,w*1.5*u),sy=1.0,show=0<u<1))(lin(t0,t0+.75,t)))(t0,w),z=2+i%2,rate=30)
     bl=(3.45,3.75);shut=5.85
     lid=lambda t:max(max(sin(pi*lin(q,q+.24,t)) for q in bl),ss(shut,shut+.12,t))
-    a=np.asarray(e.getchannel('A'));sh=fit(src('old-paper'),e.width,e.height,.5,0,300,500);sh=tone(sh,.66,1.35)*np.linspace(1.0,.6,e.height)[:,None]
-    L=grey(sh,Image.fromarray(a))
+    LW,LH=1360,640;q_=[(700+690*x/50,350-330*(1-(x/50)**2)) for x in range(-50,51)]+[(700+690*x/50,350+330*(1-(x/50)**2)) for x in range(50,-51,-1)]
+    sh=tone(fit(src('old-paper'),1400,700,.5,0,300,500),.68,1.35)*np.linspace(1.02,.62,700)[:,None];yy,xx=np.mgrid[0:700,0:1400]
+    for off,w,dd in((-150,9,.45),(-95,6,.25),(300,16,.5)):cy_=350+off*(1-((xx-700)/690)**2);sh=sh*(1-dd*np.exp(-((yy-cy_)/w)**2))
+    m=Image.new('L',(1400,700),0);ImageDraw.Draw(m).polygon(q_,fill=255);L=grey(sh,m);kl=2.02;LC=(C[0],C[1]-10)
     lsq=lambda t:.10*land(t,el+.05,4,2)
-    one(s,'lid',L,(655,12),C[0],C[1]-300*k,k*1.03,f=lambda t:D(sy=max(.03,lid(t))*(1-lsq(t)),show=lid(t)>.02),z=6,rate=30)
+    one(s,'lid',L,(700,20),LC[0],LC[1]-330*kl,kl,f=lambda t:D(sy=max(.03,lid(t))*(1-lsq(t)),show=lid(t)>.02),z=6,rate=30)
+    lash=flat('feather-flight')
+    for i in range(11):
+        w=(i-5)/5.6;ya=-330*kl*(1-w*w);X_=LC[0]+w*690*kl
+        def lf(t,w=w,ya=ya):
+            u=lid(t);yb=-ya*(1-2*lsq(t));return D(y=mix(ya,yb,u),turn=mix(90+38*w,-90-34*w,u)+4*sin(t*3+w*4))
+        if i==0:one(s,'lash',lash,(1262,55),X_,LC[1],.30,f=lf,z=5.5 and 6,rate=30)
+        else:s.put('shots/eye-pool-lash.rig.json',0,0,1,pivot=None,f=lf,z=6,rate=30,name=f'lash{i}');fix(s,(1262,55),X_,LC[1],.30-.05*abs(w))
     br=lambda t:-90*ss(d1,d1+.12,t)*(1-ss(d1+.5,d1+.9,t))-130*ss(d2,d2+.12,t)*(1-ss(d2+.4,d2+.8,t))+120*max(sin(pi*lin(q,q+.24,t)) for q in bl)-150*ss(5.45,5.6,t)*(1-ss(shut,shut+.1,t))+170*ss(shut,shut+.12,t)
     s.put('feather-ostrich',1440,330,620,'mid',f=lambda t:D(y=br(t),turn=-3+2*sin(t*2)+.03*br(t)),z=7,rate=30)
     def drop(n,t0,h,tr,x0,z):
@@ -351,20 +355,20 @@ def comb_eyes():
         if t>tk+.1:u=1-TL(t);g.update(x=mix(w[0],tx,u),y=mix(w[1],ty,u),s=1-.85*u,turn=200*u,show=t<gone)
         return g
     s.put('mason-wasp',0,0,760,'mid',f=wasp,parts=D(wing=lambda t:8*sin(t*80)*fz(t),wing_far=lambda t:-8*sin(t*80)*fz(t),abdomen=lambda t:5*sin(t*8)),z=5,rate=30)
-    tg=flat('tongue');tg=fade(cutpoly(tg,[(0,420),(637,420),(637,1118),(0,1118)]),420,560,'y')
+    tg=trim(flat('tongue'),-34,-10);tg=fade(cutpoly(tg,[(0,420),(637,420),(637,1118),(0,1118)]),420,560,'y')
     one(s,'tongue',tg,(318,430),tx,ty,.62,f=lambda t:D(turn=ang,sy=max(.03,TL(t)*dist/(660*.62)),sx=.85,show=on(t,tk,gone)),z=6,rate=30)
     s.cam=lambda t:(1440+8*pulse(t,tk+.1,5)*sin(t*70),1080,1.03+.05*ss(3,5.2,t)*(1-ss(gone,6.2,t)));s.save()
 
 @shot
 def window_hands():
-    s=Shot('window-hands',7.8,.2,(623,112));room(s,tone(fit(src('brick-wall'),1440,1080,.52),.5),light=(.5,.5,.45,.8),z=0)
-    kw=.98;W1=(2210,640);W2=(590,1530);g=flat('window-carved-frame');gl=ink(cutpoly(g,[(178,250),(560,250),(560,960),(178,960)]),.05)
+    s=Shot('window-hands',7.6,.2,(623,112));room(s,tone(fit(src('brick-wall'),1440,1080,.52),.5),light=(.5,.5,.45,.8),z=0)
+    kw=.98;W1=(2210,640);W2=(590,1590);g=flat('window-carved-frame');gl=ink(cutpoly(g,[(178,250),(560,250),(560,960),(178,960)]),.05)
     for i,w in enumerate((W1,W2)):at(s,'window-carved-frame',(375,614),*w,kw,z=1+i);one(s,f'hole{i}',gl,(375,614),*w,kw,z=3)
-    p1,p2=2.35,5.45;pal=lambda t:ss(.35,.7,t)*(1-ss(3.2,3.38,t))
+    p1,p2=2.2,5.0;pal=lambda t:ss(.3,.5,t)*(1-ss(3.2,3.38,t))
     ph=fade(lit(flat('hand-palm-up'),1.35),150,330);wet=lambda t:ss(p1+.3,p1+.4,t)*(1-ss(3.0,3.1,t))
-    one(s,'palm',ph,(150,470),W2[0]-60,W2[1]-120,.98,f=lambda t:D(sx=max(.05,pal(t)),y=-22*sin(t*8)*on(t,.7,1.5)+60*wet(t)+14*sin(t*60)*wet(t),turn=-4+3*sin(t*5)+7*wet(t),show=on(t,.35,3.38)),z=5,rate=30)
+    one(s,'palm',ph,(150,470),W2[0]-60,W2[1]+10,.98,f=lambda t:D(s=max(.12,pal(t)),y=-22*sin(t*8)*on(t,.7,1.5)+60*wet(t)+14*sin(t*60)*wet(t),turn=-4+3*sin(t*5)+7*wet(t),show=on(t,.35,3.38)),z=5,rate=30)
     la=lambda t:ss(1.3,1.75,t);hd=flat('hand-lady-lace');tip=(1130,150)
-    pour=lambda t:ss(p1-.25,p1,t)*(1-ss(p1+.65,p1+.95,t))+1.15*ss(p2-.3,p2,t)*(1-ss(6.3,6.6,t));shk=lambda t:16*sin(t*30)*on(t,p2-.05,p2+.0)
+    pour=lambda t:ss(p1-.25,p1,t)*(1-ss(p1+.65,p1+.95,t))+1.15*ss(p2-.3,p2,t)*(1-ss(5.8,6.1,t));shk=lambda t:16*sin(t*30)*on(t,p2-.05,p2+.0)
     LX=lambda t:W1[0]+1500*0+0;hk=.86
     def lady(t):return D(sx=max(.05,la(t)),turn=8*sin(t*2)*.4+5*pour(t),y=10*sin(t*2.3),show=t>1.3)
     one(s,'lady',fade(hd,20,150),(150,330),W1[0]+40,W1[1]+60,hk,f=lady,z=7,flip=True,rate=30)
@@ -372,25 +376,23 @@ def window_hands():
     at(s,'pitcher-jug',(850,230),0,0,.62,f=lambda t:D(x=hx(t)[0]+50,y=hx(t)[1],turn=-74*pour(t)+4*sin(t*3)+shk(t),show=t>1.35,s=la(t)),z=6,rate=30)
     def spout(t):a=math.radians(-74);dx,dy=(30-850)*.62,(90-230)*.62;return hx(t)[0]+50+dx*cos(a)-dy*sin(a),hx(t)[1]+dx*sin(a)+dy*cos(a)
     SX=spout(3)[0];print('spout',spout(3))
-    wf=flat('photo-waterfall');wb=wf.getbbox();col=wf.crop((int(wb[0]+(wb[2]-wb[0])*.30),int(wb[1]+(wb[3]-wb[1])*.32),int(wb[0]+(wb[2]-wb[0])*.48),int(wb[1]+(wb[3]-wb[1])*.62)));col=col.resize((150,900));ed=np.clip(np.minimum(np.arange(150),np.arange(150)[::-1])/22,0,1)[None,:].repeat(900,0);col.putalpha(Image.fromarray((np.asarray(col.getchannel('A'))*ed).astype('uint8')))
-    SY=spout(3)[1];hitY=W2[1]-190
+    wf=flat('photo-waterfall');wb=wf.getbbox();col=wf.crop((int(wb[0]+(wb[2]-wb[0])*.30),int(wb[1]+(wb[3]-wb[1])*.32),int(wb[0]+(wb[2]-wb[0])*.48),int(wb[1]+(wb[3]-wb[1])*.62)));col=lit(col.resize((150,900)),2.2);ed=np.clip(np.minimum(np.arange(150),np.arange(150)[::-1])/22,0,1)[None,:].repeat(900,0);col.putalpha(Image.fromarray((np.asarray(col.getchannel('A'))*ed).astype('uint8')))
+    SY=spout(3)[1];hitY=W2[1]-70
     for z,a,yb in((6,p1,hitY),):
-        one(s,'water',col,(75,0),SX+10,SY,1.0,f=lambda t:(lambda u,v:D(y=(yb-SY)*v,sy=max(.02,(yb-SY)/900*(u-v)),sx=1+.12*sin(t*37),show=on(t,p1,p1+1.05)))(lin(p1,p1+.28,t)**1.5,lin(p1+.7,p1+1.0,t)**1.5),z=5 and 8,rate=30)
+        one(s,'water',col,(75,0),SX+10,SY,1.0,f=lambda t:(lambda u,v:D(y=(yb-SY)*v,sy=max(.02,(yb-SY)/900*(u-v)),sx=1.25+.15*sin(t*37),show=on(t,p1,p1+.95)))(lin(p1,p1+.28,t)**1.5,lin(p1+.7,p1+1.0,t)**1.5),z=5 and 8,rate=30)
     for i in range(3):s.put('splash-open-crown',SX+10,hitY+90,430,f=(lambda i:lambda t:(lambda u:D(s=max(.05,.5+.6*sin(pi*u)),sy=.6+.7*sin(pi*u),show=0<=u<1 and p1+.25<t<p1+.85))(((t-p1)/.27+i/3)%1))(i),z=9 if i==0 else 4,rate=30,flip=i==1)
-    fi=lambda t:ss(3.4,3.6,t)*(1-ss(4.35,4.55,t))
-    one(s,'fist',fade(flat('hand-grip-up'),1423,1150,'y'),(300,1400),W2[0]+30,W2[1]+130,.86,f=lambda t:D(sy=max(.05,fi(t)),turn=28+13*sin(t*24)*on(t,3.6,4.35),show=on(t,3.4,4.55)),z=5,rate=30)
-    pn=lambda t:ss(4.7,4.95,t)*(1-ss(6.35,6.7,t));fd=p2+.45
-    PX=SX-10;py=lambda t:W2[1]-190+90*spring(t-fd,2.2,4)
+    pn=lambda t:ss(3.95,4.2,t)*(1-ss(6.1,6.4,t));fd=p2+.45
+    PX=SX-10;py=lambda t:W2[1]-150+90*spring(t-fd,2.2,4)
     pan=flat('saucepan')
-    def pf(t):return D(x=-900*(1-pn(t)),y=py(t),turn=6*spring(t-fd,2,4)+2*sin(t*4),sx=1,show=on(t,4.72,6.68),s=.35+.65*pn(t))
+    def pf(t):return D(x=-900*(1-pn(t)),y=py(t),turn=6*spring(t-fd,2,4)+2*sin(t*4),sx=1,show=on(t,3.97,6.38),s=.3+.7*pn(t))
     s.put('saucepan',PX-60,0,560,(.44,.25),f=pf,z=6 and 7,flip=True,rate=30)
     def fish(t):
         u=lin(p2,fd,t);
-        if t<fd:return D(x=SX+10,y=mix(SY,W2[1]-210,u*u),turn=-86,show=t>p2,s=.7+.3*u)
-        p=pf(t);return D(x=PX+20+p['x'],y=p['y']-60,turn=-86+9*sin(t*22),s=p['s'],show=t<6.68)
+        if t<fd:return D(x=SX+10,y=mix(SY,W2[1]-170,u*u),turn=-86,show=t>p2,s=.7+.3*u)
+        p=pf(t);return D(x=PX+20+p['x'],y=p['y']-60,turn=-86+9*sin(t*22),s=p['s'],show=t<6.38)
     s.put('tautog',0,0,340,'mid',f=fish,parts=D(tail=lambda t:12*sin(t*30)),z=6,rate=30)
-    v=lambda t:ss(6.8,7.0,t)
-    one(s,'thanks',fade(flat('hand-two-fingers'),1347,1080,'y'),(340,1330),W2[0]+30,W2[1]+130,.86,f=lambda t:D(sy=max(.05,v(t)+.08*spring(t-7.0,3,4)),turn=16+7*sin((t-6.8)*9),show=t>6.8),z=5,rate=30)
+    v=lambda t:ss(6.55,6.75,t)
+    one(s,'thanks',fade(flat('hand-two-fingers'),1347,1080,'y'),(340,1330),W2[0]+30,W2[1]+130,.86,f=lambda t:D(sy=max(.05,v(t)+.08*spring(t-6.75,3,4)),turn=16+7*sin((t-6.55)*9),show=t>6.55),z=5,rate=30)
     s.cam=lambda t:(1440,mix(1160,1060,ss(.8,2.2,t)),1.1);s.save()
 
 @shot
@@ -417,15 +419,15 @@ def door_chase():
         if t<inA+.2:
             u=ss(inA-.05,inA+.2,t);return D(x=c(t)+path([(0,1500),(1.2,1760),(inA,1850)],t)[0] if t<inA else DA,y=gy-170*step(t)-150*u,turn=5*sin(t*11),sx=max(.06,1-.94*u),s=1-.15*u,show=t<inA+.19)
         if t<oB2:return D(x=DB,y=gy-150,sx=.06,show=False)
-        u=ss(oB2,oB2+.2,t);sx=path([(oB2,DB-c(oB2)),(5.2,880),(st,900),(6.75,960)],t)[0]
+        u=ss(oB2,oB2+.2,t);sx=path([(oB2,DB-c(oB2)),(5.2,820),(st,780),(6.75,760)],t)[0]
         if t<6.95:return D(x=c(t)+sx,y=gy-170*step(t)*(1-ss(6.7,6.8,t)),turn=5*sin(t*11),sx=max(.06,u),s=.85+.15*u)
-        q=t-6.95;return D(x=c(t)+960-2000*q,y=gy-150-2600*q+900*q*q,turn=-900*q,s=1-.3*q,show=q<1)
+        q=t-6.95;return D(x=c(t)+760-1600*q,y=gy-150-2600*q+900*q*q,turn=-900*q,s=1-.3*q,show=q<1)
     s.put('running-man',0,0,820,f=man,parts=D(arm=lambda t:8*sin(t*22)),z=6,rate=30)
     ax=lambda t:t>oB2+.2
     def axe(t):
-        m=man(max(t,oB2+.21));a=math.radians(m['turn']);dx,dy=560*m.get('sx',1),-730
-        return D(x=m['x']+dx*cos(a)-dy*sin(a)*1,y=m['y']+dx*sin(a)+dy*cos(a),turn=m['turn']+62+26*sin(t*11),show=ax(t) and m.get('show',True),s=m.get('s',1))
-    b=mask('axe');s.put('axe',0,0,400,(.95,.5),f=axe,z=7,rate=30)
+        m=man(max(t,oB2+.21));a=math.radians(m['turn']);dx,dy=560*m.get('sx',1),-570
+        return D(x=m['x']+dx*cos(a)-dy*sin(a)*1,y=m['y']+dx*sin(a)+dy*cos(a),turn=m['turn']+100+24*sin(t*11),show=ax(t) and m.get('show',True),s=m.get('s',1))
+    b=mask('axe');s.put('axe',0,0,400,(.97,.1),f=axe,z=7,rate=30)
     def hand(t):
         if t<inB+.2:
             u=ss(inB-.02,inB+.2,t);x=c(t)+path([(0,-300),(.9,620),(inB,DA-c(inB))],t)[0] if t<inB else DA
@@ -436,8 +438,8 @@ def door_chase():
     s.put('hand-stone-grab',0,0,1150,f=hand,z=5,flip=True,rate=30)
     # it turns round and flicks him
     fk=6.95
-    s.put('hand-ring-fingers',0,0,1000,(.95,.6),f=lambda t:D(x=c(t)+2840+1200*(1-ss(6.5,6.7,t))-260*ss(6.72,6.88,t)*0-330*ss(fk-.06,fk,t)*(1-ss(fk+.1,fk+.4,t)),y=1560,turn=10*ss(6.7,6.88,t)-26*ss(fk-.06,fk,t)*(1-ss(fk+.15,fk+.5,t))+6*sin((t-7.4)*14)*(t>7.4),sx=1,show=t>6.5),z=8,rate=30)
-    s.put('star-shaded',0,0,560,'mid',f=lambda t:D(x=c(t)+1080,y=1500,s=.4+lin(fk,fk+.14,t),turn=150*(t-fk),show=on(t,fk,fk+.2)),z=9,rate=30)
+    s.put('hand-ring-fingers',0,0,1180,(.95,.6),f=lambda t:D(x=c(t)+3060+1200*(1-ss(6.5,6.7,t))-260*ss(6.72,6.88,t)*0-330*ss(fk-.06,fk,t)*(1-ss(fk+.1,fk+.4,t)),y=1560,turn=10*ss(6.7,6.88,t)-26*ss(fk-.06,fk,t)*(1-ss(fk+.15,fk+.5,t))+6*sin((t-7.4)*14)*(t>7.4),sx=1,show=t>6.5),z=8,rate=30)
+    s.put('star-shaded',0,0,560,'mid',f=lambda t:D(x=c(t)+900,y=1500,s=.4+lin(fk,fk+.14,t),turn=150*(t-fk),show=on(t,fk,fk+.2)),z=9,rate=30)
     h=shake((inB+.24,.5),(fk,1.2));s.cam=lambda t:(1440+c(t)+h(t)[0],1080+h(t)[1],1.02);s.save()
 
 @shot
@@ -469,8 +471,8 @@ def crown_fit():
     def shrew(t):
         u=lin(m0,m1,t);return D(x=mix(380,cx-10,u),y=mix(1090,S+20,u)+arc(u,260),turn=-14+28*u if u<1 else 0,show=t>m0,**sq(.2*land(t,m1,8)+.3*land(t,cr,7)))
     s.put('kitten-playing',0,0,330,f=shrew,z=5,rate=30)
-    s.put('royal-crown',0,0,210,f=lambda t:D(x=cx-105,y=mix(-200,S-300,ss(6.35,cr,t))+20*land(t,cr,8),turn=4*sin(t*5)*(t<cr)+9*ss(cr,cr+.1,t),show=t>6.3),z=8,rate=30,name='little')
-    at(s,'hand-reach-down',(300,560),0,0,1.15,f=lambda t:D(x=cx-105,y=mix(-200,S-300,ss(6.35,cr,t))-190-1500*ss(cr+.12,7.8,t),turn=-38,show=t>6.3),z=9,rate=30,name='again')
+    s.put('royal-crown',0,0,210,f=lambda t:D(x=cx-150,y=mix(-200,S-225,ss(6.35,cr,t))+20*land(t,cr,8),turn=4*sin(t*5)*(t<cr)+9*ss(cr,cr+.1,t),show=t>6.3),z=8,rate=30,name='little')
+    at(s,'hand-reach-down',(300,560),0,0,1.15,f=lambda t:D(x=cx-150,y=mix(-200,S-225,ss(6.35,cr,t))-190-1500*ss(cr+.12,7.8,t),turn=-38,show=t>6.3),z=9,rate=30,name='again')
     dust(s,dn,cx,S+70,130,1.1);dust(s,ld,2270,G+10,200,1.4)
     h=shake((dn,.8),(ld,1.4));s.cam=lambda t:(1440+h(t)[0],1080+h(t)[1]-40*ss(1.5,2.6,t),1.04);s.save()
 
