@@ -93,6 +93,34 @@ fn folder(p: &Path) -> &Path {
     p.parent().unwrap_or(Path::new("."))
 }
 
+/// The figures of `assets/`: how many, how many of them `rigs` names, and
+/// the ones without a full line in the notices. It does not read `scenes/`.
+fn library(root: &Path, rigs: &BTreeSet<PathBuf>) -> Result<Found, String> {
+    let mut out = Found::default();
+    let notices = root.join(NOTICES);
+    let notices =
+        std::fs::read_to_string(&notices).map_err(|e| format!("{}: {e}", notices.display()))?;
+    let noted = noted(&notices);
+    let assets = root.join("assets");
+    let bad = |e: std::io::Error| format!("{}: {e}", assets.display());
+    for e in std::fs::read_dir(&assets).map_err(bad)? {
+        let dir = e.map_err(bad)?.path();
+        if !dir.is_dir() {
+            continue;
+        }
+        let name = dir
+            .file_name()
+            .map_or(String::new(), |n| n.to_string_lossy().into_owned());
+        out.figures += 1;
+        out.in_scenes += usize::from(rigs.iter().any(|r| r.starts_with(&dir)));
+        if !noted.contains(&name) {
+            out.no_notice.push(name);
+        }
+    }
+    out.no_notice.sort();
+    Ok(out)
+}
+
 /// Looks through the repo at `root`. `open` holds the rigs of the scene that
 /// is open in the app, saved or not. A scene or a rig that cannot be read is
 /// an error, because its pictures would look like spare ones.
@@ -119,29 +147,7 @@ pub fn look(root: &Path, open: &[PathBuf]) -> Result<Found, String> {
         }
     }
 
-    let mut out = Found::default();
-    let notices = root.join(NOTICES);
-    let notices =
-        std::fs::read_to_string(&notices).map_err(|e| format!("{}: {e}", notices.display()))?;
-    let noted = noted(&notices);
-    let assets = root.join("assets");
-    let bad = |e: std::io::Error| format!("{}: {e}", assets.display());
-    for e in std::fs::read_dir(&assets).map_err(bad)? {
-        let dir = e.map_err(bad)?.path();
-        if !dir.is_dir() {
-            continue;
-        }
-        let name = dir
-            .file_name()
-            .map_or(String::new(), |n| n.to_string_lossy().into_owned());
-        out.figures += 1;
-        out.in_scenes += usize::from(rigs.iter().any(|r| r.starts_with(&dir)));
-        if !noted.contains(&name) {
-            out.no_notice.push(name);
-        }
-    }
-    out.no_notice.sort();
-
+    let mut out = library(root, &rigs)?;
     // A rig directly in scenes/ (the ground, the sea) is for new scenes.
     let stock = |f: &PathBuf| folder(f) == scenes;
     let is_rig = |f: &&PathBuf| ends(f, ".rig.json");
@@ -435,7 +441,9 @@ mod tests {
     /// The rule of CLAUDE.md: a source and a licence for each picture.
     #[test]
     fn each_figure_of_the_repo_has_a_notice() {
-        let f = look(Path::new(env!("CARGO_MANIFEST_DIR")), &[]).unwrap();
+        // Other tests write scenes in scenes/ at the same time: not `look`.
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let f = library(root, &BTreeSet::new()).unwrap();
         assert!(f.figures > 1000);
         assert_eq!(f.no_notice, [""; 0]);
     }
