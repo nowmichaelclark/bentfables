@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mouse-tracks",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        170,
+        600
+      ],
+      "at": [
+        170,
+        600
+      ],
+      "z": 4
+    }
+  ]
+}

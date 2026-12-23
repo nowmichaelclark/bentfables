@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "owl-print",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        615,
+        440
+      ],
+      "at": [
+        615,
+        440
+      ],
+      "z": 4
+    }
+  ]
+}

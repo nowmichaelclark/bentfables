@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "attic-bars",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        450,
+        280
+      ],
+      "at": [
+        450,
+        280
+      ],
+      "z": 4
+    }
+  ]
+}
