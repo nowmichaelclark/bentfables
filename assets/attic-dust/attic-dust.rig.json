@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "attic-dust",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        400,
+        300
+      ],
+      "at": [
+        400,
+        300
+      ],
+      "z": 4
+    }
+  ]
+}

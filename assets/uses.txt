@@ -104,6 +104,13 @@ bg-pea-porch background none 2100 - : the porch of an old wooden house with a ta
 bg-grind-yard background none 1950 - : a yard with trees and a horse, made for the man at the grindstone
 bg-hands-place background none 2100 - : a dark room, made for the knitting hands
 bg-reader-place background none 2100 - : a plain light wall, made for the old reader
+attic-beam air
+attic-dark air
+attic-dust air
+attic-lit-1 air
+attic-lit-2 air
+attic-lit-3 air
+attic-lit-4 air
 farm-hills background across 1500 - : drawn open hills
 farm-yard background across 1640 - : a drawn yard to lay before a far view
 
