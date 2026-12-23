@@ -1,0 +1,24 @@
+{
+  "name": "bg-whittler-wall",
+  "source": {
+    "path": "~/.cache/bentfables/sources/whittler-wall.png",
+    "page": "https://www.loc.gov/pictures/item/2017763731/",
+    "author": "Lee, Russell, 1903-1986 (Library of Congress)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "62f16c3dca49c83256f888075ac7c7e57e3d0fab3b1f537ac109a0848158193e"
+  },
+  "crop": [
+    497,
+    1195,
+    4777,
+    4405
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}
