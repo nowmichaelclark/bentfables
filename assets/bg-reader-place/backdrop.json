@@ -1,0 +1,24 @@
+{
+  "name": "bg-reader-place",
+  "source": {
+    "path": "~/.cache/bentfables/sources/reader-place.png",
+    "page": "https://www.loc.gov/pictures/item/2004676226/",
+    "author": "Bundy, H.L. (Library of Congress)",
+    "licence": "Public domain",
+    "not_ai": true,
+    "sha256": "ef365ba1e7c9f05ca04f3edad3fb25224c7f4304aa299637dda6bb3b1d75ce93"
+  },
+  "crop": [
+    0,
+    0,
+    2056,
+    1542
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}

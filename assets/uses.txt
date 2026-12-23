@@ -98,6 +98,8 @@ bg-rail-fence-night background none 1950 - : split-rail fences before a farmhous
 bg-covered-bridge-night background none 1800 - : an old covered bridge in the woods, at night
 bg-whittler-wall background none 1950 - : a clapboard house wall in the sun, with a tub and a hen, made for the whittler
 bg-girl-wall background none 2000 - : an old stone and brick wall, a bright street behind it, made for the knitting girl
+bg-hands-place background none 2100 - : a dark room, made for the knitting hands
+bg-reader-place background none 2100 - : a plain light wall, made for the old reader
 farm-hills background across 1500 - : drawn open hills
 farm-yard background across 1640 - : a drawn yard to lay before a far view
 

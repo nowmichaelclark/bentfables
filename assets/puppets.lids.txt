@@ -1,8 +1,8 @@
 # Eyelids for tools/eyelid.py (B-056). One line for each eyelid:
 # FIGURE NAME PARENT Z : dx,dy : the outline of the eye, inside its dark rim
 # Points are in thousandths of the picture's width, as in puppets.spec.txt.
-# The fur comes from the same part of the same picture, dx,dy away. A number
-# after dx,dy makes it darker, for an eye in the shade (0.7).
+# The fur comes from the same part of the same picture, dx,dy away.
+# Animals and drawn figures only: never make eyelids for a photo of a real person.
 prang-rabbit lid head 8 : -20,50 : 844,240 850,232 860,229 872,229 882,234 889,242 891,252 892,260 884,263 872,264 860,262 850,256 844,248
 prang-owl lid_left head 8 : -45,58 : 383,214 400,206 425,204 448,208 460,214 462,228 459,243 452,255 440,263 425,266 408,262 396,252 387,236
 prang-owl lid_right head 8 : 45,58 : 545,218 560,208 582,204 605,206 625,212 625,228 620,243 611,256 598,265 582,266 565,260 553,248 546,234
@@ -13,5 +13,3 @@ prang-snipe lid head 8 : -22,14 : 663.0,80.0 662.1,84.0 659.5,87.4 655.6,89.7 65
 prang-woodcock lid head 8 : 0,38 : 327.0,85.0 325.6,91.1 321.7,96.3 315.9,99.8 309.0,101.0 302.1,99.8 296.3,96.3 292.4,91.1 291.0,85.0 292.4,78.9 296.3,73.7 302.1,70.2 309.0,69.0 315.9,70.2 321.7,73.7 325.6,78.9
 bear-calm lid_left head 8 : -38,12 : 216.0,226.0 214.6,231.4 210.4,235.9 204.3,238.9 197.0,240.0 189.7,238.9 183.6,235.9 179.4,231.4 178.0,226.0 179.4,220.6 183.6,216.1 189.7,213.1 197.0,212.0 204.3,213.1 210.4,216.1 214.6,220.6
 bear-calm lid_right head 8 : 40,4 : 305.0,227.0 303.6,232.4 299.4,236.9 293.3,239.9 286.0,241.0 278.7,239.9 272.6,236.9 268.4,232.4 267.0,227.0 268.4,221.6 272.6,217.1 278.7,214.1 286.0,213.0 293.3,214.1 299.4,217.1 303.6,221.6
-knitting-girl lid_left head 8 : 76,8 0.62 : 406,280 414,272 428,269 442,271 456,275 466,281 463,288 448,291 430,292 414,288
-knitting-girl lid_right head 8 : 2,22 0.74 : 488,266 497,256 510,252 524,253 535,258 540,265 533,271 518,275 503,275
