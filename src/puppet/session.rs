@@ -62,6 +62,11 @@ impl Session {
             place_drag: None,
             scaling: None,
             bg_free: false,
+            camera_on: false,
+            cam_drag: None,
+            cam_region: STAGE_W,
+            cam_region_at: [0.0, 0.0],
+            cam_light: false,
             drawn: None,
             redraws: 0,
             rate: 0.0,
@@ -93,10 +98,6 @@ impl Session {
     pub fn set_strip(&mut self, on: bool) {
         self.strip = on;
         self.drawn = None;
-    }
-    /// The keys of the scene now, with the changes that are not saved.
-    pub fn keys_json(&self) -> Vec<Value> {
-        self.doc.keys_json()
     }
     /// Goes up each time the keys change.
     pub fn keys_version(&self) -> usize {
@@ -168,8 +169,8 @@ impl Session {
         };
     }
     /// Changes the keys with `edit`, as one change for Z (B-035: the
-    /// timeline moves, deletes, pastes and eases keys). `edit` returns
-    /// the note. A pose that waits for K becomes a key first, as Tab
+    /// timeline moves, deletes, pastes and eases keys). `edit` gets the
+    /// camera keys too (`timeline_keys`), and returns the note. A pose that waits for K becomes a key first, as Tab
     /// does. Not while a take records.
     pub fn edit_keys(&mut self, edit: impl FnOnce(&mut Vec<Value>) -> String) {
         if self.take.is_some() {
@@ -178,17 +179,34 @@ impl Session {
         }
         self.keep_pose_or_say();
         self.drop_pose();
-        let mut keys = self.doc.keys_json();
+        let mut keys = self.timeline_keys();
         let before = keys.clone();
         let note = edit(&mut keys);
         if keys == before {
             self.note = note;
             return;
         }
-        self.note = match self.set_keys(before, keys) {
-            Ok(()) => format!("{note} (Z undoes it)"),
+        let snap = self.snap();
+        let (camera, keys) = Self::split_keys(keys);
+        self.note = match self.put_all(camera, keys) {
+            Ok(()) => {
+                self.undo.push(snap);
+                self.keys_version += 1;
+                self.unsaved += 1;
+                self.quit_warned = false;
+                self.scaling = None;
+                format!("{note} (Z undoes it)")
+            }
             Err(e) => format!("the keys did not change: {e}"),
         };
+    }
+    /// Puts the camera keys and the keys in the scene and on the stage.
+    fn put_all(&mut self, camera: Vec<Value>, keys: Vec<Value>) -> Result<(), String> {
+        if camera != self.doc.camera_json() {
+            self.put_camera(camera)?;
+        }
+        self.doc.set_keys_json(keys);
+        self.stage.set_keys(&self.doc.keys()?)
     }
     /// The time of the drawing on the picture, and the length of the scene.
     pub fn time(&self) -> (f32, f32) {
@@ -392,6 +410,7 @@ impl Session {
     pub(super) fn set_keys(&mut self, before: Vec<Value>, keys: Vec<Value>) -> Result<(), String> {
         self.undo.push(Snap {
             keys: before,
+            camera: self.doc.camera_json(),
             cast: self.doc.cast_json(),
             limits: self.limits_now(),
         });

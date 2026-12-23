@@ -247,13 +247,13 @@ impl Session {
         self.grain.apply(&mut self.pix);
         to_buffer(&self.pix, &mut self.buf);
         self.edges = None;
-        if self.place {
+        if self.place && !self.camera_on || self.cam_light {
             self.light_member(t);
         }
         if let Some(j) = self
             .joints
             .get(self.ji)
-            .filter(|_| self.tools && !self.place)
+            .filter(|_| self.tools && !self.place && !self.camera_on)
         {
             let (px, py) = if self.whole {
                 self.stage.origin_at(j.member, t, w)

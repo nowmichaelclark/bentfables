@@ -32,6 +32,8 @@ const NEW_FIT: f32 = 0.5;
 /// The keys and the cast at one time, for undo.
 pub struct Snap {
     pub keys: Vec<Value>,
+    /// The camera keys (B-042).
+    pub camera: Vec<Value>,
     pub cast: Vec<Value>,
     /// The limits of the joints, by rig file and joint (D34).
     pub limits: Vec<(PathBuf, String, Option<Limit>)>,
@@ -232,7 +234,7 @@ impl Session {
         self.keys_version += 1;
     }
 
-    fn picked_index(&self) -> Option<usize> {
+    pub(super) fn picked_index(&self) -> Option<usize> {
         self.stage.member(self.picked.as_deref()?)
     }
 
@@ -263,6 +265,7 @@ impl Session {
     pub(super) fn snap(&self) -> Snap {
         Snap {
             keys: self.doc.keys_json(),
+            camera: self.doc.camera_json(),
             cast: self.doc.cast_json(),
             limits: self.limits_now(),
         }
@@ -286,6 +289,9 @@ impl Session {
         };
         let cast_changed = snap.cast != self.doc.cast_json();
         self.doc.set_keys_json(snap.keys);
+        if snap.camera != self.doc.camera_json() {
+            self.put_camera(snap.camera)?;
+        }
         if cast_changed {
             self.doc.set_cast_json(snap.cast);
             self.sync_cast()?;
@@ -573,7 +579,7 @@ impl Session {
     }
 
     /// The top member under the picture point (x, y), by its pixels.
-    fn member_at(&mut self, x: f32, y: f32) -> Option<usize> {
+    pub(super) fn member_at(&mut self, x: f32, y: f32) -> Option<usize> {
         let (xi, yi) = (x as u32, y as u32);
         if xi >= self.w || yi >= self.h {
             return None;

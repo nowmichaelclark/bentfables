@@ -12,7 +12,7 @@
 //! `key_edit.rs` does the edits. Z undoes each one.
 
 use super::key_edit::{self, KeyId};
-use crate::puppet::{Channel, Session};
+use crate::puppet::{CAMERA_WHO, Channel, Session};
 use eframe::egui;
 use serde_json::{Map, Value};
 use std::collections::HashSet;
@@ -32,6 +32,10 @@ const PAD: f32 = 6.0;
 pub enum Out {
     Go(GoTo),
     Edit(Edit),
+    /// Go to a time: a click or a drag on the ruler (B-042).
+    Time(f32),
+    /// The name of the camera's row was clicked.
+    Camera,
 }
 
 /// The eases of a key, with their names on the buttons
@@ -104,10 +108,16 @@ impl Timeline {
         }
     }
 
-    /// Does what the panel asked for, on the session.
-    pub fn apply(&mut self, out: Out, s: &mut Session) {
+    /// Does what the panel asked for, on the session. True if the app
+    /// must go to Camera mode.
+    pub fn apply(&mut self, out: Out, s: &mut Session) -> bool {
         match out {
-            Out::Go(go) => go.apply(s),
+            Out::Go(go) => {
+                go.apply(s);
+                return go.who == CAMERA_WHO;
+            }
+            Out::Time(t) => s.go_to(t),
+            Out::Camera => return true,
             Out::Edit(edit) => {
                 let (at, length) = s.time();
                 let fps = s.fps();
@@ -123,11 +133,12 @@ impl Timeline {
                 }
             }
         }
+        false
     }
 
     /// The picked keys as clipboard text, kept also for a paste.
     fn copy(&mut self, ui: &egui::Ui, s: &Session) {
-        let text = key_edit::copy(&s.keys_json(), &self.sel);
+        let text = key_edit::copy(&s.timeline_keys(), &self.sel);
         self.clip = key_edit::read_clip(&text).unwrap_or_default();
         ui.ctx().copy_text(text);
     }
@@ -187,7 +198,7 @@ impl Timeline {
         let fresh =
             matches!(&self.cache, Some((v, p, _)) if *v == s.keys_version() && *p == s.scene);
         if !fresh {
-            let m = model(&s.keys_json(), &s.members(), &s.parts());
+            let m = model(&s.timeline_keys(), &s.members(), &s.parts());
             // Keys that went away (an undo, a delete) are not picked.
             let all: HashSet<&KeyId> = m
                 .iter()
@@ -211,6 +222,12 @@ impl Timeline {
         // The rows that show now.
         let mut rows: Vec<Row> = Vec::new();
         for p in &puppets {
+            if p.who == CAMERA_WHO {
+                if self.lane_shows(Lane::Camera) && !self.alone {
+                    rows.extend(p.tracks.iter().map(|tr| Row::Lane(p, tr, Lane::Camera)));
+                }
+                continue;
+            }
             let tracks: Vec<&Track> = p
                 .tracks
                 .iter()
@@ -271,7 +288,10 @@ impl Timeline {
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 1.0;
-                let ruler = self.ruler(ui, length);
+                let (ruler, time) = self.ruler(ui, length);
+                if let Some(t) = time {
+                    out = Some(Out::Time(t));
+                }
                 let lanes_x = (ruler.left(), ruler.right());
                 let per_s = (lanes_x.1 - lanes_x.0) / length;
                 let x_of =
@@ -359,6 +379,15 @@ impl Timeline {
                             let at = name.with_min_x(name.left() + 14.0);
                             if ui.put(at, egui::Button::new(text).frame(false)).clicked() {
                                 toggles.push((id, false));
+                            }
+                        }
+                        Row::Lane(_, _, Lane::Camera) => {
+                            let b = egui::Button::new(egui::RichText::new("Camera").strong())
+                                .frame(false);
+                            let at = name.shrink2(egui::vec2(2.0, 0.0));
+                            let r = ui.put(at, b);
+                            if r.on_hover_text("Choose what the viewer sees").clicked() {
+                                out = Some(Out::Camera);
                             }
                         }
                         Row::Lane(_, _, l) => {
@@ -560,7 +589,7 @@ impl Timeline {
             ui.add_enabled_ui(n > 0, |ui| {
                 ui.label("Ease:");
                 let now = if n > 0 {
-                    key_edit::ease_of(&s.keys_json(), &self.sel)
+                    key_edit::ease_of(&s.timeline_keys(), &self.sel)
                 } else {
                     None
                 };
@@ -620,16 +649,27 @@ impl Timeline {
     }
 
     /// The row of seconds above the lanes. Returns the rect of the time
-    /// axis: from 0 s at the left to the length at the right.
-    fn ruler(&self, ui: &mut egui::Ui, length: f32) -> egui::Rect {
-        let (rect, _) = ui.allocate_exact_size(
+    /// axis: from 0 s at the left to the length at the right. Also the
+    /// time under the mouse while it is held there, to go to that time.
+    fn ruler(&self, ui: &mut egui::Ui, length: f32) -> (egui::Rect, Option<f32>) {
+        // It takes no focus: Space must not click it.
+        let (rect, response) = ui.allocate_exact_size(
             egui::vec2(ui.available_width(), ROW_H),
-            egui::Sense::hover(),
+            egui::Sense::CLICK | egui::Sense::DRAG,
         );
         let axis = egui::Rect::from_min_max(
             egui::pos2(rect.left() + NAME_W + PAD, rect.top()),
             egui::pos2(rect.right() - PAD - 4.0, rect.bottom()),
         );
+        response.widget_info(|| {
+            egui::WidgetInfo::labeled(egui::Role::Slider, true, "The time: click to go there")
+        });
+        let time = (response.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_down()))
+            .then(|| ui.input(|i| i.pointer.latest_pos()))
+            .flatten()
+            .filter(|p| response.dragged() || p.x >= axis.left() - PAD)
+            .map(|p| (p.x - axis.left()) / axis.width() * length);
+        response.on_hover_text("Click or drag to go to a time");
         let painter = ui.painter();
         let colour = ui.visuals().weak_text_color();
         // A tick each second, with a number every few seconds so that the
@@ -663,7 +703,7 @@ impl Timeline {
             }
             s += 1;
         }
-        axis
+        (axis, time)
     }
 }
 
@@ -706,6 +746,8 @@ mod tests {
         ];
         let parts = vec![("s".into(), "body".into()), ("s".into(), "jaw".into())];
         let m = model(&keys, &["bg".into(), "s".into()], &parts);
+        assert_eq!(m[0].who, CAMERA_WHO, "the camera is the first row");
+        let m = &m[1..];
         assert_eq!(m.len(), 1, "a member with no parts and no keys has no row");
         let names: Vec<_> = m[0].tracks.iter().map(|t| t.part.clone()).collect();
         assert_eq!(names, [None, Some("body".into()), Some("jaw".into())]);

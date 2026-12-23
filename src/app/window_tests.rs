@@ -5,8 +5,9 @@
 //! frames in memory. `plan/tech.md` says how a later row adds a test.
 //! `window_tests/` holds the scenes that a test reads, and the tests of
 //! Claude's copy (`claude.rs`, B-039), and the tests of the joint view
-//! (`joint_view.rs`, B-037).
+//! (`joint_view.rs`, B-037) and of Camera mode (`camera.rs`, B-042).
 
+mod camera;
 mod cast;
 mod claude;
 mod joint_view;

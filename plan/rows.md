@@ -35,13 +35,6 @@ perches, flies, on water, background. A click adds the figure to the scene. `ben
 check` also gives the warnings of `tools/uses.py`. Done when 1295 figures
 scroll with no stutter on the laptop and both sides give the same list.
 
-## B-042 The camera
-
-Done: `camera`, `depth` and `pin` in the scene file (`format.md`), the
-renderer, `bent scene camera add|move|delete`, and the app plays them.
-Left: the app shows a frame that a person drags and scales, and a camera
-lane on the timeline. A background can repeat for a chase.
-
 ## B-043 Ready moves
 
 A list of moves that write plain keys: hop, land, get ready, look twice,
@@ -98,3 +91,11 @@ repeatable.
 `bent tidy` and an app page list the pictures that no scene uses and the
 figures without a line in `THIRD-PARTY-NOTICES.md`. It deletes only after
 a yes.
+
+## B-051 A background that repeats
+
+For a chase, the background goes on and on behind a runner who stays in
+the frame. Now `Shot.scroll` in `tools/shots/shot.py` does it with keys.
+One `bent scene` command, and one control in the app: the speed and the
+side. The two ends of the picture must not show a line. (It was a part
+of B-042.)

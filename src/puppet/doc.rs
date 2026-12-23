@@ -52,6 +52,31 @@ impl SceneDoc {
         self.root["cast"] = Value::Array(cast);
     }
 
+    pub fn camera_json(&self) -> Vec<Value> {
+        match self.root.get("camera") {
+            Some(Value::Array(a)) => a.clone(),
+            _ => Vec::new(),
+        }
+    }
+
+    /// No keys take the field away, as `bent scene camera delete` does.
+    pub fn set_camera_json(&mut self, camera: Vec<Value>) {
+        if camera.is_empty()
+            && let Some(o) = self.root.as_object_mut()
+        {
+            o.shift_remove("camera");
+        } else {
+            self.root["camera"] = Value::Array(camera);
+        }
+    }
+
+    pub fn camera(&self) -> Result<Vec<format::CameraKey>, String> {
+        self.camera_json()
+            .into_iter()
+            .map(|v| serde_json::from_value(v).map_err(|e| format!("a camera key: {e}")))
+            .collect()
+    }
+
     /// The cast members, read as the renderer reads them.
     pub fn cast(&self) -> Result<Vec<format::Member>, String> {
         self.cast_json()

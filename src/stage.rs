@@ -209,6 +209,14 @@ impl Stage {
         Ok(())
     }
 
+    /// Puts a new camera in the scene, for each member (B-042).
+    pub fn set_camera(&mut self, camera: Camera) {
+        self.camera = Arc::new(camera);
+        for m in &mut self.cast {
+            m.cam = self.camera.clone();
+        }
+    }
+
     /// The index of a cast member in `cast`.
     pub fn member(&self, name: &str) -> Option<usize> {
         self.cast.iter().position(|m| m.name == name)

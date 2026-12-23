@@ -88,12 +88,7 @@ when the sources changed and then opens the app.
   app rows (limits, crop, brush, cast) stay small. It draws with the graphics card
   and needs no web browser. On Wayland it runs in XWayland, as the
   puppet window does. Not wgpu: more crates and a longer build for no
-  gain here. Not Slint, iced or GTK: egui is the smallest step from the
-  minifb puppet window, and it is pure Rust.
-- **Cost.** 195 new crates, 40.9 MB of downloads (cargo also fetches the
-  Windows and Mac crates, but it does not build them). The first release
-  build of the new crates took 3 min 37 s with 2 jobs and a peak of
-  0.87 GB.
+  gain here.
 - **One puppet engine.** `puppet::Session` holds the scene, the keys,
   the limits and the picture. It takes plain input (`Act`, the held keys,
   the mouse height). `bent puppet` (minifb) and the app both drive it,
@@ -166,6 +161,11 @@ when the sources changed and then opens the app.
   auto-key across. `Session::same_as_file` tells the app's own save from
   a change by Claude. An idle window looks again each 0.5 s
   (`request_repaint_after`). The tests are in `window_tests/claude.rs`.
+- **Camera mode** (B-042) is `puppet/camera.rs`, `camera_panel.rs` and the
+  frame in `view.rs`. The stage's view takes the camera back out, so the
+  stage stands still and the frame moves. The timeline gets the camera
+  keys as keys of "the camera" (`Session::timeline_keys`), so its edits
+  work on them.
 
 ## Window tests (B-033)
 
@@ -178,7 +178,7 @@ its "Done when" can then be tested without Mikey.
   only, so it is not in `bent`. It has no default features: no GPU, no
   real window and no pictures of the window. egui runs the frames in
   memory. It gives the AccessKit tree, and the test finds each widget in
-  it by its text. Its 5 new crates are about 230 KB of downloads. The
+  it by its text. The
   `eframe` feature is not used: it pulls in about 70 more crates (D-Bus,
   Windows) for no gain.
 - **Cost.** The B-030 test takes 2.2 s and at most 40 MB of RAM
@@ -231,6 +231,7 @@ about 800 lines. When a file gets bigger, split it in the same way.
 | `draw.rs` | The picture: the still layers, the highlight, the limit lines, the key strip, the time bar, and `Session::draw`. |
 | `doc.rs` | `SceneDoc` (load and save the scene file) and the joints that can move. |
 | `window.rs` | `bent puppet`: the minifb window, its keys, and `--bench`. |
+| `camera.rs` | Camera mode (B-042): the frame, the marks, the depth. |
 | `cast/mod.rs` | Cast work (B-019): add, move, scale, reorder and remove the puppets. `remove_member_json` is the one rule for a removal, for the app and `bent scene`. |
 | `cast/tests.rs` | The tests of cast work. |
 | `tests.rs` | The tests of the puppet engine. |
