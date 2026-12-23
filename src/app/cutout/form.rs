@@ -126,6 +126,8 @@ impl Editor {
             &mut self.source.not_ai,
             "I checked: the photo is not AI-made (D6)",
         );
+        ui.checkbox(&mut self.ink, "It is an ink drawing on clear paper")
+            .on_hover_text("The white inside of the drawing stays white. No model runs");
         let name = self.name.trim();
         if good_name(name) {
             ui.small(format!("Makes assets/{name}/"));
@@ -204,6 +206,15 @@ impl Editor {
             }
         });
         ui.separator();
+        ui.checkbox(&mut self.ink, "It is an ink drawing on clear paper")
+            .on_hover_text("The white inside of the drawing stays white. No model runs");
+        if self.ink {
+            ui.add(egui::Slider::new(&mut self.gap, 0..=20).text("close gaps"))
+                .on_hover_text(
+                    "If the inside of the figure goes away, its outline is open: move this up. \
+                     If the space between the legs fills, move it down",
+                );
+        }
         let again = if self.model.is_some() {
             "Find the figure again (the strokes stay)"
         } else {
@@ -249,6 +260,18 @@ impl Editor {
                 self.cut_parts(root);
             }
         });
+        if let Some((t, faults)) = &self.poses {
+            ui.separator();
+            ui.strong("The joints: at rest, lowest, highest");
+            let w = ui.available_width();
+            ui.image((t.id(), egui::vec2(w, w / 3.0)));
+            if faults.is_empty() {
+                ui.label("No faults found.");
+            }
+            for f in faults {
+                ui.colored_label(egui::Color32::from_rgb(230, 120, 40), f);
+            }
+        }
         let rig = self.rig(root)?;
         let add = egui::Button::new("Add the puppet to the scene");
         if ui.add_enabled(idle, add).clicked() {

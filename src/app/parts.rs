@@ -74,6 +74,9 @@ pub struct Part {
     pub z: f64,
     /// The patch under the part, if it was cut out of the part below.
     pub patch: Patch,
+    /// What the part takes from the rest: its outline without the round
+    /// end at the joint (B-049). A new outline drops it.
+    pub hole: Option<Vec<(f64, f64)>>,
     /// The part as cut.json has it, for the fields the app does not edit.
     pub kept: Map<String, Value>,
 }
@@ -82,6 +85,8 @@ pub struct Part {
 pub enum Tool {
     Outline,
     Pin,
+    /// Two clicks, on both sides of the joint (B-049).
+    Joint,
 }
 
 pub struct Parts {
@@ -93,6 +98,8 @@ pub struct Parts {
     saved: Vec<Part>,
     /// The point that the mouse drags (part, point), or the pin (None).
     drag: Option<Option<usize>>,
+    /// The first click of the joint tool.
+    joint: Option<(f64, f64)>,
     /// The limits that the rig has, by part name, to show them.
     pub limits: Vec<(String, String)>,
     /// The patches of the last cut: the part above the hole, and the grey.
@@ -142,6 +149,7 @@ impl Parts {
                 outline,
                 z: p["z"].as_f64().unwrap_or(i as f64),
                 patch: Patch::from_json(&p["patch"]),
+                hole: None,
                 kept: obj.clone(),
             });
         }
@@ -153,6 +161,7 @@ impl Parts {
                 outline: Outline::Rest,
                 z: 0.0,
                 patch: Patch::Picked,
+                hole: None,
                 kept: Map::new(),
             });
         }
@@ -163,6 +172,7 @@ impl Parts {
             tool: Tool::Outline,
             undo: Vec::new(),
             drag: None,
+            joint: None,
             limits: Vec::new(),
             patches: Vec::new(),
         }
@@ -229,7 +239,11 @@ impl Parts {
                         pts.iter().map(|&(x, y)| json!([int(x), int(y)])).collect();
                     let new = Value::Array(new);
                     // The hole belongs to the old outline.
-                    if p.kept.get("polygon") != Some(&new) {
+                    if let Some(h) = &p.hole {
+                        let h: Vec<Value> =
+                            h.iter().map(|&(x, y)| json!([int(x), int(y)])).collect();
+                        set("hole", Some(Value::Array(h)));
+                    } else if p.kept.get("polygon") != Some(&new) {
                         set("hole", None);
                     }
                     set("polygon", Some(new));
@@ -347,6 +361,7 @@ impl Parts {
             outline: Outline::Points(Vec::new()),
             z: z.floor(),
             patch: Patch::Picked,
+            hole: None,
             kept: Map::new(),
         });
         self.sel = self.list.len() - 1;
@@ -394,12 +409,17 @@ impl Parts {
     pub fn form(&mut self, ui: &mut egui::Ui, idle: bool) {
         ui.horizontal(|ui| {
             ui.radio_value(&mut self.tool, Tool::Outline, "Outline (O)");
+            ui.radio_value(&mut self.tool, Tool::Joint, "Joint (J)");
             ui.radio_value(&mut self.tool, Tool::Pin, "Pin (P)");
         });
         ui.small(match self.tool {
             Tool::Outline => {
                 "Left button: add a point, or drag a point. A press on a line \
                  puts a new point in it. Right button: delete a point."
+            }
+            Tool::Joint => {
+                "Draw the outline of the part first. Then click on the two sides of the \
+                 joint, such as both sides of a neck. The part gets a round end and its pin."
             }
             Tool::Pin => "Left button: put the pin of the joint here. A part turns on its pin.",
         });
@@ -608,6 +628,9 @@ impl Parts {
 
     /// Keys of the parts step.
     pub fn keys(&mut self, ui: &egui::Ui) {
+        if ui.input(|i| i.key_pressed(egui::Key::J)) {
+            self.tool = Tool::Joint;
+        }
         let (o, p, tab, z) = ui.input(|i| {
             (
                 i.key_pressed(egui::Key::O),
@@ -667,6 +690,7 @@ impl Parts {
                         && k < pts.len()
                     {
                         pts[k] = q;
+                        p.hole = None;
                     }
                 }
             }
@@ -692,6 +716,21 @@ impl Parts {
                 self.list[self.sel].pin = Some(to_picture(m));
                 self.drag = Some(None);
             }
+            Tool::Joint if pressed_l => {
+                let q = to_picture(m);
+                match self.joint.take() {
+                    None => self.joint = Some(q),
+                    Some(a) => {
+                        if let Some((all, hole, pin)) = with_joint(&pts, a, q) {
+                            self.keep();
+                            let part = &mut self.list[self.sel];
+                            part.outline = Outline::Points(all);
+                            part.hole = Some(hole);
+                            part.pin = Some(pin);
+                        }
+                    }
+                }
+            }
             Tool::Outline if pressed_l => {
                 if !matches!(part.outline, Outline::Points(_)) {
                     return;
@@ -711,6 +750,7 @@ impl Parts {
                         if let Outline::Points(v) = &mut self.list[self.sel].outline {
                             v.insert(at, to_picture(m));
                         }
+                        self.list[self.sel].hole = None;
                         at
                     }
                 };
@@ -722,6 +762,7 @@ impl Parts {
                     if let Outline::Points(v) = &mut self.list[self.sel].outline {
                         v.remove(k);
                     }
+                    self.list[self.sel].hole = None;
                 }
             }
             _ => {}
@@ -735,6 +776,10 @@ impl Parts {
     /// Draws the outlines, the points and the pins.
     pub fn paint(&self, p: &egui::Painter, to_screen: &dyn Fn((f64, f64)) -> egui::Pos2) {
         let dark = egui::Stroke::new(3.5, egui::Color32::from_black_alpha(160));
+        if let Some(a) = self.joint {
+            let c = Self::colour(self.sel);
+            p.circle_filled(to_screen(a), 5.0, c);
+        }
         for (i, part) in self.list.iter().enumerate() {
             let c = Self::colour(i);
             let sel = i == self.sel;
@@ -785,6 +830,65 @@ impl Parts {
             }
         }
     }
+}
+
+/// The outline, what it takes from the rest, and the pin.
+type Joint = (Vec<(f64, f64)>, Vec<(f64, f64)>, (f64, f64));
+
+/// An outline with a joint (B-049): the outline up to the line from `a` to
+/// `b`, with a half circle past it, so that no gap opens when the part
+/// turns. Returns the outline, the same without the round end (what it
+/// takes from the rest), and the pin in the middle. None: the line does
+/// not cross the outline.
+fn with_joint(pts: &[(f64, f64)], a: (f64, f64), b: (f64, f64)) -> Option<Joint> {
+    let long = (b.0 - a.0).hypot(b.1 - a.1);
+    if pts.len() < 3 || long < 2.0 {
+        return None;
+    }
+    // How far a point is to one side of the line.
+    let side = |p: (f64, f64)| ((b.0 - a.0) * (p.1 - a.1) - (b.1 - a.1) * (p.0 - a.0)) / long;
+    // The part is on the side where more of it reaches out.
+    let far = |s: f64| pts.iter().map(|&p| side(p) * s).fold(0.0, f64::max);
+    let s = if far(1.0) >= far(-1.0) { 1.0 } else { -1.0 };
+    // The longest run of points on that side.
+    let n = pts.len();
+    let on = |i: usize| side(pts[i % n]) * s > 0.0;
+    if (0..n).all(on) {
+        return None;
+    }
+    let mut best: Vec<(f64, f64)> = Vec::new();
+    for i in (0..n).filter(|&i| on(i) && !on(i + n - 1)) {
+        let run: Vec<_> = (i..i + n)
+            .take_while(|&k| on(k))
+            .map(|k| pts[k % n])
+            .collect();
+        if run.len() > best.len() {
+            best = run;
+        }
+    }
+    let near = |p: (f64, f64), q: (f64, f64)| (p.0 - q.0).hypot(p.1 - q.1);
+    let (first, last) = (*best.first()?, *best.last()?);
+    // It starts at the end of the joint that is nearer to its first point.
+    let (from, to) = if near(first, a) + near(last, b) <= near(first, b) + near(last, a) {
+        (a, b)
+    } else {
+        (b, a)
+    };
+    let mut hole = vec![from];
+    hole.extend(best);
+    hole.push(to);
+    let pin = ((a.0 + b.0) / 2.0, (a.1 + b.1) / 2.0);
+    let start = (to.1 - pin.1).atan2(to.0 - pin.0);
+    // Round the back, away from the part.
+    let back = start + std::f64::consts::FRAC_PI_2;
+    let there = (pin.0 + back.cos() * 10.0, pin.1 + back.sin() * 10.0);
+    let step = if side(there) * s < 0.0 { 1.0 } else { -1.0 } * std::f64::consts::PI / 12.0;
+    let mut all = hole.clone();
+    all.extend((1..12).map(|i| {
+        let t = start + step * f64::from(i);
+        (pin.0 + long / 2.0 * t.cos(), pin.1 + long / 2.0 * t.sin())
+    }));
+    Some((all, hole, pin))
 }
 
 /// The distance from `m` to the line from `a` to `b`, on the screen.

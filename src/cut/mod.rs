@@ -45,10 +45,12 @@ pub(crate) mod bigger;
 pub(crate) mod brush;
 pub mod font;
 pub(crate) mod fringe;
+pub(crate) mod ink;
 pub(crate) mod limits;
 mod parts;
 pub(crate) mod patch;
 pub(crate) mod pil;
+mod poses;
 mod props;
 mod sheet;
 
@@ -65,10 +67,12 @@ pub const USAGE: &str = "\
 usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
                    --author TEXT --what TEXT --not-ai
        bent cut mask <figure> [--grid PX] [--size 512|1024]
+       bent cut ink <figure> [--gap PX]
        bent cut preview <figure> [--grid PX]
        bent cut parts <figure>
        bent cut limits <figure>
        bent cut sheet <figure>
+       bent cut poses <figure>
        bent cut props <figure> [--part NAME]
        bent cut bigger <figure> --picture FILE
        bent cut fit <figure> <scene> --was WxH
@@ -77,11 +81,16 @@ usage: bent cut new <figure> --picture FILE --licence LICENCE --page URL
           no parts yet) and a row in THIRD-PARTY-NOTICES.md. The licence
           flags are the same as for bent backdrop.
   mask    find the figure: write mask.png and preview.png
+  ink     the same for an ink drawing on clear paper, with no model: the
+          paper goes away from the edge up to the ink. --gap closes gaps
+          in the outline (default 4: more fills the space between legs)
   preview write preview.png again, with the strokes of brush.json
   parts   cut the parts of cut.json: write parts/*.png and <figure>.rig.json
   limits  Claude's first limits (D16): a limit for each joint that has
           none, from its name, in the rig and in plan/limits-log.md
   sheet   write sheet.png to check the cut
+  poses   write poses.png: the puppet at rest and at its limits, and print
+          its faults
   props   write props/<part>.rig.json: one prop rig (one part) for each
           picture part. --part NAME names that one part (the leaves use leaf)
   bigger  move the figure to a bigger copy of its picture (B-029): scale
@@ -145,9 +154,10 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
     let mut it = args.into_iter();
     let cmd = it
         .next()
-        .ok_or("give new, mask, preview, parts, limits, sheet, props, bigger or fit")?;
+        .ok_or("give new, mask, ink, preview, parts, limits, sheet, poses, props, bigger or fit")?;
     let (mut figure, mut grid, mut size) = (None, 250usize, 512usize);
     let (mut picture, mut was, mut scene) = (None, None, None);
+    let mut gap = 4usize;
     let mut part_name: Option<String> = None;
     let mut source = crate::backdrop::Source::default();
     while let Some(a) = it.next() {
@@ -171,6 +181,13 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
                     .and_then(|v| v.parse().ok())
                     .ok_or("--size needs 512 or 1024")?
             }
+            "--gap" => {
+                gap = it
+                    .next()
+                    .and_then(|v| v.parse().ok())
+                    .filter(|g| *g <= 40)
+                    .ok_or("--gap needs a number from 0 to 40")?
+            }
             "--was" => was = Some(it.next().ok_or("--was needs W x H")?),
             "--part" => part_name = Some(it.next().ok_or("--part needs a name")?),
             "-h" | "--help" => return Err(String::new()),
@@ -191,6 +208,8 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
     match cmd.as_str() {
         "new" => cmd_new(&figure, &picture.ok_or("give --picture FILE")?, &source),
         "mask" => cmd_mask(&figure, grid, size),
+        "ink" => ink::cmd_ink(&figure, gap, grid),
+        "poses" => poses::cmd_poses(&figure),
         "preview" => cmd_preview(&figure, grid),
         "parts" => cmd_parts(&figure),
         "limits" => limits::cmd_limits(&figure),
@@ -272,8 +291,13 @@ pub(crate) fn decode(bytes: &[u8]) -> Result<Img, String> {
     Ok(match img.ch {
         3 => img,
         1 => img.to_rgb(),
+        // Clear parts lie on white paper.
         2 => Img {
-            data: img.data.chunks_exact(2).flat_map(|p| [p[0]; 3]).collect(),
+            data: img
+                .data
+                .chunks_exact(2)
+                .flat_map(|p| [on_white(p[0], p[1]); 3])
+                .collect(),
             ch: 3,
             ..img
         },
@@ -281,12 +305,18 @@ pub(crate) fn decode(bytes: &[u8]) -> Result<Img, String> {
             data: img
                 .data
                 .chunks_exact(4)
-                .flat_map(|p| [p[0], p[1], p[2]])
+                .flat_map(|p| [0, 1, 2].map(|c| on_white(p[c], p[3])))
                 .collect(),
             ch: 3,
             ..img
         },
     })
+}
+
+/// A grey or a colour with an alpha, on white.
+fn on_white(v: u8, alpha: u8) -> u8 {
+    let (v, a) = (u32::from(v), u32::from(alpha));
+    ((v * a + 255 * (255 - a) + 127) / 255) as u8
 }
 
 fn read_png(bytes: &[u8]) -> Result<Img, String> {
@@ -426,7 +456,12 @@ fn run_model(model: &Path, spec: &Model, small: &Img, size: usize) -> Result<Img
 }
 
 fn cmd_mask(figure_dir: &Path, grid: usize, size: usize) -> Result<(), String> {
-    let cut = read_json(&figure_dir.join("cut.json"))?;
+    let mut cut = read_json(&figure_dir.join("cut.json"))?;
+    // It was cut as an ink drawing before (`ink.rs`): the fringe step is on
+    // again.
+    let was_ink = cut["options"]["mask"]
+        .as_str()
+        .is_some_and(|m| m.starts_with("fill"));
     let img = load_source(&cut, figure_dir)?;
     let spec = model_spec(size).ok_or("--size is 512 or 1024")?;
     let model = home().join(".cache/bentfables/models").join(spec.file);
@@ -443,6 +478,11 @@ fn cmd_mask(figure_dir: &Path, grid: usize, size: usize) -> Result<(), String> {
     let m = run_model(&model, &spec, &small, size)?;
     let m = pil::resize(&m, img.w, img.h, Filter::Bicubic);
     write_png(&figure_dir.join("mask.png"), &m)?;
+    if was_ink && let Some(o) = cut["options"].as_object_mut() {
+        o.shift_remove("mask");
+        o.shift_remove("fringe");
+        crate::backdrop::write_json(&figure_dir.join("cut.json"), &cut)?;
+    }
     let strokes = brush::read(figure_dir)?;
     let mut fixed = m;
     brush::apply(&mut fixed, &strokes);

@@ -76,6 +76,8 @@ enum Show {
 enum Kind {
     New,
     Mask,
+    Ink,
+    Poses,
     Preview,
     Parts,
     Limits,
@@ -116,6 +118,12 @@ pub struct Editor {
     r: f64,
     show: Show,
     fringe: Option<Fringe>,
+    /// An ink drawing on clear paper: no model (B-049). With the gap in
+    /// its outline that is closed.
+    ink: bool,
+    gap: usize,
+    /// The puppet at its limits, and its faults (B-049).
+    poses: Option<(egui::TextureHandle, Vec<String>)>,
     /// 1 fits the photo in the view. The centre of the view in small px.
     zoom: f32,
     centre: egui::Pos2,
@@ -175,6 +183,9 @@ impl Editor {
             r: (long as f64 * BRUSH_OF_SIDE).round().max(2.0),
             show: Show::Mask,
             fringe: Fringe::from_json(&serde_json::Value::Null, long),
+            ink: false,
+            gap: 4,
+            poses: None,
             zoom: 1.0,
             pan: None,
             texture: None,
@@ -255,6 +266,9 @@ impl Editor {
         let mut ed = Editor::blank(dir, &rgb);
         drop(rgb);
         ed.fringe = Fringe::from_json(&cut["options"]["fringe"], ed.w.max(ed.h));
+        ed.ink = cut["options"]["mask"]
+            .as_str()
+            .is_some_and(|m| m.starts_with("fill"));
         let rel = dir.strip_prefix(root).unwrap_or(dir);
         ed.rel = Some(rel.display().to_string());
         ed.name = dir
@@ -407,6 +421,8 @@ impl Editor {
                 self.line = Some(
                     match kind {
                         Kind::New => "making the figure folder ...",
+                        Kind::Ink => "taking the paper away ...",
+                        Kind::Poses => "testing the joints ...",
                         Kind::Mask => "finding the figure (about 10 s) ...",
                         Kind::Preview => "writing preview.png ...",
                         Kind::Parts => "cutting the parts (about 10 s) ...",
@@ -446,6 +462,11 @@ impl Editor {
     fn find(&mut self, root: &Path) {
         let Some(rel) = self.rel.clone() else { return };
         self.error = None;
+        if self.ink {
+            let gap = self.gap.to_string();
+            let args = vec!["ink".into(), rel, "--gap".into(), gap];
+            return self.run(root, Kind::Ink, args);
+        }
         self.run(root, Kind::Mask, vec!["mask".into(), rel]);
     }
 
@@ -532,7 +553,7 @@ impl Editor {
         }
         let kind = job.kind;
         self.job = None;
-        self.line = None;
+        let line = self.line.take();
         if !status.success() {
             let first = err
                 .lines()
@@ -562,7 +583,12 @@ impl Editor {
                 }
                 self.find(root);
             }
-            Kind::Mask => {
+            Kind::Mask | Kind::Ink => {
+                // An ink drawing has no fringe step.
+                self.fringe = match self.ink {
+                    true => None,
+                    false => Fringe::from_json(&serde_json::Value::Null, self.w.max(self.h)),
+                };
                 match self.load_mask(root) {
                     Ok(()) => self.line = Some(
                         "The red part is not the figure. Fix the edge with the brush, then Save."
@@ -610,9 +636,34 @@ impl Editor {
                      guess (D16). Change it in Puppet mode: drag a yellow line.{patches}",
                     self.rel.as_deref().unwrap_or("")
                 ));
+                let rel = self.rel.clone().unwrap_or_default();
+                let line = self.line.take();
+                self.run(root, Kind::Poses, vec!["poses".into(), rel]);
+                self.line = line;
+            }
+            Kind::Poses => {
+                let png = self.dir(root).map(|d| d.join("poses.png"));
+                let img = png.and_then(|p| picture_of(&p));
+                let faults = out
+                    .lines()
+                    .filter_map(|l| l.strip_prefix("fault: "))
+                    .map(String::from)
+                    .collect();
+                self.poses = img.map(|i| {
+                    let t = ctx.load_texture("poses", i, egui::TextureOptions::LINEAR);
+                    (t, faults)
+                });
+                // The line of the cut stays.
+                self.line = line;
             }
         }
     }
+}
+
+/// A PNG file as a picture for the panel.
+fn picture_of(png: &Path) -> Option<egui::ColorImage> {
+    let i = decode(&std::fs::read(png).ok()?).ok()?;
+    Some(egui::ColorImage::from_rgb([i.w, i.h], &i.data))
 }
 
 /// The figure name from a file name: up to three words, no numbers alone,

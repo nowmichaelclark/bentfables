@@ -92,6 +92,7 @@ fn the_parts_step_writes_cut_json_and_the_cut_sets_first_limits() {
         ]),
         z: 1.0,
         patch: Default::default(),
+        hole: None,
         kept: serde_json::Map::new(),
     });
     assert!(ed.unsaved());
@@ -238,4 +239,19 @@ fn a_failed_commons_job_says_why() {
     assert_eq!(e, "not filled in: Commons has no file \"File:X.jpg\"");
     let f = read_result(true, "{\"page\":\"p\",\"width\":3}\n", "").unwrap();
     assert_eq!((f.page.as_str(), f.width), ("p", 3));
+}
+
+/// The pose test is a PNG with an alpha: the panel must read it (B-049).
+#[test]
+fn the_panel_reads_the_picture_of_the_poses() {
+    let png = std::env::temp_dir().join(format!("bent-poses-{}.png", std::process::id()));
+    let mut p = tiny_skia::Pixmap::new(30, 10).unwrap();
+    p.fill(tiny_skia::Color::from_rgba8(150, 160, 170, 255));
+    p.save_png(&png).unwrap();
+    let i = picture_of(&png).unwrap();
+    assert_eq!(
+        (i.resolution(), i.pixels()[0]),
+        ([30, 10], egui::Color32::from_rgb(150, 160, 170))
+    );
+    std::fs::remove_file(png).unwrap();
 }
