@@ -11069,5 +11069,15 @@
   "url": "https://tile.loc.gov/storage-services/master/pnp/fsa/8a23000/8a23200/8a23204u.tif",
   "crop": "one pod of the bowl, cut by hand points",
   "alpha": true
+ },
+ "web-orb": {
+  "picture": "~/.cache/bentfables/sources/puppets/web-orb.png",
+  "page": "https://www.inaturalist.org/observations/373827706",
+  "author": "an iNaturalist observer (no rights reserved)",
+  "what": "orb web with its spider, photo 683221573",
+  "licence": "CC0",
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/683221573/original.jpg",
+  "crop": "0 0 1 1, then tools/web_key.py",
+  "alpha": true
  }
 }

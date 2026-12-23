@@ -1,0 +1,16 @@
+{
+  "figure": "web-orb",
+  "source": {
+    "path": "~/.cache/bentfables/sources/web-orb-flat.png",
+    "page": "https://www.inaturalist.org/observations/373827706",
+    "author": "an iNaturalist observer (no rights reserved)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "6ac24f3476714f4234c30ed8e959167f6401a8201642b0309658c0c384a77820"
+  },
+  "options": {
+    "mask": "alpha",
+    "fringe": false
+  },
+  "parts": []
+}
