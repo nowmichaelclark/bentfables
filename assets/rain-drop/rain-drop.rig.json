@@ -1,0 +1,7 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rain-drop",
+  "parts": [
+    { "name": "body", "file": "parts/body.png", "pin": [46, 140], "at": [46, 140], "z": 0 }
+  ]
+}

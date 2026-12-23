@@ -1,14 +1,23 @@
-//! Ready moves in the app (B-043). The Moves window tries a move on the
-//! picked figure: the keys go into the scene at once, a new strength or
+//! Ready moves (B-043) and effects (B-047) in the app. The Moves window
+//! tries a move on the picked figure, and the Effects window an effect: the keys go into the scene at once, a new strength or
 //! length writes them again, and all of it is one change for Z.
 
 use super::*;
+use crate::effects;
 use crate::moves::{self, Do};
 
-/// A move that a person tries: what it is, and the scene before it.
+/// What a person tries.
+#[derive(Clone)]
+enum What {
+    /// A move of a figure.
+    Move(String, Do),
+    Effect(effects::Do),
+}
+
+/// What a person tries, and the scene before it.
 pub struct Try {
-    who: String,
-    what: Do,
+    what: What,
+    start: f32,
     end: f32,
     keys: Vec<Value>,
     cast: Vec<Value>,
@@ -25,24 +34,49 @@ impl Session {
         self.joints.get(self.ji).map(|j| j.who.clone())
     }
 
-    /// The move that a person tries now, if nothing else changed.
-    pub fn trying(&self) -> Option<&Do> {
+    /// What a person tries now, if nothing else changed.
+    fn now(&self) -> Option<&What> {
         let t = self.trying.as_ref()?;
-        (t.version == self.keys_version && self.move_figure().as_ref() == Some(&t.who))
-            .then_some(&t.what)
+        (t.version == self.keys_version).then_some(&t.what)
+    }
+
+    /// The move that a person tries now.
+    pub fn trying(&self) -> Option<&Do> {
+        match self.now()? {
+            What::Move(who, d) if self.move_figure().as_ref() == Some(who) => Some(d),
+            _ => None,
+        }
+    }
+
+    /// The effect that a person tries now.
+    pub fn trying_effect(&self) -> Option<&effects::Do> {
+        match self.now()? {
+            What::Effect(d) => Some(d),
+            _ => None,
+        }
     }
 
     /// Writes move `d` of the picked figure into the scene, in place of
     /// the one that is tried now, and plays it.
     pub fn try_move(&mut self, d: Do) {
-        if self.take.is_some() {
-            return;
-        }
         let Some(who) = self.move_figure() else {
             self.note = "pick a figure first".into();
             return;
         };
         let again = self.trying().is_some();
+        self.try_this(What::Move(who, d), again);
+    }
+
+    /// The same for an effect.
+    pub fn try_effect(&mut self, d: effects::Do) {
+        let again = self.trying_effect().is_some();
+        self.try_this(What::Effect(d), again);
+    }
+
+    fn try_this(&mut self, what: What, again: bool) {
+        if self.take.is_some() {
+            return;
+        }
         if !again {
             self.trying = None;
             self.keep_pose_or_say();
@@ -54,15 +88,32 @@ impl Session {
             None => (self.doc.keys_json(), self.doc.cast_json()),
         };
         let before = (keys.clone(), cast.clone());
-        let target = moves::Target {
-            scene: &self.scene,
-            cast: &mut cast,
-            keys: &mut keys,
-            length: self.stage.length,
-            fps: self.fps,
+        let done = match &what {
+            What::Move(who, d) => {
+                let target = moves::Target {
+                    scene: &self.scene,
+                    cast: &mut cast,
+                    keys: &mut keys,
+                    length: self.stage.length,
+                    fps: self.fps,
+                };
+                moves::apply(target, who, d).map(|end| (d.t, end, format!("{who}: {}", d.word)))
+            }
+            What::Effect(d) => self.doc.camera().and_then(|camera| {
+                let target = effects::Target {
+                    root: &crate::app::root_of(&self.scene),
+                    scene: &self.scene,
+                    cast: &mut cast,
+                    keys: &mut keys,
+                    camera: &camera,
+                    length: self.stage.length,
+                    fps: self.fps,
+                };
+                effects::add(target, d).map(|l| (d.from, d.from + 3.0, format!("added {l}")))
+            }),
         };
-        let end = match moves::apply(target, &who, &d) {
-            Ok(end) => end,
+        let (start, end, note) = match done {
+            Ok(done) => done,
             Err(e) => {
                 self.trying = old;
                 self.note = e;
@@ -79,35 +130,78 @@ impl Session {
         self.doc.set_cast_json(cast);
         let picked = self.picked.clone();
         if let Err(e) = self.sync_cast() {
-            self.note = format!("the move did not work: {e}");
+            self.note = format!("it did not work: {e}");
             return;
         }
         self.picked = picked;
-        self.note = format!("{who}: {} (Z undoes it)", d.word);
-        let t = d.t;
+        self.note = format!("{note} (Z undoes it)");
         self.trying = Some(Try {
-            who,
-            what: d,
+            what,
+            start,
             end,
             keys: before.0,
             cast: before.1,
             version: self.keys_version,
         });
-        self.play_move(t);
+        self.play_try();
     }
 
-    /// Plays the move that is tried, from a little before it.
-    fn play_move(&mut self, t: f32) {
+    /// The effects of the scene (`effects::list`).
+    pub fn effects(&self) -> Vec<String> {
+        effects::list(&self.doc.cast_json())
+    }
+
+    /// Takes the effect `label` out of the scene. Z puts it back.
+    pub fn remove_effect(&mut self, label: &str) {
+        let (mut cast, mut keys) = (self.doc.cast_json(), self.doc.keys_json());
+        if let Err(e) = effects::remove(&mut cast, &mut keys, label) {
+            self.note = e;
+            return;
+        }
+        self.undo.push(self.snap());
+        self.unsaved += 1;
+        self.quit_warned = false;
+        self.scaling = None;
+        self.trying = None;
+        self.doc.set_cast_json(cast);
+        self.doc.set_keys_json(keys);
+        self.note = match self.sync_cast() {
+            Ok(()) => format!("removed {label} (Z puts it back)"),
+            Err(e) => format!("not removed: {e}"),
+        };
+    }
+
+    /// Where the feet of the picked figure are now, on the stage. A new
+    /// effect at one place starts there.
+    pub fn feet(&self) -> [f32; 2] {
+        let middle = [1440.0, 1700.0];
+        let Some(mi) = self.move_figure().and_then(|w| self.stage.member(&w)) else {
+            return middle;
+        };
+        let m = &self.stage.cast[mi];
+        let Some(b) = m.bounds(self.t).filter(|_| m.z >= 0) else {
+            return middle;
+        };
+        // From the frame back to the stage.
+        let mut p = [tiny_skia::Point::from_xy((b[0] + b[2]) / 2.0, b[3])];
+        if let Some(back) = m.cam.view(self.t, 1.0).invert() {
+            back.map_points(&mut p);
+        }
+        [p[0].x.round(), p[0].y.round()]
+    }
+
+    /// Plays what is tried, from a little before it.
+    fn play_try(&mut self) {
         let Some(m) = &self.trying else { return };
         let last = (self.stage.length * self.fps - 1.0).max(0.0) / self.fps;
-        self.stop_at = Some(((m.end + 0.4).min(last), t));
-        self.playhead = (t - 0.3).max(0.0);
+        self.stop_at = Some(((m.end + 0.4).min(last), m.start));
+        self.playhead = (m.start - 0.3).max(0.0);
         self.playing = true;
     }
 
     pub fn play_again(&mut self) {
-        if let Some(t) = self.trying().map(|d| d.t) {
-            self.play_move(t);
+        if self.now().is_some() {
+            self.play_try();
         }
     }
 }

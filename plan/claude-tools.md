@@ -52,17 +52,9 @@ The words:
   `show <scene> kurd-man/larm` shows only the keys of that part.
 
 `check` lists each problem and exits with 1, or prints `check: no
-problems`:
-
-- A cast member that is in the cast two times, or whose rig does not
-  load.
-- A key that names a member that is not in the cast, or a part that is
-  not in its rig.
-- A key before 0 or after the length.
-- A `turn` outside a locked limit. A turn is first moved by whole turns
-  near the middle of the limit, as the app does (B-024).
-- Two keys that set the same channel of the same part at the same time.
-- A key that sets no channel, or that the renderer cannot read.
+problems`: a member or a part that is not there, a key outside the length,
+a `turn` outside a locked limit, two keys that set the same channel at the
+same time, and a key that the renderer cannot read.
 
 ### Edit
 
@@ -124,6 +116,13 @@ moves on its feet. A move replaces the keys of its own time only.
 moves, an empty picture, a cut edge, a figure that goes away for good.
 `bent strip <scene> --from 3 --step 0.1` makes 12 frames close together in
 `out/strip.png`.
+
+## `bent scene effect` (B-047)
+
+`bent scene effect add <scene> rain 0 --amount 2` adds rain, snow, leaves,
+feathers, smoke, dust or a splash, and prints its name, such as `rain-1`.
+`effect remove <scene> rain-1` takes it out. Smoke, dust and splash take
+`--at X,Y`.
 
 ## `bent scene beat`: the music (B-044)
 

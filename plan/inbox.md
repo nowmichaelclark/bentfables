@@ -22,3 +22,4 @@ Ideas for later, one line each.
 - `look:` lines (`bent scene check`) say "it moves backwards" about 200 times in the old shots. Look at ten of them and make the rule better (2026-12-23).
 - The app shows the beats, but it does not play the music and cannot give a scene its music (2026-12-23).
 - `bent scene doctor` found 27 cut edges and 7 still times in the old shots. Look at them when the shots are lifted (2026-12-23).
+- Sparks as an effect: the library has no picture of a spark (B-047, 2026-12-23).

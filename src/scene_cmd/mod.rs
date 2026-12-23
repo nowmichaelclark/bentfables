@@ -41,6 +41,8 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
        bent scene cast remove <scene> <name>
        bent scene cast depth <scene> <name> <depth>
        bent scene do <scene> <who> <move> <time> [--by X,Y] [--length S] [--strength F]
+       bent scene effect add <scene> <effect> <time> [--until T] [--amount A] [--size S] [--at X,Y] [--seed N]
+       bent scene effect remove <scene> <name>
        bent scene doctor <scene>
        bent scene beat check <scene>
        bent scene beat snap <scene>
@@ -55,6 +57,7 @@ usage: bent scene list [<word> ...]      the scenes of the folder scenes/
                 b5.5, from b1), or a bar and its beat (2:1, 3:2.5)
   --at X,Y      camera: the stage point in the middle of the frame
   --zoom Z      camera: 1 shows the whole stage, 2 is twice as close
+  <effect>      rain, snow, leaves, feathers, smoke, dust, splash (--at: smoke, dust, splash)
   <move>        hop, land, ready, twice, shake, sway, drift, fall, slide, breathe
   --by X,Y      hop, drift: how far it goes, in stage pixels (400,0 is to the right)
   --length S    do: how long the move is; --strength F: 1 is normal
@@ -124,6 +127,8 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
             println!("doctor: {} faults", faults.len());
             Ok(())
         }
+        ["effect", "add", scene, word, t] => edit(scene, &a, |s| s.effect_add(word, t, &a)),
+        ["effect", "remove", scene, label] => edit(scene, &a, |s| s.effect_remove(label)),
         ["beat", "check", scene] => {
             print!("{}", beat_check(Path::new(scene))?);
             Ok(())
@@ -148,9 +153,9 @@ use beats::beat_check;
 
 impl Args {
     fn parse(args: Vec<String>) -> Result<Args, String> {
-        const OPTS: [&str; 12] = [
+        const OPTS: [&str; 16] = [
             "ease", "take", "out", "name", "at", "scale", "z", "channel", "zoom", "by", "length",
-            "strength",
+            "strength", "until", "amount", "size", "seed",
         ];
         let mut it = args.into_iter();
         let (mut pos, mut opts) = (Vec::new(), HashMap::new());

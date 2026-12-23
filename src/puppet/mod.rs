@@ -26,7 +26,7 @@ mod window;
 
 pub use camera::{CAMERA_HELP, CAMERA_WHO, Grab};
 use cast::Snap;
-pub use cast::{CAST_HELP, remove_member_json, rig_files};
+pub use cast::{CAST_HELP, relative, remove_member_json, rig_files};
 
 pub use crate::anim::Channel;
 use crate::format::{self, Key, STAGE_W};

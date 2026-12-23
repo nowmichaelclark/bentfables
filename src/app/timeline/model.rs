@@ -152,6 +152,10 @@ pub fn model(keys: &[Value], members: &[String], parts: &[(String, String)]) -> 
         ) else {
             continue;
         };
+        // The pieces of an effect have no rows: there can be hundreds.
+        if crate::effects::effect_of(who).is_some() {
+            continue;
+        }
         let part = k.get("part").and_then(Value::as_str).map(str::to_string);
         let take = k.get("take").and_then(Value::as_str);
         let i = puppet(&mut out, who);
