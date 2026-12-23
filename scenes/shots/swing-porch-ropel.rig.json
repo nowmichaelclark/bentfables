@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "swing-porch-ropel",
+ "parts": [
+  {
+   "name": "p",
+   "file": "swing-porch-ropel-p.png",
+   "pin": [
+    0,
+    26
+   ],
+   "at": [
+    0,
+    26
+   ],
+   "z": 0
+  }
+ ]
+}

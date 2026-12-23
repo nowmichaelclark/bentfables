@@ -14,7 +14,7 @@ def kitchen_weather():
         t0=.35+i*.24;s.put('photo-smoke-billow',0,0,300,'mid',f=(lambda t0,i:lambda t:(lambda u:D(x=mix(sp[0],C(t)[0]-150+37*i,u)-120*sin(pi*u),y=mix(sp[1],C(t)[1],u**.7),s=.2+1.0*u,turn=60*u*(-1)**i,show=0<=t-t0<1.0))(lin(t0,t0+1.0,t)))(t0,i),z=3,flip=i%2==0,rate=30)
     s.put('photo-cloud-big',0,0,760,'mid',f=lambda t:D(x=C(t)[0]+16*sin(t*2),y=C(t)[1]+10*sin(t*3)+20*pulse(t,lt,6)*sin(t*60),s=max(.03,ss(.8,2.4,t)*(1-.97*ss(bk+.1,bk+1.0,t)))*(1+.12*pulse(t,lt,5)),show=on(t,.8,bk+1.0)),z=6,rate=30)
     r0,r1=2.45,4.6
-    def rn(i,t):u=((t-r0)*2.3+i*.618)%1;return D(x=C(t)[0]-330+(i*263)%680-40*u,y=C(t)[1]+190+900*u,turn=3,s=.7+.5*((i*7)%5)/5,show=r0+.1*(i%4)<t<r1)
+    def rn(i,t):u=((t-r0)*2.3+i*.618)%1;return D(x=C(t)[0]-330+(i*151)%680-40*u,y=C(t)[1]+190+900*u,turn=3,s=.7+.5*((i*7)%5)/5,show=r0+.1*(i%4)<t<r1)
     drops(s,'rain',16,rn,1.35,z=5)
     BX,BY,BH=2130,2120,1330
     s.put('baker-table',BX,BY,BH,f=lambda t:D(y=-40*sin(pi*lin(r0+.1,r0+.35,t))-70*sin(pi*lin(lt+.03,lt+.3,t)),turn=.8*sin(t*36)*on(t,r0,lt)),parts=D(head=lambda t:7*ss(r0-.3,r0,t)*(1-ss(4.9,5.1,t))-6*ss(5.3,5.5,t)+2*sin(t*5)),z=4,rate=30)
@@ -24,28 +24,30 @@ def kitchen_weather():
     s.put('cake-and-pie',BX-60,top+95,350,f=lambda t:D(s=max(.05,ss(lt+.08,lt+.3,t)+.35*spring(t-lt-.3,2.4,4)),y=-7*abs(sin(t*6)),show=t>lt+.08),z=8,rate=30)
     r=random.Random(3)
     for i in range(16):
-        n=('snowflake-1','snowflake-3','snowflake-6')[i%3];x=BX-60+r.uniform(-480,480);t0=6.1+.075*i;h=r.uniform(80,150)
+        n=('snowflake-1','snowflake-3','snowflake-6')[i%3];x=BX-60+r.uniform(-480,480);t0=5.95+.075*i;h=r.uniform(140,240)
         own(s,f'snow{i}',ink(small(flat(n),.4),.97),h,0,0,'mid',f=(lambda t0,x,i:lambda t:(lambda u:D(x=mix(sp[0],x,min(1,u)),y=mix(sp[1],top-150+45*sin(i*2.1),min(1,u)**2)-900*min(1,u)*(1-min(1,u)),s=.3+.7*min(1,u*2),turn=170*min(u,1.05)+i*20,show=u>0))((t-t0)*1.25))(t0,x,i),z=10)
     h=shake((lt,1.4));s.cam=lambda t:(1440+h(t)[0]+40*ss(4,5.5,t),1080+h(t)[1],1.03+.05*ss(5.0,6.5,t));s.save()
 
 @shot
 def hare_barrel():
     s=Shot('hare-barrel',7.6,.6,(802,126));dimbg(s,'porch',.42,1.05)
-    BX,BY,BH=1180,2110,820;p1,dv,p2=1.65,3.65,5.0
+    BX,BY,BH=1180,2110,820;p1,dv,p2=1.65,3.65,4.8
     rum=lambda t:on(t,.4,1.5)*(.4+.6*lin(.4,1.5,t))+on(t,dv+.35,p2)*1.5
     ex=6.1;wk=lambda t:max(0,t-ex);bx=lambda t:-520*wk(t)**1.3;by=lambda t:-70*abs(sin(wk(t)*13))-26*abs(sin(t*21))*rum(t)
     s.put('barrel-oak',BX,BY,BH,f=lambda t:D(x=bx(t)+5*sin(t*40)*rum(t),y=by(t),turn=3.2*sin(t*26)*rum(t)+6*sin(wk(t)*13),sy=1-.05*pulse(t,p1,7)-.08*pulse(t,p2,6)-.06*pulse(t,dv+.3,8)),z=4,rate=30)
     up=lambda t:ss(p1,p1+.16,t)*(1-ss(2.75,3.0,t))+ss(p2,p2+.18,t)+.12*spring(t-p1-.16,2.2,3.4)*(t<2.75)+.12*spring(t-p2-.18,2.2,3)
-    s.put('donkey-rearing',BX-10,BY-60,1150,f=lambda t:D(x=bx(t),y=by(t)+900*(1-up(t)),turn=4*sin(t*4),show=t>p1-.05 and (up(t)>.02)),parts=D(head=lambda t:5*sin(t*6),forelegs=lambda t:7*sin(t*11)),z=2,rate=30)
+    s.put('donkey-rearing',BX-10,BY-330,1100,f=lambda t:D(x=bx(t),y=by(t)+1000*(1-up(t)),turn=4*sin(t*4),show=t>p1-.05 and (up(t)>.02)),parts=D(head=lambda t:5*sin(t*6),forelegs=lambda t:7*sin(t*11)),z=2,rate=30)
     HX=2240
     def hare(t):
         if t<dv+.4:
             sc=ss(p1,p1+.12,t);x=130*sc*(1-ss(3.05,3.35,t))-470*ss(3.05,3.35,t);y=-190*sin(pi*lin(p1+.02,p1+.32,t))-60*abs(sin(t*18))*on(t,3.05,3.35)
-            u=lin(dv,dv+.4,t);x=mix(x,BX-HX,u);y=y+(arc(u,620)-640*u if u>0 else 0);return D(x=x,y=y,turn=-9*sc*(1-ss(2.7,3,t))-12*ss(3.35,3.5,t)*(1-lin(dv-.05,dv,t))-160*u,sy=1-.16*sin(pi*lin(dv-.2,dv,t)),show=u<.99,s=1-.25*u)
+            return D(x=x,y=y,turn=-9*sc*(1-ss(2.7,3,t))-12*ss(3.35,3.5,t),sy=1-.16*sin(pi*lin(dv-.2,dv,t)),show=t<dv)
         return D(show=False)
     ear=D(ear=lambda t:6*sin(t*17)*(t<3.4),farear=lambda t:-6*sin(t*15)*(t<3.4),head=lambda t:4*sin(t*3))
     s.put('hare-porter',HX,2120,1250,f=hare,parts=ear,z=6,rate=30)
-    s.put('hare-porter',BX+50,0,640,f=lambda t:D(x=bx(t),y=BY-60-1100+by(t)+900*(1-up(t))+14*sin(t*8),turn=7*sin(t*8),show=t>p2,sy=1-.12*pulse(t,p2+.2,6)),parts=ear,z=3,rate=30,name='rider')
+    def div(t):u=lin(dv,dv+.45,t);return D(x=mix(HX-470,BX,ss(0,.8,u)),y=1495-760*sin(pi*min(u/.9,1)*.62)+1500*max(0,u-.55)**1.3*1.9,turn=-175*ss(.1,.75,u),s=1-.3*u)
+    for nm,z_,a_,b_ in(('diva',6,dv,dv+.24),('divb',3,dv+.24,dv+.45)):s.put('hare-porter',0,0,1250,'mid',f=(lambda a_,b_:lambda t:{**div(t),'show':a_<=t<b_})(a_,b_),parts=ear,z=z_,rate=30,name=nm)
+    s.put('hare-porter',BX+50,0,640,f=lambda t:D(x=bx(t),y=BY-330-1050+by(t)+1000*(1-up(t))+14*sin(t*8),turn=7*sin(t*8),show=t>p2,sy=1-.12*pulse(t,p2+.2,6)),parts=ear,z=3,rate=30,name='rider')
     for q,n in((p1,3),(p2,5)):
         for i in range(n):puff(s,'photo-smoke-billow',q+.02*i,BX-150+100*i,BY-BH+60,230,(i-n/2)*380,-330,.9,1.3,z=5,flip=i%2==0)
     h=shake((p1,.5),(p2,.8));s.cam=lambda t:(1440-60*ss(3.2,5,t)+h(t)[0],1080-60*ss(p2,p2+.4,t)+h(t)[1],1.04);s.save()
@@ -70,7 +72,7 @@ def llama_barber():
     def bird(t):
         u=ss(3.5,3.7,t);x=hx+20;y=hy-130+240*(1-u)
         if t<5.6:v=sin(pi*lin(pk,pk+.22,t));return D(x=x+330*v,y=y-60*v-12*abs(sin(t*12)),turn=14*v+7*sin(t*12),show=t>3.45)
-        q=lin(5.6,6.1,t);tx,ty=1850,370;return D(x=mix(x,tx,q),y=mix(y,ty,q)+arc(q,330)-12*abs(sin(t*12))*(q>=1)+(ll(t)['y'] if q>=1 else 0),turn=10*sin(t*14))
+        q=lin(5.6,6.1,t);tx,ty=1830,455;return D(x=mix(x,tx,q),y=mix(y,ty,q)+arc(q,330)-12*abs(sin(t*12))*(q>=1)+(ll(t)['y'] if q>=1 else 0),turn=10*sin(t*14))
     s.put('sparrow-singing',0,0,330,f=bird,z=8,rate=30)
     s.cam=lambda t:(1440+110*ss(4.6,6,t),1080-20*ss(1,3,t),1.03);s.save()
 
@@ -131,7 +133,7 @@ def train_scenery():
 @shot
 def bell_sloth():
     s=Shot('bell-sloth',7.8,.3,(806,100));b_=60/100;dimbg(s,'field-storm',.75,1.1,light=(.5,.6,.6,.8))
-    AX,AY,AH=1440,2330,2280;b=mask('bell-arch');k=AH/(b[3]-b[1]);P=lambda p:(AX+(p[0]-(b[0]+b[2])/2)*k,AY+(p[1]-b[3])*k)
+    AX,AY,AH=1440,2210,2280;b=mask('bell-arch');k=AH/(b[3]-b[1]);P=lambda p:(AX+(p[0]-(b[0]+b[2])/2)*k,AY+(p[1]-b[3])*k)
     BL,BR=P((478,300)),P((748,300));pu=[.6+b_*i for i in range(6)];fall=4.35;lnd=4.75
     dn=lambda t:beat(t,pu,.42)*(t<fall);sl=6.35
     s.put('bell-arch',AX,AY,AH,parts=D(bell_left=lambda t:D(turn=24*sin((t-.6)*2*pi/b_/1)*ss(.6,1,t),show=t<fall),bell_right=lambda t:25*spring(t-sl,1.5,.8)),f=lambda t:D(turn=.5*sin(t*2*pi/b_)*ss(.6,1,t)),z=1,rate=30)
@@ -150,7 +152,7 @@ def ink_rooster():
     s=Shot('ink-rooster',7.6,.3,(807,118));dimbg(s,'old-paper',.5,.9,floor='boards',fy=1700,light=(.45,.5,.5,.8))
     q=flat('inkwell-quill');wp=[(0,560),(150,560),(270,570),(300,620),(300,902),(0,902)];k=2.05;X,Y=960,2130
     out,ld=1.75,2.55;yl=Y-(890-600)*k
-    one(s,'well',cutpoly(q,wp),(145,890),X,Y,k*1.15,f=lambda t:D(turn=3*sin(t*34)*on(t,.9,out)+6*spring(t-out-.1,2.5,3),sy=1-.1*pulse(t,out,6)-.1*land(t,6.35,7)),z=5,rate=30)
+    one(s,'well',cutpoly(q,wp),(145,890),X,Y,k*1.15,f=lambda t:D(turn=3*sin(t*34)*on(t,.9,out)+6*spring(t-out-.1,2.5,3),sy=1-.1*pulse(t,out,6)-.1*land(t,6.0,7)),z=5,rate=30)
     pl=cutpoly(q,wp,True);TK=(912,655)
     sc=lambda t:.35+.65*ss(out,ld,t)
     GX,GH=1810,1560;kg=GH/(mask('game-cock')[3]-mask('game-cock')[1])
@@ -167,7 +169,7 @@ def ink_rooster():
     r=random.Random(2)
     ab=[(r.uniform(-1000,1000),r.uniform(-1900,-900)) for _ in range(12)]
     drops(s,'ink',12,lambda i,t:(lambda u:D(x=X+ab[i][0]*u,y=yl+ab[i][1]*u+3200*u*u,turn=math.degrees(math.atan2(-ab[i][0],ab[i][1]+6400*u)),show=0<u<1.1))(t-out),.6,z=7,g=.02)
-    e=6.35;s.put('chick-hatching',X+10,yl+130,560,f=lambda t:(lambda u:D(y=430*(1-u)-40*spring(t-e-.2,2.5,3),show=t>e-.05,turn=4*sin(t*14)))(ss(e-.05,e+.2,t)),z=4,rate=30)
+    e=6.0;own(s,'chick',halo(flat('chick-hatching'),6),760,X+10,yl+130,f=lambda t:(lambda u:D(y=700*(1-u)-40*spring(t-e-.2,2.5,3),show=t>e-.05,turn=6*sin(t*14)))(ss(e-.05,e+.2,t)),z=4)
     s.cam=lambda t:(1440+60*ss(2,3,t)*(1-ss(5.8,6.2,t)),1080,1.03+.05*ss(4.2,4.6,t)*(1-ss(5.6,6.1,t)));s.save()
 
 @shot
@@ -176,7 +178,7 @@ def sea_laundry():
     line=lambda x,t:470+130*(1-((x-1440)/1700)**2)+14*sin(t*2+x*.004)-60*ss(5.3,5.6,t)+50*spring(t-5.4,2.4,2.5)
     P=[(-300+i*435,) for i in range(9)]
     for i in range(8):rope(s,f'l{i}',(lambda i:lambda t:(P[i][0]-3,line(P[i][0],t)))(i),(lambda i:lambda t:(P[i+1][0]+3,line(P[i+1][0],t)))(i),z=2,th=.8,rate=15)
-    it=[('manta-ray',480,1050,180,.96,3.55),('sculpin',-900,500,0,.5,0),('octopus-curling',1330,1150,180,.97,0),('flatfish',2080,1050,0,.03,4.15)]
+    it=[('manta-ray',480,1050,180,.96,3.55),('sculpin',-900,500,0,.5,0),('octopus-curling',1330,980,180,.97,0),('flatfish',2080,1050,0,.03,4.15)]
     gust=lambda t:ss(g0,g0+.35,t)*(1-ss(3.3,3.8,t))
     fig={}
     for i,(n,x,h,tr,py,go) in enumerate(it):
@@ -194,7 +196,8 @@ def sea_laundry():
     for j,(n,x,go,fl) in enumerate(bd):
         s.put(n,0,0,240,(.5,.86),f=(lambda x,go,j:lambda t:(lambda q:D(x=x+(-1)**j*500*q+200*q,y=line(x,t)-14*beat(t,(.5+.37*j,1.6+.21*j),.2)-900*q-500*q*q+60*sin(q*20),turn=8*sin(t*3+j)+20*q*(-1)**j,sx=1 if q==0 else .6+.4*abs(cos(q*18)),show=q<1.3))(max(0,t-go)))(x,go,j),z=6,flip=fl,rate=30)
     r=random.Random(8)
-    for i in range(10):x=r.choice((480,1330,2080))+r.uniform(-200,200);t0=r.uniform(0,2.6);s.put('photo-bubble',x,1450,80,'mid',f=(lambda t0:lambda t:(lambda u:D(y=1500*u*u,sy=1.5,show=0<u<.75))(((t-t0)%1.3) if t<3 else -1))(t0),z=5,rate=30)
+    dp=[(r.choice((480,1330,2080))+r.uniform(-220,220),r.uniform(0,1.3)) for _ in range(12)]
+    drops(s,'drip',12,lambda i,t:(lambda u:D(x=dp[i][0],y=1300+1500*u*u,show=0<u<.75))(((t-dp[i][1])%1.3) if dp[i][1]<t<3 else -1),.55,z=5)
     s.put('old-woman-cane',2020,2190,1330,f=lambda t:D(x=(900-420*ss(.3,2.4,t)-800*ss(4.2,5.3,t)),y=-24*abs(sin(t*7))*(on(t,.3,2.4) or on(t,4.4,5.3)),turn=2.5*sin(t*7)*(on(t,.3,2.4) or on(t,4.4,5.3))+6*gust(t)+5*ss(6.6,6.8,t)*sin(t*10),sy=1-.14*land(t,5.95,6)),z=6,rate=30)
     for i in range(9):leaf(s,LV[(i*7)%len(LV)],0,0,150,f=(lambda i:lambda t:(lambda q:D(x=3300-3600*q-120*i,y=500+170*i-300*q+110*sin(q*9+i),turn=500*q+40*i,show=0<q<1.15))((t-g0+.15-.05*i)*.85))(i),z=9)
     s.cam=lambda t:(1440+60*ss(4.5,5.8,t)-60*gust(t),1080+30*ss(5.3,6,t),1.04);s.save()
@@ -203,7 +206,8 @@ def sea_laundry():
 def bath_diver():
     s=Shot('bath-diver',7.8,.1,(809,86));dimbg(s,'attic-room',1.15,1,light=(.5,.5,.6,.85));TX,TY,TH=1440,2140,1000;tb=mask('bathtub');k=TH/(tb[3]-tb[1]);rim=TY-TH+70
     tug,dv,sk,sh=1.75,2.75,4.35,5.15;h_=lambda t:9*abs(sin(t*30))*on(t,sh-.35,sh+1.2)
-    s.put('bathtub',TX,TY,TH,f=lambda t:D(sy=1-.03*pulse(t,tug,7)-.04*pulse(t,dv,6),turn=.7*sin(t*33)*on(t,sh-.35,sh+1.0),y=-h_(t)),z=5,rate=30)
+    go=lambda t:900*ss(6.75,8.3,t)-60*sin(pi*lin(6.4,6.85,t));bob=lambda t:1.6*sin(t*7)*ss(6.6,6.9,t)
+    s.put('bathtub',TX,TY,TH,f=lambda t:D(x=go(t),sy=1-.03*pulse(t,tug,7)-.04*pulse(t,dv,6),turn=.7*sin(t*33)*on(t,sh-.35,sh+1.0)+bob(t),y=-h_(t)),z=5,rate=30)
     dk=lambda t:path([(0,300),(1.0,-120),(1.7,-60),(9,-60)],t)[0]
     def duck_(t):
         if t<dv:return D(x=dk(t),y=26*sin(t*4)+900*ss(tug,tug+.18,t)+40*beat(t,(1.35,),.2),turn=4*sin(t*4)-20*ss(tug,tug+.18,t),show=t<tug+.18)
@@ -214,12 +218,12 @@ def bath_diver():
     r=random.Random(1)
     for i in range(9):x=r.uniform(-260,260);t0=1.95+i*.09;s.put('photo-bubble',TX+x,rim+60,90+90*r.random(),'mid',f=(lambda t0,i:lambda t:(lambda u:D(y=-330*u,x=40*sin(u*7+i),s=.3+.8*u,show=0<u<.75))(t-t0))(t0,i),z=4,rate=30)
     up=lambda t:ss(dv,dv+.35,t)*(1-ss(sk,sk+.45,t))
-    hd=lambda t:rim+870-780*up(t)+30*spring(t-dv-.35,2,3)
-    hb=mask('helmet-diver');hc=flat('helmet-diver');own(s,'diver',cutpoly(hc,[(0,0),(1240,0),(1240,670),(0,670)]),950,TX-10,0,f=lambda t:D(y=hd(t),turn=4*sin(t*3),show=on(t,dv,sk+.45)),z=2)
-    s.put('duck',TX-110,0,400,f=lambda t:D(y=hd(t)-900-10*abs(sin(t*9)),turn=6*sin(t*3+1),show=on(t,dv,sk+.45)),parts=D(head=lambda t:9*sin(t*8)),z=3,rate=30,name='rider')
-    u2=lambda t:ss(sh,sh+1.5,t);sy_=lambda t:rim+110+760*(1-u2(t))+20*sin(t*3)*u2(t)
-    s.put('schooner',TX,0,1000,f=lambda t:D(y=sy_(t),turn=3*sin(t*2.2)+5*(1-u2(t)),s=.72+.28*u2(t),show=t>sh),z=2,rate=30)
-    s.put('duck',TX+60,0,330,f=lambda t:D(y=sy_(t)-960*(.72+.28*u2(t)),turn=5*sin(t*3),show=t>sh),parts=D(head=lambda t:9*sin(t*7)),z=3,rate=30,name='top')
+    hd=lambda t:rim+800-710*up(t)+30*spring(t-dv-.35,2,3)
+    hb=mask('helmet-diver');hc=flat('helmet-diver');own(s,'diver',cutpoly(hc,[(0,0),(1240,0),(1240,670),(0,670)]),950,TX-10,0,f=lambda t:D(y=hd(t),s=.78+.22*up(t),turn=4*sin(t*3),show=on(t,dv,sk+.45)),z=2)
+    s.put('duck',TX-110,0,400,f=lambda t:D(y=hd(t)-770*(.78+.22*up(t))-10*abs(sin(t*9)),turn=6*sin(t*3+1),show=on(t,dv,sk+.45)),parts=D(head=lambda t:9*sin(t*8)),z=3,rate=30,name='rider')
+    u2=lambda t:ss(sh,sh+1.5,t);sy_=lambda t:rim+110+560*(1-u2(t))+20*sin(t*3)*u2(t)
+    s.put('schooner',TX,0,1000,f=lambda t:D(x=go(t),y=sy_(t),turn=3*sin(t*2.2)+5*(1-u2(t)),s=.5+.5*u2(t),show=t>sh),z=2,rate=30)
+    s.put('duck',TX+60,0,330,f=lambda t:D(x=go(t),y=sy_(t)-880*(.5+.5*u2(t)),turn=5*sin(t*3),show=t>sh),parts=D(head=lambda t:9*sin(t*7)),z=3,rate=30,name='top')
     h=shake((sh,.5));s.cam=lambda t:(1440+h(t)[0],1080+h(t)[1]-90*ss(dv,dv+.6,t)*(1-ss(sk,sk+.5,t))-60*ss(sh+.4,sh+1.4,t),1.05);s.save()
 
 @shot
@@ -269,16 +273,16 @@ def doctor_snake():
         if t<fr:
             d=math.hypot(M_[0]-A_[0],M_[1]-A_[1])+90;an=math.degrees(math.atan2(M_[1]-A_[1],M_[0]-A_[0]));return D(x=A_[0],y=A_[1],turn=an-24*0+3*sin(t*30),sx=max(.05,d/(SL*1.05)),sy=.55+.2*sin(t*31),show=t>3.02)
         u=lin(fr,4.45,t);return D(x=A_[0],y=A_[1],turn=mix(0,250,u)+20*sin(t*40),sx=1-.7*u,sy=.8-.45*u,show=t<4.45)
-    SN=halo(lit(flat('black-snake-wavy'),1.7),7);own(s,'snake',SN,(sb[3]-sb[1])*1.05,0,0,(0,.22),f=snake,z=6)
+    SN=halo(lit(flat('black-snake-wavy'),3.2),10);own(s,'snake',SN,(sb[3]-sb[1])*1.05,0,0,(0,.22),f=snake,z=6)
     # the second one looks out
     own(s,'two',SN,560,mx,my,(.97,.95),f=lambda t:(lambda u:D(s=1,sx=.1+.9*u,sy=.4+.6*u,turn=22+9*sin(t*9),show=t>6.45))(ss(6.45,6.75,t)),z=4)
     s.cam=lambda t:(1440,1080,1.03+.06*ss(1,2.8,t)*(1-ss(4,4.5,t)));s.save()
 
 @shot
 def rocker_derby():
-    s=Shot('rocker-derby',7.8,.6,(812,138));b=60/138;V=1250;rolld(s,'ga-cotton',lambda t:-V*t,.38)
-    R=[('rocker-ladder-back','opossum',1380,1960,1040,2,True,520,.47),('rocker-spindle','cat-tabby-sitting',700,2060,1120,4,False,780,.50),('rocking-chair','dog-black-sitting',2050,2150,1200,6,False,800,.50)]
-    lane=[lambda t:path([(0,1500),(2,1950),(4,1250),(5.3,1500),(7.8,1330)],t)[0],lambda t:path([(0,850),(2,1000),(4,2050),(5.3,1050),(7.8,820)],t)[0],lambda t:path([(0,2050),(2,1500),(4,760),(5.3,2150),(7.8,2080)],t)[0]]
+    s=Shot('rocker-derby',7.8,.6,(812,138));b=60/138;V=1250;rolld(s,'ga-cotton',lambda t:-V*t,.55)
+    R=[('rocker-ladder-back','opossum',1380,1900,1100,2,True,520,.47),('rocker-spindle','cat-tabby-sitting',700,2060,1120,4,False,780,.50),('rocking-chair','dog-black-sitting',2050,2150,1200,6,False,800,.50)]
+    lane=[lambda t:path([(0,1380),(2,2250),(4,1500),(5.3,1520),(7.8,1250)],t)[0],lambda t:path([(0,640),(2,1350),(4,2300),(5.3,900),(7.8,560)],t)[0],lambda t:path([(0,2200),(2,620),(4,700),(5.3,2200),(7.8,2420)],t)[0]]
     ov=5.0;stp=lambda t:ss(6.6,7.0,t)
     for i,(c,a,_,y,h,z,fl,ah,sf) in enumerate(R):
         def f(t,i=i,y=y):
@@ -308,16 +312,16 @@ def goose_choir():
         q=[a for a,k in note if k==i or k==9]
         def f(t,i=i,q=q):
             u=beat(t,q,.32);fr=max(0,t-dk-.02*i);d=-1 if i<2 else 1
-            if i==3 and t>6.5:v=ss(6.55,6.8,t);return D(y=900*(1-v),sy=1+.12*beat(t,(6.95,7.4),.3),turn=3*sin(t*6))
+            if i==3 and t>6.5:v=ss(6.55,6.8,t);return D(x=500,y=900*(1-v),sy=1+.12*beat(t,(6.95,7.4),.3),turn=3*sin(t*6))
             return D(y=-70*u+8*sin(t*3+i)-1500*fr+2300*fr*fr,x=d*1000*fr,turn=-3*u+d*260*fr,sy=1+.14*u,sx=1-.05*u,show=fr<1.15)
         s.put(n,x,by[i],h,f=f,parts=D(head=(lambda q:lambda t:8*beat(t,q,.32)-3)(q)),z=5 if i==3 else (3+i%2),flip=fl,rate=30)
     dn=lambda t:ss(dk,dk+.14,t)+.1*spring(t-dk-.14,2.4,3)
     hee=lambda t:beat(t,(5.15,5.55,5.95),.32)
-    s.put('donkey',1330,2740,1950,f=lambda t:D(y=1250*(1-dn(t)),turn=-9*hee(t)+2*sin(t*4),sy=1+.05*hee(t),show=t>dk-.02),parts=D(head=lambda t:-10*hee(t)+7*ss(6.6,6.8,t)),z=4,rate=30);s.cast[-1]['z']=5
+    s.put('donkey',1330,2740,1950,f=lambda t:D(y=1250*(1-dn(t)),turn=-9*hee(t)+2*sin(t*4),sy=1+.05*hee(t),show=t>dk-.02),parts=D(head=lambda t:-10*hee(t)+7*ss(6.6,6.8,t)),z=4,rate=30)
     r=random.Random(4)
     for i in range(12):
         n=('feather-flight','feather-heron','feather-owl')[i%3];x=r.uniform(300,2600);y=r.uniform(500,1200);s.put(n,x,y,70 if i%3==0 else 120,'mid',f=(lambda i,w:lambda t:(lambda u:D(x=130*sin(u*3+i),y=-300*min(1,u*3)+330*u,turn=60*sin(u*3+i)+i*40,show=u>0))(t-dk-.05))(i,0),z=8,rate=30)
-    s.put('drum-major',500,2150,1500,f=lambda t:D(x=-140,turn=5*sin(t*2*pi/b/2)*(t<dk)-12*ss(dk,dk+.12,t)*(1-ss(6.3,6.6,t)),y=-120*sin(pi*lin(dk,dk+.3,t)),sy=1-.05*ss(5.1,5.3,t)*(1-ss(6.3,6.5,t))),parts=D(baton_arm=lambda t:16*sin(t*2*pi/b)*(t<dk or t>6.7)-18*on(t,dk,6.7),head=lambda t:5*sin(t*5)),z=9,rate=30)
+    s.put('drum-major',400,2150,1330,f=lambda t:D(x=-140,turn=5*sin(t*2*pi/b/2)*(t<dk)-12*ss(dk,dk+.12,t)*(1-ss(6.3,6.6,t)),y=-120*sin(pi*lin(dk,dk+.3,t)),sy=1-.05*ss(5.1,5.3,t)*(1-ss(6.3,6.5,t))),parts=D(baton_arm=lambda t:16*sin(t*2*pi/b)*(t<dk or t>6.7)-18*on(t,dk,6.7),head=lambda t:5*sin(t*5)),z=9,rate=30)
     h=shake((dk+.05,1.1));s.cam=lambda t:(1440+h(t)[0],1080+h(t)[1],1.04);s.save()
 
 @shot
@@ -345,7 +349,7 @@ def leaf_drop():
 def zebu_pump():
     s=Shot('zebu-pump',8.0,.7,(815,108));dimbg(s,'gas-road',.42,1.05);S=[1.7,2.45,3.2,3.95];fl=4.7
     ZX,ZY,ZH=1010,2090,900;zf=flat('zebu');b=mask('zebu');k=ZH/(b[3]-b[1]);hp=[(573+80*cos(i*pi/20),96+56*sin(i*pi/20)) for i in range(40)];hump=cutpoly(zf,hp)
-    g=lambda t:sum(ss(a+.18,a+.42,t)*w for a,w in zip(S,(.7,1.0,1.4,1.7)))+sum(.18*spring(t-a-.42,2.6,4) for a in S)
+    g=lambda t:sum(ss(a+.18,a+.42,t)*w for a,w in zip(S,(.6,.9,1.1,1.2)))+sum(.18*spring(t-a-.42,2.6,4) for a in S)
     def zz(t):
         w=1-ss(0,1.2,t);u=max(0,t-fl);return D(x=ZX-1300*w+60*sin(u*2)+240*u,y=ZY-26*abs(sin(t*9))*(w>0)-90*u-260*u*u,turn=1.5*sin(t*3)-9*ss(fl-.25,fl+.3,t)+5*sin(u*3),sy=1-.05*beat(t,[a+.15 for a in S],.3))
     s.put('zebu',0,0,ZH,f=zz,parts=D(head=lambda t:5*beat(t,S,.5)-6*(1-ss(1.0,1.3,t)),tail=lambda t:5*sin(t*8),leg=lambda t:4*sin(t*9),hind_leg_far=lambda t:-4*sin(t*9)),z=4,rate=30)
@@ -402,7 +406,7 @@ def hourglass_camel():
     s=Shot('hourglass-camel',8.0,.05,(817,80));dimbg(s,'cloth-check',.5,1.1,light=(.5,.5,.4,.7));k=1.72;C=(1440,1085);H=flat('hourglass');mid=(440,600)
     H=cutpoly(H,[(0,0),(1136,0),(1136,1175),(880,1185),(880,1266),(0,1266)]) if 0 else cutpoly(H,[(0,0),(1136,0),(1136,1020),(812,1020)]+[(434+378*cos(a_*pi/20),1121+98*sin(a_*pi/20)) for a_ in range(21)]+[(56,1020),(0,1020)])
     f1,f2=4.2,4.95;rot=lambda t:180*ss(f1,f2,t)+7*spring(t-f2,1.8,3)
-    at(s,'hourglass',mid,*C,k,f=lambda t:D(turn=rot(t),x=6*sin(t*40)*on(t,f1-.35,f1)),z=1,rate=30)
+    one(s,'glass',H,mid,*C,k,f=lambda t:D(turn=rot(t),x=6*sin(t*40)*on(t,f1-.35,f1)),z=1,rate=30)
     up=C[1]-(600-432)*k*1.0;lo=C[1]+(925-600)*k;nk=C[1]
     def fallin(t,a,b,c,x0,wlk,hsc):
         """stands on the upper sand, sinks at a, is in the neck at b, lands at c"""
@@ -413,7 +417,7 @@ def hourglass_camel():
     CH=430
     def c1(t):
         if t<f1:
-            g=fallin(t,1.75,2.75,3.1,60,lambda t:110-150*lin(0,1.7,t),0);g['sy']=g.get('sy',1)*(1-.25*land(t,3.1,7));return g
+            g=fallin(t,1.75,2.75,3.1,0,lambda t:80-130*lin(0,1.7,t),0);g['sy']=g.get('sy',1)*(1-.25*land(t,3.1,7));return g
         # the glass turns over with him in it
         a=math.radians(rot(t));u=ss(f1,f2,t);
         if t<f2:r=(925-600)*k;return D(x=C[0]-r*sin(a)*1.0,y=C[1]+r*cos(a),turn=rot(t))
@@ -424,6 +428,32 @@ def hourglass_camel():
     for i,(t0,x,n,h) in enumerate(((6.55,-20,'dromedary',CH),(7.05,205,'palm-tree',640))):
         s.put(n,0,0,h,f=(lambda t0,x:lambda t:(lambda u:D(x=C[0]+x*u,y=mix(nk+110,lo+12*(x>0),u*u),sx=.22+.78*u,sy=(1.25-.25*u)*(1-.25*land(t,t0+.3,7)),turn=2*sin(t*5)*(u>=1),show=t>t0))(lin(t0,t0+.3,t)))(t0,x),parts=pr(2) if n=='dromedary' else {},z=2+i%2,rate=30,name=f'next{i}')
     s.cam=lambda t:(1440,1080+110*ss(2.5,3.1,t)*(1-ss(f1,f2,t))+100*ss(5.9,6.4,t),1.12+.03*sin(t*.7));s.save()
+@shot
+def swing_porch():
+    s=Shot('swing-porch',8.0,.05,(818,102));P=(1440,250);L=1130;b=mask('porch-swing');k=1180/(b[2]-b[0]);cx,cy=(b[0]+b[2])/2,420
+    up,rs=3.35,4.75
+    def ang(t):
+        a=20*sin(2*pi*(t-.1)/1.5)*(1-ss(1.3,1.7,t))*ss(0,.4,t)
+        if t<up:return path([(1.35,0),(1.7,-34),(2.35,62),(3.0,-88),(3.35,-80)],t)[0]*(t>1.35)+a
+        if t<4.45:u=lin(up,4.45,t);return mix(-80,360,u*u*(1.6-.6*u))
+        return 360+16*spring(t-4.45,1.3,2.2)
+    def rm(t):
+        if t<rs:return 0
+        return path([(rs,0),(5.15,-28),(5.6,62),(6.05,-40),(6.65,180)],t)[0]+7*spring(t-6.65,2,3)
+    a=tone(fit(src('porch'),1300,1100,.62),.55,1.1)*vig(1300,1100,.5,.5,.45,.85);im=Image.fromarray((np.clip(a,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.5));v=(np.asarray(im)/255*50).round()/50
+    one(s,'house',grey(v),(650,550),1440,1080,2.75,f=lambda t:D(turn=rm(t),s=1+.28*ss(rs,5.3,t)*(1-ss(6.4,6.7,t))),z=-50,rate=30)
+    def rot(t,dx,dy):A_=math.radians(ang(t));return P[0]+dx*cos(A_)-dy*sin(A_),P[1]+dx*sin(A_)+dy*cos(A_)
+    loc=lambda t,p:rot(t,(p[0]-cx)*k,L+(p[1]-cy)*k)
+    for nm,d,p in(('l',-90,(190,212)),('r',90,(612,196))):
+        rope(s,'rope'+nm,(lambda d:lambda t:rot(t,d,0))(d),(lambda p:lambda t:loc(t,p))(p),z=2,th=.75)
+        rope(s,'top'+nm,(lambda d:lambda t:(P[0]+d*.6,-250))(d),(lambda d:lambda t:rot(t,d,0))(d),z=2,th=.75)
+    at(s,'porch-swing',(cx,cy),0,0,k,f=lambda t:D(x=loc(t,(cx,cy))[0],y=loc(t,(cx,cy))[1],turn=ang(t)),parts=D(leg=lambda t:6*sin(t*9),leg_far=lambda t:-6*sin(t*9),head=lambda t:5*sin(t*3)),z=3,rate=30)
+    fl=lambda t,q,y0,y1:mix(y0,y1,lin(q,q+.38,t)**2)
+    s.put('cat-tabby-sitting',430,0,720,f=lambda t:D(y=fl(t,6.7,-100,2090)-60*max(0,sin(pi*lin(7.08,7.3,t))),turn=mix(-200,0,ss(6.7,7.08,t))+3*sin(t*5),sy=1-.2*land(t,7.08,7),show=t>6.7),z=5,rate=30)
+    s.put('rocking-chair',2470,0,1000,'mid',f=lambda t:D(y=fl(t,6.95,-600,1640),turn=mix(40,180,ss(6.95,7.33,t))+14*spring(t-7.33,2,3),show=t>6.95),z=5,rate=30)
+    dust(s,7.33,2470,2080,150,1.0,z=6)
+    h=shake((6.65,1.0),(7.33,.6));s.cam=lambda t:(1440+h(t)[0],1080+h(t)[1],1.03);s.save()
+
 if __name__=='__main__':
     for n in sys.argv[1:] or W:
         try:W[n]()

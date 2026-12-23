@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "hourglass-camel-glass",
+ "parts": [
+  {
+   "name": "p",
+   "file": "hourglass-camel-glass-p.png",
+   "pin": [
+    384,
+    590
+   ],
+   "at": [
+    440,
+    600
+   ],
+   "z": 0
+  }
+ ]
+}

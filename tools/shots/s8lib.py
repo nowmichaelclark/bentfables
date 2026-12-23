@@ -13,7 +13,7 @@ def dimbg(s,n,gain=.6,con=1,k=1,x=0,y=0,rot=0,z=-50,name='room',floor=None,fy=17
     a=tone(tex(n,k,x,y,rot),gain,con);S=3.15;q=lambda p:((p[0]-1440)/S+W/2,(p[1]-1080)/S+H/2)
     if floor:
         r=int(q((0,fy))[1]);f=tone(tex(floor,1,0,0,0),gain*.95);a[r:]=f[r:]*np.linspace(.6,1,H-r)[:,None];a[r-14:r]*=1.25;a[r-16:r-13]*=.4;a[r-1:r+2]*=.3
-    a=a*vig(W,H,*light);im=Image.fromarray((np.clip(a,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(blur));v=(np.asarray(im)/255*40).round()/40
+    a=a*vig(W,H,*light);im=Image.fromarray((np.clip(a,0,1)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(blur));v=np.clip(np.asarray(im)/255*50+np.random.default_rng(1).uniform(-.5,.5,(H,W)),0,50).round()/50
     m=Image.new('L',(W,H),255);d=ImageDraw.Draw(m)
     for h in holes:d.polygon([q(p) for p in h],fill=0)
     one(s,name,grey(v,m),(W/2,H/2),1440,1080,S,z=z)
@@ -47,6 +47,6 @@ def own(s,name,im,h,x,y,pivot='foot',f=None,z=0,flip=False,rate=30):
 def small(im,k):return im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS)
 def rolld(s,n,X,gain,z=-50,W=960,H=720):
     """A dark background that runs past, mirrored copies side by side."""
-    a=tone(fit(np.asarray(Image.fromarray((src(n)*255).astype('uint8')).resize((W,H),Image.LANCZOS)).astype(float)/255,W,H,1,0,0,0),gain,1.05)*np.linspace(.7,1.15,H)[:,None];im=grey(np.clip(a,0,1));w=W*3.12
+    a=tone(fit(np.asarray(Image.fromarray((src(n)*255).astype('uint8')).resize((W,H),Image.LANCZOS)).astype(float)/255,W,H,1,0,0,0),gain,1.05)*np.linspace(.7,1.15,H)[:,None];im=grey(np.clip(a+np.random.default_rng(2).uniform(-.005,.005,a.shape),0,1));w=W*3.12
     c=math.ceil((abs(X(s.L))+3400)/w)+1
     for i in range(c):one(s,f'run{i}',im,(W/2,H/2),0,1080,3.13,f=(lambda i:lambda t:D(x=1440+i*w+X(t)))(i),z=z,rate=30,**({'flip':True} if i%2 else {}))

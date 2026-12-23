@@ -46,6 +46,12 @@ lightning-photo | wide, then a room | 2 2 1.5 2 1.5 | 9 | the man slides a littl
 owl-screw | extreme close-up, night | 2 2 1.5 2 1.5 | 9 | the head turns as a flat card
 jelly-cancan | close-up, then wide, under water | 2 2 2 2 1 | 9 | the legs start in front of the jellyfish, not under them
 web-record | overhead, night | 2 2 1.5 2 1.5 | 9 | the moths are cut at the edges
+llama-barber | medium, low | 2 2 1.5 2 1.5 | 9 | the hay gets smaller in one piece, it does not lose a bite
+train-scenery | inside a train, tracking window | 2 1.5 2 2 1.5 | 9 | the two passengers move little; the pony is behind the window posts
+goose-choir | medium, church yard | 2 1.5 2 2 1.5 | 9 | the drum major hides the goose; feathers hang on the donkey's face at the end
+leaf-drop | wide, fall pond | 2 2 2 1.5 1.5 | 9 | the bare tree has a rough edge; the dropped crown is a flat ellipse
+fish-dinner | medium, table | 2 2 2 1.5 1.5 | 9 | the fishing line is thin and shows for only 0.6 s
+swing-porch | medium, turning room (for floor-doors) | 2 2 2 1.5 1.5 | 9 | the swing is out of the frame for about 0.4 s in the full circle
 rake-face | overhead | 1.9 1.8 1.8 1.8 1.6 | 8.9 | the two heads differ in face and size, so the change still shows
 teapot-boil | slow push in to close-up | 1.9 1.8 1.8 1.8 1.6 | 8.9 | the lid lies a little over the stove edge; the pot and lid cross in the air for a moment
 pie-face | medium close | 1.8 1.8 1.8 1.8 1.7 | 8.9 | the face never changes: only the head and body react
@@ -97,6 +103,13 @@ jelly-umbrella | low, then rises and pulls back, night | 2 2 1.5 2 1 | 8.5 | the
 bat-wire | low, dusk | 2 1.5 1.5 2 1.5 | 8.5 | his own bit of rope turns with him when he falls; the late bat hangs beside the pole, not on it
 mosquito-melon | overhead extreme close-up | 2 2 1.5 2 1 | 8.5 | nothing in the frame but cloth for 0.4 s at the start
 cloud-wring | wide, storm | 2 2 1.5 2 1 | 8.5 | the hands are cut at the top; the rain is thin
+kitchen-weather | medium | 2 1.5 1.5 2 1.5 | 8.5 | some raindrops lie in slanted rows; the baker has one pose
+door-dentist | wide | 2 1.5 1.5 2 1.5 | 8.5 | no tooth comes out; the doorways are flat black; about 1 s before the bird comes
+bell-sloth | low, storm field | 2 1.5 1.5 2 1.5 | 8.5 | the feet of the bell ringer lie on the column; the sloth is dark on dark
+sea-laundry | wide, cabin yard | 2 1.5 1.5 2 1.5 | 8.5 | octopus and flatfish overlap; the octopus wig hides the face of the woman
+bath-diver | medium | 2 1.5 1.5 2 1.5 | 8.5 | about 0.5 s with only the tub, two times; the diver has one pose
+beetle-buttons | extreme close-up | 1.5 2 1.5 2 1.5 | 8.5 | the flames are smooth candle flames; the beetles are grey on grey
+hourglass-camel | close | 1.5 1.5 2 2 1.5 | 8.5 | the camel is small; it is pressed thin in the neck of the glass
 tuba-blast | medium | 1.5 1.9 1.6 2 1.4 | 8.4 | a still second before the blast; the car goes in very small
 jack-night | push-in | 1.8 1.7 1.6 1.8 1.5 | 8.4 | the change of face is a hard swap
 mask-crab | overhead | 1.8 1.7 1.6 1.8 1.5 | 8.4 | legs are thin on the boards; the lobster only sways
@@ -168,6 +181,9 @@ window-hands | low angle, wall | 1.5 1.5 1.5 2 1.5 | 8 | the water is a straight
 waggle-dance | overhead close-up, then low | 2 2 1.5 1.5 1 | 8 | the two halves have little to do with each other
 firefly-batter | medium, night | 2 1.5 1.5 2 1 | 8 | he hits with the whole body, the arms do not swing; the fireflies are small in their glow
 millipede-bus | overhead | 1.5 1.5 1.5 2 1.5 | 8 | the beetles sit on the bus as flat pictures; the frame is thin at 4 s
+ink-rooster | medium, big | 2 1.5 1.5 2 1 | 8 | the bird is calm from 4.5 s to 6 s; the chick is lost in the white lines of the feather
+doctor-snake | medium, night room | 2 1.5 2 1.5 1 | 8 | dark; the man does not react; calm from 5 s to 6.3 s
+zebu-pump | wide, gas station | 2 1.5 1.5 2 1 | 8 | rings show in the dark sky; the turtle only waits at the end
 truck-ride | tracking | 1.8 1.5 1.6 1.6 1.4 | 7.9 | the small jack that chases the truck is easy to miss
 sun-wig | wide | 1.6 1.6 1.6 1.7 1.4 | 7.9 | the wig reads as a straw hat
 cannon-dud | wide | 1.6 1.5 1.6 1.8 1.4 | 7.9 | the castle floats a little above the plain
@@ -191,11 +207,12 @@ trombone-moon | low view, night | 1.5 1.5 1.5 2 1 | 7.5 | the tube joints show t
 conductor-storm | medium | 1.5 1.5 1.5 2 1 | 7.5 | only the upper arm moves; the bow of the sky is short
 gramophone-gulp | medium | 1.5 1.5 1.5 2 1 | 7.5 | the dog shrinks on the horn, not into it; the end is quiet
 book-whale | wide stage | 1.5 1.5 1.5 2 1 | 7.5 | water stays small on a very white page; a lone splash foot shows
-floor-doors | overhead | 1.5 1.5 1.5 2 1 | 7.5 | it can read as a wall and not a floor; the newt is drawn from the side
 ant-haul | overhead | 1.5 1.5 1.5 2 1 | 7.5 | the last ant is a little lost on the leaves; the cloth is bare for 1 s
 monkey-chain | wide, day | 1.5 1.5 1.5 2 1 | 7.5 | the splash is one picture; half a second is empty before the alligator falls
 periscope-bird | close-up on the water, then below | 1.5 1.5 1.5 2 1 | 7.5 | a flat blurred band at the surface; the diver is near the right edge; the last second is only ripples
 mole-express | tracking, below the ground | 1.5 1.5 1.5 2 1 | 7.5 | the ground is pebbles and grey; the train passes in one second
+rocker-derby | tracking | 2 1 1.5 2 1 | 7.5 | the dog often covers the others; the animals sit stiffly; the field is dull
+hare-barrel | wide, porch, spare | 1.5 1.5 1.5 1.5 1.5 | 7.5 | about 0.7 s with only a barrel; the story is less clear
 whack-gopher | wide | 1.4 1.4 1.5 1.8 1.2 | 7.3 | the pumpkins float on the forest strip; no real ground
 biplane-loop | sky, front | 1.5 1.5 1.5 1.5 1 | 7 | the trail is thin
 storm-organ | field, front | 2 1.5 1 1.5 1 | 7 | the crank hand does not turn

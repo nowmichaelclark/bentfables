@@ -1,0 +1,19 @@
+{
+ "format": "bentfables-rig 1",
+ "name": "ink-rooster-chick",
+ "parts": [
+  {
+   "name": "p",
+   "file": "ink-rooster-chick-p.png",
+   "pin": [
+    385.5,
+    852
+   ],
+   "at": [
+    407.5,
+    875
+   ],
+   "z": 0
+  }
+ ]
+}
