@@ -20,3 +20,47 @@ again. Mikey adds a few to a scene with Cast > Add a puppet and moves
 them. He says which ones feel right and which ones look too crisp on a
 soft photo. The people also need his eye: a fiddler, a banjo player, a
 guitar player, a preacher, a logger and a spinner.
+
+## The quiet scenes: rules for B-053 to B-056
+
+- The feel is D44. The how is "Quiet scenes" in `tools/shots/README.md`.
+  Look at the samples `scenes/quiet-*` first.
+- A photo figure on a photo feels the most natural (the deer). Fine
+  engraved ink works (the heron). A clean line drawing of a person on a
+  photo looks pasted on (the porch, the potter).
+- Ask of each figure: is this the side that we would really see? Does it do
+  only what its picture already does? Look at frames and at a strip.
+- Make one small set, send Mikey the videos, and stop. No second set
+  before his notes. He has not said yet how the four samples feel.
+- One branch and one draft pull request for each set. Claude merges it when
+  the checks are green (D43).
+
+## B-053 Quiet scenes: forest and weather
+
+About four scenes: woods, animals at rest, wind, leaves, light rain, snow
+or fog. Each one has another place, light, distance and animal. Do not
+copy the deer sample. Files: new `scenes/quiet-*.scene.json` only.
+
+## B-054 Quiet scenes: water and birds
+
+About four scenes: a marsh, a pond, a creek or the sea, with wading birds,
+frogs, fish or turtles. Do not copy the heron sample. It starts after
+Mikey's notes on B-053. Files: new `scenes/quiet-*.scene.json` only.
+
+## B-055 Quiet scenes: everyday people
+
+About four simple vignettes of people at work, at rest and at home. No
+jokes. It uses the people that B-056 found, and old ones only if they fit.
+Files: new `scenes/quiet-*.scene.json` only.
+
+## B-056 New material for the quiet scenes
+
+About twenty new figures. First, people from photos or finely shaded old
+drawings: more women, children and older people, in calm everyday poses.
+Then plants for the front of the picture, resting animals, and hands seen
+from the back.
+Safe licences only, read on the item's own page. Mikey sees them as a short
+video in a real place, not as a list. Also find out if quiet nature sounds
+with a safe licence exist, and what `format.md` would need to play them.
+Report that and ask Mikey. Do not build sound. Only this row changes
+`assets/` and `THIRD-PARTY-NOTICES.md`.

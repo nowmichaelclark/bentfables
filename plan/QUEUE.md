@@ -1,6 +1,6 @@
 # The queue
 
-Updated: 2026-12-23 (B-041 to B-052 are done: the library, the camera, the ready moves, the beat, the check, the board, the effects, figures that belong together, puppets from a drawing, tidy, a background that runs past and many puppets from a text file). Write this
+Updated: 2026-12-23 (the quiet scenes start: B-053 to B-056). Write this
 file again each time. One line for each row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -11,7 +11,8 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- The tools of D41 are all in the app (B-041 to B-052, `app-tools.md`). The Build table is empty: `/birdseye` with Mikey fills it, from `inbox.md`.
+- **The quiet scenes** (D44) run now: B-053 and B-056 first. A conductor thread opens B-054 and B-055 later. At most two threads run at once. Each one stops after its first small set and waits for Mikey's notes.
+- The tools of D41 are all in the app (B-041 to B-052, `app-tools.md`).
 - **The short scenes** (`scenes/shot-*`, 241 of them) are opened and changed with `scenes.md`, and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat (`bent scene beat snap`). New scenes can start now, in small sets made with the app's own tools.
 - Mikey gives marks and notes on the Board page. Read them with `bent board notes`.
 - Mikey tries the app (B-028) and looks at the puppets (B-040) and the reels when he likes.
@@ -27,7 +28,11 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 
 ## Build
 
-Run them in this order, one at a time. Each is one app control and one `bent` command (D41).
+The four avenues of the quiet scenes (D44). Two at once, at most. Only B-056 changes `assets/` and the notices.
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
+| B-053 | Quiet scenes: forest and weather, about four | the default, medium | **ready** |
+| B-056 | New material: calm people, plants for the front, resting animals, the backs of hands | the default, medium | **ready** |
+| B-054 | Quiet scenes: water and birds, about four | the default, medium | waiting on B-053 |
+| B-055 | Quiet scenes: everyday people, about four | the default, medium | waiting on B-056 |
