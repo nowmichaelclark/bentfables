@@ -20,7 +20,7 @@ change. `plan/app-tools.md` says which of these steps move into the app.
 3. `kit.py strip OUT.png NAME START` at the moment that matters.
 4. `kit.py still NAME` (at most 1 s) and `python3 beat.py NAME`.
 5. Fix and look again, at most 3 rounds. Then write the mark with `bent board mark`.
-6. `python3 orphans.py` lists cut pictures that no scene uses.
+6. `bent tidy` lists cut pictures that no scene uses (B-050).
 
 ## Rules
 

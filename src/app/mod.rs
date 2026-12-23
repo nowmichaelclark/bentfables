@@ -31,6 +31,7 @@ mod new_scene;
 mod parts;
 mod scenes;
 mod thumbs;
+mod tidy_window;
 mod timeline;
 mod together_window;
 mod video;
@@ -88,6 +89,8 @@ struct App {
     together: together_window::Together,
     /// The Check window (B-045).
     check: check_window::Check,
+    /// The Tidy window, when it is open (B-050).
+    tidy: Option<tidy_window::Tidy>,
     video: video::Video,
     /// The file dialog for a background picture, and the crop editor.
     picker: backdrop::Picker,
@@ -152,6 +155,7 @@ impl App {
             show_effects: false,
             together: together_window::Together::default(),
             check: check_window::Check::default(),
+            tidy: None,
             video: video::Video::default(),
             picker: backdrop::Picker::default(),
             backdrop: None,
@@ -335,6 +339,14 @@ impl App {
                     && let Some(s) = &self.session
                 {
                     self.video.start(&self.root, &s.scene);
+                }
+                if ui
+                    .button("Tidy ...")
+                    .on_hover_text("Cut pictures that no scene uses, and figures without a source")
+                    .clicked()
+                {
+                    let rigs = self.session.as_ref().map_or(Vec::new(), Session::rigs);
+                    self.tidy = Some(tidy_window::Tidy::open(&self.root, &rigs, ui.ctx()));
                 }
                 ui.separator();
                 if ui.button("Quit").clicked() {
@@ -932,6 +944,12 @@ impl App {
         });
         self.video.poll(&ctx);
         self.ask(&ctx);
+        if let Some(t) = &mut self.tidy {
+            let rigs = self.session.as_ref().map_or(Vec::new(), Session::rigs);
+            if !t.show(&ctx, &self.root, &rigs) {
+                self.tidy = None;
+            }
+        }
         if self.check.open
             && let Some(s) = &mut self.session
         {

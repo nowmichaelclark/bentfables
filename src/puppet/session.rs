@@ -113,6 +113,12 @@ impl Session {
         self.keys_version
     }
     /// The names of the cast members, in the order of the scene.
+    /// The rig files of the cast as it is now, saved or not.
+    pub fn rigs(&self) -> Vec<PathBuf> {
+        let cast = self.doc.cast_json();
+        let rigs = cast.iter().filter_map(|m| m["rig"].as_str());
+        rigs.map(|r| format::beside(&self.scene, r)).collect()
+    }
     pub fn members(&self) -> Vec<String> {
         self.stage.cast.iter().map(|m| m.name.clone()).collect()
     }

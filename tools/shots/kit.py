@@ -8,7 +8,7 @@
   kit.py marks                     how many shots have each mark, and the shots without a mark
   kit.py reel OUT.mp4 NAME...      join shots, with number, name, view and mark in the corner
 
-Beats: `python3 beat.py NAME`. Unused cut pictures: `python3 orphans.py`.
+Beats: `python3 beat.py NAME`. Unused cut pictures: `bent tidy`.
 It needs ffmpeg, Pillow and NumPy, and `cargo build --release` first.
 """
 import collections, pathlib, re, subprocess, sys

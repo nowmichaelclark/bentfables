@@ -17,6 +17,7 @@ mod library;
 mod moves;
 mod puppet;
 mod scene_cmd;
+mod tidy;
 mod together;
 
 use std::io::Write;
@@ -36,6 +37,7 @@ usage: bent                          open the app (the same as bent app)
        bent backdrop <picture> --name NAME --crop ...   (bent backdrop --help)
        bent scene list|show|check|key|cast|camera|do|effect|beat|doctor ...   (bent scene --help)
        bent library find|check ...   (bent library --help)
+       bent tidy [away|back] ...   (bent tidy --help)
        bent commons <link> [--no-download]   (bent commons --help)
 
   --out FILE     write the MP4 (the draft, 960 x 720, unless --master)
@@ -178,6 +180,17 @@ fn main() {
                 std::process::exit(1);
             }
             eprintln!("{}", board::USAGE);
+            std::process::exit(2);
+        }
+        return;
+    }
+    if first.as_deref() == Some("tidy") {
+        if let Err(e) = tidy::main(std::env::args().skip(2).collect()) {
+            if !e.is_empty() {
+                eprintln!("bent tidy: {e}");
+                std::process::exit(1);
+            }
+            eprintln!("{}", tidy::USAGE);
             std::process::exit(2);
         }
         return;
