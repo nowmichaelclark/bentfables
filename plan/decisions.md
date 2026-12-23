@@ -24,7 +24,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D18 | A hole under a cut part (for example an arm cut out of the chest) gets a paper patch. The app picks a first colour from the pixels around the cut, and Mikey can change it with a colour picker. A part can also keep its hole ("allowing a hole as well might make sense in some instances"). | Mikey, 2026-12-09 |
 | D19 | The app has a joint viewport beside the stage: the picked joint's part up close. | Mikey, 2026-12-09 |
 | D20 | The app gets a full timeline under the stage. It shows every key, one joint alone, or one kind of key. | Mikey, 2026-12-10 |
-| D21 | When Claude changes a scene that Mikey has open, Claude's version is a separate copy. Mikey can switch between the two easily. | Mikey, 2026-12-10 |
+| D21 | When Claude changes a scene that Mikey has open, Claude's version is a separate copy. Mikey can switch between them. | Mikey, 2026-12-10 |
 | D22 | Auto-keying is a mode that Mikey turns on and off. When it is off, no pose is saved, and he can move and turn parts freely, also while the scene plays, "so I can just play around". This adds to D12. | Mikey, 2026-12-10 |
 | D23 | Mikey can pose the joints in the joint viewport (D19), not only look at them. | Mikey, 2026-12-10 |
 | D24 | Done: the timeline rows and `bent scene`. | Mikey, 2026-12-10 |
@@ -50,4 +50,4 @@ Only Mikey makes decisions. Each row has his name and the date.
 
 ## Decided against
 
-None yet. The technical choices are in `tech.md`.
+None yet.
