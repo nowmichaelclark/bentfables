@@ -32,6 +32,8 @@
   its `README.md`. Do not edit those scene files by hand.
   `shots/quiet.py` is the kit of the quiet scenes: fade, openings, light and
   fog. Its doc comment has the use and an example.
+- `motion.py`: says for each second how much of the picture changes, for a scene
+  or a video. Use it when something small must be found by the eye.
 - `window-drive.py`: opens the real app window in the cloud (Xvfb), sends
   clicks, drags and keys, and takes pictures of it. Its doc comment has
   the setup.
