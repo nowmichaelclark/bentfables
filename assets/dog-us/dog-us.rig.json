@@ -1,0 +1,45 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dog-us",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        842,
+        856
+      ],
+      "at": [
+        1547,
+        1462
+      ],
+      "z": 1
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "pin": [
+        157,
+        408
+      ],
+      "at": [
+        1870,
+        1012
+      ],
+      "z": 2
+    },
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "pin": [
+        403,
+        234
+      ],
+      "at": [
+        1111,
+        1125
+      ],
+      "z": 3
+    }
+  ]
+}

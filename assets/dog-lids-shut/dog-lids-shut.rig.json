@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dog-lids-shut",
+  "parts": [
+    {
+      "name": "lids",
+      "file": "parts/lids.png",
+      "pin": [
+        382,
+        421
+      ],
+      "at": [
+        1547,
+        1462
+      ],
+      "z": 1
+    }
+  ]
+}

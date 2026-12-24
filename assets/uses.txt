@@ -434,7 +434,15 @@ doe-lids flat
 doe-side ground left
 doe-woods place
 dog-black-sitting ground front
+dog-far place
+dog-far-ear flat
+dog-lids-half flat
+dog-lids-shut flat
 dog-lying ground front
+dog-near place
+dog-near-wall flat
+dog-street cut left
+dog-us cut front
 dogcart wheels left
 dogfish water left
 dogwood sprig

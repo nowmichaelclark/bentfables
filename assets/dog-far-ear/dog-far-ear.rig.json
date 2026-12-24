@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dog-far-ear",
+  "parts": [
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "pin": [
+        36,
+        173
+      ],
+      "at": [
+        1536,
+        1125
+      ],
+      "z": 1
+    }
+  ]
+}
