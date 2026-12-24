@@ -107,6 +107,7 @@ bg-reader-place background none 2100 - : a plain light wall, made for the old re
 attic-bars air
 attic-lit-5 air
 bg-tithonia background none - - : a large open flower from very near, for a bee or a fly (photo-bumblebee)
+bg-quay-men background none 1700 1120 : fishermen on a quay, seen from behind, with masts and still water
 chipmunk ground left
 chipmunk-nut ground left
 attic-beam air
@@ -1023,6 +1024,7 @@ pumpkin item
 pup-tent ground
 puppet-theater item
 quail ground right
+quay-boat float right
 queen cut front-right
 rabbit-resting ground left
 raccoon ground left

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "quay-boat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        119,
+        218
+      ],
+      "at": [
+        119,
+        218
+      ],
+      "z": 4
+    }
+  ]
+}
