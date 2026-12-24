@@ -5,8 +5,8 @@
 It reads iNaturalist photo 631074586 (CC0) and the mask of
 `assets/photo-bumblebee` from ~/.cache/bentfables/sources, and writes
 `tithonia-empty.png` there for `bent backdrop`. The round middle of the flower
-hides nothing on its left side, so that side, mirrored, stands where the bee
-sat. Round it goes the soft tone of the blurred garden beside the bee. All
+hides nothing on its left side, so pieces of that side, turned, squeezed and
+moved, stand where the bee sat. Round them goes the soft tone of the blurred garden beside the bee. All
 pixels are the photo's own (D6, D39).
 """
 
@@ -22,6 +22,11 @@ AXIS = 628  # the middle of the flower
 DISC = [(172, 520), (180, 482), (212, 460), (262, 462), (278, 430), (325, 420), (372, 425), (385, 340),
         (415, 275), (462, 275), (482, 330), (560, 322), (600, 340), (628, 420), (628, 1090), (520, 1100),
         (330, 1090), (238, 940), (206, 720), (197, 600), (212, 574), (182, 552)]
+# The same without its highest tip and the curl at its edge, for the other side:
+# turned, narrower and lower, so that the two sides are not alike.
+SIDE = [(262, 560), (262, 462), (300, 430), (372, 440), (440, 400), (500, 345), (560, 322), (600, 340),
+        (628, 420), (628, 1090), (520, 1100), (330, 1090), (245, 940), (240, 720)]
+TURN, NARROW, DOWN = 11, 0.86, 26
 # A second piece of the middle, moved and not mirrored: it covers the part
 # where the mirror finds the bee again.
 MOVE = (236, 34)
@@ -90,14 +95,19 @@ def main():
     grain = top - blur(top, 3)
     new += np.tile(grain, (6, 4))
 
-    flip = np.clip(2 * AXIS - np.arange(2048), 0, 2047)
-    clean = np.where(bee, 0, 1)[:, flip] * disc[:, flip]
-    new = new * (1 - clean) + photo[:, flip] * clean
+    # The other side: turn and squeeze round the foot of the flower's middle.
+    x, y = np.meshgrid(np.arange(2048.0), np.arange(1536.0))
+    c, d = np.cos(np.radians(TURN)), np.sin(np.radians(TURN))
+    dx, dy = (x - AXIS), (y - 1060 - DOWN)
+    fx, fy = (dx * c + dy * d) / NARROW, dy * c - dx * d
+    i = np.clip(fy + 1060, 0, 1535).round().astype(int)
+    j = np.clip(AXIS - fx, 0, 2047).round().astype(int)
+    clean = (np.where(bee, 0, 1) * soft(SIDE, img.size, 5))[i, j]
+    new = new * (1 - clean) + photo[i, j] * clean
     moved = [np.roll(v, (MOVE[1], MOVE[0]), (0, 1)) for v in (photo, np.where(bee, 0, 1) * disc)]
     piece = soft(PATCH, img.size, 14) * moved[1]
     new = new * (1 - piece) + moved[0] * piece
     # The lower right of the middle lies in the shade, as its real rest shows.
-    x, y = np.meshgrid(np.arange(2048), np.arange(1536))
 
     def ramp(v):
         v = np.clip(v, 0, 1)
