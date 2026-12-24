@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunroom-curl-00",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        70,
+        90
+      ],
+      "at": [
+        70,
+        90
+      ],
+      "z": 4
+    }
+  ]
+}
