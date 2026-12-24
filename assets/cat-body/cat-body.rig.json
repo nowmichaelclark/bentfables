@@ -7,13 +7,26 @@
       "file": "parts/body.png",
       "pin": [
         593,
-        531
+        577
       ],
       "at": [
         1300,
         1860
       ],
       "z": 1
+    },
+    {
+      "name": "chest",
+      "file": "parts/chest.png",
+      "pin": [
+        424,
+        336
+      ],
+      "at": [
+        1500,
+        1760
+      ],
+      "z": 2
     }
   ]
 }

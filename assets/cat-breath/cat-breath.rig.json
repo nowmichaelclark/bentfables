@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-breath",
+  "parts": [
+    {
+      "name": "breath",
+      "file": "parts/breath.png",
+      "pin": [
+        424,
+        336
+      ],
+      "at": [
+        1500,
+        1760
+      ],
+      "z": 1
+    }
+  ]
+}

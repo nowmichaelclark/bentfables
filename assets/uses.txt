@@ -279,6 +279,7 @@ carriage wheels left
 carved-chair item
 cassowary ground left
 cat-body cut front
+cat-breath flat
 cat-crouching ground right
 cat-face-black cut front
 cat-face-siamese cut front

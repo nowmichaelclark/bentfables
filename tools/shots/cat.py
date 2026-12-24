@@ -11,7 +11,8 @@ All figures have the pin of [0, 0] of the room:
 - `cat-room`: photo 6 without her head. The room behind it comes from the
   other photos, where her head lies elsewhere. The framed photos behind her
   are made too soft to know a person.
-- `cat-body`: her body up to the neck.
+- `cat-body`: her body up to the neck. The part `chest` can swell when she
+  breathes. `cat-breath`: the light on it at the top of a breath.
 - `cat-head-look`, `-look-2` (at us), `-down`, `-window` (to the right),
   `-side` (farther to the right), `-back` (at us, both ears turned back):
   show one at a time. The ears are parts, where they can turn.
@@ -81,6 +82,16 @@ def grey(a):
 def grow(a, n):
     small = grey(a * 255.0).resize((W // 4, H // 4))
     return np.asarray(small.filter(ImageFilter.MaxFilter(n // 4 * 2 + 1)).resize((W, H)), float) / 255
+
+
+def one_piece(there, start):
+    """The piece of a mask that holds the point, without holes and thin arms."""
+    img = grey(there * 255.0)
+    for size in (9, -25, 35, -19):
+        img = img.filter(ImageFilter.MinFilter(size) if size > 0 else ImageFilter.MaxFilter(-size))
+    img = img.point(lambda v: 255 if v > 127 else 0)
+    ImageDraw.floodfill(img, start, 128)
+    return (np.asarray(img) == 128).astype(float)
 
 
 def rig(name, layers):
@@ -161,12 +172,38 @@ def main():
     faces = shape(FRAMES, 14) * (1 - blur(grow(mask[6], 12), 3))
     soft = beside(plate, grow(mask[6], 8) < 0.1, (34, 80))
     plate = plate * (1 - faces) + blur(soft, 10) * faces
+    # The masks take the dark chair at her back for a part of her. It belongs to the room, and
+    # goes on a little behind her, so that no gap opens when her head turns.
+    back = (x < 1060) & (y > 1090) & ((x < 830) | (y < 1490))
+    chair, wider = {}, {}
+    for i in HEADS:
+        c = one_piece(back & (blur(pic[i], 4) < 62) & (mask[i] > 0.02), (800, 1450))
+        chair[i], wider[i] = blur(c, 3), blur(grow(c, 12), 3)
+    # Its own cloth, moved to the right and up along its top edge. Without the rim, which has fur in it.
+    core = blur(np.asarray(grey(chair[6] * 255).filter(ImageFilter.MinFilter(21)), float) / 255, 3)
+    dark = beside(pic[6], core > 0.97, (12, 40, 120))
+    behind = chair[6]
+    for n in range(100, 0, -20):
+        to = (-round(n * 0.6), n)
+        part = np.roll(core, to, (0, 1))
+        dark = dark * (1 - part) + np.roll(pic[6], to, (0, 1)) * part
+        behind = np.maximum(behind, np.roll(chair[6], to, (0, 1)))
+    dark = dark * (1 - core) + pic[6] * core
+    left = ramp((np.argmax(core > 0.5, 1)[:, None] + 12 - x) / 12)  # its own outer edge stays
+    dark = dark * (1 - left) + pic[6] * left
+    plate = plate * (1 - behind) + dark * behind
     write("cat-room", grey(plate // 3 * 3), [0, 0])
 
     low = ramp((y - seam) / 90 + 0.5)
-    rig("cat-body", [("body", pic[6], mask[6] * ramp((y - seam + 60) / 60), (1300, 1860))])
+    body = mask[6] * ramp((y - seam + 130) / 60)
+    # The chest lies on the body a second time, with a soft edge: it can swell when she breathes.
+    swell = ramp((1 - np.hypot((x - 1500) / 440, (y - 1620) / 235)) / 0.55)
+    rig("cat-body", [("body", pic[6], body, (1300, 1860)), ("chest", pic[6], body * swell, (1500, 1760))])
+    # A chest that swells takes more light above and gives more shade below. Same place as `chest`.
+    light = np.clip((1640 - y) / 130, -1, 1) * 30 * np.ones((H, W))
+    rig("cat-breath", [("breath", np.roll(pic[6], -8, 0) + light, body * swell, (1500, 1760))])
     for i, (name, ears) in HEADS.items():
-        alpha, layers, both = mask[i] * (1 - low), [], np.zeros((H, W))
+        alpha, layers, both = mask[i] * (1 - low) * (1 - wider[i]), [], np.zeros((H, W))
         for part, (points, joint) in ears.items():
             e = shape(points, 7, True)
             # The ear is wider than its hole in the head, so that no gap opens at its foot.
