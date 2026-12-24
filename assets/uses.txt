@@ -1600,6 +1600,30 @@ sunrise-grass-8 plant
 sunrise-horse ground right
 sunrise-horse-low ground right
 sunrise-light air
+sunroom-curl-00 flat
+sunroom-curl-01 flat
+sunroom-curl-02 flat
+sunroom-curl-03 flat
+sunroom-curl-04 flat
+sunroom-curl-05 flat
+sunroom-curl-06 flat
+sunroom-curl-07 flat
+sunroom-curl-08 flat
+sunroom-curl-09 flat
+sunroom-curl-10 flat
+sunroom-curl-11 flat
+sunroom-curl-12 flat
+sunroom-curl-13 flat
+sunroom-curl-14 flat
+sunroom-curl-15 flat
+sunroom-heart flat
+sunroom-place place
+sunroom-swing-1 flat
+sunroom-swing-2 flat
+sunroom-swing-3 flat
+sunroom-swing-4 flat
+sunroom-swing-5 flat
+sunroom-swing-6 flat
 surrey wheels left
 swallow perch left
 swan float right
