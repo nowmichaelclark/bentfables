@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunrise-grass-6",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -155,
+        -1415
+      ],
+      "at": [
+        -155,
+        -1415
+      ],
+      "z": 4
+    }
+  ]
+}

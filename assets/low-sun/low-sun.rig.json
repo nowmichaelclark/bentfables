@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "low-sun",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        250,
+        250
+      ],
+      "at": [
+        250,
+        250
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunrise-horse",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -2884,
+        -944
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        15,
+        23
+      ],
+      "at": [
+        3015,
+        1023
+      ],
+      "z": 2
+    }
+  ]
+}

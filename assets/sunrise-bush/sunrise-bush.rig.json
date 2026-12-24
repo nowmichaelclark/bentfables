@@ -1,0 +1,45 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunrise-bush",
+  "parts": [
+    {
+      "name": "left",
+      "file": "parts/left.png",
+      "pin": [
+        281,
+        450
+      ],
+      "at": [
+        1773,
+        1215
+      ],
+      "z": 1
+    },
+    {
+      "name": "middle",
+      "file": "parts/middle.png",
+      "pin": [
+        133,
+        508
+      ],
+      "at": [
+        1773,
+        1215
+      ],
+      "z": 2
+    },
+    {
+      "name": "right",
+      "file": "parts/right.png",
+      "pin": [
+        -44,
+        500
+      ],
+      "at": [
+        1773,
+        1215
+      ],
+      "z": 3
+    }
+  ]
+}
