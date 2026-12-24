@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dasher-stick",
+  "parts": [
+    {
+      "name": "stick",
+      "file": "parts/stick.png",
+      "pin": [
+        180,
+        971
+      ],
+      "at": [
+        1864,
+        2168
+      ],
+      "z": 1
+    }
+  ]
+}
