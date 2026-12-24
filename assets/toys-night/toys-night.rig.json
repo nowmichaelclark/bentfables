@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "toys-night",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        20,
+        15
+      ],
+      "at": [
+        20,
+        15
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "toys-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        915,
+        690
+      ],
+      "at": [
+        915,
+        690
+      ],
+      "z": 4
+    }
+  ]
+}
