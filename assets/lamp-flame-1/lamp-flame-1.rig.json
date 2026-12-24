@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lamp-flame-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        145,
+        144
+      ],
+      "at": [
+        145,
+        144
+      ],
+      "z": 1
+    }
+  ]
+}
