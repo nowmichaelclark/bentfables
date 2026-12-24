@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "otter-lids",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -697,
+        -802
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

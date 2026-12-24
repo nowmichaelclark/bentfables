@@ -1,0 +1,84 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "otter-light",
+  "parts": [
+    {
+      "name": "l0",
+      "file": "parts/l0.png",
+      "pin": [
+        0,
+        -1345
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    },
+    {
+      "name": "l1",
+      "file": "parts/l1.png",
+      "pin": [
+        0,
+        -1437
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 2
+    },
+    {
+      "name": "l2",
+      "file": "parts/l2.png",
+      "pin": [
+        0,
+        -1576
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 3
+    },
+    {
+      "name": "l3",
+      "file": "parts/l3.png",
+      "pin": [
+        0,
+        -1716
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 4
+    },
+    {
+      "name": "l4",
+      "file": "parts/l4.png",
+      "pin": [
+        0,
+        -1856
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 5
+    },
+    {
+      "name": "l5",
+      "file": "parts/l5.png",
+      "pin": [
+        0,
+        -1999
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 6
+    }
+  ]
+}
