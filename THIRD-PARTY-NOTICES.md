@@ -1468,6 +1468,9 @@ and licence. Each one must allow commercial use (D1).
 | Picture: the floor of the schoolroom of `bg-schoolroom` by Carol M. Highsmith (Library of Congress: no known restrictions on publication), lighter and with a soft edge, made by `tools/shots/school.py`. Checked: not AI-made | https://www.loc.gov/item/2016630107/ | Public domain | `assets/school-door/` |
 | Picture: a strip of the floor of the schoolroom of `bg-schoolroom` by Carol M. Highsmith (Library of Congress: no known restrictions on publication), lighter and with a soft edge, made by `tools/shots/school.py`. Checked: not AI-made | https://www.loc.gov/item/2016630107/ | Public domain | `assets/school-door-thin/` |
 | Picture: only the outline, soft and dark, of the child of `slicker-child`, from Slicker (PSF), with the basket of `basket`, from Basket 493 (PSF, https://commons.wikimedia.org/wiki/File:Basket_493_(PSF).png), both by Pearson Scott Foresman, made by `tools/shots/school.py`. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Slicker_(PSF).png | Public domain | `assets/school-child/` |
+| Picture: an eddy of drift ice off Kamchatka by NASA (photo iss030e162344, from the space station), light only, as foam on water, made by `tools/shots/foam.py`. Checked: not AI-made | https://images.nasa.gov/details/iss030e162344 | Public domain | `assets/foam-swirl-1/` |
+| Picture: an eddy of drift ice off Kamchatka by NASA (photo iss030e162344, from the space station), light only, as foam on water, made by `tools/shots/foam.py`. Checked: not AI-made | https://images.nasa.gov/details/iss030e162344 | Public domain | `assets/foam-swirl-2/` |
+| Picture: drift ice near Belle Isle, Canada by NASA (photo iss012e15918, from the space station), light only, as foam on water, made by `tools/shots/foam.py`. Checked: not AI-made | https://images.nasa.gov/details/iss012e15918 | Public domain | `assets/foam-field/` |
 
 ## Credits for CC BY pictures
 
