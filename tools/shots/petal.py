@@ -23,7 +23,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bee import beside, blur  # noqa: E402
 from flax import grey, one, shape  # noqa: E402
-from kettle import write  # noqa: E402
+from kettle import ramp, write  # noqa: E402
 
 SRC = Path("~/.cache/bentfables/sources/walk/a77261.jpg").expanduser()
 W, H = 2880, 2160
@@ -52,7 +52,7 @@ def main():
     sy, sx = slice(20, 640), slice(1700, 2160)
     part = raw[sy, sx]
     dark = blur(part, 3) < 48
-    grain = raw[60:680, 1180:1640] - blur(raw[60:680, 1180:1640], 5)
+    grain = np.clip(raw[60:680, 1180:1640] - blur(raw[60:680, 1180:1640], 5), -9, 9)
     out = blur(np.clip(petal + sum(shape(p, 1, size) for p, _ in LEAVES), 0, 1), 5) * 2.2
     out = np.clip(out, 0, 1)[sy, sx]
     garden = beside(part, dark & (out < 0.02), (8, 25, 70)) + grain
@@ -61,7 +61,7 @@ def main():
         hide = np.maximum(hide, np.clip(blur(shape(p, 1, size), 2) * 2, 0, 1))
     # Behind the petal stands the shaded inside of the flower: a little lighter than the garden at its right side.
     x = np.arange(1700, 2160)[None, :]
-    garden = garden + 26 * np.clip((x - 1965) / 45, 0, 1) * hide[sy, sx]
+    garden = garden + 24 * ramp((x - 1945) / 80) * hide[sy, sx]
     room = raw.copy()
     room[sy, sx] = part * (1 - hide[sy, sx]) + garden * hide[sy, sx]
     write("petal-place", grey(tone(stage(room)) // 3 * 3), [0, 0])
