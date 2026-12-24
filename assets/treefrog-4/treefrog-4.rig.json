@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "treefrog-4",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -634,
+        -320
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
