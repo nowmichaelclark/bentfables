@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "page-fly-leg-6",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        6,
+        14
+      ],
+      "at": [
+        6,
+        14
+      ],
+      "z": 4
+    }
+  ]
+}

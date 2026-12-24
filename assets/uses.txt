@@ -1052,6 +1052,15 @@ owl-flying air left
 owl-print flat
 ox-team ground right
 pack-mule ground front-left
+page-fly-air flat
+page-fly-body flat
+page-fly-leg-1 flat
+page-fly-leg-2 flat
+page-fly-leg-3 flat
+page-fly-leg-4 flat
+page-fly-leg-5 flat
+page-fly-leg-6 flat
+page-fly-shade flat
 palm-tree plant
 pampas-grass plant
 paperboy ground left
@@ -1254,6 +1263,7 @@ raven perch right
 raven-big-beak ground right
 raven-branch perch right
 raven-perched perch left
+reader-place place
 reaper-hourglass cut front
 recorder-girl cut front-right
 redbud sprig
