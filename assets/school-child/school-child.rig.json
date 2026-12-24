@@ -6,14 +6,28 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        363,
-        1080
+        410,
+        850
       ],
       "at": [
-        363,
-        1080
+        410,
+        850
       ],
       "z": 4
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        404,
+        189
+      ],
+      "at": [
+        404,
+        189
+      ],
+      "z": 5,
+      "parent": "body"
     }
   ]
 }

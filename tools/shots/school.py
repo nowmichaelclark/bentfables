@@ -5,11 +5,12 @@
 `school-dark` is the early morning over `bg-schoolroom`, but not on the
 windows. `school-sun` (the desks at the left), `school-door-thin` and
 `school-door` (a door that opens behind us) are pieces of the same photo,
-lighter, with a soft edge. `school-child` is the outline of `curtsy-girl`,
-soft and dark: the shadow of a child who stands in that door. It always
-writes the same files.
+lighter, with a soft edge. `school-child` is the outline of `slicker-child`
+with `basket` in the hand, soft and dark: the long shadow of a child who stands
+in that door. Its head is a part of its own. It always writes the same files.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -64,14 +65,49 @@ def main():
     lit("school-door", [AISLE], 22, 4.2, 0.9, away)
     lit("school-door-thin", [THIN], 14, 4.0, 0.85, away)
 
-    who = Image.open(ROOT / "assets/curtsy-girl/mask.png").convert("L")
-    who = who.resize((round(who.width * 1000 / who.height), 1000))
-    page = Image.new("L", (who.width + 160, 1160), 0)
-    page.paste(who, (80, 80))
-    # The head is far from the door that makes the shadow, so it is softer.
-    near, far = (np.asarray(page.filter(ImageFilter.GaussianBlur(b)), float) / 255 for b in (7, 17))
-    t = np.linspace(1, 0, 1160)[:, None]
-    write("school-child", sheet((far * t + near * (1 - t)) * 0.82, 7), [page.width // 2, 1080])
+    child()
+
+
+def outline(name, height):
+    m = Image.open(ROOT / f"assets/{name}/mask.png").convert("L")
+    m = m.crop(m.getbbox())
+    return m.resize((round(m.width * height / m.height), height))
+
+
+def child():
+    """The outline lies on the floor: far things are small and soft."""
+    body, basket = outline("slicker-child", 1000), outline("basket", 215)
+    flat = Image.new("L", (760, 1000), 0)
+    left = 380 - body.width // 2
+    flat.paste(body, (left, 0))
+    hand = (left + round(body.width * 0.93), 588)
+    flat.paste(255, (hand[0] - basket.width // 2, hand[1]), basket)
+    head = Image.new("L", flat.size, 0)
+    ImageDraw.Draw(head).ellipse((left + 110, -40, left + 370, 212), fill=255)
+    neck = 196
+    src = np.asarray(flat, float)
+    parts = {"head": np.minimum(src, np.asarray(head, float)), "body": np.where(np.arange(1000)[:, None] < neck - 14, 0, src)}
+    w, h = 700, 790
+    t = (np.arange(h) + 0.5) / h  # 0 is the head, far away; 1 is the feet
+    wide = 0.80 + 0.20 * t
+    row = 1000 * (t / wide) / (1 / 1.0)  # the far part of the floor looks short
+    x = np.arange(w) - w / 2
+    rig, folder = [], ROOT / "assets/school-child"
+    pin = [w // 2 - 6, int(np.searchsorted(row, neck)) + 60]
+    for z, name in ((4, "body"), (5, "head")):
+        i = np.clip(row, 0, 999).astype(int)[:, None]
+        j = np.clip(380 + x[None, :] / (0.60 * wide[:, None]), 0, 759).astype(int)
+        page = Image.new("L", (w + 120, h + 120), 0)
+        page.paste(Image.fromarray(parts[name][i, j].astype(np.uint8)), (60, 60))
+        near, far = (np.asarray(page.filter(ImageFilter.GaussianBlur(q)), float) / 255 for q in (4, 10))
+        k = np.linspace(1, 0, h + 120)[:, None]
+        (folder / "parts").mkdir(parents=True, exist_ok=True)
+        sheet(far * k + near * (1 - k), 7).save(folder / f"parts/{name}.png", optimize=True)
+        at = [pin[0] + 60, pin[1]] if name == "head" else [w // 2 + 60, h + 60]
+        rig.append({"name": name, "file": f"parts/{name}.png", "pin": at, "at": at, "z": z})
+    rig[1]["parent"] = "body"
+    data = {"format": "bentfables-rig 1", "name": "school-child", "parts": rig}
+    (folder / "school-child.rig.json").write_text(json.dumps(data, indent=2) + "\n")
 
 
 if __name__ == "__main__":
