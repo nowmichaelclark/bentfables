@@ -831,6 +831,12 @@ music-scrap-two item
 music-strip item
 narwhal water right
 natterjack ground right
+nave-bird air
+nave-pillar-left air
+nave-pillar-right air
+nave-room place
+nave-sun air
+nave-windows air
 net-drop air
 newfoundland ground left
 newsboy ground left

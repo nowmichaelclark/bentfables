@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "nave-pillar-left",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        -582
+      ],
+      "at": [
+        0,
+        -582
+      ],
+      "z": 4
+    }
+  ]
+}

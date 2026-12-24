@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "nave-bird",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        130,
+        82
+      ],
+      "at": [
+        130,
+        82
+      ],
+      "z": 4
+    }
+  ]
+}
