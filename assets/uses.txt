@@ -1002,6 +1002,17 @@ nave-pillar-right air
 nave-room place
 nave-sun air
 nave-windows air
+nest-beg-last perch right
+nest-beg-one perch right
+nest-beg-two perch right
+nest-feed perch right
+nest-feed-parent perch left
+nest-land perch right
+nest-land-parent perch left
+nest-parent-air air front
+nest-place place
+nest-wait-one perch right
+nest-wait-two perch right
 net-drop air
 net-mender ground right
 newfoundland ground left
