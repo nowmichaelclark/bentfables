@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flax-wisp-17",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        98,
+        80
+      ],
+      "at": [
+        98,
+        80
+      ],
+      "z": 1
+    }
+  ]
+}
