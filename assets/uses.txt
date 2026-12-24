@@ -661,6 +661,8 @@ grayfox-away ground right
 grayfox-back-0 ground left
 grayfox-back-1 ground left
 grayfox-back-2 ground left
+grayfox-dark-far flat
+grayfox-dark-near flat
 grayfox-left-0 ground left
 grayfox-left-1 ground left
 grayfox-left-2 ground left
@@ -673,6 +675,7 @@ grayfox-look-1 ground left
 grayfox-look-2 ground left
 grayfox-look-3 ground left
 grayfox-over ground right
+grayfox-wood place
 grayling water left
 great-dane ground right
 great-horned-owl perch front

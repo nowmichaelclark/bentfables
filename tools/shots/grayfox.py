@@ -16,6 +16,8 @@ The steps are one photo, bent a little (stretch.py). In the pixels of their own
 photos:
 - `grayfox-over`: turned round, it looks back over its shoulder (photo 4).
 - `grayfox-away`: turned round, it looks away (photo 3). The four legs are parts.
+- `grayfox-wood`: the wood of `walk-wood-1` in the last light.
+- `grayfox-dark-far`, `grayfox-dark-near`: the dark on the ground.
 The light is made low: the bright rim of the sun is pressed down.
 """
 
@@ -68,8 +70,10 @@ def shape(size, points, r):
 
 def dusk(p):
     v = p / 255
-    v = np.where(v > 0.42, 0.42 + (v - 0.42) * 0.42, v)
-    return 5 + 235 * v**1.08
+    v = np.where(v > 0.46, 0.46 + (v - 0.46) * 0.72, v)
+    # more difference: the dark of the back and the eyes, the light of the throat
+    v = np.clip(v + 0.55 * (v - 0.36) * (1 - np.abs(v - 0.36)), 0, 1)
+    return 3 + 238 * v
 
 
 def clean(p, m):
@@ -109,6 +113,14 @@ def main():
     for name, (i, head, about, neck, moves) in HEADS.items():
         p, m = read(i)
         frm = np.array(STILL + neck + fix + head, float)
+        if name == "look":  # the light that the photo has in the eyes, raised
+            raw = arr(Image.open(SRC / "1.jpg").convert("L")) / 255
+            for x, y in ((594, 710), (690, 720)):
+                page = Image.new("L", (W, H), 0)
+                ImageDraw.Draw(page).ellipse((x - 22, y - 14, x + 22, y + 14), fill=255)
+                o = arr(page.filter(ImageFilter.GaussianBlur(5))) / 255
+                low, high = np.percentile(raw[o > 0.6], (35, 99.5))
+                p = p * (1 - o) + o * np.where(raw > low, 3 + 215 * np.clip((raw - low) / (high - low), 0, 1) ** 1.6, 3)
         if name == "look":
             up = np.roll(p, 30, axis=0) * 0.92
             lid = np.zeros_like(p)
@@ -138,6 +150,24 @@ def main():
         rest = rest * (1 - wide * ramp((rows - joint[1] - 40) / 60))
     body = ("body", p, rest, (880, 1290))
     rig("grayfox-away", layers[:2] + [body] + layers[2:])
+    # ---- the wood in the last light: the sky is pale, and mist stands between the trunks
+    wood = arr(Image.open(ROOT / "assets/walk-wood-1/parts/wood.png").convert("L")) / 255
+    h, w = wood.shape
+    y = np.arange(h)[:, None] / h
+    sky = np.clip((blur(wood, 2) - 0.36) / 0.26, 0, 1) * ramp((0.50 - y) / 0.25)
+    mist = 0.62 * np.exp(-(((y - 0.40) / 0.20) ** 2)) + 0.30 * ramp((0.40 - y) / 0.4)
+    v = np.clip((wood - 0.05) * 1.02, 0, 1)
+    v = v * (1 - mist) + 0.64 * mist
+    v = v * (1 - sky) + 0.93 * sky
+    v = v * (1 - 0.45 * ramp((y - 0.55) / 0.3))
+    rig("grayfox-wood", [("body", v * 255, np.ones_like(v), (960, 600))])
+    # ---- the dark that lies on the ground, on a page of 2880 x 2160 made a quarter as big
+    yy = np.arange(540)[:, None] * 4.0
+    xx = np.arange(720)[None, :] * 4.0
+    side = 0.25 * np.abs((xx - 1300) / 1440) ** 2
+    black = np.zeros((540, 720))
+    rig("grayfox-dark-far", [("body", black + 6, np.clip(ramp((yy - 1290) / 260) * (0.34 + side), 0, 1), (360, 270))])
+    rig("grayfox-dark-near", [("body", black + 6, np.clip(ramp((yy - 1690) / 230) * (0.64 + side), 0, 1), (360, 270))])
 
 
 if __name__ == "__main__":

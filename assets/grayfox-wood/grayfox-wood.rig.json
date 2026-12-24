@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grayfox-wood",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        960,
+        600
+      ],
+      "at": [
+        960,
+        600
+      ],
+      "z": 1
+    }
+  ]
+}
