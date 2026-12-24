@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "couple-sun",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -130,
+        -13
+      ],
+      "at": [
+        -130,
+        -13
+      ],
+      "z": 4
+    }
+  ]
+}
