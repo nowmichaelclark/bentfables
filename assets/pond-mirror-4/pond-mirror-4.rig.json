@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pond-mirror-4",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1690,
+        -1481
+      ],
+      "at": [
+        -1690,
+        -1481
+      ],
+      "z": 4
+    }
+  ]
+}

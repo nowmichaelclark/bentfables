@@ -997,6 +997,15 @@ poison-ivy sprig
 polar-bear ground left
 polecat ground left
 pollock water left
+pond-log place
+pond-mirror-1 air
+pond-mirror-2 air
+pond-mirror-3 air
+pond-mirror-4 air
+pond-turtle-1 ground left
+pond-turtle-2 ground left
+pond-turtle-3 ground left
+pond-turtle-4 ground right
 pondering-chef ground front
 poodle ground left
 poodle-on-stool ground front
@@ -1385,6 +1394,7 @@ turkey ground left
 turkey-buzzard perch left
 turkey-vulture-walking ground right
 turtle-dove perch left
+turtle-head float front
 two-gleaners ground left
 typewriter item
 tyrannosaurus ground left

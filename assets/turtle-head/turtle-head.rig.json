@@ -1,0 +1,32 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "turtle-head",
+  "parts": [
+    {
+      "name": "mirror",
+      "file": "parts/mirror.png",
+      "pin": [
+        282,
+        32
+      ],
+      "at": [
+        450,
+        600
+      ],
+      "z": 3
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        300,
+        461
+      ],
+      "at": [
+        450,
+        600
+      ],
+      "z": 4
+    }
+  ]
+}
