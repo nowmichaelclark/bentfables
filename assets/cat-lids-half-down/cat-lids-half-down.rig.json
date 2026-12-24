@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-lids-half-down",
+  "parts": [
+    {
+      "name": "lids",
+      "file": "parts/lids.png",
+      "pin": [
+        28,
+        408
+      ],
+      "at": [
+        1400,
+        1500
+      ],
+      "z": 1
+    }
+  ]
+}

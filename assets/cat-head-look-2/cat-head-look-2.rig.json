@@ -1,0 +1,45 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-head-look-2",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        637,
+        959
+      ],
+      "at": [
+        1400,
+        1500
+      ],
+      "z": 1
+    },
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "pin": [
+        169,
+        220
+      ],
+      "at": [
+        1051,
+        824
+      ],
+      "z": 2
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "pin": [
+        161,
+        267
+      ],
+      "at": [
+        1549,
+        807
+      ],
+      "z": 3
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cat-head-side",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        644,
+        1055
+      ],
+      "at": [
+        1400,
+        1500
+      ],
+      "z": 1
+    }
+  ]
+}
