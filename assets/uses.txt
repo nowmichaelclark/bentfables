@@ -253,6 +253,17 @@ boxers ground right
 boy-on-wolf ground left
 bread-loaf item
 brick-chimney cut
+broom-leaf-1 sprig
+broom-leaf-2 sprig
+broom-leaf-3 sprig
+broom-leaf-4 sprig
+broom-leaf-in-1 sprig
+broom-leaf-in-2 sprig
+broom-leaf-in-3 sprig
+broom-leaf-in-4 sprig
+broom-place place
+broom-shade air
+broom-twigs flat
 brush-heap place
 buck ground right
 bulb-man cut front

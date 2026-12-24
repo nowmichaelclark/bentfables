@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "broom-leaf-1",
+  "parts": [
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "pin": [
+        123,
+        80
+      ],
+      "at": [
+        130,
+        87
+      ],
+      "z": 1
+    }
+  ]
+}
