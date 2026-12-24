@@ -42,6 +42,8 @@ STRIPS, FIRST = 15, 1290  # the strips begin a little above the water line
 
 def main():
     img = Image.open(SRC / "emerson-boat.png").convert("L")
+    # The old print is grey: give it back its light and its dark.
+    img = img.point([min(255, max(0, round(14 + (v - 44) * 218 / 156))) for v in range(256)])
     photo = np.asarray(img, float)
     mask = Image.new("L", img.size, 0)
     mask.paste(Image.open(SRC / "schoof-boat-mask.png").convert("L"), BOAT)
@@ -81,7 +83,7 @@ def main():
     wide = page
     for _ in range(4):
         wide = wide.filter(ImageFilter.MaxFilter(11))
-    open_water = (np.asarray(wide) == 0) & (blur(photo, 12) > 138)
+    open_water = (np.asarray(wide) == 0) & (blur(photo, 12) > 145)
     soft = beside(photo, open_water, (30, 80, 200, 500))
     grain = photo[1900:2156, 300:812] - blur(photo[1900:2156, 300:812], 3)
     soft += np.tile(grain, (10, 10))[: img.height, : img.width]
@@ -101,10 +103,10 @@ def main():
 
     # How much darker than the water, only where the hole is and not the boat.
     smooth = np.asarray(img.filter(ImageFilter.GaussianBlur(1.5)), float)
-    dark = np.clip(1 - (smooth - 22) / np.maximum(blur(water, 4) - 22, 1), 0, 1)
+    dark = np.clip(1 - (smooth - 10) / np.maximum(blur(water, 4) - 10, 1), 0, 1)
     near = np.asarray(page.filter(ImageFilter.GaussianBlur(10)), float) / 255
     dark = ramp((dark - 0.05) / 0.2) * dark * near
-    dark[:716] = 0  # the shore is not the water
+    dark[:716] = dark[:900, :2830] = 0  # the shore and its image are not the boat
     # The mirror image goes on a little under the hull, so that no light seam shows.
     inner = Image.fromarray((boat * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(15))
     dark *= 1 - np.asarray(inner, float) / 255
@@ -112,7 +114,7 @@ def main():
     (d / "parts").mkdir(parents=True, exist_ok=True)
     ys, xs = np.nonzero(dark > 0.02)
     x0, x1, y1 = int(xs.min()), int(xs.max()) + 1, int(ys.max()) + 1
-    parts, step, over = [], (y1 - FIRST) / STRIPS, 16
+    parts, step, over = [], (y1 - FIRST) / STRIPS, 56
     # Two strips over each other are as dark as one: (1 - a)(1 - b) stays the same.
     rows_y = np.arange(img.height)[:, None]
     for i in range(STRIPS):
@@ -123,7 +125,7 @@ def main():
         end = min(img.height, int(b + over))
         alpha = Image.fromarray(((1 - (1 - np.minimum(dark, 0.995)) ** (up * down)) * 255)[top:end, x0:x1].astype(np.uint8))
         name = f"strip{i + 1}"
-        Image.merge("LA", (Image.new("L", alpha.size, 22), alpha)).save(d / f"parts/{name}.png", optimize=True)
+        Image.merge("LA", (Image.new("L", alpha.size, 10), alpha)).save(d / f"parts/{name}.png", optimize=True)
         pin = [CROP[0] - x0, CROP[1] - top]
         parts.append({"name": name, "file": f"parts/{name}.png", "pin": pin, "at": [0, 0], "z": i + 1})
     rig = {"format": "bentfables-rig 1", "name": "reeds-mirror", "parts": parts}
