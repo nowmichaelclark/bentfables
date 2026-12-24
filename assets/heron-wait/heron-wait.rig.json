@@ -1,0 +1,32 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "heron-wait",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        520,
+        1115
+      ],
+      "at": [
+        635,
+        1401
+      ],
+      "z": 1
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        134,
+        193
+      ],
+      "at": [
+        1202,
+        317
+      ],
+      "z": 2
+    }
+  ]
+}

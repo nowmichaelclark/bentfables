@@ -1,0 +1,84 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "heron-sparks",
+  "parts": [
+    {
+      "name": "s0",
+      "file": "parts/s0.png",
+      "pin": [
+        0,
+        0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    },
+    {
+      "name": "s1",
+      "file": "parts/s1.png",
+      "pin": [
+        0,
+        -22
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 2
+    },
+    {
+      "name": "s2",
+      "file": "parts/s2.png",
+      "pin": [
+        -14,
+        -37
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 3
+    },
+    {
+      "name": "s3",
+      "file": "parts/s3.png",
+      "pin": [
+        -84,
+        -28
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 4
+    },
+    {
+      "name": "s4",
+      "file": "parts/s4.png",
+      "pin": [
+        -53,
+        0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 5
+    },
+    {
+      "name": "s5",
+      "file": "parts/s5.png",
+      "pin": [
+        -54,
+        -11
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 6
+    }
+  ]
+}

@@ -690,6 +690,20 @@ hermit-crab ground left
 hermit-crab-walking ground left
 hermit-thrush ground left
 heron ground right
+heron-catch ground right
+heron-catch-high ground right
+heron-churn flat
+heron-shade-strike flat
+heron-shade-wait flat
+heron-shade-weed flat
+heron-sparks flat
+heron-splash flat
+heron-strike ground right
+heron-wait ground right
+heron-water place
+heron-water-far place
+heron-water-near place
+heron-weed ground right
 herring water left
 hickory sprig
 hickory-nuts sprig

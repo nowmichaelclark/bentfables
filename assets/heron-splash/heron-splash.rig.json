@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "heron-splash",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        600,
+        923
+      ],
+      "at": [
+        1750,
+        1363
+      ],
+      "z": 1
+    }
+  ]
+}
