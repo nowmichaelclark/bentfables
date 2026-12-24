@@ -26,5 +26,8 @@ if __name__ == "__main__":
     low, high = np.percentile(v, (0.5, 99.7))
     t = np.clip((v - low) / (high - low), 0, 1)
     t = 0.75 * t + 0.25 * t * t * (3 - 2 * t)
-    write("flower-women", Image.fromarray((12 + 236 * t).astype(np.uint8)), [0, 0])
+    # The light cloth and the paper keep their folds in the sun.
+    t = np.where(t > 0.55, 0.55 + 0.40 * (1 - np.exp(-(t - 0.55) / 0.40)), t)
+    out = (12 + 236 * t) // 3 * 3  # fewer greys make a smaller file, and the grain hides it
+    write("flower-women", Image.fromarray(out.astype(np.uint8)), [0, 0])
     print("wrote flower-women", img.size)
