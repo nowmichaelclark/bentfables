@@ -342,6 +342,12 @@ cottage ground
 cotton-plant plant
 cottonmouth ground right
 cougar ground front-left
+couple-cloud-1 air
+couple-cloud-2 air
+couple-cloud-3 air
+couple-cloud-4 air
+couple-room place
+couple-sun air
 covered-wagon wheels left
 cowbird perch right
 coyote ground left
