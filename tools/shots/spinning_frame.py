@@ -108,9 +108,10 @@ def main():
         v, u = np.mgrid[0:240, 0:200]
         sheet = np.zeros((240, 200))
         for _ in range(5):
-            c, wide, deep, slant = rng.uniform(0, 200), rng.uniform(5, 20), rng.uniform(0.2, 0.55), rng.uniform(-0.10, 0.10)
+            c, wide, deep, slant = rng.uniform(0, 200), rng.uniform(5, 20), rng.uniform(0.28, 0.66), rng.uniform(-0.10, 0.10)
             d = (u - c - slant * (v - 120) + 100) % 200 - 100
             sheet = np.maximum(sheet, deep * np.exp(-((d / wide) ** 2)) * (0.75 + 0.25 * np.sin(v / rng.uniform(9, 30) + c)))
+        sheet = sheet * ramp((v + 1) / 26) * ramp((240 - v) / 44)  # no line at the head and the foot
         sheet = np.tile(sheet, (1, 11))
         write(f"frame-turn-{n + 1}", Image.merge("LA", (Image.new("L", (2200, 240), 52), grey(sheet * 255))), [0, 120])
 
