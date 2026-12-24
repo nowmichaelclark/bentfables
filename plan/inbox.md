@@ -34,3 +34,4 @@ Ideas for later, one line each.
 - Night, or the end of a day: a dark sheet over the frame with a fade. The kit does it, the app has no button (D41, 2026-12-23).
 - Fog as an effect: `fog-ground` strips that drift at some depths. The kit makes them, `bent scene effect` cannot (D41, 2026-12-23).
 - A blink as a ready move, for a figure with a `lid` part. The kit has it, `bent scene do` does not (D41, 2026-12-23).
+- A quiet scene: a flower opens its many small flowers, one ring after the other, during one minute (`bg-tithonia`). Not directly after another time-lapse (2026-12-24).
