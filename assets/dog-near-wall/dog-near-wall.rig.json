@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dog-near-wall",
+  "parts": [
+    {
+      "name": "wall",
+      "file": "parts/wall.png",
+      "pin": [
+        15,
+        984
+      ],
+      "at": [
+        2250,
+        984
+      ],
+      "z": 1
+    }
+  ]
+}
