@@ -1,0 +1,32 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thrush-8",
+  "parts": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "pin": [
+        403,
+        141
+      ],
+      "at": [
+        822,
+        1344
+      ],
+      "z": 1
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -420,
+        -291
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 2
+    }
+  ]
+}
