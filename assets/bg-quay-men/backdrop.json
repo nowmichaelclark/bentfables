@@ -1,0 +1,24 @@
+{
+  "name": "bg-quay-men",
+  "source": {
+    "path": "~/.cache/bentfables/sources/boulogne.png",
+    "page": "https://clevelandart.org/art/1974.50",
+    "author": "Paul Martin (Cleveland Museum of Art)",
+    "licence": "CC0",
+    "not_ai": true,
+    "sha256": "10f4b1bb56bfb3f9c114589f81bad9e8c6798edb7bc0cbc7b3ddd4a8eb7d9136"
+  },
+  "crop": [
+    0,
+    150,
+    5044,
+    3933
+  ],
+  "size": [
+    2880,
+    2160
+  ],
+  "lift": 0.42,
+  "soft": 5.0,
+  "how": "bent backdrop (B-018): crop the box (x0, y0, x1, y1) in source pixels, scale it to size with Lanczos, make it grey (ITU-R 601 luma, Pillow 'L'): bg.png. bg-quiet.png: v -> round(255 - (255 - v) * lift), then a Gaussian blur of radius soft (Pillow's maths). No other change."
+}
