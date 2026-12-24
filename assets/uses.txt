@@ -125,6 +125,8 @@ attic-lit-2 air
 attic-lit-3 air
 attic-lit-4 air
 cloud-shade air
+fall-leaf-dusk sprig
+fall-leaf-pale sprig
 farm-hills background across 1500 - : drawn open hills
 farm-yard background across 1640 - : a drawn yard to lay before a far view
 
@@ -1874,6 +1876,20 @@ wooden-bucket item
 wooden-spoon item
 woodpecker perch left
 wren perch right
+wren-1 perch left
+wren-10 perch front
+wren-11 perch right
+wren-12 perch right
+wren-16 perch left
+wren-17 perch left
+wren-2 perch right
+wren-3 perch right
+wren-4 perch right
+wren-5 perch right
+wren-6 perch right
+wren-leaf sprig
+wren-place place
+wren-stem plant
 wren-singing ground left
 xylophone-player cut left
 yard-move-awning air

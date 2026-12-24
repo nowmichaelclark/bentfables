@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wren-5",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1171,
+        -373
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
