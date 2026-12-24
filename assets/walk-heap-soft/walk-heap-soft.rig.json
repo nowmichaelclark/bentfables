@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-heap-soft",
+  "parts": [
+    {
+      "name": "heap",
+      "file": "parts/heap.png",
+      "pin": [
+        256.0,
+        213.3
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

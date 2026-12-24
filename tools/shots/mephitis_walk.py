@@ -13,7 +13,8 @@ Without a NAME it writes all of them:
   with itself, upside down. The pin is the middle of the foot.
 - `walk-floor-near-N`, `-down-N`: the floor of leaves in strips that lie flat, for the
   look ahead and the look down. Eight strips are TILE metres deep.
-- `walk-heap`: a heap of oak leaves from the side, with its own upper edge.
+- `walk-heap`, `-heap-soft`, `walk-mound-1`, `-2`: oak leaves from the side, with their own upper edge.
+- `walk-shade`, `walk-mist`, `walk-dark`: computed shade, pale air and dark. `walk-wake`: the first view, soft.
 - `walk-ant-1`, `-2`: two ants, with legs that move.
 - `walk-twig`: a wet twig.
 - `walk-falls`, `walk-stream`: the bright water of `bg-georgia-woods`.
@@ -113,18 +114,25 @@ def wood(n):
     if tree:
         hide = shape((a.shape[1], a.shape[0]), [(x + (-26 if x < (720 if n == 2 else 830) else 26), y) for x, y in TREES[tree]], 9)
         hide[:920] = hide[920]
+        if n == 3:  # its roots go far
+            hide = np.maximum(hide, shape((a.shape[1], a.shape[0]), [(560, 1770), (700, 1690), (940, 1680), (1060, 1790), (1050, 1870), (960, 1960), (640, 1970), (560, 1880)], 16))
         s1, s2 = (232, -232) if n == 2 else (-330, 330)
         free = np.roll(hide, s1, 1)
         fill = np.roll(a, s1, 1) * (1 - free) + np.roll(a, s2, 1) * free
         a = a * (1 - hide) + fill * hide
     top = line - 480  # the horizon comes to 900 of 2160
     a = a[top : top + 1152]
-    lo, hi = np.percentile(a, (0.5, 99))
-    a = tone(a, lo, hi, 22, 196, 0.95)
     y = np.arange(a.shape[0])[:, None]
+    # The sky between the trunks is pale, the bark black. The floor stays darker than the sky.
+    lo, sky = np.percentile(a[:420], (1, 96))
+    up = tone(a, lo, sky, 14, 238, 0.9)
+    lo, hi = np.percentile(a[560:], (1, 99.5))
+    down = tone(a, lo, hi, 18, 186, 1.1)
+    w = ramp((y - 440) / 110)
+    a = up * (1 - w) + down * w
     # late, wet air: the far trunks near the horizon are paler, the sky is not white
-    mist = np.exp(-(((y - 430) / 150.0) ** 2)) * 0.30
-    a = a * (1 - mist) + 150 * mist
+    mist = np.where(y < 440, np.exp(-(((y - 440) / 330.0) ** 2)), np.exp(-(((y - 440) / 110.0) ** 2))) * 0.22
+    a = a * (1 - mist) + 186 * mist
     big = grey(a).resize((1920, round(a.shape[0] * 1.25)), Image.Resampling.LANCZOS)
     save(f"walk-wood-{n}", [("wood", np.asarray(big, float), None, (960, 600))], 5)
 
@@ -143,7 +151,7 @@ def trunk(name):
     for _ in range(2 if name in ("fw158", "fw262", "fw467", "fw440") else 3):  # the bark goes on upward
         a, m = np.vstack([a[: cut][::-1], a]), np.vstack([m[: cut][::-1], m])
     lo, hi = np.percentile(a[m > 0.9], (1, 99))
-    a = tone(a, lo, hi, 16, 150, 1.1)
+    a = tone(a, lo, hi, 8, 138, 1.35)  # dark and wet
     xs = np.nonzero(m.max(0) > 0.5)[0]
     foot = np.nonzero(m.max(1) > 0.5)[0][-1]
     a = a * (1 - 0.45 * np.exp(-(((np.arange(a.shape[0])[:, None] - foot) / 90.0) ** 2)))
@@ -171,7 +179,7 @@ def floor(kind):
     wide[:soft] = wide[:soft] * w + np.roll(wide[::-1], 0, 0)[:soft] * (1 - w)
     size = (round(TILE * across * wide.shape[1] / n), round(TILE * deep))
     small = np.asarray(grey(wide).resize(size, Image.Resampling.LANCZOS), float)
-    small = tone(small, 30, 225, 30, 158, 1.05)
+    small = tone(small, 38, 218, 18, 184, 1.25)
     h, w = small.shape
     step, over = h / count, max(4, round(0.09 * deep))
     rng = np.random.default_rng(108)
@@ -187,10 +195,34 @@ def floor(kind):
 
 
 def heap():
+    """Oak leaves from the side: `walk-heap` sharp and wet, `walk-heap-soft` out of focus, two mounds that lie on the floor."""
     img = photo("fw114")
     a, m = np.asarray(img, float)[:1700], shape(img.size, HEAP, 1.6)[:1700]
-    lo, hi = np.percentile(a[m > 0.9], (1, 99.5))
-    save("walk-heap", [("heap", tone(a, lo, hi, 18, 176, 1.15), m, (768, 1000))], 7)
+    lo, hi = np.percentile(a[m > 0.9], (1, 99.3))
+    # Wet leaves: the photo's own light parts shine, the rest is deeper.
+    n = np.clip((a - lo) / (hi - lo), 0, 1.02)
+    a = n**1.35 * 160 + n**7 * 58 + 13
+    y, x = np.arange(a.shape[0])[:, None], np.arange(a.shape[1])[None, :]
+    side = ramp((x - 30 - 22 * np.sin(y / 47.0)) / 14) * ramp((1506 - x + 22 * np.sin(y / 39.0)) / 14)
+    save("walk-heap", [("heap", a, m * side, (768, 1000))], 7)
+    small = (512, 567)
+    sa = blur(np.asarray(grey(a * m + 105 * (1 - m)).resize(small), float), 2.4) * 1.12
+    sm = blur(np.asarray(grey(m * side * 255).resize(small), float) / 255, 2.4)
+    save("walk-heap-soft", [("heap", sa, sm, (256, 1000 / 3))], 4)
+    for i, (x0, x1, y1) in enumerate(((0, 700, 1130), (640, 1460, 960))):
+        lie = ramp((x - x0) / 120 + 0.3 * np.sin(y / 31.0)) * ramp((x1 - x) / 120 + 0.3 * np.sin(y / 27.0)) * ramp((y1 - y) / 130 + 0.4 * np.sin(x / 33.0))
+        save(f"walk-mound-{i + 1}", [("mound", a * (0.55 + 0.45 * ramp((y1 - 60 - y) / 260)), m * lie, ((x0 + x1) / 2, y1 - 110))], 8)
+    v, u = np.mgrid[-1:1:90j, -1:1:240j]
+    save("walk-shade", [("shade", np.zeros(u.shape) + 6, ramp(1 - np.hypot(u, v)) ** 1.4 * 0.85, (120, 45))], 1)
+    v, u = np.mgrid[-1:1:120j, 0:1:8j]
+    save("walk-mist", [("mist", np.zeros(u.shape) + 200, np.exp(-((v / 0.5) ** 2)) * ramp((1 - np.abs(v)) / 0.2), (4, 60))], 1)
+
+
+def wake():
+    """The first view, out of focus and dark, from a frame of the scene itself (out/walk-first.png)."""
+    img = Image.open(ROOT / "out/walk-first.png").convert("L").resize((720, 540))
+    save("walk-wake", [("wake", blur(np.asarray(img, float), 13) * 0.8, None, (360, 270))], 1)
+    save("walk-dark", [("dark", np.zeros((8, 8)) + 4, None, (4, 4))], 1)
 
 
 def ant(n):
@@ -205,7 +237,7 @@ def ant(n):
     def at(p):
         return ((p[0] - corner) * 2, (p[1] - top) * 2)
 
-    a = tone(a, 5, 200, 8, 150)
+    a = tone(a, 5, 205, 4, 118)
     layers, rest = [], np.ones(m.shape)
     for part, joint, line in legs:
         s = shape(size, [at(p) for p in line], 1.0)
@@ -221,7 +253,7 @@ def twig():
     a = np.asarray(img, float)
     y, x = np.arange(a.shape[0])[:, None], np.arange(a.shape[1])[None, :]
     m = ramp((92 - blur(a, 1.0)) / 26) * (y < 1690) * (y > 150) * (x > 290) * (x < 1010) * ((y < 1250) | (x > 700)) * ((y < 1440) | (x < 860))
-    save("walk-twig", [("twig", tone(a, 20, 130, 10, 120), m, (820, 1680))], 5)
+    save("walk-twig", [("twig", tone(a, 20, 110, 12, 150), m, (820, 1680))], 5)
 
 
 def water():
@@ -240,11 +272,11 @@ def loose():
         img = Image.open(d / json.loads((d / f"{rig}.rig.json").read_text())["parts"][part]["file"]).convert("LA")
         img.thumbnail((420, 420), Image.Resampling.LANCZOS)
         a, m = (np.asarray(c, float) for c in img.split())
-        save(f"walk-leaf-{n + 1}", [("leaf", tone(a, 0, 235, 14, 150, 1.1), m / 255, (img.width / 2, img.height / 2))], 7)
+        save(f"walk-leaf-{n + 1}", [("leaf", tone(a, 0, 225, 12, 200, 1.25), m / 255, (img.width / 2, img.height / 2))], 7)
 
 
 def main():
-    jobs = {"water": water, "loose": loose, "wood-1": lambda: wood(1), "wood-2": lambda: wood(2), "wood-3": lambda: wood(3), "heap": heap, "twig": twig,
+    jobs = {"water": water, "loose": loose, "wood-1": lambda: wood(1), "wood-2": lambda: wood(2), "wood-3": lambda: wood(3), "heap": heap, "wake": wake, "twig": twig,
             "ant-1": lambda: ant(1), "ant-2": lambda: ant(2)}
     for t in TREES:
         jobs["tree-" + t[2:]] = lambda t=t: trunk(t)

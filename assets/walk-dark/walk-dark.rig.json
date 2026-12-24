@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-dark",
+  "parts": [
+    {
+      "name": "dark",
+      "file": "parts/dark.png",
+      "pin": [
+        4.0,
+        4.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}
