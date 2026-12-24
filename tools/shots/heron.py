@@ -100,6 +100,24 @@ def rig(name, layers):
     (d / f"{name}.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": name, "parts": parts}, indent=2) + "\n")
 
 
+def fray(a, seed):
+    """Both ends of her dark picture run out into the ripples: each row is pulled to a side."""
+    q = np.random.RandomState(seed)
+    y = np.arange(H)
+    pull = sum(k * np.interp(y, np.arange(0, H + step, step), q.uniform(-1, 1, len(np.arange(0, H + step, step)))) for k, step in ((46, 11), (34, 27), (26, 70)))
+    lit = np.nonzero(a.max(axis=0) > 0.5)[0]
+    first, last = lit[0], lit[-1]
+    x = np.arange(W, dtype=float)
+    ends = np.maximum(ramp((first + 330 - x) / 330), ramp((x - last + 330) / 330))
+    deep = ramp((y - 1640) / 200)[:, None]  # not at her legs
+    sx = np.clip(x[None, :] + pull[:, None] * ends[None, :] * deep, 0, W - 1)
+    low = sx.astype(int)
+    part = sx - low
+    high = np.minimum(low + 1, W - 1)
+    r = y[:, None]
+    return a[r, low] * (1 - part) + a[r, high] * part
+
+
 def clean(p, m):
     """No light water in the soft edge of the mask: the colour there comes from inside the bird."""
     inside = (m > 0.93).astype(float)
@@ -220,7 +238,7 @@ def main():
     ):
         dark = np.clip((0.86 * low - blur(P[i] / 255, 1) * 255) / (0.86 * low - 38), 0, 1)
         a = dark * shape(area, 14) * (blur(seen[i], 6) > 0.99) * (1 - np.where(rows > 895 * K, 0, M[i]))
-        rig(name, [("body", np.full((H, W), 36.0), a, foot)])
+        rig(name, [("body", np.full((H, W), 36.0), fray(a, 7 + i), foot)])
 
 
 if __name__ == "__main__":
