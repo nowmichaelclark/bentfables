@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lamp-halo",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        81,
+        81
+      ],
+      "at": [
+        81,
+        81
+      ],
+      "z": 1
+    }
+  ]
+}

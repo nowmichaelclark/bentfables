@@ -875,6 +875,17 @@ kiwi ground right
 knitting-girl cut front
 knitting-hands cut front
 labrador ground right
+lamp-dust-1 air
+lamp-dust-2 air
+lamp-flame-1 air
+lamp-flame-2 air
+lamp-flame-3 air
+lamp-flame-4 air
+lamp-flame-5 air
+lamp-glow air
+lamp-halo air
+lamp-place place
+lamp-rock-shade air
 langoustine flat
 langur ground left
 lantern item
