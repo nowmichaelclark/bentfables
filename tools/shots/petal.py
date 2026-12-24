@@ -30,7 +30,8 @@ W, H = 2880, 2160
 X0, Y0, WIDE = 30, 2, 2724  # the stage in pixels of the photo
 U = W / WIDE
 PETAL = [(1950, 293), (1966, 289), (1985, 291), (1999, 297), (2005, 312), (2007, 335), (2004, 356), (1996, 368), (1980, 376), (1966, 374), (1954, 363), (1944, 346), (1938, 328), (1940, 308)]
-FREE = [(1986, 284), (1991, 297), (2002, 318), (2009, 340), (2003, 360), (1991, 373), (1984, 369), (1977, 377), (1963, 374), (1948, 360), (1938, 338), (1942, 318), (1962, 302), (1979, 293)]
+FREE = [(1987, 280), (1991, 288), (1995, 302), (2004, 320), (2007, 340), (2001, 358), (1990, 371), (1979, 372), (1973, 367), (1962, 373), (1950, 364),
+        (1942, 346), (1943, 326), (1956, 310), (1972, 299), (1981, 288)]
 LEAVES = [([(1800, 104), (1840, 78), (1900, 66), (1950, 74), (1992, 104), (1996, 124), (1960, 148), (1925, 154), (1920, 134), (1860, 126), (1808, 122)], (1988, 118)),
           ([(1898, 520), (1912, 470), (1950, 428), (2000, 398), (2012, 412), (1995, 440), (1960, 466), (1925, 500), (1908, 520)], (2006, 412))]
 
@@ -59,9 +60,11 @@ def main():
     hide = np.clip(blur(petal, 5) * 3.2, 0, 1)
     for p, _ in LEAVES:
         hide = np.maximum(hide, np.clip(blur(shape(p, 1, size), 2) * 2, 0, 1))
-    # Behind the petal stands the shaded inside of the flower: a little lighter than the garden at its right side.
+    # Behind the petal, at its right side, stands the shaded inside of the flower: the soft tone of what is round it.
     x = np.arange(1700, 2160)[None, :]
-    garden = garden + 24 * ramp((x - 1945) / 80) * hide[sy, sx]
+    flower = beside(part, out < 0.02, (6, 14, 30)) * 0.72 + grain
+    in_it = ramp((x - 1942) / 58)
+    garden = garden * (1 - in_it) + flower * in_it
     room = raw.copy()
     room[sy, sx] = part * (1 - hide[sy, sx]) + garden * hide[sy, sx]
     write("petal-place", grey(tone(stage(room)) // 3 * 3), [0, 0])
@@ -74,17 +77,23 @@ def main():
     def view(a):
         return np.asarray(Image.fromarray(a.astype(np.float32)).resize((n, n), Image.Resampling.BICUBIC, box=near), float)
 
-    # Its own tones go on to its edge, so that no dark of the garden comes along.
+    # While it hangs, it is the photo as it is, with a soft piece of what is round it: at rest nothing shows.
+    round_it = np.clip(blur(petal, 6) * 6, 0, 1)
+    one("petal-one", tone(view(raw)), view(blur(round_it, 2)), (n / 2, n / 2))
+    # Free: its own tones and its own grain go on to its edge, so that no dark of the garden comes along.
     py, px = slice(cy - 80, cy + 80), slice(cx - 80, cx + 80)
     own = raw.copy()
-    own[py, px] = beside(blur(raw, 1)[py, px], petal[py, px] > 0.97, (2, 5, 12, 30))
-    seen = np.clip(view(petal) * 1.15 - 0.1, 0, 1)
-    one("petal-one", tone(view(own)), seen, (n / 2, n / 2))
-    # Free, one sees its narrow foot, and it comes out of the shade of the leaves into the sun of the table.
-    foot = view(shape(FREE, 1.3, size))
-    look = tone(view(own))
-    look = 186 + (look - look[seen > 0.9].mean()) * 1.15
-    one("petal-free", np.clip(look, 120, 236), seen * foot, (n / 2, n / 2))
+    calm = blur(raw, 2)
+    own[py, px] = beside(calm[py, px], petal[py, px] > 0.97, (2, 5, 12, 30))
+    y, x = np.arange(size[1])[:, None], np.arange(size[0])[None, :]
+    # A fold from the foot to the tip: one side of it lies in a little shade.
+    side = (x - 1985) * 0.94 + (y - 284) * 0.34
+    own = own * (1 - 0.12 * np.exp(-((side / 6.5) ** 2)) - 0.10 * np.clip(side / 18, 0, 1))
+    cloth = raw[1850:2010, 1100:1260]  # the grain of this plate, from the plain cloth
+    rough = cloth - blur(cloth, 3)
+    own[py, px] += rough * 1.1 + 34  # out of the shade of the leaves, as light as the light petals at the top
+    foot = shape(FREE, 2.2, size)
+    one("petal-free", tone(view(own)), np.clip(view(foot), 0, 1), (n / 2, n / 2))
     y, x = np.arange(120)[:, None] - 59.5, np.arange(200)[None, :] - 99.5
     one("petal-shade", np.full((120, 200), 20.0), 0.42 * np.exp(-((x / 62) ** 2 + (y / 22) ** 2)), (100, 60))
     back = np.median(raw[80:560, 1200:1700])
