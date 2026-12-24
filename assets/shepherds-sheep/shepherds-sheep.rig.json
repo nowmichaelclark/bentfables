@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shepherds-sheep",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -640,
+        -1420
+      ],
+      "at": [
+        -640,
+        -1420
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1476,6 +1476,8 @@ and licence. Each one must allow commercial use (D1).
 | Picture: drift ice near Belle Isle, Canada by NASA (photo iss012e15918, from the space station), light only, as foam on water, made by `tools/shots/foam.py`. Checked: not AI-made | https://images.nasa.gov/details/iss012e15918 | Public domain | `assets/foam-field/` |
 | Picture: Covent Garden Flower Women (1877) by John Thomson (Cleveland Museum of Art), 6862 x 9421 px, the middle of it, grey, with a little more light and dark, made by `tools/shots/flowers.py`. Checked: not AI-made | https://clevelandart.org/art/2019.49 | CC0 | `assets/flower-women/` |
 | Picture: London Nomades (1877) by John Thomson (Cleveland Museum of Art), 7426 x 9293 px, a family at their caravan, without the page, made by `tools/shots/caravan.py`. Checked: not AI-made | https://clevelandart.org/art/2019.48 | CC0 | `assets/caravan-family/` |
+| Picture: Two Shepherdesses Resting with Two Sheep (late 1870s) by Auguste Giraudon's Artist (Cleveland Museum of Art), 5092 x 3348 px, cropped to 4:3, without the head of one sheep, filled with the photo's own pixels, made by `tools/shots/shepherds.py`. Checked: not AI-made | https://clevelandart.org/art/2010.8 | CC0 | `assets/shepherds-rest/` |
+| Picture: head of a sheep, from Two Shepherdesses Resting with Two Sheep (late 1870s) by Auguste Giraudon's Artist (Cleveland Museum of Art), made by `tools/shots/shepherds.py`. Checked: not AI-made | https://clevelandart.org/art/2010.8 | CC0 | `assets/shepherds-sheep/` |
 
 ## Credits for CC BY pictures
 
