@@ -1497,6 +1497,20 @@ tractor wheels front-left
 trampoline item
 trapeze-flyer hang right
 trapeze-girl hang front
+treefrog-0 flat
+treefrog-1 flat
+treefrog-10 flat
+treefrog-2 flat
+treefrog-3 flat
+treefrog-4 flat
+treefrog-5 flat
+treefrog-6 flat
+treefrog-7 flat
+treefrog-8 flat
+treefrog-9 flat
+treefrog-drop flat
+treefrog-place place
+treefrog-wet flat
 trellis place
 triceratops ground left
 tricycle wheels front-right
