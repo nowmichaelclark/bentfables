@@ -136,7 +136,7 @@ def main():
             row = np.linspace(0, strip.shape[0] - 1.01, n)
             end = np.minimum(np.arange(n), np.arange(n)[::-1]) * 0.35
             for off in np.arange(-7.0, 7.01, 0.35):
-                a = take(strip, np.full(n, strip.shape[1] / 2 - 0.5 + off / wide), row) * ramp((end + 4) / 60)
+                a = take(strip, np.full(n, strip.shape[1] / 2 - 0.5 + off / (wide * THICK)), row) * ramp((end + 4) / 60)
                 at = (line + np.c_[-way[:, 1], way[:, 0]] * off + size / 2) * q
                 ix = np.clip(at.round().astype(int), 0, size * q - 1)
                 np.maximum.at(page, (ix[:, 1], ix[:, 0]), a)
