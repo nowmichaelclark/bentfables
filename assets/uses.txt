@@ -795,6 +795,19 @@ husk sprig
 husky ground right
 ibis ground left
 ichneumon-wasp air front
+icy-glow air
+icy-place place
+icy-smooth flat
+icy-snow-far-1 air
+icy-snow-far-2 air
+icy-snow-far-3 air
+icy-snow-mid-1 air
+icy-snow-mid-2 air
+icy-snow-mid-3 air
+icy-snow-near-1 air
+icy-snow-near-2 air
+icy-snow-near-3 air
+icy-soft flat
 indigo-bunting perch left
 inkwell-quill item
 irate-gent ground right
