@@ -6,12 +6,12 @@
       "name": "wing_left",
       "file": "parts/wing_left.png",
       "pin": [
-        202,
-        77
+        252,
+        112
       ],
       "at": [
-        242,
-        110
+        302,
+        170
       ],
       "z": 1
     },
@@ -19,12 +19,12 @@
       "name": "wing_right",
       "file": "parts/wing_right.png",
       "pin": [
-        5,
-        77
+        25,
+        113
       ],
       "at": [
-        274,
-        110
+        334,
+        170
       ],
       "z": 2
     },
@@ -32,12 +32,12 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        25,
-        42
+        37,
+        90
       ],
       "at": [
-        258,
-        110
+        318,
+        170
       ],
       "z": 3
     }

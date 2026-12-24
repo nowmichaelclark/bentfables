@@ -13,6 +13,7 @@ the pin of [0, 0] of the room:
   that gets darker to its edge.
 - `toys-night`: a dark sheet for the whole view.
 - `toys-shade`: a dark sheet with a hole like the sun through a window.
+- `toys-leaves`: the shade of small willow leaves, from `willow-twig`.
 - `toys-moth` (body and two wings): the shadow of a moth on a wall, from the
   outline of `moth`.
 """
@@ -96,7 +97,7 @@ def main():
     y, x = np.arange(H)[:, None], np.arange(W)[None, :]
     (lx, ly), = at([LAMP])
     r = np.hypot(x - lx, (y - ly) * 1.05)
-    fall = 1 / (1 + (r / 540) ** 2.2) * ramp((1750 - r) / 900)
+    fall = 1 / (1 + (r / 640) ** 1.9) * ramp((2050 - r) / 1100)
     lit = 255 * (np.clip(photo, 0, 235) / 235) ** 0.82
     la = Image.merge("LA", (grey(lit // 3 * 3), grey(fall * 255)))
     write("toys-lamplight", la, [0, 0])
@@ -112,22 +113,33 @@ def main():
     page = page.filter(ImageFilter.GaussianBlur(3.5))
     write("toys-shade", Image.merge("LA", (Image.new("L", page.size, 8), page)), [915, 690])
 
+    # Leaf shade: small willow leaves, out of focus, in a loose spray.
+    twig = Image.open(ROOT / "assets/willow-twig/mask.png").convert("L")
+    rng, page = np.random.default_rng(7), Image.new("L", (900, 900), 0)
+    for x0, y0, size, turn in ((470, 230, 420, 60), (520, 520, 460, 95), (300, 420, 330, 120), (610, 730, 380, 130), (690, 330, 360, 80)):
+        t = twig.resize((size, round(size * twig.height / twig.width))).rotate(turn, expand=True)
+        spot = Image.new("L", page.size, 0)
+        spot.paste(t, (round(x0 - t.width / 2), round(y0 - t.height / 2)))
+        soft_twig = spot.filter(ImageFilter.GaussianBlur(float(rng.uniform(13, 18))))
+        page = Image.fromarray(np.maximum(np.asarray(page), np.asarray(soft_twig)))
+    write("toys-leaves", Image.merge("LA", (Image.new("L", page.size, 8), page.point(lambda v: v * 9 // 10))), [450, 450])
+
     # The moth is only its shadow, large and soft: the outline of `moth`, in three parts.
     mask = Image.open(ROOT / "assets/moth/mask.png").convert("L")
     mask = mask.resize((440, round(440 * mask.height / mask.width)), Image.Resampling.LANCZOS)
-    pad = Image.new("L", (520, mask.height + 80), 0)
-    pad.paste(mask, (40, 40))
-    a = np.asarray(pad.filter(ImageFilter.GaussianBlur(7)), float)
-    x = np.arange(520)[None, :]
-    mid, folder = 258, ROOT / "assets/toys-moth"
+    pad = Image.new("L", (640, mask.height + 200), 0)
+    pad.paste(mask, (100, 100))
+    a = np.asarray(pad.filter(ImageFilter.GaussianBlur(27)), float)
+    x = np.arange(640)[None, :]
+    mid, folder = 318, ROOT / "assets/toys-moth"
     (folder / "parts").mkdir(parents=True, exist_ok=True)
-    left, right = ramp((mid - 18 - x) / 16 + 0.5), ramp((x - mid - 18) / 16 + 0.5)
+    left, right = ramp((mid - 14 - x) / 50 + 0.5), ramp((x - mid - 14) / 50 + 0.5)
     parts = []
     for z, (name, k, joint) in enumerate((("wing_left", left, mid - 16), ("wing_right", right, mid + 16), ("body", 1 - left - right, mid))):
         la = Image.merge("LA", (Image.new("L", pad.size, 6), grey(a * k)))
         box = la.getchannel("A").getbbox()
         la.crop(box).save(folder / f"parts/{name}.png", optimize=True)
-        parts.append({"name": name, "file": f"parts/{name}.png", "pin": [joint - box[0], 110 - box[1]], "at": [joint, 110], "z": z + 1})
+        parts.append({"name": name, "file": f"parts/{name}.png", "pin": [joint - box[0], 170 - box[1]], "at": [joint, 170], "z": z + 1})
     (folder / "toys-moth.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": "toys-moth", "parts": parts}, indent=2) + "\n")
     print("lamp", round(lx), round(ly))
 

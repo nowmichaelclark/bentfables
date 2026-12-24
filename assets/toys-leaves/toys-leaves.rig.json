@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "toys-leaves",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        450,
+        450
+      ],
+      "at": [
+        450,
+        450
+      ],
+      "z": 4
+    }
+  ]
+}

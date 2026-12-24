@@ -1558,6 +1558,7 @@ and licence. Each one must allow commercial use (D1).
 | Picture: the same room, lighter, only near the lamp, from Interior (about 1856) by an unknown American photographer (Art Institute of Chicago), 3000 x 2354 px, made by `tools/shots/toys.py`. The museum's public API says public domain (read on 2026-12-24). Checked: not AI-made | https://www.artic.edu/artworks/11274 | CC0 | `assets/toys-lamplight/` |
 | Light: the dark of an evening, a plain sheet that `tools/shots/toys.py` computes to lie over `toys-room`. No picture in it | https://www.artic.edu/artworks/11274 | CC0 | `assets/toys-night/` |
 | Light: the shade of a room with the sun through a window, a soft sheet that `tools/shots/toys.py` computes to lie over `toys-room`. No picture in it | https://www.artic.edu/artworks/11274 | CC0 | `assets/toys-shade/` |
+| Picture: only the outline, soft and dark, of the leaves of `willow-twig`, photo 56040707 by an iNaturalist observer (no rights reserved), as leaf shade, made by `tools/shots/toys.py`. Checked: not AI-made | https://www.inaturalist.org/observations/35534093 | CC0 | `assets/toys-leaves/` |
 | Picture: only the outline, soft and dark, of `moth`, from Owlet Moth (PSF) by Pearson Scott Foresman, as the shadow of a moth, made by `tools/shots/toys.py`. Checked: not AI-made | https://commons.wikimedia.org/wiki/File:Owlet_Moth_(PSF).png | Public domain | `assets/toys-moth/` |
 
 ## Credits for CC BY pictures
