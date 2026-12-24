@@ -33,7 +33,6 @@
  "keys": [
   {"t": 0, "who": "leaf", "fade": 0, "ease": "step"},
   {"t": 0, "who": "held", "fade": 1, "ease": "step"},
-  {"t": 0, "who": "b1", "fade": 0, "ease": "step"},
   {"t": 0, "who": "b2", "fade": 0, "ease": "step"},
   {"t": 0, "who": "b3", "fade": 0, "ease": "step"},
   {"t": 0, "who": "b4", "fade": 0, "ease": "step"},
