@@ -112,6 +112,7 @@ cabin-dark air
 cabin-fire air
 cabin-someone air
 cabin-spill air
+caravan-family place
 chipmunk ground left
 chipmunk-nut ground left
 attic-beam air
