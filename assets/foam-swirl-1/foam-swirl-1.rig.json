@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "foam-swirl-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        778,
+        704
+      ],
+      "at": [
+        778,
+        704
+      ],
+      "z": 4
+    }
+  ]
+}
