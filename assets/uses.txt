@@ -1871,6 +1871,24 @@ whelk item
 whimbrel ground left
 whippet ground left
 whippoorwill perch right
+white-dog-breath-01 flat
+white-dog-breath-02 flat
+white-dog-breath-03 flat
+white-dog-breath-04 flat
+white-dog-breath-05 flat
+white-dog-breath-06 flat
+white-dog-breath-07 flat
+white-dog-breath-08 flat
+white-dog-breath-09 flat
+white-dog-breath-10 flat
+white-dog-breath-11 flat
+white-dog-breath-12 flat
+white-dog-breath-13 flat
+white-dog-ear flat
+white-dog-leaf sprig
+white-dog-leaf-held sprig
+white-dog-place place
+white-dog-shade flat
 whitefish water left
 whiting water left
 whittler cut right

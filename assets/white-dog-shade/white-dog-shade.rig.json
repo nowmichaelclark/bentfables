@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "white-dog-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        130,
+        43
+      ],
+      "at": [
+        130,
+        43
+      ],
+      "z": 1
+    }
+  ]
+}

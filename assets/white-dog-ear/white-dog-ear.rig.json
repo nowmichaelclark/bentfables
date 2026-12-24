@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "white-dog-ear",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        109,
+        44
+      ],
+      "at": [
+        109,
+        44
+      ],
+      "z": 1
+    }
+  ]
+}
