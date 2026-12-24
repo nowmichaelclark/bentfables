@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "page-fly-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        85,
+        45
+      ],
+      "at": [
+        85,
+        45
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "page-fly-air",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        155,
+        45
+      ],
+      "at": [
+        155,
+        45
+      ],
+      "z": 4
+    }
+  ]
+}
