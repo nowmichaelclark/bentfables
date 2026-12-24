@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thaw-drop",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        11,
+        9
+      ],
+      "at": [
+        11,
+        9
+      ],
+      "z": 1
+    }
+  ]
+}
