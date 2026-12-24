@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "grayfox-look-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        440,
+        799
+      ],
+      "at": [
+        960,
+        1270
+      ],
+      "z": 1
+    }
+  ]
+}
