@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "reeds-boat",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1406,
+        -472
+      ],
+      "at": [
+        -1406,
+        -472
+      ],
+      "z": 4
+    }
+  ]
+}
