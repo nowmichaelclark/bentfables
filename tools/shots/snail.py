@@ -11,6 +11,10 @@ of [0, 0] of the photo:
 - `snail-horns-in`, `snail-horns-out`: the snail alone. Each of the two long
   horns is a part with its joint.
 
+- `snail-ground-out`: a sheet that fits over `snail-place-out` and hides the
+  two horns, the head and the neck. The ground there is real: from the other
+  photo, warped to fit (WARP), or the same straw and stalk a little farther on.
+
 The camera moved a little between the photos, so the two places do not fit
 over each other.
 """
@@ -23,7 +27,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kettle import ROOT, write  # noqa: E402
+from bee import beside, blur  # noqa: E402
+from kettle import ROOT, ramp, write  # noqa: E402
 
 SRC = Path("~/.cache/bentfables/sources/snail").expanduser()
 # photo, then for each horn: its outline and its joint
@@ -37,7 +42,82 @@ SNAILS = {
 }
 
 
+# Where the ground of the photo with the horns out lies in the other photo. A middle
+# point, then shift and size. They were found by measuring (the best correlation).
+WARP = {
+    "node": ((2145, 885), (239.6, -188.8, 1.151, -0.186, 0.089, 1.179)),
+    "twig": ((2575, 1260), (186.4, -194.4, 1.233, -0.177, 0.140, 1.070)),
+    "log": ((2555, 1390), (163.0, -179.3, 1.043, -0.061, 0.003, 1.190)),
+}
+HEAD = [(1950, 900), (2150, 900), (2230, 560), (2420, 560), (2420, 1000), (2720, 1200), (2720, 1420), (2300, 1420), (2140, 1470), (1950, 1470)]
+STRAW = [(1700, 672), (1700, 762), (2880, 1172), (2880, 1078)]
+STALK = [(2010, 890), (2075, 905), (2480, 400), (2400, 400)]
+
+
+def shape(points, soft):
+    page = Image.new("L", (2880, 2160), 0)
+    ImageDraw.Draw(page).polygon(points, fill=255)
+    return np.asarray(page.filter(ImageFilter.GaussianBlur(soft)), float) / 255
+
+
+def ground():
+    pic, snail = {}, {}
+    for name, (photo, _) in SNAILS.items():
+        pic[name] = np.asarray(Image.open(SRC / f"s{photo}.png").convert("L"), float)
+        snail[name] = np.asarray(Image.open(SRC / f"mask-{photo}.png").convert("L").filter(ImageFilter.MaxFilter(21)), float) > 8
+    out = pic["out"]
+    hole = snail["out"] & (shape(HEAD, 1) > 0.5)
+    cover = blur(hole.astype(float), 7)
+    cover = np.maximum(ramp(cover / 0.5), hole)
+    know = ~snail["out"]
+    tone = beside(out, know, (24, 60, 160, 400))
+    result, done = np.zeros(out.shape), np.zeros(out.shape)
+    y, x = np.mgrid[0:2160, 0:2880].astype(float)
+
+    def add(picture, good, where, level):
+        """Put a picture where nothing is yet. level: bring it to the light of the place."""
+        nonlocal result, done
+        w = ramp((blur(good.astype(float), 7) - 0.5) / 0.4) * where * (1 - done)
+        if level:
+            picture = picture + (blur(tone, 30) - beside(picture, good, (40, 120))) * level
+        result, done = result + w * picture, done + w
+
+    def moved(dx, dy):
+        return np.roll(out, (-dy, -dx), (0, 1)), np.roll(know, (-dy, -dx), (0, 1))
+
+    def warped(key):
+        (cx, cy), (tx, ty, a, b, c, d) = WARP[key]
+        u, v = cx + tx + a * (x - cx) + b * (y - cy), cy + ty + c * (x - cx) + d * (y - cy)
+        ok = (u > 4) & (v > 4) & (u < 2874) & (v < 2154)
+        u, v = u.clip(0, 2878), v.clip(0, 2158)
+        i, j = u.astype(int), v.astype(int)
+        f, g = u - i, v - j
+        q = pic["in"]
+        got = (q[j, i] * (1 - f) + q[j, i + 1] * f) * (1 - g) + (q[j + 1, i] * (1 - f) + q[j + 1, i + 1] * f) * g
+        return got, ok & ~snail["in"][j, i]
+
+    for dx, dy in ((92, -112), (-76, 92), (150, -182)):
+        add(*moved(dx, dy), shape(STALK, 3) * (y < 860), 0)
+    for dx, dy in ((150, 52), (-130, -45), (250, 87)):
+        add(*moved(dx, dy), shape(STRAW, 3), 0)
+    # Only above the straw: below it the other photo knows better.
+    far = ramp((672 + 0.345 * (x - 1700) + 6 - y) / 14) * ramp((x - 2130) / 40)
+    for dx, dy in ((130, -30), (200, -46), (-120, 28)):
+        add(*moved(dx, dy), far, 0.6)
+    add(*warped("twig"), ramp((x - 2290) / 60), 1)
+    add(*warped("node"), ramp((1160 - y) / 60), 1)
+    add(*warped("log"), np.ones(out.shape), 1)
+    for dx, dy in ((430, 230), (560, 130), (330, 330), (650, 240), (480, -40), (260, 420)):
+        add(*moved(dx, dy), np.ones(out.shape), 0.9)
+    result = result + tone * (1 - done)
+    la = Image.merge("LA", (Image.fromarray(np.clip(result, 0, 255).astype(np.uint8) // 3 * 3), Image.fromarray((cover * 255).astype(np.uint8))))
+    seen = la.getchannel("A").point(lambda v: 255 if v > 2 else 0)
+    box = seen.getbbox()
+    write("snail-ground-out", Image.composite(la, Image.new("LA", la.size, (0, 0)), seen).crop(box), [-box[0], -box[1]])
+
+
 def main():
+    ground()
     for name, (photo, horns) in SNAILS.items():
         img = Image.open(SRC / f"s{photo}.png").convert("L")
         mask = np.asarray(Image.open(SRC / f"mask-{photo}.png").convert("L"), float) / 255
@@ -67,7 +147,7 @@ def main():
             parts.append({"name": part, "file": f"parts/{part}.png", "pin": [joint[0] - box[0], joint[1] - box[1]], "at": list(joint), "z": z + 1})
         rig = {"format": "bentfables-rig 1", "name": f"snail-horns-{name}", "parts": parts}
         (folder / f"snail-horns-{name}.rig.json").write_text(json.dumps(rig, indent=2) + "\n")
-    print("wrote two places and two snails")
+    print("wrote two places, two snails and the ground")
 
 
 if __name__ == "__main__":

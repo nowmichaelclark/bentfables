@@ -1252,6 +1252,7 @@ smelt water left
 smoke-plume air
 snail ground right
 snail-crawling ground left
+snail-ground-out flat
 snail-horns-in ground right
 snail-horns-out ground right
 snail-place-in place

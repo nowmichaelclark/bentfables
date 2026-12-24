@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snail-ground-out",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1936,
+        -582
+      ],
+      "at": [
+        -1936,
+        -582
+      ],
+      "z": 4
+    }
+  ]
+}
