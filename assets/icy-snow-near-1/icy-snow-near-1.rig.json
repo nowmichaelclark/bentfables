@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "icy-snow-near-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        80,
+        80
+      ],
+      "at": [
+        80,
+        80
+      ],
+      "z": 4
+    }
+  ]
+}

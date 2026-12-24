@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "icy-smooth",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1155,
+        -1462
+      ],
+      "at": [
+        -1155,
+        -1462
+      ],
+      "z": 4
+    }
+  ]
+}
