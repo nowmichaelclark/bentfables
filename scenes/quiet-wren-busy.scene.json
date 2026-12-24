@@ -33,7 +33,7 @@
   {"name": "shade", "rig": "../assets/walk-shade/walk-shade.rig.json", "at": [1596.5, 1463.0], "turn": 0, "scale": [0.62, 0.34], "z": 5},
   {"name": "leaf", "rig": "../assets/wren-leaf/wren-leaf.rig.json", "at": [1937.5, 1004.4], "turn": 0.0, "scale": [1.015, 1.015], "z": -20, "pin": [1937.5, 1004.4]},
   {"name": "stem", "rig": "../assets/wren-stem/wren-stem.rig.json", "at": [2340.5, 2154.5], "turn": 0.04, "scale": [1, 1], "z": 30, "pin": [2340.5, 2154.5]},
-  {"name": "fall", "rig": "../assets/mephitis-leaf-1/mephitis-leaf-1.rig.json", "at": [1330.0, -160], "turn": -0.0, "scale": [1.35, 0.6075], "z": 20, "pin": [1523, 958]},
+  {"name": "fall", "rig": "../assets/fall-leaf-pale/fall-leaf-pale.rig.json", "at": [1330.0, -160], "turn": -0.0, "scale": [0.46, 0.207], "z": 20},
   {"name": "dusk", "rig": "../assets/photo-pine-edge/photo-pine-edge.rig.json", "at": [1440, 1080], "turn": 0, "scale": [30, 14.5], "z": 30, "pin": [156, 988], "depth": 0}
  ],
  "keys": [

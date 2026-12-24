@@ -125,6 +125,8 @@ attic-lit-2 air
 attic-lit-3 air
 attic-lit-4 air
 cloud-shade air
+fall-leaf-dusk sprig
+fall-leaf-pale sprig
 farm-hills background across 1500 - : drawn open hills
 farm-yard background across 1640 - : a drawn yard to lay before a far view
 

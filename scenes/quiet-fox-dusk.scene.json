@@ -96,8 +96,8 @@
   {"name": "hem2", "rig": "../assets/mephitis-hem/mephitis-hem.rig.json", "at": [1370, 1710], "turn": 0, "scale": [0.46, 0.46], "z": -4898, "pin": [960, 985]},
   {"name": "hem3", "rig": "../assets/mephitis-hem/mephitis-hem.rig.json", "at": [1720, 1716], "turn": 0, "scale": [-0.48, 0.48], "z": -4897, "pin": [960, 985]},
   {"name": "hem4", "rig": "../assets/mephitis-hem/mephitis-hem.rig.json", "at": [2070, 1716], "turn": 0, "scale": [0.48, 0.48], "z": -4896, "pin": [960, 985]},
-  {"name": "fall0", "rig": "../assets/walk-leaf-2/walk-leaf-2.rig.json", "at": [1960.0, -80], "turn": 0.0, "scale": [0.4, 0.16], "z": -4800},
-  {"name": "fall1", "rig": "../assets/walk-leaf-4/walk-leaf-4.rig.json", "at": [1734.15, -80], "turn": 58.9, "scale": [0.36, 0.32576], "z": -4799},
+  {"name": "fall0", "rig": "../assets/fall-leaf-dusk/fall-leaf-dusk.rig.json", "at": [1960.0, -80], "turn": 0.0, "scale": [0.304, 0.1216], "z": -4800},
+  {"name": "fall1", "rig": "../assets/fall-leaf-dusk/fall-leaf-dusk.rig.json", "at": [1734.15, -80], "turn": 58.9, "scale": [0.2736, 0.2476], "z": -4799},
   {"name": "dusk", "rig": "../assets/photo-pine-edge/photo-pine-edge.rig.json", "at": [1440, 1080], "turn": 0, "scale": [30, 14.5], "z": 30, "pin": [156, 988], "depth": 0}
  ],
  "keys": [

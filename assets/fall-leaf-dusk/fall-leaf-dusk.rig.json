@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fall-leaf-dusk",
+  "parts": [
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "pin": [
+        177.5,
+        226.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}
