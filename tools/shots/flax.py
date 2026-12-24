@@ -36,6 +36,7 @@ TAIL = [(2172, 1082), (2215, 1088), (2300, 1130), (2362, 1180), (2362, 1225), (2
 THREADS = [[(1800, 1355), (1830, 1385), (1865, 1405), (1905, 1411), (1950, 1403), (1990, 1385), (2015, 1360)],
            [(1826, 1300), (1860, 1312), (1905, 1316), (1950, 1320), (1985, 1338), (2017, 1352)],
            [(2200, 838), (2226, 846), (2250, 862), (2275, 890)]]
+THICK = 1.33  # a little thicker than in the photo, for small screens
 # The wisp: three loose parts that lie along each other, one with an open loop at its right end and one with a curl
 # at its left. They never cross at one place, or it looks like a spider. Which thread, its way in pixels of the
 # stage, how wide.
@@ -134,7 +135,7 @@ def main():
             way = way / np.maximum(np.hypot(*way.T), 1e-6)[:, None]
             row = np.linspace(0, strip.shape[0] - 1.01, n)
             end = np.minimum(np.arange(n), np.arange(n)[::-1]) * 0.35
-            for off in np.arange(-5.0, 5.01, 0.35):
+            for off in np.arange(-7.0, 7.01, 0.35):
                 a = take(strip, np.full(n, strip.shape[1] / 2 - 0.5 + off / wide), row) * ramp((end + 4) / 60)
                 at = (line + np.c_[-way[:, 1], way[:, 0]] * off + size / 2) * q
                 ix = np.clip(at.round().astype(int), 0, size * q - 1)
