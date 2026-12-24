@@ -13,7 +13,7 @@ photo 4 alone. All figures are on the stage, with the pin of [0, 0]:
   edges, so that a wave can go through them.
 - `otter-head-0` to `-2`: the head. The nose moves a little (stretch.py).
   `otter-lids`: fur from above the eyes, to shut them.
-- `otter-back`: the wet back. `otter-mirror`: the picture of the head in the water.
+- `otter-mirror`: the picture of the head in the water.
 - `otter-lines`: the bright ripples beside the head in photo 4.
 - `otter-rings`: the ripples round an otter in photo 5, without it.
 - `otter-light`: the bands of light in the near water of photo 0, in six parts.
@@ -135,12 +135,10 @@ def main():
         ImageDraw.Draw(page).ellipse((ex - 27, ey - 25, ex + 27, ey + 25), fill=255)
         lids = np.maximum(lids, arr(page.filter(ImageFilter.GaussianBlur(3))) / 255)
     rig("otter-lids", [("body", np.roll(head, 50, axis=0) * 0.85, lids)])
-    back = shape([(955, 700), (968, 672), (1019, 643), (1090, 607), (1168, 578), (1285, 566), (1300, 548), (1337, 533), (1398, 528), (1430, 546), (1449, 575), (1452, 606), (1447, 632), (1425, 648), (1317, 672), (1154, 698), (1040, 706)], 3)
-    rig("otter-back", [("body", np.where(four > 90, 90 + (four - 90) * 0.55, four), back)])
     mirror = shape([(662, 738), (950, 734), (960, 790), (940, 842), (675, 844), (660, 790)], 9)
     rig("otter-mirror", [("body", four, mirror * np.clip((four - water) / 26 + 0.2, 0, 1))])
     # ---- ripples: only the light of them
-    zone = shape([(500, 706), (950, 712), (1000, 700), (1900, 680), (1900, 775), (1000, 800), (500, 790)], 12)
+    zone = shape([(500, 706), (950, 714), (1010, 722), (1300, 716), (1500, 694), (1900, 680), (1900, 775), (1000, 800), (500, 790)], 9)
     rig("otter-lines", [("body", np.maximum(four, 40), zone * np.clip((four - 62) / 70, 0, 1) * (1 - np.clip(blur(mask, 3) * 2, 0, 1)))])
     five = light(lay(Image.open(SRC / "5.jpg").convert("L"), 180, 100))
     a, b = round((790 - 180) * K), round((1090 - 180) * K)
@@ -153,10 +151,17 @@ def main():
     rig("otter-rings", [("body", np.full((H, W), 214.0), np.clip((five - low - 4) / 45, 0, 1) * ramp((1 - far) / 0.45))])
     print("rings: middle", c)
     zero = light(lay(Image.open(SRC / "0.jpg").convert("L"), 330, 228))
-    a = np.clip((zero - 96) / 100, 0, 1) * ramp((y - 1330) / 200)
+    # toward the back the bands get thinner and closer together, and their far edge is not a line
+    u = np.clip((np.arange(H) - 1020) / 1140, 0, 1)
+    deep = 1560 * u**0.72 % 1658
+    rows = np.clip(1330 + np.where(deep < 829, 829 - deep, deep - 829), 0, H - 1).astype(int)
+    a = np.clip((zero[rows] - 96) / 100, 0, 1)
+    q = np.random.RandomState(4)
+    edge = arr(Image.fromarray((q.rand(24, 7) * 255).astype(np.uint8)).resize((W, H), Image.Resampling.BICUBIC)) / 255
+    a = a * ramp((u[:, None] - 0.34 * edge) / 0.40) * (0.5 + 0.5 * edge)
     parts = []
     for i in range(6):
-        t0, t1 = 1330 + 140 * i, 1330 + 140 * (i + 1)
+        t0, t1 = 1020 + 190 * i, 1020 + 190 * (i + 1)
         parts.append((f"l{i}", np.full((H, W), 205.0), a * ramp((y - t0 + 40) / 80) * ramp((t1 + 40 - y) / 80)))
     rig("otter-light", parts)
 
