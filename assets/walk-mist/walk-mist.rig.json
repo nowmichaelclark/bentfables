@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-mist",
+  "parts": [
+    {
+      "name": "mist",
+      "file": "parts/mist.png",
+      "pin": [
+        4.0,
+        54.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}
