@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "doe-head-look-2",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        153,
+        398
+      ],
+      "at": [
+        1130,
+        900
+      ],
+      "z": 1
+    }
+  ]
+}

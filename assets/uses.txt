@@ -388,7 +388,16 @@ diver water left
 doberman ground left
 dodo ground left
 doe ground left
+doe-body cut left
+doe-gone ground front
+doe-head-away cut left
+doe-head-look cut front
+doe-head-look-2 cut front
+doe-head-side cut left
+doe-leaps ground front
+doe-lids flat
 doe-side ground left
+doe-woods place
 dog-black-sitting ground front
 dog-lying ground front
 dogcart wheels left

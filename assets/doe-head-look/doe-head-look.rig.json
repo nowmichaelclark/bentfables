@@ -1,0 +1,45 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "doe-head-look",
+  "parts": [
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "pin": [
+        50,
+        109
+      ],
+      "at": [
+        1010,
+        622
+      ],
+      "z": 1
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "pin": [
+        43,
+        131
+      ],
+      "at": [
+        1140,
+        632
+      ],
+      "z": 2
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        170,
+        338
+      ],
+      "at": [
+        1130,
+        900
+      ],
+      "z": 3
+    }
+  ]
+}
