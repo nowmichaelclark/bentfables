@@ -572,6 +572,9 @@ foam-swirl-1 flat
 foam-swirl-2 flat
 fog-ground air
 football-runner ground left
+footbridge-land flat
+footbridge-place place
+footbridge-water flat
 forest-front place
 forest-lake place
 four-poster-bed place
