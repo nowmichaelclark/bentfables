@@ -1471,6 +1471,7 @@ and licence. Each one must allow commercial use (D1).
 | Picture: an eddy of drift ice off Kamchatka by NASA (photo iss030e162344, from the space station), light only, as foam on water, made by `tools/shots/foam.py`. Checked: not AI-made | https://images.nasa.gov/details/iss030e162344 | Public domain | `assets/foam-swirl-1/` |
 | Picture: an eddy of drift ice off Kamchatka by NASA (photo iss030e162344, from the space station), light only, as foam on water, made by `tools/shots/foam.py`. Checked: not AI-made | https://images.nasa.gov/details/iss030e162344 | Public domain | `assets/foam-swirl-2/` |
 | Picture: drift ice near Belle Isle, Canada by NASA (photo iss012e15918, from the space station), light only, as foam on water, made by `tools/shots/foam.py`. Checked: not AI-made | https://images.nasa.gov/details/iss012e15918 | Public domain | `assets/foam-field/` |
+| Picture: Covent Garden Flower Women (1877) by John Thomson (Cleveland Museum of Art), 6862 x 9421 px, the middle of it, grey, with a little more light and dark, made by `tools/shots/flowers.py`. Checked: not AI-made | https://clevelandart.org/art/2019.49 | CC0 | `assets/flower-women/` |
 
 ## Credits for CC BY pictures
 
