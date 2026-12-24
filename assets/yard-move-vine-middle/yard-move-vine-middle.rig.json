@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yard-move-vine-middle",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -2144,
+        -652
+      ],
+      "at": [
+        -2144,
+        -652
+      ],
+      "z": 4
+    }
+  ]
+}

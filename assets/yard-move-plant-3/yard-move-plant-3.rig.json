@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yard-move-plant-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -2237,
+        -1540
+      ],
+      "at": [
+        -2237,
+        -1540
+      ],
+      "z": 4
+    }
+  ]
+}

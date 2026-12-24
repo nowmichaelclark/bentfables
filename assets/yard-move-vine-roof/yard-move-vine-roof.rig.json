@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yard-move-vine-roof",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1826,
+        -407
+      ],
+      "at": [
+        -1826,
+        -407
+      ],
+      "z": 4
+    }
+  ]
+}

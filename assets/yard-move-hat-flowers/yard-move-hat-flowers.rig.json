@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yard-move-hat-flowers",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -797,
+        -1482
+      ],
+      "at": [
+        -797,
+        -1482
+      ],
+      "z": 4
+    }
+  ]
+}

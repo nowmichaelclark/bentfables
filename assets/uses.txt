@@ -1000,6 +1000,7 @@ pig ground left
 pigeon ground right
 pigeon-wings-spread air front
 pine-cone sprig
+pipe-smoke air
 pitcher ground front
 pitcher-jug item
 pixie ground front
@@ -1543,7 +1544,25 @@ woodpecker perch left
 wren perch right
 wren-singing ground left
 xylophone-player cut left
+yard-move-awning air
+yard-move-hat-flowers air
+yard-move-plant-1 plant
+yard-move-plant-2 plant
+yard-move-plant-3 plant
+yard-move-plant-4 plant
+yard-move-umbrella-left air
+yard-move-umbrella-right air
+yard-move-vine-low plant
+yard-move-vine-middle plant
+yard-move-vine-roof plant
+yard-move-vine-top plant
+yard-move-washing-1 air
+yard-move-washing-2 air
+yard-place place
 yard-pump item
+yard-sun-1 air
+yard-sun-2 air
+yard-sun-3 air
 yellowhammer perch left
 yorkshire ground front-right
 zebra ground right
