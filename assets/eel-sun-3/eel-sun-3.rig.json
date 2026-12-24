@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "eel-sun-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -673,
+        0
+      ],
+      "at": [
+        -673,
+        0
+      ],
+      "z": 4
+    }
+  ]
+}

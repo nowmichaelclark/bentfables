@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "net-drop",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        13,
+        74
+      ],
+      "at": [
+        13,
+        74
+      ],
+      "z": 4
+    }
+  ]
+}

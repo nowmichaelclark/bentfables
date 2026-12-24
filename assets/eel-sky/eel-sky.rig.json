@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "eel-sky",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        210,
+        0
+      ],
+      "at": [
+        210,
+        0
+      ],
+      "z": 4
+    }
+  ]
+}

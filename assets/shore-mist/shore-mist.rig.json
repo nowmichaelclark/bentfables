@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "shore-mist",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        750,
+        130
+      ],
+      "at": [
+        750,
+        130
+      ],
+      "z": 4
+    }
+  ]
+}

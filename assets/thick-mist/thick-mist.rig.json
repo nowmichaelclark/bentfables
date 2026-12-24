@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thick-mist",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        480,
+        270
+      ],
+      "at": [
+        480,
+        270
+      ],
+      "z": 4
+    }
+  ]
+}
