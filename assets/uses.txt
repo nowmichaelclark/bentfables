@@ -862,6 +862,25 @@ mason-wasp air front
 meadow-photo-long ground
 meadowlark perch right
 meat-grinder item
+mephitis-0 ground front-left
+mephitis-1 ground front-left
+mephitis-2 ground front-left
+mephitis-3 ground front-left
+mephitis-4 ground front-left
+mephitis-5 ground front-left
+mephitis-6 ground front-left
+mephitis-front flat
+mephitis-ground place
+mephitis-hem flat
+mephitis-leaf-1 flat
+mephitis-leaf-2 flat
+mephitis-leaf-3 flat
+mephitis-leaf-4 flat
+mephitis-lids flat
+mephitis-near flat
+mephitis-nose-1 flat
+mephitis-nose-2 flat
+mephitis-shade flat
 merino-sheep ground left
 mesa place
 milk-can item

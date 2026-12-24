@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mephitis-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -414,
+        -933
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

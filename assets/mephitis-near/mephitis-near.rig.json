@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mephitis-near",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -68,
+        -955
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
