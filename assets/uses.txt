@@ -1127,6 +1127,19 @@ sad-banker cut front
 saddle item
 sailboat float right
 sailor-telescope ground right
+sails-grass-1 plant
+sails-grass-2 plant
+sails-grass-3 plant
+sails-grass-4 plant
+sails-grass-5 plant
+sails-light air
+sails-mirror air
+sails-river place
+sails-sail-1 air
+sails-sail-2 air
+sails-sail-3 air
+sails-sky air
+sails-trees plant
 saint-bernard ground right
 salamander-side ground left
 salmon water left

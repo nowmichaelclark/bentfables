@@ -1,0 +1,97 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sails-trees",
+  "parts": [
+    {
+      "name": "tree1",
+      "file": "parts/tree1.png",
+      "pin": [
+        106,
+        197
+      ],
+      "at": [
+        1536,
+        1031
+      ],
+      "z": 1
+    },
+    {
+      "name": "tree2",
+      "file": "parts/tree2.png",
+      "pin": [
+        135,
+        509
+      ],
+      "at": [
+        1739,
+        1043
+      ],
+      "z": 2
+    },
+    {
+      "name": "tree3",
+      "file": "parts/tree3.png",
+      "pin": [
+        101,
+        594
+      ],
+      "at": [
+        1904,
+        1043
+      ],
+      "z": 3
+    },
+    {
+      "name": "tree4",
+      "file": "parts/tree4.png",
+      "pin": [
+        98,
+        414
+      ],
+      "at": [
+        2110,
+        1013
+      ],
+      "z": 4
+    },
+    {
+      "name": "tree5",
+      "file": "parts/tree5.png",
+      "pin": [
+        173,
+        427
+      ],
+      "at": [
+        2462,
+        1020
+      ],
+      "z": 5
+    },
+    {
+      "name": "tree6",
+      "file": "parts/tree6.png",
+      "pin": [
+        189,
+        665
+      ],
+      "at": [
+        2778,
+        1055
+      ],
+      "z": 6
+    },
+    {
+      "name": "tree7",
+      "file": "parts/tree7.png",
+      "pin": [
+        188,
+        603
+      ],
+      "at": [
+        3118,
+        1067
+      ],
+      "z": 7
+    }
+  ]
+}
