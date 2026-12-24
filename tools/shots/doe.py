@@ -1,4 +1,4 @@
-"""One doe at the edge of her woods, from seven photos of one minute (B-056).
+"""One doe at the edge of her woods, from six photos of one minute (B-056).
 
     ~/.cache/bentfables/venv/bin/python tools/shots/doe.py line   # first: lay the photos over each other
     ~/.cache/bentfables/venv/bin/python tools/shots/doe.py        # then, with the masks: the figures

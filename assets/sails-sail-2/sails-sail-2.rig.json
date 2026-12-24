@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sails-sail-2",
+  "parts": [
+    {
+      "name": "sail",
+      "file": "parts/sail.png",
+      "pin": [
+        49,
+        383
+      ],
+      "at": [
+        778,
+        1067
+      ],
+      "z": 1
+    }
+  ]
+}

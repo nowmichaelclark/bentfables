@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sails-grass-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -2172,
+        -1832
+      ],
+      "at": [
+        -2172,
+        -1832
+      ],
+      "z": 4
+    }
+  ]
+}
