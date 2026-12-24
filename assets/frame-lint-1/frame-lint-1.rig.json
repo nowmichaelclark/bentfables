@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frame-lint-1",
+  "parts": [
+    {
+      "name": "lint",
+      "file": "parts/lint.png",
+      "pin": [
+        35,
+        14
+      ],
+      "at": [
+        40,
+        40
+      ],
+      "z": 1
+    }
+  ]
+}

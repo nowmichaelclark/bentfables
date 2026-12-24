@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frame-turn-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        120
+      ],
+      "at": [
+        0,
+        120
+      ],
+      "z": 4
+    }
+  ]
+}
