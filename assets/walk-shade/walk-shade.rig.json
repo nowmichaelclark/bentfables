@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-shade",
+  "parts": [
+    {
+      "name": "shade",
+      "file": "parts/shade.png",
+      "pin": [
+        101.0,
+        37.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

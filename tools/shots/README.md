@@ -131,3 +131,6 @@ The first marks run up to half a point kind. Mikey's word wins.
 - Do not put Mikey's name or the project's name in a request.
 - `tools/puppets.py` cuts and joints drawings. `bent backdrop` adds a
   background. Then add a line to `assets/uses.txt`.
+- `stretch.py` makes real poses between two photos of one animal in one pose
+  (the throat of the frog in quiet-frog-calls). Its first lines say how many
+  points and steps to use, and when it fails.

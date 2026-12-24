@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-mound-2",
+  "parts": [
+    {
+      "name": "mound",
+      "file": "parts/mound.png",
+      "pin": [
+        435.0,
+        480.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

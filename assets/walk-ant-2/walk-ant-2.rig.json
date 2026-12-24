@@ -1,0 +1,58 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-ant-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        341.0,
+        164.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    },
+    {
+      "name": "a",
+      "file": "parts/a.png",
+      "pin": [
+        14.0,
+        22.0
+      ],
+      "at": [
+        174.0,
+        16.0
+      ],
+      "z": 2
+    },
+    {
+      "name": "b",
+      "file": "parts/b.png",
+      "pin": [
+        14.0,
+        -5.0
+      ],
+      "at": [
+        40.0,
+        30.0
+      ],
+      "z": 3
+    },
+    {
+      "name": "c",
+      "file": "parts/c.png",
+      "pin": [
+        30.0,
+        -6.0
+      ],
+      "at": [
+        -74.0,
+        20.0
+      ],
+      "z": 4
+    }
+  ]
+}

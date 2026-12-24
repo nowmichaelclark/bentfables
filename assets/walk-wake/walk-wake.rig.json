@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-wake",
+  "parts": [
+    {
+      "name": "wake",
+      "file": "parts/wake.png",
+      "pin": [
+        360.0,
+        270.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

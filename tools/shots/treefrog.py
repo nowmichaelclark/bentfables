@@ -29,6 +29,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kettle import ROOT, ramp  # noqa: E402
+from stretch import between  # noqa: E402
 
 SRC = Path("~/.cache/bentfables/sources/treefrog").expanduser()
 W, H = 2880, 2160
@@ -122,33 +123,6 @@ def shape(points, r):
     return arr(page.filter(ImageFilter.GaussianBlur(r))) / 255
 
 
-def bend(a, to, frm):
-    """The picture a, stretched so that the points `frm` come to `to` (a thin plate spline)."""
-
-    def rise(d2):
-        return d2 * np.log(np.maximum(d2, 1e-9)) / 2
-
-    size = 1000.0
-    p, q = to / size, frm / size
-    n = len(p)
-    k = rise(((p[:, None] - p[None]) ** 2).sum(-1)) + 2e-4 * np.eye(n)
-    one = np.hstack([np.ones((n, 1)), p])
-    big = np.vstack([np.hstack([k, one]), np.hstack([one.T, np.zeros((3, 3))])])
-    w = np.linalg.solve(big, np.vstack([q, np.zeros((3, 2))]))
-    gx, gy = np.meshgrid(np.arange(0, W + 8, 8), np.arange(0, H + 8, 8))
-    g = np.stack([gx.ravel(), gy.ravel()], 1) / size
-    out = rise(((g[:, None] - p[None]) ** 2).sum(-1)) @ w[:n] + np.hstack([np.ones((len(g), 1)), g]) @ w[n:]
-    maps = []
-    for c in range(2):
-        m = Image.fromarray((out[:, c] * size).reshape(gx.shape).astype(np.float32))
-        # grid point i lies at stage pixel 8 i
-        maps.append(np.asarray(m.transform((W, H), Image.Transform.AFFINE, (1 / 8, 0, 0.5 - 1 / 16, 0, 1 / 8, 0.5 - 1 / 16), Image.Resampling.BILINEAR)))
-    x, y = np.clip(maps[0], 0, W - 1.001), np.clip(maps[1], 0, H - 1.001)
-    i, j = x.astype(int), y.astype(int)
-    u, v = x - i, y - j
-    return (a[j, i] * (1 - u) + a[j, i + 1] * u) * (1 - v) + (a[j + 1, i] * (1 - u) + a[j + 1, i + 1] * u) * v
-
-
 def rig(name, picture, alpha):
     d = ROOT / "assets" / name
     (d / "parts").mkdir(parents=True, exist_ok=True)
@@ -198,24 +172,15 @@ def main():
         p = np.array(sum(lists, []), float)
         return np.vstack([(p[:, :2] - shift) * K, fix]), np.vstack([(p[:, 2:] - shift) * K, fix])
 
-    def between(pa, pb, la, lb, s):
-        """Both pictures in the shape between them, laid over each other."""
-        to = pb * (1 - s) + pa * s
-        x, mx = (a, la) if s == 1 else (bend(a, to, pa), bend(la, to, pa))
-        y, my = (b, lb) if s == 0 else (bend(b, to, pb), bend(lb, to, pb))
-        # where only one of them has the frog, take that one
-        ka, kb = s * (0.004 + mx), (1 - s) * (0.004 + my)
-        return (x * ka + y * kb) / np.maximum(ka + kb, 1e-6), mx, my
-
     big, small = shape(BIG, 5), shape(SMALL, 5)
     # the body goes on a little under the edge of the throat
     under_a, under_b = 1 - np.clip(soft(big, 9) * 2.4 - 1.3, 0, 1), 1 - np.clip(soft(small, 9) * 2.4 - 1.3, 0, 1)
     under_a = under_a * (1 - shape(RIM, 2))
     body, throat = pairs(BY_HAND, MATCHED), pairs(THROAT, [m for m in MATCHED if m[0] > 690 and m[1] < 900])
     for i, s in enumerate(STEPS):
-        p, mx, my = between(*body, ma * under_a, mb * under_b, s)
+        p, mx, my = between(a, b, ma * under_a, mb * under_b, *body, s)
         m = ramp((np.maximum(mx * s + my * (1 - s), np.minimum(1, np.minimum(mx + my, 1) * (np.abs(mx - my) > 0.5) * (soft(big, 30) > 0.02))) - 0.12) / 0.76)
-        q, nx, ny = between(*throat, ma * big, mb * small, s)
+        q, nx, ny = between(a, b, ma * big, mb * small, *throat, s)
         n = ramp((nx * s + ny * (1 - s) - 0.12) / 0.76)
         whole = n + m * (1 - n)
         rig(f"treefrog-{i}", (q * n + p * m * (1 - n)) / np.maximum(whole, 1e-6), whole)
