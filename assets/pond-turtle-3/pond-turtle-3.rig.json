@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "pond-turtle-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1280,
+        -1017
+      ],
+      "at": [
+        -1280,
+        -1017
+      ],
+      "z": 4
+    }
+  ]
+}
