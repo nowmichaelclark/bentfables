@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yard-move-washing-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1314,
+        -1431
+      ],
+      "at": [
+        -1314,
+        -1431
+      ],
+      "z": 4
+    }
+  ]
+}

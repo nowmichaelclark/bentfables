@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yard-move-awning",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1981,
+        0
+      ],
+      "at": [
+        -1981,
+        0
+      ],
+      "z": 4
+    }
+  ]
+}

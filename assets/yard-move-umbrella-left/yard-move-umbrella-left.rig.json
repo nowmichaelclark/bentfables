@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "yard-move-umbrella-left",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1441,
+        -1272
+      ],
+      "at": [
+        -1441,
+        -1272
+      ],
+      "z": 4
+    }
+  ]
+}
