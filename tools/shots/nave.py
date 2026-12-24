@@ -63,7 +63,10 @@ def main():
     room = np.clip((raw - lo) / (hi - lo), 0, 1.05) ** 0.92 * 214 + 9
     # The floor always lies under the sheet of shade: what the sun meets there may be bright.
     floor = shape(FLOOR, 2)
-    room = room * (1 - floor) + np.clip(255 * (np.clip(room, 0, 235) / 235) ** 0.74, 0, 238) * floor
+    # And the stones must show in the sun: more light on the raised ones, less in the joints.
+    stones = 255 * (np.clip(room, 0, 235) / 235) ** 0.8
+    stones = stones + 0.95 * (stones - blur(stones, 26)) + 0.6 * (stones - blur(stones, 5))
+    room = room * (1 - floor) + np.clip(stones, 8, 242) * floor
     write("nave-room", grey(room // 3 * 3), [0, 0])
 
     glass = np.maximum.reduce([shape(p, 3) for p in GLASS]) * ramp((blur(room, 1) - 120) / 60)
@@ -83,7 +86,7 @@ def main():
             d.rectangle((x - 1, 0, x + 1, tall), fill=150)
             for y in range(50, tall, 50):
                 d.rectangle((x - half, y, x + half, y), fill=130)
-    page = np.asarray(page.filter(ImageFilter.GaussianBlur(1.4)), float) / 255
+    page = np.asarray(page.filter(ImageFilter.GaussianBlur(2.1)), float) / 255
     # Row 0 is the lowest light of the window, which falls nearest to it: it goes to the bottom.
     page = page[::-1]
     folder = ROOT / "assets/nave-sun"
