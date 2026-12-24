@@ -1,0 +1,71 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dasher",
+  "parts": [
+    {
+      "name": "wing_far",
+      "file": "parts/wing_far.png",
+      "pin": [
+        -184,
+        -144
+      ],
+      "at": [
+        1682,
+        1105
+      ],
+      "z": 1
+    },
+    {
+      "name": "abdomen",
+      "file": "parts/abdomen.png",
+      "pin": [
+        961,
+        60
+      ],
+      "at": [
+        1292,
+        1116
+      ],
+      "z": 2
+    },
+    {
+      "name": "thorax",
+      "file": "parts/thorax.png",
+      "pin": [
+        257,
+        176
+      ],
+      "at": [
+        1522,
+        1054
+      ],
+      "z": 3
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        23,
+        140
+      ],
+      "at": [
+        1690,
+        1007
+      ],
+      "z": 4
+    },
+    {
+      "name": "wing_near",
+      "file": "parts/wing_near.png",
+      "pin": [
+        138,
+        7
+      ],
+      "at": [
+        1355,
+        1136
+      ],
+      "z": 5
+    }
+  ]
+}
