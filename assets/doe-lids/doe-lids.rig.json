@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "doe-lids",
+  "parts": [
+    {
+      "name": "lids",
+      "file": "parts/lids.png",
+      "pin": [
+        143,
+        200
+      ],
+      "at": [
+        1130,
+        900
+      ],
+      "z": 1
+    }
+  ]
+}

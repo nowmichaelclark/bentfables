@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "doe-leaps",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1673,
+        -454
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

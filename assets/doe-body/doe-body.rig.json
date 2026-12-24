@@ -1,0 +1,32 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "doe-body",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1159,
+        -787
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    },
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "pin": [
+        28,
+        25
+      ],
+      "at": [
+        2068,
+        912
+      ],
+      "z": 2
+    }
+  ]
+}
