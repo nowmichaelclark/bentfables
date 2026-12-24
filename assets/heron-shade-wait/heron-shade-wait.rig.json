@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "heron-shade-wait",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        635,
+        47
+      ],
+      "at": [
+        635,
+        1401
+      ],
+      "z": 1
+    }
+  ]
+}

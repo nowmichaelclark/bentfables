@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "heron-weed",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        467,
+        899
+      ],
+      "at": [
+        635,
+        1401
+      ],
+      "z": 1
+    }
+  ]
+}

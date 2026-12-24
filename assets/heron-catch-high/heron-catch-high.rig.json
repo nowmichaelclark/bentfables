@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "heron-catch-high",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        520,
+        1274
+      ],
+      "at": [
+        635,
+        1401
+      ],
+      "z": 1
+    }
+  ]
+}

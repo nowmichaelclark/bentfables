@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "heron-churn",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        451,
+        173
+      ],
+      "at": [
+        1750,
+        1363
+      ],
+      "z": 1
+    }
+  ]
+}
