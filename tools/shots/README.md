@@ -118,6 +118,8 @@ The first marks run up to half a point kind. Mikey's word wins.
   and giant hand. Also the dark stage, the kitchen and the parlor.
 - **Mark hard.** 9 means ready to publish. Judge the movement from strips,
   not only from still frames.
+- **The camera stands still while something small happens.** It moves in the
+  waits. Check it with `python3 tools/motion.py <scene>`.
 - **Several threads:** each one owns its own script files. One thread saves.
 
 ## New pictures
