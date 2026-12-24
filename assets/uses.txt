@@ -198,6 +198,11 @@ bear-cub ground left
 bear-cub-standing ground right
 bear-dancing ground right
 bear-sitting-wave ground left
+barley-field place
+barley-men ground front
+barley-rows plant
+barley-trees plant
+barley-wave air
 bear-tamer ground left
 bearded-goat ground right
 beaver ground right
@@ -1252,6 +1257,7 @@ smelt water left
 smoke-plume air
 snail ground right
 snail-crawling ground left
+snail-ground-out flat
 snail-horns-in ground right
 snail-horns-out ground right
 snail-place-in place

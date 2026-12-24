@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "barley-wave",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        500,
+        150
+      ],
+      "at": [
+        500,
+        150
+      ],
+      "z": 4
+    }
+  ]
+}
