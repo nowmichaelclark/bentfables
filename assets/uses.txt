@@ -434,7 +434,15 @@ doe-lids flat
 doe-side ground left
 doe-woods place
 dog-black-sitting ground front
+dog-far place
+dog-far-ear flat
+dog-lids-half flat
+dog-lids-shut flat
 dog-lying ground front
+dog-near place
+dog-near-wall flat
+dog-street cut left
+dog-us cut front
 dogcart wheels left
 dogfish water left
 dogwood sprig
@@ -572,6 +580,9 @@ foam-swirl-1 flat
 foam-swirl-2 flat
 fog-ground air
 football-runner ground left
+footbridge-land flat
+footbridge-place place
+footbridge-water flat
 forest-front place
 forest-lake place
 four-poster-bed place
@@ -859,6 +870,32 @@ mason-wasp air front
 meadow-photo-long ground
 meadowlark perch right
 meat-grinder item
+mephitis-0 ground front-left
+mephitis-1 ground front-left
+mephitis-2 ground front-left
+mephitis-3 ground front-left
+mephitis-4 ground front-left
+mephitis-5 ground front-left
+mephitis-6 ground front-left
+mephitis-far flat
+mephitis-front flat
+mephitis-ground place
+mephitis-hem flat
+mephitis-leaf-1 flat
+mephitis-leaf-2 flat
+mephitis-leaf-3 flat
+mephitis-leaf-4 flat
+mephitis-lids flat
+mephitis-near-3 flat
+mephitis-near-4 flat
+mephitis-nose-1 flat
+mephitis-nose-2 flat
+mephitis-shade flat
+mephitis-touch flat
+mephitis-under-1 flat
+mephitis-under-2 flat
+mephitis-under-3 flat
+mephitis-under-4 flat
 merino-sheep ground left
 mesa place
 milk-can item
@@ -1570,6 +1607,49 @@ wagon wheels right
 wagon-truck ground left
 wagtail ground right
 waiter ground front
+walk-ant-1 flat
+walk-ant-2 flat
+walk-dark flat
+walk-falls flat
+walk-floor-down-1 flat
+walk-floor-down-2 flat
+walk-floor-down-3 flat
+walk-floor-down-4 flat
+walk-floor-down-5 flat
+walk-floor-down-6 flat
+walk-floor-down-7 flat
+walk-floor-down-8 flat
+walk-floor-near-1 flat
+walk-floor-near-2 flat
+walk-floor-near-3 flat
+walk-floor-near-4 flat
+walk-floor-near-5 flat
+walk-floor-near-6 flat
+walk-floor-near-7 flat
+walk-floor-near-8 flat
+walk-heap plant
+walk-heap-soft plant
+walk-leaf-1 sprig
+walk-leaf-2 sprig
+walk-leaf-3 sprig
+walk-leaf-4 sprig
+walk-leaf-5 sprig
+walk-mist air
+walk-mound-1 plant
+walk-mound-2 plant
+walk-shade air
+walk-stream flat
+walk-tree-158 plant
+walk-tree-168 plant
+walk-tree-25 plant
+walk-tree-262 plant
+walk-tree-440 plant
+walk-tree-467 plant
+walk-twig sprig
+walk-wake flat
+walk-wood-1 place
+walk-wood-2 place
+walk-wood-3 place
 walking-gentleman ground front
 wall-telephone hang front
 walnut sprig

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-leaf-3",
+  "parts": [
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "pin": [
+        148.5,
+        219.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

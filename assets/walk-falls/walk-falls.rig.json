@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-falls",
+  "parts": [
+    {
+      "name": "water",
+      "file": "parts/water.png",
+      "pin": [
+        -806.0,
+        -856.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

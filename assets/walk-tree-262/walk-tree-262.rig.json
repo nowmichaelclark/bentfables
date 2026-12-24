@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-tree-262",
+  "parts": [
+    {
+      "name": "tree",
+      "file": "parts/tree.png",
+      "pin": [
+        297.0,
+        1949.3
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

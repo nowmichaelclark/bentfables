@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-floor-near-1",
+  "parts": [
+    {
+      "name": "floor",
+      "file": "parts/floor.png",
+      "pin": [
+        1997.5,
+        19.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

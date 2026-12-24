@@ -1,0 +1,32 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dog-street",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        1011,
+        967
+      ],
+      "at": [
+        1547,
+        1462
+      ],
+      "z": 1
+    },
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "pin": [
+        221,
+        451
+      ],
+      "at": [
+        1638,
+        1111
+      ],
+      "z": 2
+    }
+  ]
+}

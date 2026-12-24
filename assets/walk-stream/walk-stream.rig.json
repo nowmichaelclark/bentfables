@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-stream",
+  "parts": [
+    {
+      "name": "water",
+      "file": "parts/water.png",
+      "pin": [
+        -6.0,
+        -1485.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

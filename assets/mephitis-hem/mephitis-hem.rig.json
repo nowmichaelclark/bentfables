@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mephitis-hem",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -489,
+        -880
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
