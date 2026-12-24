@@ -9,9 +9,8 @@ pin of [0, 0] of the yard:
 
 - `yard-place`: the whole photo, 2880 x 2160.
 - `yard-move-NAME`: pieces of the same photo with a soft edge, to move a
-  little over it: umbrellas, washing, awning, vines, plants, hat flowers.
+  little over it: umbrellas, washing, awning, vines, plants.
 - `yard-sun-1` to `-3`: the light places as white sheets, from left to right.
-- `pipe-smoke`: the smoke of `steam-wisp-1`, thin and grey, for a light wall.
 """
 
 import sys
@@ -22,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bee import beside, blur  # noqa: E402
-from kettle import ROOT, ramp, write  # noqa: E402
+from kettle import ramp, write  # noqa: E402
 
 SRC = Path("~/.cache/bentfables/sources").expanduser()
 W, H = 2880, 2160
@@ -43,7 +42,6 @@ MOVE = {
     "plant-2": ([(1126, 690), (1232, 690), (1225, 760), (1130, 755)], 8),
     "plant-3": ([(1090, 780), (1140, 745), (1200, 765), (1200, 850), (1100, 870)], 8),
     "plant-4": ([(1240, 700), (1300, 645), (1360, 650), (1355, 780), (1245, 790)], 8),
-    "hat-flowers": ([(394, 724), (402, 714), (414, 712), (426, 718), (429, 728), (412, 730), (398, 731)], 2),
 }
 
 
@@ -81,6 +79,11 @@ def main():
     dark = beside(photo, (photo < 70) & (blur(raw, 5) < 95), (12, 40, 90, 200))
     white = np.clip(blur((photo > dark + 34).astype(float), 3) * 2.5, 0, 1) * mark
     photo = photo * (1 - white) + dark * white
+    # The print is hard. Bring the very light and the very dark places back to grey, with their grain.
+    wide = blur(photo, 160)
+    photo = photo - 0.3 * np.maximum(wide - 130, 0) + 0.12 * np.maximum(80 - wide, 0) + 0.12 * (photo - blur(photo, 5))
+    photo = 20 + 192 * (np.clip(photo, 0, 235) / 235) ** 1.05
+    photo = np.clip(photo, 8, 216)
     write("yard-place", grey(photo).point(lambda v: v // 3 * 3), [0, 0])
     for name, (points, soft) in MOVE.items():
         layer(f"yard-move-{name}", photo, shape(points, soft))
@@ -88,15 +91,9 @@ def main():
     light = ramp((blur(photo, 2) - 105) / 130) * (0.4 + 0.6 * ramp((y - 250 * U) / 300))
     cuts = [ramp((x - m) / 800) for m in (650, 1450)]
     for i, k in enumerate((1 - cuts[0], cuts[0] * (1 - cuts[1]), cuts[1])):
-        half = grey(light * k * 0.36 * 255).resize((W // 2, H // 2)).point(lambda v: v // 4 * 4)
+        half = grey(light * k * 0.2 * 255).resize((W // 2, H // 2)).point(lambda v: v // 4 * 4)
         box = half.getbbox()
         write(f"yard-sun-{i + 1}", Image.merge("LA", (Image.new("L", half.size, 255), half)).crop(box), [-box[0], -box[1]])
-
-    # Darker than the lit wall behind it, as thin smoke is: a soft grey, a little wider than the steam.
-    wisp = Image.open(ROOT / "assets/steam-wisp-1/parts/body.png").convert("LA")
-    alpha = np.asarray(wisp.getchannel("A"), float)
-    alpha = blur(alpha, 2) / max(blur(alpha, 2).max(), 1)
-    write("pipe-smoke", Image.merge("LA", (Image.new("L", wisp.size, 52), grey(alpha**0.75 * 235))), [260, 985])
     print("wrote yard-place and its pieces", round(U, 4))
 
 
