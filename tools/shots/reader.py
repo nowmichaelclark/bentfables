@@ -100,11 +100,11 @@ def fly():
     near = region(raw.size, [(380, 380), (640, 370), (1060, 490), (1420, 590), (1440, 860), (1260, 880), (1000, 880), (800, 910), (380, 900)], 4)
     wings = np.clip(near * 1.0 - 0.0, 0, 1)
     body = np.maximum(body * wings, region(raw.size, CORE, 5))
-    ink = 14 + 120 * np.clip((v - 25) / 215, 0, 1) ** 1.15  # the greys of the plate: soft blacks, no white
+    ink = 34 + 104 * np.clip((v - 25) / 215, 0, 1) ** 1.15  # the greys of the plate: soft blacks, no white
 
-    def save(name, alpha, middle, angle, size, joint, soft=0.7):
+    def save(name, alpha, middle, angle, size, joint, soft=1.1):
         a = turned(grey(alpha * 255), middle, angle, size, joint)
-        g = turned(grey(ink * alpha + 40 * (1 - alpha)), middle, angle, size, joint)
+        g = turned(grey(ink * alpha + 50 * (1 - alpha)), middle, angle, size, joint)
         a, g = grey(a).filter(ImageFilter.GaussianBlur(soft)), grey(g).filter(ImageFilter.GaussianBlur(soft))
         write(name, Image.merge("LA", (g, a)), list(joint))
         return a
@@ -119,7 +119,7 @@ def fly():
     for i, ((_, hip, foot), m) in enumerate(zip(LEGS, legs), 1):
         dx, dy = foot[0] - hip[0], foot[1] - hip[1]
         long = math.hypot(dx, dy)
-        save(f"page-fly-leg-{i}", np.clip(blur(dark * m, 4) * 2.1, 0, 1), hip, math.degrees(math.atan2(dy, dx)), (round(long * K) + 12, 28), (6, 14), 0.5)
+        save(f"page-fly-leg-{i}", np.clip(blur(dark * m, 4) * 2.1, 0, 1), hip, math.degrees(math.atan2(dy, dx)), (round(long * K) + 12, 28), (6, 14), 0.85)
         put = [(p[0] - MID[0], p[1] - MID[1]) for p in (hip, foot)]
         put = [(round(K * (px * math.cos(turn) - py * math.sin(turn)), 1), round(K * (px * math.sin(turn) + py * math.cos(turn)), 1)) for px, py in put]
         print(i, "hip and foot from the joint of the body:", *put)
