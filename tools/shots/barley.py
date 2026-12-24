@@ -13,7 +13,7 @@ mask`, of the box CUT). It writes, with the pin of [0, 0] of the field:
 - `barley-rows`: tufts of the standing barley in rows, one part for each,
   with the joint at the foot. Behind the men they hold barley from beside them.
 - `barley-trees`: the trees at the right.
-- `barley-wave`: soft bands of light and shade, as wind makes them in a field.
+- `barley-wave`: long, low, soft bands of light and shade, as wind makes them in a field.
 """
 
 import json
@@ -102,10 +102,13 @@ def main():
     box = la.getbbox()
     write("barley-men", la.crop(box), [-box[0], -box[1]])
 
-    # Barley behind the men: from the same height of the field, farther left or right.
+    # Barley behind the men: from the same height of the field, farther left or right,
+    # in the light of the barley round them. Without that a pale line stands round a hat.
     wide = np.asarray(grey(men * 255).filter(ImageFilter.MaxFilter(15)), float) / 255 > 0.06
     out, done = photo * ~wide, blur((~wide).astype(float), 3) * ~wide
     out = photo * done
+    tone = beside(photo, ~wide & (y > line + 6), (10, 30, 90, 260))
+    detail = photo - beside(photo, ~wide & (y > line + 6), (45, 120, 300))
     for dx in (250, -330, 420, -560, 620, -760, 830, 980, -980):
         s = round(dx * U)
         ok = np.roll(~wide, s, 1).astype(float)
@@ -114,7 +117,7 @@ def main():
         else:
             ok[:, s:] = 0
         g = ramp((blur(ok, 8) - 0.5) / 0.4) * (1 - done)
-        out, done = out + np.roll(photo, s, 1) * g, done + g
+        out, done = out + (np.roll(detail, s, 1) + tone) * g, done + g
     barley = np.where(done > 0.02, out / np.maximum(done, 0.02), photo)
 
     layers = []
@@ -143,12 +146,12 @@ def main():
 
     rng = np.random.default_rng(1888)
     n = np.zeros((300, 1000))
-    for size, w in (((3, 9), 1.0), ((5, 18), 0.8), ((9, 34), 0.45)):
+    for size, w in (((5, 3), 1.0), ((8, 5), 0.8), ((13, 8), 0.4)):
         p = Image.fromarray((rng.random(size) * 255).astype(np.uint8)).resize((1000, 300), Image.Resampling.BICUBIC)
         n += blur(np.asarray(p, float) / 255, 4) * w / 2.25
     v, u = np.mgrid[-1:1:300j, -1:1:1000j]
     n = np.clip((n - n.mean()) / n.std() / 1.9, -1, 1) * ramp((1 - np.abs(u)) / 0.3) * ramp((1 - np.abs(v)) / 0.25)
-    wave = Image.merge("LA", (grey(np.where(n > 0, 255, 0)), grey(np.abs(n) ** 1.2 * np.where(n > 0, 80, 150))))
+    wave = Image.merge("LA", (grey(np.where(n > 0, 255, 0)), grey(np.abs(n) ** 1.2 * np.where(n > 0, 40, 120))))
     write("barley-wave", wave, [500, 150])
     print("wrote the field,", len(layers), "tufts, the men, the trees and the wave")
 
