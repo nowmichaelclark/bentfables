@@ -379,6 +379,11 @@ dalmatian ground right
 dancing-skeleton air front
 dapper-man ground left
 darter water left
+dasher perch right
+dasher-ground place
+dasher-stick plant
+dasher-wings-forward air
+dasher-wings-up air
 deaths-head-moth air front
 deer ground left
 demijohn item

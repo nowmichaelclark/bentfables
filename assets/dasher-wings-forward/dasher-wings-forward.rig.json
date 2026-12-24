@@ -1,0 +1,32 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dasher-wings-forward",
+  "parts": [
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "pin": [
+        37,
+        519
+      ],
+      "at": [
+        1296,
+        1015
+      ],
+      "z": 1
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "pin": [
+        86,
+        638
+      ],
+      "at": [
+        1433,
+        910
+      ],
+      "z": 2
+    }
+  ]
+}
