@@ -1573,6 +1573,42 @@ wagon wheels right
 wagon-truck ground left
 wagtail ground right
 waiter ground front
+walk-ant-1 flat
+walk-ant-2 flat
+walk-falls flat
+walk-floor-down-1 flat
+walk-floor-down-2 flat
+walk-floor-down-3 flat
+walk-floor-down-4 flat
+walk-floor-down-5 flat
+walk-floor-down-6 flat
+walk-floor-down-7 flat
+walk-floor-down-8 flat
+walk-floor-near-1 flat
+walk-floor-near-2 flat
+walk-floor-near-3 flat
+walk-floor-near-4 flat
+walk-floor-near-5 flat
+walk-floor-near-6 flat
+walk-floor-near-7 flat
+walk-floor-near-8 flat
+walk-heap plant
+walk-leaf-1 sprig
+walk-leaf-2 sprig
+walk-leaf-3 sprig
+walk-leaf-4 sprig
+walk-leaf-5 sprig
+walk-stream flat
+walk-tree-158 plant
+walk-tree-168 plant
+walk-tree-25 plant
+walk-tree-262 plant
+walk-tree-440 plant
+walk-tree-467 plant
+walk-twig sprig
+walk-wood-1 place
+walk-wood-2 place
+walk-wood-3 place
 walking-gentleman ground front
 wall-telephone hang front
 walnut sprig
