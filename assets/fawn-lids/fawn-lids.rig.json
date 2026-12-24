@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fawn-lids",
+  "parts": [
+    {
+      "name": "lids",
+      "file": "parts/lids.png",
+      "pin": [
+        357,
+        1094
+      ],
+      "at": [
+        1289,
+        2035
+      ],
+      "z": 1
+    }
+  ]
+}

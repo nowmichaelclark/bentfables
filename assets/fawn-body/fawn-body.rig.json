@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fawn-body",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1854,
+        -1292
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

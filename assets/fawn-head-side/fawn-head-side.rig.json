@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fawn-head-side",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        1029,
+        2035
+      ],
+      "at": [
+        1289,
+        2035
+      ],
+      "z": 1
+    }
+  ]
+}
