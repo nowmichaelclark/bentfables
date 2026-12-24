@@ -1045,6 +1045,16 @@ ornate-mirror item
 osprey perch left
 ostrich ground right
 otter ground right
+otter-bands flat
+otter-head-0 float front
+otter-head-1 float front
+otter-head-2 float front
+otter-lids flat
+otter-light flat
+otter-lines flat
+otter-mirror flat
+otter-rings flat
+otter-water place
 oval-frame item
 ovenbird perch left
 owl ground right
