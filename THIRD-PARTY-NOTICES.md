@@ -1471,6 +1471,7 @@ and licence. Each one must allow commercial use (D1).
 | Picture: still water and a far shore, without the boat, filled with the photo's own pixels, from Rowing Home the Schoof-Stuff (1886) by Peter Henry Emerson (Cleveland Museum of Art), 5013 x 2517 px, made by `tools/shots/reeds.py`. Checked: not AI-made | https://clevelandart.org/art/1983.206 | CC0 | `assets/reeds-water/` |
 | Picture: a man in a rowing boat with a load of reeds, from Rowing Home the Schoof-Stuff (1886) by Peter Henry Emerson (Cleveland Museum of Art), 5013 x 2517 px, made by `tools/shots/reeds.py`. Checked: not AI-made | https://clevelandart.org/art/1983.206 | CC0 | `assets/reeds-boat/` |
 | Picture: the mirror image of the boat, as a dark sheet in strips, from Rowing Home the Schoof-Stuff (1886) by Peter Henry Emerson (Cleveland Museum of Art), 5013 x 2517 px, made by `tools/shots/reeds.py`. Checked: not AI-made | https://clevelandart.org/art/1983.206 | CC0 | `assets/reeds-mirror/` |
+| Picture: Covent Garden Flower Women (1877) by John Thomson (Cleveland Museum of Art), 6862 x 9421 px, the middle of it, grey, with a little more light and dark, made by `tools/shots/flowers.py`. Checked: not AI-made | https://clevelandart.org/art/2019.49 | CC0 | `assets/flower-women/` |
 
 ## Credits for CC BY pictures
 
