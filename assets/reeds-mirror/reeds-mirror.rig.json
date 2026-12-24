@@ -1,0 +1,201 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "reeds-mirror",
+  "parts": [
+    {
+      "name": "strip1",
+      "file": "parts/strip1.png",
+      "pin": [
+        -1326,
+        -664
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    },
+    {
+      "name": "strip2",
+      "file": "parts/strip2.png",
+      "pin": [
+        -1326,
+        -1292
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 2
+    },
+    {
+      "name": "strip3",
+      "file": "parts/strip3.png",
+      "pin": [
+        -1326,
+        -1362
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 3
+    },
+    {
+      "name": "strip4",
+      "file": "parts/strip4.png",
+      "pin": [
+        -1326,
+        -1432
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 4
+    },
+    {
+      "name": "strip5",
+      "file": "parts/strip5.png",
+      "pin": [
+        -1326,
+        -1502
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 5
+    },
+    {
+      "name": "strip6",
+      "file": "parts/strip6.png",
+      "pin": [
+        -1326,
+        -1572
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 6
+    },
+    {
+      "name": "strip7",
+      "file": "parts/strip7.png",
+      "pin": [
+        -1326,
+        -1642
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 7
+    },
+    {
+      "name": "strip8",
+      "file": "parts/strip8.png",
+      "pin": [
+        -1326,
+        -1712
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 8
+    },
+    {
+      "name": "strip9",
+      "file": "parts/strip9.png",
+      "pin": [
+        -1326,
+        -1782
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 9
+    },
+    {
+      "name": "strip10",
+      "file": "parts/strip10.png",
+      "pin": [
+        -1326,
+        -1852
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 10
+    },
+    {
+      "name": "strip11",
+      "file": "parts/strip11.png",
+      "pin": [
+        -1326,
+        -1922
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 11
+    },
+    {
+      "name": "strip12",
+      "file": "parts/strip12.png",
+      "pin": [
+        -1326,
+        -1992
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 12
+    },
+    {
+      "name": "strip13",
+      "file": "parts/strip13.png",
+      "pin": [
+        -1326,
+        -2062
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 13
+    },
+    {
+      "name": "strip14",
+      "file": "parts/strip14.png",
+      "pin": [
+        -1326,
+        -2132
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 14
+    },
+    {
+      "name": "strip15",
+      "file": "parts/strip15.png",
+      "pin": [
+        -1326,
+        -2202
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 15
+    }
+  ]
+}
