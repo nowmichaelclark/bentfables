@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "frame-front",
+  "parts": [
+    {
+      "name": "front",
+      "file": "parts/front.png",
+      "pin": [
+        -231,
+        -1291
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

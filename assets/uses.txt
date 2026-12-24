@@ -604,9 +604,20 @@ fox-sitting ground right
 fox-snarling ground left
 fox-terrier ground right
 foxhound ground left
+frame-front flat
 frame-leaves flat
+frame-lint-1 air
+frame-lint-2 air
+frame-lint-3 air
+frame-lint-4 air
+frame-lint-5 air
 frame-oval flat
+frame-place place
 frame-rococo flat
+frame-shake flat
+frame-turn-1 flat
+frame-turn-2 flat
+frame-turn-3 flat
 french-horn item
 frigatebird perch left
 frog ground left
