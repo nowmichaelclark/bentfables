@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "petal-leaf-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        106,
+        16
+      ],
+      "at": [
+        106,
+        16
+      ],
+      "z": 1
+    }
+  ]
+}
