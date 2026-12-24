@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "barley-trees",
+  "parts": [
+    {
+      "name": "trees",
+      "file": "parts/trees.png",
+      "pin": [
+        327,
+        276
+      ],
+      "at": [
+        2551,
+        673
+      ],
+      "z": 1
+    }
+  ]
+}

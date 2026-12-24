@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "barley-men",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -85,
+        -70
+      ],
+      "at": [
+        -85,
+        -70
+      ],
+      "z": 4
+    }
+  ]
+}
