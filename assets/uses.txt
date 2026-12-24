@@ -578,27 +578,9 @@ flatfish water left
 flax-curl flat
 flax-place place
 flax-tail flat
-flax-wisp-00 air front
-flax-wisp-01 air front
-flax-wisp-02 air front
-flax-wisp-03 air front
-flax-wisp-04 air front
-flax-wisp-05 air front
-flax-wisp-06 air front
-flax-wisp-07 air front
-flax-wisp-08 air front
-flax-wisp-09 air front
-flax-wisp-10 air front
-flax-wisp-11 air front
-flax-wisp-12 air front
-flax-wisp-13 air front
-flax-wisp-14 air front
-flax-wisp-15 air front
-flax-wisp-16 air front
-flax-wisp-17 air front
-flax-wisp-18 air front
-flax-wisp-19 air front
-flax-wisp-20 air front
+flax-wisp-1 air front
+flax-wisp-2 air front
+flax-wisp-3 air front
 flea ground left
 flicker perch left
 floating-lady ground front

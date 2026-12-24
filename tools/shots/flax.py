@@ -9,8 +9,9 @@ wide). The person is not cut and not changed. It writes:
 - `flax-place`: the right part of the photo, with the person, without the loose
   ends of flax at the right. The black wall goes on there with its own grain.
 - `flax-curl`, `flax-tail`: these loose ends. Their joint is the edge of the bundle.
-- `flax-wisp-00` to `-20`: a wisp of the photo's own flax (the tail, smaller),
-  bent from one side to the other. Its joint is its core.
+- `flax-wisp-1` to `-3`: a loose curl of a few long threads. Each thread is one of
+  the photo, made straight and laid along a new curve. The three parts lie along
+  each other, and a scene can open and close them.
 """
 
 import json
@@ -31,7 +32,19 @@ X0, Y0, WIDE = 1085, 125, 1790  # the stage in pixels of the photo
 U = W / WIDE
 CURL = [(2186, 806), (2235, 806), (2320, 880), (2330, 930), (2280, 945), (2240, 965), (2214, 950), (2222, 915), (2236, 890), (2226, 872), (2196, 866)]
 TAIL = [(2172, 1082), (2215, 1088), (2300, 1130), (2362, 1180), (2362, 1225), (2356, 1300), (2322, 1318), (2290, 1290), (2230, 1215), (2150, 1160), (2128, 1130), (2140, 1100)]
-CORE = (2222, 1150)
+# Long single threads in the photo, at the lower edge and at the right of the bundle.
+THREADS = [[(1800, 1355), (1830, 1385), (1865, 1405), (1905, 1411), (1950, 1403), (1990, 1385), (2015, 1360)],
+           [(1826, 1300), (1860, 1312), (1905, 1316), (1950, 1320), (1985, 1338), (2017, 1352)],
+           [(2200, 838), (2226, 846), (2250, 862), (2275, 890)]]
+# The wisp: three loose parts that lie along each other, one with an open loop at its right end and one with a curl
+# at its left. They never cross at one place, or it looks like a spider. Which thread, its way in pixels of the
+# stage, how wide.
+WISP = {"wisp-1": [(0, [(-222, 66), (-134, -4), (-42, -19), (50, 11), (140, 27), (232, -26)], 1.55),
+                   (1, [(-192, 96), (-112, 24), (-30, -5), (60, 23), (152, 54), (246, 34)], 1.3)],
+        "wisp-2": [(1, [(-158, -12), (-62, -28), (30, -3), (108, 32), (186, 24), (232, -18), (222, -58), (158, -66), (104, -30), (124, 34), (192, 92)], 1.4),
+                   (2, [(-70, -10), (20, 7), (92, 31), (160, 14)], 1.15)],
+        "wisp-3": [(0, [(156, 14), (60, 5), (-30, -23), (-110, -24), (-178, 12), (-198, 64), (-158, 98), (-114, 78), (-110, 34)], 1.35),
+                   (2, [(46, 2), (-40, -13), (-120, 6), (-182, 48)], 1.15)]}
 
 
 def grey(a):
@@ -107,24 +120,63 @@ def main():
         a = take(light[name] * shape(points, 3, (w, h)), px, py)
         one(name, tone(np.full(a.shape, 222.0)), a * 0.96, ((210 - 60) * U, (210 - 90) * U))
 
-    # The wisp: the tail once more, its root let go thin, bent along its length.
-    across = np.array([-along[1], along[0]])
-    t = (x - CORE[0]) * along[0] + (y - CORE[1]) * along[1]
-    s = (x - CORE[0]) * across[0] + (y - CORE[1]) * across[1]
-    thin = ramp((t + 78) / 60) * ramp((172 - t) / 60) * ramp((60 - abs(s)) / 40)
-    flax = np.clip(light["flax-tail"] * 1.5, 0, 1) * shape(TAIL, 3, (w, h)) * thin
-    for i in range(21):
-        bend = (i - 10) / 10
-        px, py = window(0, 0, 420, 420, 1.35)
-        # Along the piece the strands swing out to one side at both ends, the thin end more.
-        tt = px * along[0] + py * along[1]
-        ss = px * across[0] + py * across[1]
-        off = bend * (0.0030 * tt**2 * np.where(tt > 0, 1.0, 1.5)) / (1 + abs(tt) / 260) + 9 * bend * np.sin(tt / 34.0)
-        pull = 1 + 0.10 * abs(bend)
-        qt, qs = tt * pull, (ss - off) * (1 + 0.25 * np.clip(tt / 160, 0, 1))
-        a = take(flax, CORE[0] + qt * along[0] + qs * across[0], CORE[1] + qt * along[1] + qs * across[1])
-        a = np.clip(a * 1.12, 0, 1)
-        one(f"flax-wisp-{i:02d}", tone(np.full(a.shape, 226.0)), blur(a, 0.6), (210 * 1.35, 210 * 1.35))
+    # The wisp: single long threads of the photo, taken straight along their middle, and laid along new curves.
+    strips = [straight(fine, points) for points in THREADS]
+    ink = tone(np.array(222.0)) * 0.68  # greyer than the bundle
+    for name, curves in WISP.items():
+        size, q = 560, 2
+        page = np.zeros((size * q, size * q))
+        for k, points, wide in curves:
+            strip = strips[k]
+            line = curve(points, 0.35)
+            n = len(line)
+            way = np.gradient(line, axis=0)
+            way = way / np.maximum(np.hypot(*way.T), 1e-6)[:, None]
+            row = np.linspace(0, strip.shape[0] - 1.01, n)
+            end = np.minimum(np.arange(n), np.arange(n)[::-1]) * 0.35
+            for off in np.arange(-5.0, 5.01, 0.35):
+                a = take(strip, np.full(n, strip.shape[1] / 2 - 0.5 + off / wide), row) * ramp((end + 4) / 60)
+                at = (line + np.c_[-way[:, 1], way[:, 0]] * off + size / 2) * q
+                ix = np.clip(at.round().astype(int), 0, size * q - 1)
+                np.maximum.at(page, (ix[:, 1], ix[:, 0]), a)
+        page = blur(page, 1)
+        page = page.reshape(size, q, size, q).mean((1, 3))
+        one(f"flax-{name}", np.full(page.shape, ink), np.clip(page * 1.35, 0, 1), (size / 2, size / 2))
+
+
+def curve(points, step):
+    """A soft line through the points (Catmull-Rom), with a point at each `step`."""
+    p = np.array([2 * np.array(points[0]) - points[1], *points, 2 * np.array(points[-1]) - points[-2]], float)
+    out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        u = np.linspace(0, 1, 60, endpoint=False)[:, None]
+        out.append(0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u**2 + (3 * b - a - 3 * c + d) * u**3))
+    line = np.concatenate([*out, p[-2:-1]])
+    far = np.r_[0, np.cumsum(np.hypot(*np.diff(line, axis=0).T))]
+    at = np.arange(0, far[-1], step)
+    return np.c_[np.interp(at, far, line[:, 0]), np.interp(at, far, line[:, 1])]
+
+
+def straight(img, points):
+    """A thread of the photo, made straight: one row for each pixel of its length, 1 where it is brightest."""
+    line = curve(points, 1.0)
+    way = np.gradient(line, axis=0)
+    way = way / np.hypot(*way.T)[:, None]
+    side = np.c_[-way[:, 1], way[:, 0]]
+    reach = np.arange(-9, 9.01, 0.5)
+    rows = np.array([take(img, line[:, 0] + side[:, 0] * o, line[:, 1] + side[:, 1] * o) for o in reach]).T
+    calm = blur(rows, 2)
+    mid = reach[calm[:, 6:-6].argmax(1) + 6]
+    mid = np.convolve(np.pad(mid, 6, mode="edge"), np.ones(13) / 13, "valid")
+    line = line + side * mid[:, None]
+    reach = np.arange(-6, 6.01, 1.0)
+    rows = np.array([take(img, line[:, 0] + side[:, 0] * o, line[:, 1] + side[:, 1] * o) for o in reach]).T
+    base = np.minimum(rows[:, :2].mean(1), rows[:, -2:].mean(1))[:, None]
+    base = np.convolve(np.pad(base[:, 0], 8, mode="edge"), np.ones(17) / 17, "valid")[:, None]
+    top = np.percentile(rows[:, 5:8] - base, 80)
+    inside = np.exp(-((reach / 2.6) ** 4))[None, :]  # one thread, not its neighbour
+    even = 0.35 * np.exp(-((reach / 1.3) ** 2))[None, :]  # the print has gaps in its grain: the thread goes on
+    return np.clip(np.maximum((rows - base) / top * inside, even), 0, 1)
 
 
 if __name__ == "__main__":
