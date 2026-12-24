@@ -1665,6 +1665,25 @@ three-banded-armadillo ground right
 thresher ground left
 throne item
 thrush ground left
+thrush-1 perch right
+thrush-2 perch left
+thrush-3 perch left
+thrush-4 perch left
+thrush-5 perch left
+thrush-7 perch right
+thrush-8 perch right
+thrush-near-1 flat
+thrush-near-2 flat
+thrush-near-3 flat
+thrush-near-4 flat
+thrush-near-5 flat
+thrush-near-7 flat
+thrush-near-8 flat
+thrush-place place
+thrush-water-1 flat
+thrush-water-2 flat
+thrush-water-3 flat
+thrush-water-4 flat
 thumb-hand cut right
 tightrope-walker ground left
 toad ground right

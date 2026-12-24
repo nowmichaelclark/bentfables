@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thrush-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -506,
+        -124
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
