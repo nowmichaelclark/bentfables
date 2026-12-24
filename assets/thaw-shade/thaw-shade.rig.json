@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thaw-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        893,
+        841
+      ],
+      "at": [
+        893,
+        841
+      ],
+      "z": 1
+    }
+  ]
+}

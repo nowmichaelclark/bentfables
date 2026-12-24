@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thaw-snow-4",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        701,
+        691
+      ],
+      "at": [
+        701,
+        691
+      ],
+      "z": 1
+    }
+  ]
+}

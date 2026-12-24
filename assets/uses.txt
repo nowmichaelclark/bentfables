@@ -1669,6 +1669,19 @@ tent place
 tern ground left
 tern-standing ground left
 terrier ground right
+thaw-drop flat
+thaw-dust-1 flat
+thaw-dust-2 flat
+thaw-place place
+thaw-shade flat
+thaw-shade-snow flat
+thaw-snow-1 flat
+thaw-snow-2 flat
+thaw-snow-3 flat
+thaw-snow-4 flat
+thaw-snow-5 flat
+thaw-snow-6 flat
+thaw-twig sprig
 theatre-front flat
 thick-mist air
 thistle plant
