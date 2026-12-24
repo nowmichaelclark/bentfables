@@ -464,6 +464,13 @@ fat-gentleman ground left
 father-time ground right
 faun ground left
 fawn ground left
+fawn-body cut left
+fawn-grass place
+fawn-head-back cut right
+fawn-head-look cut front
+fawn-head-side cut left
+fawn-lids flat
+fawn-milkweed plant
 feather item
 feather-flight item
 feather-heron item

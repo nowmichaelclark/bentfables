@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fawn-milkweed",
+  "parts": [
+    {
+      "name": "flower",
+      "file": "parts/flower.png",
+      "pin": [
+        437,
+        697
+      ],
+      "at": [
+        1642,
+        2160
+      ],
+      "z": 1
+    }
+  ]
+}

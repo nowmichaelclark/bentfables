@@ -1,0 +1,45 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fawn-head-back",
+  "parts": [
+    {
+      "name": "ear_left",
+      "file": "parts/ear_left.png",
+      "pin": [
+        574,
+        569
+      ],
+      "at": [
+        1471,
+        671
+      ],
+      "z": 1
+    },
+    {
+      "name": "ear_right",
+      "file": "parts/ear_right.png",
+      "pin": [
+        157,
+        601
+      ],
+      "at": [
+        1962,
+        621
+      ],
+      "z": 2
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        392,
+        1931
+      ],
+      "at": [
+        1289,
+        2035
+      ],
+      "z": 3
+    }
+  ]
+}
