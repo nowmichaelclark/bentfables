@@ -1157,6 +1157,8 @@ sheep ground right
 sheep-lying ground left
 sheepshead water left
 sheldrake ground left
+shepherds-rest place
+shepherds-sheep place
 shetland-pony ground right
 ships-wheel item front
 shocked-man ground right
