@@ -657,6 +657,22 @@ grass-photo-long ground
 grasshopper ground left
 gravestone-jack ground
 gray-wolf ground left
+grayfox-away ground right
+grayfox-back-0 ground left
+grayfox-back-1 ground left
+grayfox-back-2 ground left
+grayfox-left-0 ground left
+grayfox-left-1 ground left
+grayfox-left-2 ground left
+grayfox-lids-0 flat
+grayfox-lids-1 flat
+grayfox-lids-2 flat
+grayfox-lids-3 flat
+grayfox-look-0 ground left
+grayfox-look-1 ground left
+grayfox-look-2 ground left
+grayfox-look-3 ground left
+grayfox-over ground right
 grayling water left
 great-dane ground right
 great-horned-owl perch front
