@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunroom-wall",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1316,
+        -20
+      ],
+      "at": [
+        -1316,
+        -20
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -15,7 +15,11 @@ small landscape, held by a pin in each upper corner. It writes:
 - `sunroom-swing-1` to `-6`: the card held by its left pin only, turned by 3
   degrees more each time. The stripes of sun stay where they are on the wall.
 
-All but the place have their joint on the left pin.
+- `sunroom-wall`: a part of the wallpaper as if the sun fell on all of it, and
+  `sunroom-blind`: the shade of the blind on it. Both together are the photo.
+  The shade can slide a little when the blind moves.
+
+The card and the heart have their joint on the left pin.
 """
 
 import math
@@ -39,6 +43,11 @@ HEART = [(1372, 966), (1385, 948), (1402, 941), (1412, 938), (1424, 942), (1436,
          (1501, 1006), (1492, 1026), (1474, 1050), (1433, 1092), (1396, 1050), (1378, 1014), (1370, 988)]
 SLOPE = 0.275  # how the stripes of sun go down to the right
 CLONE = (2, 151)  # the wallpaper and its stripes come again after this step
+
+
+# The two pieces of open wall where the shade of the blind can slide. They stay off the person and the cards.
+WALL = [[(1030, 455), (1975, 455), (1975, 800), (1575, 800), (1572, 940), (1505, 940), (1440, 935), (1335, 935), (1332, 818), (1306, 800), (1306, 665), (1030, 650)],
+        [(1512, 1020), (1566, 1035), (1566, 1272), (1930, 1276), (1930, 1440), (1345, 1440), (1345, 1160), (1470, 1155), (1490, 1115)]]
 
 
 def grey(a):
@@ -116,7 +125,32 @@ def main():
     def stage(a):
         return np.asarray(Image.fromarray(a.astype(np.float32)).resize((W, H), Image.Resampling.BICUBIC, box=box), float)
 
-    write("sunroom-place", grey(tone(stage(place)) // 3 * 3), [0, 0])
+    room = tone(stage(place)) // 3 * 3
+    write("sunroom-place", grey(room), [0, 0])
+
+    # The light of the blind on the wall: the soft mean along the stripes, against the lit level.
+    sy, sx = np.arange(H)[:, None], np.arange(W)[None, :]
+    open_wall = np.zeros((H, W))
+    for points in WALL:
+        inner = poly([((a - X0) * U, (b - Y0) * U) for a, b in points], 0, (W, H))
+        open_wall = np.maximum(open_wall, np.clip(blur(inner, 17) * 2 - 1, 0, 1))
+    ax, ay = sx / U + X0, sy / U + Y0
+    open_wall = open_wall * ramp((1420 - ay) / 110) * ramp((ay - 455) / 75) * ramp((1975 - ax) / 130) * ramp((ax - 1030) / 75)
+    open_wall = open_wall * np.where(ax < 1300, ramp((645 - ay) / 60), 1) * np.where(ay > 1000, ramp((ax - 1340) / 60), 1)
+    left, top, right, low = (round(v * U) for v in (1030 - X0, 455 - Y0, 1975 - X0, 1450 - Y0))
+    piece = room[top:low, left:right]
+    ny, nx = np.arange(low - top)[:, None] * np.ones((1, right - left)), np.arange(right - left)[None, :] * np.ones((low - top, 1))
+    soft = np.mean([take(piece, nx + d, ny + SLOPE * d) for d in range(-54, 55, 6)], axis=0)
+    soft = blur(soft, 2)
+    lit = np.percentile(soft, 93)
+    rel = np.clip(soft / lit, 0.16, 1)
+    m = open_wall[top:low, left:right]
+    bright = np.clip(piece / rel, 0, 215)
+    both = piece * (1 - m) + bright * m
+    shade = np.clip(1 - piece / np.maximum(both, 1), 0, 1)
+    joint = [-left, -top]
+    write("sunroom-wall", Image.merge("LA", (grey(bright // 3 * 3), grey(m * 255))), joint)
+    write("sunroom-blind", Image.merge("LA", (Image.new("L", m.shape[::-1], 0), grey(blur(shade, 1) * 255))), joint)
 
     # The poses. They are drawn in a window round the card, at the size of the stage.
     wx, wy, ww, wh = 1270, 745, 340, 330
