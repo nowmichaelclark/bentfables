@@ -131,7 +131,7 @@ def wood(n):
     w = ramp((y - 440) / 110)
     a = up * (1 - w) + down * w
     # late, wet air: the far trunks near the horizon are paler, the sky is not white
-    mist = np.where(y < 440, np.exp(-(((y - 440) / 330.0) ** 2)), np.exp(-(((y - 440) / 110.0) ** 2))) * 0.22
+    mist = np.where(y < 440, np.exp(-(((y - 440) / 330.0) ** 2)), np.exp(-(((y - 440) / 260.0) ** 2))) * 0.22
     a = a * (1 - mist) + 186 * mist
     big = grey(a).resize((1920, round(a.shape[0] * 1.25)), Image.Resampling.LANCZOS)
     save(f"walk-wood-{n}", [("wood", np.asarray(big, float), None, (960, 600))], 5)
@@ -271,8 +271,13 @@ def loose():
         d = ROOT / "assets" / rig
         img = Image.open(d / json.loads((d / f"{rig}.rig.json").read_text())["parts"][part]["file"]).convert("LA")
         img.thumbnail((420, 420), Image.Resampling.LANCZOS)
-        a, m = (np.asarray(c, float) for c in img.split())
-        save(f"walk-leaf-{n + 1}", [("leaf", tone(a, 0, 225, 12, 200, 1.25), m / 255, (img.width / 2, img.height / 2))], 7)
+        wide = Image.new("LA", (img.width + 60, img.height + 60), (0, 0))
+        wide.paste(img, (30, 30))
+        a, m = (np.asarray(c, float) for c in wide.split())
+        m = ramp((m / 255 - 0.25) / 0.4)
+        shade = blur(m, 9) * 0.75  # a little shade lies round it on the floor
+        a = tone(a, 0, 225, 10, 158, 1.3) * m + 5 * (1 - m)
+        save(f"walk-leaf-{n + 1}", [("leaf", a, np.maximum(m, shade), (wide.width / 2, wide.height / 2))], 7)
 
 
 def main():
