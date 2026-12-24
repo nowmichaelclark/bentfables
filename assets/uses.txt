@@ -1111,6 +1111,12 @@ perch water left
 peregrine-falcon perch left
 persimmon sprig
 persimmon-branch sprig
+petal-free flat
+petal-leaf-1 sprig
+petal-leaf-2 sprig
+petal-one flat
+petal-place place
+petal-shade flat
 petrel air left
 phaeton wheels left
 pheasant perch right
