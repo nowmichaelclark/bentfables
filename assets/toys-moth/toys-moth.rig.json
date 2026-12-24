@@ -1,0 +1,45 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "toys-moth",
+  "parts": [
+    {
+      "name": "wing_left",
+      "file": "parts/wing_left.png",
+      "pin": [
+        252,
+        112
+      ],
+      "at": [
+        302,
+        170
+      ],
+      "z": 1
+    },
+    {
+      "name": "wing_right",
+      "file": "parts/wing_right.png",
+      "pin": [
+        25,
+        113
+      ],
+      "at": [
+        334,
+        170
+      ],
+      "z": 2
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        37,
+        90
+      ],
+      "at": [
+        318,
+        170
+      ],
+      "z": 3
+    }
+  ]
+}

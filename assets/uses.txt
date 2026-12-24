@@ -1413,6 +1413,12 @@ towhee ground left
 town-roofs ground
 toy-robot item
 toy-soldier ground front
+toys-lamplight air
+toys-leaves air
+toys-moth air
+toys-night air
+toys-room place
+toys-shade air
 tractor wheels front-left
 trampoline item
 trapeze-flyer hang right
