@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "broom-shade",
+  "parts": [
+    {
+      "name": "shade",
+      "file": "parts/shade.png",
+      "pin": [
+        87,
+        35
+      ],
+      "at": [
+        100,
+        40
+      ],
+      "z": 1
+    }
+  ]
+}
