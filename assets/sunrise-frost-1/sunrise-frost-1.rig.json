@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunrise-frost-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -6,
+        -1163
+      ],
+      "at": [
+        -6,
+        -1163
+      ],
+      "z": 4
+    }
+  ]
+}

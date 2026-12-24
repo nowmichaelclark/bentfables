@@ -765,6 +765,7 @@ locust ground left
 log-cabin-ink ground
 logger ground left
 loon ground right
+low-sun air
 lunar-rocks place
 magic-lantern item
 magician cut right
@@ -1317,6 +1318,22 @@ sun-halo air
 sun-woodcut air
 sunfish water left
 sunflower plant
+sunrise-bush plant
+sunrise-field place
+sunrise-frost-1 air
+sunrise-frost-2 air
+sunrise-frost-3 air
+sunrise-grass-1 plant
+sunrise-grass-2 plant
+sunrise-grass-3 plant
+sunrise-grass-4 plant
+sunrise-grass-5 plant
+sunrise-grass-6 plant
+sunrise-grass-7 plant
+sunrise-grass-8 plant
+sunrise-horse ground right
+sunrise-horse-low ground right
+sunrise-light air
 surrey wheels left
 swallow perch left
 swan float right

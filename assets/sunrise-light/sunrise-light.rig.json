@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sunrise-light",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -140,
+        -546
+      ],
+      "at": [
+        -140,
+        -546
+      ],
+      "z": 4
+    }
+  ]
+}
