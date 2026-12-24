@@ -40,4 +40,5 @@
 - `soft.py`: makes a soft strip of fog from a photo. Run it again after `bent cut parts`.
 - `own_place.py`: hides a figure in its own photo, so that the photo can be its background.
 - `under.py`: fills the place under a moving arm with the pixels beside it (`:near` for a wing). Run it again after `bent cut parts`.
+- `credits.py`: prints the names that must stand under a video, for each CC BY picture in a scene (`python3 tools/credits.py quiet-deer`).
 - `web_key.py`: keeps only the bright threads of the spider's web photo.
