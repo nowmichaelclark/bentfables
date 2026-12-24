@@ -869,6 +869,7 @@ mephitis-3 ground front-left
 mephitis-4 ground front-left
 mephitis-5 ground front-left
 mephitis-6 ground front-left
+mephitis-far flat
 mephitis-front flat
 mephitis-ground place
 mephitis-hem flat
@@ -877,10 +878,16 @@ mephitis-leaf-2 flat
 mephitis-leaf-3 flat
 mephitis-leaf-4 flat
 mephitis-lids flat
-mephitis-near flat
+mephitis-near-3 flat
+mephitis-near-4 flat
 mephitis-nose-1 flat
 mephitis-nose-2 flat
 mephitis-shade flat
+mephitis-touch flat
+mephitis-under-1 flat
+mephitis-under-2 flat
+mephitis-under-3 flat
+mephitis-under-4 flat
 merino-sheep ground left
 mesa place
 milk-can item

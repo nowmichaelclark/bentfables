@@ -18,7 +18,9 @@ The figures, all in the pixels of their photo, with the pin of [0, 0] there:
 - `mephitis-front`: the lower part of the same leaves, cut along the leaves,
   to lie before her feet. `mephitis-leaf-1` to `-4`: single leaves of it.
   `mephitis-hem`: only the leaves of it close to her.
-  `mephitis-near`: the same edge of leaves, dark and not sharp.
+  `mephitis-far`: the leaves farther off. `mephitis-touch` and
+  `mephitis-under-1` to `-4`: the shade where leaves touch her.
+  `mephitis-near-3` and `-4`: single leaves near the eye, dark and not sharp.
 Her mouth is shut in the photo, and nothing here can open it.
 """
 
@@ -119,7 +121,12 @@ def main():
     alpha = np.where(gap | inner & (body > 0.5), 1, m)
     # the light of the forest: soft and grey
     v = p / 255
-    p = 13 + 176 * (v ** 0.67)
+    # her black is deep and wet, and the stripe is the lightest thing in the picture
+    p = 6 + 236 * np.clip((v - 0.03) / 0.93, 0, 1) ** 0.92
+    # the eyes and the nose: only the light that the photo has there, raised
+    for x, y, w, h, gain, power in ((613, 769, 25, 22, 1.5, 0.80), (725, 776, 25, 21, 2.3, 0.85), (663, 846, 40, 28, 1.25, 0.90)):
+        o = oval(size, x, y, w, h, 7)
+        p = p * (1 - o) + o * np.clip(4 + 238 * gain * np.clip((v - 0.03) / 0.93, 0, 1) ** (1 / power), 0, 250)
     # no light straw in the soft edge
     solid = (alpha > 0.95).astype(float)
     near = blur(solid, 4)
@@ -164,11 +171,19 @@ def main():
     rig("mephitis-front", g, lip * edge)
     # only the leaves close to her, for the view from far away
     rig("mephitis-hem", g, lip * oval((w, h), 960, 985, 400, 62, 40))
-    # the same, very near and not sharp: it slides past when the view moves
-    dim = blur(g / 255, 13) * 255 * 0.62
-    rig("mephitis-near", dim, blur(shape((w, h), [(x, y + 60 + 0.10 * abs(x - 1024)) if y < 1500 else (x, y) for x, y in LIP], 13), 6) * edge)
+    # the same leaves farther off: not so sharp
+    far = blur(g / 255, 3.2) * 255
+    rig("mephitis-far", 96 + (far - 80) * 0.8, edge)
+    # the shade where the leaves touch her
+    rig("mephitis-touch", np.full_like(g, 5.0), 0.85 * np.roll(blur(lip, 11), -9, axis=0) * oval((w, h), 960, 985, 430, 90, 30))
     for i, leaf in enumerate(LEAVES, 1):
-        rig(f"mephitis-leaf-{i}", g, shape((w, h), leaf, 1.2))
+        s = shape((w, h), leaf, 1.2)
+        rig(f"mephitis-leaf-{i}", g, s)
+        rig(f"mephitis-under-{i}", np.full_like(g, 5.0), 0.75 * blur(s, 9))
+    # single leaves very near the eye: dark and not sharp
+    for i in (3, 4):
+        s = blur(shape((w, h), LEAVES[i - 1], 1.2), 5)
+        rig(f"mephitis-near-{i}", blur(g / 255, 4) * 255 * 0.62, s)
 
 
 if __name__ == "__main__":
