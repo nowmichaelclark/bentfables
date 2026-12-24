@@ -113,6 +113,8 @@ cabin-fire air
 cabin-someone air
 cabin-spill air
 caravan-family place
+china-pieces item
+china-shelves place
 chipmunk ground left
 chipmunk-nut ground left
 attic-beam air

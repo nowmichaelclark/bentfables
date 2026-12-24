@@ -1,0 +1,539 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "china-pieces",
+  "parts": [
+    {
+      "name": "vase_1",
+      "file": "parts/vase_1.png",
+      "pin": [
+        160,
+        364
+      ],
+      "at": [
+        426,
+        472
+      ],
+      "z": 1
+    },
+    {
+      "name": "saucer_1",
+      "file": "parts/saucer_1.png",
+      "pin": [
+        170,
+        92
+      ],
+      "at": [
+        756,
+        473
+      ],
+      "z": 2
+    },
+    {
+      "name": "cup_1",
+      "file": "parts/cup_1.png",
+      "pin": [
+        123,
+        139
+      ],
+      "at": [
+        734,
+        419
+      ],
+      "z": 3
+    },
+    {
+      "name": "beaker_1",
+      "file": "parts/beaker_1.png",
+      "pin": [
+        80,
+        208
+      ],
+      "at": [
+        1054,
+        473
+      ],
+      "z": 4
+    },
+    {
+      "name": "boat",
+      "file": "parts/boat.png",
+      "pin": [
+        293,
+        251
+      ],
+      "at": [
+        1453,
+        479
+      ],
+      "z": 5
+    },
+    {
+      "name": "beaker_2",
+      "file": "parts/beaker_2.png",
+      "pin": [
+        87,
+        229
+      ],
+      "at": [
+        1870,
+        479
+      ],
+      "z": 6
+    },
+    {
+      "name": "saucer_2",
+      "file": "parts/saucer_2.png",
+      "pin": [
+        132,
+        100
+      ],
+      "at": [
+        2150,
+        479
+      ],
+      "z": 7
+    },
+    {
+      "name": "cup_2",
+      "file": "parts/cup_2.png",
+      "pin": [
+        117,
+        123
+      ],
+      "at": [
+        2184,
+        413
+      ],
+      "z": 8
+    },
+    {
+      "name": "vase_2",
+      "file": "parts/vase_2.png",
+      "pin": [
+        127,
+        393
+      ],
+      "at": [
+        2454,
+        484
+      ],
+      "z": 9
+    },
+    {
+      "name": "caster",
+      "file": "parts/caster.png",
+      "pin": [
+        107,
+        390
+      ],
+      "at": [
+        304,
+        1006
+      ],
+      "z": 10
+    },
+    {
+      "name": "saucer_3",
+      "file": "parts/saucer_3.png",
+      "pin": [
+        151,
+        85
+      ],
+      "at": [
+        586,
+        1008
+      ],
+      "z": 11
+    },
+    {
+      "name": "cup_3",
+      "file": "parts/cup_3.png",
+      "pin": [
+        128,
+        135
+      ],
+      "at": [
+        608,
+        958
+      ],
+      "z": 12
+    },
+    {
+      "name": "cooler",
+      "file": "parts/cooler.png",
+      "pin": [
+        166,
+        221
+      ],
+      "at": [
+        927,
+        1004
+      ],
+      "z": 13
+    },
+    {
+      "name": "figure_1",
+      "file": "parts/figure_1.png",
+      "pin": [
+        105,
+        300
+      ],
+      "at": [
+        1200,
+        1022
+      ],
+      "z": 14
+    },
+    {
+      "name": "urn",
+      "file": "parts/urn.png",
+      "pin": [
+        189,
+        359
+      ],
+      "at": [
+        1464,
+        1021
+      ],
+      "z": 15
+    },
+    {
+      "name": "figure_2",
+      "file": "parts/figure_2.png",
+      "pin": [
+        109,
+        296
+      ],
+      "at": [
+        1774,
+        1023
+      ],
+      "z": 16
+    },
+    {
+      "name": "bowl_1",
+      "file": "parts/bowl_1.png",
+      "pin": [
+        126,
+        169
+      ],
+      "at": [
+        2007,
+        1023
+      ],
+      "z": 17
+    },
+    {
+      "name": "lid_1",
+      "file": "parts/lid_1.png",
+      "pin": [
+        129,
+        113
+      ],
+      "at": [
+        2021,
+        883
+      ],
+      "z": 18
+    },
+    {
+      "name": "saucer_4",
+      "file": "parts/saucer_4.png",
+      "pin": [
+        163,
+        101
+      ],
+      "at": [
+        2320,
+        1025
+      ],
+      "z": 19
+    },
+    {
+      "name": "cup_4",
+      "file": "parts/cup_4.png",
+      "pin": [
+        127,
+        131
+      ],
+      "at": [
+        2352,
+        964
+      ],
+      "z": 20
+    },
+    {
+      "name": "holder",
+      "file": "parts/holder.png",
+      "pin": [
+        92,
+        307
+      ],
+      "at": [
+        2621,
+        1024
+      ],
+      "z": 21
+    },
+    {
+      "name": "beaker_3",
+      "file": "parts/beaker_3.png",
+      "pin": [
+        72,
+        265
+      ],
+      "at": [
+        312,
+        1480
+      ],
+      "z": 22
+    },
+    {
+      "name": "figure_3",
+      "file": "parts/figure_3.png",
+      "pin": [
+        179,
+        324
+      ],
+      "at": [
+        622,
+        1485
+      ],
+      "z": 23
+    },
+    {
+      "name": "saucer_5",
+      "file": "parts/saucer_5.png",
+      "pin": [
+        160,
+        107
+      ],
+      "at": [
+        1050,
+        1483
+      ],
+      "z": 24
+    },
+    {
+      "name": "cup_5",
+      "file": "parts/cup_5.png",
+      "pin": [
+        115,
+        148
+      ],
+      "at": [
+        1031,
+        1427
+      ],
+      "z": 25
+    },
+    {
+      "name": "basket",
+      "file": "parts/basket.png",
+      "pin": [
+        326,
+        241
+      ],
+      "at": [
+        1497,
+        1489
+      ],
+      "z": 26
+    },
+    {
+      "name": "saucer_6",
+      "file": "parts/saucer_6.png",
+      "pin": [
+        170,
+        105
+      ],
+      "at": [
+        2016,
+        1483
+      ],
+      "z": 27
+    },
+    {
+      "name": "cup_6",
+      "file": "parts/cup_6.png",
+      "pin": [
+        132,
+        138
+      ],
+      "at": [
+        2030,
+        1427
+      ],
+      "z": 28
+    },
+    {
+      "name": "figure_4",
+      "file": "parts/figure_4.png",
+      "pin": [
+        150,
+        318
+      ],
+      "at": [
+        2388,
+        1489
+      ],
+      "z": 29
+    },
+    {
+      "name": "beaker_4",
+      "file": "parts/beaker_4.png",
+      "pin": [
+        72,
+        274
+      ],
+      "at": [
+        2676,
+        1484
+      ],
+      "z": 30
+    },
+    {
+      "name": "bowl_2",
+      "file": "parts/bowl_2.png",
+      "pin": [
+        204,
+        199
+      ],
+      "at": [
+        279,
+        2005
+      ],
+      "z": 31
+    },
+    {
+      "name": "lid_2",
+      "file": "parts/lid_2.png",
+      "pin": [
+        184,
+        161
+      ],
+      "at": [
+        296,
+        1840
+      ],
+      "z": 32
+    },
+    {
+      "name": "vase_3",
+      "file": "parts/vase_3.png",
+      "pin": [
+        166,
+        307
+      ],
+      "at": [
+        738,
+        2011
+      ],
+      "z": 33
+    },
+    {
+      "name": "saucer_7",
+      "file": "parts/saucer_7.png",
+      "pin": [
+        198,
+        135
+      ],
+      "at": [
+        1142,
+        2025
+      ],
+      "z": 34
+    },
+    {
+      "name": "cup_7",
+      "file": "parts/cup_7.png",
+      "pin": [
+        98,
+        210
+      ],
+      "at": [
+        1125,
+        1975
+      ],
+      "z": 35
+    },
+    {
+      "name": "vase_4",
+      "file": "parts/vase_4.png",
+      "pin": [
+        156,
+        400
+      ],
+      "at": [
+        1561,
+        2025
+      ],
+      "z": 36
+    },
+    {
+      "name": "saucer_8",
+      "file": "parts/saucer_8.png",
+      "pin": [
+        182,
+        132
+      ],
+      "at": [
+        2005,
+        2021
+      ],
+      "z": 37
+    },
+    {
+      "name": "cup_8",
+      "file": "parts/cup_8.png",
+      "pin": [
+        152,
+        198
+      ],
+      "at": [
+        1998,
+        1968
+      ],
+      "z": 38
+    },
+    {
+      "name": "jug",
+      "file": "parts/jug.png",
+      "pin": [
+        116,
+        270
+      ],
+      "at": [
+        2312,
+        2020
+      ],
+      "z": 39
+    },
+    {
+      "name": "bowl_3",
+      "file": "parts/bowl_3.png",
+      "pin": [
+        225,
+        192
+      ],
+      "at": [
+        2701,
+        2018
+      ],
+      "z": 40
+    },
+    {
+      "name": "lid_3",
+      "file": "parts/lid_3.png",
+      "pin": [
+        154,
+        154
+      ],
+      "at": [
+        2671,
+        1861
+      ],
+      "z": 41
+    }
+  ]
+}
