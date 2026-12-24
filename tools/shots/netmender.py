@@ -30,7 +30,7 @@ SRC = Path("~/.cache/bentfables/sources").expanduser()
 W, H = 2880, 2160
 CUT = (450, 480, 2450, 1900)
 X0, Y0, U = 24, 38, 2880 / 1352  # the outlines are in a view of the photo, 1400 wide
-LAP = 1100  # px
+LAP = 1500  # px
 RIDGE = [(24, 553), (120, 552), (200, 555), (270, 559), (350, 566), (640, 570), (700, 565), (760, 561), (830, 556), (900, 562), (970, 570), (1050, 564), (1130, 557), (1250, 560), (1376, 562)]
 GRASS = [([(150, 720), (180, 640), (225, 630), (225, 740)], (190, 738)), ([(60, 760), (70, 690), (150, 690), (150, 790), (80, 800)], (105, 795)),
          ([(320, 840), (350, 780), (450, 770), (450, 860), (330, 870)], (390, 862)), ([(230, 950), (250, 880), (370, 860), (390, 960), (290, 980)], (310, 972)),
@@ -51,6 +51,15 @@ def shape(points, soft):
 
 def grey(a):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def side(a, radius):
+    """Soft only from left to right: high clouds lie flat."""
+    r = max(1, round(radius))
+    for _ in range(3):
+        wide = np.pad(a, ((0, 0), (r + 1, r)), mode="reflect").cumsum(1)
+        a = (wide[:, 2 * r + 1:] - wide[:, :-2 * r - 1]) / (2 * r + 1)
+    return a
 
 
 def layer(name, picture, alpha, step):
@@ -102,11 +111,19 @@ def main():
 
     rows = rows[:tall]
     even = rows + 1.35 * (even - rows)  # the clouds a little clearer
+    high = 1 - ramp((np.arange(tall)[:, None] - 330) / 420)
+    # The high clouds: a piece of the same sky without anybody in it, drawn out sideways,
+    # so that they lie flat and still have their own texture.
+    x0, x1 = round(690 * U), round(1330 * U)
+    drawn = np.asarray(Image.fromarray(even[:, x0:x1].astype(np.float32)).resize((W, tall), Image.Resampling.BICUBIC), float)
+    drawn = side(drawn, 26)
+    even = even * (1 - high) + drawn * high
     write("dunes-sky", grey(long(even)).resize((W - LAP // 2, tall // 2), Image.Resampling.LANCZOS), [0, 0])
-    soft = long(blur(even, 24) - blur(even, 200))
+    lie = side(blur(drawn[:, ::-1], 9), 60)
+    soft = long(lie - blur(lie, 230))
     up = np.arange(tall)[:, None]
     a = np.clip(np.abs(soft) / 14, 0, 1) * ramp((tall - 200 - up) / 500)
-    la = Image.merge("LA", (grey(np.where(soft > 0, 235.0, 18.0)), grey(a * 120)))
+    la = Image.merge("LA", (grey(np.where(soft > 0, 235.0, 18.0)), grey(a * 80)))
     write("dunes-far-sky", la.resize(((2 * W - LAP) // 4, tall // 4), Image.Resampling.LANCZOS), [0, 0])
 
     land = ramp((y - line + 3) / 10)

@@ -12,8 +12,8 @@
   {"t": 43, "at": [1440, 1080], "zoom": 1.0, "ease": "inout"}
  ],
  "cast": [
-  {"name": "sky", "rig": "../assets/dunes-sky/dunes-sky.rig.json", "at": [-1560, -6], "scale": 2, "pin": [0, 0], "z": -60},
-  {"name": "high", "rig": "../assets/dunes-far-sky/dunes-far-sky.rig.json", "at": [-2150, -40], "scale": [4, 3.2], "pin": [0, 0], "z": -58},
+  {"name": "sky", "rig": "../assets/dunes-sky/dunes-sky.rig.json", "at": [-1330, -6], "scale": 2, "pin": [0, 0], "z": -60},
+  {"name": "high", "rig": "../assets/dunes-far-sky/dunes-far-sky.rig.json", "at": [-1850, -40], "scale": [4, 3.2], "pin": [0, 0], "z": -58},
   {"name": "land", "rig": "../assets/dunes-land/dunes-land.rig.json", "at": [0, 0], "scale": 1, "pin": [0, -1093], "z": -40},
   {"name": "woman", "rig": "../assets/net-mender/net-mender.rig.json", "at": [0, 0], "scale": 1, "pin": [-522, -500], "z": 0},
   {"name": "grass1", "rig": "../assets/dunes-grass-1/dunes-grass-1.rig.json", "at": [354, 1491], "scale": 1, "pin": [106, 251], "z": 2},
@@ -1969,8 +1969,8 @@
   {"t": 42.8, "who": "grass7", "turn": 0.06, "ease": "linear"},
   {"t": 42.8, "who": "grass8", "turn": 0.14, "ease": "linear"},
   {"t": 42.8, "who": "grass9", "turn": 0.69, "ease": "linear"},
-  {"t": 43, "who": "sky", "move": [1500, 0], "ease": "linear"},
-  {"t": 43, "who": "high", "move": [2100, 0], "ease": "linear"},
+  {"t": 43, "who": "sky", "move": [1270, 0], "ease": "linear"},
+  {"t": 43, "who": "high", "move": [1500, 0], "ease": "linear"},
   {"t": 43, "who": "high", "fade": 0.6, "ease": "inout"},
   {"t": 43.0, "who": "grass1", "turn": 0.48, "ease": "linear"},
   {"t": 43.0, "who": "grass2", "turn": 0.58, "ease": "linear"},
