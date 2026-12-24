@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "cabin-fire",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        650,
+        600
+      ],
+      "at": [
+        650,
+        600
+      ],
+      "z": 4
+    }
+  ]
+}
