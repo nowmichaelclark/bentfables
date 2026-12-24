@@ -4,8 +4,8 @@
 
 `attic-dark` is the dim of a cloud over `bg-attic-room`, but not on the panes.
 `attic-beam` is the soft light from one window, with the gaps of its bars.
-`attic-lit-1` to `-4` are pieces of the room photo, lighter, with a soft edge:
-the places where the sun falls. `attic-dust` is small stars out of the photo
+`attic-lit-1` to `-5` are pieces of the room photo, lighter, with a soft edge:
+the places where the sun falls. `attic-bars` is the shadow of the window's bars. `attic-dust` is small stars out of the photo
 of `bg-night-stars` (CC0): the only bright specks that the library has.
 It always writes the same files.
 """
@@ -26,6 +26,8 @@ LIT = {
     "attic-lit-2": ((1090, 1690), (300, 105), -20),
     "attic-lit-3": ((800, 1420), (250, 120), -27),
     "attic-lit-4": ((560, 1530), (270, 130), -27),
+    # The same place without the bars: `attic-bars` moves over it.
+    "attic-lit-5": ((600, 1510), (330, 135), -27),
 }
 
 
@@ -64,11 +66,24 @@ def lit():
         c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
         u, v = (x * c + y * s) / rx, (y * c - x * s) / ry
         a = ramp((1 - np.abs(u)) / 0.18) * ramp((1 - np.abs(v)) / 0.3)
-        a *= 1 - 0.6 * np.exp(-((np.abs(np.abs(u) - 0.33) / 0.035) ** 2))  # the bars
+        if name != "attic-lit-5":
+            a *= 1 - 0.6 * np.exp(-((np.abs(np.abs(u) - 0.33) / 0.035) ** 2))  # the bars
         photo = np.asarray(ROOM.crop(box), float)
         light = 255 * (1 - np.exp(-photo * 2.1 / 255 * 1.25)) + 10
         img = Image.fromarray(np.clip(light, 0, 255).astype(np.uint8))
         write(name, Image.merge("LA", (img, grey(a, 5))), [rx + 60, rx])
+
+
+def bars():
+    """The shadow of the window's bars: two across, one along."""
+    x, y = np.meshgrid(np.arange(900) - 450, np.arange(560) - 280)
+    c, s = np.cos(np.radians(-27)), np.sin(np.radians(-27))
+    u, v = x * c + y * s, y * c - x * s
+    lean = u + 0.35 * v
+    a = sum(np.exp(-(((lean - m) / 17) ** 2)) for m in (-250, 0, 250)) + 0.8 * np.exp(-(((v - 15) / 13) ** 2))
+    a = np.clip(a, 0, 1) * ramp((1 - np.abs(u) / 430) / 0.2) * ramp((1 - np.abs(v) / 200) / 0.3)
+    a = grey(0.62 * a, 5)
+    write("attic-bars", Image.merge("LA", (Image.new("L", a.size, 6), a)), [450, 280])
 
 
 def dust():
@@ -85,5 +100,6 @@ if __name__ == "__main__":
     dark()
     beam()
     lit()
+    bars()
     dust()
-    print("wrote attic-dark, attic-beam, attic-lit-1 to -4, attic-dust")
+    print("wrote attic-dark, attic-beam, attic-lit-1 to -5, attic-bars, attic-dust")
