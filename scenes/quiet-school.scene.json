@@ -1860,7 +1860,7 @@
   {"t": 38.4, "who": "lamp-right", "turn": -0.22, "ease": "linear"},
   {"t": 38.4, "who": "child", "turn": -1.6, "ease": "inout"},
   {"t": 38.5, "who": "pendulum", "turn": 2.4, "ease": "linear"},
-  {"t": 38.5, "who": "child", "move": [-6, 176], "ease": "inout"},
+  {"t": 38.5, "who": "child", "move": [-6, 200], "ease": "inout"},
   {"t": 38.52, "who": "lamp-left", "turn": 0.309, "ease": "linear"},
   {"t": 38.52, "who": "lamp-right", "turn": -0.444, "ease": "linear"},
   {"t": 38.561, "who": "steam1", "scale": [0.14, 0.115], "ease": "inout"},
@@ -1882,7 +1882,7 @@
   {"t": 39.0, "who": "pendulum", "turn": -0.0, "ease": "linear"},
   {"t": 39.0, "who": "lamp-left", "turn": -0.535, "ease": "linear"},
   {"t": 39.0, "who": "lamp-right", "turn": -0.537, "ease": "linear"},
-  {"t": 39.0, "who": "child", "move": [-4, 140], "ease": "inout"},
+  {"t": 39.0, "who": "child", "move": [-4, 174], "ease": "inout"},
   {"t": 39.1, "who": "pendulum", "turn": -0.742, "ease": "linear"},
   {"t": 39.1, "who": "child", "turn": 0.2, "ease": "inout"},
   {"t": 39.12, "who": "lamp-left", "turn": -0.595, "ease": "linear"},
@@ -2078,7 +2078,7 @@
   {"t": 43, "who": "school-dark", "fade": 0.33, "ease": "inout"},
   {"t": 43, "who": "school-sun", "fade": 0.95, "ease": "inout"},
   {"t": 43, "who": "school-door", "fade": 1, "ease": "inout"},
-  {"t": 43, "who": "child", "move": [-6, 136], "ease": "inout"},
+  {"t": 43, "who": "child", "move": [-6, 172], "ease": "inout"},
   {"t": 43, "who": "child", "fade": 0.84, "ease": "inout"},
   {"t": 43, "who": "child", "part": "head", "turn": -4, "ease": "inout"}
  ]
