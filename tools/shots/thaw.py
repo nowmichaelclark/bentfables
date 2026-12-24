@@ -139,9 +139,10 @@ def main():
         n = (round((c - a) * 1.2), round((d - b) * 1.2))
         f = np.asarray(Image.fromarray(f.astype(np.float32)).resize(n, Image.Resampling.BICUBIC), float)
         one(name, np.full(f.shape, 226.0), np.clip(f, 0, 1), (n[0] / 2, n[1] / 2))
-    part = calm[1370:1400, 1796:1832]
-    f = np.clip((part - 116) / 20, 0, 1)
-    one("thaw-drop", np.full(f.shape, 220.0), f * 0.95, (18, 14))
+    a, b = 1796, 1370
+    part = blur(raw, 1.2)[b : b + 30, a : a + 36]
+    f = np.clip((part - 108) / 22, 0, 1)
+    one("thaw-drop", 150 + 90 * np.clip((part - 108) / 45, 0, 1), f * 0.95, (18, 14))
 
 
 if __name__ == "__main__":
