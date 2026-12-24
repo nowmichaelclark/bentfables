@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "white-dog-leaf",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        44,
+        96
+      ],
+      "at": [
+        44,
+        96
+      ],
+      "z": 1
+    }
+  ]
+}
