@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "foam-field",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        800,
+        900
+      ],
+      "at": [
+        800,
+        900
+      ],
+      "z": 4
+    }
+  ]
+}

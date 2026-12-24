@@ -498,6 +498,9 @@ flying-fish air right
 flying-fish-gliding air right
 flying-squirrel air left
 flywheel-engine item
+foam-field flat
+foam-swirl-1 flat
+foam-swirl-2 flat
 fog-ground air
 football-runner ground left
 forest-front place
