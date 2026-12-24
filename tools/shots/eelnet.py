@@ -13,7 +13,7 @@ box BOAT). It writes, all at the size of the stage and with the pin of [0, 0]:
 - `eel-sky`: the sky alone, with a soft edge, a little wider than the stage.
 - `eel-sun-1` to `-3`: the light places of the photo as white sheets of half
   the size, from left to right, for the morning sun.
-- `shore-mist`: thin mist, soft noise only.
+- `shore-mist` and `thick-mist`: soft noise only.
 - `water-ring` and `net-drop`: a ring on still water and a falling drop,
   light only.
 """
@@ -114,18 +114,31 @@ def main():
     a = Image.fromarray((mist * 225).astype(np.uint8))
     write("shore-mist", Image.merge("LA", (Image.new("L", a.size, 214), a)), [750, 130])
 
-    # Two low waves, one in the other, seen from the side: light on top, dark below.
-    v, u = np.mgrid[-1:1:200j, -1:1:760j]
+    # Thick mist for the whole view: it is never quite even.
+    n = np.zeros((540, 960))
+    for size, k in (((3, 4), 1.0), ((6, 8), 0.7), ((12, 14), 0.4)):
+        page = Image.fromarray((rng.random(size) * 255).astype(np.uint8)).resize((960, 540), Image.Resampling.BICUBIC)
+        n += blur(np.asarray(page, float) / 255, 6) * k / 2.1
+    v, u = np.mgrid[-1:1:540j, -1:1:960j]
+    n = (0.3 + 0.7 * ramp((n - 0.28) / 0.42)) * ramp((1 - np.abs(u)) / 0.2) * ramp((1 - np.abs(v)) / 0.2)
+    a = Image.fromarray((n * 250).astype(np.uint8))
+    write("thick-mist", Image.merge("LA", (Image.new("L", a.size, 206), a)), [480, 270])
+
+    # Three low waves, one in the other, seen from the side: light on top, dark below.
+    v, u = np.mgrid[-1:1:300j, -1:1:1000j]
     r = np.sqrt(u * u + v * v)
-    wave = np.sin((r - 0.55) * np.pi * 5) * ramp((r - 0.45) / 0.2) * ramp((0.97 - r) / 0.2)
-    wave = wave * (0.55 + 0.45 * np.abs(v) / np.maximum(r, 1e-6))
-    grey = np.where(wave > 0, 245, 12).astype(np.uint8)
-    ring = Image.merge("LA", (Image.fromarray(grey), Image.fromarray((np.abs(wave) * 215).astype(np.uint8))))
-    write("water-ring", ring, [380, 100])
-    v, u = np.mgrid[-1:1:44j, -1:1:14j]
-    drop = ramp(1 - np.sqrt(u * u + (v * (1.25 - 0.4 * v)) ** 2))
-    write("net-drop", Image.merge("LA", (Image.new("L", (14, 44), 250), Image.fromarray((drop * 235).astype(np.uint8)))), [7, 40])
-    print("wrote eel-water, eel-boat, eel-sky, eel-sun-1 to -3, shore-mist, water-ring, net-drop")
+    wave = np.sin((r - 0.4) * np.pi * 7) * ramp((r - 0.3) / 0.25) * ramp((0.98 - r) / 0.16)
+    # Never quite even: the light lies on the near side, and small waves break it.
+    page = Image.fromarray((rng.random((60, 24)) * 255).astype(np.uint8)).resize((1000, 300), Image.Resampling.BICUBIC)
+    wave = blur(wave, 5) * (0.45 + 0.35 * v / np.maximum(r, 1e-6)) * (0.45 + 0.95 * np.asarray(page, float) / 255)
+    grey = np.where(wave > 0, 250, 8).astype(np.uint8)
+    ring = Image.merge("LA", (Image.fromarray(grey), Image.fromarray((np.clip(np.abs(wave) * np.where(wave > 0, 235, 150), 0, 235)).astype(np.uint8))))
+    write("water-ring", ring, [500, 150])
+    v, u = np.mgrid[-1:1:80j, -1:1:26j]
+    drop = ramp(1.25 - 1.25 * np.sqrt(u * u + (v * (1.25 - 0.4 * v)) ** 2))
+    a = Image.fromarray((drop * 250).astype(np.uint8))
+    write("net-drop", Image.merge("LA", (Image.new("L", a.size, 255), a)), [13, 74])
+    print("wrote eel-water, eel-boat, eel-sky, eel-sun-1 to -3, shore-mist, thick-mist, water-ring, net-drop")
 
 
 if __name__ == "__main__":

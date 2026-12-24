@@ -1495,6 +1495,7 @@ and licence. Each one must allow commercial use (D1).
 | Picture: the light places alone, as a white sheet for the sun (part 2 of 3), from Taking Up the Eel Net (1886) by Peter Henry Emerson (Cleveland Museum of Art), 3400 x 2272 px, made by `tools/shots/eelnet.py`. Checked: not AI-made | https://clevelandart.org/art/2019.98 | CC0 | `assets/eel-sun-2/` |
 | Picture: the light places alone, as a white sheet for the sun (part 3 of 3), from Taking Up the Eel Net (1886) by Peter Henry Emerson (Cleveland Museum of Art), 3400 x 2272 px, made by `tools/shots/eelnet.py`. Checked: not AI-made | https://clevelandart.org/art/2019.98 | CC0 | `assets/eel-sun-3/` |
 | Light: thin mist, soft noise that `tools/shots/eelnet.py` computes to lie over the photo of `eel-water`. No picture in it | https://clevelandart.org/art/2019.98 | CC0 | `assets/shore-mist/` |
+| Light: thick mist, soft noise that `tools/shots/eelnet.py` computes to lie over the photo of `eel-water`. No picture in it | https://clevelandart.org/art/2019.98 | CC0 | `assets/thick-mist/` |
 | Light: a ring on still water that `tools/shots/eelnet.py` computes to lie over the photo of `eel-water`. No picture in it | https://clevelandart.org/art/2019.98 | CC0 | `assets/water-ring/` |
 | Light: a falling drop that `tools/shots/eelnet.py` computes to lie over the photo of `eel-water`. No picture in it | https://clevelandart.org/art/2019.98 | CC0 | `assets/net-drop/` |
 

@@ -1347,6 +1347,7 @@ tern ground left
 tern-standing ground left
 terrier ground right
 theatre-front flat
+thick-mist air
 thistle plant
 thrasher perch left
 three-banded-armadillo ground right
