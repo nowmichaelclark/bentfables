@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "nest-parent-air",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        53,
+        48
+      ],
+      "at": [
+        53,
+        48
+      ],
+      "z": 4
+    }
+  ]
+}
