@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "school-door-thin",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1528,
+        -1121
+      ],
+      "at": [
+        -1528,
+        -1121
+      ],
+      "z": 4
+    }
+  ]
+}

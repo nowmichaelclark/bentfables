@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "school-sun",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        -1256
+      ],
+      "at": [
+        0,
+        -1256
+      ],
+      "z": 4
+    }
+  ]
+}

@@ -1102,6 +1102,11 @@ sawfish water left
 saxophone item
 scarecrow ground front
 schnauzer ground left
+school-child air
+school-dark air
+school-door air
+school-door-thin air
+school-sun air
 schooner float right
 scissors item
 scissortail perch left

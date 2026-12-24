@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "school-dark",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        360,
+        270
+      ],
+      "at": [
+        360,
+        270
+      ],
+      "z": 4
+    }
+  ]
+}
