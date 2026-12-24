@@ -278,13 +278,25 @@ carpenter-moth air front
 carriage wheels left
 carved-chair item
 cassowary ground left
+cat-body cut front
 cat-crouching ground right
 cat-face-black cut front
 cat-face-siamese cut front
 cat-face-tabby cut front
 cat-fluffy ground right
+cat-head-back cut front
+cat-head-down cut front
+cat-head-look cut front
+cat-head-look-2 cut front
+cat-head-side cut right
+cat-head-window cut right
+cat-lids-half-down flat
+cat-lids-half-look flat
+cat-lids-shut-down flat
+cat-lids-shut-look flat
 cat-lying ground front-left
 cat-prowling ground right
+cat-room place
 cat-spotted-sitting ground left
 cat-tabby-sitting ground right
 cat-tabby-standing ground right
