@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "school-child",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        363,
+        1080
+      ],
+      "at": [
+        363,
+        1080
+      ],
+      "z": 4
+    }
+  ]
+}
