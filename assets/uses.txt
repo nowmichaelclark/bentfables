@@ -183,6 +183,12 @@ baseball-batter ground left
 baseball-catch air right
 baseball-runner air front-left
 basket item
+basket-place place
+basket-stalks plant
+basket-straw plant
+basket-sun-1 air
+basket-sun-2 air
+basket-sun-3 air
 basketball-player air left
 bass-player ground front
 basset-hound ground right
