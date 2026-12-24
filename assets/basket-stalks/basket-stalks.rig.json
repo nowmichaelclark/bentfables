@@ -1,0 +1,136 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "basket-stalks",
+  "parts": [
+    {
+      "name": "rod",
+      "file": "parts/rod.png",
+      "pin": [
+        1099,
+        252
+      ],
+      "at": [
+        1399,
+        1576
+      ],
+      "z": 1
+    },
+    {
+      "name": "arch",
+      "file": "parts/arch.png",
+      "pin": [
+        10,
+        254
+      ],
+      "at": [
+        26,
+        1902
+      ],
+      "z": 2
+    },
+    {
+      "name": "stem",
+      "file": "parts/stem.png",
+      "pin": [
+        45,
+        332
+      ],
+      "at": [
+        232,
+        2060
+      ],
+      "z": 3
+    },
+    {
+      "name": "reed",
+      "file": "parts/reed.png",
+      "pin": [
+        23,
+        317
+      ],
+      "at": [
+        2699,
+        1396
+      ],
+      "z": 4
+    },
+    {
+      "name": "blade",
+      "file": "parts/blade.png",
+      "pin": [
+        26,
+        253
+      ],
+      "at": [
+        2744,
+        1671
+      ],
+      "z": 5
+    },
+    {
+      "name": "bent",
+      "file": "parts/bent.png",
+      "pin": [
+        107,
+        173
+      ],
+      "at": [
+        2728,
+        1572
+      ],
+      "z": 6
+    },
+    {
+      "name": "twig",
+      "file": "parts/twig.png",
+      "pin": [
+        -3,
+        210
+      ],
+      "at": [
+        -3,
+        544
+      ],
+      "z": 7
+    },
+    {
+      "name": "hanger",
+      "file": "parts/hanger.png",
+      "pin": [
+        7,
+        8
+      ],
+      "at": [
+        113,
+        740
+      ],
+      "z": 8
+    },
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "pin": [
+        92,
+        22
+      ],
+      "at": [
+        2496,
+        1592
+      ],
+      "z": 9
+    },
+    {
+      "name": "awn",
+      "file": "parts/awn.png",
+      "pin": [
+        92,
+        124
+      ],
+      "at": [
+        1588,
+        2106
+      ],
+      "z": 10
+    }
+  ]
+}
