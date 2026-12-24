@@ -12,15 +12,15 @@
   {"name": "broom-place", "rig": "../assets/broom-place/broom-place.rig.json", "at": [0, 0], "scale": 1, "pin": [0, 0], "z": -60},
   {"name": "broom-twigs", "rig": "../assets/broom-twigs/broom-twigs.rig.json", "at": [0, 0], "scale": 1, "pin": [0, 0], "z": -50},
   {"name": "broom-shade-1", "rig": "../assets/broom-shade/broom-shade.rig.json", "at": [0, 0], "scale": 1, "pin": [100, 40], "z": 5, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1623], [3168, 1414], [3168, 2330], [-236, 2330], [-236, 1807], [541, 1807]]}},
-  {"name": "broom-leaf-1", "rig": "../assets/broom-leaf-1/broom-leaf-1.rig.json", "at": [0, 0], "scale": 1, "pin": [130, 87], "z": 6, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1623], [3168, 1414], [3168, 2330], [-236, 2330], [-236, 1807], [541, 1807]]}},
-  {"name": "broom-leaf-in-1", "rig": "../assets/broom-leaf-in-1/broom-leaf-in-1.rig.json", "at": [0, 0], "scale": 1, "pin": [130, 87], "z": 6, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1152], [1270, 1152], [541, 1152]]}},
+  {"name": "broom-leaf-1", "rig": "../assets/broom-leaf-1/broom-leaf-1.rig.json", "at": [0, 0], "scale": 1, "pin": [131, 87], "z": 6, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1623], [3168, 1414], [3168, 2330], [-236, 2330], [-236, 1807], [541, 1807]]}},
+  {"name": "broom-leaf-in-1", "rig": "../assets/broom-leaf-in-1/broom-leaf-in-1.rig.json", "at": [0, 0], "scale": 1, "pin": [131, 87], "z": 6, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1152], [1270, 1152], [541, 1152]]}},
   {"name": "broom-shade-3", "rig": "../assets/broom-shade/broom-shade.rig.json", "at": [0, 0], "scale": 1, "pin": [100, 40], "z": 7, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1623], [3168, 1414], [3168, 2330], [-236, 2330], [-236, 1807], [541, 1807]]}},
-  {"name": "broom-leaf-3", "rig": "../assets/broom-leaf-3/broom-leaf-3.rig.json", "at": [0, 0], "scale": 1, "pin": [141, 138], "z": 8, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1623], [3168, 1414], [3168, 2330], [-236, 2330], [-236, 1807], [541, 1807]]}},
-  {"name": "broom-leaf-in-3", "rig": "../assets/broom-leaf-in-3/broom-leaf-in-3.rig.json", "at": [0, 0], "scale": 1, "pin": [141, 138], "z": 8, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1152], [1270, 1152], [541, 1152]]}},
+  {"name": "broom-leaf-3", "rig": "../assets/broom-leaf-3/broom-leaf-3.rig.json", "at": [0, 0], "scale": 1, "pin": [141, 137], "z": 8, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1623], [3168, 1414], [3168, 2330], [-236, 2330], [-236, 1807], [541, 1807]]}},
+  {"name": "broom-leaf-in-3", "rig": "../assets/broom-leaf-in-3/broom-leaf-in-3.rig.json", "at": [0, 0], "scale": 1, "pin": [141, 137], "z": 8, "inside": {"points": [[541, 2006], [916, 1927], [1296, 1838], [1466, 1796], [1597, 1708], [1623, 1152], [1270, 1152], [541, 1152]]}},
   {"name": "broom-shade-2", "rig": "../assets/broom-shade/broom-shade.rig.json", "at": [0, 0], "scale": 1, "pin": [100, 40], "z": 9},
-  {"name": "broom-leaf-2", "rig": "../assets/broom-leaf-2/broom-leaf-2.rig.json", "at": [0, 0], "scale": 1, "pin": [103, 142], "z": 10},
+  {"name": "broom-leaf-2", "rig": "../assets/broom-leaf-2/broom-leaf-2.rig.json", "at": [0, 0], "scale": 1, "pin": [104, 142], "z": 10},
   {"name": "broom-shade-4", "rig": "../assets/broom-shade/broom-shade.rig.json", "at": [0, 0], "scale": 1, "pin": [100, 40], "z": 8},
-  {"name": "broom-leaf-4", "rig": "../assets/broom-leaf-4/broom-leaf-4.rig.json", "at": [0, 0], "scale": 1, "pin": [135, 220], "z": 9}
+  {"name": "broom-leaf-4", "rig": "../assets/broom-leaf-4/broom-leaf-4.rig.json", "at": [0, 0], "scale": 1, "pin": [134, 221], "z": 9}
  ],
  "keys": [
   {"t": 0.0, "who": "broom-twigs", "part": "t1", "turn": 0.0, "ease": "linear"},

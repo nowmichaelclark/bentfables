@@ -90,17 +90,23 @@ def main():
         page = Image.new("LA", (leaf.width + 20, leaf.height + 20), (0, 0))
         page.paste(leaf, (10, 10))
         a, m = (np.asarray(c, float) for c in page.split())
-        m = np.clip(blur(m, 2) / 255, 0, 1)
-        lo, hi = np.percentile(a[m > 0.9], (2, 98))
-        k = blur(np.clip((a - lo) / (hi - lo), 0, 1), 2)
+        # As soft as the straw of the broom, middle grey, and hardly a vein. The grain is as coarse and strong as in the print.
+        solid = m > 240
+        lo, hi = np.percentile(a[solid], (2, 98))
+        k = np.clip((a - lo) / (hi - lo), 0, 1)
+        k = blur(k * solid + 0.5 * ~solid, 4)
+        m = np.clip(blur(m, 4) / 255, 0, 1)
         rng = np.random.default_rng(1843 + n)
-        k = k + blur(rng.normal(size=k.shape), 1) * 0.3  # the grain of the print
+        grain = blur(rng.normal(size=k.shape), 2)
+        grain = grain / grain.std()
         v, u = np.nonzero(m > 0.5)
         mid = (np.median(u), np.median(v))  # the middle of the blade, not of the stalk
-        rig(f"broom-leaf-{n + 1}", [("leaf", 82 + k * 96, m, mid)])
-        rig(f"broom-leaf-in-{n + 1}", [("leaf", 26 + k * 44, m, mid)])
+        rig(f"broom-leaf-{n + 1}", [("leaf", 108 + k * 66 + grain * 9, m * (0.93 + 0.05 * np.clip(grain, -1, 1)), mid)])
+        rig(f"broom-leaf-in-{n + 1}", [("leaf", 112 + k * 46 + grain * 8, m * 0.92, mid)])
     v, u = np.mgrid[-1:1:80j, -1:1:200j]
-    rig("broom-shade", [("shade", np.zeros(u.shape) + 48, ramp(1 - np.hypot(u, v)) ** 1.1 * 0.7, (100, 40))])
+    grain = blur(np.random.default_rng(1844).normal(size=u.shape), 1)
+    alpha = ramp(1 - np.hypot(u, v)) ** 1.1 * np.clip(0.5 + 0.14 * grain / grain.std(), 0, 1)
+    rig("broom-shade", [("shade", np.zeros(u.shape) + 96, alpha, (100, 40))])
     print("wrote the place, the twigs, the leaves and the shade")
 
 
