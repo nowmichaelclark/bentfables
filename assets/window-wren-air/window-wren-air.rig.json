@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-wren-air",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        232,
+        270
+      ],
+      "at": [
+        232,
+        270
+      ],
+      "z": 1
+    }
+  ]
+}
