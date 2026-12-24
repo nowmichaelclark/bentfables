@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flax-tail",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        57,
+        36
+      ],
+      "at": [
+        57,
+        36
+      ],
+      "z": 1
+    }
+  ]
+}

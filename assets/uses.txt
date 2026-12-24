@@ -577,6 +577,12 @@ flamingo ground right
 flat-iron-electric item
 flatcar wheels right
 flatfish water left
+flax-curl flat
+flax-place place
+flax-tail flat
+flax-wisp-1 air front
+flax-wisp-2 air front
+flax-wisp-3 air front
 flea ground left
 flicker perch left
 floating-lady ground front

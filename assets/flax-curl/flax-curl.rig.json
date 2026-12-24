@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "flax-curl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        13,
+        47
+      ],
+      "at": [
+        13,
+        47
+      ],
+      "z": 1
+    }
+  ]
+}
