@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-wren-bow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        127,
+        195
+      ],
+      "at": [
+        127,
+        195
+      ],
+      "z": 1
+    }
+  ]
+}

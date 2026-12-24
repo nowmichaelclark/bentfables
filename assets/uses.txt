@@ -1866,6 +1866,12 @@ window-church flat
 window-gothic flat
 window-gothic-night flat
 window-leaded flat
+window-place place
+window-twig flat
+window-wren-air air right
+window-wren-bow perch left
+window-wren-low perch left
+window-wren-up perch left
 windsor-chair item
 winged-flyer air left
 winged-hourglass air front
