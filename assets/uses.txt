@@ -107,6 +107,10 @@ bg-reader-place background none 2100 - : a plain light wall, made for the old re
 attic-bars air
 attic-lit-5 air
 bg-tithonia background none - - : a large open flower from very near, for a bee or a fly (photo-bumblebee)
+cabin-dark air
+cabin-fire air
+cabin-someone air
+cabin-spill air
 chipmunk ground left
 chipmunk-nut ground left
 attic-beam air
