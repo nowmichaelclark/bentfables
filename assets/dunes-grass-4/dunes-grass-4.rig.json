@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "dunes-grass-4",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -417,
+        -1729
+      ],
+      "at": [
+        -417,
+        -1729
+      ],
+      "z": 4
+    }
+  ]
+}

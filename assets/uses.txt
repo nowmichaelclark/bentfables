@@ -445,6 +445,18 @@ drummer-boy ground front-right
 duck ground left
 dulcimer-player cut front
 dunce-boy ground right
+dunes-far-sky air
+dunes-grass-1 plant
+dunes-grass-2 plant
+dunes-grass-3 plant
+dunes-grass-4 plant
+dunes-grass-5 plant
+dunes-grass-6 plant
+dunes-grass-7 plant
+dunes-grass-8 plant
+dunes-grass-9 plant
+dunes-land place
+dunes-sky air
 dunlin ground left
 dutch-woman ground right
 eagle air front
@@ -854,6 +866,7 @@ nave-room place
 nave-sun air
 nave-windows air
 net-drop air
+net-mender ground right
 newfoundland ground left
 newsboy ground left
 newt flat

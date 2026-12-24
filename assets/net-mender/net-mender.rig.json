@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "net-mender",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -522,
+        -500
+      ],
+      "at": [
+        -522,
+        -500
+      ],
+      "z": 4
+    }
+  ]
+}
