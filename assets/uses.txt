@@ -426,6 +426,12 @@ eagle air front
 earth-section cut
 earthworm ground left
 eel water left
+eel-boat float front
+eel-sky air
+eel-sun-1 air
+eel-sun-2 air
+eel-sun-3 air
+eel-water place
 eggs-in-bowl item
 egret ground left
 electric-fan item
@@ -808,6 +814,7 @@ music-scrap-two item
 music-strip item
 narwhal water right
 natterjack ground right
+net-drop air
 newfoundland ground left
 newsboy ground left
 newt flat
@@ -1172,6 +1179,7 @@ shetland-pony ground right
 ships-wheel item front
 shocked-man ground right
 shop-scales item front
+shore-mist air
 shorthorn ground right
 shrew ground right
 shrike perch left
@@ -1433,6 +1441,7 @@ washboard item
 wasp-nest hang
 water-drop-column float
 water-lily float right
+water-ring float
 water-ripple float
 water-spaniel ground right
 water-top-long flat

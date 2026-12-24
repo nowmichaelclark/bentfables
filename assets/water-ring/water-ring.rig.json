@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "water-ring",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        380,
+        100
+      ],
+      "at": [
+        380,
+        100
+      ],
+      "z": 4
+    }
+  ]
+}
