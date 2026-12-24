@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rufous-sit-0",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -654,
+        -550
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

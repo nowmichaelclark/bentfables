@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rufous-fly",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -767,
+        -123
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

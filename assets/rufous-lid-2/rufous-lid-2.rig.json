@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rufous-lid-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1125,
+        -653
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

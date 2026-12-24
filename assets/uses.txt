@@ -1257,6 +1257,35 @@ rowboat float right
 royal-crown item
 royal-fern plant
 ruff-man cut front
+rufous-chicks-0 flat
+rufous-chicks-1 flat
+rufous-chicks-2 flat
+rufous-chicks-3 flat
+rufous-feed-0 perch left
+rufous-feed-1 perch left
+rufous-feed-2 perch left
+rufous-feed-3 perch left
+rufous-feed-4 perch left
+rufous-fly air left
+rufous-hover perch left
+rufous-lid-0 flat
+rufous-lid-1 flat
+rufous-lid-2 flat
+rufous-lid-3 flat
+rufous-lid-4 flat
+rufous-light flat
+rufous-place place
+rufous-rim-0 perch left
+rufous-rim-1 perch left
+rufous-rim-2 perch left
+rufous-rim-3 perch left
+rufous-sit-0 perch left
+rufous-sit-1 perch left
+rufous-sit-2 perch left
+rufous-sit-3 perch left
+rufous-sit-4 perch left
+rufous-sun flat
+rufous-wings perch left
 running-man ground right
 rustic-bridge place
 sad-banker cut front
