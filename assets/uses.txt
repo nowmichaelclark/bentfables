@@ -1252,6 +1252,10 @@ smelt water left
 smoke-plume air
 snail ground right
 snail-crawling ground left
+snail-horns-in ground right
+snail-horns-out ground right
+snail-place-in place
+snail-place-out place
 snail-roman ground right
 snapping-turtle ground right
 snare-drum item

@@ -1,0 +1,45 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snail-horns-out",
+  "parts": [
+    {
+      "name": "horn_far",
+      "file": "parts/horn_far.png",
+      "pin": [
+        95,
+        411
+      ],
+      "at": [
+        2216,
+        1016
+      ],
+      "z": 1
+    },
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1388,
+        878
+      ],
+      "at": [
+        1500,
+        1400
+      ],
+      "z": 2
+    },
+    {
+      "name": "horn_near",
+      "file": "parts/horn_near.png",
+      "pin": [
+        37,
+        52
+      ],
+      "at": [
+        2262,
+        1166
+      ],
+      "z": 3
+    }
+  ]
+}

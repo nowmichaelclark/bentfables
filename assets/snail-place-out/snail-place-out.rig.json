@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snail-place-out",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 4
+    }
+  ]
+}
