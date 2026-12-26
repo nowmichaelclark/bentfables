@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "leafbed",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1540.0,
+        1160.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

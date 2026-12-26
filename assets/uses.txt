@@ -112,6 +112,27 @@ bank-leaf-1 sprig
 bank-leaf-2 sprig
 bank-leaf-3 sprig
 bank-leaf-4 sprig
+beddusk flat
+bedleaf-1 flat
+bedleaf-10 flat
+bedleaf-2 flat
+bedleaf-3 flat
+bedleaf-4 flat
+bedleaf-5 flat
+bedleaf-6 flat
+bedleaf-7 flat
+bedleaf-8 flat
+bedleaf-9 flat
+bedshade-1 flat
+bedshade-10 flat
+bedshade-2 flat
+bedshade-3 flat
+bedshade-4 flat
+bedshade-5 flat
+bedshade-6 flat
+bedshade-7 flat
+bedshade-8 flat
+bedshade-9 flat
 cabin-dark air
 cabin-fire air
 cabin-someone air
@@ -972,6 +993,7 @@ leaf-fig sprig
 leaf-hawthorn sprig
 leaf-rake item
 leaf-shade air
+leafbed place
 lean-to place
 leaning-tower ground
 lectern item
@@ -1358,6 +1380,7 @@ rag-doll item
 ragweed plant
 rail-gate place
 ram ground left
+ratsnake ground right
 rattlesnake ground right
 raven perch right
 raven-big-beak ground right

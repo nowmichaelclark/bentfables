@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bedshade-9",
+  "parts": [
+    {
+      "name": "shade",
+      "file": "parts/shade.png",
+      "pin": [
+        87.5,
+        92.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
