@@ -245,7 +245,7 @@ def seam(t):
     x,h,H=A.view(t); d=1.7; return 1440+PAN*.55-pan(t)*1.12+260-x*F/d,H+F*h/d,F/d/600,F/d/600
 ts=[t for t in A.ts if 21.6<=t<=27.4]; show("seam",21.6,27.4); track("seam",ts,seam)
 A.px=lambda t:pan(t)-PAN  # the trees of the wood
-for tr,X,Z,fl in (("262",-2.75,8.2,0),("467",1.75,5.6,0),("158",3.9,8.8,1),("467",-1.25,11.2,0),("467",2.9,13.6,1),("467",-4.6,14.0,1),("25",.75,15.2,1)): A.tree(tr,X,Z,fl)
+for tr,X,Z,fl in (("262",-2.75,8.2,0),("467",1.75,5.6,0),("158",3.9,8.8,1),("467",-1.25,11.2,0),("467",-4.6,14.0,1),("25",.75,15.2,1)): A.tree(tr,X,Z,fl)
 
 cast("wake","walk-wake",90,at=[1440,1080],scale=[4.1,4.1]); s.put(0,"wake",None,"fade",1); key(.5,"wake","fade",1); key(2.6,"wake","fade",0,None,"inout")
 cast("dark","walk-dark",91,at=[1440,1080],scale=[400,300]); s.put(0,"dark",None,"fade",1); key(.35,"dark","fade",.96); key(2.1,"dark","fade",.12,None,"inout"); key(3.2,"dark","fade",0,None,"inout")
@@ -314,7 +314,7 @@ C=Shot(3,CUT[1],CUT[2],F=3115,H=-1993,floor="down",zmin=1.15,zmax=3.4); C.zmax=3
 leaves(C,125,.8,1.0,6.6,1.72,33)
 
 # ==== 4. the last place: slower, and he stops
-D4=Shot(4,CUT[2],L); D4.back("walk-wood-3",22,1.55); D4.rows(2.2,40,91)
+D4=Shot(4,CUT[2],L); D4.back("walk-wood-3",24,2.0,px0=-460); D4.rows(2.2,40,91)  # the photo goes to the side: at its left edge the trees lean
 LAST=(("168",-1.6,10.9,0),("158",1.45,4.6,0),("467",-3.3,7.4,0),("262",3.35,12.4,1),("25",-4.6,18.0,1),("467",.55,15.8,0),("25",3.3,20.0,0))
 for tr,X,Z,fl in LAST: D4.tree(tr,X,Z,fl)
 def veil(o,Z,top,y,tall,a=None):
@@ -322,6 +322,23 @@ def veil(o,Z,top,y,tall,a=None):
     who=f"m{o.n}v{round(Z*10)}"; a=o.a if a is None else a; cast(who,"walk-mist",-Z,**({"inside":MASK} if o.n==1 else {})); show(who,a,o.b); key(a if a else 0,who,"fade",top,None,"step")
     s.keys=[k for k in s.keys if not(k["who"]==who and k.get("fade")==1)]
     track(who,[t for t in o.ts if t>=a],lambda t:(1440,o.view(t)[2]+y,420,tall))
+def pool(o,X,Z,wide,deep,dark,a=None):
+    """a soft shade that lies on the leaves: at the foot of a trunk, and here and there under the trees"""
+    who=f"d{o.n}-{round(Z*100)}-{round(X*100)+900}"; a=o.a if a is None else a; ts=[t for t in o.ts if t>=a and Z-o.s(t)>1.9]
+    cast(who,"walk-shade",-Z+.5,**({"inside":MASK} if o.n==1 else {})); e=ts[-1]+DT if ts[-1]<o.b-.01 else o.b; show(who,a,e)
+    s.keys=[k for k in s.keys if not(k["who"]==who and k.get("fade")==1)]; key(a,who,"fade",dark,None,"step")
+    def f(t):
+        x,h,H=o.view(t); d=Z-o.s(t); return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-CREST-ground(Z))/d,wide*o.F/d/240,deep*o.F/d/90
+    track(who,ts,f)
+W1=(("262",-2.75,8.2),("467",1.75,5.6),("158",3.9,8.8),("467",-1.25,11.2)); W2=(("25",-1.35,6.3),("158",1.6,4.8),("467",-2.9,8.4),("262",3.0,10.4),("467",1.5,13.6)); W3=[q[:3] for q in LAST[:6]]
+WIDTH={"467":.9,"262":1.7,"158":1.7,"25":1.0,"168":1.9}
+for o,trees,a,seed in ((A,W1,22.6,5),(B,W2,None,6),(D4,W3,None,7)):
+    for tr,X,Z in trees: pool(o,X+.1,o.stand(Z),WIDTH[tr]*1.5,.55,.75,a)
+    rr=random.Random(seed)
+    for i in range(9):
+        Z=5.5+i*1.5+rr.uniform(-.5,.5); X=rr.uniform(-.42,.42)*Z
+        if o is D4 and abs(X-(570*(Z-6)/2400))<1.6 and 10.5<Z<14.5: X-=3
+        pool(o,X,o.stand(Z),rr.uniform(3.5,7),rr.uniform(.5,1.1),rr.uniform(.35,.6),a)
 for o,a in ((A,22.6),(B,None),(D4,None)): mist(o,14.0,.13,a); mist(o,8.0,.06,a); veil(o,27.0,.55,-40,2.6,a); veil(o,17.0,.32,10,2.4,a)
 steps(A,3.4,61); steps(B,3.4,62); steps(D4,3.4,64)
 
@@ -352,7 +369,7 @@ def thin():
     rigs={}; out=set(); n0=len(s.keys)
     for m in s.d["cast"]:
         w=m["name"]
-        if "run" in m or w in("wake","dark","creek") or w[0]=="b" and w[1:2].isdigit() or w[0]=="m" and w[1:2].isdigit(): continue
+        if "run" in m or w in("wake","dark","creek") or w[0]=="b" and w[1:2].isdigit() or w[0] in "md" and w[1:2].isdigit(): continue
         if m["rig"] not in rigs:
             P=json.load(open(R+m["rig"][3:]))["parts"]; box=[]
             for p in P:
