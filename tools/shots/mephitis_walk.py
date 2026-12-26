@@ -148,7 +148,7 @@ def trunk(name):
     for row, c in enumerate(np.polyval(np.polyfit(np.arange(cut), middle, 1), np.arange(cut))):
         by = round(middle[-1] - c)
         a[row], m[row] = np.roll(a[row], by), np.roll(m[row], by)
-    for _ in range(2 if name in ("fw158", "fw262", "fw467", "fw440") else 3):  # the bark goes on upward
+    for _ in range(2 if name in ("fw467", "fw440") else 3):  # the bark goes on upward
         a, m = np.vstack([a[: cut][::-1], a]), np.vstack([m[: cut][::-1], m])
     lo, hi = np.percentile(a[m > 0.9], (1, 99))
     a = tone(a, lo, hi, 8, 138, 1.35)  # dark and wet

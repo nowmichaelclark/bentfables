@@ -185,6 +185,8 @@ bank-mid-1 flat
 bank-mid-2 flat
 bank-near-1 flat
 bank-near-2 flat
+bank-wide-1 flat
+bank-wide-2 flat
 banquet-table item
 bare-leg sprig
 barn place
