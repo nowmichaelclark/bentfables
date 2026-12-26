@@ -491,6 +491,44 @@ dogwood sprig
 dolphin water left
 dolphin-side water left
 donkey ground right
+donkey-ear-breath-01 flat
+donkey-ear-breath-02 flat
+donkey-ear-breath-03 flat
+donkey-ear-breath-04 flat
+donkey-ear-breath-05 flat
+donkey-ear-breath-06 flat
+donkey-ear-breath-07 flat
+donkey-ear-breath-08 flat
+donkey-ear-breath-09 flat
+donkey-ear-breath-10 flat
+donkey-ear-lid-1 flat
+donkey-ear-lid-2 flat
+donkey-ear-lid-3 flat
+donkey-ear-lid-4 flat
+donkey-ear-lid-5 flat
+donkey-ear-place place
+donkey-ear-tail flat
+donkey-ear-turn-00 flat
+donkey-ear-turn-01 flat
+donkey-ear-turn-02 flat
+donkey-ear-turn-03 flat
+donkey-ear-turn-04 flat
+donkey-ear-turn-05 flat
+donkey-ear-turn-06 flat
+donkey-ear-turn-07 flat
+donkey-ear-turn-08 flat
+donkey-ear-turn-09 flat
+donkey-ear-turn-10 flat
+donkey-ear-turn-11 flat
+donkey-ear-turn-12 flat
+donkey-ear-turn-13 flat
+donkey-ear-turn-14 flat
+donkey-ear-turn-15 flat
+donkey-ear-turn-16 flat
+donkey-ear-turn-17 flat
+donkey-ear-turn-18 flat
+donkey-ear-turn-19 flat
+donkey-ear-turn-20 flat
 donkey-rearing ground left
 door-carved place
 door-churner ground left
