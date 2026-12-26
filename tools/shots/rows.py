@@ -3,8 +3,9 @@
     python3 tools/shots/rows.py          writes the figures `bank-*` (Pillow and NumPy)
 
 Each bank is a long strip of real, single leaves from the library (oak, maple,
-sweetgum, tulip poplar, birch). It is solid from its ragged upper edge down, a
-little darker lower down, and its left end fits its right end. A floor is many of
+sweetgum, tulip poplar, birch). It is solid from its ragged upper edge down, goes
+into the dark at its foot, and throws a soft shade up on the row behind. Its left
+end fits its right end. A floor is many of
 them, one behind the other: small and soft far away, large and sharp near. The
 feet of the trunks stand between two rows.
 
@@ -22,9 +23,10 @@ import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-KINDS = {"near": (3000, 3000, 1500), "mid": (1000, 3000, 560), "far": (300, 3000, 230)}  # pixels for a metre, width, height
-UP = 0.13  # metres of the strip above the ground line
-LEAVES = (("leaves-scarlet-oak/props/o1", 0.125, 3), ("leaves-scarlet-oak/props/o2", 0.13, 4), ("leaves-scarlet-oak/props/o3", 0.12, 4), ("leaves-tulip-poplar/props/t1", 0.115, 4), ("leaves-maple/props/m1", 0.10, 3), ("leaves-maple/props/m2", 0.11, 3), ("leaves-sweetgum/props/g1", 0.10, 2), ("leaves-birch/props/b2", 0.065, 2), ("leaves-birch/props/b5", 0.065, 2))
+KINDS = {"near": (3000, 3000, 2640), "mid": (1000, 3000, 880), "far": (300, 3000, 264)}  # pixels for a metre, width, height
+UP, DOWN = 0.46, 0.42  # metres of the strip above and below the ground line
+LEAVES = (("leaves-scarlet-oak/props/o1", 0.21, 5), ("leaves-scarlet-oak/props/o2", 0.21, 5), ("leaves-scarlet-oak/props/o3", 0.21, 5), ("leaves-tulip-poplar/props/t1", 0.19, 18),
+          ("leaves-maple/props/m1", 0.19, 7), ("leaves-maple/props/m2", 0.19, 7), ("leaves-sweetgum/props/g1", 0.17, 20), ("leaves-birch/props/b2", 0.11, 2), ("leaves-birch/props/b5", 0.11, 2))  # a little large, how often
 
 
 def ground(z):
@@ -44,70 +46,96 @@ def spread(near, far, step=1.13):
 
 def build(kind, n):
     import numpy as np
-    from PIL import Image, ImageChops, ImageFilter
+    from PIL import Image, ImageFilter
 
-    ppm, w, h = KINDS[kind]
-    r = random.Random(f"{kind}{n}")
-    pool = []
+    ppm, w0, _ = KINDS[kind]
+    fine = 1.0 if kind == "near" else 1.5  # drawn larger, then made small
+    q, long = ppm * fine, w0 / ppm
+    rng = np.random.default_rng({"near": 100, "mid": 200, "far": 300}[kind] + n)
+    ramp = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))  # noqa: E731
+    pool, odds, most = [], [], round(min(900, max(120, 0.27 * q)))
     for name, size, often in LEAVES:
         rig = ROOT / "assets" / f"{name}.rig.json"
         img = Image.open(rig.parent / json.loads(rig.read_text())["parts"][0]["file"]).convert("LA")
-        k = size * ppm * 1.12 / max(img.size)
+        img = img.crop(img.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox())
+        k = most / max(img.size)
         img = img.resize((max(4, round(img.width * k)), max(4, round(img.height * k))), Image.Resampling.LANCZOS)
-        g, a = (np.asarray(b, float) for b in img.split())
-        inner = a > 200
-        g = (g - g[inner].mean()) / max(20, g[inner].std())
-        pool += [(g, img.getchannel("A"), size)] * often
-    page = Image.new("L", (w, h), 14)
-    seen = Image.new("L", (w, h), 0)
-    waves = [(r.uniform(0.008, 0.02), q, r.uniform(0, 6.28)) for q in (1, 2, 3, 5, 7)]
-    edge = lambda x: UP * ppm * 0.62 - ppm * sum(a * np.sin(6.2832 * q * x / w + p) for a, q, p in waves)  # noqa: E731
-    lie = 0.032 * ppm
-    y = -0.1
-    while y * lie < h + 0.05 * ppm:
-        for i in range(round(w / (0.03 * ppm))):
-            x = (i + r.random()) * 0.03 * ppm
-            g, a, size = r.choice(pool)
-            t, sq, k = r.uniform(0, 360), r.uniform(0.42, 0.85), r.uniform(0.75, 1.15)
-            mean, dev = r.gauss(122, 24), r.uniform(20, 30)
-            img = Image.merge("LA", (Image.fromarray(np.clip(mean + g * dev, 8, 225).astype("uint8")), a)).rotate(t, expand=True, resample=Image.Resampling.BICUBIC)
-            img = img.resize((max(3, round(img.width * k)), max(3, round(img.height * k * sq))), Image.Resampling.LANCZOS)
-            cy = edge(x) + (y + r.random() * 0.8) * lie
-            alpha = img.getchannel("A")
-            dark = alpha.filter(ImageFilter.GaussianBlur(max(0.8, 0.007 * ppm))).point(lambda v: v * 0.62)
-            for dx in (-w, 0, w):
-                at = (round(x + dx - img.width / 2), round(cy - img.height / 2))
-                if at[0] > w or at[0] + img.width < 0:
-                    continue
-                low = (at[0] + round(0.004 * ppm), at[1] + round(0.010 * ppm))
-                here = Image.new("L", (w, h), 0)
-                here.paste(dark, low)
-                box = (max(0, low[0]), max(0, low[1]), min(w, low[0] + img.width), min(h, low[1] + img.height))
-                if box[2] > box[0] and box[3] > box[1]:
-                    shade = ImageChops.multiply(here.crop(box), seen.crop(box))
-                    page.paste(12, box[:2] + box[2:], shade)
-                page.paste(img.getchannel("L"), at, alpha)
-                full = Image.new("L", (w, h), 0)
-                full.paste(alpha, at)
-                box = (max(0, at[0]), max(0, at[1]), min(w, at[0] + img.width), min(h, at[1] + img.height))
-                if box[2] > box[0] and box[3] > box[1]:
-                    seen.paste(ImageChops.lighter(seen.crop(box), full.crop(box)), box[:2])
-        y += 1
-    x = np.arange(w)
-    top = np.asarray([edge(v) for v in x])
-    yy = np.arange(h)[:, None]
-    solid = np.asarray(seen, float)
-    solid = np.maximum(solid, 255.0 * (yy > top + 0.10 * ppm))
-    deep = np.clip((yy - top - 0.02 * ppm) / (0.24 * ppm), 0, 1)
-    out = np.asarray(page, float) * (1 - 0.42 * deep)
-    la = Image.merge("LA", (Image.fromarray((np.round(out / 2) * 2).clip(0, 255).astype("uint8")), Image.fromarray(solid.astype("uint8"))))
+        g, a = (np.asarray(c, float) for c in img.split())
+        lo, hi = np.percentile(g[a > 200], (2, 98))
+        light = np.clip((g - lo) / (hi - lo), 0, 1) * 255  # one light for all leaves
+        pool.append((Image.fromarray(light.astype("uint8")), Image.fromarray((ramp((a / 255 - 0.25) / 0.4) * 255).astype("uint8")), size))
+        odds.append(often)
+    odds = np.array(odds, float) / sum(odds)
+    w, h, line = round(long * q), round((UP + DOWN) * q), UP * q
+    page, seen = np.full((h, w), 20.0), np.zeros((h, w))
+    x, y = np.arange(w), np.arange(h)[:, None]
+    # The upper edge goes up and down slowly.
+    crest = np.full(w, line - 0.15 * q)
+    for metres, high in ((3.4, 0.035), (1.7, 0.032), (1.0, 0.028), (0.6, 0.018)):
+        waves = max(1, round(long / metres))
+        crest += high * q * np.sin(2 * np.pi * (waves * x / w + rng.random()))
+    seen = np.maximum(seen, ramp((y - crest - 0.035 * q) / (0.008 * q)))
+    count = round(long / 0.074)
+    for layer in range(9):
+        t = layer / 8
+        for i in rng.permutation(count):
+            g, a, size = pool[rng.choice(len(pool), p=odds)]
+            k = size * rng.uniform(0.8, 1.25) * q / most
+            # At the crest some leaves stand. Lower down they lie, and are seen flat.
+            flat, turn = rng.uniform(0.62, 1.0) if layer < 2 else rng.uniform(0.42, 0.85), rng.uniform(0, 360)
+            pics = [v.rotate(turn, Image.Resampling.BICUBIC, expand=True) for v in (a, g)]
+            dim = (max(3, round(pics[0].width * k)), max(3, round(pics[0].height * k * flat)))
+            m, p = (np.asarray(v.resize(dim, Image.Resampling.LANCZOS), float) / 255 for v in pics)
+            cx = (i + rng.uniform(-0.6, 0.6)) / count * w
+            cy = crest[int(cx) % w] + (0.012 + t * 0.47 + rng.uniform(-0.028, 0.028)) * q
+            x0, y0 = round(cx - dim[0] / 2), round(cy - dim[1] / 2)
+            if y0 < 0:
+                continue
+            tall = min(dim[1], h - y0)
+            if tall < 2:
+                continue
+            m, p = m[:tall], p[:tall]
+            rows, cols = np.arange(y0, y0 + tall), np.arange(x0, x0 + dim[0]) % w
+            # Its shade on the leaves behind it.
+            edge = max(3, round(0.022 * q))
+            s = np.asarray(Image.fromarray((np.pad(m, edge) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.011 * q)), float) / 255
+            sr = np.arange(y0 - edge, y0 + tall + edge) - round(0.006 * q)
+            ok = (sr >= 0) & (sr < h)
+            page[np.ix_(sr[ok], np.arange(x0 - edge, x0 + dim[0] + edge) % w)] *= 1 - 0.46 * s[ok]
+            bright = rng.uniform(0.62, 1.08) * (1 - 0.30 * ramp((t - 0.35) / 0.65))
+            at = np.ix_(rows, cols)
+            page[at] = page[at] * (1 - m) + (20 + p**1.2 * 178 * bright) * m
+            seen[at] = np.maximum(seen[at], m)
+    page *= 1 - 0.45 * ramp((y - line - 0.12 * q) / (0.28 * q))  # down to the foot it goes into the dark
+
+    def soft(a, radius):
+        """A soft mean that closes with itself at the sides."""
+        r = max(1, round(3 * radius))
+        k = np.exp(-0.5 * (np.arange(-r, r + 1) / radius) ** 2)
+        k /= k.sum()
+        a = np.apply_along_axis(lambda c: np.convolve(np.pad(c, r, mode="edge"), k, "valid"), 0, a)
+        return np.apply_along_axis(lambda c: np.convolve(np.pad(c, r, mode="wrap"), k, "valid"), 1, a)
+
+    size = (w0, round((UP + DOWN) * ppm))
+    a = np.asarray(Image.fromarray(seen.astype("float32")).resize(size, Image.Resampling.BOX), float)
+    g = np.asarray(Image.fromarray((page * seen).astype("float32")).resize(size, Image.Resampling.BOX), float)
     if kind == "far":
-        la = la.filter(ImageFilter.GaussianBlur(0.8))
+        a, g = soft(a, 0.9), soft(g, 0.9)
+    g = g / np.maximum(a, 0.02)
+    if kind == "far":
+        g = g * 0.7 + 118 * 0.3  # pale with the air
+    # Above the leaves a soft shade: it falls on the row behind.
+    shade = np.roll(soft(a, 0.026 * ppm), -round(0.024 * ppm), 0) * 0.62
+    shade[-round(0.04 * ppm) :] = 1
+    full = a + shade * (1 - a)
+    g = (g * a + 6 * shade * (1 - a)) / np.maximum(full, 0.01)
+    full[full < 0.03] = 0
+    la = Image.merge("LA", tuple(Image.fromarray(np.clip(np.where(full > 0, v, 0) // s * s, 0, 255).astype("uint8")) for v, s in ((g, 8), (full * 255, 5))))
     name = f"bank-{kind}-{n}"
     d = ROOT / "assets" / name
     (d / "parts").mkdir(parents=True, exist_ok=True)
     la.save(d / "parts/leaves.png", optimize=True)
-    part = {"name": "leaves", "file": "parts/leaves.png", "pin": [w / 2, UP * ppm], "at": [0, 0], "z": 1}
+    part = {"name": "leaves", "file": "parts/leaves.png", "pin": [w0 / 2, round(UP * ppm, 1)], "at": [0, 0], "z": 1}
     (d / f"{name}.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": name, "parts": [part]}, indent=2) + "\n")
     print(name, la.size)
 
