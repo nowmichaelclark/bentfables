@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bedleaf-5",
+  "parts": [
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "pin": [
+        246.0,
+        238.5
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
