@@ -6,6 +6,7 @@ and licence. Each one must allow commercial use (D1).
 | What | Source | Licence | Used in |
 |---|---|---|---|
 | Picture: "Common skunk - Mephitis mephitica", L. Prang & Co., 1874, colour lithograph (Library of Congress, LCCN 2017660725) | https://commons.wikimedia.org/wiki/File:Common_skunk_-_Mephitis_mephitica_-_E.K._LCCN2017660725.jpg | Public domain (PD-old-100-expired) | `assets/skunk/` |
+| Picture: "Common skunk - Mephitis mephitica", L. Prang & Co., 1874, colour lithograph (Library of Congress, LCCN 2017660725): its chin with the mouth shut, made by `tools/shots/skunk_chin.py` | https://commons.wikimedia.org/wiki/File:Common_skunk_-_Mephitis_mephitica_-_E.K._LCCN2017660725.jpg | Public domain (PD-old-100-expired) | `assets/skunk-chin/` |
 | Picture: birch leaves on a white background, photo 8236225 by Julia Filirovska (the 3200 px download, cropped) | https://www.pexels.com/photo/8236225/ | Pexels licence | `assets/leaves-birch/` |
 | Picture: two dry maple leaves on a white background, photo 5533464 by Oscar Helgstrand (the 2800 px download) | https://www.pexels.com/photo/5533464/ | Pexels licence | `assets/leaves-maple/` |
 | Picture: a waterfall in fall woods near Cleveland, Georgia, photo 14067412 by Cole Kitchen (the 4000 px download, cropped to 4:3 and made grey; B-010 also makes a lighter, softer copy, `bg-quiet.png`) | https://www.pexels.com/photo/14067412/ | Pexels licence | `assets/bg-georgia-woods/` |

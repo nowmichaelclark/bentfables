@@ -1501,6 +1501,7 @@ skimmer air left
 skua ground right
 skull item
 skull-cigar cut front-right
+skunk-chin flat
 skylark ground left
 sleeper-small-bed ground front
 sleigh wheels left
