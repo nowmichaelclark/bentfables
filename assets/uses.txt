@@ -1512,6 +1512,10 @@ snowflake-8 air
 snowy-egret ground left
 snowy-owl ground front
 sofa item
+soft-tree-168 plant
+soft-tree-25 plant
+soft-tree-262 plant
+soft-tree-467 plant
 sore-back-man cut right
 sousaphone-player cut front
 southwester-man cut right

@@ -11,6 +11,8 @@ feet of the trunks stand between two rows.
 - `bank-near-1`, `-2`: 3000 pixels are one metre. For a look from close to the ground.
 - `bank-mid-1`, `-2`: 1000 pixels are one metre. For 3 to 9 metres from the eye.
 - `bank-far-1`, `-2`: 300 pixels are one metre, and a little soft.
+- `soft-tree-25`, `-168`, `-262`, `-467`: trunks of the walk, not sharp, for a wood
+  far behind. 125 pixels are one metre.
 The pin [0, 0] is at the middle of the strip, on the ground line of the row.
 
 A scene script takes the numbers from here:
@@ -99,7 +101,7 @@ def build(kind, n):
     solid = np.asarray(seen, float)
     solid = np.maximum(solid, 255.0 * (yy > top + 0.10 * ppm))
     deep = np.clip((yy - top - 0.02 * ppm) / (0.24 * ppm), 0, 1)
-    out = np.asarray(page, float) * (1 - 0.42 * deep)
+    out = np.asarray(page, float) * (1 - 0.30 * deep)
     la = Image.merge("LA", (Image.fromarray((np.round(out / 2) * 2).clip(0, 255).astype("uint8")), Image.fromarray(solid.astype("uint8"))))
     if kind == "far":
         la = la.filter(ImageFilter.GaussianBlur(0.8))
@@ -112,7 +114,43 @@ def build(kind, n):
     print(name, la.size)
 
 
+def soft_tree(n, ppm):
+    from PIL import Image, ImageFilter
+
+    src = ROOT / f"assets/walk-tree-{n}/walk-tree-{n}.rig.json"
+    p = json.loads(src.read_text())["parts"][0]
+    img = Image.open(src.parent / p["file"]).convert("LA")
+    k, room = 125 / ppm, 24
+    img = img.resize((round(img.width * k), round(img.height * k)), Image.Resampling.LANCZOS)
+    page = Image.new("LA", (img.width + 2 * room, img.height + 2 * room), (60, 0))
+    g, a = img.split()
+    page.paste(Image.merge("LA", (g, a)), (room, room))
+    # the grey of the trunk goes on beyond its edge, so that the soft edge has no light line
+    grey, alpha = page.split()
+    solid = alpha.point(lambda v: 255 if v > 200 else 0)
+    wide = grey.copy()
+    for _ in range(6):
+        near = Image.composite(wide, Image.new("L", wide.size, 0), solid).filter(ImageFilter.GaussianBlur(4))
+        much = solid.filter(ImageFilter.GaussianBlur(4))
+        filled = Image.merge("L", (Image.eval(near, lambda v: v),))
+        px, mx = filled.load(), much.load()
+        for y in range(wide.height):
+            for x in range(wide.width):
+                if solid.getpixel((x, y)) == 0 and mx[x, y] > 6:
+                    wide.putpixel((x, y), min(255, px[x, y] * 255 // mx[x, y]))
+        solid = much.point(lambda v: 255 if v > 6 else 0)
+    out = Image.merge("LA", (wide.filter(ImageFilter.GaussianBlur(3.2)), alpha.filter(ImageFilter.GaussianBlur(3.2))))
+    d = ROOT / f"assets/soft-tree-{n}"
+    (d / "parts").mkdir(parents=True, exist_ok=True)
+    out.save(d / "parts/tree.png", optimize=True)
+    pin = [round(p["pin"][0] * k + room, 1), round(p["pin"][1] * k + room, 1)]
+    part = {"name": "tree", "file": "parts/tree.png", "pin": pin, "at": [0, 0], "z": 1}
+    (d / f"soft-tree-{n}.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": f"soft-tree-{n}", "parts": [part]}, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    for n, ppm in ((25, 250), (168, 250), (262, 335), (467, 434)):
+        soft_tree(n, ppm)
     for kind in KINDS:
         for n in (1, 2):
             build(kind, n)
