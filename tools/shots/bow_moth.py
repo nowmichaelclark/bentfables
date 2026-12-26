@@ -101,7 +101,7 @@ def main():
     for i, (first, last) in enumerate(((-34, 8), (6, 44), (40, 84)), 1):
         turns = np.linspace(first, last, 7)
         fan = np.mean([place(one_wing, t, 0.92) for t in turns], axis=0) * 1.15
-        a = np.maximum(np.clip(blur(fan, 1) * 0.62, 0, 0.62), blur(place(body, 0, 1), 1) * 0.95)
+        a = np.maximum(np.clip(blur(fan, 2) * 0.55, 0, 0.55), blur(place(body, 0, 1), 3) * 0.8)
         one(f"bow-moth-fly-{i}", np.full(a.shape, 176.0), a, (jx + 100, jy + 100))
 
 

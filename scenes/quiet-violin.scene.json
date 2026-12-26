@@ -15,8 +15,8 @@
   {"name": "f1", "rig": "../assets/bow-moth-feeler-1/bow-moth-feeler-1.rig.json", "at": [0, 0], "scale": 1, "pin": [3, 80], "z": 2},
   {"name": "f2", "rig": "../assets/bow-moth-feeler-2/bow-moth-feeler-2.rig.json", "at": [0, 0], "scale": 1, "pin": [0, 26], "z": 3},
   {"name": "wing", "rig": "../assets/bow-moth-wing/bow-moth-wing.rig.json", "at": [0, 0], "scale": 1, "pin": [154, 106], "z": 4},
-  {"name": "fly1", "rig": "../assets/bow-moth-fly-1/bow-moth-fly-1.rig.json", "at": [0, 0], "scale": 1, "pin": [165, 114], "z": 5},
-  {"name": "fly2", "rig": "../assets/bow-moth-fly-2/bow-moth-fly-2.rig.json", "at": [0, 0], "scale": 1, "pin": [149, 162], "z": 5},
+  {"name": "fly1", "rig": "../assets/bow-moth-fly-1/bow-moth-fly-1.rig.json", "at": [0, 0], "scale": 1, "pin": [166, 114], "z": 5},
+  {"name": "fly2", "rig": "../assets/bow-moth-fly-2/bow-moth-fly-2.rig.json", "at": [0, 0], "scale": 1, "pin": [150, 162], "z": 5},
   {"name": "fly3", "rig": "../assets/bow-moth-fly-3/bow-moth-fly-3.rig.json", "at": [0, 0], "scale": 1, "pin": [136, 166], "z": 5}
  ],
  "keys": [
