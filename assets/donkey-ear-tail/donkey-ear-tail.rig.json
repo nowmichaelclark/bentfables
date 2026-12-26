@@ -1,0 +1,33 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "donkey-ear-tail",
+  "parts": [
+    {
+      "name": "up",
+      "file": "parts/up.png",
+      "pin": [
+        106,
+        49
+      ],
+      "at": [
+        106,
+        49
+      ],
+      "z": 1
+    },
+    {
+      "name": "low",
+      "file": "parts/low.png",
+      "pin": [
+        128,
+        44
+      ],
+      "parent": "up",
+      "at": [
+        41,
+        401
+      ],
+      "z": 2
+    }
+  ]
+}

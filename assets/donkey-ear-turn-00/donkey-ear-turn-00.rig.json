@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "donkey-ear-turn-00",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        76,
+        258
+      ],
+      "at": [
+        76,
+        258
+      ],
+      "z": 1
+    }
+  ]
+}
