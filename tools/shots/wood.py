@@ -6,6 +6,7 @@
   wood far behind. 125 pixels are one metre.
 - `bank-leaf-1` to `-4`: single leaves in the tone of the banks (rows.py), to move.
   3000 pixels are one metre.
+- `soft-wood`: the wood of the walk's last place (`walk-wood-3`), not sharp.
 - `soft-leaf-1` to `-3`: the same leaves, not sharp, for very near the eye.
 """
 
@@ -77,7 +78,21 @@ def soft_tree(n, ppm):
     (d / f"soft-tree-{n}.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": f"soft-tree-{n}", "parts": [part]}, indent=2) + "\n")
 
 
+def soft_wood():
+    from PIL import Image, ImageFilter
+
+    src = ROOT / "assets/walk-wood-3/walk-wood-3.rig.json"
+    p = json.loads(src.read_text())["parts"][0]
+    img = Image.open(src.parent / p["file"]).convert("L").filter(ImageFilter.GaussianBlur(3.4))
+    d = ROOT / "assets/soft-wood"
+    (d / "parts").mkdir(parents=True, exist_ok=True)
+    img.resize((img.width // 2, img.height // 2), Image.Resampling.BOX).save(d / "parts/wood.png", optimize=True)
+    part = {"name": "wood", "file": "parts/wood.png", "pin": [p["pin"][0] / 2, p["pin"][1] / 2], "at": [0, 0], "z": 1}
+    (d / "soft-wood.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": "soft-wood", "parts": [part]}, indent=2) + "\n")
+
+
 if __name__ == "__main__":
+    soft_wood()
     for n, ppm in ((25, 250), (168, 250), (262, 335), (467, 434)):
         soft_tree(n, ppm)
     for n, (name, size, mean) in enumerate((("leaves-tulip-poplar/props/t1", 0.17, 118), ("leaves-maple/props/m1", 0.17, 100), ("leaves-scarlet-oak/props/o2", 0.20, 108), ("leaves-birch/props/b2", 0.11, 122)), 1):
