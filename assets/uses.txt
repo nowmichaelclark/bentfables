@@ -175,6 +175,12 @@ balloon-ship air
 baltimore-oriole perch right
 banded-moth air front
 banjo-player cut front
+bank-far-1 flat
+bank-far-2 flat
+bank-mid-1 flat
+bank-mid-2 flat
+bank-near-1 flat
+bank-near-2 flat
 banquet-table item
 bare-leg sprig
 barn place

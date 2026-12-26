@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bank-far-1",
+  "parts": [
+    {
+      "name": "leaves",
+      "file": "parts/leaves.png",
+      "pin": [
+        1500.0,
+        39.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
