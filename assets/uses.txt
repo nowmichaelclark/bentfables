@@ -251,6 +251,14 @@ bluestem plant
 bobcat ground right
 bobwhite ground left
 bonnet-skater ground right
+bow-moth-body flat
+bow-moth-feeler-1 flat
+bow-moth-feeler-2 flat
+bow-moth-fly-1 air right
+bow-moth-fly-2 air right
+bow-moth-fly-3 air right
+bow-moth-wing flat
+bow-moth-wing-far flat
 bowlegged-man ground front
 box-turtle ground right
 boxers ground right
@@ -1795,6 +1803,7 @@ veranda place
 vesper-sparrow perch left
 vine-gate place
 vintage-cyclist wheels left
+violin-place place
 vireo perch left
 vizsla ground right
 volcano place
