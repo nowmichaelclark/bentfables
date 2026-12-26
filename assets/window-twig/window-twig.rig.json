@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-twig",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        383
+      ],
+      "at": [
+        0,
+        383
+      ],
+      "z": 1
+    }
+  ]
+}

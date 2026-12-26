@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "soft-leaf-2",
+  "parts": [
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "pin": [
+        139.0,
+        163.5
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

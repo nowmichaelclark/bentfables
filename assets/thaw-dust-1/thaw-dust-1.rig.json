@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "thaw-dust-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        145,
+        116
+      ],
+      "at": [
+        145,
+        116
+      ],
+      "z": 1
+    }
+  ]
+}

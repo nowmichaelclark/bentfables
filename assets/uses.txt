@@ -108,6 +108,10 @@ attic-bars air
 attic-lit-5 air
 bg-tithonia background none - - : a large open flower from very near, for a bee or a fly (photo-bumblebee)
 bg-quay-men background none 1700 1120 : fishermen on a quay, seen from behind, with masts and still water
+bank-leaf-1 sprig
+bank-leaf-2 sprig
+bank-leaf-3 sprig
+bank-leaf-4 sprig
 cabin-dark air
 cabin-fire air
 cabin-someone air
@@ -175,6 +179,21 @@ balloon-ship air
 baltimore-oriole perch right
 banded-moth air front
 banjo-player cut front
+bank-big-1 flat
+bank-big-2 flat
+bank-big-3 flat
+bank-far-1 flat
+bank-far-2 flat
+bank-hill-1 flat
+bank-hill-2 flat
+bank-mid-1 flat
+bank-mid-2 flat
+bank-near-1 flat
+bank-near-2 flat
+bank-rise-1 flat
+bank-rise-2 flat
+bank-wide-1 flat
+bank-wide-2 flat
 banquet-table item
 bare-leg sprig
 barn place
@@ -251,6 +270,14 @@ bluestem plant
 bobcat ground right
 bobwhite ground left
 bonnet-skater ground right
+bow-moth-body flat
+bow-moth-feeler-1 flat
+bow-moth-feeler-2 flat
+bow-moth-fly-1 air right
+bow-moth-fly-2 air right
+bow-moth-fly-3 air right
+bow-moth-wing flat
+bow-moth-wing-far flat
 bowlegged-man ground front
 box-turtle ground right
 boxers ground right
@@ -1113,6 +1140,12 @@ perch water left
 peregrine-falcon perch left
 persimmon sprig
 persimmon-branch sprig
+petal-free flat
+petal-leaf-1 sprig
+petal-leaf-2 sprig
+petal-one flat
+petal-place place
+petal-shade flat
 petrel air left
 phaeton wheels left
 pheasant perch right
@@ -1527,6 +1560,14 @@ snowflake-8 air
 snowy-egret ground left
 snowy-owl ground front
 sofa item
+soft-leaf-1 sprig
+soft-leaf-2 sprig
+soft-leaf-3 sprig
+soft-tree-168 plant
+soft-tree-25 plant
+soft-tree-262 plant
+soft-tree-467 plant
+soft-wood place
 sore-back-man cut right
 sousaphone-player cut front
 southwester-man cut right
@@ -1690,6 +1731,19 @@ tent place
 tern ground left
 tern-standing ground left
 terrier ground right
+thaw-drop flat
+thaw-dust-1 flat
+thaw-dust-2 flat
+thaw-place place
+thaw-shade flat
+thaw-shade-snow flat
+thaw-snow-1 flat
+thaw-snow-2 flat
+thaw-snow-3 flat
+thaw-snow-4 flat
+thaw-snow-5 flat
+thaw-snow-6 flat
+thaw-twig sprig
 theatre-front flat
 thick-mist air
 thistle plant
@@ -1803,6 +1857,7 @@ veranda place
 vesper-sparrow perch left
 vine-gate place
 vintage-cyclist wheels left
+violin-place place
 vireo perch left
 vizsla ground right
 volcano place
@@ -1814,6 +1869,7 @@ wagon wheels right
 wagon-truck ground left
 wagtail ground right
 waiter ground front
+walk-air air
 walk-ant-1 flat
 walk-ant-2 flat
 walk-dark flat
@@ -1841,6 +1897,7 @@ walk-leaf-2 sprig
 walk-leaf-3 sprig
 walk-leaf-4 sprig
 walk-leaf-5 sprig
+walk-log item
 walk-mist air
 walk-mound-1 plant
 walk-mound-2 plant
@@ -1892,6 +1949,24 @@ whelk item
 whimbrel ground left
 whippet ground left
 whippoorwill perch right
+white-dog-breath-01 flat
+white-dog-breath-02 flat
+white-dog-breath-03 flat
+white-dog-breath-04 flat
+white-dog-breath-05 flat
+white-dog-breath-06 flat
+white-dog-breath-07 flat
+white-dog-breath-08 flat
+white-dog-breath-09 flat
+white-dog-breath-10 flat
+white-dog-breath-11 flat
+white-dog-breath-12 flat
+white-dog-breath-13 flat
+white-dog-ear flat
+white-dog-leaf sprig
+white-dog-leaf-held sprig
+white-dog-place place
+white-dog-shade flat
 whitefish water left
 whiting water left
 whittler cut right
@@ -1908,6 +1983,12 @@ window-church flat
 window-gothic flat
 window-gothic-night flat
 window-leaded flat
+window-place place
+window-twig flat
+window-wren-air air right
+window-wren-bow perch left
+window-wren-low perch left
+window-wren-up perch left
 windsor-chair item
 winged-flyer air left
 winged-hourglass air front

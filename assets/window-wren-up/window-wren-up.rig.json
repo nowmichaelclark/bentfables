@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "window-wren-up",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        101,
+        214
+      ],
+      "at": [
+        101,
+        214
+      ],
+      "z": 1
+    }
+  ]
+}

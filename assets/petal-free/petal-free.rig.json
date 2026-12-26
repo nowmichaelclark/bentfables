@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "petal-free",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        54,
+        88
+      ],
+      "at": [
+        54,
+        88
+      ],
+      "z": 1
+    }
+  ]
+}

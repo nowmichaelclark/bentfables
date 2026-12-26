@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "petal-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        100,
+        36
+      ],
+      "at": [
+        100,
+        36
+      ],
+      "z": 1
+    }
+  ]
+}

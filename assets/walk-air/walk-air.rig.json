@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-air",
+  "parts": [
+    {
+      "name": "air",
+      "file": "parts/air.png",
+      "pin": [
+        700.0,
+        87.0
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}
