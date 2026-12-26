@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "walk-log",
+  "parts": [
+    {
+      "name": "log",
+      "file": "parts/log.png",
+      "pin": [
+        750.0,
+        118.5
+      ],
+      "at": [
+        0.0,
+        0.0
+      ],
+      "z": 1
+    }
+  ]
+}

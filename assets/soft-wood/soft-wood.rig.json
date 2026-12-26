@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "soft-wood",
+  "parts": [
+    {
+      "name": "wood",
+      "file": "parts/wood.png",
+      "pin": [
+        480.0,
+        300.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

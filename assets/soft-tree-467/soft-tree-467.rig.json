@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "soft-tree-467",
+  "parts": [
+    {
+      "name": "tree",
+      "file": "parts/tree.png",
+      "pin": [
+        60.6,
+        978.5
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
