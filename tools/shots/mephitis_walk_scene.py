@@ -200,7 +200,7 @@ PPM={"158":434,"262":335,"467":434,"440":600,"25":250,"168":250}
 
 # ==== 1. he lies at the creek, gets up, turns away, stands, and begins to walk
 A=Shot(1,0,CUT[0],H=look,eye=height,px=pan)
-A.back("walk-wood-1",16,1.72,px0=PAN)
+A.back("walk-wood-3",16,2.2,px0=PAN-460)  # the right part of it: there the trees stand upright
 END1=26.4  # the creek is out of the picture
 who="creek"; cast(who,"bg-georgia-woods",-79,pin=[1314,1420]); show(who,0,END1)
 ts=[t for t in A.ts if t<=END1]
@@ -329,7 +329,7 @@ for tr,X,Z,fl in LAST: D4.tree(tr,X,Z,fl)
 def air(o,a=None):
     """pale air between the rows: thick here, thin there, and nowhere a line"""
     rr=random.Random(40+o.n); a=o.a if a is None else a
-    for i,(Z,y,top,wide,tall) in enumerate(((34,-60,.80,2.3,1.5),(24,-20,.62,1.9,1.1),(17.5,35,.50,2.6,1.0),(12.5,120,.34,2.2,1.1))):
+    for i,(Z,y,top,wide,tall) in enumerate(((34,-60,.80,2.3,1.5),(24,-20,.62,1.9,1.1),(17.5,35,.50,2.6,1.0),(13.3 if o.n==4 else 12.5,120,.34,2.2,1.1))):
         who=f"m{o.n}a{i}"; cast(who,"walk-air",-Z,True,**({"inside":MASK} if o.n==1 else {})); show(who,a,o.b); off=rr.uniform(-1400,1400)
         s.keys=[k for k in s.keys if not(k["who"]==who and k.get("fade")==1)]; key(a,who,"fade",top,None,"step")
         track(who,[t for t in o.ts if t>=a],lambda t:(1440+off-o.px(t)-o.view(t)[0]*o.F/Z,o.view(t)[2]+y,wide,tall))
@@ -345,9 +345,9 @@ W1=(("262",-2.75,8.2),("467",2.9,8.6),("25",-1.2,11.6)); W2=(("25",-1.35,6.3),("
 WIDTH={"467":.9,"262":1.7,"158":1.7,"25":1.0,"168":1.9}
 # mounds, logs and branches: (X, Z, how large, which)
 for o,hills,logs,twigs in (
-    (A,((-3.1,7.75,.55,1),(3.6,10.4,.8,2)),((1.55,9.7,.55,0,0),),((-.75,7.0,-74,0),)),
-    (B,((-3.4,8.0,.6,2),(3.1,12.6,.85,1)),((.25,11.9,.6,-3,1),),((-.55,8.3,-83,1),(2.4,9.4,-70,0))),
-    (D4,((-2.7,10.5,.42,2),(4.1,12.0,.45,1),(-1.0,17.4,.8,1)),((-.45,14.3,.5,3,0),),((-.55,10.0,-80,0),))):
+    (A,((-3.1,7.75,.55,1),(3.6,10.4,.8,2)),(),((-.75,7.0,-74,0),)),
+    (B,((-3.4,8.0,.6,2),(3.1,12.6,.85,1)),(),((-.55,8.3,-83,1),(2.4,9.4,-70,0))),
+    (D4,((-2.7,10.5,.42,2),(4.1,12.0,.45,1),(-1.0,17.4,.8,1)),((-.45,14.3,.5,8,0),),((-.55,10.0,-80,0),))):
     for X,Z,k,n in hills: o.lay(f"bank-hill-{n}",X,Z,k/300,0,-.02,round(abs(X)*10)%2==1)
     for i,Z in enumerate((21.5,27.5,35.5)):  # the far edge: soft, uneven, one behind the other
         who=f"q{o.n}-rise{i}"; cast(who,f"bank-rise-{1+i%2}",-Z-.2,True,**({"inside":MASK} if o.n==1 else {})); off=(o.n*3.7+i*8.3)%27-13; tall=(.7,.9,1.0)[i]
