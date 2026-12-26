@@ -1487,6 +1487,33 @@ snail-horns-out ground right
 snail-place-in place
 snail-place-out place
 snail-roman ground right
+snailout-body-0 ground right
+snailout-body-1 ground right
+snailout-body-10 ground right
+snailout-body-11 ground right
+snailout-body-12 ground right
+snailout-body-13 ground right
+snailout-body-14 ground right
+snailout-body-15 ground right
+snailout-body-16 ground right
+snailout-body-17 ground right
+snailout-body-18 ground right
+snailout-body-19 ground right
+snailout-body-2 ground right
+snailout-body-20 ground right
+snailout-body-21 ground right
+snailout-body-22 ground right
+snailout-body-3 ground right
+snailout-body-4 ground right
+snailout-body-5 ground right
+snailout-body-6 ground right
+snailout-body-7 ground right
+snailout-body-8 ground right
+snailout-body-9 ground right
+snailout-feeler-1 ground right
+snailout-feeler-2 ground right
+snailout-place place
+snailout-shell ground right
 snapping-turtle ground right
 snare-drum item
 snipe ground left
