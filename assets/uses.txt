@@ -112,6 +112,7 @@ bank-leaf-1 sprig
 bank-leaf-2 sprig
 bank-leaf-3 sprig
 bank-leaf-4 sprig
+beddusk flat
 bedleaf-1 flat
 bedleaf-10 flat
 bedleaf-2 flat

@@ -16,7 +16,8 @@ All parts are at [0, 0]. A scene gives each part its `move` and `turn` on a path
 STEP behind the one before. Then the body follows its own way, as a snake does, and
 the scales go with it.
 - `leafbed`: the ground, seen from a little above. `bedleaf-1` to `-10`: single
-  leaves to lie on it, `bedshade-1` to `-10` their soft shade.
+  leaves to lie on it, `bedshade-1` to `-10` their soft shade. `beddusk`: a soft shade
+  toward the corners, a tenth of the size of the stage.
 """
 
 import json
@@ -268,6 +269,10 @@ def bed():
             bright = rng.uniform(0.72, 1.05) * (0.70 + 0.075 * layer)
             view[:] = view * (1 - big) + (34 + pic**1.05 * 178 * bright) * big
     page = page[pad:-pad, pad:-pad]
+    x, y = np.meshgrid(np.linspace(-1, 1, 288), np.linspace(-1, 1, 216))
+    far = np.clip((np.hypot(x, y) - 0.52) / 0.85, 0, 1)
+    dusk = np.pad(0.62 * far * far * (3 - 2 * far), 30, mode="edge")
+    rig("beddusk", Image.merge("LA", (Image.new("L", dusk.shape[::-1], 0), Image.fromarray((dusk * 255).round().astype("uint8")))), (174, 138), "shade")
     rig("leafbed", Image.fromarray((np.clip(page, 0, 255) // 2 * 2).astype("uint8")), (w / 2, h / 2))
     print("leafbed", w, h)
 
