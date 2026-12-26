@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snailout-body-14",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -435,
+        -700
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
