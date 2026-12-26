@@ -1313,6 +1313,11 @@ redbud sprig
 redstart perch right
 redwing ground left
 reed-plume sprig
+reedcut-front flat
+reedcut-place place
+reedcut-stems flat
+reedcut-tops flat
+reedcut-water flat
 reeds-boat place
 reeds-mirror place
 reeds-photo-long ground
