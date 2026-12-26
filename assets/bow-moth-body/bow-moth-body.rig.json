@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bow-moth-body",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        105,
+        206
+      ],
+      "at": [
+        105,
+        206
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bow-moth-fly-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        149,
+        162
+      ],
+      "at": [
+        149,
+        162
+      ],
+      "z": 1
+    }
+  ]
+}

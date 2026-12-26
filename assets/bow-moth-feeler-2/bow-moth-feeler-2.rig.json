@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "bow-moth-feeler-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        26
+      ],
+      "at": [
+        0,
+        26
+      ],
+      "z": 1
+    }
+  ]
+}
