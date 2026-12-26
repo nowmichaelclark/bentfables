@@ -11,6 +11,7 @@ feet of the trunks stand between two rows.
 
 - `bank-near-1`, `-2`: 3000 pixels are one metre. For a look from close to the ground.
 - `bank-mid-1`, `-2`: 1000 pixels are one metre. For 3 to 9 metres from the eye.
+- `bank-wide-1`, `-2`: as mid, but 6 metres long. For rows that come near while one walks.
 - `bank-far-1`, `-2`: 300 pixels are one metre, and a little soft.
 The pin [0, 0] is at the middle of the strip, on the ground line of the row.
 
@@ -20,10 +21,11 @@ A scene script takes the numbers from here:
 
 import json
 import random
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-KINDS = {"near": (3000, 3000, 2640), "mid": (1000, 3000, 880), "far": (300, 3000, 264)}  # pixels for a metre, width, height
+KINDS = {"near": (3000, 3000, 2640), "mid": (1000, 3000, 880), "wide": (1000, 6000, 880), "far": (300, 3000, 264)}  # pixels for a metre, width, height
 UP, DOWN = 0.46, 0.42  # metres of the strip above and below the ground line
 LEAVES = (("leaves-scarlet-oak/props/o1", 0.21, 5), ("leaves-scarlet-oak/props/o2", 0.21, 5), ("leaves-scarlet-oak/props/o3", 0.21, 5), ("leaves-tulip-poplar/props/t1", 0.19, 18),
           ("leaves-maple/props/m1", 0.19, 7), ("leaves-maple/props/m2", 0.19, 7), ("leaves-sweetgum/props/g1", 0.17, 20), ("leaves-birch/props/b2", 0.11, 2), ("leaves-birch/props/b5", 0.11, 2))  # a little large, how often
@@ -51,7 +53,7 @@ def build(kind, n):
     ppm, w0, _ = KINDS[kind]
     fine = 1.0 if kind == "near" else 1.5  # drawn larger, then made small
     q, long = ppm * fine, w0 / ppm
-    rng = np.random.default_rng({"near": 100, "mid": 200, "far": 300}[kind] + n)
+    rng = np.random.default_rng({"near": 100, "mid": 200, "far": 300, "wide": 400}[kind] + n)
     ramp = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))  # noqa: E731
     pool, odds, most = [], [], round(min(900, max(120, 0.27 * q)))
     for name, size, often in LEAVES:
@@ -130,6 +132,12 @@ def build(kind, n):
     full = a + shade * (1 - a)
     g = (g * a + 6 * shade * (1 - a)) / np.maximum(full, 0.01)
     full[full < 0.03] = 0
+    # `run` mirrors each second copy: a light leaf at the seam would make a face. The seam goes to the calmest place.
+    top = slice(round(0.18 * ppm), round(0.75 * ppm))
+    light = soft((g * full)[top], 0.012 * ppm)
+    worst = np.array([light[:, c] for c in range(w0)]).max(1)
+    worst = soft(np.tile(worst, (3, 1)), 0.03 * ppm)[1]
+    g, full = (np.roll(v, -int(worst.argmin()), 1) for v in (g, full))
     la = Image.merge("LA", tuple(Image.fromarray(np.clip(np.where(full > 0, v, 0) // s * s, 0, 255).astype("uint8")) for v, s in ((g, 8), (full * 255, 5))))
     name = f"bank-{kind}-{n}"
     d = ROOT / "assets" / name
@@ -141,6 +149,6 @@ def build(kind, n):
 
 
 if __name__ == "__main__":
-    for kind in KINDS:
+    for kind in sys.argv[1:] or KINDS:
         for n in (1, 2):
             build(kind, n)
