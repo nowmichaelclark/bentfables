@@ -12,6 +12,9 @@ feet of the trunks stand between two rows.
 - `bank-near-1`, `-2`: 3000 pixels are one metre. For a look from close to the ground.
 - `bank-mid-1`, `-2`: 1000 pixels are one metre. For 3 to 9 metres from the eye.
 - `bank-wide-1`, `-2`: as mid, but 6 metres long. For rows that come near while one walks.
+- `bank-big-1`, `-2`: 700, 6 metres long, with leaves 1.7 times as large, some of them standing. For the front.
+- `bank-hill-1`, `-2`: 300, one low mound 9 metres long. Its ends go down under the ground line, so do not use `run`.
+- `bank-rise-1`, `-2`: 110, 27 metres long: the soft uneven edge of the ground far away.
 - `bank-far-1`, `-2`: 300 pixels are one metre, and a little soft.
 The pin [0, 0] is at the middle of the strip, on the ground line of the row.
 
@@ -25,8 +28,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-KINDS = {"near": (3000, 3000, 2640), "mid": (1000, 3000, 880), "wide": (1000, 6000, 880), "far": (300, 3000, 264)}  # pixels for a metre, width, height
-UP, DOWN = 0.46, 0.42  # metres of the strip above and below the ground line
+KINDS = {"near": (3000, 3000, 2640), "mid": (1000, 3000, 880), "wide": (1000, 6000, 880), "big": (700, 4200, 616), "hill": (300, 2700, 420), "rise": (110, 3000, 264), "far": (300, 3000, 264)}  # pixels for a metre, width, height
+UP_ROW, DOWN, UP_HILL = 0.46, 0.42, 0.98  # metres of the strip above and below the ground line
 LEAVES = (("leaves-scarlet-oak/props/o1", 0.21, 5), ("leaves-scarlet-oak/props/o2", 0.21, 5), ("leaves-scarlet-oak/props/o3", 0.21, 5), ("leaves-tulip-poplar/props/t1", 0.19, 18),
           ("leaves-maple/props/m1", 0.19, 7), ("leaves-maple/props/m2", 0.19, 7), ("leaves-sweetgum/props/g1", 0.17, 20), ("leaves-birch/props/b2", 0.11, 2), ("leaves-birch/props/b5", 0.11, 2))  # a little large, how often
 
@@ -53,7 +56,9 @@ def build(kind, n):
     ppm, w0, _ = KINDS[kind]
     fine = 1.0 if kind == "near" else 1.5  # drawn larger, then made small
     q, long = ppm * fine, w0 / ppm
-    rng = np.random.default_rng({"near": 100, "mid": 200, "far": 300, "wide": 400}[kind] + n)
+    big = 1.7 if kind == "big" else 1.0
+    UP = {"hill": UP_HILL, "rise": 1.98}.get(kind, UP_ROW)
+    rng = np.random.default_rng({"near": 100, "mid": 200, "far": 300, "wide": 400, "big": 500, "hill": 600, "rise": 700}[kind] + n)
     ramp = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))  # noqa: E731
     pool, odds, most = [], [], round(min(900, max(120, 0.27 * q)))
     for name, size, often in LEAVES:
@@ -64,7 +69,11 @@ def build(kind, n):
         img = img.resize((max(4, round(img.width * k)), max(4, round(img.height * k))), Image.Resampling.LANCZOS)
         g, a = (np.asarray(c, float) for c in img.split())
         lo, hi = np.percentile(g[a > 200], (2, 98))
-        light = np.clip((g - lo) / (hi - lo), 0, 1) * 255  # one light for all leaves
+        light = np.clip((g - lo) / (hi - lo), 0, 1)
+        light = np.clip(light - (light[a > 200].mean() - 0.42) * 0.8, 0, 1)  # one light for all leaves
+        if "maple" in name:  # its folds shine: the eye would find the same leaf again
+            light = light * 0.72
+        light = light * 255
         pool.append((Image.fromarray(light.astype("uint8")), Image.fromarray((ramp((a / 255 - 0.25) / 0.4) * 255).astype("uint8")), size))
         odds.append(often)
     odds = np.array(odds, float) / sum(odds)
@@ -73,23 +82,32 @@ def build(kind, n):
     x, y = np.arange(w), np.arange(h)[:, None]
     # The upper edge goes up and down slowly.
     crest = np.full(w, line - 0.15 * q)
-    for metres, high in ((3.4, 0.035), (1.7, 0.032), (1.0, 0.028), (0.6, 0.018)):
+    more = 1.7 if kind == "far" else 1.0
+    for metres, high in ((3.4, 0.035 * more), (1.7, 0.032 * more), (1.0, 0.028), (0.6, 0.018)):
         waves = max(1, round(long / metres))
         crest += high * q * np.sin(2 * np.pi * (waves * x / w + rng.random()))
+    if kind == "rise":
+        for metres, high in ((13.5, 0.40), (9.0, 0.32), (5.4, 0.17), (3.0, 0.08)):
+            crest -= high * q * (1 + np.sin(2 * np.pi * (round(long / metres) * x / w + rng.random()))) * 0.8
+    if kind == "hill":
+        u = np.linspace(-1, 1, w)
+        top = (1 - u * u) ** 2 * (1 + 0.22 * np.sin(5 * u + n) + 0.10 * np.sin(11 * u))
+        crest = line - 0.62 * q * top + 0.22 * q * (1 - ramp((1 - abs(u)) / 0.22)) + (crest - line + 0.15 * q)
     seen = np.maximum(seen, ramp((y - crest - 0.035 * q) / (0.008 * q)))
-    count = round(long / 0.074)
-    for layer in range(9):
-        t = layer / 8
+    count = round(long / 0.074 / big)
+    layers = {"hill": 18, "rise": 34}.get(kind, 9)
+    for layer in range(layers):
+        t = layer / (layers - 1)
         for i in rng.permutation(count):
             g, a, size = pool[rng.choice(len(pool), p=odds)]
-            k = size * rng.uniform(0.8, 1.25) * q / most
+            k = size * big * rng.uniform(0.8, 1.25) * q / most
             # At the crest some leaves stand. Lower down they lie, and are seen flat.
             flat, turn = rng.uniform(0.62, 1.0) if layer < 2 else rng.uniform(0.42, 0.85), rng.uniform(0, 360)
             pics = [v.rotate(turn, Image.Resampling.BICUBIC, expand=True) for v in (a, g)]
             dim = (max(3, round(pics[0].width * k)), max(3, round(pics[0].height * k * flat)))
             m, p = (np.asarray(v.resize(dim, Image.Resampling.LANCZOS), float) / 255 for v in pics)
             cx = (i + rng.uniform(-0.6, 0.6)) / count * w
-            cy = crest[int(cx) % w] + (0.012 + t * 0.47 + rng.uniform(-0.028, 0.028)) * q
+            cy = crest[int(cx) % w] + (0.012 + t * {"hill": 0.98, "rise": 1.9}.get(kind, 0.47) + rng.uniform(-0.028, 0.028)) * q
             x0, y0 = round(cx - dim[0] / 2), round(cy - dim[1] / 2)
             if y0 < 0:
                 continue
@@ -106,9 +124,9 @@ def build(kind, n):
             page[np.ix_(sr[ok], np.arange(x0 - edge, x0 + dim[0] + edge) % w)] *= 1 - 0.46 * s[ok]
             bright = rng.uniform(0.62, 1.08) * (1 - 0.30 * ramp((t - 0.35) / 0.65))
             at = np.ix_(rows, cols)
-            page[at] = page[at] * (1 - m) + (20 + p**1.2 * 178 * bright) * m
+            page[at] = page[at] * (1 - m) + np.minimum(20 + p**1.15 * 208 * bright, 226) * m
             seen[at] = np.maximum(seen[at], m)
-    page *= 1 - 0.45 * ramp((y - line - 0.12 * q) / (0.28 * q))  # down to the foot it goes into the dark
+    page *= 1 - 0.40 * ramp((y - line - 0.12 * q) / (0.28 * q))  # down to the foot it goes into the dark
 
     def soft(a, radius):
         """A soft mean that closes with itself at the sides."""
@@ -121,13 +139,14 @@ def build(kind, n):
     size = (w0, round((UP + DOWN) * ppm))
     a = np.asarray(Image.fromarray(seen.astype("float32")).resize(size, Image.Resampling.BOX), float)
     g = np.asarray(Image.fromarray((page * seen).astype("float32")).resize(size, Image.Resampling.BOX), float)
-    if kind == "far":
+    if kind in ("far", "rise"):
         a, g = soft(a, 0.9), soft(g, 0.9)
     g = g / np.maximum(a, 0.02)
-    if kind == "far":
-        g = g * 0.7 + 118 * 0.3  # pale with the air
+    if kind in ("far", "hill", "rise"):
+        pale = 0.5 if kind == "rise" else 0.3
+        g = g * (1 - pale) + 118 * pale  # pale with the air
     # Above the leaves a soft shade: it falls on the row behind.
-    shade = np.roll(soft(a, 0.026 * ppm), -round(0.024 * ppm), 0) * 0.62
+    shade = np.roll(soft(a, 0.026 * ppm), -round(0.024 * ppm), 0) * {"rise": 0.08, "far": 0.42}.get(kind, 0.62)
     shade[-round(0.04 * ppm) :] = 1
     full = a + shade * (1 - a)
     g = (g * a + 6 * shade * (1 - a)) / np.maximum(full, 0.01)
@@ -137,7 +156,8 @@ def build(kind, n):
     light = soft((g * full)[top], 0.012 * ppm)
     worst = np.array([light[:, c] for c in range(w0)]).max(1)
     worst = soft(np.tile(worst, (3, 1)), 0.03 * ppm)[1]
-    g, full = (np.roll(v, -int(worst.argmin()), 1) for v in (g, full))
+    if kind != "hill":
+        g, full = (np.roll(v, -int(worst.argmin()), 1) for v in (g, full))
     la = Image.merge("LA", tuple(Image.fromarray(np.clip(np.where(full > 0, v, 0) // s * s, 0, 255).astype("uint8")) for v, s in ((g, 8), (full * 255, 5))))
     name = f"bank-{kind}-{n}"
     d = ROOT / "assets" / name
@@ -150,5 +170,5 @@ def build(kind, n):
 
 if __name__ == "__main__":
     for kind in sys.argv[1:] or KINDS:
-        for n in (1, 2):
+        for n in ((1, 2, 3) if kind == "big" else (1, 2)):
             build(kind, n)

@@ -175,12 +175,19 @@ balloon-ship air
 baltimore-oriole perch right
 banded-moth air front
 banjo-player cut front
+bank-big-1 flat
+bank-big-2 flat
+bank-big-3 flat
 bank-far-1 flat
 bank-far-2 flat
+bank-hill-1 flat
+bank-hill-2 flat
 bank-mid-1 flat
 bank-mid-2 flat
 bank-near-1 flat
 bank-near-2 flat
+bank-rise-1 flat
+bank-rise-2 flat
 bank-wide-1 flat
 bank-wide-2 flat
 banquet-table item
@@ -1814,6 +1821,7 @@ wagon wheels right
 wagon-truck ground left
 wagtail ground right
 waiter ground front
+walk-air air
 walk-ant-1 flat
 walk-ant-2 flat
 walk-dark flat
@@ -1841,6 +1849,7 @@ walk-leaf-2 sprig
 walk-leaf-3 sprig
 walk-leaf-4 sprig
 walk-leaf-5 sprig
+walk-log item
 walk-mist air
 walk-mound-1 plant
 walk-mound-2 plant

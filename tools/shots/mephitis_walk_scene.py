@@ -158,28 +158,37 @@ class Shot:
         while z<far: Zs.append(round(z,2)); z=(z-o.s(o.b)*.5)*1.13+o.s(o.b)*.5
         o.Z=getattr(o,"Z",[])+Zs
         for i,Z in enumerate(Zs):
-            dmin=max(Z-o.s(o.b),1.2 if o.n==1 else 2.3); kind="far" if dmin>8 else "wide"
+            dmin=max(Z-o.s(o.b),1.2 if o.n==1 else 2.3); kind="far" if dmin>8 else "big" if Z<end-1.2 or Z<end+1.6 and rr.random()<.5 else "wide"
             ppm,wide,_=KINDS[kind]; who=f"{name}{o.n}-{i}"; sh=rr.uniform(-.5,.5)*min(wide/ppm,2.6); fl=rr.random()<.5; tall=rr.uniform(.92,1.08)
             ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1330]
-            cast(who,f"bank-{kind}-{rr.choice((1,2))}",-Z,True,**kw)
+            cast(who,f"bank-{kind}-{rr.choice((1,2,3) if kind=='big' else (1,2))}",-Z,True,**kw)
             show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
             def f(t):
-                x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm; return 1440-o.px(t)+(sh-x)*o.F/d,H+o.F*(h-ground(Z)+low)/d,-k if fl else k,k*tall
+                x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm; return 1440-o.px(t)+(sh-x)*o.F/d,H+o.F*(h-o.g(Z)+low)/d,-k if fl else k,k*tall
             track(who,ts,f)
+    def g(o,Z):
+        """the ground: flat where he walks, then a hollow, a low rise, and the slope far behind"""
+        e=o.s(o.b); return ground(Z)-.20*math.exp(-((Z-e-9.2)/1.5)**2)+.16*math.exp(-((Z-e-12.2)/1.8)**2)
+    def lay(o,asset,X,Z,k,turn=0,up=0,flip=False,name="h",**kw):
+        """one thing that lies there: a mound, a log, a branch"""
+        who=f"{name}{o.n}-{round(Z*10)}-{round(X*10)+500}"; ts=[t for t in o.ts if Z-o.s(t)>1.4]; cast(who,asset,-Z,**({"turn":turn} if turn else {}),**kw); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
+        def f(t):
+            x,h,H=o.view(t); d=Z-o.s(t); q=k*o.F/d; return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-o.g(Z)-up)/d,-q if flip else q,q
+        track(who,ts,f)
     def stand(o,Z):
         """a place just behind a row, so that its leaves cover the foot of a trunk"""
         return round(min((z for z in o.Z),key=lambda z:abs(z-Z))+.12,2)
-    def back(o,asset,Zb,k=1.5,px0=0,z=-80):
+    def back(o,asset,Zb,k=1.5,px0=0,z=-80,flip=False):
         who=f"b{o.n}"; cast(who,asset,z); show(who,o.a,o.b)
         def f(t):
-            x,h,H=o.view(t); q=Zb/(Zb-o.s(t)); return 1440+px0-o.px(t)-x*o.F/Zb,H+(h-1.6)*o.F/Zb,k*q,k*q
+            x,h,H=o.view(t); q=Zb/(Zb-o.s(t)); return 1440+px0-o.px(t)-x*o.F/Zb,H+(h-1.6)*o.F/Zb,-k*q if flip else k*q,k*q
         track(who,o.ts,f)
     def tree(o,tr,X,Z,flip=False,size=1.):
         Z=o.stand(Z); ppm=PPM[tr]
         who=f"t{o.n}-{tr}-{round(Z*10)}"; ts=[t for t in o.ts if Z-o.s(t)>.45]
         cast(who,f"walk-tree-{tr}",-Z-.01); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
         def f(t):
-            x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm*size; return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-ground(Z)+.05)/d,-k if flip else k,k
+            x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm*size; return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-o.g(Z)+.05)/d,-k if flip else k,k
         track(who,ts,f)
         # it must reach over the upper edge, and leave the picture whole
         im=Image.open(R+f"assets/walk-tree-{tr}/parts/tree.png"); pin=json.loads(Path(R+f"assets/walk-tree-{tr}/walk-tree-{tr}.rig.json").read_text())["parts"][0]["pin"]
@@ -245,7 +254,7 @@ def seam(t):
     x,h,H=A.view(t); d=1.7; return 1440+PAN*.55-pan(t)*1.12+260-x*F/d,H+F*h/d,F/d/600,F/d/600
 ts=[t for t in A.ts if 21.6<=t<=27.4]; show("seam",21.6,27.4); track("seam",ts,seam)
 A.px=lambda t:pan(t)-PAN  # the trees of the wood
-for tr,X,Z,fl in (("262",-2.75,8.2,0),("467",1.75,5.6,0),("158",3.9,8.8,1),("467",-1.25,11.2,0),("467",-4.6,14.0,1),("25",.75,15.2,1)): A.tree(tr,X,Z,fl)
+for tr,X,Z,fl in (("262",-2.75,8.2,0),("467",2.9,8.6,0),("25",-1.2,11.6,0),("467",-4.6,14.0,1),("25",1.1,15.2,1),("25",4.9,13.0,1)): A.tree(tr,X,Z,fl)
 
 cast("wake","walk-wake",90,at=[1440,1080],scale=[4.1,4.1]); s.put(0,"wake",None,"fade",1); key(.5,"wake","fade",1); key(2.6,"wake","fade",0,None,"inout")
 cast("dark","walk-dark",91,at=[1440,1080],scale=[400,300]); s.put(0,"dark",None,"fade",1); key(.35,"dark","fade",.96); key(2.1,"dark","fade",.12,None,"inout"); key(3.2,"dark","fade",0,None,"inout")
@@ -314,24 +323,39 @@ C=Shot(3,CUT[1],CUT[2],F=3115,H=-1993,floor="down",zmin=1.15,zmax=3.4); C.zmax=3
 leaves(C,125,.8,1.0,6.6,1.72,33)
 
 # ==== 4. the last place: slower, and he stops
-D4=Shot(4,CUT[2],L); D4.back("walk-wood-3",24,2.0,px0=-460); D4.rows(2.2,40,91)  # the photo goes to the side: at its left edge the trees lean
+D4=Shot(4,CUT[2],L); D4.back("walk-wood-2",24,2.05,px0=430,flip=True); D4.rows(2.2,40,91)  # the second wood, another part of it, mirrored
 LAST=(("168",-1.6,10.9,0),("158",1.45,4.6,0),("467",-3.3,7.4,0),("262",3.35,12.4,1),("25",-4.6,18.0,1),("467",.55,15.8,0),("25",3.3,20.0,0))
 for tr,X,Z,fl in LAST: D4.tree(tr,X,Z,fl)
-def veil(o,Z,top,y,tall,a=None):
-    """pale air low over the last rows, so that the wood has no ruled line at its foot"""
-    who=f"m{o.n}v{round(Z*10)}"; a=o.a if a is None else a; cast(who,"walk-mist",-Z,**({"inside":MASK} if o.n==1 else {})); show(who,a,o.b); key(a if a else 0,who,"fade",top,None,"step")
-    s.keys=[k for k in s.keys if not(k["who"]==who and k.get("fade")==1)]
-    track(who,[t for t in o.ts if t>=a],lambda t:(1440,o.view(t)[2]+y,420,tall))
+def air(o,a=None):
+    """pale air between the rows: thick here, thin there, and nowhere a line"""
+    rr=random.Random(40+o.n); a=o.a if a is None else a
+    for i,(Z,y,top,wide,tall) in enumerate(((34,-60,.80,2.3,1.5),(24,-20,.62,1.9,1.1),(17.5,35,.50,2.6,1.0),(12.5,120,.34,2.2,1.1))):
+        who=f"m{o.n}a{i}"; cast(who,"walk-air",-Z,True,**({"inside":MASK} if o.n==1 else {})); show(who,a,o.b); off=rr.uniform(-1400,1400)
+        s.keys=[k for k in s.keys if not(k["who"]==who and k.get("fade")==1)]; key(a,who,"fade",top,None,"step")
+        track(who,[t for t in o.ts if t>=a],lambda t:(1440+off-o.px(t)-o.view(t)[0]*o.F/Z,o.view(t)[2]+y,wide,tall))
 def pool(o,X,Z,wide,deep,dark,a=None):
     """a soft shade that lies on the leaves: at the foot of a trunk, and here and there under the trees"""
     who=f"d{o.n}-{round(Z*100)}-{round(X*100)+900}"; a=o.a if a is None else a; ts=[t for t in o.ts if t>=a and Z-o.s(t)>1.9]
     cast(who,"walk-shade",-Z+.5,**({"inside":MASK} if o.n==1 else {})); e=ts[-1]+DT if ts[-1]<o.b-.01 else o.b; show(who,a,e)
     s.keys=[k for k in s.keys if not(k["who"]==who and k.get("fade")==1)]; key(a,who,"fade",dark,None,"step")
     def f(t):
-        x,h,H=o.view(t); d=Z-o.s(t); return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-CREST-ground(Z))/d,wide*o.F/d/240,deep*o.F/d/90
+        x,h,H=o.view(t); d=Z-o.s(t); return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-CREST-o.g(Z))/d,wide*o.F/d/240,deep*o.F/d/90
     track(who,ts,f)
-W1=(("262",-2.75,8.2),("467",1.75,5.6),("158",3.9,8.8),("467",-1.25,11.2)); W2=(("25",-1.35,6.3),("158",1.6,4.8),("467",-2.9,8.4),("262",3.0,10.4),("467",1.5,13.6)); W3=[q[:3] for q in LAST[:6]]
+W1=(("262",-2.75,8.2),("467",2.9,8.6),("25",-1.2,11.6)); W2=(("25",-1.35,6.3),("158",1.6,4.8),("467",-2.9,8.4),("262",3.0,10.4),("467",1.5,13.6)); W3=[q[:3] for q in LAST[:6]]
 WIDTH={"467":.9,"262":1.7,"158":1.7,"25":1.0,"168":1.9}
+# mounds, logs and branches: (X, Z, how large, which)
+for o,hills,logs,twigs in (
+    (A,((-3.1,7.75,.55,1),(3.6,10.4,.8,2)),((1.55,9.7,.55,0,0),),((-.75,7.0,-74,0),)),
+    (B,((-3.4,8.0,.6,2),(3.1,12.6,.85,1)),((.25,11.9,.6,-3,1),),((-.55,8.3,-83,1),(2.4,9.4,-70,0))),
+    (D4,((-2.7,10.5,.42,2),(4.1,12.0,.45,1),(-1.0,17.4,.8,1)),((-.45,14.3,.5,3,0),),((-.55,10.0,-80,0),))):
+    for X,Z,k,n in hills: o.lay(f"bank-hill-{n}",X,Z,k/300,0,-.02,round(abs(X)*10)%2==1)
+    for i,Z in enumerate((21.5,27.5,35.5)):  # the far edge: soft, uneven, one behind the other
+        who=f"q{o.n}-rise{i}"; cast(who,f"bank-rise-{1+i%2}",-Z-.2,True,**({"inside":MASK} if o.n==1 else {})); off=(o.n*3.7+i*8.3)%27-13; tall=(.7,.9,1.0)[i]
+        def f(t):
+            x,h,H=o.view(t); d=Z-o.s(t); q=o.F/d/110; return 1440-o.px(t)+(off-x)*o.F/d,H+o.F*(h-o.g(Z))/d,q,q*tall
+        track(who,o.ts,f); show(who,o.a,o.b)
+    for X,Z,k,turn,fl in logs: o.lay("walk-log",X,o.stand(Z)-.05,k/350,turn,.24,fl)
+    for X,Z,turn,fl in twigs: o.lay("walk-twig",X,o.stand(Z)-.2,1/1150,turn,.13,fl,"y")
 for o,trees,a,seed in ((A,W1,22.6,5),(B,W2,None,6),(D4,W3,None,7)):
     for tr,X,Z in trees: pool(o,X+.1,o.stand(Z),WIDTH[tr]*1.5,.55,.75,a)
     rr=random.Random(seed)
@@ -339,7 +363,7 @@ for o,trees,a,seed in ((A,W1,22.6,5),(B,W2,None,6),(D4,W3,None,7)):
         Z=5.5+i*1.5+rr.uniform(-.5,.5); X=rr.uniform(-.42,.42)*Z
         if o is D4 and abs(X-(570*(Z-6)/2400))<1.6 and 10.5<Z<14.5: X-=3
         pool(o,X,o.stand(Z),rr.uniform(3.5,7),rr.uniform(.5,1.1),rr.uniform(.35,.6),a)
-for o,a in ((A,22.6),(B,None),(D4,None)): mist(o,14.0,.13,a); mist(o,8.0,.06,a); veil(o,27.0,.55,-40,2.6,a); veil(o,17.0,.32,10,2.4,a)
+for o,a in ((A,22.6),(B,None),(D4,None)): mist(o,14.0,.10,a); air(o,a)
 steps(A,3.4,61); steps(B,3.4,62); steps(D4,3.4,64)
 
 
@@ -391,7 +415,7 @@ def thin():
         if w in out: continue
         lin=lambda i: ks[i][2]=="linear"
         big=max((max(abs(v) for v in k[1]) if isinstance(k[1],list) else abs(k[1])) for k in ks) or 1
-        fine=w[0] in "ftrq" or w.startswith(("creek","mephitis","heap")); tol={"move":.7 if fine else 1.4,"scale":big*(.0012 if fine else .004),"turn":.5,"fade":.015}[c]; keep=[]; i=0
+        fine=w[0] in "ftrqhy" or w.startswith(("creek","mephitis","heap")); tol={"move":.7 if fine else 1.4,"scale":big*(.0012 if fine else .004),"turn":.5,"fade":.015}[c]; keep=[]; i=0
         while i<len(ks):
             keep.append(ks[i]); j=i+1
             while j+1<len(ks) and lin(j) and lin(j+1):
@@ -418,7 +442,7 @@ for m in s.d["cast"]: m["z"]=round(m["z"]*100)
 thin()
 # no figure of a place may stay after its cut
 for w in {k["who"] for k in s.keys}:
-    if w[1:2] in "123" and w[0] in "fltrqwbm" and w[2:3]=="-" or w in("b1","b2","b3"):
+    if w[1:2] in "123" and w[0] in "fltrqwbmhyd" and w[2:3]=="-" or w in("b1","b2","b3"):
         fk=[k for k in sorted(s.keys,key=lambda k:k["t"]) if k["who"]==w and "fade" in k]; end=CUT[int(w[1])-1]
         assert fk and fk[-1]["fade"]==0 and fk[-1]["t"]<=end,(w,fk[-2:])
 s.save(); print(len(s.d["cast"]),len(s.keys),"stops at",round(STOP,2),"m",round(gone(L),2))

@@ -16,7 +16,7 @@ Without a NAME it writes all of them:
 - `walk-heap`, `-heap-soft`, `walk-mound-1`, `-2`: oak leaves from the side, with their own upper edge.
 - `walk-shade`, `walk-mist`, `walk-dark`: computed shade, pale air and dark. `walk-wake`: the first view, soft.
 - `walk-ant-1`, `-2`: two ants, with legs that move.
-- `walk-twig`: a wet twig.
+- `walk-twig`: a wet twig. `walk-log`: a short log. `walk-air`: uneven pale air.
 - `walk-falls`, `walk-stream`: the bright water of `bg-georgia-woods`.
 - `walk-leaf-1` to `-5`: single leaves of the library, wet.
 """
@@ -125,7 +125,7 @@ def wood(n):
     y = np.arange(a.shape[0])[:, None]
     # The sky between the trunks is pale, the bark black. The floor stays darker than the sky.
     lo, sky = np.percentile(a[:420], (1, 96))
-    up = tone(a, lo, sky, 14, 238, 0.9)
+    up = tone(a, lo, sky, 14, 240, 0.78)
     lo, hi = np.percentile(a[560:], (1, 99.5))
     down = tone(a, lo, hi, 18, 186, 1.1)
     w = ramp((y - 440) / 110)
@@ -151,7 +151,7 @@ def trunk(name):
     for _ in range(2 if name in ("fw467", "fw440") else 3):  # the bark goes on upward
         a, m = np.vstack([a[: cut][::-1], a]), np.vstack([m[: cut][::-1], m])
     lo, hi = np.percentile(a[m > 0.9], (1, 99))
-    a = tone(a, lo, hi, 8, 138, 1.35)  # dark and wet
+    a = tone(a, lo, hi, 8, 148, 1.2)  # dark and wet
     xs = np.nonzero(m.max(0) > 0.5)[0]
     foot = np.nonzero(m.max(1) > 0.5)[0][-1]
     a = a * (1 - 0.45 * np.exp(-(((np.arange(a.shape[0])[:, None] - foot) / 90.0) ** 2)))
@@ -218,6 +218,37 @@ def heap():
     save("walk-mist", [("mist", np.zeros(u.shape) + 200, np.exp(-((v / 0.5) ** 2)) * ramp((1 - np.abs(v)) / 0.2), (4, 60))], 1)
 
 
+def air():
+    """Pale air that lies unevenly: thick here, thin there. `walk-air` closes with itself at both sides when `run` mirrors it."""
+    rng = np.random.default_rng(1887)
+    h, w = 260, 1400
+    a = np.zeros((h, w))
+    for size, part in ((3, 0.5), (6, 0.3), (13, 0.2)):
+        a += part * np.asarray(grey(rng.random((max(2, size // 2 + 1), size)) * 255).resize((w, h), Image.Resampling.BICUBIC), float) / 255
+    a = ramp((a - 0.32) / 0.42)
+    v = np.linspace(-1, 1, h)[:, None]
+    edge = 0.62 + 0.3 * np.asarray(grey(rng.random((1, 9)) * 255).resize((w, 1), Image.Resampling.BICUBIC), float) / 255
+    save("walk-air", [("air", np.zeros((h, w)) + 196, blur(a * np.exp(-((v / edge / 0.62) ** 2) * 2) * ramp((1 - np.abs(v)) / 0.3), 5) * 0.8, (w / 2, h / 2))], 1)
+
+
+def log():
+    """A short log, from the straight part of one trunk, laid down. Its ends are round and soft."""
+    img = photo("fw467")
+    a, m = np.asarray(img, float), shape(img.size, TREES["fw467"], 2.0)
+    a, m = a[150:1650, 560:1010], m[150:1650, 560:1010]
+    a, m = np.vstack([a[::-1], a]), np.vstack([m[::-1], m])
+    lo, hi = np.percentile(a[m > 0.9], (1, 99))
+    a, m = np.rot90(tone(a, lo, hi, 8, 138, 1.2)), np.rot90(m)
+    h, w = a.shape
+    y, x = np.arange(h)[:, None] / h, np.arange(w)[None, :]
+    bend = 0.5 * h * np.sqrt(np.clip(1 - (2 * y - 1) ** 2, 0, 1)) * 0.5
+    m = m * ramp((x - (0.25 * h - bend) - 12 * np.sin(y * 21)) / 14) * ramp((w - x - (0.25 * h - bend) - 10 * np.sin(y * 17)) / 14)
+    a = a * (1.12 - 0.75 * ramp((y - 0.35) / 0.6))  # the light comes from above
+    small = (w // 2, h // 2)
+    a, m = (np.asarray(grey(v).resize(small, Image.Resampling.LANCZOS), float) for v in (a, m * 255))
+    save("walk-log", [("log", a, m / 255, (small[0] / 2, small[1] * 0.62))], 8)
+
+
 def wake():
     """The first view, out of focus and dark, from a frame of the scene itself (out/walk-first.png)."""
     img = Image.open(ROOT / "out/walk-first.png").convert("L").resize((720, 540))
@@ -281,7 +312,7 @@ def loose():
 
 
 def main():
-    jobs = {"water": water, "loose": loose, "wood-1": lambda: wood(1), "wood-2": lambda: wood(2), "wood-3": lambda: wood(3), "heap": heap, "wake": wake, "twig": twig,
+    jobs = {"water": water, "loose": loose, "wood-1": lambda: wood(1), "wood-2": lambda: wood(2), "wood-3": lambda: wood(3), "heap": heap, "wake": wake, "twig": twig, "air": air, "log": log,
             "ant-1": lambda: ant(1), "ant-2": lambda: ant(2)}
     for t in TREES:
         jobs["tree-" + t[2:]] = lambda t=t: trunk(t)
