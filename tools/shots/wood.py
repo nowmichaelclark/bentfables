@@ -6,7 +6,7 @@
   wood far behind. 125 pixels are one metre.
 - `bank-leaf-1` to `-4`: single leaves in the tone of the banks (rows.py), to move.
   3000 pixels are one metre.
-- `soft-wood`: the wood of the walk's last place (`walk-wood-3`), not sharp.
+- `soft-wood`: the wood of the walk's last place (`walk-wood-2`), not sharp.
 - `soft-leaf-1` to `-3`: the same leaves, not sharp, for very near the eye.
 """
 
@@ -81,7 +81,7 @@ def soft_tree(n, ppm):
 def soft_wood():
     from PIL import Image, ImageFilter
 
-    src = ROOT / "assets/walk-wood-3/walk-wood-3.rig.json"
+    src = ROOT / "assets/walk-wood-2/walk-wood-2.rig.json"
     p = json.loads(src.read_text())["parts"][0]
     img = Image.open(src.parent / p["file"]).convert("L").filter(ImageFilter.GaussianBlur(3.4))
     d = ROOT / "assets/soft-wood"
