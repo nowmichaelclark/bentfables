@@ -95,9 +95,11 @@ What failed:
 - **Stretch between two photos** (`stretch.py`) only when the pose is nearly the same. Else use a cut.
 - **A long body goes on one path.** Each part follows the part before it (`ratsnake.py`, `millipede.py`). So nothing slides.
 - **Ground in rows of leaves** (`rows.py`), small at the back and large in front. Mikey saw the photo floor behind the skunk. Do not use one.
+- **Bare soil stands up too** (`soilbank.py`): low rims, each one before a row of leaves. A photo of the ground from above, pressed flat, looks like a carpet.
 - **Water is real water.** `rain.py` takes from a photo only what a bead does to the light. Put dark behind a drop that hangs.
 - **One event, once,** after a long wait. Waterfalls and most plants stay still.
 - **Measure the whole video,** frame by frame. It finds the ghost frame that stills do not show. At a cut, use a step and no short fade.
+- **Nothing may vanish in view.** Run `python3 tools/shots/gone.py SCENE CUT ...` with the time of each cut. Look at each thing that it lists.
 - **What failed:** an opened mouth, a leaf that is half clear, a pale thing behind the subject, and half a photo made whole with a mirror. Many small pieces draw slowly. Bake what stands still into one picture.
 
 ## What the scenes with people taught (B-055)
@@ -150,9 +152,21 @@ The first marks run up to half a point kind. Mikey's word wins.
 - Refused automated reading: Pexels, Unsplash, BHL, FreeSVG. Do not work
   around that. These worked: Openclipart, publicdomainvectors, archive.org,
   the Library of Congress, NASA, the Smithsonian, Pixnio, Cleveland, the Met.
+- **The Getty** (B-055, 2026-12-27) is a good source of old photos: no account
+  and no key. The search is `https://data.getty.edu/museum/collection/sparql`.
+  An object's own data names its IIIF record. In that record, `rights` must say
+  `creativecommons.org/publicdomain/zero`, and the text below it says "CC0
+  through Getty's Open Content Program". Another photo there can be in copyright
+  (`rightsstatements.org`). The CC0 in the object's data is for the text about the
+  object, not for the picture.
+- **The Smithsonian** has open data files with one record for each object. The
+  picture itself must have the usage `CC0`. The page of the museum for African
+  American history refused us (403).
 - Do not put Mikey's name or the project's name in a request.
 - `tools/puppets.py` cuts and joints drawings. `bent backdrop` adds a
   background. Then add a line to `assets/uses.txt`.
+- `ear.py` turns an ear of an animal round its own long axis (`hearth.py` shows
+  how). A flat turn of the whole ear looks like paper.
 - `stretch.py` makes real poses between two photos of one animal in one pose
   (the throat of the frog in quiet-frog-calls). Its first lines say how many
   points and steps to use, and when it fails.

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "parlor-near-end-01",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        -1
+      ],
+      "at": [
+        0,
+        -1
+      ],
+      "z": 1
+    }
+  ]
+}

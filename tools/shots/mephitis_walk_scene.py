@@ -53,7 +53,7 @@ class Sc:
         Path(R + "scenes/quiet-mephitis-walk.scene.json").write_text("\n".join(out + ["}"]) + "\n")
 
 
-L=60.0; T0=29.0; CUT=(35.4,43.4,48.2);  # the first step, the cuts between the places
+L=60.0; T0=29.0; CUT=(35.4,42.0,48.2);  # the first step, the cuts between the places
 r=random.Random(48)
 s=Sc(L,291,"bpm=46")
 s.d["camera"]=[{"t":0,"at":[1440,1080],"zoom":1.0,"ease":"step"}]
@@ -163,8 +163,9 @@ class Shot:
             ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1330]
             cast(who,f"bank-{kind}-{rr.choice((1,2,3) if kind=='big' else (1,2))}",-Z,True,**kw)
             show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
+            turned=PAN if o.n==1 else 0  # the eye has turned by PAN before it walks: the rows grow from the middle of that picture, as the trees do
             def f(t):
-                x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm; return 1440-o.px(t)+(sh-x)*o.F/d,H+o.F*(h-o.g(Z)+low)/d,-k if fl else k,k*tall
+                x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm; return 1440+turned-o.px(t)+(sh-turned*Z/o.F-x)*o.F/d,H+o.F*(h-o.g(Z)+low)/d,-k if fl else k,k*tall
             track(who,ts,f)
     def g(o,Z):
         """the ground: flat where he walks, then a hollow, a low rise, and the slope far behind"""
@@ -227,7 +228,7 @@ def twig(t):
     x,h,H=A.view(t); u=max(0,t-13.9); g=u*u*900; lift=(h-.16)*1500 if u<=0 else 0
     return 2400-x*2600+u*120,1600+lift*.4+g+(height(13.9)-.16)*600*(u>0),1.55,1.55,-81+8*ease((t-13.1)/.8)+u*70
 cast("twig","walk-twig",3); ts=[t for t in A.ts if t<=15.6]; show("twig",0,15.6); track("twig",ts,twig)
-def ant(who,asset,a,b,p0,p1,k,flip,z,f=5.2,stops=()):
+def ant(who,asset,a,b,p0,p1,k,flip,z,f=5.2,stops=(),edge=None):
     cast(who,asset,z); show(who,a,b); ts=frames(a,b); T=b-a
     way=[0.]
     for t in ts[1:]:
@@ -237,27 +238,43 @@ def ant(who,asset,a,b,p0,p1,k,flip,z,f=5.2,stops=()):
         way.append(way[-1]+v)
     ang=math.degrees(math.atan2(p1[1]-p0[1],p1[0]-p0[0])); ang=ang if not flip else ang-180
     def f1(t):
-        i=min(len(ts)-1,round((t-a)/DT)); u=way[i]/way[-1]; x=p0[0]+(p1[0]-p0[0])*u; y=p0[1]+(p1[1]-p0[1])*u+5*math.sin(u*37)
-        return x,y,k,k,ang+3*math.sin(u*29)
+        i=min(len(ts)-1,round((t-a)/DT)); u=way[i]/way[-1]; x=p0[0]+(p1[0]-p0[0])*u; y=(edge(x) if edge else p0[1]+(p1[1]-p0[1])*u)+4*math.sin(u*37)
+        tilt=math.degrees(math.atan((edge(x+40)-edge(x-40))/80)) if edge else ang
+        return x,y,k,k,tilt+3*math.sin(u*29)
     track(who,ts,f1)
     ph=0; 
     for i,t in enumerate([a+.05*j for j in range(int(T/.05)+1)]):
         w=way[min(len(ts)-1,int((t-a)/DT))]; ph=w*f*.62
         for part,q,A_ in(("a",0,13),("b",2.1,15),("c",4.2,14)): key(t,who,"turn",round(A_*math.sin(ph+q),1),part)
-def on(u,up=34): return (2400-u*2300,1600-u*365-up)   # a place on the twig, 0 at its thick end
-ant("ant1","walk-ant-2",1.4,9.6,on(-.2,40),on(.98,38),.38,True,4,stops=((4.4,.7),))
-ant("ant2","walk-ant-1",4.4,12.4,on(1.04,36),on(.12,40),.35,False,4.2,stops=((7.3,.6),(10.2,.5)))
-ant("ant3","walk-ant-2",.0,7.4,(1750,1420),(760,1330),.26,True,2.5,stops=((2.6,.6),))
+EDGE=[(380,1545),(518,1462),(678,1484),(798,1450),(1094,1455),(1212,1460),(1612,1480),(1892,1510),(2072,1540),(2260,1575)]
+def edge(x,up=26):
+    """the upper edge of the twig on the stage"""
+    q=[i for i in range(len(EDGE)-1) if EDGE[i][0]<=x] or [0]; (x0,y0),(x1,y1)=EDGE[q[-1]],EDGE[q[-1]+1]; return y0+(y1-y0)*ease((x-x0)/(x1-x0))-up
+# Leaves lie on the twig and on the ground. Each ant comes from behind the edge of the picture or a leaf, and ends behind a leaf
+def cover(who,asset,X,Y,k,turn,z,end=15.6,onto=None):
+    cast(who,asset,z,turn=turn); show(who,0,end)
+    def f(t):
+        if not onto: return X,Y,k,k
+        x,y,_,_,a=twig(t); x0,y0,_,_,a0=twig(0); q=math.radians(a-a0); dx,dy=X-x0,Y-y0
+        return x+dx*math.cos(q)-dy*math.sin(q),y+dx*math.sin(q)+dy*math.cos(q),k,k,turn+a-a0
+    track(who,[t for t in A.ts if t<=end],f)
+cover("leaf-far","bank-leaf-1",470,1452,.92,24,4.6,onto=True)
+cover("leaf-near","bank-leaf-2",2190,1540,.92,-24,4.7,onto=True)
+cast("leaf-low","bank-leaf-1",2.9,turn=164)  # it lies on the ground, 0.62 m from the eye
+def low(t):
+    x,h,H=A.view(t); return 1440-692*1-x*F/.62-pan(t),H+F*(h-.0483)/.62,-.78,.70
+ts=[t for t in A.ts if t<=END1]; show("leaf-low",0,END1); track("leaf-low",ts,low)
+ant("ant1","walk-ant-2",1.0,10.2,(2195,0),(462,0),.38,True,4,stops=((4.4,.7),),edge=edge)
+ant("ant2","walk-ant-1",4.0,12.6,(470,0),(2215,0),.33,False,4.2,stops=((7.3,.6),(10.2,.5)),edge=edge)
+ant("ant3","walk-ant-2",.0,8.4,(1750,1420),(752,1332),.26,True,2.5,stops=((2.6,.6),))
 # the trees of the first place. The first one stands between the creek and the wood
 cast("seam","walk-tree-440",-1.5)
 def seam(t):
-    x,h,H=A.view(t); d=1.7; return 1440+PAN*.55-pan(t)*1.12+260-x*F/d,H+F*h/d,F/d/600,F/d/600
-ts=[t for t in A.ts if 21.6<=t<=27.4]; show("seam",21.6,27.4); track("seam",ts,seam)
+    x,h,H=A.view(t); d=1.7-A.s(t); X=(PAN*.55-pan(t)*1.12+260)*1.7/F  # metres to the side
+    return 1440+(X-x)*F/d,H+F*h/d,F/d/600,F/d/600
+ts=[t for t in A.ts if 21.6<=t and 1.7-A.s(t)>.42]; show("seam",21.6,ts[-1]+DT); track("seam",ts,seam)
 A.px=lambda t:pan(t)-PAN  # the trees of the wood
 for tr,X,Z,fl in (("262",-2.75,8.2,0),("467",2.9,8.6,0),("25",-1.2,11.6,0),("467",-4.6,14.0,1),("25",1.1,15.2,1),("25",4.9,13.0,1)): A.tree(tr,X,Z,fl)
-
-cast("wake","walk-wake",90,at=[1440,1080],scale=[4.1,4.1]); s.put(0,"wake",None,"fade",1); key(.5,"wake","fade",1); key(2.6,"wake","fade",0,None,"inout")
-cast("dark","walk-dark",91,at=[1440,1080],scale=[400,300]); s.put(0,"dark",None,"fade",1); key(.35,"dark","fade",.96); key(2.1,"dark","fade",.12,None,"inout"); key(3.2,"dark","fade",0,None,"inout")
 
 # ==== 2. deeper in the wood
 B=Shot(2,CUT[0],CUT[1]); B.back("walk-wood-2",18,1.55); B.rows(2.2,40,81)
@@ -270,57 +287,10 @@ def mist(o,Z,top,a=None,px=None):
     key(a-.005 if a else 0,who,"fade",top,None,"step")
     if o.b<L: key(o.b-.005,who,"fade",0,None,"step")
     track(who,[t for t in o.ts if t>=a],lambda t:(1440+(px(t) if px else 0),o.view(t)[2]-20,420,8.5))
-def steps(o,ahead,seed,n=4):
-    """at each step a few leaves on a row go aside: left, then right. They lie there from the start of the place"""
-    rr=random.Random(seed)
-    for q,(a1,d1,l1) in enumerate(STEPS):
-        if not o.a-.2<=a1<o.b-.3: continue
-        th=a1+.35*d1; Xf=.24 if q%2 else -.24; Zr=min(o.Z,key=lambda z:abs(z-o.s(th)-ahead))
-        for j in range(n):
-            X=Xf+rr.gauss(0,.13); Z=Zr-.02*j; kind=rr.choice((1,2,3,2,3,4)); size=rr.uniform(1.5,2.1); who=f"w{o.n}-{q}-{j}"
-            ts=[t for t in o.ts if Z-o.s(t)>2.0]
-            cast(who,f"walk-leaf-{kind}",-Zr+.05+.01*j); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b); up0=CREST-.05-.03*j
-            sd=1 if X>Xf else -1; if_=rr.uniform(.8,1.3); hit=th+rr.uniform(0,.14); a0=rr.uniform(0,360)
-            def f(t):
-                x,h,H=o.view(t); d=Z-o.s(t); g=up=0
-                if t>hit: u=t-hit; g=(1-math.exp(-u/.15))*(.68+.32*math.exp(-max(0,u-.5)/.5)); up=.03*if_*math.exp(-((u-.17)/.12)**2)
-                XX=X+sd*.30*if_*g; k=o.F/d/2500*size
-                return 1440+(XX-x)*o.F/d-o.px(t),H+o.F*(h-up0-up)/d,k,k*(.55+2*up)
-            track(who,ts,f); key(0,who,"turn",round(a0,1),"leaf","step"); key(hit,who,"turn",round(a0,1),"leaf","step"); key(hit+.35,who,"turn",round(a0+sd*70*if_,1),"leaf","inout"); key(hit+1.2,who,"turn",round(a0+sd*52*if_,1),"leaf","inout")
-# loose leaves: something goes through them, they go aside and come half back
-def leaves(o,n,X0,Z0,Z1,reach,seed,big=1.):
-    rr=random.Random(seed)
-    for i in range(n):
-        X=rr.uniform(-X0,X0); Z=Z0+(Z1-Z0)*(i+rr.random())/n; kind=rr.choice((1,2,3,1,2,3,4,5)); size=rr.uniform(.75,1.15)*big
-        who=f"l{o.n}-{i}"; ts=[t for t in o.ts if .62<Z-o.s(t)<(6.2 if o.n!=3 else o.zmax-.1)]
-        if len(ts)<3: continue
-        hit=None; strong=0; sd=1
-        for q,(a1,d1,l1) in enumerate(STEPS):
-            th=a1+.42*d1
-            if not o.a-.3<=a1<o.b: continue
-            Xf=.15 if q%2 else -.15; dz=Z-o.s(th)-reach
-            if abs(dz)<.34 and abs(X-Xf)<.34:
-                hit=th+max(0,dz)*.35; strong=math.exp(-((X-Xf)/.26)**2-(dz/.28)**2)*rr.uniform(.7,1.25); sd=1 if X>Xf else -1; break
-        a0=rr.uniform(0,360)
-        cast(who,f"walk-leaf-{kind}",-Z+.4); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
-        if ts[0]>o.a+.05:
-            s.keys=[k for k in s.keys if not(k["who"]==who and "fade" in k)]
-            s.put(0,who,None,"fade",0); key(ts[0],who,"fade",0); key(min(ts[0]+.5,o.b-.02),who,"fade",1); key((ts[-1]+DT if ts[-1]<o.b-.01 else o.b)-.005,who,"fade",0,None,"step")
-        spin=rr.uniform(25,75)*sd*rr.choice((1,1,-1)); push=rr.uniform(.16,.34)
-        def f(t):
-            x,h,H=o.view(t); d=Z-o.s(t); g=up=0
-            if hit is not None and t>hit:
-                u=t-hit; g=(1-math.exp(-u/.16))*(.62+.38*math.exp(-max(0,u-.45)/.5)); up=.035*math.exp(-((u-.16)/.13)**2)
-            XX=X+sd*push*strong*g; dd=d+.10*strong*g; q=o.F/dd/2500*size; fl=min(1,h/dd*1.05)
-            return 1440+(XX-x)*o.F/dd,H+o.F*(h-up*strong)/dd,q,q*fl
-        track(who,ts,f)
-        key(0,who,"turn",round(a0,1),"leaf","step")
-        if hit is not None:
-            key(hit,who,"turn",round(a0,1),"leaf","step"); key(hit+.3,who,"turn",round(a0+spin*strong,1),"leaf","inout"); key(hit+1.1,who,"turn",round(a0+spin*strong*.7,1),"leaf","inout")
-
-# ==== 3. he looks down: his way through the leaves 
-C=Shot(3,CUT[1],CUT[2],F=3115,H=-1993,floor="down",zmin=1.15,zmax=3.4); C.zmax=3.0
-leaves(C,125,.8,1.0,6.6,1.72,33)
+# ==== 3. one more part of the wood: thinner trunks, close together
+C=Shot(3,CUT[1],CUT[2]); C.back("walk-wood-3",26,2.0,px0=260,flip=True); C.rows(2.2,40,86)
+CT=(("440",-1.75,5.6,0),("25",.95,7.0,1),("168",2.35,8.8,0),("467",-.55,10.6,0),("25",-3.3,11.6,0),("158",3.9,14.2,1),("467",1.7,15.6,1))
+for tr,X,Z,fl in CT: C.tree(tr,X,Z,fl)
 
 # ==== 4. the last place: slower, and he stops
 D4=Shot(4,CUT[2],L); D4.back("walk-wood-2",24,2.05,px0=430,flip=True); D4.rows(2.2,40,91)  # the second wood, another part of it, mirrored
@@ -335,18 +305,20 @@ def air(o,a=None):
         track(who,[t for t in o.ts if t>=a],lambda t:(1440+off-o.px(t)-o.view(t)[0]*o.F/Z,o.view(t)[2]+y,wide,tall))
 def pool(o,X,Z,wide,deep,dark,a=None):
     """a soft shade that lies on the leaves: at the foot of a trunk, and here and there under the trees"""
-    who=f"d{o.n}-{round(Z*100)}-{round(X*100)+900}"; a=o.a if a is None else a; ts=[t for t in o.ts if t>=a and Z-o.s(t)>1.9]
+    who=f"d{o.n}-{round(Z*100)}-{round(X*100)+900}"; a=o.a if a is None else a; ts=[t for t in o.ts if t>=a and Z-o.s(t)>1.7]
     cast(who,"walk-shade",-Z+.5,**({"inside":MASK} if o.n==1 else {})); e=ts[-1]+DT if ts[-1]<o.b-.01 else o.b; show(who,a,e)
     s.keys=[k for k in s.keys if not(k["who"]==who and k.get("fade")==1)]; key(a,who,"fade",dark,None,"step")
     def f(t):
         x,h,H=o.view(t); d=Z-o.s(t); return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-CREST-o.g(Z))/d,wide*o.F/d/240,deep*o.F/d/90
     track(who,ts,f)
 W1=(("262",-2.75,8.2),("467",2.9,8.6),("25",-1.2,11.6)); W2=(("25",-1.35,6.3),("158",1.6,4.8),("467",-2.9,8.4),("262",3.0,10.4),("467",1.5,13.6)); W3=[q[:3] for q in LAST[:6]]
-WIDTH={"467":.9,"262":1.7,"158":1.7,"25":1.0,"168":1.9}
+W5=[q[:3] for q in CT[:5]]
+WIDTH={"440":1.0,"467":.9,"262":1.7,"158":1.7,"25":1.0,"168":1.9}
 # mounds, logs and branches: (X, Z, how large, which)
 for o,hills,logs,twigs in (
     (A,((-3.1,7.75,.55,1),(3.6,10.4,.8,2)),(),((-.75,7.0,-74,0),)),
     (B,((-3.4,8.0,.6,2),(3.1,12.6,.85,1)),(),((-.55,8.3,-83,1),(2.4,9.4,-70,0))),
+    (C,((3.3,7.6,.55,2),(-3.4,12.2,.8,1)),((1.9,12.6,.45,-7,1),),((-.2,8.6,-78,1),)),
     (D4,((-2.7,10.5,.42,2),(4.1,12.0,.45,1),(-1.0,17.4,.8,1)),((-.45,14.3,.5,8,0),),((-.55,10.0,-80,0),))):
     for X,Z,k,n in hills: o.lay(f"bank-hill-{n}",X,Z,k/300,0,-.02,round(abs(X)*10)%2==1)
     for i,Z in enumerate((21.5,27.5,35.5)):  # the far edge: soft, uneven, one behind the other
@@ -356,16 +328,33 @@ for o,hills,logs,twigs in (
         track(who,o.ts,f); show(who,o.a,o.b)
     for X,Z,k,turn,fl in logs: o.lay("walk-log",X,o.stand(Z)-.05,k/350,turn,.24,fl)
     for X,Z,turn,fl in twigs: o.lay("walk-twig",X,o.stand(Z)-.2,1/1150,turn,.13,fl,"y")
-for o,trees,a,seed in ((A,W1,22.6,5),(B,W2,None,6),(D4,W3,None,7)):
+for o,trees,a,seed in ((A,W1,22.6,5),(B,W2,None,6),(C,W5,None,9),(D4,W3,None,7)):
     for tr,X,Z in trees: pool(o,X+.1,o.stand(Z),WIDTH[tr]*1.5,.55,.75,a)
     rr=random.Random(seed)
     for i in range(9):
         Z=5.5+i*1.5+rr.uniform(-.5,.5); X=rr.uniform(-.42,.42)*Z
         if o is D4 and abs(X-(570*(Z-6)/2400))<1.6 and 10.5<Z<14.5: X-=3
         pool(o,X,o.stand(Z),rr.uniform(3.5,7),rr.uniform(.5,1.1),rr.uniform(.35,.6),a)
-for o,a in ((A,22.6),(B,None),(D4,None)): mist(o,14.0,.10,a); air(o,a)
-steps(A,3.4,61); steps(B,3.4,62); steps(D4,3.4,64)
+for o,a in ((A,22.6),(B,None),(C,None),(D4,None)): mist(o,14.0,.10,a); air(o,a)
 
+
+# not only leaves: here and there bare soil (tools/shots/soilbank.py). Low rims of crumbs, each one just before a row
+# of leaves, so that the next row covers its foot. (X, Z of the middle, metres deep, seed)
+SOIL={1:((-2.2,7.3,1.3,1),(1.55,6.3,1.0,2),(.1,9.6,1.6,3)),2:((1.25,4.75,.9,4),(-1.0,6.5,1.1,5),(2.4,9.6,1.6,6)),
+ 3:((-1.35,5.5,1.0,7),(.75,7.2,1.2,8),(2.0,9.0,1.4,9)),4:((-1.15,10.35,1.2,10),(1.15,4.7,.9,11),(-.35,7.4,1.1,12))}
+def soil(o,X0,Z0,deep,seed):
+    rr=random.Random(seed); rows=[z for z in sorted(o.Z) if abs(z-Z0)<=deep/2+.05]
+    for i,Zr in enumerate(rows):
+        n=rr.choice((1,2,3,4)); fl=rr.random()<.5; Z=Zr-.03; mid=1-abs(Zr-Z0)/(deep/2+.05)*.35; X=X0+rr.uniform(-.28,.28); who=f"g{o.n}-{seed}-{i}"
+        ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1330]
+        if not ts: continue
+        cast(who,f"soil-bank-{n}",-Z,**({"inside":MASK} if o.n==1 else {})); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b); wide=rr.uniform(1.0,1.3)*mid; tall=rr.uniform(.92,1.05)
+        def f(t):
+            x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/1200
+            return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-o.g(Z)-.055*mid)/d,(-k if fl else k)*wide,k*tall
+        track(who,ts,f)
+for o in (A,B,C,D4):
+    for q in SOIL[o.n]: soil(o,*q)
 
 # she lies there from the first moment of the last place, small and still (the figures and numbers of the second part)
 xe,he,He=D4.view(L); dS=F*(he-CREST)/(1455-He); ZS=D4.s(L)+dS
@@ -393,7 +382,7 @@ def thin():
     rigs={}; out=set(); n0=len(s.keys)
     for m in s.d["cast"]:
         w=m["name"]
-        if "run" in m or w in("wake","dark","creek") or w[0]=="b" and w[1:2].isdigit() or w[0] in "md" and w[1:2].isdigit(): continue
+        if "run" in m or w=="creek" or w[0]=="b" and w[1:2].isdigit() or w[0] in "md" and w[1:2].isdigit(): continue
         if m["rig"] not in rigs:
             P=json.load(open(R+m["rig"][3:]))["parts"]; box=[]
             for p in P:
@@ -415,7 +404,7 @@ def thin():
         if w in out: continue
         lin=lambda i: ks[i][2]=="linear"
         big=max((max(abs(v) for v in k[1]) if isinstance(k[1],list) else abs(k[1])) for k in ks) or 1
-        fine=w[0] in "ftrqhy" or w.startswith(("creek","mephitis","heap")); tol={"move":.7 if fine else 1.4,"scale":big*(.0012 if fine else .004),"turn":.5,"fade":.015}[c]; keep=[]; i=0
+        fine=w[0] in "ftrqhyg" or w.startswith(("creek","mephitis","heap")); tol={"move":.7 if fine else 1.4,"scale":big*(.0012 if fine else .004),"turn":.5,"fade":.015}[c]; keep=[]; i=0
         while i<len(ks):
             keep.append(ks[i]); j=i+1
             while j+1<len(ks) and lin(j) and lin(j+1):
@@ -442,7 +431,7 @@ for m in s.d["cast"]: m["z"]=round(m["z"]*100)
 thin()
 # no figure of a place may stay after its cut
 for w in {k["who"] for k in s.keys}:
-    if w[1:2] in "123" and w[0] in "fltrqwbmhyd" and w[2:3]=="-" or w in("b1","b2","b3"):
+    if w[1:2] in "123" and w[0] in "fltrqwbmhydg" and w[2:3]=="-" or w in("b1","b2","b3"):
         fk=[k for k in sorted(s.keys,key=lambda k:k["t"]) if k["who"]==w and "fade" in k]; end=CUT[int(w[1])-1]
         assert fk and fk[-1]["fade"]==0 and fk[-1]["t"]<=end,(w,fk[-2:])
 s.save(); print(len(s.d["cast"]),len(s.keys),"stops at",round(STOP,2),"m",round(gone(L),2))

@@ -1057,6 +1057,34 @@ hay-rack place
 haycock place
 haystack place
 header-diver air right
+hearth-far place
+hearth-far-breath-1 flat
+hearth-far-breath-2 flat
+hearth-far-breath-3 flat
+hearth-far-breath-4 flat
+hearth-far-breath-5 flat
+hearth-far-ear-1 flat
+hearth-far-ear-2 flat
+hearth-far-ear-3 flat
+hearth-far-ear-4 flat
+hearth-far-ear-5 flat
+hearth-far-ear-6 flat
+hearth-far-ear-7 flat
+hearth-far-ear-8 flat
+hearth-far-glow flat
+hearth-near place
+hearth-near-blink-1 flat
+hearth-near-blink-2 flat
+hearth-near-blink-3 flat
+hearth-near-blink-4 flat
+hearth-near-blink-5 flat
+hearth-near-blink-6 flat
+hearth-near-breath-1 flat
+hearth-near-breath-2 flat
+hearth-near-breath-3 flat
+hearth-near-breath-4 flat
+hearth-near-breath-5 flat
+hearth-near-glow flat
 helicopter air right
 hellbender water left
 helmet-diver water front-right
@@ -1211,6 +1239,58 @@ leaning-tower ground
 lectern item
 lemur ground right
 letter-carrier-rat ground right
+letter-far place
+letter-far-leaves-1 flat
+letter-far-leaves-2 flat
+letter-far-leaves-3 flat
+letter-far-leaves-4 flat
+letter-far-leaves-5 flat
+letter-far-leaves-6 flat
+letter-far-leaves-7 flat
+letter-far-leaves-8 flat
+letter-far-sheet-00 flat
+letter-far-sheet-01 flat
+letter-far-sheet-02 flat
+letter-far-sheet-03 flat
+letter-far-sheet-04 flat
+letter-far-sheet-05 flat
+letter-far-sheet-06 flat
+letter-far-sheet-07 flat
+letter-far-sheet-08 flat
+letter-far-sheet-09 flat
+letter-far-sheet-10 flat
+letter-far-sheet-11 flat
+letter-far-sheet-12 flat
+letter-far-sheet-13 flat
+letter-far-sheet-14 flat
+letter-far-sheet-15 flat
+letter-far-sheet-16 flat
+letter-far-sheet-17 flat
+letter-far-sheet-18 flat
+letter-far-sheet-19 flat
+letter-far-sheet-20 flat
+letter-near place
+letter-near-sheet-00 flat
+letter-near-sheet-01 flat
+letter-near-sheet-02 flat
+letter-near-sheet-03 flat
+letter-near-sheet-04 flat
+letter-near-sheet-05 flat
+letter-near-sheet-06 flat
+letter-near-sheet-07 flat
+letter-near-sheet-08 flat
+letter-near-sheet-09 flat
+letter-near-sheet-10 flat
+letter-near-sheet-11 flat
+letter-near-sheet-12 flat
+letter-near-sheet-13 flat
+letter-near-sheet-14 flat
+letter-near-sheet-15 flat
+letter-near-sheet-16 flat
+letter-near-sheet-17 flat
+letter-near-sheet-18 flat
+letter-near-sheet-19 flat
+letter-near-sheet-20 flat
 liana-cables hang
 liana-short hang
 liana-twisted hang
@@ -1404,6 +1484,62 @@ palm-tree plant
 pampas-grass plant
 paperboy ground left
 parachutist air front
+parlor-far place
+parlor-far-end-01 flat
+parlor-far-end-02 flat
+parlor-far-end-03 flat
+parlor-far-end-04 flat
+parlor-far-end-05 flat
+parlor-far-end-06 flat
+parlor-far-end-07 flat
+parlor-far-end-08 flat
+parlor-far-end-09 flat
+parlor-far-end-10 flat
+parlor-far-end-11 flat
+parlor-far-end-12 flat
+parlor-far-end-13 flat
+parlor-far-end-14 flat
+parlor-far-left-01 flat
+parlor-far-left-02 flat
+parlor-far-left-03 flat
+parlor-far-left-04 flat
+parlor-far-left-05 flat
+parlor-far-left-06 flat
+parlor-far-left-07 flat
+parlor-far-left-08 flat
+parlor-far-left-09 flat
+parlor-far-left-10 flat
+parlor-far-left-11 flat
+parlor-far-left-12 flat
+parlor-far-left-13 flat
+parlor-far-left-14 flat
+parlor-far-left-15 flat
+parlor-far-left-16 flat
+parlor-far-right-01 flat
+parlor-far-right-02 flat
+parlor-far-right-03 flat
+parlor-far-right-04 flat
+parlor-far-right-05 flat
+parlor-far-right-06 flat
+parlor-far-right-07 flat
+parlor-far-right-08 flat
+parlor-far-right-09 flat
+parlor-far-right-10 flat
+parlor-near place
+parlor-near-end-01 flat
+parlor-near-end-02 flat
+parlor-near-end-03 flat
+parlor-near-end-04 flat
+parlor-near-end-05 flat
+parlor-near-end-06 flat
+parlor-near-end-07 flat
+parlor-near-end-08 flat
+parlor-near-end-09 flat
+parlor-near-end-10 flat
+parlor-near-end-11 flat
+parlor-near-end-12 flat
+parlor-near-end-13 flat
+parlor-near-end-14 flat
 parrot perch right
 partridge ground right
 party-mask item
@@ -1975,6 +2111,10 @@ soft-tree-25 plant
 soft-tree-262 plant
 soft-tree-467 plant
 soft-wood place
+soil-bank-1 flat
+soil-bank-2 flat
+soil-bank-3 flat
+soil-bank-4 flat
 sore-back-man cut right
 sousaphone-player cut front
 southwester-man cut right
@@ -2130,6 +2270,37 @@ tautog water left
 tawny-owl perch front
 teal ground right
 teal-drake ground left
+team-breath-1 flat
+team-breath-2 flat
+team-breath-3 flat
+team-breath-4 flat
+team-breath-5 flat
+team-breath-6 flat
+team-ear-01 flat
+team-ear-02 flat
+team-ear-03 flat
+team-ear-04 flat
+team-ear-05 flat
+team-ear-06 flat
+team-ear-07 flat
+team-ear-08 flat
+team-ear-09 flat
+team-ear-10 flat
+team-ear-11 flat
+team-ear-12 flat
+team-ear-13 flat
+team-ear-14 flat
+team-ear-15 flat
+team-ear-16 flat
+team-ear-17 flat
+team-ear-18 flat
+team-ear-19 flat
+team-ear-20 flat
+team-ear-21 flat
+team-ear-22 flat
+team-ear-23 flat
+team-ear-24 flat
+team-place place
 teapot item
 teasel plant
 teddy-piper ground left

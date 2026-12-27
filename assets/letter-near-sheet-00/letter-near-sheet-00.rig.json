@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "letter-near-sheet-00",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1,
+        -1
+      ],
+      "at": [
+        -1,
+        -1
+      ],
+      "z": 1
+    }
+  ]
+}
