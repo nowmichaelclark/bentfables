@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bee import blur  # noqa: E402
@@ -36,7 +36,8 @@ def near(x, y):
 
 # The way of the water: x, y, half width, and when it is there (in steps)
 SEAM = [(606, 702, 6, 1), (630, 706, 11, 0.5), (655, 708, 15, 1), (690, 704, 14, 3), (725, 699, 11, 6), (765, 693, 8, 10), (812, 687, 5, 15)]
-RUN = [(652, 706, 12, 2), (652, 722, 11, 4), (650, 740, 9.5, 7), (649, 758, 8, 10), (650, 780, 7, 13), (652, 804, 7.5, 16), (651, 830, 7, 19), (648, 856, 7.5, 22), (646, 888, 10, 25)]
+RUN = [(652, 706, 17, 2), (652, 722, 16, 4), (650, 740, 14, 7), (649, 758, 12, 10), (650, 780, 11, 13), (652, 804, 11.5, 16), (651, 830, 11, 19), (650, 856, 11.5, 22), (650, 888, 14, 25)]
+SPECKS = [(993, 655), (1187, 826), (1353, 1079)]  # white specks of the print, which look like drops
 
 
 def main():
@@ -46,6 +47,12 @@ def main():
     def tone(a):
         return np.clip((a - lo) / (hi - lo), 0, 1.02) ** 1.04 * 220 + 8
 
+    for point in SPECKS:
+        cx, cy = near(*point)
+        a, b, c, d = round(cx) - 12, round(cy) - 12, round(cx) + 13, round(cy) + 13
+        r = np.hypot(np.arange(a, c)[None, :] - cx, np.arange(b, d)[:, None] - cy)
+        calm = np.asarray(Image.fromarray(raw[b:d, a:c].astype(np.uint8)).filter(ImageFilter.MedianFilter(11)), float)
+        raw[b:d, a:c] += (np.minimum(calm, raw[b:d, a:c]) - raw[b:d, a:c]) * ramp((9 - r) / 3)
     big = np.asarray(Image.fromarray(raw.astype(np.float32)).resize((W, H), Image.Resampling.BICUBIC, box=(X0, Y0, X0 + WIDE, Y0 + 1029)), float)
     write("sill-place", grey(tone(big) // 4 * 4), [0, 0])
 
@@ -82,7 +89,7 @@ def main():
     shine = np.exp(-(((vx - np.interp(vy, [q[1] for q in RUN], [q[0] for q in RUN]) + 2.5) / 2.4) ** 2)) * ramp((vy - 742) / 10) * ramp((872 - vy) / 14)
     dark = dark + shine * 48 * np.clip(0.7 + 1.6 * rough, 0, 1)  # the light of the sky on the wet run
     for k in range(1, STEPS + 1):
-        a = body * ramp((k - when) / 3.5) * 0.80
+        a = body * ramp((k - when) / 3.5) * 0.86
         one(f"sill-wet-{k:02d}", dark // 3 * 3, np.maximum(a, 0.031), (0, 0))
     print("the wet pieces lie at", (x0, y0), "the drop hangs at", [round(v) for v in ((near(646, 886)[0] - X0) * U, (near(646, 886)[1] - Y0) * U)])
 
