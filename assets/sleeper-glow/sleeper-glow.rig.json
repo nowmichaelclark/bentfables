@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sleeper-glow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        803,
+        185
+      ],
+      "at": [
+        803,
+        185
+      ],
+      "z": 1
+    }
+  ]
+}
