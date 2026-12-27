@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "doze-ear-left",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        48,
+        118
+      ],
+      "at": [
+        48,
+        118
+      ],
+      "z": 1
+    }
+  ]
+}
