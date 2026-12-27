@@ -150,6 +150,22 @@ attic-lit-2 air
 attic-lit-3 air
 attic-lit-4 air
 cloud-shade air
+cottage-far place
+cottage-far-shade-0 flat
+cottage-far-shade-1 flat
+cottage-far-shade-2 flat
+cottage-far-shade-3 flat
+cottage-far-shade-4 flat
+cottage-far-shade-5 flat
+cottage-far-shade-6 flat
+cottage-near place
+cottage-near-shade-0 flat
+cottage-near-shade-1 flat
+cottage-near-shade-2 flat
+cottage-near-shade-3 flat
+cottage-near-shade-4 flat
+cottage-near-shade-5 flat
+cottage-near-shade-6 flat
 fall-leaf-dusk sprig
 fall-leaf-pale sprig
 farm-hills background across 1500 - : drawn open hills
