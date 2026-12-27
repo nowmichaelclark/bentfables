@@ -2069,6 +2069,10 @@ soft-tree-25 plant
 soft-tree-262 plant
 soft-tree-467 plant
 soft-wood place
+soil-bank-1 flat
+soil-bank-2 flat
+soil-bank-3 flat
+soil-bank-4 flat
 sore-back-man cut right
 sousaphone-player cut front
 southwester-man cut right
