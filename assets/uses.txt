@@ -1322,6 +1322,15 @@ nest-parent-air air front
 nest-place place
 nest-wait-one perch right
 nest-wait-two perch right
+nestcup-left flat
+nestcups place
+nestegg flat
+neststraw sprig
+neststraw-shade flat
+nestthread flat
+nestwet-1 flat
+nestwet-2 flat
+nestwet-3 flat
 net-drop air
 net-mender ground right
 newfoundland ground left

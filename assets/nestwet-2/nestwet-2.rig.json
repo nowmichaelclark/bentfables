@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "nestwet-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        240.0,
+        190.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
