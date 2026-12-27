@@ -1510,6 +1510,7 @@ raft-boys float front
 rag-doll item
 ragweed plant
 rail-gate place
+rainhang flat
 ram ground left
 ratsnake ground right
 rattlesnake ground right
