@@ -157,23 +157,24 @@ class Shot:
         for i,Z in enumerate(Zs):
             dmin=max(Z-o.s(o.b),1.2 if o.n==1 else 2.3); kind="far" if dmin>8 else "big" if Z<end-1.2 or Z<end+1.6 and rr.random()<.5 else "wide"
             ppm,wide,_=KINDS[kind]; who=f"{name}{o.n}-{i}"; sh=rr.uniform(-.5,.5)*min(wide/ppm,2.6); fl=rr.random()<.5; tall=rr.uniform(.92,1.08)
-            ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1330]
+            ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1460]
             pick=rr.choice((1,2,3) if kind=='big' else (1,2))
             # the same leaf must not stand behind itself: another bank than in the last rows, and another place along it
             m=wide/ppm; s_=-1 if fl else 1; mid=lambda sh: sh-(PAN*Z/o.F if o.n==1 else 0)
-            if kind!="far": sh=r2.uniform(-.75,.75)+sh-mid(sh)  # a bank goes on as its own mirror: keep its ends (3 m to each side) out of the near picture
             late=[q[0] for q in used[-(2 if kind=="big" else 1):] if q[0][0]==kind]
             if (kind,pick) in late: pick=r2.choice([q for q in ((1,2,3) if kind=="big" else (1,2)) if (kind,q) not in late] or [pick])
             for _ in range(80):
-                if not any(q==(kind,pick) and s2==s_ and Z-z2<(3.4 if kind!="far" else 12) and abs((mid(sh)-c2+m/2)%m-m/2)<(.45 if kind!="far" else 1.0) for q,z2,c2,s2 in used): break
-                sh=r2.uniform(-.75,.75)+sh-mid(sh) if kind!="far" else r2.uniform(-.5,.5)*m
+                if not any(q==(kind,pick) and s2==s_ and Z-z2<(3.4 if kind!="far" else 12) and abs((mid(sh)-c2+m/2)%m-m/2)<(.6 if kind!="far" else 1.0) for q,z2,c2,s2 in used): break
+                sh=r2.uniform(-.5,.5)*m
             used.append(((kind,pick),Z,mid(sh),s_))
-            cast(who,f"bank-{kind}-{pick}",-Z,True,**kw)
-            show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
             turned=PAN if o.n==1 else 0  # the eye has turned by PAN before it walks: the rows grow from the middle of that picture, as the trees do
-            def f(t):
-                x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm; return 1440+turned-o.px(t)+(sh-turned*Z/o.F-x)*o.F/d,H+o.F*(h-o.g(Z)+low)/d,-k if fl else k,k*tall
-            track(who,ts,f)
+            # `run` goes on as a mirror, and that makes masks in the leaves. So near rows are plain copies side by side: their ends fit. thin() takes out what no frame shows
+            for c_ in (0,) if kind=="far" else range(-4,5):
+                w_=who if c_==0 else f"{who}{'abcdefgh'[c_+4 if c_<0 else c_+3]}"; cast(w_,f"bank-{kind}-{pick}",-Z,kind=="far",**kw)
+                show(w_,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
+                def f(t,c_=c_):
+                    x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm; return 1440+turned-o.px(t)+(sh+c_*m-turned*Z/o.F-x)*o.F/d,H+o.F*(h-o.g(Z)+low)/d,-k if fl else k,k*tall
+                track(w_,ts,f)
     def g(o,Z):
         """the ground: flat where he walks, then a hollow, a low rise, and the slope far behind"""
         e=o.s(o.b); return ground(Z)-.20*math.exp(-((Z-e-9.2)/1.5)**2)+.16*math.exp(-((Z-e-12.2)/1.8)**2)
@@ -353,7 +354,7 @@ def soil(o,X0,Z0,deep,seed):
     rr=random.Random(seed); rows=[z for z in sorted(o.Z) if abs(z-Z0)<=deep/2+.05]
     for i,Zr in enumerate(rows):
         n=rr.choice((1,2,3,4)); fl=rr.random()<.5; Z=Zr-.03; mid=1-abs(Zr-Z0)/(deep/2+.05)*.35; X=X0+rr.uniform(-.28,.28); who=f"g{o.n}-{seed}-{i}"
-        ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1330]
+        ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1460]
         if not ts: continue
         cast(who,f"soil-bank-{n}",-Z,**({"inside":MASK} if o.n==1 else {})); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b); wide=rr.uniform(1.0,1.3)*mid; tall=rr.uniform(.92,1.05)
         def f(t):
