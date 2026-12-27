@@ -89,6 +89,17 @@ What failed:
 - A pose in mid-step that stands still (the first fox).
 - A key for each flake in each second. Keep a scene file near 1 MB.
 
+## What the scenes with people taught (B-055)
+
+- **One adult, large, and one small thing beside them.** A phone must show both.
+- **The cause is in the photo.** A pony puts a hoof down, and the scale on the cart swings. Look at full size first: at the grindstone, a hand turns the crank.
+- **Plain cuts, and a camera that stands still.** A camera that wanders hides the event.
+- **Real people stay as they are in their photo.** Nothing of them moves, and nothing added touches them. A real child is never moved.
+- **Bend small pieces of the photo in steps** for a breath, an ear or a lid. The rest does not flicker.
+- **Do not use the ground of a background photo as a floor.** Build the ground in rows.
+- **Water that we make** is as soft and as grainy as the print, with an uneven edge. The drop comes from a photo.
+- **What failed:** a slow start without a face, and an event of a few pixels. A pale outline round a cut piece, and an even bright line round a drop.
+
 ## The scale (D40)
 
 A mark is the sum of five marks from 0 to 2:
