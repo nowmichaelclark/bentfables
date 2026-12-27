@@ -634,6 +634,53 @@ dory-boat float left
 double-bass-player ground front
 dove perch left
 dovecote cut front
+doze-chest-1 flat
+doze-chest-2 flat
+doze-chest-3 flat
+doze-chest-4 flat
+doze-chest-5 flat
+doze-chest-6 flat
+doze-chest-7 flat
+doze-chest-8 flat
+doze-chest-9 flat
+doze-ear-left flat
+doze-ear-right flat
+doze-head flat
+doze-lid-1 flat
+doze-lid-2 flat
+doze-lid-3 flat
+doze-lid-4 flat
+doze-lid-5 flat
+doze-lid-6 flat
+doze-neck-00 flat
+doze-neck-01 flat
+doze-neck-02 flat
+doze-neck-03 flat
+doze-neck-04 flat
+doze-neck-05 flat
+doze-neck-06 flat
+doze-neck-07 flat
+doze-neck-08 flat
+doze-neck-09 flat
+doze-neck-10 flat
+doze-neck-11 flat
+doze-neck-12 flat
+doze-nose-1 flat
+doze-nose-2 flat
+doze-nose-3 flat
+doze-nose-4 flat
+doze-nose-5 flat
+doze-nose-6 flat
+doze-place place
+doze-side-1 flat
+doze-side-2 flat
+doze-side-3 flat
+doze-side-4 flat
+doze-side-5 flat
+doze-side-6 flat
+doze-side-7 flat
+doze-side-8 flat
+doze-side-9 flat
 dragon ground left
 dragon-kettle item
 dragonfly air front

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "doze-neck-06",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        408,
+        546
+      ],
+      "at": [
+        408,
+        546
+      ],
+      "z": 1
+    }
+  ]
+}
