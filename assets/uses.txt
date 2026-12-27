@@ -1861,7 +1861,13 @@ skull item
 skull-cigar cut front-right
 skunk-chin flat
 skylark ground left
+sleeper-glow flat
+sleeper-place place
 sleeper-small-bed ground front
+sleeper-stone flat
+sleeper-wisp-1 air
+sleeper-wisp-2 air
+sleeper-wisp-3 air
 sleigh wheels left
 slicker ground front
 slicker-child ground front
