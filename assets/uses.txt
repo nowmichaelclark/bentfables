@@ -2055,10 +2055,6 @@ snow-bunting ground right
 snowblob flat
 snowbough sprig
 snowbough-white flat
-snowclump-1 flat
-snowclump-2 flat
-snowclump-3 flat
-snowclump-4 flat
 snowfall-far-1 flat
 snowfall-far-2 flat
 snowfall-mid-1 flat
@@ -2090,10 +2086,6 @@ snowleaf-3 flat
 snowpowder-1 flat
 snowpowder-2 flat
 snowpowder-3 flat
-snowtwig sprig
-snowtwig-white-1 flat
-snowtwig-white-2 flat
-snowtwig-white-3 flat
 snowwood place
 snowwood-1 flat
 snowwood-2 flat

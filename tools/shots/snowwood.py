@@ -9,12 +9,10 @@ rows of leaf banks (rows.py), the trunks of the walk, and `walk-wood-2` behind.
 - `snowwood-1` to `-5`: only the snow, each one a little more than the last. It
   lies where it would lie: on the upper edges and the bright upper sides of the
   leaves, first far away, then near. Dark gaps stay. Its patches and its grain
-  are those of thin.jpg (real thin snow on leaves). The trunks get a thin line
+  are those of middle.jpg, slope.jpg and near.jpg (real thin snow on leaves). The trunks get a thin line
   on the left side only.
-- `snowtwig`: a hemlock branch, cut out of twig.jpg. `snowtwig-white-1` to `-3`:
-  more and more snow on its needles, with the grain of pads.jpg (real snow on a
-  hemlock). `snowpowder-1` to `-3`: crumbs in the tones of that snow.
-- `snowclump-1` to `-4`: pieces of that snow that fall as a whole.
+- `snowpowder-1` to `-3`: crumbs of falling snow in the tones of pads.jpg (real
+  snow on a hemlock).
 - `snowfall-far`, `-mid`, `-near`, `-1` and `-2`: sheets of the flakes of `icy-snow-*`.
 - `snowblob`: one falling flake of `icy-snow-near-1`, larger. `snowleaf`: a leaf of
   the library near the eye, `snowleaf-1` to `-3`: the snow on it.
@@ -64,7 +62,15 @@ def soft(a, r):
 def part(name):
     d = ROOT / "assets" / name
     p = json.loads((d / f"{name}.rig.json").read_text())["parts"][0]
-    return Image.open(d / p["file"]).convert("LA"), p["pin"]
+    img = Image.open(d / p["file"]).convert("LA")
+    if name == "walk-tree-158":  # the upper piece of this trunk stands 5 pixels aside of the lower one, at row 2852: join them
+        q, n = np.asarray(img).copy(), 2852
+        for r in range(n):
+            q[r] = np.roll(q[r], -round(5 * max(0, 1 - (n - r) / 700)), 0)
+        w = (np.arange(40) / 40)[:, None, None]
+        q[n - 40 : n] = q[n - 40 : n] * (1 - w) + q[n : n + 40][::-1] * w
+        img = Image.fromarray(q, "LA")
+    return img, p["pin"]
 
 
 def down(a, n):
@@ -103,8 +109,10 @@ class Page:
         if kind == 1:  # the ground goes up and down
             m = (x - px + np.arange(img.width) - 1440) * dist / F
             up = hill(m, dist) * F / dist
-            q = np.asarray(img)
-            row = np.clip(np.arange(img.height)[:, None] + np.round(up).astype(int), 0, img.height - 1)
+            more = int(np.abs(up).max()) + 2  # room above, so that no row gets a straight upper edge
+            q = np.pad(np.asarray(img), ((more, 0), (0, 0), (0, 0)))
+            y -= more
+            row = np.clip(np.arange(q.shape[0])[:, None] + np.round(up).astype(int), 0, q.shape[0] - 1)
             img = Image.fromarray(q[row, np.arange(img.width)[None, :]], "LA")
         x0, y0 = round(x - px) + M, round(y - pin[1] * k) + M
         a0, b0, a1, b1 = max(0, x0), max(0, y0), min(s.g.shape[1], x0 + img.width), min(s.g.shape[0], y0 + img.height)
@@ -183,9 +191,9 @@ def wood():
 
 
 # The real snow: (photo, x0, y0, x1, y1 of it, width and height on the stage, middle x, upper y, turned over)
-REAL = [("middle", 0, 40, 1536, 560, 1900, 400, 480, 735, 0), ("middle", 0, 40, 1536, 560, 1900, 400, 2300, 735, 1), ("slope", 0, 1560, 1230, 2048, 1700, 420, 1400, 1010, 1),
-        ("middle", 0, 200, 1536, 640, 1750, 500, 420, 1090, 1), ("middle", 0, 200, 1536, 640, 1750, 500, 2250, 1090, 0), ("slope", 0, 1560, 1230, 2048, 1500, 540, 300, 1400, 0), ("slope", 0, 1560, 1230, 2048, 1500, 540, 2560, 1430, 1),
-        ("middle", 0, 1300, 1536, 2048, 1250, 640, 260, 1640, 0), ("middle", 0, 1300, 1536, 2048, 1250, 640, 2480, 1640, 1), ("near", 60, 0, 2048, 1536, 1240, 950, 1560, 1290, 0)]
+REAL = [("middle", 0, 30, 1536, 250, 1700, 210, 460, 850, 0), ("middle", 0, 30, 1536, 250, 1700, 210, 2250, 850, 1), ("slope", 40, 1660, 1200, 2048, 1500, 330, 1400, 940, 1), ("slope", 0, 1700, 1230, 2048, 1500, 300, 260, 1000, 0), ("slope", 0, 1700, 1230, 2048, 1500, 300, 2640, 1000, 1),
+        ("slope", 0, 1560, 1230, 2048, 1650, 470, 1180, 1130, 0), ("slope", 60, 1600, 1230, 2048, 1650, 480, 2380, 1160, 1), ("slope", 0, 1560, 1230, 2048, 1800, 640, 180, 1230, 1), ("slope", 0, 1560, 1230, 2048, 1800, 640, 2700, 1400, 0),
+        ("middle", 0, 1300, 1536, 2048, 1250, 640, 260, 1640, 0), ("middle", 0, 1300, 1536, 2048, 1250, 640, 2480, 1640, 1), ("middle", 100, 1300, 1536, 2048, 1200, 660, 1000, 1610, 1), ("middle", 0, 1300, 1430, 2048, 1200, 660, 1900, 1610, 0), ("near", 130, 480, 2048, 1536, 1200, 655, 1725, 1338, 0)]
 # plants that were not there before the snow: (photo, x0, y0, x1, y1, and where the snow comes from that covers them)
 COVER = [("middle", 560, 1560, 900, 1890, -310, -20), ("middle", 1150, 1230, 1480, 1530, -330, 260), ("middle", 1230, 1880, 1420, 2048, -420, -150)]
 
@@ -227,16 +235,13 @@ def snow(p):
     rng = np.random.default_rng(4)
     h, w = p.g.shape
     broad = np.asarray(Image.fromarray(rng.uniform(0, 255, (h // 70, w // 130)).astype("uint8")).resize((w, h), Image.Resampling.BICUBIC), float) / 255
-    # edges and stems of leaves that look out of the snow, here and there
-    ridge = np.clip((soft(p.g, 1) - soft(p.g, 11)) / 26 - 0.35, 0, 1) * np.clip((broad - 0.45) / 0.2, 0, 1) * np.clip((p.dist < 9).astype(float), 0, 1)
-    ridge = np.clip((soft(ridge, 1) - 0.34) / 0.14, 0, 1)
     line3 = np.sort(p.take[behind & (p.floor > 0.5)][::7])
     deep = np.clip((p.dist - 3) / 9, 0, 1)
     haze = 0.42 * (1 - np.exp(-np.clip(p.dist - 4, 0, None) / 26))
     tone = 200 * np.clip(rel, 0, 1.14) * (0.72 + 0.28 * p.lit)
     tone = tone * (1 - 0.30 * haze) + 176 * 0.30 * haze
     first = 0.55 * p.take + 0.25 * sure + 0.35 * broad  # on the leaves
-    later = 0.62 * sure + 0.16 * p.take + 0.36 * broad - 0.10 * ridge  # then as in the photos
+    later = 0.62 * sure + 0.16 * p.take + 0.36 * broad  # then as in the photos
     out = []
     for n, (show, back) in enumerate(zip(SHOW, FAR)):
         mix_ = (0.0, 0.35, 0.75, 1.0, 1.0)[n]
@@ -247,7 +252,7 @@ def snow(p):
         al = np.clip((v - cut) / 0.13 + 0.3, 0, 1)
         if n == 4:
             al = np.maximum(al, np.clip(sure * 1.5 - 0.1, 0, 1))
-        al = np.where(leaf, al * (1 - 0.85 * ridge), 0)
+        al = np.where(leaf, al, 0)
         al = np.where(trunk, np.clip((p.take - (0.62 - 0.07 * n)) / 0.16, 0, 1) * (0.25 + 0.17 * n), al)
         # the wood far behind gets softer and paler
         veil = soft(p.g, 1 + 1.1 * n) * (1 - 0.10 * (n + 1)) + 172 * 0.10 * (n + 1)
@@ -264,37 +269,9 @@ def inside(shape, pts, r):
     return soft(np.asarray(m, float) / 255, r)
 
 
-def branch():
-    a = np.asarray(Image.open(SRC / "twig.jpg").convert("L"), float)[:1800, :1140]
-    k = 2.926
-    keep = inside(a.shape, [(x * k, y * k) for x, y in ((-9, -9), (236, -9), (246, 60), (205, 140), (290, 185), (296, 215), (255, 300), (350, 340), (345, 395), (384, 520), (355, 570), (150, 615), (60, 520), (-9, 470))], 4)
-    back = soft(np.maximum(a, 120), 40)
-    al = np.clip((back * 0.70 - a) / 26, 0, 1) * keep
-    g = 12 + np.clip(a - 20, 0, 90) * 0.62
-    save("snowtwig", Image.merge("LA", (Image.fromarray(np.clip(g, 0, 255).astype("uint8")), Image.fromarray((al * 255).astype("uint8")))), (0, 610))
-    # a thin snow on the upper sides of the needles, in two steps
-    white = np.asarray(Image.open(SRC / "pads.jpg").convert("L"), float)
-    u = soft(np.clip(al - down(al, 9), 0, 1), 2) + 0.5 * np.clip(soft(al, 9) - 0.35, 0, 1)
+def powder():
     rng = np.random.default_rng(3)
-    lump = np.asarray(Image.fromarray((rng.uniform(0, 255, (60, 38))).astype("uint8")).resize((a.shape[1], a.shape[0]), Image.Resampling.BICUBIC), float) / 255
-    real = white[420:760, 120:430]  # the grain of the snow, laid side by side and turned over, so that no seam is seen
-    real = np.tile(np.block([[real, real[:, ::-1]], [real[::-1], real[::-1, ::-1]]]), (3, 2))[: a.shape[0], : a.shape[1]]
-    for n, cut in ((1, 0.62), (2, 0.40), (3, 0.36)):
-        q = np.clip((u * 0.9 + 0.5 * lump - cut) / 0.12, 0, 1) * np.clip(soft(al, 2) * 2, 0, 1)
-        if n == 3:  # a heavy load: the snow stands up over the needles
-            high = q.copy()
-            for k in range(3, 14, 2):
-                high = np.maximum(high, np.vstack([q[k:], np.zeros((k, q.shape[1]))]))
-            q = np.clip((soft(high, 3) - 0.46) / 0.2, 0, 1)
-        shade = np.clip(q - np.vstack([q[14:], np.zeros((14, q.shape[1]))]), 0, 1)  # darker at its lower edge
-        s = 150 + 52 * lump + 1.0 * (real - soft(real, 14)) - 84 * soft(shade, 4)
-        save(f"snowtwig-white-{n}", Image.merge("LA", (Image.fromarray(np.clip(s, 0, 255).astype("uint8")), Image.fromarray((np.round(q * 15) * 17).astype("uint8")))), (0, 610))
-        if n == 3:
-            for c, (x0, y0, x1, y1) in enumerate(((470, 1020, 830, 1300), (180, 1050, 480, 1420), (760, 1240, 1080, 1560), (440, 520, 800, 740)), 1):
-                gy, gx = np.mgrid[0 : y1 - y0, 0 : x1 - x0]
-                far = np.hypot((gx - (x1 - x0) / 2) / ((x1 - x0) / 2), (gy - (y1 - y0) / 2) / ((y1 - y0) / 2)) + 0.35 * (lump[y0:y1, x0:x1] - 0.5)
-                m = np.maximum(q[y0:y1, x0:x1], 0.9 * np.clip((0.62 - far) / 0.1, 0, 1)) * np.clip((0.95 - far) / 0.12, 0, 1)
-                save(f"snowclump-{c}", Image.merge("LA", (Image.fromarray(np.clip(s[y0:y1, x0:x1], 0, 255).astype("uint8")), Image.fromarray((m * 255).astype("uint8")))), ((x1 - x0) / 2, (y1 - y0) / 2))
+    white = np.asarray(Image.open(SRC / "pads.jpg").convert("L"), float)
     # powder: small crumbs with the light of that snow, many in the middle and few outside
     snowy = np.tile(white[420:760, 120:430], (2, 2))
     for n in (1, 2, 3):
@@ -333,15 +310,17 @@ def leaf():
     rng = np.random.default_rng(8)
     lump = np.asarray(Image.fromarray(rng.uniform(0, 255, (9, 14)).astype("uint8")).resize(img.size, Image.Resampling.BICUBIC), float) / 255
     # the grains: snow of near.jpg that gets thin, as it is there. The veins and the edge of the leaf stay free
-    near = np.asarray(Image.open(SRC / "near.jpg").convert("L"), float)[820 : 820 + a.shape[0], 330 - 330 : 330 - 330 + a.shape[1]]
+    near = np.asarray(Image.open(SRC / "near.jpg").convert("L"), float)[930:1170, 600:1020]
+    near = np.block([[near, near[:, ::-1]], [near[::-1], near[::-1, ::-1]]])
+    near = np.tile(near, (2, 2))[: a.shape[0], : a.shape[1]]
     near = near / np.maximum(soft(near, 60), 40)
     vein = np.clip((soft(g, 1.5) - soft(g, 9)) / 14, 0, 1)
     rim = np.clip((0.97 - soft(al, 7)) / 0.3, 0, 1)
     grain = near - soft(near, 3)
-    t = 0.55 * lump + 2.2 * grain + 0.5 * (soft(near, 3) - 1) - 0.30 * vein - 0.42 * rim
+    t = 0.80 * lump + 1.5 * grain + 0.5 * (soft(near, 3) - 1) - 0.34 * vein - 0.30 * rim
     line = np.sort(t[al > 0.5])
-    for n, show in enumerate((0.10, 0.36, 0.64), 1):
-        q = np.clip((t - line[int(len(line) * (1 - show))]) / 0.10, 0, 1) * al
+    for n, show in enumerate((0.10, 0.36, 0.60), 1):
+        q = np.clip((t - line[int(len(line) * (1 - show))]) / 0.42, 0, 1) * al
         s = 196 * np.clip(near, 0.7, 1.2)
         save(f"snowleaf-{n}", Image.merge("LA", (Image.fromarray(np.clip(s, 0, 240).astype("uint8")), Image.fromarray((np.round(q * 15) * 17).astype("uint8")))), pin)
 
@@ -368,7 +347,7 @@ def falling():
 def main():
     falling()
     leaf()
-    branch()
+    powder()
     p = wood()
     save("snowwood", Image.fromarray(np.clip(p.g, 0, 255).astype("uint8")), (M, M))
     for n, (g, a) in enumerate(snow(p), 1):

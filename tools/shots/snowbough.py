@@ -94,8 +94,11 @@ def main():
     snow = np.block([[snow, snow[:, ::-1]], [snow[::-1], snow[::-1, ::-1]]])
     snow = np.tile(snow, (6, 3))[:h, :w]
     fine = snow - soft(snow, 12)
-    up = soft(np.clip(al - down(al, 7), 0, 1), 1)
-    q = np.clip((up + 0.6 * soft(al, 7) + 0.8 * lump + fine / 60 - 1.12) / 0.16, 0, 1) * np.clip(soft(al, 2) * 1.6, 0, 1)
+    # it sits on top of the thicker twigs and of the dense sprays, in single caps
+    thick = np.clip((soft(al, 6) - 0.42) / 0.2, 0, 1)
+    top = np.clip(np.vstack([al[4:], np.zeros((4, w))]) - 0.75 * down(al, 7), 0, 1)
+    q = soft(top * thick, 2.0) * np.clip((lump - 0.40) / 0.18, 0, 1)
+    q = np.clip((q + np.clip(fine, -16, 16) / 110 - 0.20) / 0.30, 0, 1)
     save("snowbough-white", Image.merge("LA", (Image.fromarray(np.clip(168 + 1.4 * fine + 20 * lump, 0, 255)[:, ::-1].astype("uint8")), Image.fromarray((np.round(q[:, ::-1] * 15) * 17).astype("uint8")))), pin)
     for n, pts in enumerate(HEAPS, 1):
         m = Image.new("L", (w * 2, h * 2), 0)
@@ -104,7 +107,8 @@ def main():
         m = np.clip((m + np.clip(fine, -14, 14) / 90 - 0.60) / 0.14, 0, 1)  # an edge as rough as the snow
         ys, xs = np.nonzero(m > 0.05)
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-        t = np.clip(a[y0:y1, x0:x1], 0, 255) * 0.86 + 6
+        near_ = a[y0:y1, x0:x1]
+        t = np.clip(172 + (soft(near_, 5) - 178) * 1.35 + (near_ - soft(near_, 5)) * 1.5, 20, 238)
         base = [p for p in pts if p[1] > (y0 + y1) / 2] or pts
         px, py = np.mean([p[0] for p in base]), np.mean([p[1] for p in base])
         img = Image.merge("LA", (Image.fromarray(t[:, ::-1].astype("uint8")), Image.fromarray((m[y0:y1, x0:x1][:, ::-1] * 255).astype("uint8"))))
