@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fern-mid-08",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        102,
+        729
+      ],
+      "at": [
+        102,
+        729
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fern-tall-06",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        226,
+        1078
+      ],
+      "at": [
+        226,
+        1078
+      ],
+      "z": 1
+    }
+  ]
+}
