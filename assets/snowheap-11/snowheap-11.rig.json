@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "snowheap-11",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        315.9,
+        265.5
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
