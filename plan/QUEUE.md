@@ -1,6 +1,6 @@
 # The queue
 
-Updated: 2026-12-27 (the scenes with people: B-055 and B-056). Write this
+Updated: 2026-12-27 (the quiet scenes: B-053 to B-056). Write this
 file again each time. One line for each row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -11,7 +11,7 @@ kurd-man and tried it. His notes became B-024 to B-027, now done.
 
 ## Next session
 
-- **The quiet scenes** (D44, D45) run until Mikey says stop. One thread does B-053 and then B-054. The other does B-056 and then B-055. A conductor thread marks each scene and sends Mikey the good ones.
+- **The quiet scenes** (D44, D45) run until Mikey says stop. One thread does B-053 and B-054 together. The other does B-056 and then B-055. A conductor thread marks each scene and sends Mikey the good ones.
 - The tools of D41 are all in the app (B-041 to B-052, `app-tools.md`).
 - **The short scenes** (`scenes/shot-*`, 241 of them) are opened and changed with `scenes.md`, and judged with `tools/shots/README.md`. Next there: lift the shots under 8.5, and put the shots of s2 and s6 to s10 on the beat (`bent scene beat snap`). New scenes can start now, in small sets made with the app's own tools.
 - Mikey gives marks and notes on the Board page. Read them with `bent board notes`.
@@ -34,7 +34,7 @@ The four avenues of the quiet scenes (D44). Two at once, at most. Only B-056 cha
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-053 | Quiet scenes: forest and weather | the default, medium | **ready** |
+| B-053 | Quiet scenes: forest and weather | the default, medium | **in work**: new scenes follow until Mikey says stop |
 | B-056 | New material: calm people, plants for the front, resting animals, the backs of hands | the default, medium | the figures are in, waiting on Mikey for sounds |
-| B-054 | Quiet scenes: water and birds | the default, medium | waiting on B-053 |
+| B-054 | Quiet scenes: water and birds | the default, medium | **in work**, in the same thread as B-053 |
 | B-055 | Quiet scenes: everyday people | the default, medium | **in work**: about 40 scenes are in, new ones follow |

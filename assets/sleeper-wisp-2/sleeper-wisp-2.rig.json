@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sleeper-wisp-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        208,
+        279
+      ],
+      "at": [
+        208,
+        279
+      ],
+      "z": 1
+    }
+  ]
+}

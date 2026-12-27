@@ -42,13 +42,23 @@ guitar player, a preacher, a logger and a spinner.
 
 Woods, animals at rest, wind, leaves, light rain, snow
 or fog. Each one has another place, light, distance and animal. Do not
-copy the deer sample. Files: new `scenes/quiet-*.scene.json` only.
+copy the deer sample. This thread also makes the pictures for its own
+scenes, with their notices.
+
+Done, and ready to watch: the newest are the skunk film (`quiet-mephitis`) and
+the first rain. Also the snail, the ratsnake in the leaves and the millipede on the moss.
+
+Open: Mikey's word on `quiet-mephitis`, made again after his notes. Until then
+its look does not change. Then new subjects, one at a time.
 
 ## B-054 Quiet scenes: water and birds
 
 Scenes at a marsh, a pond, a creek or the sea, with wading birds,
-frogs, fish or turtles. Do not copy the heron sample. It follows B-053
-in the same thread. Files: new `scenes/quiet-*.scene.json` only.
+frogs, fish or turtles. Do not copy the heron sample. The same thread as
+B-053 does it, and changes between the two.
+
+Done, and ready to watch: the newest are the busy wren (`quiet-wren-busy`) and the
+thrush that drinks (`quiet-thrush-drinks`).
 
 ## B-055 Quiet scenes: everyday people
 

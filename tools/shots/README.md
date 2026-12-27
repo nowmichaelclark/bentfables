@@ -89,6 +89,17 @@ What failed:
 - A pose in mid-step that stands still (the first fox).
 - A key for each flake in each second. Keep a scene file near 1 MB.
 
+## What the later nights taught (B-053, B-054, B-057)
+
+- **Look for a photo set:** one animal, one place, one hour, several poses. iNaturalist has many, with a licence for each photo. A plain cut between two real poses beats a joint.
+- **Stretch between two photos** (`stretch.py`) only when the pose is nearly the same. Else use a cut.
+- **A long body goes on one path.** Each part follows the part before it (`ratsnake.py`, `millipede.py`). So nothing slides.
+- **Ground in rows of leaves** (`rows.py`), small at the back and large in front. Mikey saw the photo floor behind the skunk. Do not use one.
+- **Water is real water.** `rain.py` takes from a photo only what a bead does to the light. Put dark behind a drop that hangs.
+- **One event, once,** after a long wait. Waterfalls and most plants stay still.
+- **Measure the whole video,** frame by frame. It finds the ghost frame that stills do not show. At a cut, use a step and no short fade.
+- **What failed:** an opened mouth, a leaf that is half clear, a pale thing behind the subject, and half a photo made whole with a mirror. Many small pieces draw slowly. Bake what stands still into one picture.
+
 ## What the scenes with people taught (B-055)
 
 - **One adult, large, and one small thing beside them.** A phone must show both.
