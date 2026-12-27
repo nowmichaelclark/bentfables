@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "team-breath-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -22,
+        -2
+      ],
+      "at": [
+        -22,
+        -2
+      ],
+      "z": 1
+    }
+  ]
+}
