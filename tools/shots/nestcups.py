@@ -79,6 +79,12 @@ def cups(a):
     raw = tone(a)
     gy, gx = np.mgrid[0 : a.shape[0], 0 : a.shape[1]].astype(float)
     raw *= 1 - 0.16 * np.clip(1.25 - np.hypot((gx - 845) / 200, (gy - 950) / 200), 0, 0.6) / 0.6  # the closed cup is white: keep it behind the open one
+    burnt = np.asarray(Image.fromarray((np.clip((a - 236) / 14, 0, 1) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(9)), float) / 255
+    burnt *= np.hypot((gx - 845) / 220, (gy - 950) / 220) < 1
+    skin = bilinear(raw, 850 + (gx - 845) * 0.55, 1030 + (gy - 800) * 0.55)
+    low = np.asarray(Image.fromarray(np.clip(skin, 0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(14)), float)
+    ball = 1 - 0.20 * np.clip(np.hypot((gx - 800) / 220, (gy - 900) / 220), 0, 1) ** 2
+    raw = raw * (1 - burnt) + (raw * ball + (skin - low) * 0.5) * burnt
     egg = mask(a.shape, EGG, 0.8)
     save("nestegg", la(raw[596:738, 260:410], egg[596:738, 260:410] * 255), (335 - 260, 666 - 596))
     # the hole: dark, and one more egg low in it (the lower egg of the photo, turned)
@@ -96,7 +102,7 @@ def cups(a):
     m = np.clip(mask(a.shape, EGG, 1.6) * 2, 0, 1)
     wide = mask(a.shape, EGG, 7)  # at the wall of the cup the light fades into the hole
     m = np.maximum(m, np.clip(wide * 1.9, 0, 1) * np.clip((650 - gy + (330 - gx) * 0.8) / 40, 0, 1))
-    m = np.maximum(m, np.clip(wide * 6, 0, 1) * e * np.clip((gy - 690) / 15, 0, 1) * np.clip((392 - gx) / 20, 0, 1))
+    m = np.maximum(m, np.clip((mask(a.shape, EGG, 14) - 0.06) * 6, 0, 1) * e * np.clip((gy - 690) / 15, 0, 1) * np.clip((392 - gx) / 20, 0, 1))
     out = raw * (1 - m) + hole * m
     save("nestcups", Image.fromarray(np.clip(out, 0, 255).astype("uint8")), (a.shape[1] / 2, a.shape[0] / 2))
     c = mask(a.shape, CUP, 5)
