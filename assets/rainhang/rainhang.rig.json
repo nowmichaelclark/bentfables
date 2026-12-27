@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rainhang",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        154.0,
+        6.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rainbank-wet-1",
+  "parts": [
+    {
+      "name": "leaves",
+      "file": "parts/leaves.png",
+      "pin": [
+        1500.0,
+        1380.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
