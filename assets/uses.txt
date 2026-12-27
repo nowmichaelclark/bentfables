@@ -1510,6 +1510,7 @@ raft-boys float front
 rag-doll item
 ragweed plant
 rail-gate place
+rainhang flat
 ram ground left
 ratsnake ground right
 rattlesnake ground right
@@ -1688,6 +1689,38 @@ shrugging-man ground front
 side-chair item
 sign-board place
 signpost place
+sill-drop flat
+sill-place place
+sill-wet-01 flat
+sill-wet-02 flat
+sill-wet-03 flat
+sill-wet-04 flat
+sill-wet-05 flat
+sill-wet-06 flat
+sill-wet-07 flat
+sill-wet-08 flat
+sill-wet-09 flat
+sill-wet-10 flat
+sill-wet-11 flat
+sill-wet-12 flat
+sill-wet-13 flat
+sill-wet-14 flat
+sill-wet-15 flat
+sill-wet-16 flat
+sill-wet-17 flat
+sill-wet-18 flat
+sill-wet-19 flat
+sill-wet-20 flat
+sill-wet-21 flat
+sill-wet-22 flat
+sill-wet-23 flat
+sill-wet-24 flat
+sill-wet-25 flat
+sill-wet-26 flat
+sill-wet-27 flat
+sill-wet-28 flat
+sill-wet-29 flat
+sill-wet-30 flat
 silo place
 sitting-jumper air front
 skater ground right
