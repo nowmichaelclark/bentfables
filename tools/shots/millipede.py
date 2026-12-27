@@ -159,7 +159,7 @@ def body():
     crop(parts, d, "head", head, al, (330 - 14, 200), 300)
     for i, (line, wide) in enumerate(zip(FEELERS, ([7, 9.5, 9, 8.5], [6, 8, 8, 7])), 1):
         g, m_, pin = tube(b, line, wide, NEAR, False)
-        crop(parts, d, f"feeler{i}", g * 1.3 + 14, m_, pin, 302 if i == 1 else 10, "head", ((line[0][0] - AXIS[0]) * NEAR + 14, (line[0][1] - AXIS[1]) * NEAR))
+        crop(parts, d, f"feeler{i}", g * 1.12 + 6, m_, pin, 302 if i == 1 else 10, "head", ((line[0][0] - AXIS[0]) * NEAR + 14, (line[0][1] - AXIS[1]) * NEAR))
     for i in range(1, count + 1):
         c = STEP * (i - 0.5)
         x0, x1 = max(0, round(c - STEP / 2 - SOFT)), min(n, round(c + STEP / 2 + SOFT))
