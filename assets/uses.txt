@@ -1917,6 +1917,16 @@ snare-drum item
 snipe ground left
 snow-bunting ground right
 snowblob flat
+snowclump-1 flat
+snowclump-2 flat
+snowclump-3 flat
+snowclump-4 flat
+snowfall-far-1 flat
+snowfall-far-2 flat
+snowfall-mid-1 flat
+snowfall-mid-2 flat
+snowfall-near-1 flat
+snowfall-near-2 flat
 snowflake-1 air
 snowflake-3 air
 snowflake-4 air
