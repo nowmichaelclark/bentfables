@@ -9,8 +9,9 @@ London", John Thomson, 1877, Art Institute of Chicago 215529, public domain,
 - `sill-place`: the photo, cut to the stage.
 - `sill-wet-01` to `-30`: the wet line on the sill, each time a little longer: along the foot
   of the box, over the lip of the sill and down its face, in two arms. It is the sill's own grain, darker.
-- `sill-drop`: the drop of `rainhang` (the water of a round bead of rain, drawn into the shape
-  of a hanging drop), half as large, soft, with a light edge on the side of the light.
+- `sill-drop`: a drop that hangs from a berry after rain, cut out of `dropberry.jpg` (photo 175261438
+  on iNaturalist, CC0, 1536 x 2048 px), as soft as the other photo and with its grain.
+- `sill-drop-falls`: the same drop in the air: its lower half, and over it the same once more, turned over.
 """
 
 import sys
@@ -22,9 +23,12 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bee import blur  # noqa: E402
 from flax import grey, one  # noqa: E402
-from kettle import ROOT, ramp, write  # noqa: E402
+from kettle import ramp, write  # noqa: E402
 
 SRC = Path("~/.cache/bentfables/sources/walk/chairman.jpg").expanduser()
+DROP = SRC.with_name("dropberry.jpg")
+HANGS = (738, 1098, 924, 1214)  # the drop in that photo: left, top, right, foot
+BERRY = [(738, 1118), (752, 1121), (778, 1126), (800, 1118), (832, 1123), (870, 1118), (900, 1116), (924, 1116)]  # the edge of the berry above it
 W, H = 2880, 2160
 X0, Y0, WIDE = 527, 1056, 1372  # the stage in pixels of the photo
 U = W / WIDE
@@ -101,19 +105,30 @@ def main():
     for k in range(1, STEPS + 1):
         a = blur(body * ramp((k - when) / 4), 0.8) * 0.88
         one(f"sill-wet-{k:02d}", dark // 3 * 3, np.maximum(a, 0.031), (0, 0))
-    # The drop, with a clearer light edge and a brighter light in it, so that it stands out from the bricks.
-    la = Image.open(ROOT / "assets/rainhang/parts/body.png").convert("LA").resize((154, 172), Image.Resampling.LANCZOS)
-    body, a = np.asarray(la.getchannel(0), float), np.asarray(la.getchannel(1), float) / 255
-    yy, xx = np.mgrid[0:172, 0:154]
-    full = blur((np.hypot((xx - 77) / 74, (yy - 108) / 62) < 1).astype(float) + (a > 0.02), 1.0).clip(0, 1)
-    # Its light edge is only on the side of the light, at the left, and fades out toward the other side.
-    side = ramp((92 - xx + 0.25 * (yy - 100)) / 85)
-    edge = np.clip(full - blur(full, 10), 0, 1) * 1.9 * side * ramp((yy - 20) / 90)
-    lit = np.clip((body * 1.25 + 34) * (0.35 + 0.65 * a) + 200 * np.clip(edge, 0, 1), 0, 252)
-    clear = np.clip(np.maximum(np.maximum(a, 0.62 * full), np.clip(edge, 0, 1)) * (full > 0.05), 0, 1)
-    grit = np.random.default_rng(3).normal(size=lit.shape)  # as coarse as the print, in the size of the drop on the stage
-    grit = blur(grit, 5) * 5 * 9
-    one("sill-drop", (blur(lit, 4) + grit * 1.6).clip(0, 250), blur(np.pad(clear, 10), 3.5)[10:-10, 10:-10], (77, 3))
+    # The drop: a real one, that hangs from a berry. Its flat top is where it holds on.
+    berry = np.asarray(Image.open(DROP).convert("L"), float)
+    (l, t, r, b), n = HANGS, 148
+    k = n / (r - l)
+    m = round((b - t) * k)
+    pad = 10
+    box = (l - pad / k, t - pad / k, r + pad / k, b + pad / k)
+    water = np.asarray(Image.fromarray(berry.astype(np.float32)).resize((n + 2 * pad, m + 2 * pad), Image.Resampling.BICUBIC, box=box), float)
+    yy, xx = np.mgrid[0 : m + 2 * pad, 0 : n + 2 * pad]
+    u, v = (xx - pad - n / 2) / (n / 2), (yy - pad) / m
+    held = (np.interp((xx - pad) / k + l, *zip(*BERRY)) - t) * k + pad + 3  # below the berry
+    # Its outline in the photo: nearly straight at the top, round at the foot.
+    wide = np.sqrt(np.clip(1 - np.clip((v - 0.12) / 0.88, 0, 1) ** 2.3, 0, 1)) * (0.96 + 0.04 * np.clip(v / 0.12, 0, 1))
+    inside = ((np.abs(u) < wide) & (yy > held) & (v < 1)).astype(float)
+    lo2, hi2 = np.percentile(water[inside > 0], (1, 99))
+    lit = np.clip((water - lo2) / (hi2 - lo2), 0, 1) * 205 + 14
+    grit = blur(np.random.default_rng(3).normal(size=lit.shape), 5) * 45  # the grain of the print, in the size of the drop on the stage
+    one("sill-drop", (blur(lit, 3) + grit * 1.4).clip(0, 250), blur(inside, 3), (pad + n / 2, pad + 21))
+    # When it has let go it is round: the same water, and over it the same once more, turned over.
+    top = pad + 26
+    foot, seen = lit[top:], inside[top:]
+    both = np.vstack([foot[::-1] * 0.8, foot])
+    seen = np.vstack([seen[::-1], seen])
+    one("sill-drop-falls", (blur(both, 3) + blur(np.random.default_rng(4).normal(size=both.shape), 5) * 60).clip(0, 250), blur(seen, 3), (both.shape[1] / 2, both.shape[0] / 2))
     print("the wet pieces lie at", (x0, y0), "the drop hangs at", [round(v) for v in ((near(646, 886)[0] - X0) * U, (near(646, 886)[1] - Y0) * U)])
 
 
