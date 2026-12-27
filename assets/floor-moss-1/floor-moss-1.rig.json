@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "floor-moss-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        306.0,
+        296.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

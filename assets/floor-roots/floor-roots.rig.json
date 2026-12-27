@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "floor-roots",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        805.0,
+        520.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
