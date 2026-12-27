@@ -45,8 +45,8 @@ or fog. Each one has another place, light, distance and animal. Do not
 copy the deer sample. This thread also makes the pictures for its own
 scenes, with their notices.
 
-Done, and ready to watch: the newest are the skunk film (`quiet-mephitis`), the
-snail, the ratsnake in the leaves, the millipede on the moss and the first rain.
+Done, and ready to watch: the newest are the skunk film (`quiet-mephitis`) and
+the first rain. Also the snail, the ratsnake in the leaves and the millipede on the moss.
 
 Open: Mikey's word on `quiet-mephitis`, made again after his notes. Until then
 its look does not change. Then new subjects, one at a time.

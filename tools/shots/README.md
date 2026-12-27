@@ -98,7 +98,7 @@ What failed:
 - **Water is real water.** `rain.py` takes from a photo only what a bead does to the light. Put dark behind a drop that hangs.
 - **One event, once,** after a long wait. Waterfalls and most plants stay still.
 - **Measure the whole video,** frame by frame. It finds the ghost frame that stills do not show. At a cut, use a step and no short fade.
-- **What failed:** an opened mouth, a leaf that is half clear, a pale thing behind the subject, half a photo made whole with a mirror, and many small pieces that draw slowly. Bake what stands still into one picture.
+- **What failed:** an opened mouth, a leaf that is half clear, a pale thing behind the subject, and half a photo made whole with a mirror. Many small pieces draw slowly. Bake what stands still into one picture.
 
 ## What the scenes with people taught (B-055)
 
