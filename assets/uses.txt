@@ -231,8 +231,17 @@ basket-place place
 basket-stalks plant
 basket-straw plant
 basket-sun-1 air
+basket-sun-10 air
+basket-sun-11 air
+basket-sun-12 air
 basket-sun-2 air
 basket-sun-3 air
+basket-sun-4 air
+basket-sun-5 air
+basket-sun-6 air
+basket-sun-7 air
+basket-sun-8 air
+basket-sun-9 air
 basketball-player air left
 bass-player ground front
 basset-hound ground right
