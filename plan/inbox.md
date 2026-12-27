@@ -35,3 +35,4 @@ Ideas for later, one line each.
 - Fog as an effect: `fog-ground` strips that drift at some depths. The kit makes them, `bent scene effect` cannot (D41, 2026-12-23).
 - A blink as a ready move, for a figure with a `lid` part. The kit has it, `bent scene do` does not (D41, 2026-12-23).
 - A quiet scene: a flower opens its many small flowers, one ring after the other, during one minute (`bg-tithonia`). Not directly after another time-lapse (2026-12-24).
+- quiet-peas: the person stays still, and one pod slips down the heap in the bowl and comes to rest, others settle after it. Only after Mikey has answered if adults in photos may move their hands (B-055, 2026-12-27).
