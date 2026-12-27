@@ -83,3 +83,32 @@ ones now come with the scene that needs them (B-055).
 Open: Mikey says if he wants quiet nature sounds. The sources with a safe
 licence are in `inbox.md`. A scene would need a `sounds` list in
 `format.md`. Do not build sound before he answers.
+
+## B-058 The scene player in a repo of its own
+
+Mikey, 2026-12-27: "Put it in the queue for bent fables to have the player
+be it's own repo". The pictures and the scenes stay here (D46).
+
+Why: Broken Friends links the player from this repo, so a game build
+fetches the whole repo with its pictures [unverified, the main chat's
+health check of 2026-12-27: 76 MB at the version the game uses now, 1.86 GB
+at the newest; the repo was 1.74 GB that day].
+
+What the player is now: the library of this repo, `src/lib.rs` with the
+default features off (`anim`, `camera`, `format`, `grain`, `music`,
+`stage`). It uses `dlcore` from Ballad Falls. CI here builds it alone
+(`cargo clippy --lib --no-default-features`).
+
+What uses it: Broken Friends links it in `rust/Cargo.toml` at rev 20dd5d7,
+and `rust/game/src/cutscene_frame.rs` uses `grain`, `music` and `stage`.
+Its `tools/core-bump.sh` names `nowmichaelclark/bentfables` and needs the
+new address after the move.
+
+The work: a new small repo with the library and its tests, keeping the
+file format of `format.md`. The `bent` app here then depends on the new
+repo. Broken Friends moves to it in a pull request of its own. Ask Mikey
+before making the repo.
+
+Done when: the new repo builds and tests alone, the `bent` app here uses it
+with the same videos (same input, same video), and Broken Friends builds
+from it without the pictures.
