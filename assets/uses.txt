@@ -1910,12 +1910,30 @@ snapping-turtle ground right
 snare-drum item
 snipe ground left
 snow-bunting ground right
+snowblob flat
 snowflake-1 air
 snowflake-3 air
 snowflake-4 air
 snowflake-5 air
 snowflake-6 air
 snowflake-8 air
+snowleaf sprig
+snowleaf-1 flat
+snowleaf-2 flat
+snowleaf-3 flat
+snowpowder-1 flat
+snowpowder-2 flat
+snowpowder-3 flat
+snowtwig sprig
+snowtwig-white-1 flat
+snowtwig-white-2 flat
+snowtwig-white-3 flat
+snowwood place
+snowwood-1 flat
+snowwood-2 flat
+snowwood-3 flat
+snowwood-4 flat
+snowwood-5 flat
 snowy-egret ground left
 snowy-owl ground front
 sofa item
