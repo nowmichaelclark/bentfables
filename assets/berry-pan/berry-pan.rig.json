@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "berry-pan",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        71,
+        16
+      ],
+      "at": [
+        71,
+        16
+      ],
+      "z": 1
+    }
+  ]
+}

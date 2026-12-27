@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "berry-hoof-01",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -2,
+        -1
+      ],
+      "at": [
+        -2,
+        -1
+      ],
+      "z": 1
+    }
+  ]
+}
