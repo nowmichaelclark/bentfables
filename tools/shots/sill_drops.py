@@ -9,7 +9,7 @@ London", John Thomson, 1877, Art Institute of Chicago 215529, public domain,
 - `sill-place`: the photo, cut to the stage.
 - `sill-wet-01` to `-30`: the wet line on the sill, each time a little longer: along the foot
   of the box, over the lip of the sill and down its face, in two arms. It is the sill's own grain, darker.
-- `sill-drop`: the hanging drop of `rainhang`, half as large, with a clearer light edge.
+- `sill-drop`: the hanging drop of `rainhang`, half as large, soft, with a light edge on the side of the light.
 """
 
 import sys
@@ -91,17 +91,28 @@ def main():
     for way, end in ((RUN, 872), (SHORT, 790)):  # the light of the sky on the wet runs
         middle = np.interp(vy, [q[1] for q in way], [q[0] for q in way]) - 3
         dark = dark + np.exp(-(((vx - middle) / 2.6) ** 2)) * ramp((vy - 742) / 10) * ramp((end - vy) / 14) * 50 * np.clip(0.7 + 1.6 * rough, 0, 1)
+    # As soft as the photo is here, with a feathered edge and the grain of the print over it.
+    feather = cloud(60, 60)
+    body = np.clip(blur(body, 1.6) * (1 + 0.45 * feather) + 0.10 * feather * (blur(body, 6) > 0.05), 0, 1)
+    print_grain = tone(big[1300 : 1300 + y1 - y0, 60 : 60 + x1 - x0])  # the plain cloth and wall beside it
+    print_grain = (print_grain - blur(print_grain, 4)).clip(-16, 16)
+    dark = blur(dark, 1.4) + print_grain * 1.2
     for k in range(1, STEPS + 1):
-        a = body * ramp((k - when) / 3.5) * 0.86
+        a = blur(body * ramp((k - when) / 4), 0.8) * 0.88
         one(f"sill-wet-{k:02d}", dark // 3 * 3, np.maximum(a, 0.031), (0, 0))
     # The drop, with a clearer light edge and a brighter light in it, so that it stands out from the bricks.
     la = Image.open(ROOT / "assets/rainhang/parts/body.png").convert("LA").resize((154, 172), Image.Resampling.LANCZOS)
     body, a = np.asarray(la.getchannel(0), float), np.asarray(la.getchannel(1), float) / 255
     yy, xx = np.mgrid[0:172, 0:154]
     full = blur((np.hypot((xx - 77) / 74, (yy - 108) / 62) < 1).astype(float) + (a > 0.02), 1.0).clip(0, 1)
-    edge = np.clip(full - blur(full, 10), 0, 1) * 1.9 * (0.45 + 0.55 * ramp((yy - 40) / 90))
-    lit = np.clip((body * 1.25 + 34) * (0.35 + 0.65 * a) + 165 * np.clip(edge, 0, 1), 0, 252)
-    one("sill-drop", lit, np.clip(np.maximum(np.maximum(a, 0.62 * full), np.clip(edge, 0, 1)) * (full > 0.05), 0, 1), (77, 3))
+    # Its light edge is only on the side of the light, at the left, and fades out toward the other side.
+    side = ramp((92 - xx + 0.25 * (yy - 100)) / 85)
+    edge = np.clip(full - blur(full, 10), 0, 1) * 1.9 * side * ramp((yy - 20) / 90)
+    lit = np.clip((body * 1.25 + 34) * (0.35 + 0.65 * a) + 200 * np.clip(edge, 0, 1), 0, 252)
+    clear = np.clip(np.maximum(np.maximum(a, 0.62 * full), np.clip(edge, 0, 1)) * (full > 0.05), 0, 1)
+    grit = np.random.default_rng(3).normal(size=lit.shape)  # as coarse as the print, in the size of the drop on the stage
+    grit = blur(grit, 5) * 5 * 9
+    one("sill-drop", (blur(lit, 4) + grit * 1.6).clip(0, 250), blur(np.pad(clear, 10), 3.5)[10:-10, 10:-10], (77, 3))
     print("the wet pieces lie at", (x0, y0), "the drop hangs at", [round(v) for v in ((near(646, 886)[0] - X0) * U, (near(646, 886)[1] - Y0) * U)])
 
 

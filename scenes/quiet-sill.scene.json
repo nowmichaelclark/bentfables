@@ -43,7 +43,7 @@
   {"name": "w28", "rig": "../assets/sill-wet-28/sill-wet-28.rig.json", "at": [494, 1571], "scale": 1, "pin": [0, 0], "z": 1},
   {"name": "w29", "rig": "../assets/sill-wet-29/sill-wet-29.rig.json", "at": [494, 1571], "scale": 1, "pin": [0, 0], "z": 1},
   {"name": "w30", "rig": "../assets/sill-wet-30/sill-wet-30.rig.json", "at": [494, 1571], "scale": 1, "pin": [0, 0], "z": 1},
-  {"name": "drop", "rig": "../assets/sill-drop/sill-drop.rig.json", "at": [651, 1776], "scale": 1, "pin": [75, 3], "z": 3}
+  {"name": "drop", "rig": "../assets/sill-drop/sill-drop.rig.json", "at": [651, 1776], "scale": 1, "pin": [77, 3], "z": 3}
  ],
  "keys": [
   {"t": 0, "who": "w1", "fade": 0, "ease": "step"},
