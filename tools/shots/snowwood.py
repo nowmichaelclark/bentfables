@@ -63,13 +63,6 @@ def part(name):
     d = ROOT / "assets" / name
     p = json.loads((d / f"{name}.rig.json").read_text())["parts"][0]
     img = Image.open(d / p["file"]).convert("LA")
-    if name == "walk-tree-158":  # the upper piece of this trunk stands 5 pixels aside of the lower one, at row 2852: join them
-        q, n = np.asarray(img).copy(), 2852
-        for r in range(n):
-            q[r] = np.roll(q[r], -round(5 * max(0, 1 - (n - r) / 700)), 0)
-        w = (np.arange(40) / 40)[:, None, None]
-        q[n - 40 : n] = q[n - 40 : n] * (1 - w) + q[n : n + 40][::-1] * w
-        img = Image.fromarray(q, "LA")
     return img, p["pin"]
 
 
