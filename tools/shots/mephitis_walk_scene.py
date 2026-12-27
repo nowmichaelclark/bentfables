@@ -338,24 +338,23 @@ for o,trees,a,seed in ((A,W1,22.6,5),(B,W2,None,6),(C,W5,None,9),(D4,W3,None,7))
 for o,a in ((A,22.6),(B,None),(C,None),(D4,None)): mist(o,14.0,.10,a); air(o,a)
 
 
-# not only leaves: bare earth, roots before the trunks, moss, a stone. (figure, X, Z, metres wide, metres deep, mirrored)
-SIZE={"floor-earth-1":(800,800),"floor-earth-2":(800,800),"floor-earth-3":(800,800),"floor-earth-near":(2000,2000),"floor-roots":(800,800),"floor-moss-1":(1300,1300),"floor-moss-2":(1300,1300)}
-FLOOR={1:(("floor-earth-1",-.75,6.3,1.0,1.0,0),("floor-roots",-2.7,7.17,1.15,1.2,0),("floor-moss-2",.55,5.5,1,1,0),("floor-earth-2",1.9,7.6,1.2,1.1,1),("floor-earth-3",.3,9.9,1.5,1.4,0),("floor-moss-1",2.0,6.0,1,1,0),("floor-earth-3",-3.4,10.6,1.6,1.5,1)),
- 2:(("floor-earth-3",.55,6.7,1.1,1.0,1),("floor-roots",1.6,3.82,1.0,.9,1),("floor-moss-1",-.65,5.3,1,1,0),("floor-earth-1",-1.7,8.9,1.4,1.3,0),("floor-roots",3.0,9.42,1.2,1.2,0),("floor-moss-2",.95,8.1,1,1,1),("floor-earth-2",1.2,11.3,1.6,1.5,0)),
- 3:(("floor-earth-2",.15,6.2,1.1,1.0,0),("floor-roots",-1.75,4.67,.95,.9,0),("floor-moss-2",1.45,5.7,1,1,0),("floor-earth-1",-1.35,9.1,1.4,1.3,1),("floor-roots",2.35,7.77,1.2,1.1,1),("floor-earth-3",1.3,11.4,1.7,1.6,0),("floor-moss-1",-.1,8.2,1,1,1)),
- 4:(("floor-earth-3",.45,6.4,1.1,1.0,0),("floor-roots",1.45,3.67,1.0,.9,1),("floor-moss-1",-.55,8.6,1,1,0),("floor-earth-2",-.35,10.6,1.15,1.0,1),("floor-roots",-1.6,9.92,1.25,1.1,0),("floor-moss-2",.42,9.75,1,1,0),("floor-earth-near",.93,11.92,.85,.55,0),("floor-earth-1",2.75,9.9,1.2,1.1,0))}
-def flat(o,asset,X,Z,wide,deep,fl,i):
-    """it lies flat on the ground; the leaves of the next row lie over its near edge"""
-    who=f"g{o.n}-{i}"; pw,pd=SIZE[asset]; big=1 if "moss" in asset else 1.7 if "earth-near" not in asset else 1.0; wide*=big; deep*=big*1.12; reach=.42*deep if big>1 else .18*deep
-    half=Image.open(R+f"assets/{asset}/parts/body.png").height/2; back_=deep*half/pd  # pixels and metres from its middle to its far end
-    ts=[t for t in o.ts if (Z-o.s(t)+back_)>2.36 and Z-o.s(t)>.5]
-    cast(who,asset,-(Z-reach)+.03,**({"inside":MASK} if o.n==1 else {})); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
-    up=1.7 if "moss" in asset else 1.15 if "roots" in asset else 1.  # a cushion and a root stand up a little
-    def f(t):
-        x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d; c=h-CREST-o.g(Z); return 1440+(X-x)*k-o.px(t),H+k*c,(-1 if fl else 1)*wide*k/pw,k*max(.02,c)*(1-d/(d+back_))/half*up  # its far end lies where the ground has it
-    track(who,ts,f)
+# not only leaves: here and there bare soil (tools/shots/soilbank.py). Low rims of crumbs, each one just before a row
+# of leaves, so that the next row covers its foot. (X, Z of the middle, metres deep, seed)
+SOIL={1:((-2.2,7.3,1.3,1),(1.55,6.3,1.0,2),(.1,9.6,1.6,3)),2:((1.25,4.75,.9,4),(-1.0,6.5,1.1,5),(2.4,9.6,1.6,6)),
+ 3:((-1.35,5.5,1.0,7),(.75,7.2,1.2,8),(2.0,9.0,1.4,9)),4:((-1.15,10.35,1.2,10),(1.15,4.7,.9,11),(-.35,7.4,1.1,12))}
+def soil(o,X0,Z0,deep,seed):
+    rr=random.Random(seed); rows=[z for z in sorted(o.Z) if abs(z-Z0)<=deep/2+.05]
+    for i,Zr in enumerate(rows):
+        n=rr.choice((1,2,3,4)); fl=rr.random()<.5; Z=Zr-.03; mid=1-abs(Zr-Z0)/(deep/2+.05)*.35; X=X0+rr.uniform(-.28,.28); who=f"g{o.n}-{seed}-{i}"
+        ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1330]
+        if not ts: continue
+        cast(who,f"soil-bank-{n}",-Z,**({"inside":MASK} if o.n==1 else {})); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b); wide=rr.uniform(1.0,1.3)*mid; tall=rr.uniform(.92,1.05)
+        def f(t):
+            x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/1200
+            return 1440+(X-x)*o.F/d-o.px(t),H+o.F*(h-o.g(Z)-.055*mid)/d,(-k if fl else k)*wide,k*tall
+        track(who,ts,f)
 for o in (A,B,C,D4):
-    for i,q in enumerate(FLOOR[o.n]): flat(o,*q,i)
+    for q in SOIL[o.n]: soil(o,*q)
 
 # she lies there from the first moment of the last place, small and still (the figures and numbers of the second part)
 xe,he,He=D4.view(L); dS=F*(he-CREST)/(1455-He); ZS=D4.s(L)+dS

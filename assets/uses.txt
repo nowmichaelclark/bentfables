@@ -883,13 +883,6 @@ flea ground left
 flicker perch left
 floating-lady ground front
 flood-gate place
-floor-earth-1 flat
-floor-earth-2 flat
-floor-earth-3 flat
-floor-earth-near flat
-floor-moss-1 flat
-floor-moss-2 flat
-floor-roots flat
 flounder water right
 flower-women place
 flute-player cut right
@@ -1968,6 +1961,10 @@ soft-tree-25 plant
 soft-tree-262 plant
 soft-tree-467 plant
 soft-wood place
+soil-bank-1 flat
+soil-bank-2 flat
+soil-bank-3 flat
+soil-bank-4 flat
 sore-back-man cut right
 sousaphone-player cut front
 southwester-man cut right

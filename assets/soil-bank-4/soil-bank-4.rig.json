@@ -1,13 +1,13 @@
 {
   "format": "bentfables-rig 1",
-  "name": "floor-moss-1",
+  "name": "soil-bank-4",
   "parts": [
     {
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        306.0,
-        296.0
+        1020.0,
+        432
       ],
       "at": [
         0,

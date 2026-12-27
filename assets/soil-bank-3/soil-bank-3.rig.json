@@ -1,13 +1,13 @@
 {
   "format": "bentfables-rig 1",
-  "name": "floor-earth-near",
+  "name": "soil-bank-3",
   "parts": [
     {
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        1049.0,
-        799.0
+        720.0,
+        432
       ],
       "at": [
         0,
