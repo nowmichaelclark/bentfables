@@ -99,7 +99,7 @@ class Page:
         px = pin[0] * k
         if flip:
             img, px = img.transpose(Image.Transpose.FLIP_LEFT_RIGHT), img.width - px
-        if kind == 1:  # the ground goes up and down
+        if kind == 1 and dist != 4.98:  # the ground goes up and down
             m = (x - px + np.arange(img.width) - 1440) * dist / F
             up = hill(m, dist) * F / dist
             more = int(np.abs(up).max()) + 2  # room above, so that no row gets a straight upper edge
@@ -158,17 +158,25 @@ def wood():
     things = [(z, "row") for z in zs]
     for t in TREES:
         things.append((min(zs, key=lambda q: abs(q - t[3])) + 0.02, t))
+    r2, used = random.Random(77), []
     for z, what in sorted(things, key=lambda q: -q[0]):
         d = z
         y = HOR + F * (EYE - ground(z) - 0.10 * np.sin(z * 0.9)) / d
         if what == "row":
             kind = "far" if d > 10 else "wide" if d > 3.6 else "big"
             ppm, wide, _ = KINDS[kind]
-            img, pin = part(f"bank-{kind}-{rr.choice((1, 2))}")
+            n, u, flip = rr.choice((1, 2)), rr.uniform(-0.5, 0.5), rr.random() < 0.5
+            if kind != "far":  # the same leaf must not stand behind itself in the next rows
+                m = wide / ppm
+                for _ in range(400):
+                    n, u, flip = r2.choice((1, 2, 3) if kind == "big" else (1, 2)), r2.uniform(-0.5, 0.5), r2.random() < 0.5
+                    if not any(q == (kind, n, flip) and q2 - z < 3 and abs((u * m - c + m / 2) % m - m / 2) < 0.7 for q, q2, c in used):
+                        break
+                used.append(((kind, n, flip), z, u * m))
+            img, pin = part(f"bank-{kind}-{n}")
             k = F / d / ppm
             step = wide * k
-            x = 1440 + rr.uniform(-0.5, 0.5) * step
-            flip = rr.random() < 0.5
+            x = 1440 + u * step
             while x - step / 2 > -M:
                 x -= step
             while x - step / 2 < W + M:
@@ -178,6 +186,24 @@ def wood():
             name, ppm, X, _, flip = what
             img, pin = part(f"walk-tree-{name}")
             p.lay(img, pin, 1440 + X * F / d, y + (0.05 - float(hill(X, d))) * F / d, F / d / ppm, flip, d, 2)
+    # a hole between two rows, through which the far wood looks: the row above goes on there
+    row = np.arange(p.g.shape[0])[:, None] * np.ones((1, p.g.shape[1]), int)
+    last = np.maximum.accumulate(np.where(p.kind == 1, row, -1), 0)
+    ys, xs = np.nonzero((p.kind == 0) & (last >= 0))
+    from_ = np.clip(2 * last[ys, xs] - ys, 0, None)  # its mirror picture
+    from_ = np.where(p.kind[from_, xs] == 1, from_, last[ys, xs])
+    print("holes between the rows:", len(ys), "pixels")
+    for v in (p.g, p.take, p.dist, p.kind, p.lit):
+        v[ys, xs] = v[from_, xs]
+    # leaves lie over the end of the big root, which the photo cuts off
+    for i in range(26):
+        n = r2.choice((1, 2, 3, 4))
+        img, pin = part(f"bank-leaf-{n}")
+        img = img.rotate(r2.uniform(0, 360), Image.Resampling.BICUBIC, expand=True)
+        img = img.resize((img.width, round(img.height * r2.uniform(0.45, 0.8))), Image.Resampling.LANCZOS)
+        u = i / 25
+        x, y = 2700 - 230 * u + r2.gauss(0, 22), 1478 + 95 * u + r2.gauss(0, 16)
+        p.lay(img, (img.width / 2, img.height / 2), x, y, 0.21 * r2.uniform(0.8, 1.25) * (1.5 if n == 4 else 1), False, 4.98, 1)
     dim = np.clip((p.dist - 9) / 6, 0, 1) * (p.kind == 1)
     p.g = p.g * (1 - dim) + soft(p.g, 2) * dim
     return p
@@ -188,6 +214,8 @@ REAL = [("middle", 0, 30, 1536, 250, 1700, 210, 460, 850, 0), ("middle", 0, 30, 
         ("slope", 0, 1560, 1230, 2048, 1650, 470, 1180, 1130, 0), ("slope", 60, 1600, 1230, 2048, 1650, 480, 2380, 1160, 1), ("slope", 0, 1560, 1230, 2048, 1800, 640, 180, 1230, 1), ("slope", 0, 1560, 1230, 2048, 1800, 640, 2700, 1400, 0),
         ("slope", 60, 1600, 1230, 2048, 1700, 600, 1060, 1290, 1), ("slope", 0, 1580, 1230, 2048, 1700, 600, 2150, 1330, 0),
         ("middle", 0, 1300, 1536, 2048, 1250, 640, 260, 1640, 0), ("middle", 0, 1300, 1536, 2048, 1250, 640, 2480, 1640, 1), ("near", 480, 860, 1420, 1420, 1150, 660, 960, 1610, 0), ("near", 1000, 780, 2048, 1440, 1250, 680, 1930, 1600, 1), ("near", 130, 480, 2048, 1536, 1200, 655, 1725, 1338, 0)]
+# plain snow (from middle.jpg) over too large dark places: middle x and y on the stage, half width, half height
+HEAPS = [(2350, 1960, 230, 170), (2430, 1790, 120, 80), (1330, 2060, 210, 105), (1190, 1800, 90, 70)]
 # plants that were not there before the snow: (photo, x0, y0, x1, y1, and where the snow comes from that covers them)
 COVER = [("middle", 560, 1560, 900, 1890, -310, -20), ("middle", 1150, 1230, 1480, 1530, -330, 260), ("middle", 1230, 1880, 1420, 2048, -420, -150)]
 
@@ -220,6 +248,32 @@ def real(shape):
         light_[box] = light_[box] * (1 - f[src]) + rel[src] * f[src]
         sure[box] = sure[box] * (1 - f[src]) + s[src] * f[src]
         weight[box] = np.maximum(weight[box], f[src])
+    photo = np.asarray(Image.open(SRC / "middle.jpg").convert("L"), float)
+    photo = photo / np.maximum(soft(photo, 9), 40)  # only the fine grain
+    near = np.ones((760, 1000))  # plain snow, laid from many ragged pieces, so that nothing repeats
+    for _ in range(420):
+        x0, y0, x1, y1 = 170, 1500, 600, 1800
+        size = 150
+        i, j = int(rng.integers(x0, x1 - size)), int(rng.integers(y0, y1 - size))
+        q = photo[j : j + size, i : i + size][:, :: int(rng.choice((1, -1)))]
+        gy, gx = np.mgrid[0:size, 0:size]
+        f = np.clip((0.92 - np.hypot(gx - 75, gy - 75) / 75 + (q - 1) * 0.6) / 0.3, 0, 1)
+        i, j = int(rng.integers(0, 1000 - size)), int(rng.integers(0, 760 - size))
+        near[j : j + size, i : i + size] = near[j : j + size, i : i + size] * (1 - f) + q * f
+    near = np.clip(near, 0.82, 1.15)
+    for i, (x, y, rx, ry) in enumerate(HEAPS):
+        h, w = 2 * round(ry * 1.6), 2 * round(rx * 1.6)
+        gy, gx = np.mgrid[0:h, 0:w].astype(float)
+        rag = np.asarray(Image.fromarray(rng.uniform(0, 255, (max(3, h // 45), max(3, w // 45))).astype("uint8")).resize((w, h), Image.Resampling.BICUBIC), float) / 255
+        q = near[40 + 9 * i : 40 + 9 * i + h, 60 + 31 * i : 60 + 31 * i + w]
+        far = np.hypot((gx - w / 2) / rx, (gy - h / 2) / ry) + (rag - 0.5) * 0.7
+        f = np.clip((1 - far) / 0.16 + (q - 1) * 3, 0, 1) * np.clip((1.12 - far) / 0.08, 0, 1)
+        shade = 0.95 - 0.16 * np.clip((gy - h / 2) / ry, -0.3, 1)
+        X, Y = x - w // 2 + M, y - h // 2 + M
+        a0, b0, a1, b1 = max(0, X), max(0, Y), min(shape[1], X + w), min(shape[0], Y + h)
+        box, src = np.s_[b0:b1, a0:a1], np.s_[b0 - Y : b1 - Y, a0 - X : a1 - X]
+        light_[box] = light_[box] * (1 - f[src]) + (q * shade)[src] * f[src]
+        sure[box] = sure[box] * (1 - f[src]) + f[src]
     low = weight[M + 960 : M + 2160, M : -M]
     print("ground with no photo of snow over it:", round(float((low < 0.5).mean()) * 100, 2), "%")
     return light_, sure
