@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rainshade-3",
+  "parts": [
+    {
+      "name": "shade",
+      "file": "parts/shade.png",
+      "pin": [
+        126.5,
+        85.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

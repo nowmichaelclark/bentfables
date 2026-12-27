@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "rainleaf-9",
+  "parts": [
+    {
+      "name": "leaf",
+      "file": "parts/leaf.png",
+      "pin": [
+        364.5,
+        238.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

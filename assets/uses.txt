@@ -1145,6 +1145,7 @@ leaf-hawthorn sprig
 leaf-rake item
 leaf-shade air
 leafbed place
+leafdrop flat
 lean-to place
 leaning-tower ground
 lectern item
@@ -1532,7 +1533,42 @@ raft-boys float front
 rag-doll item
 ragweed plant
 rail-gate place
+rainbead-1 flat
+rainbead-2 flat
+rainbead-3 flat
+rainbead-4 flat
+rainbead-5 flat
+rainbead-6 flat
+rainbed place
+rainbed-wet place
 rainhang flat
+rainleaf-1 sprig
+rainleaf-2 sprig
+rainleaf-3 sprig
+rainleaf-4 sprig
+rainleaf-5 sprig
+rainleaf-6 sprig
+rainleaf-7 sprig
+rainleaf-8 sprig
+rainleaf-9 sprig
+rainleaf-wet-1 sprig
+rainleaf-wet-2 sprig
+rainleaf-wet-3 sprig
+rainleaf-wet-4 sprig
+rainleaf-wet-5 sprig
+rainleaf-wet-6 sprig
+rainleaf-wet-7 sprig
+rainleaf-wet-8 sprig
+rainleaf-wet-9 sprig
+rainshade-1 flat
+rainshade-2 flat
+rainshade-3 flat
+rainshade-4 flat
+rainshade-5 flat
+rainshade-6 flat
+rainshade-7 flat
+rainshade-8 flat
+rainshade-9 flat
 ram ground left
 ratsnake ground right
 rattlesnake ground right
