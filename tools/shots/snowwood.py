@@ -186,6 +186,7 @@ def wood():
 # The real snow: (photo, x0, y0, x1, y1 of it, width and height on the stage, middle x, upper y, turned over)
 REAL = [("middle", 0, 30, 1536, 250, 1700, 210, 460, 850, 0), ("middle", 0, 30, 1536, 250, 1700, 210, 2250, 850, 1), ("slope", 40, 1660, 1200, 2048, 1500, 330, 1400, 940, 1), ("slope", 0, 1700, 1230, 2048, 1500, 300, 260, 1000, 0), ("slope", 0, 1700, 1230, 2048, 1500, 300, 2640, 1000, 1),
         ("slope", 0, 1560, 1230, 2048, 1650, 470, 1180, 1130, 0), ("slope", 60, 1600, 1230, 2048, 1650, 480, 2380, 1160, 1), ("slope", 0, 1560, 1230, 2048, 1800, 640, 180, 1230, 1), ("slope", 0, 1560, 1230, 2048, 1800, 640, 2700, 1400, 0),
+        ("slope", 60, 1600, 1230, 2048, 1700, 600, 1060, 1290, 1), ("slope", 0, 1580, 1230, 2048, 1700, 600, 2150, 1330, 0),
         ("middle", 0, 1300, 1536, 2048, 1250, 640, 260, 1640, 0), ("middle", 0, 1300, 1536, 2048, 1250, 640, 2480, 1640, 1), ("near", 480, 860, 1420, 1420, 1150, 660, 960, 1610, 0), ("near", 1000, 780, 2048, 1440, 1250, 680, 1930, 1600, 1), ("near", 130, 480, 2048, 1536, 1200, 655, 1725, 1338, 0)]
 # plants that were not there before the snow: (photo, x0, y0, x1, y1, and where the snow comes from that covers them)
 COVER = [("middle", 560, 1560, 900, 1890, -310, -20), ("middle", 1150, 1230, 1480, 1530, -330, 260), ("middle", 1230, 1880, 1420, 2048, -420, -150)]
@@ -193,7 +194,7 @@ COVER = [("middle", 560, 1560, 900, 1890, -310, -20), ("middle", 1150, 1230, 148
 
 def real(shape):
     """The snow of the photos, laid together: its light (1 is plain snow), and how surely it is snow."""
-    light_, sure, weight = np.zeros(shape), np.zeros(shape), np.full(shape, 1e-6)
+    light_, sure, weight = np.ones(shape), np.full(shape, 0.6), np.zeros(shape)
     rng = np.random.default_rng(12)
     for name, x0, y0, x1, y1, w, h, x, y, flip in REAL:
         a = np.asarray(Image.open(SRC / f"{name}.jpg").convert("L"), float)
@@ -212,14 +213,16 @@ def real(shape):
         gy, gx = np.mgrid[0:h, 0:w].astype(float)
         rag = np.asarray(Image.fromarray(rng.uniform(0, 255, (max(2, h // 90), w // 110)).astype("uint8")).resize((w, h), Image.Resampling.BICUBIC), float) / 255
         side = np.minimum(np.minimum(gx, w - 1 - gx) / (0.16 * w), np.minimum(gy, h - 1 - gy) / (0.22 * h))
-        f = np.clip(side * 1.6 - rag * 0.8, 0, 1) ** 2 + 1e-5
+        f = np.clip((side * 1.6 - rag * 0.8 - 0.06) / 0.16 + (rel - 1) * 0.8, 0, 1) * np.clip(side / 0.04, 0, 1)  # one photo lies over the other: mixed, their leaves look like ghosts
         X, Y = round(x - w / 2) + M, y + M
         a0, b0, a1, b1 = max(0, X), max(0, Y), min(shape[1], X + w), min(shape[0], Y + h)
         box, src = np.s_[b0:b1, a0:a1], np.s_[b0 - Y : b1 - Y, a0 - X : a1 - X]
-        light_[box] += rel[src] * f[src]
-        sure[box] += s[src] * f[src]
-        weight[box] += f[src]
-    return light_ / weight, sure / weight
+        light_[box] = light_[box] * (1 - f[src]) + rel[src] * f[src]
+        sure[box] = sure[box] * (1 - f[src]) + s[src] * f[src]
+        weight[box] = np.maximum(weight[box], f[src])
+    low = weight[M + 960 : M + 2160, M : -M]
+    print("ground with no photo of snow over it:", round(float((low < 0.5).mean()) * 100, 2), "%")
+    return light_, sure
 
 
 def snow(p):
