@@ -83,34 +83,30 @@ def put(who,t,v):
     key(t,who,"move",[v[0],v[1]]); key(t,who,"scale",[v[2],v[3]])
     if len(v)>4: key(t,who,"turn",v[4])
 
-# ---- the steps: (time, how long). 0.8 s each, slower at the end
+# ---- how far he goes. The steps give only the length of the way and the time
 STEPS=[]; t=T0
 for _ in range(31): STEPS.append((round(t,3),.8,.62)); t+=.8
 for d,l in ((1.0,.56),(1.15,.48),(1.35,.38),(1.7,.26)): STEPS.append((round(t,3),d,l)); t+=d
 STOP=t
+WAY=sum(l for _,_,l in STEPS); IN,OUT=2.6,7.1163978495  # seconds of the soft start and of the long soft stop. OUT is so that the last place (48.2 s) begins 14.88 m on
 def gone(t):
-    m=0
-    for a,d,l in STEPS:
-        if t<=a: break
-        u=min(1,(t-a)/d); m+=l*(u-.09*math.sin(2*math.pi*u))
+    """the way in metres. The eye glides: even speed, no steps"""
+    v=WAY/(STOP-T0-IN/2-OUT/2); area=lambda u:u*u*u-u*u*u*u/2  # the way under a soft rise from 0 to 1
+    if t<=T0: return 0.
+    if t>=STOP: return WAY
+    m=v*(IN*area(min(1,(t-T0)/IN))+max(0,min(t,STOP-OUT)-T0-IN))
+    if t>STOP-OUT: m+=v*OUT*(.5-area((STOP-t)/OUT))
     return m
 def beat(t):
-    """how he sways: metres to the side, metres down, stage pixels of the whole view"""
-    x=dy=py=0
-    for i,(a,d,l) in enumerate(STEPS):
-        if a<=t<a+d:
-            u=(t-a)/d; k=l/.62*(ease((t-T0)/1.2) if t<T0+1.2 else 1)
-            x=.022*k*math.sin(math.pi*u)*(1 if i%2 else -1); dy=.02*k*(math.cos(2*math.pi*u)*.5+.5-1 if False else -(math.sin(math.pi*u)**2)+.0)
-            py=5*k*math.exp(-((u-.1)/.13)**2)
-    m=max(.0,min(1,(height(t)-.16)/1.44)); x+=(.0012+.011*m)*math.sin(t*.55)+(.0+.003*m)*math.sin(t*1.1+1); dy+=(.0008+.003*m)*math.sin(t*1.5)
-    return x,dy,py
+    """no sway: the eye keeps one place to the side, and one height"""
+    return 0.00963,0.00340,0
 # ---- the eye: height, and the look to the side in pixels
 def height(t):
-    if t<13: return .16+.0011*math.sin(t*1.7)
+    if t<13: return .16
     a=ease((t-13)/3.1); b=ease((t-17.9)/3.9)
-    return .16+.62*a+.82*b-.05*math.exp(-((t-16.9)/.6)**2)-.05*math.exp(-((t-22.2)/.55)**2)
+    return .16+.62*a+.82*b-.05*math.exp(-((t-16.9)/.6)**2)
 PAN=3440
-def pan(t): return PAN*ease((t-22.8)/3.4)+120*ease((t-26.3)/1.2)-190*ease((t-27.5)/1.3)+70*ease((t-28.6)/1.2)
+def pan(t): return PAN*ease((t-22.8)/3.4)  # it turns once, and rests
 def look(t,H=900): 
     # small tilts of the head while he gets up
     q=34*math.exp(-((t-14.6)/.7)**2)-46*math.exp(-((t-19.9)/.9)**2)
@@ -157,16 +153,28 @@ class Shot:
         while z<min(end,far): Zs.append(round(z,2)); z+=.40+.03*rr.random()
         while z<far: Zs.append(round(z,2)); z=(z-o.s(o.b)*.5)*1.13+o.s(o.b)*.5
         o.Z=getattr(o,"Z",[])+Zs
+        r2=random.Random(seed+500); used=[]
         for i,Z in enumerate(Zs):
             dmin=max(Z-o.s(o.b),1.2 if o.n==1 else 2.3); kind="far" if dmin>8 else "big" if Z<end-1.2 or Z<end+1.6 and rr.random()<.5 else "wide"
             ppm,wide,_=KINDS[kind]; who=f"{name}{o.n}-{i}"; sh=rr.uniform(-.5,.5)*min(wide/ppm,2.6); fl=rr.random()<.5; tall=rr.uniform(.92,1.08)
-            ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1330]
-            cast(who,f"bank-{kind}-{rr.choice((1,2,3) if kind=='big' else (1,2))}",-Z,True,**kw)
-            show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
+            ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1460]
+            pick=rr.choice((1,2,3) if kind=='big' else (1,2))
+            # the same leaf must not stand behind itself: another bank than in the last rows, and another place along it
+            m=wide/ppm; s_=-1 if fl else 1; mid=lambda sh: sh-(PAN*Z/o.F if o.n==1 else 0)
+            late=[q[0] for q in used[-(2 if kind=="big" else 1):] if q[0][0]==kind]
+            if (kind,pick) in late: pick=r2.choice([q for q in ((1,2,3) if kind=="big" else (1,2)) if (kind,q) not in late] or [pick])
+            for _ in range(80):
+                if not any(q==(kind,pick) and s2==s_ and Z-z2<(3.4 if kind!="far" else 12) and abs((mid(sh)-c2+m/2)%m-m/2)<(.6 if kind!="far" else 1.0) for q,z2,c2,s2 in used): break
+                sh=r2.uniform(-.5,.5)*m
+            used.append(((kind,pick),Z,mid(sh),s_))
             turned=PAN if o.n==1 else 0  # the eye has turned by PAN before it walks: the rows grow from the middle of that picture, as the trees do
-            def f(t):
-                x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm; return 1440+turned-o.px(t)+(sh-turned*Z/o.F-x)*o.F/d,H+o.F*(h-o.g(Z)+low)/d,-k if fl else k,k*tall
-            track(who,ts,f)
+            # `run` goes on as a mirror, and that makes masks in the leaves. So near rows are plain copies side by side: their ends fit. thin() takes out what no frame shows
+            for c_ in (0,) if kind=="far" else range(-4,5):
+                w_=who if c_==0 else f"{who}{'abcdefgh'[c_+4 if c_<0 else c_+3]}"; cast(w_,f"bank-{kind}-{pick}",-Z,kind=="far",**kw)
+                show(w_,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b)
+                def f(t,c_=c_):
+                    x,h,H=o.view(t); d=Z-o.s(t); k=o.F/d/ppm; return 1440+turned-o.px(t)+(sh+c_*m-turned*Z/o.F-x)*o.F/d,H+o.F*(h-o.g(Z)+low)/d,-k if fl else k,k*tall
+                track(w_,ts,f)
     def g(o,Z):
         """the ground: flat where he walks, then a hollow, a low rise, and the slope far behind"""
         e=o.s(o.b); return ground(Z)-.20*math.exp(-((Z-e-9.2)/1.5)**2)+.16*math.exp(-((Z-e-12.2)/1.8)**2)
@@ -346,7 +354,7 @@ def soil(o,X0,Z0,deep,seed):
     rr=random.Random(seed); rows=[z for z in sorted(o.Z) if abs(z-Z0)<=deep/2+.05]
     for i,Zr in enumerate(rows):
         n=rr.choice((1,2,3,4)); fl=rr.random()<.5; Z=Zr-.03; mid=1-abs(Zr-Z0)/(deep/2+.05)*.35; X=X0+rr.uniform(-.28,.28); who=f"g{o.n}-{seed}-{i}"
-        ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1330]
+        ts=[t for t in o.ts if Z-o.s(t)>.4 and (o.eye(t)-.42)*o.F/(Z-o.s(t))<1460]
         if not ts: continue
         cast(who,f"soil-bank-{n}",-Z,**({"inside":MASK} if o.n==1 else {})); show(who,ts[0],ts[-1]+DT if ts[-1]<o.b-.01 else o.b); wide=rr.uniform(1.0,1.3)*mid; tall=rr.uniform(.92,1.05)
         def f(t):
@@ -366,6 +374,7 @@ for w,asset,z,pin,at,sc in (("mephitis-shade","mephitis-shade",-ZS+.43,[880,1120
     track(w,D4.ts,f); key(L,w,"fade",0,None,"step")
 print("she lies at",round(dS,2),"m, scale at the cut",round(.21875*dS/(ZS-D4.s(D4.a)),3))
 # ---- take out what no frame shows, and thin the keys
+REST=(13.0,22.8,26.2,T0,STOP)  # here the eye begins to move or comes to rest: no key may be merged across
 def thin():
     from bisect import bisect_right
     by={}
@@ -412,7 +421,7 @@ def thin():
                 for m in range(i+1,j+1):
                     u=(ks[m][0]-a[0])/(z[0]-a[0]) if z[0]>a[0] else 0; A_=a[1] if isinstance(a[1],list) else [a[1]]; Z_=z[1] if isinstance(z[1],list) else [z[1]]; M=ks[m][1] if isinstance(ks[m][1],list) else [ks[m][1]]
                     if any(abs(aa+(zz-aa)*u-mm)>tol for aa,zz,mm in zip(A_,Z_,M)): ok=False; break
-                if not ok or z[0]-a[0]>4: break
+                if not ok or z[0]-a[0]>4 or any(a[0]<q<z[0] for q in REST): break
                 j+=1
             i=j
         for t,v,e in keep:

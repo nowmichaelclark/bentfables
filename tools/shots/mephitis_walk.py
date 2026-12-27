@@ -145,8 +145,9 @@ def trunk(name):
     m[:12] = m[12]
     wide = m[:cut] > 0.5  # a trunk that leans stands straight, or it goes in a zigzag above
     middle = (wide.argmax(1) + wide.shape[1] - 1 - wide[:, ::-1].argmax(1)) / 2
-    for row, c in enumerate(np.polyval(np.polyfit(np.arange(cut), middle, 1), np.arange(cut))):
-        by = round(middle[-1] - c)
+    line = np.polyval(np.polyfit(np.arange(cut), middle, 1), np.arange(cut))
+    for row, c in enumerate(line):
+        by = round(line[-1] - c)  # to the end of the line, not of the last row: or a step stays in the bark
         a[row], m[row] = np.roll(a[row], by), np.roll(m[row], by)
     for _ in range(2 if name in ("fw467", "fw440") else 3):  # the bark goes on upward
         a, m = np.vstack([a[: cut][::-1], a]), np.vstack([m[: cut][::-1], m])
