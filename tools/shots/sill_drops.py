@@ -9,7 +9,8 @@ London", John Thomson, 1877, Art Institute of Chicago 215529, public domain,
 - `sill-place`: the photo, cut to the stage.
 - `sill-wet-01` to `-30`: the wet line on the sill, each time a little longer: along the foot
   of the box, over the lip of the sill and down its face, in two arms. It is the sill's own grain, darker.
-- `sill-drop`: the hanging drop of `rainhang`, half as large, soft, with a light edge on the side of the light.
+- `sill-drop`: the drop of `rainhang` (the water of a round bead of rain, drawn into the shape
+  of a hanging drop), half as large, soft, with a light edge on the side of the light.
 """
 
 import sys
