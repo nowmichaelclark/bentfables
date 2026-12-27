@@ -16,7 +16,7 @@ It reads a.jpg in ~/.cache/bentfables/sources/rain (iNaturalist observation
   place, in the tone of the banks (rows.py). `rainleaf-1` is the large one: VEIN is
   the way of the water on it, in its own pixels. `rainshade-N`: their soft shade.
 - `rainbed`: near banks of rows.py, laid together once as one picture of the stage,
-  because they do not move. `rainbed-wet`, `rainleaf-wet-N`: the same bed and leaves when
+  because they do not move. Below the tip of the large leaf it is dark, for the drop. `rainbed-wet`, `rainleaf-wet-N`: the same bed and leaves when
   they are wet: darker, and the light on them is harder.
 """
 
@@ -121,7 +121,7 @@ def hang():
 def wet(g):
     """Wet leaves: darker, and the light on them is harder. g is 0 to 255."""
     v = np.clip(g, 0, 255) / 255
-    return 255 * (0.62 * v**1.10 + 1.7 * np.clip(v - 0.40, 0, 1) ** 1.05)
+    return 255 * (0.90 * v**1.10 + 2.5 * np.clip(v - 0.36, 0, 1) ** 1.05)
 
 
 def single():
@@ -162,6 +162,9 @@ def bed():
             x = 1440 + (q + off) * wide
             page.paste(img.getchannel("L"), (round(x - pin[0] * k) + m, round(y - pin[1] * k) + m), img.getchannel("A"))
     g = np.asarray(page, float)
+    # deep shade below the tip of the large leaf, so that the drop hangs before dark leaves
+    gy, gx = np.mgrid[0 : g.shape[0], 0 : g.shape[1]]
+    g = 8 + (g - 8) * (1 - 0.88 * np.exp(-((np.hypot((gx - m - 1095) / 270, (gy - m - 1500) / 215)) ** 4)))
     for name, tone in (("rainbed", g * 1.38 + 7), ("rainbed-wet", wet(g))):
         save(name, Image.fromarray((np.clip(tone, 0, 255) // 3 * 3).astype("uint8")), (m, m), "leaves")
 
