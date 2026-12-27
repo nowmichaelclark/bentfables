@@ -854,6 +854,7 @@ german-pointer ground left
 german-shepherd ground right
 geyser place
 giant-hand cut front
+giant-millipede ground left
 giraffe ground right
 girl-on-straw ground front
 girl-reading ground left
@@ -1192,6 +1193,8 @@ morel plant
 morning-glory sprig
 mosquito air front
 moss-bank ground
+mosslog place
+mosslog-front flat
 moth air front
 motorboat float right
 motorcycle wheels front-left

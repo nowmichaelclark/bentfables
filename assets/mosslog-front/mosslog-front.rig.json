@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "mosslog-front",
+  "parts": [
+    {
+      "name": "moss",
+      "file": "parts/moss.png",
+      "pin": [
+        0,
+        -809
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
