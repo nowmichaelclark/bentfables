@@ -1501,14 +1501,14 @@ raft-boys float front
 rag-doll item
 ragweed plant
 rail-gate place
-rainbank-wet-1 flat
-rainbank-wet-2 flat
 rainbead-1 flat
 rainbead-2 flat
 rainbead-3 flat
 rainbead-4 flat
 rainbead-5 flat
 rainbead-6 flat
+rainbed place
+rainbed-wet place
 rainhang flat
 rainleaf-1 sprig
 rainleaf-2 sprig

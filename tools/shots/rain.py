@@ -12,7 +12,8 @@ It reads a.jpg in ~/.cache/bentfables/sources/rain (iNaturalist observation
 - `rainleaf-1` to `-9`: single leaves of the library, turned and seen from a low
   place, in the tone of the banks (rows.py). `rainleaf-1` is the large one: VEIN is
   the way of the water on it, in its own pixels. `rainshade-N`: their soft shade.
-- `rainleaf-wet-N`, `rainbank-wet-1`, `-2`: the same leaves and near banks when
+- `rainbed`: near banks of rows.py, laid together once as one picture of the stage,
+  because they do not move. `rainbed-wet`, `rainleaf-wet-N`: the same bed and leaves when
   they are wet: darker, and the light on them is harder.
 """
 
@@ -102,7 +103,7 @@ def single():
         size = (round(pics[0].width * k), round(pics[0].height * k * flat))
         p, m = (np.asarray(v.resize(size, Image.Resampling.LANCZOS), float) / 255 for v in pics)
         dry = 24 + p**1.15 * 182 * light
-        for kind, tone in (("rainleaf", dry), ("rainleaf-wet", wet(dry))):
+        for kind, tone in (("rainleaf", dry * 1.32 + 8), ("rainleaf-wet", wet(dry))):
             save(f"{kind}-{n}", Image.merge("LA", (Image.fromarray(np.clip(tone, 0, 255).astype("uint8")), Image.fromarray((m * 255).astype("uint8")))), (size[0] / 2, size[1] / 2), "leaf")
         s = soft(np.pad(m, 70) * 255, 20)
         small = Image.fromarray(np.clip(s, 0, 255).astype("uint8")).resize((s.shape[1] // 4, s.shape[0] // 4), Image.Resampling.BOX)
@@ -110,12 +111,27 @@ def single():
         print("leaf", n, size)
 
 
-def banks():
+def bed():
+    import random
+
+    rr = random.Random(8)
+    w, h, m = 2880, 2160, 60
+    page = Image.new("L", (w + 2 * m, h + 2 * m), 8)
+    pics = []
     for n in (1, 2):
-        r = json.loads((ROOT / f"assets/bank-near-{n}/bank-near-{n}.rig.json").read_text())["parts"][0]
-        img = Image.open(ROOT / f"assets/bank-near-{n}" / r["file"]).convert("LA")
-        g, a = img.split()
-        save(f"rainbank-wet-{n}", Image.merge("LA", (Image.fromarray((np.clip(wet(np.asarray(g, float)), 0, 255) // 4 * 4).astype("uint8")), a)), r["pin"], "leaves")
+        p = json.loads((ROOT / f"assets/bank-near-{n}/bank-near-{n}.rig.json").read_text())["parts"][0]
+        pics.append((Image.open(ROOT / f"assets/bank-near-{n}" / p["file"]).convert("LA"), p["pin"]))
+    for i, (y, k) in enumerate(((150, 0.40), (330, 0.47), (540, 0.56), (790, 0.67), (1080, 0.80), (1500, 0.98), (1950, 1.18), (2420, 1.4))):
+        img, pin = pics[i % 2]
+        img = img.resize((round(img.width * k), round(img.height * k)), Image.Resampling.LANCZOS)
+        wide, off = 3000 * k, rr.random()
+        c = int(1700 / wide) + 1
+        for q in range(-c, c + 1):
+            x = 1440 + (q + off) * wide
+            page.paste(img.getchannel("L"), (round(x - pin[0] * k) + m, round(y - pin[1] * k) + m), img.getchannel("A"))
+    g = np.asarray(page, float)
+    for name, tone in (("rainbed", g * 1.38 + 7), ("rainbed-wet", wet(g))):
+        save(name, Image.fromarray((np.clip(tone, 0, 255) // 3 * 3).astype("uint8")), (m, m), "leaves")
 
 
 if __name__ == "__main__":
@@ -123,4 +139,4 @@ if __name__ == "__main__":
     beads(photo)
     drop(photo)
     single()
-    banks()
+    bed()

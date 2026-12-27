@@ -1,13 +1,13 @@
 {
   "format": "bentfables-rig 1",
-  "name": "rainbank-wet-2",
+  "name": "rainbed",
   "parts": [
     {
       "name": "leaves",
       "file": "parts/leaves.png",
       "pin": [
-        1500.0,
-        1380.0
+        60.0,
+        60.0
       ],
       "at": [
         0,
