@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "team-ear-24",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -1,
+        -2
+      ],
+      "at": [
+        -1,
+        -2
+      ],
+      "z": 1
+    }
+  ]
+}

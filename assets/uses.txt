@@ -2088,6 +2088,37 @@ tautog water left
 tawny-owl perch front
 teal ground right
 teal-drake ground left
+team-breath-1 flat
+team-breath-2 flat
+team-breath-3 flat
+team-breath-4 flat
+team-breath-5 flat
+team-breath-6 flat
+team-ear-01 flat
+team-ear-02 flat
+team-ear-03 flat
+team-ear-04 flat
+team-ear-05 flat
+team-ear-06 flat
+team-ear-07 flat
+team-ear-08 flat
+team-ear-09 flat
+team-ear-10 flat
+team-ear-11 flat
+team-ear-12 flat
+team-ear-13 flat
+team-ear-14 flat
+team-ear-15 flat
+team-ear-16 flat
+team-ear-17 flat
+team-ear-18 flat
+team-ear-19 flat
+team-ear-20 flat
+team-ear-21 flat
+team-ear-22 flat
+team-ear-23 flat
+team-ear-24 flat
+team-place place
 teapot item
 teasel plant
 teddy-piper ground left
