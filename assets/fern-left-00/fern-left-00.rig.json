@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "fern-left-00",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        357,
+        759
+      ],
+      "at": [
+        357,
+        759
+      ],
+      "z": 1
+    }
+  ]
+}
