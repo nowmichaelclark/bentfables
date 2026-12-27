@@ -12,9 +12,9 @@ x 2509 px). It writes, with the pin of [0, 0] of the place:
   the joint at the foot.
 - `basket-straw`: soft patches of the straw on the ground, and the loose ends
   of the bundle of rods. They cover the same place in the photo.
-- `basket-sun-1`, `-2`, `-3`: the sun on the ground, on the basket and on the
-  man and the rods. White sheets of half size. Their alpha is the photo's own
-  light, so the dark places stay dark.
+- `basket-sun-1` to `-12`: the sun on the ground, the man, his hands and the basket, in
+  twelve slanting bands from left to right. A scene can let the edge of the light pass over the
+  picture. White sheets of half size. Their alpha is the photo's own light, so the dark places stay dark.
 """
 
 import json
@@ -33,6 +33,7 @@ W, H = 2880, 2160
 BOX = (112.5, 240, 2887.5, 2321.25)  # of the photo: without the edge of the print
 U = W / (BOX[2] - BOX[0])
 # name: corner and scale of the view that I read it in, points from foot to tip, width in the photo
+SUNS = 12
 STALKS = {
     "rod": ((380, 1450, 5 / 3), [(650, 178), (560, 158), (415, 130), (250, 98), (130, 72), (15, 47)], 17),
     "arch": ((90, 1750, 5 / 3), [(30, 195), (65, 165), (120, 125), (180, 90), (245, 65), (310, 53), (370, 57), (400, 68)], 17),
@@ -149,13 +150,16 @@ def main():
         return ramp((1 - np.hypot((x - cx) / (a * 2.5 * U), (y - cy) / (b * 2.5 * U))) / edge)
 
     light = np.clip((blur(place, 1) - 30) / 150, 0, 1) ** 1.1
-    suns = [np.maximum(spot(150, 850, 420, 170), spot(520, 900, 420, 130)),
-            np.maximum(spot(870, 780, 300, 260), spot(1080, 820, 200, 220)),
-            np.maximum(spot(540, 480, 260, 330), 0.7 * spot(310, 450, 160, 330))]
-    suns[2] = suns[2] * (1 - 0.6 * spot(578, 400, 75, 85))  # his face keeps its tones
-    for i, a in enumerate(suns):
-        sheet = grey(a * light * 240).resize((W // 2, H // 2), Image.Resampling.BOX).point(lambda v: v // 6 * 6)
-        write(f"basket-sun-{i + 1}", Image.merge("LA", (Image.new("L", sheet.size, 250), sheet)), [0, 0])
+    man = np.maximum(spot(540, 480, 260, 330), 0.7 * spot(310, 450, 160, 330)) * (1 - 0.6 * spot(578, 400, 75, 85))  # his face keeps its tones
+    sun = np.maximum.reduce([spot(150, 850, 420, 170), spot(520, 900, 420, 130), spot(870, 780, 300, 260), spot(1080, 820, 200, 220),
+                             0.7 * man, spot(745, 585, 170, 130, 0.9), 0.75 * spot(560, 700, 330, 190)])
+    across = (x - 0.35 * (y - 1080) + 250) / (W + 500) * SUNS  # the edge of the light leans, like light that falls through a gap
+    for i in range(SUNS):
+        a = np.clip(1 - np.abs(across - i - 0.5), 0, 1)  # each band goes over softly into the next
+        if i in (0, SUNS - 1):
+            a = np.where((across < 0.5) if i == 0 else (across > SUNS - 0.5), 1, a)
+        sheet = grey(a * sun * light * 240).resize((W // 2, H // 2), Image.Resampling.BOX).point(lambda v: v // 4 * 4)
+        write(f"basket-sun-{i + 1}", Image.merge("LA", (Image.new("L", sheet.size, 250).point(lambda v: v), sheet)), [0, 0])
     print("wrote the place,", len(layers), "stalks,", len(soft), "patches and the sun")
 
 

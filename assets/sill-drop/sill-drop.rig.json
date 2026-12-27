@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "sill-drop",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        79,
+        9
+      ],
+      "at": [
+        79,
+        9
+      ],
+      "z": 1
+    }
+  ]
+}

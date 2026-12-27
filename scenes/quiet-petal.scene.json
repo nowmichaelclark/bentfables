@@ -6,7 +6,8 @@
  "paper": {"grey": 0.8, "grain": 0.05},
  "music": {"seed": 1907, "request": "bpm=46"},
  "camera": [
-  {"t": 0, "at": [2284, 338], "zoom": 3.25, "ease": "step"},
+  {"t": 0, "at": [1440, 1080], "zoom": 1.0, "ease": "step"},
+  {"t": 4.994, "at": [2263, 365], "zoom": 3.0, "ease": "step"},
   {"t": 10.461, "at": [1440, 1080], "zoom": 1.0, "ease": "step"}
  ],
  "cast": [

@@ -8,7 +8,10 @@ It reads a.jpg in ~/.cache/bentfables/sources/rain (iNaturalist observation
 - `rainbead-1` to `-6`: single beads. Each pixel says only how much darker or
   brighter the water makes the leaf below it (black or white, with that much
   alpha). So a bead takes the tone of any leaf that it lies on.
-- `rainhang`: the water of `rainbead-1`, drawn into the pear of a drop that hangs.
+- `leafdrop`: a real drop that hangs, from hang.jpg (iNaturalist photo 175261438, CC0,
+  a twig with berries after rain). Its foot, its rim and its light are those of the
+  photo. It hangs from a wide berry there, so its neck is made narrower here.
+- `rainhang` (no scene needs it now; see `leafdrop`): the water of `rainbead-1`, drawn into the pear of a drop that hangs.
 - `rainleaf-1` to `-9`: single leaves of the library, turned and seen from a low
   place, in the tone of the banks (rows.py). `rainleaf-1` is the large one: VEIN is
   the way of the water on it, in its own pixels. `rainshade-N`: their soft shade.
@@ -86,6 +89,35 @@ def drop(a):
     print("rainhang", la.size)
 
 
+def hang():
+    a = np.asarray(Image.open(SRC / "hang.jpg").convert("L"), float)
+    row = [1127, 1140, 1150, 1160, 1170, 1180, 1190, 1200, 1206, 1210, 1213, 1216]  # the outline in the photo, with its dark rim
+    left = [739, 742, 745, 748, 753, 760, 769, 782, 793, 804, 815, 829]
+    right = [920, 916, 911, 906, 899, 891, 881, 868, 857, 847, 838, 829]
+    k, tall = 4, 1.12
+    H, R = round(89 * k * tall), 100 * k
+    gy, gx = np.mgrid[0:H, -R:R].astype(float) + 0.5
+    y = 1127 + gy / (k * tall)
+    lo, hi = np.interp(y, row, left), np.interp(y, row, right)
+    n = np.clip((gy / H + 0.03) / 0.46, 0, 1)
+    neck = 0.60 + 0.40 * np.sqrt(1 - (1 - n) ** 2)
+    half = (hi - lo) / 2 * k * neck
+    s = gx / np.maximum(half, 1)
+    g = bilinear(a, (lo + hi) / 2 + np.clip(s, -1, 1) * (hi - lo) / 2, y)
+    foot = np.clip((gy / H - 0.25) / 0.6, 0, 1)
+    foot = foot * foot * (3 - 2 * foot)
+    lit = np.clip((g - 95) / 150, 0, 1) ** 1.4 * (0.12 + 0.88 * foot)  # the light: all of it at the foot, a little above
+    rim = np.clip((np.abs(s) - 0.86) / 0.14, 0, 1) * np.clip((150 - g) / 90, 0, 1)
+    dark = np.clip((120 - g) / 100, 0, 1) * 0.55 + 0.34 * (1 - foot) + 0.10
+    alpha = np.maximum(np.maximum(lit * 0.95, dark * (1 - lit)), rim * 0.85)
+    tone = 240 * lit / np.maximum(alpha, 0.05)
+    alpha = alpha * np.clip((half - np.abs(gx)) / 3, 0, 1) * np.clip(gy / 14, 0, 1)
+    g = tone / 0.86
+    la = Image.merge("LA", (Image.fromarray(np.clip(g * 0.86, 0, 255).astype("uint8")), Image.fromarray((alpha * 255).astype("uint8"))))
+    save("leafdrop", la, (la.width / 2, 0))
+    print("leafdrop", la.size)
+
+
 def wet(g):
     """Wet leaves: darker, and the light on them is harder. g is 0 to 255."""
     v = np.clip(g, 0, 255) / 255
@@ -138,5 +170,6 @@ if __name__ == "__main__":
     photo = np.asarray(Image.open(SRC / "a.jpg").convert("L"), float)
     beads(photo)
     drop(photo)
+    hang()
     single()
     bed()
