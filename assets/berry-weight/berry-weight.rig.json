@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "berry-weight",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        40,
+        28
+      ],
+      "at": [
+        40,
+        28
+      ],
+      "z": 1
+    }
+  ]
+}
