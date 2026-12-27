@@ -1689,6 +1689,7 @@ shrugging-man ground front
 side-chair item
 sign-board place
 signpost place
+sill-drop flat
 sill-place place
 sill-wet-01 flat
 sill-wet-02 flat
