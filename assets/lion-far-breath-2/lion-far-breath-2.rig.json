@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lion-far-breath-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -181,
+        -2
+      ],
+      "at": [
+        -181,
+        -2
+      ],
+      "z": 1
+    }
+  ]
+}
