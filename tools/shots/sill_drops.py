@@ -24,7 +24,7 @@ from kettle import ramp, write  # noqa: E402
 
 SRC = Path("~/.cache/bentfables/sources/walk/chairman.jpg").expanduser()
 W, H = 2880, 2160
-X0, Y0, WIDE = 527, 1054, 1380  # the stage in pixels of the photo
+X0, Y0, WIDE = 527, 1056, 1372  # the stage in pixels of the photo
 U = W / WIDE
 STEPS = 30
 
@@ -41,12 +41,12 @@ RUN = [(652, 706, 12, 2), (652, 722, 11, 4), (650, 740, 9.5, 7), (649, 758, 8, 1
 
 def main():
     raw = np.asarray(Image.open(SRC).convert("L"), float)
-    lo, hi = np.percentile(raw[Y0 : Y0 + 1035, X0 : X0 + WIDE], (0.3, 99.8))
+    lo, hi = np.percentile(raw[Y0 : Y0 + 1029, X0 : X0 + WIDE], (0.3, 99.8))
 
     def tone(a):
         return np.clip((a - lo) / (hi - lo), 0, 1.02) ** 1.04 * 220 + 8
 
-    big = np.asarray(Image.fromarray(raw.astype(np.float32)).resize((W, H), Image.Resampling.BICUBIC, box=(X0, Y0, X0 + WIDE, Y0 + 1035)), float)
+    big = np.asarray(Image.fromarray(raw.astype(np.float32)).resize((W, H), Image.Resampling.BICUBIC, box=(X0, Y0, X0 + WIDE, Y0 + 1029)), float)
     write("sill-place", grey(tone(big) // 4 * 4), [0, 0])
 
     (ax, ay), (bx, by) = near(560, 660), near(850, 920)
