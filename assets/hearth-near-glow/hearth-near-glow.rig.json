@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hearth-near-glow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -504,
+        -434
+      ],
+      "at": [
+        -504,
+        -434
+      ],
+      "z": 1
+    }
+  ]
+}

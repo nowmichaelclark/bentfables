@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hearth-far-glow",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -171,
+        -179
+      ],
+      "at": [
+        -171,
+        -179
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1057,6 +1057,34 @@ hay-rack place
 haycock place
 haystack place
 header-diver air right
+hearth-far place
+hearth-far-breath-1 flat
+hearth-far-breath-2 flat
+hearth-far-breath-3 flat
+hearth-far-breath-4 flat
+hearth-far-breath-5 flat
+hearth-far-ear-1 flat
+hearth-far-ear-2 flat
+hearth-far-ear-3 flat
+hearth-far-ear-4 flat
+hearth-far-ear-5 flat
+hearth-far-ear-6 flat
+hearth-far-ear-7 flat
+hearth-far-ear-8 flat
+hearth-far-glow flat
+hearth-near place
+hearth-near-blink-1 flat
+hearth-near-blink-2 flat
+hearth-near-blink-3 flat
+hearth-near-blink-4 flat
+hearth-near-blink-5 flat
+hearth-near-blink-6 flat
+hearth-near-breath-1 flat
+hearth-near-breath-2 flat
+hearth-near-breath-3 flat
+hearth-near-breath-4 flat
+hearth-near-breath-5 flat
+hearth-near-glow flat
 helicopter air right
 hellbender water left
 helmet-diver water front-right
