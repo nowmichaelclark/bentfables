@@ -52,18 +52,24 @@ in the same thread. Files: new `scenes/quiet-*.scene.json` only.
 
 ## B-055 Quiet scenes: everyday people
 
-Simple vignettes of people at work, at rest and at home. No
-jokes. It uses the people that B-056 found, and old ones only if they fit.
-Files: new `scenes/quiet-*.scene.json` only.
+Simple vignettes of people at work, at rest and at home. No jokes. The
+lessons are in `tools/shots/README.md`. This thread also makes the pictures
+for its own scenes, with their notices.
+
+Done, and ready to watch: the newest are the violin, the reed-cutter, the donkey,
+the chewing sheep, the sleepy horse and the window sill. The basket-maker and the petal have a
+new cut. In the flowers and the quay the people now stay still.
+
+Open: Mikey's answer about real people whose hands move (`QUEUE.md`). Until
+then `quiet-whittler`, `quiet-peas`, `quiet-washday`, `quiet-grindstone` and
+`quiet-knitting` do not change. After it: `quiet-peas` (the idea is in
+`inbox.md`), and new scenes only from a photo that has its own cause.
 
 ## B-056 New material for the quiet scenes
 
-About twenty new figures. First, people from photos or finely shaded old
-drawings: more women, children and older people, in calm everyday poses.
-Then plants for the front of the picture, resting animals, and hands seen
-from the back.
-Safe licences only, read on the item's own page. Mikey sees them as a short
-video in a real place, not as a list. Also find out if quiet nature sounds
-with a safe licence exist, and what `format.md` would need to play them.
-Report that and ask Mikey. Do not build sound. Only this row changes
-`assets/` and `THIRD-PARTY-NOTICES.md`.
+The figures are in: people, plants for the front, resting animals, hands. New
+ones now come with the scene that needs them (B-055).
+
+Open: Mikey says if he wants quiet nature sounds. The sources with a safe
+licence are in `inbox.md`. A scene would need a `sounds` list in
+`format.md`. Do not build sound before he answers.

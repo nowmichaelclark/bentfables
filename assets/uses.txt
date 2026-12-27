@@ -274,6 +274,28 @@ beetle-lookout perch left
 belfry cut front
 bell-arch ground
 belle ground left
+berry-breath-1 flat
+berry-breath-2 flat
+berry-breath-3 flat
+berry-breath-4 flat
+berry-breath-5 flat
+berry-breath-6 flat
+berry-breath-7 flat
+berry-hoof-01 flat
+berry-hoof-02 flat
+berry-hoof-03 flat
+berry-hoof-04 flat
+berry-hoof-05 flat
+berry-hoof-06 flat
+berry-hoof-07 flat
+berry-hoof-08 flat
+berry-hoof-09 flat
+berry-hoof-10 flat
+berry-hoof-11 flat
+berry-hoof-12 flat
+berry-pan flat
+berry-place place
+berry-weight flat
 bevel-gears item left
 bi-plane air left
 bighorn ground left
