@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lion-tail-16",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -59,
+        -172
+      ],
+      "at": [
+        -59,
+        -172
+      ],
+      "z": 1
+    }
+  ]
+}
