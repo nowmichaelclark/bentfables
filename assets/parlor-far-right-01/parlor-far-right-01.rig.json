@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "parlor-far-right-01",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -165,
+        0
+      ],
+      "at": [
+        -165,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
