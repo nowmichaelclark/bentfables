@@ -1,17 +1,17 @@
 {
   "format": "bentfables-rig 1",
-  "name": "roofhorse-blades",
+  "name": "roofhorse-near-1",
   "parts": [
     {
       "name": "body",
       "file": "parts/body.png",
       "pin": [
         0,
-        92
+        -23
       ],
       "at": [
         0,
-        92
+        -23
       ],
       "z": 1
     }

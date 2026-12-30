@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-glow-0",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        393,
+        535
+      ],
+      "at": [
+        393,
+        535
+      ],
+      "z": 1
+    }
+  ]
+}
