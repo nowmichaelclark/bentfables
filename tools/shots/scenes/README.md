@@ -32,4 +32,9 @@ It writes a draft to `out/quiet-roof-horse.scene.json`. It never writes to
   `surf_feather` has one fade that differs a little.
   `fox_dusk` uses two other leaves. In `twig_in_water` and `wire_swallows` 14 and 15 things move in another way.
   `snow_story` is older than its scene. Do not copy the results of these four.
+- `unused_b053/` holds scripts whose result is not in `scenes/` on `main`. They also write drafts to `out/`.
+  `dust.py` (attic-dust) and `orb.py` (web-light) use the same pictures as the scenes on the branches
+  `claude/quiet-dust` and `claude/quiet-web`. `eave.py` writes `last-drop`, a scene that was never sent in.
+  `owl2.py` and `skunk2.py` are one-time changes to `owl-moon` and `skunk-oaks`. They read the scene from `main`,
+  and their results differ from it. `kit2.py` holds early helpers. It writes nothing on its own.
 - Other scenes were changed by hand or by a script in `tools/shots/`.
