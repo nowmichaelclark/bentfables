@@ -49,6 +49,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D44 | More scenes that feel natural: a forest, "simple vignettes of every day people". No story is needed. Less "cartoon logic" and fewer jokes; use each puppet and prop "with the grain". The how: `tools/shots/README.md`. | Mikey, 2026-12-23 |
 | D45 | The bar is the first skunk (without the man), "at its best" 6/10. Aim for 9/10, at any length, and "iterate on one if it's close". Run all night until Mikey says stop. Make new puppets and props "as you see fit". | Mikey, 2026-12-23 |
 | D46 | For now the photos and the finished scenes stay in this repo. Near 5 GB, the finished scenes and their photos move to a second GitHub repo ("let's go ahead and make that the plan for now"). | Mikey, 2026-12-27 (5 GB and the second repo: Claude's idea) |
+| D47 | A scene has a story and a character: "I like seeing more of a story, these are like short cartoons, or comic strips. That doesn't mean they need to be funny, they can keep the general mood, but there still needs to be things that happen." And "feel a bit of a character in whatever it is we are watching", also "something simple like a leaf". This changes D44, where no story was needed. The ratings of 65 scenes agree: 16 of the 17 sevens are living animals that do something, and still people average 2.8. | Mikey, 2026-12-30 |
 
 ## Decided against
 

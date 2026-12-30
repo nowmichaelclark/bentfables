@@ -23,7 +23,7 @@ guitar player, a preacher, a logger and a spinner.
 
 ## The quiet scenes: rules for B-053 to B-056
 
-- The feel is D44. The how is "Quiet scenes" in `tools/shots/README.md`.
+- The feel is D44, with a story and a character (D47). The how is "Quiet scenes" in `tools/shots/README.md`.
   Look at the samples `scenes/quiet-*` first.
 - A photo figure on a photo feels the most natural (the deer). Fine
   engraved ink works (the heron). A clean line drawing of a person on a
