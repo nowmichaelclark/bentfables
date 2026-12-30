@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-walk-0",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        178,
+        166
+      ],
+      "at": [
+        178,
+        166
+      ],
+      "z": 1
+    }
+  ]
+}

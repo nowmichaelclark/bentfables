@@ -6,11 +6,11 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        112,
+        128,
         3
       ],
       "at": [
-        112,
+        128,
         3
       ],
       "z": 1

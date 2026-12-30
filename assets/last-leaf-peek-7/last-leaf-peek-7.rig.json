@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-peek-7",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        170,
+        164
+      ],
+      "at": [
+        170,
+        164
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 It reads, in ~/.cache/bentfables/sources/walk, photos from iNaturalist and their masks (`bent cut mask`):
 `beechleaf.jpg` (478472855, our leaf, and the shut bud over it), `beechsmall.jpg` (254028419, the small leaf),
-`beechtwig.jpg` (109720514, the twig), `beechbud.jpg` (277000104, a bud that opens), `ladywalk.jpg` (181545528) and
+`beechtwig.jpg` (109720514, the twig), `beechbud.jpg` (277000104, a bud that opens), `ladytop.jpg` (484473227) and
 `ladyfly.jpg` (375875537, a ladybird), and for the seasons behind them `mistwood.jpg` (500466647), `snowwood.jpg`
 (477758590) and `springwood.jpg` (206152134).
 
@@ -14,8 +14,11 @@ simulation of wind, weight and its own stubbornness. It writes, all as `last-lea
 
 - `big-<n>`: our leaf in the frame n of the scene, when it looks different from the picture before.
 - `small-<n>`: the small leaf in one gust, `drop-<n>`: the small leaf turning in the air, `fall-<n>`: our leaf in the air.
+- `lip-<n>`: the right rolled edge of `big-<n>` alone, to lie over the ladybird. `stem-<n>`: its stem, sharp, for a near view.
+- `fibre-1`, `fibre-2`: the torn stem. `streak`: a line of rain.
 - `twig`, `spur`: the bare twig and its short side branch, which gives on its own. `mist`, `rain`, `frost`, `spring`: the seasons.
-- `hang`, `bud`, `buds`, `lady`, `lady-fly-1`, `lady-fly-2`.
+- `peek-<n>`: the front half of `walk-<n>`.
+- `hang`, `bud`, `buds-<n>` (it opens a little), `walk-<n>` (the ladybird, one step), `walk-shade`, `lady-fly-1`, `lady-fly-2`.
 """
 
 import sys
@@ -106,6 +109,7 @@ class Sheet:
         rolls = np.array(roll)[side][None, :]
         ang = np.radians(205) * rolls * more * np.clip(edge, 0, 1.2) ** 1.5 * self.wide[:, side] / 330
         ang = ang + 0.16 * (rolls + 0.25) * np.sin(self.b[:, None] / 46.0 + side * 2.0 + 0.4) * np.clip(edge, 0, 1) ** 2.2
+        ang = ang * (0.25 + 0.75 * ramp(s / 0.13))[:, None]  # at its foot the stem holds it open
         c = len(self.a) // 2
         ca, sa = np.cos(ang) * da, np.sin(ang) * da
         lat, up = np.zeros_like(ang), np.zeros_like(ang)
@@ -122,7 +126,7 @@ class Sheet:
         t = np.radians(swing)
         return x * np.cos(t) + y * np.sin(t), -x * np.sin(t) + y * np.cos(t), z
 
-    def draw(self, canvas=(1500, 1500), pin=(750, 260), wet=0.0, frost=0.0, day=0.0, guest=0.0, **pose):
+    def draw(self, canvas=(1500, 1500), pin=(750, 260), wet=0.0, frost=0.0, day=0.0, guest=0.0, lips=False, **pose):
         """The tone and the alpha of the leaf in this pose; `pin` is where the stem grows from the twig."""
         k = self.size * self.over
         x, y, z = self.shape(**pose)
@@ -143,15 +147,18 @@ class Sheet:
         shine = np.clip((nx * half[0] + ny * half[1] + nz * half[2]) * flip, 0, 1) ** 22 * 18
         base = np.where(back, 150 + 0.62 * (self.tone - 146), self.tone)  # its back is paler
         deep = ramp((z.max() - z) / 420)  # what lies far behind gets less light
-        if guest:  # a shade in the curl that one can overlook
-            g = np.exp(-(((self.b[:, None] - 585) / 62) ** 4) - (((self.a[None, :] + 40) / 48) ** 4))
-            base = base * (1 - 0.8 * guest * g * ~back)
         base = base * (1 - 0.30 * wet)
         light = light + day * (0.16 + 0.30 * np.clip(-lit, 0, 1))  # in spring the light comes through the leaf
         ink = base * light * (1 - 0.35 * deep) + shine * (1 + 2.6 * wet)
         if frost:
             white = np.clip(frost * (0.12 + 1.9 * self.rime + 0.10 * np.clip(self.h, 0, 4)) * self.skin, 0, 0.97)
             ink = 0.82 * ink * (1 - white) + (196 + 52 * np.clip(lit, 0, 1)) * white
+        if guest:  # something small, dark and round deep in the curl, that one can overlook
+            u, v = (self.b[:, None] - GUEST[0]) / 52, (self.a[None, :] - GUEST[1]) / 44
+            q = np.sqrt(u * u + v * v)
+            g = np.clip((1.04 - q) / 0.10, 0, 1) * ~back
+            dot = np.clip((0.17 - np.hypot(u + 0.30, v + 0.25)) / 0.08, 0, 1)
+            ink = ink * (1 - guest * g) + guest * g * (13 + 26 * np.clip(1 - q, 0, 1) + 70 * dot)
         w, h = round(canvas[0] * k), round(canvas[1] * k)
         far = 2600.0
         near = far / (far - z)
@@ -162,11 +169,14 @@ class Sheet:
         order = np.argsort(depth, kind="stable")
         page, cover = np.zeros(w * h), np.zeros(w * h)
         page[i[order]], cover[i[order]] = v[order], 1.0
-        page, cover = page.reshape(h, w), cover.reshape(h, w)
+        side = np.zeros(w * h)  # 1 where the right half has rolled over to us, 2 the left half
+        side[i[order]] = np.where(back, np.where(self.a[None, :] > 0, 1, 2), 0)[ok][order]
+        page, cover, side = page.reshape(h, w), cover.reshape(h, w), side.reshape(h, w)
         self.stem(page, cover, k, pin, x, y, z)
         o = self.over
-        page, cover = (v[: h // o * o, : w // o * o].reshape(h // o, o, w // o, o).mean((1, 3)) for v in (page * cover, cover))
-        return page / np.maximum(cover, 1e-3), cover
+        page, cover, right, left = (v[: h // o * o, : w // o * o].reshape(h // o, o, w // o, o).mean((1, 3)) for v in (page * cover, cover, (side == 1) * 1.0, (side == 2) * 1.0))
+        page = page / np.maximum(cover, 1e-3)
+        return (page, cover, right, left) if lips else (page, cover)
 
     def stem(self, page, cover, k, pin, x, y, z):
         """The stem from the twig to the foot of the leaf, a little bowed."""
@@ -247,10 +257,14 @@ def on_stage(point):
 
 
 # ---- the story of the big leaf, in seconds
-SHOW, SIZE = 1.8, 0.711  # a scene shows the pictures of the big leaf this much larger than they are; its size against the photo
-CUTS = {"mist": 0.0, "two": 13.0, "rain": 29.0, "storm": 40.5, "frost": 53.0, "spring": 61.0, "last": 77.0}
-LETGO, LENGTH, STEP = 79.6, 90.0, 1 / 30
-CRACK, DROP, FLIES = 48.4, 36.4, 74.4  # the stem gives; the drop falls; the ladybird leaves and pushes the leaf
+SHOW, SIZE = 1.88, 0.68  # a scene shows the pictures of the big leaf this much larger than they are; its size against the photo
+CUTS = {"mist": 0.0, "two": 13.0, "rain": 29.0, "storm": 40.5, "frost": 53.0, "spring": 59.0, "last": 79.0}
+LETGO, LENGTH, STEP = 80.4, 89.0, 1 / 30
+BUDS, FALLS = 14, 50  # pictures of the bud that opens, and of one turn of our leaf in the air
+GUEST = (600, -6)  # where it sits, along the midrib and across, in the photo
+LIPS = (59.0, 71.0)  # when the rolled edge must hide the ladybird
+STIRS = ((62.0, 0.5), (63.7, 0.7), (65.3, 0.9))  # the leaf moves, and there is no wind
+CRACK, DROP, FLIES = 47.9, 36.4, 74.6  # the stem gives; the drop falls; the ladybird leaves and pushes the leaf
 
 
 def puff(t, a, up, hold, down):
@@ -301,8 +315,8 @@ def story():
             q["vb"] += (60 * (16 + 24 * abs(w) - 15 * load_ - q["bow"]) - 5.0 * q["vb"]) * d
             q["bow"] += q["vb"] * d
             q["phase"] += (0.9 + 2.6 * abs(w)) * d
-            goal = {"mist": 0.42 + 0.22 * abs(w), "two": 0.42, "rain": 0.40 - 0.16 * load_, "storm": 0.48 + 0.2 * abs(w), "frost": 1.02, "spring": 0.92 - 0.34 * float(ramp((u - 70.5) / 4)), "last": 0.58}[name]
-            if name == "storm" and u > 48.8:
+            goal = {"mist": 0.42 + 0.22 * abs(w), "two": 0.42, "rain": 0.40 - 0.16 * load_, "storm": 0.48 + 0.2 * abs(w), "frost": 1.02, "spring": 0.92 - 0.13 * float(ramp((u - 65.5) / 3)) - 0.46 * float(ramp((u - 75.4) / 3.4)), "last": 0.33}[name]
+            if name == "storm" and u > 48.5:
                 goal = 1.02
             q["roll"] += (goal - q["roll"]) * 2.0 * d
             q["vm"] += (90 * (0.55 * w - q["main"]) - 3.0 * q["vm"]) * d
@@ -311,7 +325,7 @@ def story():
             q["spur"] += q["vp"] * d
         w = wind(t)
         load_ = float(ramp((t - 30.5) / (DROP - 30.5))) if 29 <= t < DROP else 0.0
-        stir = sum(puff(t, a, 0.15, b, 0.5) for a, b in ((64.8, 0.5), (67.0, 0.7), (69.0, 1.0)))
+        stir = sum(puff(t, a, 0.15, b, 0.5) for a, b in STIRS)
         out.append(dict(
             pose=dict(turn=q["turn"], bend=q["bow"], tip=14 + 6 * abs(w) - 24 * load_, wave=3 + 26 * abs(w), phase=q["phase"], roll=(q["roll"] * 0.9, q["roll"] * 1.08), twist=10 + 0.08 * q["vt"]),
             look=dict(wet=1.0 if name == "rain" else 0.0, frost=1.0 if name == "frost" else 0.0, day=1.0 if name in ("spring", "last") else 0.0, guest=1.0 if name in ("storm", "frost") and t > 48 else 0.0),
@@ -330,10 +344,16 @@ def chosen():
         if last is not None and last["look"] == f["look"]:
             o = last["pose"]
             far = max(abs(p["turn"] - o["turn"]) / 3.6, abs(p["bend"] - o["bend"]) / 2.6, abs(p["tip"] - o["tip"]) / 3, abs(p["roll"][0] - o["roll"][0]) / 0.022, 26 * abs(p["phase"] - o["phase"]) * min(1, p["wave"] / 12) / 5)
-        if far > 1.25 and (not out or i - out[-1] > 1 or last["name"] != f["name"]):
+        if far > (1.45 if abs(f["wind"]) > 0.4 else 1.25) and (not out or i - out[-1] > 1 or last["name"] != f["name"]):
             out.append(i)
             last = f
     return out
+
+
+def tear(t):
+    """How far the leaf hangs below the twig, on the stage: half torn, then on one fibre."""
+    a, b = float(ramp((t - CRACK) / 0.07)), float(ramp((t - CRACK - 0.55) / 0.10))
+    return np.array([3.0, 11.0]) * a + np.array([5.0, 25.0]) * b
 
 
 def picture(job):
@@ -344,8 +364,11 @@ def picture(job):
     if kind not in SHEETS:
         SHEETS[kind] = Sheet(kind, size=SIZE if kind == "beechleaf" else 0.5)
     sheet = SHEETS[kind]
-    ink, m = sheet.draw(canvas=(1900, 1900), pin=(950, 700), **pose, **look)
-    one(f"last-leaf-{name}", np.where(m < 0.03, 0, ink // 8 * 8), m, (950 * sheet.size, 700 * sheet.size))
+    ink, m, right, _ = sheet.draw(canvas=(1900, 1900), pin=(950, 700), lips=True, **pose, **look)
+    if kind == "beechleaf" and name[:4] == "big-" and LIPS[0] <= int(name[4:]) * STEP < LIPS[1]:
+        q = right / np.maximum(m, 1e-3) * m
+        one(f"last-leaf-lip-{name[4:]}", np.where(q < 0.03, 0, ink // 10 * 10), q, (950 * sheet.size, 700 * sheet.size))
+    one(f"last-leaf-{name}", np.where(m < 0.03, 0, ink // 10 * 10), m, (950 * sheet.size, 700 * sheet.size))
 
 
 def small_blow(t):
@@ -368,6 +391,122 @@ def small_poses():
         w = small_blow(i / 30)
         out.append(dict(turn=turn_, bend=bow, tip=10 + 8 * w, wave=2 + 24 * w, phase=ph, roll=(0.22 + 0.2 * w, 0.30 + 0.2 * w), twist=6 + 0.08 * vt))
     return out
+
+
+def stem_near(name, pose, torn):
+    """The stem of the big leaf alone, three pixels for one of the stage; the leaf hangs from the pin."""
+    sheet = Sheet("beechleaf", size=0.2, over=1)
+    x, y, _ = sheet.shape(**pose)
+    c, k = len(sheet.a) // 2, SIZE * SHOW * 3
+    foot, on = np.array([x[0, c], y[0, c]]), np.array([x[14, c] - x[0, c], y[14, c] - y[0, c]])
+    on = on / (np.hypot(*on) + 1e-9)
+    w, h, pin = 560, 640, (280, 90)
+    gy, gx = np.mgrid[0:h, 0:w]
+    page, cover = np.zeros((h, w)), np.zeros((h, w))
+    grain = blur(np.random.default_rng(3).normal(0, 1, (h, w)), 1.5)
+    grain = grain / grain.std()
+    for u in np.linspace(0, 0.98, 240):
+        v = min(u, 1)
+        p = 2 * v * (1 - v) * (foot - on * STEM * 0.5) + v * v * foot + on * STEM * (u - v)
+        r_ = (6.4 - 2.2 * v) * k * (1 + 0.18 * np.exp(-((u / 0.09) ** 2)))
+        d = np.hypot(gx - p[0] * k - pin[0], gy - p[1] * k - pin[1]) / r_
+        a = np.clip((1 - d) * r_ + 0.5, 0, 1)
+        tone = 92 - 46 * np.clip(((gx - p[0] * k - pin[0]) * 0.7 + (gy - p[1] * k - pin[1]) * 0.4) / r_, -1, 1) + 5 * grain
+        page, cover = np.where(a > 0, page * (1 - a) + tone * a, page), np.maximum(cover, a)
+    if torn:  # it ends in splinters
+        rough = np.interp(np.arange(w), np.arange(0, w, 5), np.random.default_rng(8).uniform(-14, 12, len(range(0, w, 5))))
+        cover = cover * np.clip(gy - pin[1] - rough, 0, 1)
+        page = page + 46 * np.clip(1 - (gy - pin[1] - rough) / 16, 0, 1)
+    one(f"last-leaf-{name}", page // 4 * 4, cover, pin)
+
+
+def fibres():
+    """The torn stem between the twig and the leaf: first half of it holds, then one fibre. Six pixels for one of the stage."""
+    for n, end, strands in ((1, tear(CRACK + 0.3), ((-3.2, 3.0), (-1.4, 3.2), (0.3, 2.6))), (2, tear(CRACK + 2), ((-2.0, 2.3),))):
+        s, w, h, pin = 6, 240, 330, (120, 60)
+        gy, gx = np.mgrid[0:h, 0:w]
+        page, cover = np.full((h, w), 0.0), np.zeros((h, w))
+
+        def line(points, r0, r1, tone):
+            nonlocal page, cover
+            q = np.array(points, float) * s + pin
+            for u in np.linspace(0, 1, 160):
+                p = (1 - u) ** 2 * q[0] + 2 * u * (1 - u) * q[1] + u * u * q[2]
+                r_ = (r0 + (r1 - r0) * u) * s
+                a = np.clip(r_ + 0.5 - np.hypot(gx - p[0], gy - p[1]), 0, 1)
+                ink = tone - 0.32 * tone * np.clip((gx - p[0]) / max(r_, 1), -1, 1)
+                page, cover = page * (1 - a) + ink * a, np.maximum(cover, a)
+
+        line([(0, -2), (0, 1), (0.5, 4)], 7.0, 5.6, 104)  # what stays at the twig
+        for x, long in ((-4.6, 1), (-3.4, 4), (-2.3, 2), (-1.1, 5), (0.2, 3), (1.4, 1), (2.5, 4), (3.6, 2), (4.6, 6)):  # its torn end
+            line([(x, 0), (x, 3), (x * 0.9 - 0.4, 3 + long)], 1.0, 0.25, 118 + 7 * (long % 4))
+        for x, r_ in strands:
+            line([(x, 2), (x - 5, end[1] * 0.55), (end[0] + x * 0.5, end[1] + 3)], r_ * 0.45, r_ * 0.34, 142)
+        for x, long in ((3.9, 5), (2.8, 2), (1.6, 4), (0.4, 1), (-0.9, 3), (-2.2, 1), (-3.5, 4)):  # and the end of the stem
+            line([(end[0] + x, end[1] + 3), (end[0] + x, end[1]), (end[0] + x * 1.1, end[1] - long)], 1.0, 0.25, 118 + 7 * (long % 4))
+        one(f"last-leaf-fibre-{n}", page // 4 * 4, cover, pin)
+
+
+def ladybird():
+    """The ladybird from above in eight pictures of one step. Its legs are cut from the photo; the photo shows those of one
+    side, so the other side has them mirrored, and the middle leg is a second front leg."""
+    from flax import shape
+    pic = np.asarray(Image.open(SRC / "ladytop.jpg").convert("L").crop((0, 330, 1363, 1693)), float)
+    h, w = pic.shape
+    line_ = [(565, 158), (640, 153), (760, 158), (830, 187), (905, 232), (960, 282), (1010, 337), (1068, 395), (1106, 480), (1136, 580), (1152, 700), (1150, 830), (1130, 958), (1086, 1056), (1028, 1136), (950, 1201), (860, 1249), (770, 1268), (700, 1264), (622, 1226), (544, 1162), (474, 1088), (424, 1018), (384, 930), (356, 830), (344, 700), (346, 590), (364, 470), (394, 392), (444, 334), (492, 292), (484, 262), (532, 222), (572, 197)]
+    body = shape(line_, 3, (w, h))
+    dark = np.clip((165 - blur(pic, 1)) / 60, 0, 1)
+    mid = 748.0
+
+    def limb(points, r_):
+        out = np.zeros((h, w))
+        gy, gx = np.mgrid[0:h, 0:w]
+        for (ax, ay), (bx, by) in zip(points, points[1:]):
+            u = np.clip(((gx - ax) * (bx - ax) + (gy - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), 0, 1)
+            out = np.maximum(out, np.clip(r_ - np.hypot(gx - ax - u * (bx - ax), gy - ay - u * (by - ay)), 0, 1))
+        return np.maximum(out * dark, 0)
+
+    front = limb([(420, 385), (330, 425), (205, 510), (70, 455)], 27)
+    hind = limb([(335, 745), (330, 860), (405, 1050), (300, 1095), (212, 1105)], 27)
+    horn = limb([(465, 65), (530, 110), (610, 160)], 13)
+    pad = 170
+    size = (w + 2 * pad, h + 2 * pad)
+
+    def put(m, hip, to, deg, mirror):
+        """A limb, turned round its hip and set down with the hip at `to`."""
+        gy, gx = np.mgrid[0 : size[1], 0 : size[0]].astype(float)
+        x, y = gx - pad, gy - pad
+        if mirror:
+            x = 2 * mid - x
+        a = np.radians(deg)
+        x, y = x - to[0], y - to[1]
+        sx, sy = x * np.cos(a) + y * np.sin(a) + hip[0], -x * np.sin(a) + y * np.cos(a) + hip[1]
+        inside = (sx > 0) & (sy > 0) & (sx < w - 1) & (sy < h - 1)
+        return take(m, sx.clip(0, w - 1), sy.clip(0, h - 1)) * inside
+
+    top, pic_ = np.pad(body, pad), np.pad(pic, pad)
+    lift = np.clip(14 + 240 * (np.clip(pic_ - 14, 0, 241) / 241) ** 0.95, 0, 242)
+    small = (round(size[0] * 0.25), round(size[1] * 0.25))
+    for k in range(8):
+        s_ = np.sin(2 * np.pi * k / 8)
+        legs = np.zeros(size[::-1])
+        for mirror, sign in ((False, 1), (True, -1)):
+            v = sign * s_ * 15
+            legs = np.maximum(legs, put(front, (420, 385), (440, 370), 22 + v, mirror))
+            legs = np.maximum(legs, put(front, (420, 385), (375, 660), -12 - v, mirror))
+            legs = np.maximum(legs, put(hind, (335, 745), (350, 745), v, mirror))
+            legs = np.maximum(legs, put(horn, (610, 160), (610, 160), 4 * s_, mirror))
+        m = np.maximum(top, legs)
+        ink = 26 * (1 - top) + lift * top
+        ink, m = (np.asarray(Image.fromarray(v.astype(np.float32)).resize(small, Image.Resampling.LANCZOS), float) for v in (ink, m))
+        pin = ((mid + pad) * 0.25, (720 + pad) * 0.25)
+        one(f"last-leaf-walk-{k}", ink // 4 * 4, np.clip(m, 0, 1), pin)
+        # Its front half, for the time when the rolled edge lies over the rest.
+        front_ = np.clip((pin[1] - 4 - np.arange(small[1])[:, None]) / 3, 0, 1)
+        one(f"last-leaf-peek-{k}", np.where(front_ > 0, ink // 4 * 4, 0), np.clip(m, 0, 1) * front_, pin)
+    gy, gx = np.mgrid[0:300, 0:260]
+    m = blur((((gx - 130) / 78) ** 2 + ((gy - 150) / 104) ** 2 < 1).astype(float), 13)
+    one("last-leaf-walk-shade", np.zeros(m.shape), 0.62 * m, (130, 150))
 
 
 def in_air(k, n, roll):
@@ -419,22 +558,27 @@ def main():
     part = np.s_[180:930, 700:1830]
     half = (1130 * 6 // 10, 750 * 6 // 10)
     ink, q = (np.asarray(Image.fromarray(v[part].astype(np.float32)).resize(half, Image.Resampling.LANCZOS), float) for v in (np.clip(10 + pic * 1.05, 0, 238), m))
-    one("last-leaf-buds", ink // 4 * 4, np.clip((q - 0.15) / 0.8, 0, 1), (44 * 0.6, 492 * 0.6))
+    q = np.clip((q - 0.15) / 0.8, 0, 1)
+    base = (44 * 0.6, 492 * 0.6)
+    room = 60
+    ink, q = np.pad(ink, ((room, room), (0, room))), np.pad(q, ((room, room), (0, room)))
+    gy, gx = np.mgrid[0 : q.shape[0], 0 : q.shape[1]].astype(float)
+    x, y = gx - base[0], gy - base[1] - room
+    far, ang, axis = np.hypot(x, y), np.arctan2(y, x), np.radians(-14)
+    for k in range(BUDS):
+        more = 0.20 * k / (BUDS - 1) * ramp((far - 60) / 420)  # each small leaf turns away from the middle, most at its tip
+        a = axis + (ang - axis) / (1 + more)
+        sx, sy = base[0] + far * np.cos(a), base[1] + room + far * np.sin(a)
+        ok = (sx > 0) & (sy > 0) & (sx < q.shape[1] - 1) & (sy < q.shape[0] - 1) & (np.abs(ang) < 2)
+        sx, sy = np.where(ok, sx, gx), np.where(ok, sy, gy)
+        one(f"last-leaf-buds-{k:02d}", take(ink, sx, sy) // 4 * 4, take(q, sx, sy), (base[0], base[1] + room))
 
-    # The ladybird: from the side on its way (its legs are drawn), and with open wings.
-    pic, m = load("ladywalk")
-    part = np.s_[600:1130, 590:1190]
-    ink, q = np.clip(255 * (np.clip(pic[part] - 24, 0, 231) / 231) ** 0.62, 6, 238), np.clip((blur(m[part], 1) - 0.4) / 0.4, 0, 1)
-    gy, gx = np.mgrid[600:1130, 590:1190]
-    legs = np.zeros(ink.shape)
-    for x0, x1, x2 in ((760, 725, 700), (860, 852, 836), (985, 1010, 1030)):
-        for (px, py), (qx, qy) in (((x0, 1010), (x1, 1062)), ((x1, 1062), (x2, 1092))):
-            u = np.clip(((gx - px) * (qx - px) + (gy - py) * (qy - py)) / ((qx - px) ** 2 + (qy - py) ** 2), 0, 1)
-            legs = np.maximum(legs, np.clip(9.5 - np.hypot(gx - px - u * (qx - px), gy - py - u * (qy - py)), 0, 1))
-    ink, q = ink * q + 14 * (1 - q), np.maximum(q, legs)
-    small = (420, 371)
-    ink, q = (np.asarray(Image.fromarray(v.astype(np.float32)).resize(small, Image.Resampling.LANCZOS), float) for v in (ink, q))
-    one("last-leaf-lady", ink // 4 * 4, np.clip(q, 0, 1), (203, 344))
+    ladybird()
+    fibres()
+    gy, gx = np.mgrid[0:420, 0:20]
+    m = np.exp(-(((gx - 10) / 2.6) ** 2)) * np.clip(gy / 330, 0, 1) ** 1.2 * np.clip((420 - gy) / 60, 0, 1)
+    one("last-leaf-streak", np.full(m.shape, 226.0), np.where(m < 0.01, 0, m), (10, 210))
+
     pic, m = load("ladyfly")
     part = np.s_[300:1160, 130:1900]
     gy, gx = np.mgrid[300:1160, 130:1900]
@@ -454,9 +598,12 @@ def main():
     still = dict(wet=0.0, frost=0.0, day=0.0, guest=0.0)
     beats = story()
     jobs = [("beechleaf", f"big-{i:04d}", beats[i]["pose"], beats[i]["look"]) for i in chosen()]
-    jobs += [("beechsmall", f"small-{i:02d}", p, still) for i, p in enumerate(small_poses()) if i % 2 == 0]
+    jobs += [("beechsmall", f"small-{i:02d}", p, still) for i, p in enumerate(small_poses()) if i % 3 == 0]
     jobs += [("beechsmall", f"drop-{k:02d}", in_air(k, 28, 0.3), still) for k in range(28)]
-    jobs += [("beechleaf", f"fall-{k:02d}", in_air(k, 40, 0.56), dict(still, day=1.0)) for k in range(40)]
+    jobs += [("beechleaf", f"fall-{k:02d}", in_air(k, FALLS, 0.33), dict(still, day=1.0)) for k in range(FALLS)]
+    for i in chosen():
+        if CRACK - 1.2 <= i * STEP < CRACK + 1.2:
+            stem_near(f"stem-{i:04d}", beats[i]["pose"], i * STEP >= CRACK)
     print(len(jobs), "pictures of leaves", flush=True)
     with Pool(4) as pool:
         pool.map(picture, jobs, chunksize=4)

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-fall-41",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        118,
+        4
+      ],
+      "at": [
+        118,
+        4
+      ],
+      "z": 1
+    }
+  ]
+}
