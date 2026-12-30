@@ -2065,6 +2065,11 @@ last-leaf-walk-5 flat
 last-leaf-walk-6 flat
 last-leaf-walk-7 flat
 last-leaf-walk-shade flat
+hermit-beach place
+hermit-old flat
+hermit-shade flat
+hermit-shell-2 flat
+hermit-wave flat
 laughing-banker cut front
 laughing-head cut front
 laughing-man ground front

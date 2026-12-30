@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-shell-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        445,
+        713
+      ],
+      "at": [
+        445,
+        713
+      ],
+      "z": 1
+    }
+  ]
+}

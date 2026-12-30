@@ -1,0 +1,131 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-old",
+  "parts": [
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        294,
+        152
+      ],
+      "z": 3,
+      "at": [
+        294,
+        152
+      ]
+    },
+    {
+      "name": "claw",
+      "file": "parts/claw.png",
+      "pin": [
+        309,
+        39
+      ],
+      "z": 6,
+      "parent": "head",
+      "at": [
+        374,
+        277
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "pin": [
+        212,
+        37
+      ],
+      "z": 7,
+      "parent": "head",
+      "at": [
+        414,
+        302
+      ]
+    },
+    {
+      "name": "back",
+      "file": "parts/back.png",
+      "pin": [
+        59,
+        29
+      ],
+      "z": 1,
+      "parent": "head",
+      "at": [
+        529,
+        362
+      ]
+    },
+    {
+      "name": "horn1",
+      "file": "parts/horn1.png",
+      "pin": [
+        354,
+        111
+      ],
+      "z": 2,
+      "parent": "head",
+      "at": [
+        26,
+        224
+      ]
+    },
+    {
+      "name": "horn2",
+      "file": "parts/horn2.png",
+      "pin": [
+        310,
+        27
+      ],
+      "z": 2,
+      "parent": "head",
+      "at": [
+        106,
+        249
+      ]
+    },
+    {
+      "name": "horn3",
+      "file": "parts/horn3.png",
+      "pin": [
+        395,
+        11
+      ],
+      "z": 8,
+      "parent": "head",
+      "at": [
+        226,
+        187
+      ]
+    },
+    {
+      "name": "horn4",
+      "file": "parts/horn4.png",
+      "pin": [
+        197,
+        5
+      ],
+      "z": 2,
+      "parent": "head",
+      "at": [
+        66,
+        330
+      ]
+    },
+    {
+      "name": "house",
+      "file": "parts/house.png",
+      "pin": [
+        171,
+        466
+      ],
+      "z": 5,
+      "parent": "head",
+      "at": [
+        294,
+        152
+      ]
+    }
+  ]
+}
