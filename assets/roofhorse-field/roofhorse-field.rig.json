@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-field",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        30
+      ],
+      "at": [
+        0,
+        30
+      ],
+      "z": 1
+    }
+  ]
+}

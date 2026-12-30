@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-tuft",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        414,
+        278
+      ],
+      "at": [
+        414,
+        278
+      ],
+      "z": 1
+    }
+  ]
+}
