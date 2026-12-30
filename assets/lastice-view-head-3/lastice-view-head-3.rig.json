@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lastice-view-head-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1004.0,
+        753.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

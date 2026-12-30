@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lastice-dark-faces-in",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        415.4,
+        456.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
