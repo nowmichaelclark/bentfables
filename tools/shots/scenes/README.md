@@ -37,4 +37,5 @@ It writes a draft to `out/quiet-roof-horse.scene.json`. It never writes to
   `claude/quiet-dust` and `claude/quiet-web`. `eave.py` writes `last-drop`, a scene that was never sent in.
   `owl2.py` and `skunk2.py` are one-time changes to `owl-moon` and `skunk-oaks`. They read the scene from `main`,
   and their results differ from it. `kit2.py` holds early helpers. It writes nothing on its own.
+- `mephitis/` holds the working scripts of the skunk film. It has its own README.
 - Other scenes were changed by hand or by a script in `tools/shots/`.
