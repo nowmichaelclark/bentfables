@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stone-chip-looks",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        565.0,
+        1082.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
