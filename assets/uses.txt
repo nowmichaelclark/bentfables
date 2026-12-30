@@ -3097,6 +3097,28 @@ stile place
 stingray water left
 stoat ground right
 stock-pot item
+stone-box-crack ground front
+stone-box-face ground front
+stone-box-goes ground front
+stone-box-near-crack flat
+stone-box-near-eye flat
+stone-box-near-face flat
+stone-box-nose ground front
+stone-box-shut ground front
+stone-box-side ground front
+stone-chip-back ground right
+stone-chip-bites ground left
+stone-chip-carries ground left
+stone-chip-eats ground right
+stone-chip-holds ground left
+stone-chip-looks ground front
+stone-chip-runs ground right
+stone-chip-sits ground right
+stone-chip-takes ground left
+stone-floor flat
+stone-front flat
+stone-rock-1 item
+stone-rock-2 item
 stone-bridge ground
 stone-fireplace ground
 stone-lips item
