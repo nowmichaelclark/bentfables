@@ -2190,6 +2190,7 @@ hedgehog-bed-poplar-2 flat
 hedgehog-bed-poplar-3 flat
 hedgehog-bed-poplar-4 flat
 hedgehog-bed-poplar-5 flat
+hedgehog-behind place
 hedgehog-curl flat
 hedgehog-face flat
 hedgehog-flake flat
@@ -2204,7 +2205,6 @@ hedgehog-place place
 hedgehog-right flat
 hedgehog-shade flat
 hedgehog-snout flat
-hedgehog-soft place
 hedgehog-soft-maple-0 flat
 hedgehog-soft-maple-1 flat
 hedgehog-soft-maple-2 flat

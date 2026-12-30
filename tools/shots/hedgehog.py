@@ -7,7 +7,7 @@ It reads, in ~/.cache/bentfables/sources/walk, photos from iNaturalist and their
 `root62.jpg` (614318251, the hollow) and `beechleaf.jpg` (478472855). The other leaves and the straw are figures of the
 library. That a hedgehog carries leaves in its mouth is `[unverified]`. It writes the figures `hedgehog-*`:
 
-- `place`, `front` (the litter in front), `soft` and `near` (the same place, out of focus, for the face).
+- `place`, `front` (the litter in front), `near` (litter out of focus, for the face), `behind` (the ground round the face).
 - `right`, `left`, `face`: the hedgehog, with parts that turn. `body1` and `body2` are its spines in the wind.
 - `lie-<leaf>`, `air-<leaf>-<n>`, `bed-<leaf>-<n>`, `soft-<leaf>-<n>`: leaves on the ground, in the air, in the heap, and
   near us. `tug-<wind>-<n>`: the leaf in its mouth. `tug-bit`, `tug-gone-<n>`: the two pieces when it tears.
@@ -86,10 +86,11 @@ LEAVES = {  # figure of the library, its size here, the foot of its blade and th
 }
 
 
-def leaf(kind, spin=0.0, tilt=0.0, side=0.0, turn=0.0, bow=0.0, roll=0.0, over=2, room=1000, grow=1.0, wave=0.0, phase=0.0, piece=None):
+def leaf(kind, spin=0.0, tilt=0.0, side=0.0, turn=0.0, bow=0.0, roll=0.0, over=2, room=1000, grow=1.0, wave=0.0, phase=0.0, piece=None, stalk=1.0, long=1.0):
     """A dry leaf as a thin sheet in space. Its blade hangs down from the foot at the pin. Angles in degrees: tilt back,
     side round its midrib, spin on the ground before it is tilted, turn in the picture (clockwise); bow over its length, roll of its edges.
-    wave, phase: a flutter that runs down the blade. piece: only the piece at the foot ("bit") or all but it ("rest")."""
+    wave, phase: a flutter that runs down the blade. piece: only the piece at the foot ("bit") or all but it ("rest").
+    stalk: how much of the stalk is there. long: a pull that stretches it."""
     fig, k, foot, tip = LEAVES[kind]
     if fig == "beechleaf":
         ink, m = load(fig), mask(fig) * 255
@@ -110,16 +111,20 @@ def leaf(kind, spin=0.0, tilt=0.0, side=0.0, turn=0.0, bow=0.0, roll=0.0, over=2
     inside = (px > 0) & (py > 0) & (px < w - 1) & (py < h - 1)
     tone = take(ink, px.clip(0, w - 1), py.clip(0, h - 1))
     alpha = take(m / 255, px.clip(0, w - 1), py.clip(0, h - 1)) * inside
+    if stalk < 1:
+        alpha = alpha * (b[:, None] > -0.30 * stalk * np.hypot(*(t - f)))
     if piece:
         torn = 0.17 + 0.03 * np.sin(a / 9 / 0.42 * LEAVES[kind][1]) + 0.05 * np.sin(a / 31 / 0.42 * LEAVES[kind][1] + 1)
         near_ = b[:, None] < torn[None, :] * np.hypot(*(t - f))
         alpha = alpha * (near_ if piece == "bit" else (~near_ & (b[:, None] > 0)))
     even = blur(tone * alpha, 40) / np.maximum(blur(alpha, 40), 0.05)
     tone = 140 + 0.62 * np.clip(tone - even, -70, 60) + 0.25 * (even - 140)
+    tone = np.where(alpha > 0.5, tone, 140 + 0.25 * (even - 140))  # nothing of the photo's ground at its edge
+    rim = np.clip(1 - (blur((alpha > 0.5).astype(float), 5 / max(k, 0.2) * 0.42 / 0.55) - 0.5) / 0.4, 0, 1)
     size = float(np.hypot(*(t - f)))
     s, e = np.clip(b / size, -0.6, 1.1), a / (0.5 * w)
-    lean = np.radians(bow) * s + np.radians(wave) * np.clip(s, 0, 1) * np.sin(2 * np.pi * (0.9 * s - phase))
-    y, z0 = np.cumsum(np.cos(lean)) * n, -np.cumsum(np.sin(lean)) * n
+    lean = np.radians(bow) * s + np.radians(wave) * np.clip(s, 0, 1) ** 1.7 * np.sin(2 * np.pi * (0.9 * s - phase))
+    y, z0 = np.cumsum(np.cos(lean)) * n * long, -np.cumsum(np.sin(lean)) * n
     zero = np.argmin(np.abs(b))
     y, z0 = y - y[zero], z0 - z0[zero]
     ang = np.radians(roll) * np.abs(e) ** 1.4 * np.clip(0.4 + s, 0.1, 1.2)[:, None]
@@ -127,7 +132,7 @@ def leaf(kind, spin=0.0, tilt=0.0, side=0.0, turn=0.0, bow=0.0, roll=0.0, over=2
     lat, up = np.zeros(ang.shape), np.zeros(ang.shape)
     lat[:, c:], up[:, c:] = (np.cumsum(np.cos(ang[:, c:]), 1) - 1) * n, np.cumsum(np.sin(ang[:, c:]), 1) * n
     lat[:, :c], up[:, :c] = -np.cumsum(np.cos(ang[:, :c][:, ::-1]), 1)[:, ::-1] * n, np.cumsum(np.sin(ang[:, :c][:, ::-1]), 1)[:, ::-1] * n
-    up = up + 5 * np.sin(b[:, None] / 60 + 2 * np.sign(a)[None, :]) * np.abs(e) ** 1.5 + blur(tone - blur(tone, 6), 1.5) * 0.12
+    up = up + 5 * np.sin(b[:, None] / 60 + 2 * np.sign(a)[None, :]) * np.abs(e) ** 1.5 + blur(tone - blur(tone, 6), 2.5) * 0.025
     x, yy, z = lat, y[:, None] + up * np.sin(lean)[:, None], z0[:, None] + up * np.cos(lean)[:, None]
     q = np.radians(side)
     x, z = x * np.cos(q) + z * np.sin(q), -x * np.sin(q) + z * np.cos(q)
@@ -143,7 +148,7 @@ def leaf(kind, spin=0.0, tilt=0.0, side=0.0, turn=0.0, bow=0.0, roll=0.0, over=2
     nx, ny, nz = nx / long, ny / long, nz / long
     back = nz < 0
     lit = (-0.42 * nx - 0.62 * ny + 0.66 * nz) * np.where(back, -1, 1)
-    ink = np.where(back, 160 + 0.6 * (tone - 148), tone) * (0.62 + 0.72 * np.clip(lit, 0, 1))
+    ink = np.where(back, 160 + 0.6 * (tone - 148), tone) * (0.74 + 0.40 * np.clip(lit, 0, 1)) * (1 + 0.16 * rim)
     big = room * over
     near = 2400 / (2400 - z * k)
     ix, iy = np.round((x * k * near + room / 2) * over).astype(int), np.round((yy * k * near + room / 2) * over).astype(int)
@@ -253,28 +258,31 @@ def sides():
 
 
 def face():
-    """The face from near. Its flanks go off into the shade; the eye that lies in the shade gets a small light."""
-    a, m = fur("hog6")
-    size = (a.shape[1], a.shape[0])
-    gy, gx = np.mgrid[0 : a.shape[0], 0 : a.shape[1]].astype(float)
-    away = np.clip((np.hypot((gx - 985) / 430, (gy - 860) / 560) - 0.74) / 0.40, 0, 1)
-    a = a * (1 - 0.88 * away)
-    left = np.exp(-(((gx - 826) / 60) ** 2 + ((gy - 966) / 50) ** 2))
-    a = a * (1 + 0.35 * left)
-    for x, y, r_, more in ((824, 965, 5.0, 90),):
-        a = a + more * np.exp(-(((gx - x) ** 2 + (gy - y) ** 2) / r_**2) ** 1.5)
-    m = m * np.clip((blur(m, 14) - 0.42) / 0.5, 0, 1) ** np.clip(away * 3, 0, 1)
-    parts = [["base", None, np.full(a.shape, 24.0), m * 0.98, (985, 1000), 0]]
-    for k in range(3):
-        b, q = (a, m) if k == 0 else ruffle(a, m, k, 820)
-        parts.append([f"body{k}", "base", b, q, (985, 1000), 3])
+    """The face from near, not cut out: the photo with its own soft ground lies round it. What moves is the animal with a
+    wide soft border; behind it stays the same photo, out of focus."""
+    a = 255 * (np.clip(load("hog6"), 0, 255) / 255) ** 0.84
+    m = mask("hog6")
+    h, w = a.shape
+    gy, gx = np.mgrid[0:h, 0:w].astype(float)
+    away = np.clip((np.hypot((gx - 985) / 430, (gy - 900) / 560) - 0.72) / 0.50, 0, 1)
+    a = a * (1 - 0.30 * away)
+    a = a + 90 * np.exp(-(((gx - 824) ** 2 + (gy - 965) ** 2) / 25) ** 1.5)  # a light in the eye that lies in the shade
+    still = np.pad(a, 90, "reflect")
+    write("hedgehog-behind", grey(blur(still, 16)[90:-90, 90:-90] // 2 * 2), [1120, 1390])
+    soft = np.clip(blur(np.maximum(m, blur(m, 20) > 0.05), 34) * 1.7 - 0.35, 0, 1)
+    parts = [["base", None, a, soft, (985, 1000), 0]]
+    rng = np.random.default_rng(41)
+    for k in (1, 2):  # the hair of the cheeks in the wind; eyes and snout stay
+        move = blur(rng.normal(0, 1, (h // 4, w // 4)), 6)
+        move = np.asarray(Image.fromarray((move / move.std()).astype(np.float32)).resize((w, h), Image.Resampling.BICUBIC), float)
+        there = np.clip((np.abs(gx - 985) - 215) / 130, 0, 1) * np.clip((1150 - gy) / 120, 0, 1)
+        q = soft * np.clip(there * 3, 0, 1)
+        parts.append([f"body{k}", "base", take(a, np.clip(gx + (5 + 5 * move) * there, 0, w - 1), gy), q, (985, 1000), 3])
     for n, (x, y), rx, ry in (("lid_l", (826, 962), 46, 34), ("lid_r", (1128, 962), 46, 36)):
-        up = 78
-        skin = 0.80 * a[np.clip(gy - up, 0, a.shape[0] - 1).astype(int), gx.astype(int)]
-        q = np.clip(1.5 - 1.5 * np.hypot((gx - x) / rx, (gy - y) / ry), 0, 1)
-        parts.append([n, "base", skin, q, (x, y - ry), 4])
+        skin = 0.80 * a[np.clip(gy - 78, 0, h - 1).astype(int), gx.astype(int)]
+        parts.append([n, "base", skin, np.clip(1.5 - 1.5 * np.hypot((gx - x) / rx, (gy - y) / ry), 0, 1), (x, y - ry), 4])
     rig("hedgehog-face", parts, 1.0, (1120, 1390))
-    snout = shape([(900, 1000), (1075, 1000), (1092, 1215), (1086, 1285), (1048, 1326), (925, 1328), (893, 1290), (893, 1210)], 7, size)
+    snout = shape([(900, 1000), (1075, 1000), (1092, 1215), (1086, 1285), (1048, 1326), (925, 1328), (893, 1290), (893, 1210)], 7, (w, h))
     one("hedgehog-snout", a // 3 * 3, m * snout, (985, 1000))
 
 
@@ -312,10 +320,13 @@ KINDS = ("oak", "maple", "beech", "poplar", "gum")
 def picture(job):
     name, kind, soft, pose = job
     b, m, pin = leaf(kind, **pose)
+    if name[:3] == "tug":
+        b = b * 0.84
     if name[:3] in ("air", "bed"):  # dry leaves are not all as light as each other
-        b = b * {"oak": 0.74, "maple": 0.98, "beech": 0.80, "poplar": 0.88, "gum": 0.62}[kind]
+        b = b * {"oak": 0.98, "maple": 1.14, "beech": 1.08, "poplar": 1.20, "gum": 0.80}[kind]
     if name[:3] == "bed":  # each one lays a soft shade on what lies under it
-        b = b * (0.93, 0.78, 1.0, 0.70, 0.86, 1.04)[int(name[-1])]
+        b = b * (1.12, 0.94, 1.24, 0.84, 1.04, 1.30)[int(name[-1])]
+        b = np.minimum(b, 172 + 0.3 * (b - 172))  # none of them glares
         under = 0.62 * np.roll(blur(m, 15), (12, 5), (0, 1))
         full = np.maximum(m, under)
         b, m = b * m / np.maximum(full, 1e-3), full
@@ -334,7 +345,7 @@ def leaves():
             a = 2 * np.pi * k / AIR
             jobs.append((f"air-{kind}-{k:02d}", kind, 0, dict(spin=40 * j + 25 * np.sin(a), tilt=360 * k / AIR, side=34 * np.sin(a + j), roll=30 + 16 * np.cos(a), bow=20 * np.sin(2 * a), grow=1.35)))
         for k in range(LIES):
-            jobs.append((f"bed-{kind}-{k}", kind, 0, dict(spin=61 * k + 23 * j, tilt=30 + 7 * ((k * 5 + j) % 5), side=(-22, 14, 28, -10, 20, -30)[k], roll=24 + 6 * ((k + 2 * j) % 5), bow=8 + 4 * (k % 4), grow=1.35)))
+            jobs.append((f"bed-{kind}-{k}", kind, 0, dict(spin=61 * k + 23 * j, tilt=44 + 5 * ((k * 3 + j) % 5), side=(-22, 14, 28, -10, 20, -30)[k], roll=24 + 6 * ((k + 2 * j) % 5), bow=8 + 4 * (k % 4), grow=1.35)))
     for kind in ("oak", "maple", "poplar"):
         for k in range(8):
             jobs.append((f"soft-{kind}-{k}", kind, 9, dict(spin=30, tilt=45 * k, side=30 * np.sin(k), roll=34, grow=1.7)))
@@ -342,10 +353,10 @@ def leaves():
     for w in range(4):
         for k in range(8):
             p = w / 3
-            jobs.append((f"tug-{w}-{k}", "oak", 0, dict(turn=-16 + 92 * p, tilt=14 + 16 * p, side=-14 + 20 * p * np.sin(2 * np.pi * k / 8), roll=30, bow=20 - 14 * p, wave=6 + 46 * p, phase=k / 8, grow=2.1, room=1500)))
-    jobs.append(("tug-bit", "oak", 0, dict(turn=0, tilt=16, roll=26, grow=2.1, piece="bit")))
+            jobs.append((f"tug-{w}-{k}", "oak", 0, dict(turn=-16 + 96 * p, tilt=14 + 8 * p, side=-14 + 14 * p, roll=30 - 16 * p, bow=20 - 18 * p, wave=6 + 44 * p, phase=k / 8, grow=1.9, room=1500, stalk=(0.05, 0.05, 0.5, 0.8)[w], long=1 + 0.07 * p)))
+    jobs.append(("tug-bit", "oak", 0, dict(turn=0, tilt=16, roll=26, grow=1.9, stalk=0.05, piece="bit")))
     for k in range(6):
-        jobs.append((f"tug-gone-{k}", "oak", 0, dict(turn=76 + 24 * k, tilt=30 + 40 * k, side=20, roll=34, wave=30, phase=k / 6, grow=2.1, piece="rest", room=1500)))
+        jobs.append((f"tug-gone-{k}", "oak", 0, dict(turn=76 + 24 * k, tilt=30 + 40 * k, side=20, roll=34, wave=30, phase=k / 6, grow=1.9, piece="rest", room=1500)))
     jobs.append(("lie-bit", "oak", 0, dict(spin=30, tilt=52, roll=26, grow=1.35, piece="bit")))
     with Pool(4) as pool:
         pool.map(picture, jobs, chunksize=4)
@@ -358,9 +369,6 @@ def main():
     a = np.asarray(Image.fromarray(a.astype(np.float32)).resize((W, round(a.shape[0] * k)), Image.Resampling.LANCZOS), float)[:H]
     a = 96 + 0.80 * (a - 96)  # middle tones, so that the animal stands out
     write("hedgehog-place", grey(a // 3 * 3), [0, 0])
-    far = blur(np.pad(a, 60, "reflect"), 13)[60:-60, 60:-60]  # behind the face, out of focus
-    far = far + np.random.default_rng(2).normal(0, 1.6, far.shape)
-    write("hedgehog-soft", grey(np.asarray(Image.fromarray(far.astype(np.float32)).resize((W // 2, H // 2), Image.Resampling.BICUBIC)) // 2 * 2), [0, 0])
     # The litter in front, for the feet: it is the same photo, with an uneven upper edge along its twigs.
     rng = np.random.default_rng(7)
     line = sum(s * (lambda v: v / v.std())(np.convolve(rng.normal(0, 1, W + 400), np.hanning(g), "same")[200:-200]) for g, s in ((190, 20), (70, 10), (26, 5)))
@@ -369,10 +377,10 @@ def main():
     one("hedgehog-front", np.where(m < 0.03, 0, a // 3 * 3), m, (0, 0))
     # The ground in the near views: the same litter, larger and out of focus, with a soft upper edge.
     b = np.asarray(Image.fromarray(a[1430:1970, 300:1740].astype(np.float32)).resize((1440, 540), Image.Resampling.BICUBIC), float)
-    b = blur(np.pad(b, 40, "reflect"), 7)[40:-40, 40:-40]
+    b = blur(np.pad(b, 40, "reflect"), 15)[40:-40, 40:-40]
     up = np.convolve(rng.normal(0, 1, 1840), np.hanning(170), "same")[200:-200]
-    m = np.clip((np.arange(540)[:, None] - 90 - 34 * (up / up.std())[None, :]) / 70 + 0.5, 0, 1)
-    one("hedgehog-near", np.where(m < 0.03, 0, 0.8 * b // 3 * 3), m, (720, 90))
+    m = np.clip((np.arange(540)[:, None] - 90 - 34 * (up / up.std())[None, :]) / 150 + 0.5, 0, 1)
+    one("hedgehog-near", np.where(m < 0.03, 0, 0.86 * b // 2 * 2), m, (720, 90))
     sides()
     face()
     straw()

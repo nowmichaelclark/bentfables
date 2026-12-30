@@ -6,55 +6,41 @@
       "name": "base",
       "file": "parts/base.png",
       "pin": [
-        504,
-        856
+        555,
+        912
       ],
       "z": 0,
       "at": [
-        504,
-        856
-      ]
-    },
-    {
-      "name": "body0",
-      "file": "parts/body0.png",
-      "pin": [
-        504,
-        856
-      ],
-      "z": 3,
-      "parent": "base",
-      "at": [
-        504,
-        856
+        555,
+        912
       ]
     },
     {
       "name": "body1",
       "file": "parts/body1.png",
       "pin": [
-        507,
-        856
+        555,
+        882
       ],
       "z": 3,
       "parent": "base",
       "at": [
-        504,
-        856
+        555,
+        912
       ]
     },
     {
       "name": "body2",
       "file": "parts/body2.png",
       "pin": [
-        505,
-        856
+        555,
+        882
       ],
       "z": 3,
       "parent": "base",
       "at": [
-        504,
-        856
+        555,
+        912
       ]
     },
     {
@@ -67,8 +53,8 @@
       "z": 4,
       "parent": "base",
       "at": [
-        345,
-        784
+        396,
+        840
       ]
     },
     {
@@ -81,8 +67,8 @@
       "z": 4,
       "parent": "base",
       "at": [
-        647,
-        782
+        698,
+        838
       ]
     }
   ]
