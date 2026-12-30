@@ -11,13 +11,13 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D5 | Pictures come from Pexels, Unsplash (the free photos only, not Unsplash+), Wikimedia Commons and Openverse, or from Mikey. | Mikey, 2026-12-07 |
 | D6 | No AI-generated pictures. | Mikey, 2026-12-07 |
 | D7 | The first videos need no music. Mikey can add music himself when he uploads them to YouTube. The Ballad Falls music (B-002) comes later. | Mikey, 2026-12-07 |
-| D8 | Each video has its own feel. The first video is gentle and looks somewhat natural: a skunk lies among fallen leaves, opens its mouth and moves its paws, legs or belly a little. | Mikey, 2026-12-07 |
+| D8 | Each video has its own feel. The first video is gentle and looks somewhat natural: a skunk among fallen leaves. | Mikey, 2026-12-07 |
 | D9 | The YouTube videos are 4:3 at 4K, 30 fps, in high quality. The settings are in `tech.md`, "Output", and can change. | Mikey, 2026-12-07 |
 | D10 | Tools are written in Rust where a good Rust option exists, to keep them fast and light on the laptop. Python stays only where Rust has no good option. | Mikey, 2026-12-08 |
 | D11 | The skunk video uses 30 drawn fps ("Let's stick with 30fps for now"). | Mikey, 2026-12-08 |
 | D12 | Puppet keyframes are pose by pose: Mikey pauses the scene, sets the pose of a part, and sets a key at that time. | Mikey, 2026-12-08 |
 | D13 | Each joint can have a range of motion (a limit). Claude sets a first limit for each joint of a puppet. Mikey can change, lock or unlock it in puppet mode. Claude learns his limits from his changes. | Mikey, 2026-12-08 |
-| D14 | Delete the Python cutting tool `tools/cut.py`: `bent cut` (B-012) makes the same files ("Can delete it"). | Mikey, 2026-12-08 |
+| D14 | Delete `tools/cut.py`: `bent cut` (B-012) makes the same files. | Mikey, 2026-12-08 |
 | D15 | Bent Fables becomes an app on Mikey's computer, made in Rust, only for cut-out animation. Mikey uses it himself. Claude and the local tools use the same files and commands. | Mikey, 2026-12-08 |
 | D16 | Claude sets the first joint limits of a puppet, and Mikey can change them easily in the app. | Mikey, 2026-12-08 |
 | D17 | The white hair edge in the skunk v4 video (B-015) is good enough for now. Some white still shows on the fine hairs. Make it better later ("I would love for it to be even better at some point"). | Mikey, 2026-12-09 |
@@ -46,10 +46,10 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D41 | "Any tools or techniques" that Claude uses go into the app, for "humans using the app" and for Claude (`plan/app-tools.md`). | Mikey, 2026-12-23 |
 | D42 | The scene file is the original: sessions "can open and edit scenes in the cloud", with no "large mp4 files" (`plan/scenes.md`). | Mikey, 2026-12-23 |
 | D43 | Claude merges its own pull requests when the checks are green: "you don't need to ask me". | Mikey, 2026-12-23 |
-| D44 | More scenes that feel natural: a forest, "simple vignettes of every day people". No story is needed. Less "cartoon logic" and fewer jokes; use each puppet and prop "with the grain". The how: `tools/shots/README.md`. | Mikey, 2026-12-23 |
+| D44 | More scenes that feel natural: a forest, "simple vignettes of every day people". Less "cartoon logic" and fewer jokes; each puppet and prop "with the grain". The how: `tools/shots/README.md`. | Mikey, 2026-12-23 |
 | D45 | The bar is the first skunk (without the man), "at its best" 6/10. Aim for 9/10, at any length, and "iterate on one if it's close". Run all night until Mikey says stop. Make new puppets and props "as you see fit". | Mikey, 2026-12-23 |
 | D46 | For now the photos and the finished scenes stay in this repo. Near 5 GB, the finished scenes and their photos move to a second GitHub repo ("let's go ahead and make that the plan for now"). | Mikey, 2026-12-27 (5 GB and the second repo: Claude's idea) |
-| D47 | A scene has a story and a character: "I like seeing more of a story, these are like short cartoons, or comic strips. That doesn't mean they need to be funny, they can keep the general mood, but there still needs to be things that happen." And "feel a bit of a character in whatever it is we are watching", also "something simple like a leaf". This changes D44, where no story was needed. The ratings of 65 scenes agree: 16 of the 17 sevens are living animals that do something, and still people average 2.8. | Mikey, 2026-12-30 |
+| D47 | A scene has a story and a character, like "short cartoons, or comic strips": not always funny, "but there still needs to be things that happen", and "a bit of a character", also in "something simple like a leaf". This changes D44. | Mikey, 2026-12-30 |
 
 ## Decided against
 
