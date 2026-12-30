@@ -31,10 +31,33 @@ next scenes feel natural. Look at `scenes/quiet-*` first.
 - **The side that we would see:** the back of a hand that slaps, not its palm.
 - **One place, one figure, small movements:** breath, a look, a step, the wind.
   Long pauses are right, also when `bent scene doctor` says "almost nothing moves".
-- **A story is not needed.** No joke, no giant hand, no change into another thing.
+- **A story in small beats** (D47, below). No joke, no giant hand, no change into another thing.
 - **Look through something:** leaves or reeds in front, close to the camera.
 - **The quiet copy** of a background (`bg-quiet`) is like mist, and an ink
   figure stands out on it. Hide cut feet in leaves or reeds.
+
+## A small comic strip (D47)
+
+Mikey, 2026-12-30: "I like seeing more of a story, these are like short cartoons,
+or comic strips. That doesn't mean they need to be funny, they can keep the general
+mood, but there still needs to be things that happen. It's also nice when we can feel a
+bit of a character in whatever it is we are watching whether that be an animal, a
+person or even something simple like a leaf."
+
+Mikey rated 65 quiet scenes. The best mark was 7. Nearly all the sevens are
+living animals that do something. "Nothing happens" is the main fault of the rest.
+
+- **5 to 8 clear pictures.** Each one is a new beat: a wish, a try, something
+  in the way, a turn, an end. The end is different from the start.
+- **One sentence can tell it,** with "and then" or "but". Each beat is clear with the sound off.
+- **One character.** Give it a nature in one or two words, such as "careful, but
+  greedy". Each movement comes from that nature. It shows in timing, looks,
+  hesitation and choice, never in a human face that we make. A leaf can have one too.
+- **Action and reaction.** Something answers each thing that happens. If leaves
+  shake, show what is under them.
+- **Shot list first.** For each beat: what the character wants, what happens,
+  what we see, and which picture carries the pose. Say if a pose is missing.
+- **Not enough alone:** still photos of people, light, weather, cloth, an animal that only blinks or chews.
 
 ## The bar: the skunk (D45)
 
