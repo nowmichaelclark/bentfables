@@ -3,8 +3,14 @@
     ~/.cache/bentfables/venv/bin/python tools/shots/hermit.py
 
 It reads, in ~/.cache/bentfables/sources/walk, photos from iNaturalist and their masks (`bent cut mask`): `hcrab1.jpg`
-(396487492, the crab), `hold2.jpg` (57606751, its old house), `hshell2.jpg` (494575259, the empty shell), `hbeach.jpg`
-(177965574, the beach) and `hwave.jpg` (3684923, the wave). It writes the figures `hermit-*`.
+(396487492, the crab), `hsoft.jpg` (147177077, a crab without a shell), `hold1.jpg` and `hold2.jpg` (57606738 and
+57606751, the old house), `hshell1.jpg` to `hshell4.jpg` (494575256, 494575259, 494575286, 494575395: the big shell from
+four sides), `hbeach.jpg` (177965574) and `hwave.jpg` (3684923). It writes the figures `hermit-*`:
+
+- `old`, `new`, `bare`, `small`: the crab, with parts that turn, in its old house, in the new one, in none, and in its own.
+- `beach`, `wave`, `lace` (thin water that runs back), `foam` (the edge alone), `wet` (dark sand).
+- `shell-<n>`: the big shell from four sides. `lies-<n>`: it lies a little in the sand. `empty`: the old house.
+- `shade`, `mark-<n>`: a soft shade, and marks of feet.
 """
 
 import json
@@ -25,11 +31,18 @@ OFF = (220, 60)
 SIZE = (1400, 1020)
 D = 200  # the points below were read from x = 420
 PARTS = {
-    "head": [(440, 270), (415, 275), (350, 285), (310, 300), (270, 295), (238, 303), (231, 330), (232, 357), (245, 372), (205, 410), (188, 450), (200, 520), (222, 565), (240, 585), (300, 560), (330, 545), (400, 540), (500, 540), (600, 545), (560, 500), (495, 450), (480, 400), (462, 350), (440, 300)],
+    "body": [(440, 270), (415, 275), (350, 285), (310, 300), (270, 295), (238, 303), (231, 330), (232, 357), (245, 372), (205, 410), (188, 450), (200, 520), (222, 565), (240, 585), (300, 560), (330, 545), (400, 540), (500, 540), (600, 545), (560, 500), (495, 450), (480, 400), (462, 350), (440, 300)],
     "claw": [(300, 552), (340, 530), (400, 514), (470, 508), (540, 513), (590, 533), (606, 548), (560, 570), (500, 600), (430, 625), (400, 650), (393, 690), (402, 757), (340, 735), (285, 700), (255, 650), (253, 612), (275, 585)],
-    "leg": [(592, 535), (640, 575), (657, 600), (640, 627), (605, 655), (588, 692), (550, 702), (533, 720), (536, 745), (550, 765), (575, 800), (590, 850), (612, 868), (660, 886), (665, 903), (640, 920), (600, 940), (570, 945), (520, 920), (480, 885), (455, 830), (454, 806), (420, 795), (403, 765), (390, 690), (400, 640), (430, 600), (480, 570), (530, 550)],
-    "back": [(680, 603), (700, 612), (750, 640), (780, 700), (800, 735), (830, 728), (880, 745), (930, 775), (950, 805), (940, 845), (915, 875), (870, 885), (820, 880), (800, 870), (750, 878), (700, 860), (680, 815), (660, 790), (658, 730), (668, 680)],
+    "leg": [(592, 535), (640, 575), (657, 600), (640, 627), (605, 655), (588, 692), (550, 702), (533, 720), (536, 745), (538, 780), (510, 796), (470, 800), (454, 806), (420, 795), (403, 765), (390, 690), (400, 640), (430, 600), (480, 570), (530, 550)],
+    "leg_foot": [(480, 770), (515, 750), (540, 745), (552, 768), (575, 800), (590, 850), (612, 868), (660, 886), (665, 903), (640, 920), (600, 940), (570, 945), (520, 920), (480, 885), (455, 830), (454, 800)],
+    "back": [(680, 603), (700, 612), (750, 640), (780, 700), (800, 735), (806, 770), (800, 830), (802, 868), (750, 878), (700, 860), (680, 815), (660, 790), (658, 730), (668, 680)],
+    "back_foot": [(790, 745), (830, 728), (880, 745), (930, 775), (950, 805), (940, 845), (915, 875), (870, 885), (820, 880), (800, 866), (806, 830), (815, 800)],
+    "eyes": [(400, 415), (380, 390), (345, 345), (300, 305), (262, 296), (238, 302), (231, 330), (233, 360), (262, 378), (270, 395), (272, 425), (290, 440), (320, 436), (345, 446), (380, 442), (397, 430)],
 }
+# Dark under the crab, between its legs: it joins them.
+UNDER = [(250, 575), (330, 545), (600, 540), (700, 600), (785, 648), (770, 720), (700, 770), (600, 735), (520, 715), (430, 725), (340, 700), (280, 650)]
+# The shell that this crab wears in its photo.
+OWN = [(430, 268), (470, 220), (560, 150), (690, 105), (830, 68), (940, 85), (1040, 150), (1110, 250), (1131, 370), (1110, 500), (1060, 590), (960, 640), (880, 655), (800, 652), (760, 640), (700, 610), (640, 570), (560, 500), (495, 455), (480, 400), (462, 350), (440, 300)]
 HORNS = {
     "horn1": ([(-140, 386), (-60, 396), (0, 403), (60, 410), (140, 435), (212, 492)], 5.5),
     "horn2": ([(-10, 526), (70, 513), (150, 495), (240, 500), (292, 517)], 8),
@@ -64,6 +77,11 @@ def crab():
     # A thin horn is darker than the ground behind it, or lighter only at its foot.
     for n in ("horn1", "horn2", "horn4"):
         out[n] = out[n] * np.clip((blur(pic, 12) + 2 - pic) / 10, 0, 1)
+    away = np.clip(1 - 7 * blur(shape([(x + D, y) for x, y in OWN], 1, SIZE), 6), 0, 1)  # nothing of its own shell
+    for n in ("body", "claw", "leg", "back"):
+        out[n] = out[n] * away
+    x = np.arange(SIZE[0])[None, :] - D  # the feeler lies before the pale ground up to its knee
+    out["horn3"] = out["horn3"] * np.where(x < 215, np.clip((112 - pic) / 16, 0, 1), 1)
     return pic, out
 
 
@@ -71,29 +89,44 @@ W, H = 2880, 2160
 
 
 def sand(a, gone, seed):
-    """Fill `gone` (a mask from 0 to 1) in the picture `a` with sand of the same rows: small clean pieces, laid over each other."""
+    """Fill `gone` (a mask from 0 to 1) in the picture `a` with clean pieces of sand from rows near it. Each piece is laid
+    over the last one with a narrow soft edge, and is the one of many that fits best to what lies there."""
     h, w = a.shape
-    low = blur(a, 14)
+    low = blur(a, 22)
     high = a - low
-    clean = (blur(gone, 6) < 0.01) & (blur((np.abs(high) > 44).astype(float), 5) < 0.02) & (np.abs(low - blur(a, 70)) < 13)
+    dirty = np.maximum(blur((gone > 0.002).astype(float), 5) > 0.004, blur((np.abs(high) > 58).astype(float), 4) > 0.10)
+    dirty = dirty | (np.abs(low - blur(a, 90)) > 15)
+    dirty[: h // 2 - 40] = True
+    count = np.pad(dirty.astype(float).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     rng = np.random.default_rng(seed)
-    q = 56
-    win = np.outer(np.hanning(q + 2)[1:-1], np.hanning(q + 2)[1:-1])
-    total, power = np.zeros((h, w)), np.full((h, w), 1e-6)
+    q, step, edge = 84, 62, 18
+    side = np.clip(np.minimum(np.arange(q), np.arange(q)[::-1]) / edge, 0, 1)
+    win = np.minimum.outer(side, side)
+    fill, laid = np.zeros((h, w)), np.zeros((h, w))
+    used = []  # no piece twice
     rows, cols = np.nonzero(gone > 0.002)
-    for y in range(max(0, rows.min() - q), min(h - q, rows.max() + q), q // 2):
-        for x in range(max(0, cols.min() - q), min(w - q, cols.max() + q), q // 2):
-            if not (gone[y : y + q, x : x + q] > 0.002).any():
+    for y in range(rows.min() - 20, rows.max() + 1, step):
+        for x in range(cols.min() - 20, cols.max() + 1, step):
+            y0, x0 = min(max(y, 0), h - q), min(max(x, 0), w - q)
+            if not (gone[y0 : y0 + q, x0 : x0 + q] > 0.002).any():
                 continue
-            for near in (18, 40, 90, 200):
-                yy = np.clip(y + rng.integers(-near, near + 1, 40), 0, h - q - 1)
-                xx = rng.integers(0, w - q, 40)
-                ok = [k for k in range(40) if clean[yy[k] + 4 : yy[k] + q - 4 : 6, xx[k] + 4 : xx[k] + q - 4 : 6].all()]
-                if ok:
+            best, score = None, 1e9
+            for near in (30, 70, 140, 260):
+                yy, xx = np.clip(y0 + rng.integers(-near, near + 1, 900), 0, h - q), rng.integers(0, w - q, 900)
+                ok = count[yy + q, xx + q] - count[yy, xx + q] - count[yy + q, xx] + count[yy, xx] < 1
+                for v, u in list(zip(yy[ok], xx[ok]))[:30]:
+                    piece, there = high[v : v + q, u : u + q], laid[y0 : y0 + q, x0 : x0 + q]
+                    e = (there * (piece - fill[y0 : y0 + q, x0 : x0 + q]) ** 2).sum() / (there.sum() + 1) + abs(v - y0) * 1.2
+                    e += sum(900 * np.exp(-np.hypot(v - c, u - d) / 45) for c, d in used)
+                    if e < score:
+                        best, score, spot = piece, e, (v, u)
+                if best is not None and near > 30:
                     break
-            k = ok[0] if ok else 0
-            total[y : y + q, x : x + q] += win * high[yy[k] : yy[k] + q, xx[k] : xx[k] + q]
-            power[y : y + q, x : x + q] += win**2
+            used.append(spot)
+            m = np.where(laid[y0 : y0 + q, x0 : x0 + q] < 0.5, np.maximum(win, 0.02), win)
+            m = m / np.maximum(m + laid[y0 : y0 + q, x0 : x0 + q] * (1 - m), 1e-6)
+            fill[y0 : y0 + q, x0 : x0 + q] = fill[y0 : y0 + q, x0 : x0 + q] * (1 - m) + best * m
+            laid[y0 : y0 + q, x0 : x0 + q] = np.maximum(laid[y0 : y0 + q, x0 : x0 + q], win)
     # The slow light runs from the left side of the hole to the right side.
     slow = blur(a, 30)
     want = slow.copy()
@@ -104,8 +137,7 @@ def sand(a, gone, seed):
             u = np.clip((np.arange(w) - x0) / (x1 - x0), 0, 1)
             want[y] = slow[y, x0] * (1 - u) + slow[y, x1] * u
     want = blur(want, 16)
-    fill = want + total / np.sqrt(power)
-    return a * (1 - gone) + fill * gone
+    return a * (1 - gone) + (want + fill) * gone
 
 
 def beach():
@@ -147,11 +179,9 @@ def wave():
     line = np.mean(np.stack([pad[i : i + w] for i in range(13)]), 0)
     gy = np.arange(h)[:, None]
     m = np.clip((line[None, :] + 1 - gy) / 3 + 0.5, 0, 1)
-    return a[:540], m[:540]
+    return a[:540], m[:540], line
 
 
-JOINTS = {"claw": (560, 545), "leg": (600, 570), "back": (715, 630), "horn1": (212, 492), "horn2": (292, 517), "horn3": (412, 455), "horn4": (252, 598), "head": (480, 420)}
-LAYER = {"back": 1, "horn1": 2, "horn2": 2, "horn4": 2, "head": 3, "house": 5, "claw": 6, "leg": 7, "horn3": 8}
 FOOT = (640, 925)  # the ground under the crab
 AIR = 500  # room round the photo for a house
 
@@ -168,49 +198,137 @@ def set_down(pic, m, pin, at, k, turn, size):
     return np.clip(ink / np.maximum(m, 0.02), 0, 255), np.clip(m, 0, 1)
 
 
-def rig(name, house=None):
+def rig(name, house=None, neck=False, soft=False, hollow=None):
     """The crab as one figure with parts; `house` is a picture and a mask on the page with AIR round it."""
-    pic, masks = crab()
-    pic, masks = np.pad(pic * 0.93, AIR), {n: np.pad(m, AIR) for n, m in masks.items()}
+    pic, m = crab()
+    pic = pic * 0.93
     off = np.array([D + AIR, AIR])
+    size = (SIZE[0] + 2 * AIR, SIZE[1] + 2 * AIR)
+    gy, gx = np.mgrid[0 : SIZE[1], 0 : SIZE[0]]
+    # The eyes stand out before the head: the head under them ends where they begin.
+    base = m["body"] * (1 - m["eyes"] * (gx - D < 322))
+    under = shape([(x + D, y) for x, y in UNDER], 7, SIZE)
+    rough = blur(np.random.default_rng(3).normal(0, 1, pic.shape), 5)
+    dark = 40 + 4 * rough / rough.std()
+    body, whole = np.where(base > 0.02, pic * base + dark * (1 - base), dark), np.maximum(base, under)
+    paged = lambda v: np.pad(v, AIR)  # noqa: E731
+    parts = [["body", None, paged(body), paged(whole), (480, 420), 4]]
+    if neck:  # its back, longer than the photo shows: the speckled skin behind the eyes, mirrored again and again
+        edge = np.interp(np.arange(SIZE[1]), [268, 300, 350, 400, 450, 560], [440, 440, 462, 480, 495, 520]) + D
+        d = np.clip(gx - edge[:, None], 0, None)
+        s = 62 - np.abs(62 - d % 124)
+        skin = pic[gy, np.clip(edge[:, None] - 8 - s, 0, SIZE[0] - 1).astype(int)]
+        skin = skin * np.clip(1.02 - d / 260, 0.3, 1) * np.clip(1.1 - np.abs(gy - 390) / 330, 0.4, 1)
+        q = shape([(x + D, y) for x, y in ((428, 276), (500, 286), (580, 318), (650, 400), (720, 560), (690, 610), (600, 552), (480, 470), (450, 380))], 3, SIZE)
+        parts.append(["neck", "body", paged(skin), paged(q), (480, 420), 3])
+    if soft:  # the soft back of another crab
+        a = load("hsoft")
+        q = shape([(1030, 1010), (1100, 985), (1240, 960), (1290, 985), (1345, 935), (1380, 960), (1395, 1010), (1412, 1060), (1445, 1130), (1445, 1220), (1400, 1310), (1320, 1340), (1230, 1325), (1160, 1240), (1080, 1175), (1020, 1160)], 4, a.shape[::-1]) * mask("hsoft")
+        parts.append(["soft", "body", *set_down(np.clip(a * 0.95 + 16, 0, 176), q, (1070, 1080), off + (520, 440), 0.98, -12, size), (560, 450), 3])
+    far = {"leg_far": ("leg", (-88, -26), (600, 570)), "back_far": ("back", (-60, -34), (715, 630))}
+    for n, (of, by, joint) in far.items():
+        both = np.maximum(m[of], m[of + "_foot"])
+        parts.append([n, "body", *set_down(pic * 0.45, both, (0, 0), off - (D, 0) + by, 1, 0, size), (joint[0] + by[0], joint[1] + by[1]), 1])
+    joints = {"back": ((715, 630), "body", 6), "back_foot": ((806, 800), "back", 7), "leg": ((600, 570), "body", 9), "leg_foot": ((497, 785), "leg", 8), "claw": ((560, 545), "body", 10), "eyes": ((392, 424), "body", 11), "horn1": ((212, 492), "body", 2), "horn2": ((292, 517), "body", 2), "horn3": ((412, 455), "body", 12), "horn4": ((252, 598), "body", 2)}
+    parts += [[n, up, paged(pic), paged(m[n]), at, z] for n, (at, up, z) in joints.items()]
+    if house:
+        if hollow is not None:  # one looks a little into its opening, behind the crab
+            ink, q = house
+            parts.append(["hollow", "body", ink, q * hollow, (610, 470), 0])
+            house = ink, q * (1 - hollow)
+        parts.append(["house", "body", *house, (610, 470), 14])
     d = ROOT / "assets" / name
     (d / "parts").mkdir(parents=True, exist_ok=True)
-    todo = {n: (pic, masks[n], np.array(JOINTS[n]) + off) for n in ["head", *(k for k in JOINTS if k != "head")]}
-    if house:
-        todo["house"] = (*house, np.array(JOINTS["head"]) + off)
-    parts, first = [], None
-    for n, (ink, m, joint) in todo.items():
-        la = Image.merge("LA", (grey(np.where(m < 0.03, 0, ink // 4 * 4)), grey(np.where(m < 0.03, 0, m) * 255)))
-        box = la.getchannel("A").getbbox()
+    out, boxes = [], {}
+    for n, up, ink, q, at, z in parts:
+        la = Image.merge("LA", (grey(np.where(q < 0.03, 0, ink // 4 * 4)), grey(np.where(q < 0.03, 0, q) * 255)))
+        boxes[n] = box = la.getchannel("A").getbbox()
         la.crop(box).save(d / f"parts/{n}.png", optimize=True)
-        part = {"name": n, "file": f"parts/{n}.png", "pin": [int(joint[0] - box[0]), int(joint[1] - box[1])], "z": LAYER[n]}
-        if first is None:
-            first = box
-            part["at"] = part["pin"]
+        x, y = np.array(at) + off
+        part = {"name": n, "file": f"parts/{n}.png", "pin": [int(x - box[0]), int(y - box[1])], "z": z}
+        if up:
+            part |= {"parent": up, "at": [int(x - boxes[up][0]), int(y - boxes[up][1])]}
         else:
-            part |= {"parent": "head", "at": [int(joint[0] - first[0]), int(joint[1] - first[1])]}
-        parts.append(part)
-    (d / f"{name}.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": name, "parts": parts}, indent=2) + "\n")
-    print(name, "stands on", [int(FOOT[0] + off[0] - first[0]), int(FOOT[1] + off[1] - first[1])])
+            part["at"] = part["pin"]
+        out.append(part)
+    (d / f"{name}.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": name, "parts": out}, indent=2) + "\n")
+    print(name, "stands on", [int(FOOT[0] + off[0] - boxes["body"][0]), int(FOOT[1] + off[1] - boxes["body"][1])])
 
 
-def main():
-    write("hermit-beach", grey(beach() // 3 * 3), [0, 0])
+def houses():
     size = (SIZE[0] + 2 * AIR, SIZE[1] + 2 * AIR)
     at = np.array([D + AIR, AIR])
-    rig("hermit-old", set_down(load("hold2") * 0.92, mask("hold2"), (900, 1000), at + (596, 440), 0.54, 14, size))
+    old = set_down(load("hold2") * 0.92, mask("hold2"), (900, 1000), at + (690, 474), 0.42, 14, size)
+    lay = (622, 887), at + (416, 262), 1.0, 56, size
+    new = set_down(load("hshell3"), mask("hshell3"), *lay)
+    inside = shape([(612, 892), (700, 864), (812, 834), (930, 816), (1004, 816), (1012, 850), (1022, 1010), (850, 1010), (630, 930)], 2, (2048, 1536))
+    hollow = set_down(inside, np.ones(inside.shape), *lay)[0]
+    pic, _ = crab()
+    own = shape([(x + D, y) for x, y in OWN], 1.5, SIZE)
+    return {"hermit-old": dict(house=old, neck=True), "hermit-new": dict(house=new, hollow=hollow), "hermit-bare": dict(soft=True, neck=True), "hermit-small": dict(house=(np.pad(pic * 0.93, AIR), np.pad(own, AIR)))}
+
+
+# The big shell from four sides: its middle in the photo, and how much larger it must be drawn to be the same shell.
+SIDES = {1: ((1007, 755), 1.36), 2: ((1012, 697), 1.0), 3: ((1010, 730), 1.18), 4: ((1005, 755), 1.27)}
+
+
+def sheets():
+    """The wave: the sheet of water, the thin water that runs back, the edge of foam alone, and the wet sand."""
+    a, m, line = wave()
+    gy = np.arange(540)[:, None]
+    m = m * np.clip(gy / 200, 0, 1)
+    pin = (1024, 470)
+    # Both ends of the sheet are outside the stage.
+    one("hermit-wave", np.where(m < 0.03, 0, np.clip(a * 1.06, 0, 246) // 4 * 4), m, pin)
+    lace = m * np.clip(0.30 + (blur(a, 1) - blur(a, 40) - 4) / 26, 0.22, 0.95)
+    one("hermit-lace", np.where(lace < 0.03, 0, a // 4 * 4), lace, pin)
+    rim = m * np.clip((gy - line[None, :] + 64) / 40, 0, 1)
+    one("hermit-foam", np.where(rim < 0.03, 0, np.clip(a * 1.08, 0, 248) // 4 * 4), rim, pin)
+    soft = np.clip((line[None, :] + 6 - gy) / 14 + 0.5, 0, 1) * np.clip(gy / 90, 0, 1)
+    one("hermit-wet", np.where(soft < 0.03, 0, 26.0), 0.46 * soft, pin)
+
+
+def small_things():
+    gy, gx = np.mgrid[0:200, 0:800]
+    m = 0.75 * np.exp(-1.8 * (((gx - 400) / 250) ** 2 + ((gy - 100) / 55) ** 2))
+    one("hermit-shade", np.zeros(m.shape), np.where(m < 0.03, 0, m), (400, 100))
+    # A mark of a foot: a small dent, dark at its near side, with a light far edge of pushed sand.
+    rng = np.random.default_rng(9)
+    for k in (1, 2, 3):
+        gy, gx = np.mgrid[0:60, 0:110]
+        rough = blur(rng.normal(0, 1, gy.shape), 2)
+        rough = rough / rough.std()
+        d = np.hypot((gx - 55) / 38, (gy - 28) / 12) + 0.10 * rough
+        dent, edge = np.clip(1.15 - d, 0, 1), np.clip(1 - np.abs(np.hypot((gx - 55) / 40, (gy - 34) / 14) + 0.1 * rough - 1.05) * 4, 0, 1) * (gy > 34)
+        q = np.maximum(0.72 * dent, 0.24 * edge)
+        one(f"hermit-mark-{k}", np.where(edge * 0.24 > 0.72 * dent, 170, 34.0), np.where(q < 0.04, 0, q), (55, 28))
+    # The empty shell.
     rough = blur(np.random.default_rng(6).normal(0, 1, (1536, 2048)), 3)
     rough = rough / rough.std()
     gy = np.arange(1536)[:, None]
-    m = mask("hshell2") * np.clip((1042 + 6 * rough - gy) / 4 + 0.5, 0, 1)  # it lies a little in the sand
-    one("hermit-shell-2", load("hshell2") // 4 * 4, m, (1000, 1042))
-    a, m = wave()
-    m = m * np.clip(np.arange(540) / 260, 0, 1)[:, None]
-    one("hermit-wave", np.where(m < 0.03, 0, a // 4 * 4), m, (1024, 470))
-    gy, gx = np.mgrid[0:200, 0:800]
-    m = 0.75 * np.exp(-1.8 * (((gx - 400) / 250) ** 2 + ((gy - 100) / 55) ** 2))
-    m = np.where(m < 0.03, 0, m)
-    one("hermit-shade", np.zeros(m.shape), m, (400, 100))
+    for k, (pin, _) in SIDES.items():
+        a, m = load(f"hshell{k}"), mask(f"hshell{k}")
+        one(f"hermit-shell-{k}", a // 4 * 4, m, pin)
+        if k in (2, 3):  # it lies a little in the sand
+            low = np.nonzero((m > 0.5).any(1))[0][-1]
+            one(f"hermit-lies-{k}", a // 4 * 4, m * np.clip((low - 22 + 6 * rough - gy) / 4 + 0.5, 0, 1), pin)
+    # The old house, empty: in the photo it is shut by its lid, here one looks into the dark.
+    a, m = load("hold1") * 0.92, mask("hold1")
+    k = 2048 / 500
+    dark = shape([(x * k, y * k) for x, y in ((92, 283), (130, 268), (230, 252), (330, 257), (398, 292), (414, 328), (380, 348), (300, 335), (200, 310), (120, 292))], 12, a.shape[::-1])
+    one("hermit-empty", a * (1 - 0.86 * dark) // 4 * 4, m, (970, 770))
+
+
+def main():
+    a = beach()
+    gy = np.arange(H)[:, None]
+    # Early light: the sky is not yet bright, most light lies low over the sea.
+    glow = np.interp(gy, [0, 300, 415, 520, 1000, 2160], [0.62, 0.86, 1.0, 1.0, 0.98, 0.84])
+    write("hermit-beach", grey(a * glow // 3 * 3), [0, 0])
+    sheets()
+    small_things()
+    for name, k in houses().items():
+        rig(name, **k)
 
 
 if __name__ == "__main__":

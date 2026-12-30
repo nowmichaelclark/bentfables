@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-lies-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        457,
+        368
+      ],
+      "at": [
+        457,
+        368
+      ],
+      "z": 1
+    }
+  ]
+}

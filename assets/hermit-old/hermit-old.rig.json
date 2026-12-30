@@ -3,16 +3,114 @@
   "name": "hermit-old",
   "parts": [
     {
-      "name": "head",
-      "file": "parts/head.png",
+      "name": "body",
+      "file": "parts/body.png",
       "pin": [
         294,
-        152
+        148
       ],
-      "z": 3,
+      "z": 4,
       "at": [
         294,
-        152
+        148
+      ]
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "pin": [
+        57,
+        148
+      ],
+      "z": 3,
+      "parent": "body",
+      "at": [
+        294,
+        148
+      ]
+    },
+    {
+      "name": "leg_far",
+      "file": "parts/leg_far.png",
+      "pin": [
+        213,
+        35
+      ],
+      "z": 1,
+      "parent": "body",
+      "at": [
+        326,
+        272
+      ]
+    },
+    {
+      "name": "back_far",
+      "file": "parts/back_far.png",
+      "pin": [
+        60,
+        25
+      ],
+      "z": 1,
+      "parent": "body",
+      "at": [
+        469,
+        324
+      ]
+    },
+    {
+      "name": "back",
+      "file": "parts/back.png",
+      "pin": [
+        59,
+        24
+      ],
+      "z": 6,
+      "parent": "body",
+      "at": [
+        529,
+        358
+      ]
+    },
+    {
+      "name": "back_foot",
+      "file": "parts/back_foot.png",
+      "pin": [
+        18,
+        74
+      ],
+      "z": 7,
+      "parent": "back",
+      "at": [
+        150,
+        194
+      ]
+    },
+    {
+      "name": "leg",
+      "file": "parts/leg.png",
+      "pin": [
+        212,
+        35
+      ],
+      "z": 9,
+      "parent": "body",
+      "at": [
+        414,
+        298
+      ]
+    },
+    {
+      "name": "leg_foot",
+      "file": "parts/leg_foot.png",
+      "pin": [
+        45,
+        42
+      ],
+      "z": 8,
+      "parent": "leg",
+      "at": [
+        109,
+        250
       ]
     },
     {
@@ -22,39 +120,25 @@
         309,
         39
       ],
-      "z": 6,
-      "parent": "head",
+      "z": 10,
+      "parent": "body",
       "at": [
         374,
-        277
+        273
       ]
     },
     {
-      "name": "leg",
-      "file": "parts/leg.png",
+      "name": "eyes",
+      "file": "parts/eyes.png",
       "pin": [
-        212,
-        37
+        163,
+        130
       ],
-      "z": 7,
-      "parent": "head",
+      "z": 11,
+      "parent": "body",
       "at": [
-        414,
-        302
-      ]
-    },
-    {
-      "name": "back",
-      "file": "parts/back.png",
-      "pin": [
-        59,
-        29
-      ],
-      "z": 1,
-      "parent": "head",
-      "at": [
-        529,
-        362
+        206,
+        152
       ]
     },
     {
@@ -65,10 +149,10 @@
         111
       ],
       "z": 2,
-      "parent": "head",
+      "parent": "body",
       "at": [
         26,
-        224
+        220
       ]
     },
     {
@@ -79,24 +163,24 @@
         27
       ],
       "z": 2,
-      "parent": "head",
+      "parent": "body",
       "at": [
         106,
-        249
+        245
       ]
     },
     {
       "name": "horn3",
       "file": "parts/horn3.png",
       "pin": [
-        395,
+        382,
         11
       ],
-      "z": 8,
-      "parent": "head",
+      "z": 12,
+      "parent": "body",
       "at": [
         226,
-        187
+        183
       ]
     },
     {
@@ -107,24 +191,24 @@
         5
       ],
       "z": 2,
-      "parent": "head",
+      "parent": "body",
       "at": [
         66,
-        330
+        326
       ]
     },
     {
       "name": "house",
       "file": "parts/house.png",
       "pin": [
-        171,
-        466
+        144,
+        374
       ],
-      "z": 5,
-      "parent": "head",
+      "z": 14,
+      "parent": "body",
       "at": [
-        294,
-        152
+        424,
+        198
       ]
     }
   ]
