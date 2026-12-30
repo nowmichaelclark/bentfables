@@ -5,7 +5,7 @@
 //! away for good. `bent scene doctor` and the Check window of the app both use it.
 
 use crate::format::Scene;
-use bentfables::stage::Stage;
+use bentplayer::stage::Stage;
 use std::path::Path;
 use tiny_skia::Pixmap;
 

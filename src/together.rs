@@ -5,7 +5,7 @@
 //! functions. The fields are in `plan/format.md`.
 
 use crate::moves;
-use bentfables::stage::Stage;
+use bentplayer::stage::Stage;
 use serde_json::{Map, Value, json};
 use std::path::Path;
 use tiny_skia::{Point, Transform};
@@ -352,7 +352,7 @@ fn squash(s: &mut Target, who: &str, word: &str, t: f32, length: f32) -> Result<
 /// Shows or hides a whole figure at some times: its parts with no parent.
 fn show(
     keys: &mut Vec<Value>,
-    m: &bentfables::stage::StageMember,
+    m: &bentplayer::stage::StageMember,
     times: &[(f32, bool)],
     label: &str,
 ) {

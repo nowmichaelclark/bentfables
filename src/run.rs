@@ -3,7 +3,7 @@
 //! `run`, and the scene player draws the copies side by side. `bent scene
 //! cast run` and the Run past window of the app both use `set`.
 
-use bentfables::stage::Stage;
+use bentplayer::stage::Stage;
 use serde_json::{Value, json};
 
 /// The least width of a thing that repeats, in stage pixels.
@@ -157,8 +157,8 @@ mod tests {
         let far = json!([{"t": 0.0, "zoom": 0.6},
             {"t": 8.0, "at": [4000, 1080], "ease": "linear"}]);
         for camera in [json!([]), far] {
-            let keys: Vec<bentfables::format::CameraKey> = serde_json::from_value(camera).unwrap();
-            stage.set_camera(bentfables::camera::Camera::new(&keys));
+            let keys: Vec<bentplayer::format::CameraKey> = serde_json::from_value(camera).unwrap();
+            stage.set_camera(bentplayer::camera::Camera::new(&keys));
             for speed in [-900.0, 1700.0] {
                 stage.cast[0].run = Some(speed);
                 for t in [0.0, 1.3, 2.9, 4.1, 5.6, 7.9] {
