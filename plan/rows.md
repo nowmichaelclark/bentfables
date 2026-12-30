@@ -75,6 +75,26 @@ then `quiet-whittler`, `quiet-peas`, `quiet-washday`, `quiet-grindstone` and
 `quiet-knitting` do not change. After it: `quiet-peas` (the idea is in
 `inbox.md`), and new scenes only from a photo that has its own cause.
 
+2026-12-30: the animation work is wrapped up. The conductor thread passed on
+this wish of Mikey. The stories of this thread are on `main`: the last leaf,
+the hermit crab, the hedgehog, and the horse on the roof. No new story starts
+before Mikey asks. Two ideas wait in `inbox.md`: the dung beetle and the pod
+in `quiet-peas`.
+
+**Sent to Mikey, no answer yet:** `quiet-roof-horse` (94 s, PR #231, the video
+of commit 2d7cd7f1). This thread checked it in stills only. Open notes:
+
+- At 84 to 87 s a large tuft hides the rod, and it also covers the legs.
+- At 41 s the first lightning falls on the near view of the collar. Only the
+  second one, at 43 s, shows the horse against the sky.
+- At 55 to 60 s the legs of the small herd do not step.
+- At 65 to 68 s the spot of breath is hard to see, and a thin pale line is
+  left at the muzzle of the wild horse.
+- Its pictures are 26 MB. The target is 25 MB.
+- A free second vane: Art Institute of Chicago 188559. Mikey looked at the
+  page and says that it shows "CC0 Public Domain Designation".
+  https://www.artic.edu/artworks/188559
+
 ## B-056 New material for the quiet scenes
 
 The figures are in: people, plants for the front, resting animals, hands. New

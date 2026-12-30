@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-rod",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        15,
+        0
+      ],
+      "at": [
+        15,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

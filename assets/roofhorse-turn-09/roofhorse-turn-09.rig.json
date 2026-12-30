@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-turn-09",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        385,
+        568
+      ],
+      "at": [
+        385,
+        568
+      ],
+      "z": 1
+    }
+  ]
+}

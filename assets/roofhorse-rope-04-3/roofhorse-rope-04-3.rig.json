@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-rope-04-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        245,
+        5
+      ],
+      "at": [
+        245,
+        5
+      ],
+      "z": 1
+    }
+  ]
+}
