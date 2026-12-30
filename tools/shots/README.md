@@ -200,3 +200,6 @@ The first marks run up to half a point kind. Mikey's word wins.
   HGIC "Marcescence", University of Maryland Extension). The seven-spot ladybird
   can winter in curled dead leaves (Natural History Museum). That such a leaf
   still hangs on the tree is `[unverified]`.
+- `hermit.py` cuts one photo of an animal into parts that turn, and joins them
+  with the dark under its body, so that they do not look like loose plates. Its
+  `sand()` fills a hole in a photo with pieces of the same photo.

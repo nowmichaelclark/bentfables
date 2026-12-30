@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-wave",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1024,
+        464
+      ],
+      "at": [
+        1024,
+        464
+      ],
+      "z": 1
+    }
+  ]
+}

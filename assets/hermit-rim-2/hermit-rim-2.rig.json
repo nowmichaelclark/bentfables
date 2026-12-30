@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-rim-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1700,
+        259
+      ],
+      "at": [
+        1700,
+        259
+      ],
+      "z": 1
+    }
+  ]
+}

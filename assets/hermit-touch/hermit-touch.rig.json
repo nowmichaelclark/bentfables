@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-touch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        353,
+        70
+      ],
+      "at": [
+        353,
+        70
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-shine",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1024,
+        457
+      ],
+      "at": [
+        1024,
+        457
+      ],
+      "z": 1
+    }
+  ]
+}
