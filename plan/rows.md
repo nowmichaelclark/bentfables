@@ -122,6 +122,5 @@ To change the player: change it in its repo, then move the `rev` in
 `Cargo.toml` here. `format.md` stays here and is the description of the
 files. Broken Friends moves by itself (`tools/core-bump.sh` there).
 
-Open: GitHub lets Claude make only a private repo. The builds of this repo
-and of the game can read it after Mikey makes it public. Then merge the two
-pull requests, this one and the one in Broken Friends.
+Mikey made the repo public on 2026-12-30. Both pull requests are merged (#222
+here, #99 in Broken Friends), and the game build is green.
