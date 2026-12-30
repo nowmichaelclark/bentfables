@@ -3135,6 +3135,9 @@ stone-chip-sniffs ground left
 stone-door flat
 stone-far ground right
 stone-front-low flat
+stone-leaf-1 flat
+stone-leaf-2 flat
+stone-leaf-3 flat
 stone-lichen flat
 stone-lid-1 flat
 stone-lid-2 flat
