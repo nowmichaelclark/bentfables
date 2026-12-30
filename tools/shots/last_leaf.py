@@ -126,7 +126,7 @@ class Sheet:
         t = np.radians(swing)
         return x * np.cos(t) + y * np.sin(t), -x * np.sin(t) + y * np.cos(t), z
 
-    def draw(self, canvas=(1500, 1500), pin=(750, 260), wet=0.0, frost=0.0, day=0.0, guest=0.0, lips=False, **pose):
+    def draw(self, canvas=(1500, 1500), pin=(750, 260), wet=0.0, frost=0.0, day=0.0, guest=0.0, foot=0.0, lips=False, **pose):
         """The tone and the alpha of the leaf in this pose; `pin` is where the stem grows from the twig."""
         k = self.size * self.over
         x, y, z = self.shape(**pose)
@@ -149,6 +149,8 @@ class Sheet:
         deep = ramp((z.max() - z) / 420)  # what lies far behind gets less light
         base = base * (1 - 0.30 * wet)
         light = light + day * (0.16 + 0.30 * np.clip(-lit, 0, 1))  # in spring the light comes through the leaf
+        if foot:  # near the twig one must see the inside of the leaf before the dark
+            light = np.maximum(light, foot * (0.40 + 0.5 * np.clip(np.abs(lit), 0, 1)) * (1 - ramp((self.b[:, None] - 60) / 200)) + light * 0.45)
         ink = base * light * (1 - 0.35 * deep) + shine * (1 + 2.6 * wet)
         if frost:
             white = np.clip(frost * (0.12 + 1.9 * self.rime + 0.10 * np.clip(self.h, 0, 4)) * self.skin, 0, 0.97)
@@ -328,7 +330,7 @@ def story():
         stir = sum(puff(t, a, 0.15, b, 0.5) for a, b in STIRS)
         out.append(dict(
             pose=dict(turn=q["turn"], bend=q["bow"], tip=14 + 6 * abs(w) - 24 * load_, wave=3 + 26 * abs(w), phase=q["phase"], roll=(q["roll"] * 0.9, q["roll"] * 1.08), twist=10 + 0.08 * q["vt"]),
-            look=dict(wet=1.0 if name == "rain" else 0.0, frost=1.0 if name == "frost" else 0.0, day=1.0 if name in ("spring", "last") else 0.0, guest=1.0 if name in ("storm", "frost") and t > 48 else 0.0),
+            look=dict(wet=1.0 if name == "rain" else 0.0, frost=1.0 if name == "frost" else 0.0, day=1.0 if name in ("spring", "last") else 0.0, guest=1.0 if name in ("storm", "frost") and t > 48 else 0.0, foot=1.0 if CRACK - 0.75 <= t < CRACK + 1.08 else 0.0),
             swing=q["swing"], main=q["main"], spur=q["spur"], wind=w, stir=stir, name=name))
     return out
 
