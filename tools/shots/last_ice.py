@@ -4,7 +4,7 @@
 
 It reads the photos in ~/.cache/bentfables/sources/ice (iNaturalist, see
 THIRD-PARTY-NOTICES.md) and their masks by BiRefNet-lite (MIT), NAME-mask.png.
-A name after the script makes one group only: water, dark, pale, rings, floe.
+A name after the script makes one group only: water, dark, pale, rings, rim, floe, shore.
 """
 
 import sys
@@ -70,8 +70,11 @@ def dark():
         m = biggest(m, 4)
         ys, xs = np.nonzero(m > 0.5)
         x0, y0, x1, y1 = max(0, xs.min() - 6), max(0, ys.min() - 6), min(a.shape[1], xs.max() + 7), min(a.shape[0], ys.max() + 7)
-        g = np.clip(4 + a[y0:y1, x0:x1] * 0.72, 0, 200)
+        g = np.clip(4 + a[y0:y1, x0:x1] * 0.86, 0, 214)
         m = m[y0:y1, x0:x1]
+        gy = np.mgrid[0 : g.shape[0], 0 : g.shape[1]][0].astype(float)
+        low = soft(np.tile(np.where((m > 0.5).any(0), len(m) - 1 - (m > 0.5)[::-1].argmax(0), 0).astype(float), (3, 1)), 6)[1][None, :]
+        g = g * (1 - 0.55 * np.clip((gy - low + 60) / 60, 0, 1))  # the shade of its belly
         pin = ((x1 - x0) * 0.46, y1 - y0 - 12)
         save(f"lastice-dark-{name}", g, m, pin, (0, 0, x1 - x0, y1 - y0))
         if name != "near":
@@ -79,7 +82,7 @@ def dark():
 
 
 # photo, how far it is turned so that the water is level, the water line after that, the light, the place on that line
-PALE = {"near": ("78243", -8.0, 1120, 0.92, 900), "side": ("78253", 2.0, 1165, 1.25, 950), "front": ("78249", 0.0, 1345, 0.98, 1690)}
+PALE = {"near": ("78243", -8.0, 1120, 0.80, 900), "side": ("78253", 2.0, 1165, 1.25, 950), "front": ("78249", 0.0, 1345, 0.98, 1690)}
 
 
 def pale():
@@ -94,11 +97,19 @@ def pale():
         edge = line + 5 * np.sin(gx / 71) + 3 * np.sin(gx / 29 + 1)
         m = m * np.clip((edge - gy) / 5, 0, 1)
         if name == "near":  # of the whiskers beside the nose only the hairs stay
-            m = m * np.clip(np.maximum((gx - 268) / 14, (a - soft(a, 6) - 6) / 16), 0, 1)
+            m = m * np.clip((gx - 262) / 16, 0, 1)
+            back = np.clip((gx - 1560) / 220, 0, 1)
+            m = m * (1 - back) + np.clip(soft(m, 16) * 2 - 1, 0, 1) * back
         g = np.clip(4 + a * light, 0, 232) * (1 - 0.55 * np.clip((gy - edge + 34) / 34, 0, 1) ** 2)
         ys, xs = np.nonzero(m > 0.5)
         x0, y0, x1, y1 = max(0, xs.min() - 6), max(0, ys.min() - 6), min(a.shape[1], xs.max() + 7), line + 10
         g, m = g[y0:y1, x0:x1], m[y0:y1, x0:x1]
+        if name == "near":  # the eye mirrored the whole bright sky: only its small light stays
+            v, u = np.mgrid[0 : g.shape[0], 0 : g.shape[1]].astype(float)
+            c, s = np.cos(0.22), np.sin(0.22)
+            du, dv = u - 888, v - 458
+            f = np.clip((1.02 - np.hypot((du * c + dv * s) / 128, (-du * s + dv * c) / 82)) / 0.10, 0, 1)
+            g = g * (1 - f) + np.where(g > 128, g * 1.25, g * 0.16) * f
         pin = (mid - x0, line - y0)
         save(f"lastice-pale-{name}", g, m, pin, (0, 0, x1 - x0, y1 - y0))
         mirror(f"lastice-pale-{name}", g, m, pin, 0.34)
@@ -118,59 +129,126 @@ def rings():
         save(f"lastice-ring-{i}", 126 + 1.6 * r, np.clip(crest * rough * near, 0, 0.9), (w / 2, h / 2), (0, 0, w, h))
 
 
-def floe():
-    """The floe: a flat top, a broken edge as thick as an arm, a wet line, and under the water the pale foot of the ice.
-    It comes whole, and as two halves with a crack between them."""
-    a = np.asarray(Image.open(kit.SRC / "ice-83983.jpg").convert("L"), float)
-    w, h = 1900, 420
+END = [(-10, 582), (300, 574), (640, 584), (900, 572), (1200, 586), (1500, 576), (1760, 590), (1880, 618), (1950, 640), (1957, 870), (1962, 905), (1948, 958), (1902, 968), (1846, 962), (1852, 1010), (1876, 1070), (1872, 1113), (1846, 1122), (1838, 1166), (1800, 1172), (1770, 1168), (1776, 1226), (1730, 1240), (1600, 1250), (1300, 1254), (1000, 1242), (700, 1238), (300, 1244), (-10, 1240)]
+BLOCK = [(735, 505), (850, 452), (985, 402), (984, 376), (1080, 364), (1200, 310), (1400, 285), (1560, 300), (1730, 268), (1788, 330), (1815, 420), (1830, 530), (1800, 610), (1760, 700), (1690, 790), (1620, 850), (1500, 892), (1400, 896), (1340, 870), (1180, 800), (1050, 760), (940, 690), (780, 650)]
+
+
+def end(x0, wide, tall, bend):
+    """The broken end of a real floe, from x0 of its photo to its tip. The rows with the seal of that photo are left out."""
+    a = np.asarray(Image.open(kit.SRC / "floe-1.jpg").convert("L"), float)
+    m = area(a.shape, END, 1.5)
+    gy, gx = np.mgrid[0 : a.shape[0], 0 : a.shape[1]].astype(float)
+    dirt = np.clip(soft(((a < 196) * (gy > 868) * (gy < 985) * (gx < 1480)).astype(float), 9) * 5, 0, 1)  # brown spots in the snow
+    a = a * (1 - dirt) + (np.where(gy < 930, 212, 206) + (a[np.clip(gy + 130, 0, 1366).astype(int), gx.astype(int)] - 205) * 0.6) * dirt
+    rows = np.r_[566:640, 872:1262]
+    k = np.clip(np.arange(-14, len(rows) - 14) - 60, 0, 28)[:, None] / 28
+    g, m = a[rows], m[rows]
+    g = soft(g, 1) * 0.3 + g * 0.7
+    g = np.where((k > 0) & (k < 1), soft(g, 10), g)
+    g = 206 - (222 - g) * 1.9  # more light and shade than on that grey day
+    g, m = g[:, x0:1990], m[:, x0:1990]
+    w, h = round(g.shape[1] * wide), round(g.shape[0] * tall)
+    g, m = (np.asarray(Image.fromarray(v.astype(np.float32)).resize((w, h), Image.Resampling.LANCZOS), float) for v in (g, m))
+    # each column goes down to one water line, a little higher at the tip: we look from lower than that photo
     gy, gx = np.mgrid[0:h, 0:w].astype(float)
+    low = np.where((m > 0.5).any(0), h - 1 - (m > 0.5)[::-1].argmax(0), 1).astype(float)
+    tip = int(np.nonzero(low > 0.62 * h)[0].max())
+    low = soft(np.tile(low, (3, 1)), 9)[1]
+    base = (h - 8) - bend * np.clip((np.arange(w) - tip + 260) / 260, 0, 1) ** 2
+    start = 74 * tall  # above this row, the snow on top, nothing moves
+    back = start + (gy - start) * ((low - start) / (base - start))[None, :]
+    back = np.where(gy > start, back, gy)
+    g, m = warp(g, 0 * gx, gy - back), warp(m, 0 * gx, gy - back)
+    return g, np.clip(m, 0, 1) * np.clip((tip - gx + 7 * np.sin(gy / 19) + 5 * np.sin(gy / 7)) / 3, 0, 1)
 
-    def rough(n, much, seed):
-        q = np.random.default_rng(seed).uniform(-1, 1, n)
-        return np.interp(np.arange(w), np.linspace(0, w, n), q)[None, :] * much
 
-    def steps(n, much, seed):
-        """Flat faces with sharp corners between them, as ice breaks."""
-        rng = np.random.default_rng(seed)
-        cuts = np.sort(rng.uniform(0, w, n))
-        return rng.uniform(-1, 1, n + 1)[np.searchsorted(cuts, np.arange(w))][None, :] * much
+def floe():
+    """One floe of real ice: two broken ends of one photo, a high block of another one behind, and between the ends the
+    line where it will break. It comes whole and as two halves. The ice under the water is a pale shade, that is ours."""
+    w, h, top, mid = 2240, 760, 330, 1130
+    tone, seen = np.full((h, w), 200.0), np.zeros((h, w))
 
-    big = lambda v, hh: np.asarray(Image.fromarray(v.astype(np.float32)).resize((w, hh), Image.Resampling.BICUBIC), float)  # noqa: E731
-    u = (gx - w / 2 + rough(9, 26, 21)) / (w / 2 - 40)
-    edge = np.clip(1 - np.abs(u) ** 5, 0, 1) ** 0.42
-    back = 96 - 62 * edge + rough(22, 9, 1) + rough(90, 3, 2)
-    front = 96 + 68 * edge + rough(15, 13, 3) + rough(60, 5, 4)
-    thick = (58 + rough(18, 15, 6) + rough(120, 5, 7)) * np.clip(edge * 1.5, 0, 1)
-    crack = 1010 + 34 * np.sin(gy / 31) + 16 * np.sin(gy / 11 + 1) + (gy - 100) * 0.35
-    clear = a[892:1000, 40:900]  # only clear ice of the photo, and once more turned over
-    clear = np.hstack([clear, clear[:, ::-1]])
-    surf = big(clear, h)
-    surf = 150 + (surf - soft(surf, 60)) * 1.5 + (soft(surf, 60) - 176) * 0.8
-    grain = big(clear[::-1, ::-1], 90)
-    grain = np.vstack([grain, grain[::-1]] * 3)[:h]
-    q = np.clip((gy - front) / 58, 0, 1)
-    side = 128 + soft(np.repeat(steps(40, 20, 8), 3, 0), 3)[1][None, :] + 0.5 * steps(90, 16, 9) + (grain - soft(grain, 9)) * 3 - 46 * q
-    on_top = np.clip((gy - back) / 3, 0, 1) * np.clip((front - gy) / 2, 0, 1)
-    on_side = np.clip((gy - front + 2) / 2, 0, 1) * np.clip((front + thick - gy) / 2, 0, 1)
-    down = np.clip((gy - front - thick) / 110, 0, 1)
-    under = np.clip((gy - front - thick + 3) / 3, 0, 1) * (1 - down) ** 1.3 * np.clip((edge - 0.35) * 2.2, 0, 1)
-    lip = np.exp(-(((gy - front) / 3.4) ** 2)) * 48 * np.clip(0.55 + rough(80, 0.6, 12), 0, 1)
-    wet = 1 - 0.60 * np.exp(-(((gy - front - thick) / 8.0) ** 2))
-    tone = np.where(on_top > 0.5, surf, side)
-    tone = np.clip((tone + lip * np.clip(edge * 2, 0, 1)) * wet, 0, 224)
-    m = biggest(np.clip(on_top + on_side, 0, 1), 4)
-    seen = np.maximum(m, 0.60 * under)
-    tone = np.where(m > 0.5, tone, 96 - 66 * down)
-    cut = 330
-    for name, part in (("", np.ones(m.shape)), ("-left", np.clip(crack - gx, 0, 1)), ("-right", np.clip(gx - crack, 0, 1))):
-        near = np.exp(-np.abs(gx - crack) / 7) if name else 0
-        face = np.clip(tone + 46 * near * (m > 0.5), 0, 232)
-        save(f"lastice-floe{name}", face, seen * part, (w / 2, 120), (0, 0, w, h))
-        mirror(f"lastice-floe{name}", face[:cut], (m * part)[:cut], (w / 2, 222), 0.55)
-    line = np.exp(-(((gx - crack) / (2.6 + 1.6 * np.sin(gy / 9))) ** 2)) * m
-    save("lastice-crack", line * 0 + 10, line, (w / 2, 120), (0, 0, w, h))
+    def lay(g, m, x, y):
+        x0, x1, y0, y1 = max(0, x), min(w, x + g.shape[1]), max(0, y), min(h, y + g.shape[0])
+        c, d = np.s_[y0 - y : y1 - y, x0 - x : x1 - x], np.s_[y0:y1, x0:x1]
+        tone[d] = tone[d] * (1 - m[c]) + g[c] * m[c]
+        seen[d] = np.maximum(seen[d], m[c])
+
+    a = np.asarray(Image.open(kit.SRC / "floe-2.jpg").convert("L"), float)
+    b, bm = 200 - (228 - a) * 2.3, area(a.shape, BLOCK, 6) * np.clip((soft(a, 2) - 203) / 8, 0, 1)
+    bm = np.maximum(bm, area(a.shape, [(x + (1300 - x) * 0.06, y + (620 - y) * 0.08) for x, y in BLOCK], 3))
+    for box, k, x, y, flip in (((720, 255, 1850, 905), 0.44, 1530, 160, False), ((720, 255, 1850, 905), 0.17, 420, 292, True)):
+        g, m = b[box[1] : box[3], box[0] : box[2]], bm[box[1] : box[3], box[0] : box[2]]
+        g, m = (np.asarray(Image.fromarray(v.astype(np.float32)).resize((round(v.shape[1] * k * 1.12), round(v.shape[0] * k)), Image.Resampling.LANCZOS), float) for v in (g, m))
+        foot = np.clip(np.linspace(1.0, 0, m.shape[0])[:, None] / 0.12, 0, 1)
+        lay((g[:, ::-1] if flip else g) * (0.86 + 0.14 * foot), (m[:, ::-1] if flip else m) * foot, x, y)
+    g, m = end(860, 1.10, 0.62, 26)
+    lay(g[:, ::-1], m[:, ::-1], 0, top)
+    g, m = end(705, 1.00, 0.62, 16)
+    ramp = np.clip((np.arange(g.shape[1])[None, :]) / 60, 0, 1)
+    lay(g, m * ramp, w - g.shape[1], top)
+    seen = biggest(seen, 4) * np.clip((seen - 0.12) / 0.5, 0, 1)
+    gy, gx = np.mgrid[0:h, 0:w].astype(float)
+    low = np.where((seen > 0.5).any(0), h - 1 - (seen > 0.5)[::-1].argmax(0), 0).astype(float)
+    low = soft(np.tile(low, (3, 1)), 2)[1][None, :]  # the lower edge of the ice at each place
+    wet = 1 - 0.62 * np.exp(-(((gy - low) / 13) ** 2)) - 0.22 * np.clip((gy - low + 70) / 70, 0, 1)
+    tone = np.clip(tone * np.clip(wet, 0.2, 1) * 0.95, 0, 218)
+    down = np.clip((gy - low) / 120, 0, 1)
+    wavy = 0.75 + 0.25 * np.sin(gx / 60 + gy / 17) * np.sin(gx / 23)
+    foot = np.clip((gy - low + 2) / 3, 0, 1) * (1 - down) ** 1.5 * (low > 200) * wavy * np.clip(np.minimum(gx, w - gx) / 160, 0, 1)
+    out, full = np.where(seen > 0.5, tone, 104 - 74 * down), np.maximum(seen, 0.62 * foot)
+    rng = np.random.default_rng(7)
+    knots = np.r_[0, np.sort(rng.uniform(300, 640, 15)), h]
+    crack = mid + np.interp(np.arange(h), knots, rng.uniform(-20, 20, 17))[:, None] + rng.uniform(-2, 2, (h, 1)) + (gy - 420) * 0.42
+    pin = (w / 2, 470)
+    for name, part in (("", 1 + 0 * gx), ("-left", np.clip(crack - gx, 0, 1)), ("-right", np.clip(gx - crack, 0, 1))):
+        face = out * (1 - (0.45 * np.exp(-np.abs(gx - crack) / 9) if name else 0))
+        save(f"lastice-floe{name}", face, full * part, pin, (0, 0, w, h))
+        # the wet ice below the water line: one sees it only when the floe tips
+        deep_ = warp(tone, 0 * gx, 2 * (gy - low))
+        body = np.clip((gy - low + 12) / 3, 0, 1) * np.clip((low + 210 - gy) / 30, 0, 1) * np.clip(np.minimum(gx - 128, w - 128 - gx) / 12, 0, 1)
+        save(f"lastice-floe{name}-low", np.clip(deep_ * 0.62 - 6, 14, 190), body * part, pin, (0, 0, w, h))
+        mirror(f"lastice-floe{name}", face[:660], (seen * part)[:660], pin, 0.50)
+    line = np.exp(-(((gx - crack) / (3.0 + 2.0 * np.sin(gy / 13))) ** 2)) * seen
+    save("lastice-crack", line * 0 + 12, line, pin, (0, 0, w, h))
+
+
+def rim():
+    """The edge of the water where it touches a body: it goes up and down with the swell, with a thin light on it."""
+    w, h = 1500, 90
+    gy, gx = np.mgrid[0:h, 0:w].astype(float)
+    ends = np.clip(np.minimum(gx, w - gx) / 90, 0, 1)
+    for i in range(PHASES):
+        p = 2 * np.pi * i / PHASES
+        edge = 34 + 6 * np.sin(gx / 130 - p) + 3.5 * np.sin(gx / 47 + p) + 1.5 * np.sin(gx / 17 - 2 * p)
+        body = np.clip((gy - edge) / 3, 0, 1) * np.clip((edge + 46 - gy) / 40, 0, 1)
+        light = np.exp(-(((gy - edge) / 1.8) ** 2)) * (0.55 + 0.45 * np.sin(gx / 61 + p))
+        save(f"lastice-rim-{i + 1}", 9 + 150 * light, np.clip(body * 0.9 + 0.7 * light, 0, 1) * ends, (w / 2, 34), (0, 0, w, h))
+
+
+SHORE = {"looks": (0.0, 0.92, (620, 268)), "sleeps": (-12.5, 0.95, None)}
+
+
+def shore():
+    """The pale seal out of the water, two photos of pale spotted seals. In the first one a part of its neighbour is cut off."""
+    for name, (turn, light, pin) in SHORE.items():
+        a, m = photo(f"shore-{name}")
+        if name == "looks":
+            m = m * (1 - area(m.shape, [(225, 256), (330, 262), (330, 379), (200, 379)], 2)) * (1 - area(m.shape, [(1044, 60), (1100, 60), (1100, 150), (1040, 150)], 2))
+        a, m = np.pad(a, 160, mode="edge"), np.pad(m, 160)
+        a, m = (np.asarray(Image.fromarray(v.astype(np.float32)).rotate(turn, resample=Image.Resampling.BICUBIC), float) for v in (a, m))
+        m = biggest(m, 4)
+        ys, xs = np.nonzero(m > 0.5)
+        x0, y0, x1, y1 = xs.min() - 6, ys.min() - 6, xs.max() + 7, ys.max() + 7
+        g, m = a[y0:y1, x0:x1], m[y0:y1, x0:x1]
+        gy = np.mgrid[0 : g.shape[0], 0 : g.shape[1]][0].astype(float)
+        low = soft(np.tile(np.where((m > 0.5).any(0), len(m) - 1 - (m > 0.5)[::-1].argmax(0), 0).astype(float), (3, 1)), 6)[1][None, :]
+        g = np.clip(4 + g * light, 0, 214) * (1 - 0.5 * np.clip((gy - low + 60) / 60, 0, 1))
+        at = (g.shape[1] / 2, len(g) - 10)
+        save(f"lastice-pale-{name}", g, m, at, (0, 0, g.shape[1], g.shape[0]))
+        mirror(f"lastice-pale-{name}", g, m, at)
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ("water", "dark", "pale", "rings", "floe"):
+    for n in sys.argv[1:] or ("water", "dark", "pale", "rings", "rim", "floe", "shore"):
         globals()[n]()

@@ -6,8 +6,8 @@
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        950.0,
-        120.0
+        1120.0,
+        470.0
       ],
       "at": [
         0,
