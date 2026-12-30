@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-step",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        383,
+        701
+      ],
+      "at": [
+        383,
+        701
+      ],
+      "z": 1
+    }
+  ]
+}

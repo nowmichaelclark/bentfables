@@ -2090,6 +2090,21 @@ hermit-small flat
 hermit-touch flat
 hermit-wave flat
 hermit-wet flat
+hedgehog-face flat
+hedgehog-front flat
+hedgehog-held flat
+hedgehog-left flat
+hedgehog-lie-beech flat
+hedgehog-lie-maple flat
+hedgehog-lie-oak flat
+hedgehog-low flat
+hedgehog-place place
+hedgehog-shade flat
+hedgehog-side flat
+hedgehog-snout flat
+hedgehog-soft place
+hedgehog-step flat
+hedgehog-walk flat
 laughing-banker cut front
 laughing-head cut front
 laughing-man ground front

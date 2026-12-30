@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-snout",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        247,
+        287
+      ],
+      "at": [
+        247,
+        287
+      ],
+      "z": 1
+    }
+  ]
+}
