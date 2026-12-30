@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "china-cat-far-07",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -216,
+        272
+      ],
+      "at": [
+        -216,
+        272
+      ],
+      "z": 1
+    }
+  ]
+}
