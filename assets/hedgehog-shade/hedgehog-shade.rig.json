@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-shade",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        370,
+        78
+      ],
+      "at": [
+        370,
+        78
+      ],
+      "z": 1
+    }
+  ]
+}

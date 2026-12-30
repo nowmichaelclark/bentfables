@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-tug-3-0",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        699,
+        202
+      ],
+      "at": [
+        699,
+        202
+      ],
+      "z": 1
+    }
+  ]
+}

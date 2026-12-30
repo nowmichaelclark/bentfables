@@ -60,6 +60,13 @@ picture is the video.
 | "Make it rain" | `bent scene effect add <scene> rain 0` |
 | "Slower music" | the `music` line: `bpm=80` |
 
+## Near views
+
+For a near view of an animal use the whole photo, with its own ground round
+it, not a cutout. A cut edge looks like a mask when it is near. The animal
+moves with a wide soft border, and the same photo, out of focus, lies behind
+it (`face()` in `tools/shots/hedgehog.py`).
+
 ## The scripts in `tools/shots/`
 
 The first 241 scenes (`shot-*`) came from Python scripts. The scripts do

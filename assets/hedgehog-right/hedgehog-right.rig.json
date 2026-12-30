@@ -1,0 +1,159 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-right",
+  "parts": [
+    {
+      "name": "base",
+      "file": "parts/base.png",
+      "pin": [
+        567,
+        497
+      ],
+      "z": 0,
+      "at": [
+        567,
+        497
+      ]
+    },
+    {
+      "name": "body0",
+      "file": "parts/body0.png",
+      "pin": [
+        567,
+        497
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        567,
+        497
+      ]
+    },
+    {
+      "name": "body1",
+      "file": "parts/body1.png",
+      "pin": [
+        567,
+        497
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        567,
+        497
+      ]
+    },
+    {
+      "name": "body2",
+      "file": "parts/body2.png",
+      "pin": [
+        567,
+        497
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        567,
+        497
+      ]
+    },
+    {
+      "name": "leg_back",
+      "file": "parts/leg_back.png",
+      "pin": [
+        122,
+        45
+      ],
+      "z": 1,
+      "parent": "base",
+      "at": [
+        159,
+        581
+      ]
+    },
+    {
+      "name": "leg_front",
+      "file": "parts/leg_front.png",
+      "pin": [
+        69,
+        9
+      ],
+      "z": 1,
+      "parent": "base",
+      "at": [
+        527,
+        605
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        81,
+        317
+      ],
+      "z": 6,
+      "parent": "base",
+      "at": [
+        647,
+        429
+      ]
+    },
+    {
+      "name": "beech",
+      "file": "parts/beech.png",
+      "pin": [
+        106,
+        74
+      ],
+      "z": 5,
+      "parent": "head",
+      "at": [
+        354,
+        534
+      ]
+    },
+    {
+      "name": "maple",
+      "file": "parts/maple.png",
+      "pin": [
+        194,
+        185
+      ],
+      "z": 5,
+      "parent": "head",
+      "at": [
+        354,
+        534
+      ]
+    },
+    {
+      "name": "oak",
+      "file": "parts/oak.png",
+      "pin": [
+        125,
+        106
+      ],
+      "z": 5,
+      "parent": "head",
+      "at": [
+        354,
+        534
+      ]
+    },
+    {
+      "name": "bit",
+      "file": "parts/bit.png",
+      "pin": [
+        126,
+        114
+      ],
+      "z": 5,
+      "parent": "head",
+      "at": [
+        354,
+        534
+      ]
+    }
+  ]
+}

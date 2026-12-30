@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-lie-maple",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        279,
+        141
+      ],
+      "at": [
+        279,
+        141
+      ],
+      "z": 1
+    }
+  ]
+}

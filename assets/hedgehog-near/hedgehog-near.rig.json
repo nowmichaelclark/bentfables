@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-near",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        720,
+        90
+      ],
+      "at": [
+        720,
+        90
+      ],
+      "z": 1
+    }
+  ]
+}

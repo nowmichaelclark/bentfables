@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-behind",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1120,
+        1390
+      ],
+      "at": [
+        1120,
+        1390
+      ],
+      "z": 4
+    }
+  ]
+}

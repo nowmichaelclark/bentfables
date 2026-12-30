@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-soft-poplar-5",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        135,
+        96
+      ],
+      "at": [
+        135,
+        96
+      ],
+      "z": 1
+    }
+  ]
+}
