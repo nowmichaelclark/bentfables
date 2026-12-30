@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stone-lichen",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        325.3,
+        208.4
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

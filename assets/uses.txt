@@ -3106,6 +3106,17 @@ stone-box-near-face flat
 stone-box-nose ground front
 stone-box-shut ground front
 stone-box-side ground front
+stone-chip-sniffs ground left
+stone-door flat
+stone-far ground right
+stone-front-low flat
+stone-lichen flat
+stone-lid-1 flat
+stone-lid-2 flat
+stone-log flat
+stone-nut item
+stone-roof flat
+stone-walks ground right
 stone-chip-back ground right
 stone-chip-bites ground left
 stone-chip-carries ground left
