@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "china-cat-moth-0",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        119,
+        216
+      ],
+      "at": [
+        119,
+        216
+      ],
+      "z": 1
+    }
+  ]
+}

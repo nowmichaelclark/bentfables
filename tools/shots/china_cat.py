@@ -9,7 +9,11 @@ all with the pin at the left end of the cat's box on the shelf:
 
 - `china-cat-body-00` to `-19`: head, body and tail in one stride. The shoulders and the hip rise in turn.
 - `china-cat-far-00` to `-59`, `china-cat-near-00` to `-59`: the legs behind the body and before it.
-- `china-cat-nose-01` to `-12`: the body where it stops, with the head lower and lower.
+- `china-cat-nose-01` to `-12`: the body where it stops, with the head lower and lower. `-up-1` to `-5`: higher.
+- `china-cat-look-1` to `-3`: the cat stands and looks at us (photo 762952503), its head lower each time.
+- `china-cat-cup`, `china-cat-saucer`: the small cup of quiet-china alone, and its saucer without the cup.
+- `china-cat-patch`: a piece of the dark wall for the place that the cup of quiet-china always hid.
+- `china-cat-moth-0` to `-6`: the moth of quiet-violin (`bow-moth-*`), brighter, its wings shut to open. `-moth-fly-1` to `-3`.
 """
 
 import json
@@ -21,7 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bee import blur  # noqa: E402
-from flax import grey, take  # noqa: E402
+from flax import grey, one, take  # noqa: E402
 from kettle import ROOT, ramp  # noqa: E402
 
 SRC = Path("~/.cache/bentfables/sources/walk").expanduser()
@@ -203,6 +207,25 @@ def bend(pic, alpha, src, dst):
     return full, cover
 
 
+# Each whisker as three points along it in the photo.
+WHISKERS = [[(128, 266), (137, 308), (144, 349)], [(131, 268), (142, 303), (152, 334)], [(135, 270), (158, 318), (184, 361)],
+            [(140, 270), (170, 297), (200, 320)], [(143, 270), (164, 287), (191, 313)], [(106, 262), (103, 276), (101, 288)]]
+LOOK_WHISKERS = [[(970, 698), (945, 728), (912, 754)], [(974, 701), (955, 736), (935, 769)], [(1038, 700), (1056, 732), (1079, 760)], [(1035, 702), (1051, 734), (1067, 757)]]
+
+
+def whiskers(pic, lines, pad=0):
+    """How much of each pixel is whisker. The way is read from the photo, and a whisker gets thin at its end."""
+    out = np.zeros(pic.shape)
+    for p0, p1, p2 in np.array(lines, float) + pad:
+        mid = 2 * p1 - (p0 + p2) / 2
+        for u in np.linspace(0, 1, 260):
+            x, y = (1 - u) ** 2 * p0 + 2 * u * (1 - u) * mid + u * u * p2
+            i, j = int(x), int(y)
+            yy, xx = np.mgrid[j - 2 : j + 4, i - 2 : i + 4]
+            out[j - 2 : j + 4, i - 2 : i + 4] = np.maximum(out[j - 2 : j + 4, i - 2 : i + 4], np.clip(1.25 - 0.5 * u - np.hypot(xx - x, yy - y), 0, 1) * (0.75 - 0.5 * u))
+    return out
+
+
 class Cat:
     """The cat in layers. `draw` gives one picture of it."""
 
@@ -225,11 +248,25 @@ class Cat:
                 x = np.arange(pic.shape[1])[None, :] - pad
                 t = np.maximum(ramp((y - 335) / 25), ramp((x - 940) / 30))
                 hard = soft * (1 - t) + hard * t
+            if leg == "far_hind":
+                soft = outline([(px + pad, py + pad) for px, py in line], 14, pic.shape)
+                t = ramp((y - 340) / 50)
+                hard = soft * (1 - t) + hard * t
             self.masks[leg] = hard * alpha
         self.body = outline([(px + pad, py + pad) for px, py in BODY], 5, pic.shape) * alpha
+        hair = whiskers(pic, WHISKERS, pad)
+        self.pic = pic * (1 - hair) + 225 * hair
+        self.body = np.maximum(self.body, hair)
 
     def legs(self, names, phase):
         page, cover = np.zeros(self.shape), np.zeros(self.shape)
+        if "far_fore" in names:  # the soft shade under all four paws
+            h, w = self.shape
+            gx, gy = np.arange(w)[None, :], np.arange(h)[:, None]
+            for name in LEGS:
+                x, y = leg_pose(name, (phase - FIRST[name]) % 1)[3] + self.pad
+                near = np.clip(1 - (GROUND - 8 + self.pad - y) / 45, 0, 1)
+                cover = np.maximum(cover, 0.6 * near * np.exp(-(((gx - x - 14) / 52) ** 2) - (((gy - GROUND - self.pad - 3) / 7) ** 2)))
         for name in names:
             dst = leg_pose(name, (phase - FIRST[name]) % 1) + self.pad
             ink, m = bend(self.pic, self.masks[name], np.array(LEGS[name][0], float) + self.pad, dst)
@@ -255,38 +292,6 @@ class Cat:
             q[big], n[big] = neck(pic[big], m[big], down)
             pic, m = q, n
         return pic, m
-
-    def draw(self, phase=None, joints=None, down=0.0, bob=0.0):
-        """joints: the four joints of each leg, else they come from the phase of the stride."""
-        h, w = self.shape
-        page, cover = np.zeros((h, w)), np.zeros((h, w))
-
-        def lay(ink, m, light=1.0):
-            nonlocal page, cover
-            page = page * (1 - m) + ink * light * m
-            cover = cover * (1 - m) + m
-
-        def leg(name):
-            dst = joints[name] if joints else leg_pose(name, (phase - FIRST[name]) % 1)
-            dst = np.array(dst, float) + self.pad
-            src = np.array(LEGS[name][0], float) + self.pad
-            return bend(self.pic, self.masks[name], src, dst)
-
-        lay(*leg("far_hind"), 0.80)
-        lay(*leg("far_fore"), 0.86)
-        pic, m = self.pic, self.body
-        if down:
-            big = np.s_[self.pad :, self.pad :]
-            q, n = pic.copy(), m.copy()
-            q[big], n[big] = neck(pic[big], m[big], down)
-            pic, m = q, n
-        if bob:
-            gx, gy = np.arange(w)[None, :] * np.ones((h, 1)), np.arange(h)[:, None] * np.ones((1, w))
-            pic, m = take(pic, gx, gy - bob), take(m, gx, gy - bob)
-        lay(pic, m)
-        lay(*leg("near_hind"))
-        lay(*leg("near_fore"))
-        return page / np.maximum(cover, 1e-3), cover
 
 
 SCALE = 540 / STRIDE  # stage pixels for one pixel of the photo: 9 px for each of the 60 pictures of a stride
@@ -320,9 +325,87 @@ def main():
         save(f"body-{i:02d}", *cat.trunk(i / TRUNKS))
     for i in range(1, NODS + 1):
         save(f"nose-{i:02d}", *cat.trunk(STOP, NOD * i / NODS))
+    for i in range(1, 6):
+        save(f"up-{i}", *cat.trunk(STOP, -2.4 * i))
     for i in range(FRAMES):
         save(f"far-{i:02d}", *cat.legs(("far_hind", "far_fore"), i / FRAMES))
         save(f"near-{i:02d}", *cat.legs(("near_hind", "near_fore"), i / FRAMES))
+
+    # It looks at us. This photo was taken from nearer, so it is made smaller, and the head goes under the upper shelf.
+    a, b, c, d = 860, 440, 1800, 1070
+    pic, m = load("look", (a, b, c, d))
+    hair = whiskers(np.zeros((1365, 2048)), LOOK_WHISKERS)[b:d, a:c]
+    pic, m = pic * (1 - hair) + 225 * hair, np.maximum(m, hair)
+    gx, gy = np.arange(c - a)[None, :] * np.ones((d - b, 1)), np.arange(d - b)[:, None] * np.ones((1, c - a))
+    for i in range(1, 4):
+        go = 34 + 9 * i
+        sy = gy
+        for _ in range(8):
+            sy = gy - go * (1 - ramp((gx - 230) / 210)) * (1 - ramp((sy - 235) / 210))
+        k = 0.84
+        s = (round((c - a) * k), round((d - b) * k))
+        ink, q = (Image.fromarray(v.astype(np.float32)).resize(s, Image.Resampling.LANCZOS) for v in (tone(take(pic, gx, sy)), take(m, gx, sy)))
+        ink, q = np.asarray(ink, float) + grain[: s[1], : s[0]], np.clip(np.asarray(q, float), 0, 1)
+        one(f"china-cat-look-{i}", np.where(q < 0.03, 0, ink // 5 * 5), q, (70 * k, 608 * k))
+
+    # The cup alone, and the saucer without it: the far side of the bowl goes on between its two ends.
+    rig = {p["name"]: p for p in json.loads((ROOT / "assets/china-pieces/china-pieces.rig.json").read_text())["parts"]}
+    for name in ("cup", "saucer"):
+        p = rig[f"{name}_5"]
+        la = Image.open(ROOT / "assets/china-pieces" / p["file"]).convert("LA")
+        ink, q = (np.asarray(la.getchannel(i), float).copy() for i in (0, 1))
+        if name == "saucer":
+            h, w = ink.shape
+            x0, y0 = p["at"][0] - p["pin"][0], p["at"][1] - p["pin"][1]
+            x, y = np.arange(w)[None, :] + x0, np.arange(h)[:, None] + y0
+            u = np.clip((x - 1047) / 142.0, -1, 1)
+            back, front = 1405 - 2.5 * np.sqrt(1 - u**2), 1406 + 18 * np.sqrt(1 - u**2)
+            hole = ramp((x - 948) / 14) * ramp((1128 - x) / 14)
+            inner = ramp((y - back) / 3 + 0.5) * ramp((front - y) / 3 + 0.5) * hole
+            deep = np.clip((y - back) / (front - back), 0, 1)
+            noise = np.random.default_rng(5).normal(0, 1, ink.shape)
+            fill = 112 + 46 * deep + 13 * blur(noise, 1) / blur(noise, 1).std()
+            ink = ink * (1 - inner) + fill * inner
+            above = ramp((back - y) / 3 + 0.5) * hole
+            q = np.maximum(q * (1 - above), 255 * inner)
+        else:  # its foot is round, and nothing of the saucer goes with it
+            h, w = ink.shape
+            x, y = np.arange(w)[None, :] + p["at"][0] - p["pin"][0], np.arange(h)[:, None] + p["at"][1] - p["pin"][1]
+            u = np.clip((x - 1032) / 82.0, -1, 1)
+            foot = 1410 + 15 * np.sqrt(1 - u**2)
+            low = ramp((y - 1394) / 4)
+            side = ramp((x - 950) / 4) * ramp((1114 - x) / 4)
+            q = q * (1 - low * (1 - side)) * ramp((foot - y) / 3 + 0.5)
+        one(f"china-cat-{name}", ink, q / 255, p["pin"])
+
+    wall = np.asarray(Image.open(ROOT / "assets/china-shelves/parts/body.png").convert("L"), float)
+    gx, gy = np.arange(150)[None, :], np.arange(90)[:, None]
+    soft = np.minimum.reduce([ramp((gx + 0 * gy) / 20), ramp((149 - gx + 0 * gy) / 20), ramp((gy + 0 * gx) / 20), ramp((89 - gy + 0 * gx) / 20)])
+    one("china-cat-patch", wall[1240:1330, 1110:1260], soft, (0, 0))
+
+    def moth(name):
+        la = Image.open(ROOT / f"assets/bow-moth-{name}/parts/body.png").convert("LA")
+        ink, q = np.asarray(la.getchannel(0), float), np.asarray(la.getchannel(1), float) / 255
+        return np.clip(ink * 1.16 + 10, 0, 232), q
+
+    size = 360
+    gx, gy = np.arange(size)[None, :] * np.ones((size, 1)), np.arange(size)[:, None] * np.ones((1, size))
+    joint = np.array([200 + 31, 300 - 103], float)  # where the wings grow, when the feet stand at (200, 300)
+    for i in range(7):
+        o = i / 6
+        page, cover = np.zeros((size, size)), np.zeros((size, size))
+        for name, pivot, at, turn_, sx, sy in (("wing-far", (154, 106), joint, 5 + 22 * o, 0.95, 0.97), ("body", (105, 206), (200, 300), 0, 1, 1), ("wing", (154, 106), joint, -16 * o, 0.97, 0.95 - 0.33 * o)):
+            ink, q = moth(name)
+            ink, q = np.pad(ink, 3, "edge"), np.pad(q, 3)
+            co, si = np.cos(np.radians(-turn_)), np.sin(np.radians(-turn_))
+            x, y = gx - at[0], gy - at[1]
+            px, py = (x * co - y * si) / sx + pivot[0] + 3, (x * si + y * co) / sy + pivot[1] + 3
+            q = take(q, px, py)
+            page, cover = page * (1 - q) + take(ink, px, py) * q, cover * (1 - q) + q
+        one(f"china-cat-moth-{i}", page / np.maximum(cover, 1e-3), cover, (200, 300))
+    for i, at in ((1, (166, 114)), (2, (150, 162)), (3, (136, 166))):
+        ink, q = moth(f"fly-{i}")
+        one(f"china-cat-moth-fly-{i}", ink, np.clip(q * 1.25, 0, 1), at)
 
 
 if __name__ == "__main__":

@@ -158,6 +158,7 @@ china-cat-body-16 flat
 china-cat-body-17 flat
 china-cat-body-18 flat
 china-cat-body-19 flat
+china-cat-cup flat
 china-cat-far-00 flat
 china-cat-far-01 flat
 china-cat-far-02 flat
@@ -218,6 +219,19 @@ china-cat-far-56 flat
 china-cat-far-57 flat
 china-cat-far-58 flat
 china-cat-far-59 flat
+china-cat-look-1 flat
+china-cat-look-2 flat
+china-cat-look-3 flat
+china-cat-moth-0 air
+china-cat-moth-1 air
+china-cat-moth-2 air
+china-cat-moth-3 air
+china-cat-moth-4 air
+china-cat-moth-5 air
+china-cat-moth-6 air
+china-cat-moth-fly-1 air
+china-cat-moth-fly-2 air
+china-cat-moth-fly-3 air
 china-cat-near-00 flat
 china-cat-near-01 flat
 china-cat-near-02 flat
@@ -290,6 +304,13 @@ china-cat-nose-09 flat
 china-cat-nose-10 flat
 china-cat-nose-11 flat
 china-cat-nose-12 flat
+china-cat-patch flat
+china-cat-saucer flat
+china-cat-up-1 flat
+china-cat-up-2 flat
+china-cat-up-3 flat
+china-cat-up-4 flat
+china-cat-up-5 flat
 china-pieces item
 china-shelves place
 chipmunk ground left
