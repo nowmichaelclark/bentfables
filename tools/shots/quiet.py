@@ -161,8 +161,11 @@ def few(g, step, length):
         return [(0, round(V[0], 3))]
     out, i = [0], 0
     while i < n:
-        j = i + 1
-        while j < n and all(abs(V[i] + (V[j + 1] - V[i]) * (k - i) / (j + 1 - i) - V[k]) < .006 for k in range(i + 1, j + 1)):
+        j, lo, hi = i + 1, -9e9, 9e9  # the slopes that keep every value between within .006
+        while j < n:
+            lo, hi = max(lo, (V[j] - .006 - V[i]) / (j - i)), min(hi, (V[j] + .006 - V[i]) / (j - i))
+            if not lo < (V[j + 1] - V[i]) / (j + 1 - i) < hi:
+                break
             j += 1
         out.append(j)
         i = j

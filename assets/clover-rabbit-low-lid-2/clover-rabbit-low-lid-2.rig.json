@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clover-rabbit-low-lid-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -416.0,
+        377.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

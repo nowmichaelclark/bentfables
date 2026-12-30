@@ -42,7 +42,7 @@ def main():
             for c in ("move", "scale", "turn", "fade"):
                 if c in k:
                     by.setdefault((k["who"], c), []).append((k["t"], k[c], k.get("ease", "step")))
-    cam = {c: [(k["t"], k[c], k.get("ease", "step")) for k in d["camera"] if c in k] for c in ("at", "zoom")}
+    cam = {c: [(k["t"], k[c], k.get("ease", "step")) for k in d.get("camera", []) if c in k] for c in ("at", "zoom")}
     boxes, found = {}, 0
     for m in d["cast"]:
         if "on" in m or "run" in m or m.get("depth", 1) == 0:
@@ -73,7 +73,7 @@ def main():
             sx, sy = s if isinstance(s, list) else (s, s)
             mv = value(by[n, "move"], q, [0, 0]) if (n, "move") in by else [0, 0]
             r = math.radians(value(by[n, "turn"], q, 0) + 0 if (n, "turn") in by else m.get("turn", 0))
-            at, z, dep = value(cam["at"], q, None), value(cam["zoom"], q, None), m.get("depth", 1)
+            at, z, dep = value(cam["at"], q, [1440, 1080]), value(cam["zoom"], q, 1), m.get("depth", 1)
             pts = []
             for x in (box[0], box[2]):
                 for y in (box[1], box[3]):
