@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-stem-1413",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        33,
+        29
+      ],
+      "at": [
+        33,
+        29
+      ],
+      "z": 1
+    }
+  ]
+}

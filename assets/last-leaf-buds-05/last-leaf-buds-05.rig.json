@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-buds-05",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        12,
+        275
+      ],
+      "at": [
+        12,
+        275
+      ],
+      "z": 1
+    }
+  ]
+}

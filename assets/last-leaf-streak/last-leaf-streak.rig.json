@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-streak",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        4,
+        192
+      ],
+      "at": [
+        4,
+        192
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-lady-fly-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        314,
+        118
+      ],
+      "at": [
+        314,
+        118
+      ],
+      "z": 1
+    }
+  ]
+}
