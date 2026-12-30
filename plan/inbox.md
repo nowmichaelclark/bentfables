@@ -36,3 +36,4 @@ Ideas for later, one line each.
 - A blink as a ready move, for a figure with a `lid` part. The kit has it, `bent scene do` does not (D41, 2026-12-23).
 - A quiet scene: a flower opens its many small flowers, one ring after the other, during one minute (`bg-tithonia`). Not directly after another time-lapse (2026-12-24).
 - quiet-peas: the person stays still, and one pod slips down the heap in the bowl and comes to rest, others settle after it. Only after Mikey has answered if adults in photos may move their hands (B-055, 2026-12-27).
+- Quiet scene: a stubborn frog swims to a frog that calls across the pond, and rests beside two reeds. One of them is a heron's leg. It needs photos of a frog that swims (B-054).
