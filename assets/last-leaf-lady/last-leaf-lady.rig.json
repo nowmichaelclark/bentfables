@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-lady",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        170,
+        285
+      ],
+      "at": [
+        170,
+        285
+      ],
+      "z": 1
+    }
+  ]
+}

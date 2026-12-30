@@ -195,3 +195,8 @@ The first marks run up to half a point kind. Mikey's word wins.
 - `stretch.py` makes real poses between two photos of one animal in one pose
   (the throat of the frog in quiet-frog-calls). Its first lines say how many
   points and steps to use, and when it fails.
+- `last_leaf.py` bends a photo of a leaf as a thin sheet in space. Young beeches
+  and oaks can keep dead leaves until the buds of spring push them off (Clemson
+  HGIC "Marcescence", University of Maryland Extension). The seven-spot ladybird
+  can winter in curled dead leaves (Natural History Museum). That such a leaf
+  still hangs on the tree is `[unverified]`.

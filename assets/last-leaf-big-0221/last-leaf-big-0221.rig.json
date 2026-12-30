@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "last-leaf-big-0221",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        137,
+        5
+      ],
+      "at": [
+        137,
+        5
+      ],
+      "z": 1
+    }
+  ]
+}
