@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "china-cat-nose-04",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -87,
+        387
+      ],
+      "at": [
+        -87,
+        387
+      ],
+      "z": 1
+    }
+  ]
+}

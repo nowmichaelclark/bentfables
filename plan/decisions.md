@@ -34,21 +34,22 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D28 | The skunk scene gets no music ("Skip adding music to the skunk scene"). | Mikey, 2026-12-19 |
 | D29 | The Rust tool owns the skunk scenes: they are changed with the app and `bent scene`, and `scenes/skunk_scene.py` is gone ("make the rust tool the only owner"). | Mikey, 2026-12-19 |
 | D30 | A zoom of the stage stays sharp: the app draws the stage again at the zoom, down to the pictures' own pixels ("sharp zoom is also a good idea"). | Mikey, 2026-12-19 |
-| D31 | The app turns and flips a whole cast member ("turn and flip would also be a good idea"). Claude's pick, in Cast mode: R and Shift+R turn it 5 degrees, F flips it. | Mikey, 2026-12-19 (the keys: Claude) |
+| D31 | The app turns and flips a whole cast member ("turn and flip would also be a good idea"). Claude's pick: R, Shift+R and F in Cast mode. | Mikey, 2026-12-19 (the keys: Claude) |
 | D32 | A new background goes into the open scene from the Background panel ("background into the open scene sounds good"). It replaces the old one. | Mikey, 2026-12-19 (the details: Claude) |
-| D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box under Scene > Open takes a pasted path. | Mikey, 2026-12-19 (the box: Claude) |
+| D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box for a pasted path. | Mikey, 2026-12-19 (the box: Claude) |
 | D35 | No grain that changes with each drawing ("We don't need film grain"). The paper grain stays the same in every drawing; the `paper.boil` option of PR 30 is taken out again. | Mikey, 2026-12-19 |
-| D36 | Each figure and each background says how it can be used: hide the cut edge of a figure that is "only from the waist up", no vehicles "back and forth" on a road that goes away, and puppets come toward the camera only "if they are orientated that way". The kinds are Claude's pick (`assets/uses.txt`). | Mikey, 2026-12-22 (the kinds: Claude) |
+| D36 | Each figure and each background says how it can be used: hide the cut edge of a figure that is "only from the waist up", no vehicles "back and forth" on a road that goes away, and puppets come toward the camera only "if they are orientated that way". The kinds: `assets/uses.txt`. | Mikey, 2026-12-22 (the kinds: Claude) |
 | D37 | A creature moves in the way that fits it, not mostly with a walk cycle. Scenes also use "overhead shots, medium shots, close ups". | Mikey, 2026-12-22 |
 | D38 | Pictures can come from any site, not only those of D5: "you can use art, pictures, clip art, etc. just have it be free to use stuff". The licence must allow changes and commercial use. D6 stays. | Mikey, 2026-12-22 |
 | D39 | Use real pictures, not drawn shapes, for backgrounds, props and small effects: "I would prefer you not draw things unless you have to as the pictures or art look much better". | Mikey, 2026-12-22 |
-| D40 | The goal is "hundreds of short scenes that all rate 9/10 or higher", on a harder scale "where 9/10 is really more like a 6/10". Claude's pick: five marks of 0 to 2, in `tools/shots/README.md`. | Mikey, 2026-12-22 (the marks: Claude) |
+| D40 | The goal is "hundreds of short scenes that all rate 9/10 or higher", on a harder scale "where 9/10 is really more like a 6/10". Claude's pick: five marks (`tools/shots/README.md`). | Mikey, 2026-12-22 (the marks: Claude) |
 | D41 | "Any tools or techniques" that Claude uses go into the app, for "humans using the app" and for Claude (`plan/app-tools.md`). | Mikey, 2026-12-23 |
 | D42 | The scene file is the original: sessions "can open and edit scenes in the cloud", with no "large mp4 files" (`plan/scenes.md`). | Mikey, 2026-12-23 |
 | D43 | Claude merges its own pull requests when the checks are green: "you don't need to ask me". | Mikey, 2026-12-23 |
 | D44 | More scenes that feel natural: a forest, "simple vignettes of every day people". No story is needed. Less "cartoon logic" and fewer jokes; use each puppet and prop "with the grain". The how: `tools/shots/README.md`. | Mikey, 2026-12-23 |
 | D45 | The bar is the first skunk (without the man), "at its best" 6/10. Aim for 9/10, at any length, and "iterate on one if it's close". Run all night until Mikey says stop. Make new puppets and props "as you see fit". | Mikey, 2026-12-23 |
-| D46 | For now the photos and the finished scenes stay in this repo. Near 5 GB, the finished scenes and their photos move to a second GitHub repo ("let's go ahead and make that the plan for now"). | Mikey, 2026-12-27 (5 GB and the second repo: Claude's idea) |
+| D46 | For now the photos and the finished scenes stay in this repo. Near 5 GB, the finished scenes and their photos move to a second GitHub repo ("let's go ahead and make that the plan for now"). | Mikey, 2026-12-27 (5 GB, second repo: Claude) |
+| D47 | A scene has a story and a character (`tools/shots/README.md`). It changes D44. | Mikey, 2026-12-30 |
 
 ## Decided against
 
