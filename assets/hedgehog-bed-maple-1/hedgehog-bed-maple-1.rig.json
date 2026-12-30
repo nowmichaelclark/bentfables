@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-bed-maple-1",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        305,
+        209
+      ],
+      "at": [
+        305,
+        209
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-air-gum-09",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        176,
+        218
+      ],
+      "at": [
+        176,
+        218
+      ],
+      "z": 1
+    }
+  ]
+}

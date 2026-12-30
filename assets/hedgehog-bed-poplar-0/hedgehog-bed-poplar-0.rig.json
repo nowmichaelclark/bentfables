@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-bed-poplar-0",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        343,
+        71
+      ],
+      "at": [
+        343,
+        71
+      ],
+      "z": 1
+    }
+  ]
+}

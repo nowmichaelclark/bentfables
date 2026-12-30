@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-air-maple-05",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        282,
+        277
+      ],
+      "at": [
+        282,
+        277
+      ],
+      "z": 1
+    }
+  ]
+}

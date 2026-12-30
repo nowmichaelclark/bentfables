@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-air-beech-06",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        388,
+        144
+      ],
+      "at": [
+        388,
+        144
+      ],
+      "z": 1
+    }
+  ]
+}

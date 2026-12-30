@@ -3,17 +3,87 @@
   "name": "hedgehog-face",
   "parts": [
     {
-      "name": "body",
-      "file": "parts/body.png",
+      "name": "base",
+      "file": "parts/base.png",
       "pin": [
-        640,
-        1246
+        504,
+        856
       ],
+      "z": 0,
       "at": [
-        640,
-        1246
+        504,
+        856
+      ]
+    },
+    {
+      "name": "body0",
+      "file": "parts/body0.png",
+      "pin": [
+        504,
+        856
       ],
-      "z": 1
+      "z": 3,
+      "parent": "base",
+      "at": [
+        504,
+        856
+      ]
+    },
+    {
+      "name": "body1",
+      "file": "parts/body1.png",
+      "pin": [
+        507,
+        856
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        504,
+        856
+      ]
+    },
+    {
+      "name": "body2",
+      "file": "parts/body2.png",
+      "pin": [
+        505,
+        856
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        504,
+        856
+      ]
+    },
+    {
+      "name": "lid_l",
+      "file": "parts/lid_l.png",
+      "pin": [
+        45,
+        -1
+      ],
+      "z": 4,
+      "parent": "base",
+      "at": [
+        345,
+        784
+      ]
+    },
+    {
+      "name": "lid_r",
+      "file": "parts/lid_r.png",
+      "pin": [
+        45,
+        -1
+      ],
+      "z": 4,
+      "parent": "base",
+      "at": [
+        647,
+        782
+      ]
     }
   ]
 }

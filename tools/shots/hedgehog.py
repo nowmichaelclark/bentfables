@@ -2,12 +2,21 @@
 
     ~/.cache/bentfables/venv/bin/python tools/shots/hedgehog.py
 
-It reads, in ~/.cache/bentfables/sources/walk, photos from iNaturalist and their masks (`bent cut mask`): `hog1.jpg` to
-`hog6.jpg` (391055502, 391055474, 391055458, 391055478, 391055476, 391055494: one hedgehog), `root62.jpg` (614318251, the
-hollow) and `beechleaf.jpg` (478472855). The other leaves are figures of the library. It writes the figures `hedgehog-*`.
+It reads, in ~/.cache/bentfables/sources/walk, photos from iNaturalist and their masks (`bent cut mask`): `hog1.jpg`,
+`hog5.jpg` and `hog6.jpg` (391055502, 391055476, 391055494: one hedgehog), `curl1.jpg` (746010250, one rolled up),
+`root62.jpg` (614318251, the hollow) and `beechleaf.jpg` (478472855). The other leaves and the straw are figures of the
+library. That a hedgehog carries leaves in its mouth is `[unverified]`. It writes the figures `hedgehog-*`:
+
+- `place`, `front` (the litter in front), `soft` and `near` (the same place, out of focus, for the face).
+- `right`, `left`, `face`: the hedgehog, with parts that turn. `body1` and `body2` are its spines in the wind.
+- `lie-<leaf>`, `air-<leaf>-<n>`, `bed-<leaf>-<n>`, `soft-<leaf>-<n>`: leaves on the ground, in the air, in the heap, and
+  near us. `tug-<wind>-<n>`: the leaf in its mouth. `tug-bit`, `tug-gone-<n>`: the two pieces when it tears.
+- `straw-<n>`: straws that bend from the left to the right. `curl`, `flake`, `shade`.
 """
 
+import json
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -72,14 +81,15 @@ LEAVES = {  # figure of the library, its size here, the foot of its blade and th
     "oak": ("leaves-scarlet-oak", 0.42, (0.44, 0.75), (0.45, 0.0)),
     "maple": ("leaves-maple", 0.34, (0.52, 0.49), (0.55, 0.98)),
     "beech": ("beechleaf", 0.30, (0.508, 0.328), (0.646, 0.807)),
+    "poplar": ("leaves-tulip-poplar", 0.135, (0.58, 0.61), (0.42, 0.03)),
+    "gum": ("leaves-sweetgum", 0.135, (0.39, 0.41), (0.54, 0.98)),
 }
 
 
-def leaf(kind, spin=0.0, tilt=0.0, side=0.0, turn=0.0, bow=0.0, roll=0.0, over=2, room=1000):
+def leaf(kind, spin=0.0, tilt=0.0, side=0.0, turn=0.0, bow=0.0, roll=0.0, over=2, room=1000, grow=1.0, wave=0.0, phase=0.0, piece=None):
     """A dry leaf as a thin sheet in space. Its blade hangs down from the foot at the pin. Angles in degrees: tilt back,
-    side round its midrib, spin on the ground before it is tilted, turn in the picture (clockwise); bow over its length, roll of its edges."""
-    import json
-
+    side round its midrib, spin on the ground before it is tilted, turn in the picture (clockwise); bow over its length, roll of its edges.
+    wave, phase: a flutter that runs down the blade. piece: only the piece at the foot ("bit") or all but it ("rest")."""
     fig, k, foot, tip = LEAVES[kind]
     if fig == "beechleaf":
         ink, m = load(fig), mask(fig) * 255
@@ -89,28 +99,33 @@ def leaf(kind, spin=0.0, tilt=0.0, side=0.0, turn=0.0, bow=0.0, roll=0.0, over=2
         pic = Image.open(d / part["file"]).convert("LA")
         ink, m = (np.asarray(pic.getchannel(c), float) for c in "LA")
     h, w = ink.shape
+    k = k * grow
     f, t = np.array(foot) * (w, h), np.array(tip) * (w, h)
     down = (t - f) / np.hypot(*(t - f))
     across = np.array([-down[1], down[0]])
-    n = 0.45 / k
+    n = 0.55 / max(k, 0.1)
     reach = np.hypot(w, h)
     b, a = np.arange(-reach * 0.55, reach * 0.95, n), np.arange(-reach * 0.6, reach * 0.6, n)
     px, py = f[0] + a[None, :] * across[0] + b[:, None] * down[0], f[1] + a[None, :] * across[1] + b[:, None] * down[1]
     inside = (px > 0) & (py > 0) & (px < w - 1) & (py < h - 1)
     tone = take(ink, px.clip(0, w - 1), py.clip(0, h - 1))
     alpha = take(m / 255, px.clip(0, w - 1), py.clip(0, h - 1)) * inside
+    if piece:
+        torn = 0.17 + 0.03 * np.sin(a / 9 / 0.42 * LEAVES[kind][1]) + 0.05 * np.sin(a / 31 / 0.42 * LEAVES[kind][1] + 1)
+        near_ = b[:, None] < torn[None, :] * np.hypot(*(t - f))
+        alpha = alpha * (near_ if piece == "bit" else (~near_ & (b[:, None] > 0)))
     even = blur(tone * alpha, 40) / np.maximum(blur(alpha, 40), 0.05)
     tone = 140 + 0.62 * np.clip(tone - even, -70, 60) + 0.25 * (even - 140)
     size = float(np.hypot(*(t - f)))
     s, e = np.clip(b / size, -0.6, 1.1), a / (0.5 * w)
-    lean = np.radians(bow) * s
+    lean = np.radians(bow) * s + np.radians(wave) * np.clip(s, 0, 1) * np.sin(2 * np.pi * (0.9 * s - phase))
     y, z0 = np.cumsum(np.cos(lean)) * n, -np.cumsum(np.sin(lean)) * n
     zero = np.argmin(np.abs(b))
     y, z0 = y - y[zero], z0 - z0[zero]
     ang = np.radians(roll) * np.abs(e) ** 1.4 * np.clip(0.4 + s, 0.1, 1.2)[:, None]
     c = len(a) // 2
     lat, up = np.zeros(ang.shape), np.zeros(ang.shape)
-    lat[:, c:], up[:, c:] = np.cumsum(np.cos(ang[:, c:]), 1) * n, np.cumsum(np.sin(ang[:, c:]), 1) * n
+    lat[:, c:], up[:, c:] = (np.cumsum(np.cos(ang[:, c:]), 1) - 1) * n, np.cumsum(np.sin(ang[:, c:]), 1) * n
     lat[:, :c], up[:, :c] = -np.cumsum(np.cos(ang[:, :c][:, ::-1]), 1)[:, ::-1] * n, np.cumsum(np.sin(ang[:, :c][:, ::-1]), 1)[:, ::-1] * n
     up = up + 5 * np.sin(b[:, None] / 60 + 2 * np.sign(a)[None, :]) * np.abs(e) ** 1.5 + blur(tone - blur(tone, 6), 1.5) * 0.12
     x, yy, z = lat, y[:, None] + up * np.sin(lean)[:, None], z0[:, None] + up * np.cos(lean)[:, None]
@@ -155,6 +170,188 @@ LIE = {  # how each leaf lies on the ground: the small numbers make them differe
 }
 
 
+def fur(src):
+    a, m = load(src), mask(src)
+    return 255 * (np.clip(a, 0, 255) / 255) ** 0.84, np.clip((m - 0.06) / 0.86, 0, 1)
+
+
+def ruffle(a, m, k, floor):
+    """The spines in the wind: they lean a little, each patch in its own way. Above the row `floor` only."""
+    rng = np.random.default_rng(40 + k)
+    h, w = a.shape
+    move = blur(rng.normal(0, 1, (h // 4, w // 4)), 7)
+    move = np.asarray(Image.fromarray((move / move.std()).astype(np.float32)).resize((w, h), Image.Resampling.BICUBIC), float)
+    gy, gx = np.mgrid[0:h, 0:w].astype(float)
+    high = np.clip((floor - gy) / 260, 0, 1)
+    sx = np.clip(gx + (7 + 5 * move) * high, 0, w - 1)
+    return take(a, sx, gy), take(m, sx, gy)
+
+
+def rig(name, parts, size, pin):
+    """parts: name, parent, light, mask, joint in the photo, z. All in the pixels of one photo; `size` makes them smaller."""
+    d = ROOT / "assets" / name
+    (d / "parts").mkdir(parents=True, exist_ok=True)
+    out, boxes = [], {}
+    for n, up, ink, q, at, z in parts:
+        ink, q, joint = small(ink, q, at, size)
+        q = np.where(q < 0.03, 0, q)
+        la = Image.merge("LA", (grey(np.where(q > 0, ink // 3 * 3, 0)), grey(q * 255)))
+        boxes[n] = box = la.getchannel("A").getbbox()
+        la.crop(box).save(d / f"parts/{n}.png", optimize=True)
+        part = {"name": n, "file": f"parts/{n}.png", "pin": [int(joint[0] - box[0]), int(joint[1] - box[1])], "z": z}
+        if up:
+            part |= {"parent": up, "at": [int(joint[0] - boxes[up][0]), int(joint[1] - boxes[up][1])]}
+        else:
+            part["at"] = part["pin"]
+        out.append(part)
+    (d / f"{name}.rig.json").write_text(json.dumps({"format": "bentfables-rig 1", "name": name, "parts": out}, indent=2) + "\n")
+    first = boxes[parts[0][0]]
+    print(name, "stands on", [int(pin[0] * size - first[0]), int(pin[1] * size - first[1])])
+
+
+def in_mouth(size, at, kind, grow, **pose):
+    """A leaf on a page like the photo, its foot at the mouth."""
+    b, m, pin = leaf(kind, room=1000, grow=grow, **pose)
+    page, q = np.zeros(size[::-1]), np.zeros(size[::-1])
+    x, y = round(at[0] - pin[0]), round(at[1] - pin[1])
+    x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + 1000, size[0]), min(y + 1000, size[1])
+    page[y0:y1, x0:x1], q[y0:y1, x0:x1] = b[y0 - y : y1 - y, x0 - x : x1 - x], m[y0 - y : y1 - y, x0 - x : x1 - x]
+    return page, q
+
+
+def sides():
+    """The hedgehog from the side, to the right (it can carry each of the three leaves) and to the left."""
+    look = {
+        "right": dict(src="hog5", pin=(1010, 925), ear=(1110, 640), mouth=(1452, 912), carry=True,
+            head=[(1130, 330), (1230, 270), (1420, 270), (1560, 420), (1600, 1000), (1330, 1000), (1180, 860), (1090, 760), (1070, 600), (1090, 420)],
+            legs={"leg_back": ([(370, 780), (520, 830), (660, 850), (670, 1010), (330, 1010), (330, 860)], (500, 830)), "leg_front": ([(890, 860), (1010, 855), (1120, 870), (1130, 1010), (870, 1010)], (960, 860))}),
+        "left": dict(src="hog1", pin=(1260, 900), ear=(1130, 520), mouth=(735, 795), carry=False,
+            head=[(1080, 180), (960, 150), (720, 200), (560, 500), (560, 900), (900, 900), (1040, 800), (1130, 680), (1160, 520), (1130, 330)],
+            legs={"leg_front": ([(1020, 790), (1130, 790), (1130, 940), (1000, 940)], (1070, 800)), "leg_back": ([(1270, 790), (1400, 800), (1410, 940), (1260, 940)], (1330, 800))}),
+    }
+    for name, v in look.items():
+        a, m = fur(v["src"])
+        size = (a.shape[1], a.shape[0])
+        head = shape(v["head"], 34, size)
+        core = shape(v["head"], 3, size) * np.clip((blur(shape(v["head"], 1, size), 45) - 0.80) / 0.1, 0, 1)
+        legs = {n: shape(p, 4, size) for n, (p, _) in v["legs"].items()}
+        trunk = m * (1 - core)
+        for q in legs.values():
+            trunk = trunk * (1 - q)
+        parts = [["base", None, np.full(a.shape, 30.0), trunk * 0.98, (v["pin"][0], v["pin"][1] - 200), 0]]
+        for k in range(3):
+            b, q = (a, trunk) if k == 0 else ruffle(a, trunk, k, 560)
+            parts.append([f"body{k}", "base", b, q, (v["pin"][0], v["pin"][1] - 200), 3])
+        for n, (_, at) in v["legs"].items():
+            parts.append([n, "base", a, m * legs[n], at, 1])
+        parts.append(["head", "base", a, m * head, v["ear"], 6])
+        if v["carry"]:
+            for kind, pose in {"beech": dict(turn=-62, tilt=20, roll=40, side=20, bow=14), "maple": dict(turn=-48, tilt=24, roll=30, side=-16, bow=12), "oak": dict(turn=-58, tilt=18, roll=32, side=18, bow=16)}.items():
+                parts.append([kind, "head", *in_mouth(size, v["mouth"], kind, 1.7, **pose), v["mouth"], 5])
+            parts.append(["bit", "head", *in_mouth(size, v["mouth"], "oak", 1.7, turn=-58, tilt=18, roll=20, piece="bit"), v["mouth"], 5])
+        rig(f"hedgehog-{name}", parts, 0.80, v["pin"])
+
+
+def face():
+    """The face from near. Its flanks go off into the shade; the eye that lies in the shade gets a small light."""
+    a, m = fur("hog6")
+    size = (a.shape[1], a.shape[0])
+    gy, gx = np.mgrid[0 : a.shape[0], 0 : a.shape[1]].astype(float)
+    away = np.clip((np.hypot((gx - 985) / 430, (gy - 860) / 560) - 0.74) / 0.40, 0, 1)
+    a = a * (1 - 0.88 * away)
+    left = np.exp(-(((gx - 826) / 60) ** 2 + ((gy - 966) / 50) ** 2))
+    a = a * (1 + 0.35 * left)
+    for x, y, r_, more in ((824, 965, 5.0, 90),):
+        a = a + more * np.exp(-(((gx - x) ** 2 + (gy - y) ** 2) / r_**2) ** 1.5)
+    m = m * np.clip((blur(m, 14) - 0.42) / 0.5, 0, 1) ** np.clip(away * 3, 0, 1)
+    parts = [["base", None, np.full(a.shape, 24.0), m * 0.98, (985, 1000), 0]]
+    for k in range(3):
+        b, q = (a, m) if k == 0 else ruffle(a, m, k, 820)
+        parts.append([f"body{k}", "base", b, q, (985, 1000), 3])
+    for n, (x, y), rx, ry in (("lid_l", (826, 962), 46, 34), ("lid_r", (1128, 962), 46, 36)):
+        up = 78
+        skin = 0.80 * a[np.clip(gy - up, 0, a.shape[0] - 1).astype(int), gx.astype(int)]
+        q = np.clip(1.5 - 1.5 * np.hypot((gx - x) / rx, (gy - y) / ry), 0, 1)
+        parts.append([n, "base", skin, q, (x, y - ry), 4])
+    rig("hedgehog-face", parts, 1.0, (1120, 1390))
+    snout = shape([(900, 1000), (1075, 1000), (1092, 1215), (1086, 1285), (1048, 1326), (925, 1328), (893, 1290), (893, 1210)], 7, size)
+    one("hedgehog-snout", a // 3 * 3, m * snout, (985, 1000))
+
+
+def straw():
+    """A dry straw at the trunk that bends with the wind, in 21 steps from the left to the right."""
+    part = json.loads((ROOT / "assets/neststraw/neststraw.rig.json").read_text())["parts"][0]
+    pic = np.asarray(Image.open(ROOT / "assets/neststraw" / part["file"]).convert("LA").getchannel(0), float)
+    h, w = 900, 1300
+    for k in range(21):
+        bend = (k - 10) / 10
+        gy, gx = np.mgrid[0:h, 0:w].astype(float)
+        page, cover = np.zeros((h, w)), np.zeros((h, w))
+        for long, lean, wide, twig in ((800, 0.10, 8.5, 0), (430, -0.34, 6.0, 1), (300, 0.42, 4.5, 2)):
+            s = np.linspace(0, 1, 500)
+            ang = lean + (1.25 + 0.3 * twig) * bend * s**1.4 + 0.10 * np.sin(3 * s + twig)
+            x, y = 650 + np.cumsum(np.sin(ang)) * long / 500, 880 - np.cumsum(np.cos(ang)) * long / 500
+            for i in range(0, 500, 1):
+                r_ = wide * (1 - 0.72 * s[i])
+                x0, x1, y0, y1 = int(x[i] - r_ - 3), int(x[i] + r_ + 4), int(y[i] - r_ - 3), int(y[i] + r_ + 4)
+                if x0 < 0 or y0 < 0 or x1 >= w or y1 >= h:
+                    continue
+                d = np.hypot(gx[y0:y1, x0:x1] - x[i], gy[y0:y1, x0:x1] - y[i])
+                q = np.clip(r_ + 0.5 - d, 0, 1)
+                side = np.clip((gx[y0:y1, x0:x1] - x[i]) / max(r_, 1), -1, 1)
+                ink = pic[np.clip(int(60 + 900 * s[i]), 0, pic.shape[0] - 1), 60] * 0.92 * (1.04 - 0.34 * side)
+                page[y0:y1, x0:x1] = page[y0:y1, x0:x1] * (1 - q) + ink * q
+                cover[y0:y1, x0:x1] = np.maximum(cover[y0:y1, x0:x1], q)
+        one(f"hedgehog-straw-{k:02d}", np.where(cover < 0.03, 0, page // 4 * 4), cover, (650, 880))
+
+
+AIR, LIES = 14, 6
+KINDS = ("oak", "maple", "beech", "poplar", "gum")
+
+
+def picture(job):
+    name, kind, soft, pose = job
+    b, m, pin = leaf(kind, **pose)
+    if name[:3] in ("air", "bed"):  # dry leaves are not all as light as each other
+        b = b * {"oak": 0.74, "maple": 0.98, "beech": 0.80, "poplar": 0.88, "gum": 0.62}[kind]
+    if name[:3] == "bed":  # each one lays a soft shade on what lies under it
+        b = b * (0.93, 0.78, 1.0, 0.70, 0.86, 1.04)[int(name[-1])]
+        under = 0.62 * np.roll(blur(m, 15), (12, 5), (0, 1))
+        full = np.maximum(m, under)
+        b, m = b * m / np.maximum(full, 1e-3), full
+    if soft:  # near us, out of focus: small pictures, shown larger
+        b, m = blur(b * m, soft) / np.maximum(blur(m, soft), 0.02), blur(m, soft)
+        b, m, pin = small(b, m, pin, 0.4)
+    one(f"hedgehog-{name}", np.where(m < 0.03, 0, b // 5 * 5), m, pin)
+
+
+def leaves():
+    jobs = []
+    for kind, pose in LIE.items():
+        jobs.append((f"lie-{kind}", kind, 0, dict(pose, grow=1.35)))
+    for j, kind in enumerate(KINDS):
+        for k in range(AIR):
+            a = 2 * np.pi * k / AIR
+            jobs.append((f"air-{kind}-{k:02d}", kind, 0, dict(spin=40 * j + 25 * np.sin(a), tilt=360 * k / AIR, side=34 * np.sin(a + j), roll=30 + 16 * np.cos(a), bow=20 * np.sin(2 * a), grow=1.35)))
+        for k in range(LIES):
+            jobs.append((f"bed-{kind}-{k}", kind, 0, dict(spin=61 * k + 23 * j, tilt=30 + 7 * ((k * 5 + j) % 5), side=(-22, 14, 28, -10, 20, -30)[k], roll=24 + 6 * ((k + 2 * j) % 5), bow=8 + 4 * (k % 4), grow=1.35)))
+    for kind in ("oak", "maple", "poplar"):
+        for k in range(8):
+            jobs.append((f"soft-{kind}-{k}", kind, 9, dict(spin=30, tilt=45 * k, side=30 * np.sin(k), roll=34, grow=1.7)))
+    # The leaf in its mouth from near: hanging, and in a wind that pulls it to the left, in eight steps of a flutter.
+    for w in range(4):
+        for k in range(8):
+            p = w / 3
+            jobs.append((f"tug-{w}-{k}", "oak", 0, dict(turn=-16 + 92 * p, tilt=14 + 16 * p, side=-14 + 20 * p * np.sin(2 * np.pi * k / 8), roll=30, bow=20 - 14 * p, wave=6 + 46 * p, phase=k / 8, grow=2.1, room=1500)))
+    jobs.append(("tug-bit", "oak", 0, dict(turn=0, tilt=16, roll=26, grow=2.1, piece="bit")))
+    for k in range(6):
+        jobs.append((f"tug-gone-{k}", "oak", 0, dict(turn=76 + 24 * k, tilt=30 + 40 * k, side=20, roll=34, wave=30, phase=k / 6, grow=2.1, piece="rest", room=1500)))
+    jobs.append(("lie-bit", "oak", 0, dict(spin=30, tilt=52, roll=26, grow=1.35, piece="bit")))
+    with Pool(4) as pool:
+        pool.map(picture, jobs, chunksize=4)
+    print(len(jobs), "leaves")
+
+
 def main():
     a = place()
     k = W / a.shape[1]
@@ -170,25 +367,25 @@ def main():
     gy = np.arange(H)[:, None]
     m = np.clip((gy - 1452 - line[None, :]) / 3 + 0.5, 0, 1) 
     one("hedgehog-front", np.where(m < 0.03, 0, a // 3 * 3), m, (0, 0))
-    for name, size in (("side", 0.80), ("step", 0.80), ("walk", 0.80), ("left", 0.80), ("face", 1.0), ("low", 1.0)):
-        b, m, pin = hog(name)
-        if name in ("face", "low"):  # its flanks are out of focus in the photo, so their edge is soft too
-            gy, gx = np.mgrid[0 : m.shape[0], 0 : m.shape[1]]
-            mid = {"face": (980, 1050), "low": (1130, 900)}[name]
-            wide = np.clip((np.hypot((gx - mid[0]) / 1.0, (gy - mid[1]) / 1.15) - 300) / 260, 0, 1)
-            thin = np.clip((blur(m, 14) - 0.42) / 0.55, 0, 1)
-            m = m * (1 - wide) + thin * wide
-        b, m, pin = small(b, m, pin, size)
-        one(f"hedgehog-{name}", np.where(m < 0.03, 0, b // 3 * 3), m, pin)
-    # The snout alone, to lie over a leaf in its mouth.
-    b, m, pin = hog("face")
-    snout = shape([(925, 1120), (1040, 1120), (1080, 1210), (1078, 1290), (1040, 1322), (920, 1322), (890, 1290), (890, 1210)], 9, (b.shape[1], b.shape[0]))
-    one("hedgehog-snout", b // 3 * 3, m * snout, pin)
-    for kind, pose in LIE.items():
-        b, m, pin = leaf(kind, **pose)
-        one(f"hedgehog-lie-{kind}", np.where(m < 0.03, 0, b // 4 * 4), m, pin)
-    b, m, pin = leaf("oak", tilt=16, turn=-64, side=-18, roll=26, bow=22, room=1400)
-    one("hedgehog-held", np.where(m < 0.03, 0, b // 4 * 4), m, pin)
+    # The ground in the near views: the same litter, larger and out of focus, with a soft upper edge.
+    b = np.asarray(Image.fromarray(a[1430:1970, 300:1740].astype(np.float32)).resize((1440, 540), Image.Resampling.BICUBIC), float)
+    b = blur(np.pad(b, 40, "reflect"), 7)[40:-40, 40:-40]
+    up = np.convolve(rng.normal(0, 1, 1840), np.hanning(170), "same")[200:-200]
+    m = np.clip((np.arange(540)[:, None] - 90 - 34 * (up / up.std())[None, :]) / 70 + 0.5, 0, 1)
+    one("hedgehog-near", np.where(m < 0.03, 0, 0.8 * b // 3 * 3), m, (720, 90))
+    sides()
+    face()
+    straw()
+    leaves()
+    # Rolled up: another hedgehog, its darker spines made as light as ours.
+    b, m = load("curl1"), mask("curl1")
+    m = np.clip((m - 0.1) / 0.8, 0, 1) * shape([(-10, 380), (1540, 380), (1540, 1330), (-10, 1330)], 3, (1536, 2048))
+    b = 16 + 168 * (blur(np.clip(b, 0, 235), 0.8) / 235) ** 0.92
+    b, m, pin = small(b, m, (740, 1230), 0.72)
+    one("hedgehog-curl", np.where(m < 0.03, 0, b // 3 * 3), m, pin)
+    gy, gx = np.mgrid[0:40, 0:40]
+    m = np.clip(1.35 - np.hypot(gx - 20, gy - 20) / 11, 0, 1)
+    one("hedgehog-flake", np.full(m.shape, 226.0), np.where(m < 0.03, 0, m), (20, 20))
     gy, gx = np.mgrid[0:200, 0:800]
     m = 0.85 * np.clip(1.2 - np.hypot((gx - 400) / 330, (gy - 100) / 70), 0, 1) ** 1.3
     one("hedgehog-shade", np.zeros(m.shape), np.where(m < 0.03, 0, m), (400, 100))

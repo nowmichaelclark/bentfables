@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-air-poplar-02",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        284,
+        124
+      ],
+      "at": [
+        284,
+        124
+      ],
+      "z": 1
+    }
+  ]
+}

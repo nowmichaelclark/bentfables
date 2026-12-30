@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-soft-maple-6",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        132,
+        15
+      ],
+      "at": [
+        132,
+        15
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-bed-beech-5",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        96,
+        50
+      ],
+      "at": [
+        96,
+        50
+      ],
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-bed-gum-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        226,
+        166
+      ],
+      "at": [
+        226,
+        166
+      ],
+      "z": 1
+    }
+  ]
+}
