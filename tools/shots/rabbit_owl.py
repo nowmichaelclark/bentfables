@@ -250,6 +250,7 @@ def branch():
             tone, limb = a.copy(), area(a.shape, [(322, 800), (420, 770), (560, 735), (700, 760), (800, 742), (900, 700), (1000, 700), (1110, 770), (1290, 850), (1290, 1000), (1215, 1180), (1130, 1190), (1100, 1050), (1000, 1010), (980, 1180), (850, 1190), (840, 1020), (700, 1040), (560, 1060), (420, 1110), (322, 1090)], 1)
             limb *= np.clip((205 - soft(a, 1)) / 24, 0, 1) * np.clip((np.arange(a.shape[1])[None, :] - 322) / 10, 0, 1)
             limb = biggest(limb) * (1 - np.clip(m * 1.3, 0, 1))
+            limb *= np.clip((soft(limb, 6) - 0.42) / 0.12, 0, 1)  # no loose hairs at its edge
             save("clover-limb", dusk(tone), limb, (330, 930))
             wide = np.clip(np.maximum(soft(m, 5), soft(limb, 4)) * 6, 0, 1) * np.maximum(np.clip((np.arange(a.shape[1])[None, :] - 330) / 14, 0, 1), m)
             hole = [(238, 172), (340, 172), (470, 222), (775, 298), (985, 412), (1005, 650), (830, 785), (640, 790), (380, 718), (238, 690)]
@@ -328,6 +329,7 @@ def lawn():
                 g, m = g[:, ::-1], m[:, ::-1]
             g = g * light * (1.26 - 0.80 * np.clip(np.arange(hh)[:, None] / hh, 0, 0.8))
             m = m * np.clip((hh - np.arange(hh)[:, None]) / (0.35 * hh), 0, 1)
+            m = m * np.clip(np.minimum(np.arange(ww), np.arange(ww)[::-1]) / (0.22 * ww), 0, 1)[None, :]  # no straight sides
             x, top = round(x - ww / 2), round(top)
             u0, u1, v0, v1 = max(0, x), min(w, x + ww), max(0, top), min(h, top + hh)
             if u1 <= u0 or v1 <= v0:
