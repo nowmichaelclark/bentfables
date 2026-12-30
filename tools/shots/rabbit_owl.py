@@ -14,6 +14,7 @@ A name after the script makes one group only: branch, rabbit, run, clover, owl, 
     clover-tall, -head, -stalk                the clover, its flower, what is left of it
     clover-fern, clover-tuft-*                a dark fern, tufts of grass
     clover-wide-*, -high-*, -near-*           meadows of the tufts: the edge at the wood, behind the rabbit, before it
+    clover-leaf                               the pale leaf that falls
     clover-dusk, clover-shade                 the evening, the shade under the rabbit
 """
 
@@ -391,6 +392,15 @@ def fern():
     save("clover-fern", 6 + 84 * (g / 255) ** 1.5, a / 255, (768, 1678))
 
 
+def leaf():
+    """The dry leaf of the library, pale, so that one sees it before the dark wood and on the grass."""
+    d = ROOT / "assets/bank-leaf-2"
+    part = json.loads((d / "bank-leaf-2.rig.json").read_text())["parts"][0]
+    g, a = (np.asarray(v, float) for v in Image.open(d / part["file"]).convert("LA").split())
+    on = a > 200
+    save("clover-leaf", 168 + 30 * (g - g[on].mean()) / g[on].std(), a / 255, (a.shape[1] / 2, a.shape[0] / 2), (0, 0, a.shape[1], a.shape[0]))
+
+
 if __name__ == "__main__":
     import sys
 
@@ -407,3 +417,4 @@ if __name__ == "__main__":
     tufts()
     lawn()
     dusk()
+    leaf()

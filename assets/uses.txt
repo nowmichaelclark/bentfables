@@ -359,6 +359,7 @@ attic-lit-4 air
 cloud-shade air
 clover-fern plant
 clover-head sprig
+clover-leaf sprig
 clover-limb flat
 clover-owl-down air left
 clover-owl-lean perch right
