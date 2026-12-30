@@ -148,6 +148,8 @@ class Sheet:
         base = np.where(back, 150 + 0.62 * (self.tone - 146), self.tone)  # its back is paler
         deep = ramp((z.max() - z) / 420)  # what lies far behind gets less light
         base = base * (1 - 0.30 * wet)
+        # Its back in the shade still gets light from round about; without it this is a flat dark rim.
+        light = light + np.where(back, 0.26 + 0.34 * np.clip(-lit, 0, 1), 0) * np.clip(1 - 1.6 * lit, 0, 1)
         light = light + day * (0.16 + 0.30 * np.clip(-lit, 0, 1))  # in spring the light comes through the leaf
         if foot:  # near the twig one must see the inside of the leaf before the dark
             light = np.maximum(light, foot * (0.40 + 0.5 * np.clip(np.abs(lit), 0, 1)) * (1 - ramp((self.b[:, None] - 60) / 200)) + light * 0.45)
@@ -174,6 +176,12 @@ class Sheet:
         side = np.zeros(w * h)  # 1 where the right half has rolled over to us, 2 the left half
         side[i[order]] = np.where(back, np.where(self.a[None, :] > 0, 1, 2), 0)[ok][order]
         page, cover, side = page.reshape(h, w), cover.reshape(h, w), side.reshape(h, w)
+        for _ in range(2):  # close the pinholes between the points
+            near8 = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx]
+            n = sum(np.roll(cover, d, (0, 1)) for d in near8)
+            hole = (cover == 0) & (n >= 5)
+            mean = sum(np.roll(page * cover, d, (0, 1)) for d in near8) / np.maximum(n, 1)
+            page, cover = np.where(hole, mean, page), np.where(hole, 1.0, cover)
         self.stem(page, cover, k, pin, x, y, z)
         o = self.over
         page, cover, right, left = (v[: h // o * o, : w // o * o].reshape(h // o, o, w // o, o).mean((1, 3)) for v in (page * cover, cover, (side == 1) * 1.0, (side == 2) * 1.0))
@@ -418,7 +426,7 @@ def stem_near(name, pose, torn):
     if torn:  # it ends in splinters
         rough = np.interp(np.arange(w), np.arange(0, w, 5), np.random.default_rng(8).uniform(-14, 12, len(range(0, w, 5))))
         cover = cover * np.clip(gy - pin[1] - rough, 0, 1)
-        page = page + 46 * np.clip(1 - (gy - pin[1] - rough) / 16, 0, 1)
+        page = page + 14 * np.clip(1 - (gy - pin[1] - rough) / 16, 0, 1)
     one(f"last-leaf-{name}", page // 4 * 4, cover, pin)
 
 
@@ -439,13 +447,13 @@ def fibres():
                 ink = tone - 0.32 * tone * np.clip((gx - p[0]) / max(r_, 1), -1, 1)
                 page, cover = page * (1 - a) + ink * a, np.maximum(cover, a)
 
-        line([(0, -2), (0, 1), (0.5, 4)], 7.0, 5.6, 104)  # what stays at the twig
-        for x, long in ((-4.6, 1), (-3.4, 4), (-2.3, 2), (-1.1, 5), (0.2, 3), (1.4, 1), (2.5, 4), (3.6, 2), (4.6, 6)):  # its torn end
-            line([(x, 0), (x, 3), (x * 0.9 - 0.4, 3 + long)], 1.0, 0.25, 118 + 7 * (long % 4))
+        line([(0, -2), (0, 1), (0.5, 3)], 5.6, 3.6, 74)  # what stays at the twig
+        for x, long in ((-3.1, 0), (-2.4, 2), (-1.2, 1), (-0.5, 4), (0.9, 0), (1.6, 1), (2.7, 3)):  # its torn end
+            line([(x, 0), (x, 2), (x * 0.8 - 0.3, 2.6 + long * 0.8)], 1.1, 0.2, 70 + 6 * (long % 4))
         for x, r_ in strands:
-            line([(x, 2), (x - 5, end[1] * 0.55), (end[0] + x * 0.5, end[1] + 3)], r_ * 0.45, r_ * 0.34, 142)
-        for x, long in ((3.9, 5), (2.8, 2), (1.6, 4), (0.4, 1), (-0.9, 3), (-2.2, 1), (-3.5, 4)):  # and the end of the stem
-            line([(end[0] + x, end[1] + 3), (end[0] + x, end[1]), (end[0] + x * 1.1, end[1] - long)], 1.0, 0.25, 118 + 7 * (long % 4))
+            line([(x, 2), (x - 5, end[1] * 0.55), (end[0] + x * 0.5, end[1] + 3)], r_ * 0.42, r_ * 0.30, 104)
+        for x, long in ((3.0, 1), (2.2, 3), (0.9, 0), (-0.4, 2), (-1.1, 0), (-2.8, 1)):  # and the end of the stem
+            line([(end[0] + x, end[1] + 3), (end[0] + x, end[1]), (end[0] + x, end[1] - long * 0.8)], 1.1, 0.2, 76 + 6 * (long % 4))
         one(f"last-leaf-fibre-{n}", page // 4 * 4, cover, pin)
 
 
