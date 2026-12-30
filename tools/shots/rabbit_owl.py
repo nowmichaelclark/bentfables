@@ -250,6 +250,8 @@ def branch():
             limb = biggest(limb) * (1 - np.clip(m * 1.3, 0, 1))
             save("clover-limb", dusk(tone), limb, (330, 930))
             wide = np.clip(np.maximum(soft(m, 5), soft(limb, 4)) * 6, 0, 1) * np.maximum(np.clip((np.arange(a.shape[1])[None, :] - 330) / 14, 0, 1), m)
+            hole = [(238, 172), (340, 172), (470, 222), (775, 298), (985, 412), (1005, 650), (830, 785), (640, 790), (380, 718), (238, 690)]
+            wide = np.maximum(wide, area(a.shape, [(1.5 * x, 1.5 * y) for x, y in hole], 3))  # ends of twigs that the owl hid
             sky = (a > 188) * (wide < 0.05)
             low = a[::8, ::8] * 0
             w8, s8 = sky[::8, ::8].astype(float), (a * sky)[::8, ::8]
