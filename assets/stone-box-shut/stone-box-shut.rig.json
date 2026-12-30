@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "stone-box-shut",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        714.5,
+        943.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
