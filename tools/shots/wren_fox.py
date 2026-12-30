@@ -144,12 +144,14 @@ def oak():
     stick = near_line(a.shape, STICK, 13) * np.clip((full - soft(full, 26) - 4) / 14, 0, 1) * np.clip((1150 - gy) / 60, 0, 1)
     stick = np.clip(soft(stick, 1) * 1.6, 0, 1)
     band = np.maximum(near_line(a.shape, STICK[1:], 20), near_line(a.shape, STICK[:1], 20) * np.clip((1120 - gy) / 60, 0, 1))
-    free = 1 - (band > 0.02)
+    free = (band < 0.02).astype(float)
     low = soft(full * free, 14) / np.maximum(soft(free, 14), 1e-3)  # its tone goes on from both sides, its bark comes from beside it
-    fine = full - soft(full, 14)
-    one, two = (np.where(gx < 330, 45, 58), 62), (np.where(gx < 330, -60, -75), -50)
-    ok = take(free, gy + one[0], gx + one[1])
-    clean = full * (1 - band) + (low + take(fine * free, gy + one[0], gx + one[1]) * ok + take(fine * free, gy + two[0], gx + two[1]) * (1 - ok)) * band
+    fine, got, much = (full - soft(full, 14)) * free, np.zeros(a.shape), np.full(a.shape, 1e-3)
+    for dx, dy in ((62, 58), (-50, -75), (58, -40), (-64, 34)):  # four places, each only where it has bark, with soft ends
+        way = np.clip(soft(take(free, gy + dy, gx + dx), 6) * 2 - 1, 0, 1) ** 2 * (1 if dx == 62 else 0.12)
+        got, much = got + take(fine, gy + dy, gx + dx) * way, much + way
+    band = np.clip(soft(band, 4) * 1.5, 0, 1)
+    clean = full * (1 - band) + (low + got / much) * band
     # a leaf in the hollow, and the hollow itself: round and dark
     leaf = area(a.shape, [(1325, 545), (1350, 540), (1410, 590), (1410, 640), (1370, 650), (1325, 590)], 5)
     clean = clean * (1 - leaf) + take(clean, gy - 10, gx + 75) * leaf
