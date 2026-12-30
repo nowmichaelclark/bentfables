@@ -1,6 +1,6 @@
 # The queue
 
-Updated: 2026-12-27 (the quiet scenes: B-053 to B-056; B-058 the player's own repo, D46). Write this
+Updated: 2026-12-30 (no new stories; notes on `quiet-mephitis` come next). Write this
 file again each time. One line for each row. The full text of each row is in `rows.md`.
 
 ## Phase
@@ -34,8 +34,8 @@ The four avenues of the quiet scenes (D44). Two at once, at most. Only B-056 cha
 
 | # | Row | Model, effort | Status |
 |---|---|---|---|
-| B-053 | Quiet scenes: forest and weather | the default, medium | **in work**: new scenes follow until Mikey says stop |
+| B-053 | Quiet scenes: forest and weather | the default, medium | waits on Mikey's notes on `quiet-mephitis`; no new stories now |
 | B-056 | New material: calm people, plants for the front, resting animals, the backs of hands | the default, medium | the figures are in, waiting on Mikey for sounds |
-| B-054 | Quiet scenes: water and birds | the default, medium | **in work**, in the same thread as B-053 |
+| B-054 | Quiet scenes: water and birds | the default, medium | `quiet-last-ice` is a draft: sent to Mikey, no answer yet |
 | B-055 | Quiet scenes: everyday people | the default, medium | **in work**: about 40 scenes are in, new ones follow |
 | B-058 | The scene player in a repo of its own, so Broken Friends does not fetch the pictures | the default, medium | built (2026-12-30): `nowmichaelclark/bentplayer`. Open: Mikey makes it public, then both pull requests merge |
