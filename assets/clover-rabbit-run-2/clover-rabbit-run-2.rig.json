@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "clover-rabbit-run-2",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        370.0,
+        563.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

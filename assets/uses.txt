@@ -150,6 +150,64 @@ attic-lit-2 air
 attic-lit-3 air
 attic-lit-4 air
 cloud-shade air
+clover-fern plant
+clover-head sprig
+clover-lawn-front flat
+clover-lawn-high flat
+clover-lawn-near flat
+clover-lawn-wide flat
+clover-limb flat
+clover-owl-down air left
+clover-owl-lean perch right
+clover-owl-shade-down flat
+clover-owl-shade-up flat
+clover-owl-up air left
+clover-perch-empty flat
+clover-perch-look flat
+clover-rabbit-face ground front
+clover-rabbit-face-chew-1 flat
+clover-rabbit-face-chew-2 flat
+clover-rabbit-face-chew-3 flat
+clover-rabbit-face-ear-1 flat
+clover-rabbit-face-ear-2 flat
+clover-rabbit-face-lip-1 flat
+clover-rabbit-face-lip-2 flat
+clover-rabbit-face-lip-3 flat
+clover-rabbit-face-lip-4 flat
+clover-rabbit-face-nose-1 flat
+clover-rabbit-face-nose-2 flat
+clover-rabbit-half ground right
+clover-rabbit-half-chew-1 flat
+clover-rabbit-half-chew-2 flat
+clover-rabbit-half-chew-3 flat
+clover-rabbit-half-ear-1 flat
+clover-rabbit-half-lid-1 flat
+clover-rabbit-half-lid-2 flat
+clover-rabbit-half-nose-1 flat
+clover-rabbit-half-nose-2 flat
+clover-rabbit-high ground right
+clover-rabbit-high-chew-1 flat
+clover-rabbit-high-chew-2 flat
+clover-rabbit-high-chew-3 flat
+clover-rabbit-high-ear-1 flat
+clover-rabbit-high-lid-1 flat
+clover-rabbit-high-lid-2 flat
+clover-rabbit-high-nose-1 flat
+clover-rabbit-high-nose-2 flat
+clover-rabbit-low ground right
+clover-rabbit-low-chew-1 flat
+clover-rabbit-low-chew-2 flat
+clover-rabbit-low-chew-3 flat
+clover-rabbit-low-ear-1 flat
+clover-rabbit-low-lid-1 flat
+clover-rabbit-low-lid-2 flat
+clover-rabbit-low-nose-1 flat
+clover-rabbit-low-nose-2 flat
+clover-rabbit-run-1 ground right
+clover-rabbit-run-2 ground right
+clover-rabbit-run-3 ground right
+clover-stalk plant
+clover-tall plant
 cottage-far place
 cottage-far-shade-0 flat
 cottage-far-shade-1 flat
