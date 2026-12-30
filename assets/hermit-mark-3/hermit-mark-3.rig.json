@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-mark-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        46,
+        14
+      ],
+      "at": [
+        46,
+        14
+      ],
+      "z": 1
+    }
+  ]
+}

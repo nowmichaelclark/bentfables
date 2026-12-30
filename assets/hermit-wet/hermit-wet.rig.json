@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hermit-wet",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1024,
+        463
+      ],
+      "at": [
+        1024,
+        463
+      ],
+      "z": 1
+    }
+  ]
+}
