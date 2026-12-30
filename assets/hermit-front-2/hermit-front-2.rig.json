@@ -1,17 +1,17 @@
 {
   "format": "bentfables-rig 1",
-  "name": "hermit-foam",
+  "name": "hermit-front-2",
   "parts": [
     {
       "name": "body",
       "file": "parts/body.png",
       "pin": [
-        1024,
-        189
+        1700,
+        762
       ],
       "at": [
-        1024,
-        189
+        1700,
+        762
       ],
       "z": 1
     }

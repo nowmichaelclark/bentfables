@@ -5,12 +5,14 @@
 It reads, in ~/.cache/bentfables/sources/walk, photos from iNaturalist and their masks (`bent cut mask`): `hcrab1.jpg`
 (396487492, the crab), `hsoft.jpg` (147177077, a crab without a shell), `hold1.jpg` and `hold2.jpg` (57606738 and
 57606751, the old house), `hshell1.jpg` to `hshell4.jpg` (494575256, 494575259, 494575286, 494575395: the big shell from
-four sides), `hbeach.jpg` (177965574) and `hwave.jpg` (3684923). It writes the figures `hermit-*`:
+four sides), `hbeach.jpg` (177965574), `hwave.jpg` (3684923) and
+`hwave2.jpg` (460911708, foam). It writes the figures `hermit-*`:
 
 - `old`, `new`, `bare`, `small`: the crab, with parts that turn, in its old house, in the new one, in none, and in its own.
-- `beach`, `wave`, `lace` (thin water that runs back), `foam` (the edge alone), `wet` (dark sand).
+- `beach`, `front-<n>` (a wave with its edge of foam), `rim-<n>` (that edge alone, to lie before feet), `wave` (the water
+  behind), `lace` (thin water that runs back), `wet` (dark sand), `shine`.
 - `shell-<n>`: the big shell from four sides. `lies-<n>`: it lies a little in the sand. `empty`: the old house.
-- `shade`, `mark-<n>`: a soft shade, and marks of feet.
+- `shade`, `touch`, `mark-<n>`: soft shades, and marks of feet.
 """
 
 import json
@@ -18,7 +20,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bee import blur  # noqa: E402
@@ -210,6 +212,7 @@ def rig(name, house=None, neck=False, soft=False, hollow=None):
     under = shape([(x + D, y) for x, y in UNDER], 7, SIZE)
     rough = blur(np.random.default_rng(3).normal(0, 1, pic.shape), 5)
     dark = 40 + 4 * rough / rough.std()
+    dark = dark * (1 - m["claw"]) + 0.52 * pic * m["claw"]  # behind the claw one sees the other claw, in the shade
     body, whole = np.where(base > 0.02, pic * base + dark * (1 - base), dark), np.maximum(base, under)
     paged = lambda v: np.pad(v, AIR)  # noqa: E731
     parts = [["body", None, paged(body), paged(whole), (480, 420), 4]]
@@ -222,9 +225,11 @@ def rig(name, house=None, neck=False, soft=False, hollow=None):
         q = shape([(x + D, y) for x, y in ((428, 276), (500, 286), (580, 318), (650, 400), (720, 560), (690, 610), (600, 552), (480, 470), (450, 380))], 3, SIZE)
         parts.append(["neck", "body", paged(skin), paged(q), (480, 420), 3])
     if soft:  # the soft back of another crab
-        a = load("hsoft")
+        a = Image.fromarray(load("hsoft").astype(np.uint8)).filter(ImageFilter.MedianFilter(9))  # without the grains of sand on it
+        a = np.asarray(a, float)
+        a = 84 + 0.62 * (blur(a, 1.5) - 84)
         q = shape([(1030, 1010), (1100, 985), (1240, 960), (1290, 985), (1345, 935), (1380, 960), (1395, 1010), (1412, 1060), (1445, 1130), (1445, 1220), (1400, 1310), (1320, 1340), (1230, 1325), (1160, 1240), (1080, 1175), (1020, 1160)], 4, a.shape[::-1]) * mask("hsoft")
-        parts.append(["soft", "body", *set_down(np.clip(a * 0.95 + 16, 0, 176), q, (1070, 1080), off + (520, 440), 0.98, -12, size), (560, 450), 3])
+        parts.append(["soft", "body", *set_down(np.clip(a * 1.08 + 12, 0, 160), q, (1070, 1080), off + (520, 440), 0.98, -12, size), (560, 450), 3])
     far = {"leg_far": ("leg", (-88, -26), (600, 570)), "back_far": ("back", (-60, -34), (715, 630))}
     for n, (of, by, joint) in far.items():
         both = np.maximum(m[of], m[of + "_foot"])
@@ -272,26 +277,94 @@ def houses():
 SIDES = {1: ((1007, 755), 1.36), 2: ((1012, 697), 1.0), 3: ((1010, 730), 1.18), 4: ((1005, 755), 1.27)}
 
 
+def swash(lobes, seed):
+    """One long front of a wave on the sand. Its edge is a row of round lobes (middle, half width, depth, how far it runs);
+    along it lies the lip of foam of `hwave2.jpg`, behind it that foam, and then the water of `hwave.jpg`, out of focus."""
+    from flax import take
+    a = load("hwave2")[950:1536, :1700]
+    low = np.array([(580, 398), (750, 374), (960, 345), (1200, 317), (1380, 290)], float)
+    w, h, most = 3400, 900, 770
+    rng = np.random.default_rng(seed)
+    x = np.arange(w).astype(float)
+    wild = blur(rng.normal(0, 1, (60, w)), 9)[30]
+    slow = blur(rng.normal(0, 1, (200, w)), 60)[100]
+    bent = x + 50 * slow / slow.std()
+    each = np.stack([most - far - deep * np.abs((bent - mid) / half) ** 2.2 for mid, half, deep, far in lobes])
+    edge = np.log(np.exp((each - most) / 20.0).sum(0)) * 20.0 + most  # the lobes flow into each other
+    edge = np.maximum(edge, most - 330) + 2.2 * wild / wild.std()
+    slope = np.gradient(blur(np.tile(edge, (40, 1)), 6)[20])
+    gy, _ = np.mgrid[0:h, 0:w]
+    up = edge[None, :] - gy  # how far a point lies behind the edge
+    # Along the lip the photo runs to and fro, so that it has no seam.
+    run = 780.0
+    sx = 590 + run - np.abs(run - (x * 0.93 + 40 * slow / slow.std()) % (2 * run))
+    sx = np.clip(sx, 590, 1375)
+    lip = 1 / np.sqrt(1 + slope**2)  # where the edge runs away from us the lip looks narrower
+    sy = np.interp(sx, low[:, 0], low[:, 1])[None, :] - np.minimum(up / lip[None, :], 118 + 0.10 * np.maximum(up, 0))
+    foam = take(a, sx[None, :] * np.ones(gy.shape), np.clip(sy, 118, 580))
+    b = load("hwave")[:540]
+    water = blur(b, 6) + 0.35 * (b - blur(b, 6))
+    calm = np.pad(edge, 500, "edge")  # further out the water does not follow the lobes
+    calm = np.convolve(calm, np.hanning(901) / np.hanning(901).sum(), "same")[500:-500]
+    k = np.clip(up / 160, 0, 1)
+    out = up * (1 - k) + (calm[None, :] - gy) * k
+    far_ = take(water, (x[None, :] * 0.6) * np.ones(gy.shape), np.clip(430 - out * 0.52, 0, 539))
+    s = np.clip((up - 60) / 190, 0, 1)
+    patch = blur(rng.normal(0, 1, (h // 4, w // 4)), 9)
+    patch = np.asarray(Image.fromarray((patch / patch.std()).astype(np.float32)).resize((w, h), Image.Resampling.BICUBIC), float)
+    s = np.clip(s + 0.20 * patch * (s > 0) * (up > 50), 0, 1)
+    ink = foam * 1.06 * (1 - s) + (far_ * 1.04 + 8) * s
+    m = np.clip(up / 4 + 0.5, 0, 1) * np.clip(gy / 260, 0, 1)
+    return np.clip(ink, 0, 246), m, up
+
+
 def sheets():
-    """The wave: the sheet of water, the thin water that runs back, the edge of foam alone, and the wet sand."""
+    """The wave: tongues of foam in front, the sheet of water behind them, the thin water that runs back, and the wet sand."""
     a, m, line = wave()
-    gy = np.arange(540)[:, None]
+    gy, gx = np.mgrid[0:540, 0:2048]
     m = m * np.clip(gy / 200, 0, 1)
     pin = (1024, 470)
-    # Both ends of the sheet are outside the stage.
-    one("hermit-wave", np.where(m < 0.03, 0, np.clip(a * 1.06, 0, 246) // 4 * 4), m, pin)
-    lace = m * np.clip(0.30 + (blur(a, 1) - blur(a, 40) - 4) / 26, 0.22, 0.95)
+    rng = np.random.default_rng(21)
+
+    def noise(size, *grain):
+        v = sum(k * (lambda q: q / q.std())(blur(rng.normal(0, 1, size), g)) for g, k in grain)
+        return v
+
+    even = blur(a, 5)
+    a = even + 0.45 * (a - even)  # a little out of focus
+    # Toward its edge the water gets thin, and breaks into lace.
+    deep = np.clip((line[None, :] - gy) / 95, 0, 1)
+    lacy = np.clip((even - blur(even, 30)) / 16 + 0.55, 0, 1)
+    sheet = m * np.clip(deep * 1.5 - 0.75 * (1 - lacy), 0, 1)
+    one("hermit-wave", np.where(sheet < 0.03, 0, np.clip(a * 1.06, 0, 246) // 4 * 4), sheet, pin)
+    lace = m * np.clip(0.30 + (blur(a, 1) - blur(a, 40) - 4) / 26, 0.16, 0.92) * np.clip(deep * 2.2, 0, 1)
     one("hermit-lace", np.where(lace < 0.03, 0, a // 4 * 4), lace, pin)
-    rim = m * np.clip((gy - line[None, :] + 64) / 40, 0, 1)
-    one("hermit-foam", np.where(rim < 0.03, 0, np.clip(a * 1.08, 0, 248) // 4 * 4), rim, pin)
-    soft = np.clip((line[None, :] + 6 - gy) / 14 + 0.5, 0, 1) * np.clip(gy / 90, 0, 1)
-    one("hermit-wet", np.where(soft < 0.03, 0, 26.0), 0.46 * soft, pin)
+    # Wet sand: its edge is uneven and soft. After the water has gone it shines a little.
+    away = line[None, :] + 26 * noise((540, 2048), (60, 0.9), (22, 0.5), (6, 0.25)) - gy
+    soft = np.clip(away / 58 + 0.45, 0, 1) ** 1.3 * np.clip(gy / 90, 0, 1)
+    one("hermit-wet", np.where(soft < 0.04, 0, 26.0), 0.40 * soft, pin)
+    streak = noise((540, 2048), (1.2, 0.6), (3, 0.5))
+    streak = np.asarray(Image.fromarray(streak[:, ::8].astype(np.float32)).resize((2048, 540), Image.Resampling.BICUBIC), float)
+    shine = soft * np.clip(0.10 + 0.05 * streak, 0, 0.24)
+    one("hermit-shine", np.where(shine < 0.03, 0, 214.0), shine, pin)
+
+    rows = {
+        1: ([(260, 620, 150, 40), (1560, 860, 170, 0), (2900, 760, 160, 26)], 5),
+        2: ([(-60, 700, 160, 10), (1120, 640, 150, 52), (2160, 660, 150, 8), (3350, 700, 160, 60)], 6),
+    }
+    for k, (lobes, seed) in rows.items():
+        ink, m, up = swash(lobes, seed)
+        one(f"hermit-front-{k}", np.where(m < 0.03, 0, ink // 4 * 4), m, (1700, 770))
+        rim = m * np.clip((118 - up) / 62, 0, 1)
+        one(f"hermit-rim-{k}", np.where(rim < 0.03, 0, ink // 4 * 4), rim, (1700, 770))
 
 
 def small_things():
     gy, gx = np.mgrid[0:200, 0:800]
     m = 0.75 * np.exp(-1.8 * (((gx - 400) / 250) ** 2 + ((gy - 100) / 55) ** 2))
     one("hermit-shade", np.zeros(m.shape), np.where(m < 0.03, 0, m), (400, 100))
+    m = 0.92 * np.clip(1.25 - np.hypot((gx - 400) / 300, (gy - 100) / 60), 0, 1) ** 1.3
+    one("hermit-touch", np.zeros(m.shape), np.where(m < 0.03, 0, m), (400, 100))
     # A mark of a foot: a small dent, dark at its near side, with a light far edge of pushed sand.
     rng = np.random.default_rng(9)
     for k in (1, 2, 3):
@@ -300,8 +373,8 @@ def small_things():
         rough = rough / rough.std()
         d = np.hypot((gx - 55) / 38, (gy - 28) / 12) + 0.10 * rough
         dent, edge = np.clip(1.15 - d, 0, 1), np.clip(1 - np.abs(np.hypot((gx - 55) / 40, (gy - 34) / 14) + 0.1 * rough - 1.05) * 4, 0, 1) * (gy > 34)
-        q = np.maximum(0.72 * dent, 0.24 * edge)
-        one(f"hermit-mark-{k}", np.where(edge * 0.24 > 0.72 * dent, 170, 34.0), np.where(q < 0.04, 0, q), (55, 28))
+        q = np.maximum(0.86 * dent, 0.24 * edge)
+        one(f"hermit-mark-{k}", np.where(edge * 0.24 > 0.86 * dent, 170, 34.0), np.where(q < 0.04, 0, q), (55, 28))
     # The empty shell.
     rough = blur(np.random.default_rng(6).normal(0, 1, (1536, 2048)), 3)
     rough = rough / rough.std()
