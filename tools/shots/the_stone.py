@@ -39,12 +39,36 @@ def floor():
     flat = [q for q in line if not 1032 < q[0] < 1178]
     flat[flat.index((1032, 1625)) + 1 : flat.index((1032, 1625)) + 1] = [(1060, 1668), (1090, 1690), (1120, 1678), (1150, 1694)]
     save("stone-front-low", tone, area(a.shape, flat, 1), (0, 0), (0, 0, w, h))  # the same, after the tall leaf has gone from before the crack
+    near = np.clip((gy - 1230) / 90, 0, 1)
+    calm = tone * (1 - near) + (soft(tone, 2) * 0.55 + 4) * near  # for the wide view: the leaves are darker and softer, so that the stones stand out
+    save("stone-floor-calm", calm, np.ones(a.shape), (0, 0), (0, 0, w, h))
+    save("stone-front-calm", calm, area(a.shape, flat, 1), (0, 0), (0, 0, w, h))
+    # the print of the stone: leaves pressed flat, damp and dark, with a raised edge that catches the light
+    ph, pw = 190, 520
+    py, px = np.mgrid[0:ph, 0:pw].astype(float)
+    r = np.hypot((px - pw / 2) / 218, (py - 100) / 68)
+    rag = (soft(take(tone, 1700 + py * 1.6, 380 + px), 3) - 90) / 520
+    inside = np.clip((1.0 + rag - r) / 0.07, 0, 1)
+    ring = np.clip(1.25 * np.exp(-(((r - 1.10 - rag) / 0.12) ** 2)), 0, 1)
+    wet = 9 + 0.27 * take(tone, 1690 + py * 2.4, 330 + px * 1.1)
+    wet *= np.clip(0.55 + 0.75 * (py - 32) / 130, 0.45, 1.25)  # the shade of the far edge
+    edge_ = 24 + 0.62 * take(tone, 1700 + py * 1.5, 330 + px)
+    seen = np.clip(inside + ring * 0.95, 0, 1)
+    save("stone-print", (wet * inside + edge_ * (1 - inside)), seen, (pw / 2, 100), (0, 0, pw, ph))
 
 
 ROCKS = {
     "1": (4.231, [(26, 130), (60, 52), (130, 28), (250, 28), (340, 42), (420, 68), (463, 108), (478, 180), (470, 250), (380, 270), (300, 292), (200, 300), (100, 272), (40, 205)], 1.75),
     "2": (2.645, [(24, 180), (40, 92), (92, 14), (180, 10), (262, 60), (282, 82), (400, 98), (410, 160), (436, 260), (402, 330), (290, 330), (180, 312), (140, 262), (60, 232)], 0.74),
 }
+
+
+def rim_light(m, wide=60, much=0.75):
+    """The light from above on the upper edge of a dome, by how far a place is below that edge."""
+    gy = np.mgrid[0 : m.shape[0], 0 : m.shape[1]][0].astype(float)
+    top = np.where((m > 0.5).any(0), (m > 0.5).argmax(0), 0).astype(float)
+    top = soft(np.tile(top, (3, 1)), 12)[1][None, :]
+    return 1 + much * np.exp(-np.clip(gy - top, 0, None) / wide)
 
 
 def rocks():
@@ -62,7 +86,7 @@ def rocks():
         else:  # light from above, shade below
             light = light * (1.15 - 0.75 * np.clip(gy / a.shape[0], 0, 1))
         ys, xs = np.nonzero(m > 0.5)
-        g = 6 + a * light
+        g = 6 + a * light * rim_light(m)
         save(f"stone-rock-{n}", np.clip(np.where(g > 95, 95 + (g - 95) * 0.18, g), 0, 215), m, ((xs.min() + xs.max()) / 2, ys.max()))
 
 
@@ -86,7 +110,8 @@ def box():
             mid, half = (top.min() + top.max()) / 2, (top.max() - top.min()) / 2 + 60
             m = m * np.clip((gy - 46 * np.clip(abs(gx - mid) / half, 0, 1) ** 2 - 3) / 4, 0, 1)
         ys, xs = np.nonzero(m > 0.5)
-        save(f"stone-box-{name}", np.clip(6 + a * (0.80 if name.startswith("near") else 0.56), 0, 225), m, ((xs.min() + xs.max()) / 2, ys.max()))
+        light = 0.86 if name.startswith("near") else 0.58 * rim_light(m, 70, 0.45)
+        save(f"stone-box-{name}", np.clip(6 + a * light, 0, 225), m, ((xs.min() + xs.max()) / 2, ys.max()))
 
 
 FLAP = [(0, 1000), (120, 940), (340, 812), (540, 692), (690, 620), (716, 584), (770, 594), (880, 588), (1040, 560), (1200, 536), (1340, 528), (1480, 512), (1660, 508), (1780, 470), (1830, 458), (1880, 490), (2060, 575), (2060, 1000)]
@@ -100,8 +125,8 @@ def door():
     gy, gx = np.mgrid[0 : a.shape[0], 0 : a.shape[1]].astype(float)
     bar = np.clip((gy - 896) / 8, 0, 1) * np.clip((940 - gy) / 6, 0, 1)
     g = np.clip(6 + 0.80 * (a * (1 - bar) + take(a, gy - 46, gx) * bar), 0, 225)
-    save("stone-door", g, area(a.shape, FLAP, 2), (1024, 946))
-    save("stone-roof", g, area(a.shape, ROOF, 2), (1024, 946))
+    save("stone-door", g * 1.07, area(a.shape, FLAP, 2), (1024, 946))
+    save("stone-roof", g * 1.07, area(a.shape, ROOF, 2), (1024, 946))
     a, _ = photo("box-27243")  # one blink: the wrinkled skin from under the eye comes up over it
     g = np.clip(6 + 0.80 * a, 0, 225)
     far_ = np.hypot((gx - 962) / 66, (gy - 296) / 74)
@@ -115,9 +140,15 @@ def far():
     """Another turtle of the same kind, whole and walking: small, far away and out of focus."""
     a, m = photo("old-77454")
     m = biggest(m)
-    save("stone-walks", np.clip(6 + 0.60 * a, 0, 210), m, (560, 800))
-    s = soft(m, 5)
-    save("stone-far", np.clip(6 + 0.66 * soft(a * m, 5) / np.maximum(s, 1e-3), 0, 200), s, (560, 800))
+    leg = area(a.shape, [(826, 640), (838, 608), (868, 598), (902, 606), (928, 640), (944, 690), (958, 765), (964, 830), (992, 838), (1040, 888), (1030, 900), (996, 912), (950, 914), (905, 896), (866, 850), (850, 800), (846, 745), (832, 712)], 1.5)
+    g = np.clip(6 + 0.66 * a * rim_light(m, 70, 0.45), 0, 215)
+    save("stone-walks-leg", g, leg, (882, 640))
+    wide_ = np.clip(soft(leg, 4) * 2.5, 0, 1)
+    under = take(g, *(lambda y, x: (y, x))(*[v.astype(float) for v in np.mgrid[0 : a.shape[0], 0 : a.shape[1]]] - np.array([0, 150])[:, None, None])) * 0.75
+    belly = area(a.shape, [(780, 560), (960, 560), (990, 690), (900, 742), (820, 760), (780, 770)], 3)
+    save("stone-walks", g * (1 - wide_) + under * wide_, np.maximum(m * (1 - wide_), belly * m), (560, 800))
+    s = soft(m, 3)
+    save("stone-far", np.clip(4 + 0.42 * rim_light(m, 60, 0.6) * soft(a * m, 3) / np.maximum(s, 1e-3), 0, 200), s, (560, 800))
 
 
 CHIP = {"holds": "11462", "bites": "12003", "takes": "12032", "sits": "12067", "eats": "12110", "back": "12190", "runs": "12216", "looks": "12262", "carries": "12278"}
@@ -130,9 +161,9 @@ def chip():
         if name == "takes":  # the nut is a thing of its own, and the chipmunk has a pose without it
             nut = area(a.shape, NUT, 2)
             save("stone-nut", np.clip(4 + a * 0.92, 0, 235), nut, (713, 1108))
-            save("stone-chip-sniffs", np.clip(4 + a * 0.98, 0, 240), m * (1 - area(a.shape, [(x + (x - 713) * 0.03, y - 3) for x, y in NUT], 2)), (1050, 1190))
+            save("stone-chip-sniffs", np.clip(6 + a * 1.10, 0, 244), m * (1 - area(a.shape, [(x + (x - 713) * 0.03, y - 3) for x, y in NUT], 2)), (1050, 1190))
         ys, xs = np.nonzero(m > 0.5)
-        save(f"stone-chip-{name}", np.clip(4 + a * 0.98, 0, 240), m, (1050, 1190) if name == "takes" else ((xs.min() + xs.max()) / 2, ys.max() - 12))
+        save(f"stone-chip-{name}", np.clip(6 + a * 1.10, 0, 244), m, (1050, 1190) if name == "takes" else ((xs.min() + xs.max()) / 2, ys.max() - 12))
 
 
 if __name__ == "__main__":

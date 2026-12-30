@@ -3142,6 +3142,10 @@ stone-log flat
 stone-nut item
 stone-roof flat
 stone-walks ground right
+stone-floor-calm flat
+stone-front-calm flat
+stone-print flat
+stone-walks-leg flat
 stone-chip-back ground right
 stone-chip-bites ground left
 stone-chip-carries ground left
