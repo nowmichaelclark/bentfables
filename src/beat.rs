@@ -8,9 +8,9 @@
 //! no video is needed.
 
 use crate::format::{self, Member, Pair, Scene};
-use bentfables::anim::Channels;
-use bentfables::camera::Camera;
-use bentfables::music::Grid;
+use bentplayer::anim::Channels;
+use bentplayer::camera::Camera;
+use bentplayer::music::Grid;
 use serde_json::{Value, json};
 
 /// A hit may be this far from a half beat, in seconds. Less is not seen.

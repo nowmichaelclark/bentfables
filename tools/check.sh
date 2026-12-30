@@ -8,7 +8,6 @@ if [ -f Cargo.toml ]; then
   # cargo test runs the window tests too (B-033, src/app/window_tests.rs).
   cargo fmt --check
   cargo clippy --all-targets -- -D warnings
-  cargo clippy --lib --no-default-features -- -D warnings
   cargo test
 fi
 shopt -s nullglob

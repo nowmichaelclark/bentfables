@@ -6,7 +6,7 @@
 use super::scenes;
 use super::thumbs::Thumbs;
 use crate::board::{self, Row};
-use bentfables::stage::Stage;
+use bentplayer::stage::Stage;
 use eframe::egui;
 use std::path::{Path, PathBuf};
 use tiny_skia::Pixmap;
