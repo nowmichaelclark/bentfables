@@ -3002,6 +3002,11 @@ wrenfox-wren-picks-lid flat
 wrenfox-wren-picks-tail flat
 wrenfox-wren-stands-lid flat
 wrenfox-wren-stands-tail flat
+wrenfox-leaf-1 flat
+wrenfox-leaf-2 flat
+wrenfox-leaf-3 flat
+wrenfox-nest-rim flat
+wrenfox-tuft-loose flat
 xylophone-player cut left
 yard-move-awning air
 yard-move-plant-1 plant

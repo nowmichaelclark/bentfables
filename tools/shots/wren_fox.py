@@ -4,7 +4,7 @@
 
 It reads the photos in ~/.cache/bentfables/sources/wrenfox (iNaturalist, see
 THIRD-PARTY-NOTICES.md) and their masks by BiRefNet-lite (MIT), NAME-mask.png.
-A name after the script makes one group only: foxes, wrens, oak, nest, tuft.
+A name after the script makes one group only: foxes, wrens, oak, nest, tuft, leaves.
 """
 
 import sys
@@ -12,7 +12,7 @@ import sys
 import numpy as np
 import rabbit_owl as kit
 from PIL import Image
-from rabbit_owl import area, biggest, photo, save, soft, take
+from rabbit_owl import ROOT, area, biggest, photo, save, soft, take
 
 kit.SRC = kit.Path("~/.cache/bentfables/sources/wrenfox").expanduser()
 
@@ -57,7 +57,8 @@ def foxes():
             shade = np.clip((52 - soft(a, 9)) / 30, 0, 1) * np.clip((gx - {'looks': 1500, 'up': 1400}.get(name, 1330)) / 60, 0, 1) * np.clip((gy - (700 if name == 'looks' else 420)) / 60, 0, 1)
             fur = take(a, gy - 60, gx - 800)
             a = a * (1 - shade) + np.clip(50 + 0.62 * (fur - soft(fur, 22)), 8, 200) * shade
-        g = np.clip((a - 10) * 0.86, 0, 240)
+            m = m * (1 - np.clip(soft(shade * (m > 0.5) + (m < 0.5) * (gx > 1330) * (gy > 420), 34) * 2.1 - 0.75, 0, 1) * np.clip((gx - 1330) / 60, 0, 1) * (soft(a, 6) < 95))
+        g = np.clip((a - 8) * 1.0, 0, 245)
         if name == "eye":
             m = np.ones(a.shape)
             gy, gx = np.mgrid[0 : a.shape[0], 0 : a.shape[1]].astype(float)
@@ -139,7 +140,8 @@ def oak():
     down = np.clip((gy - 640) / 50, 0, 1)
     k = np.clip((gy - ground) / 40, 0, 1)
     new = (ears * (1 - down) + bark * down * 0.86) * (1 - k) + take(a, gy + 215, gx + 130) * 0.72 * k
-    tone = lambda v: np.clip(6 + v * 0.86, 0, 235)  # noqa: E731
+    sun = 0.74 + 0.62 * np.exp(-(((gx - 1520) / 330) ** 2) - ((gy - 545) / 210) ** 2)  # a last patch of sun lies on the nest and the fork
+    tone = lambda v, s=sun: np.clip(6 + v * s, 0, 235)  # noqa: E731
     full = a * (1 - f) + new * f
     stick = near_line(a.shape, STICK, 13) * np.clip((full - soft(full, 26) - 4) / 14, 0, 1) * np.clip((1150 - gy) / 60, 0, 1)
     stick = np.clip(soft(stick, 1) * 1.6, 0, 1)
@@ -159,7 +161,7 @@ def oak():
     clean = clean * (1 - away) + take(clean, gy + 118, gx + 120) * away
     hole = hollow(gx, gy, clean)
     np.save(kit.SRC / "hollow.npy", hole[380:640, 1300:1560])
-    save("wrenfox-oak", tone(clean) * (1 - 0.86 * hole), np.ones(a.shape), (0, 0), (0, 0, w, h))
+    save("wrenfox-oak", tone(clean) * (1 - 0.80 * hole), np.ones(a.shape), (0, 0), (0, 0, w, h))
     line = [(560, 1185), (700, 1120), (860, 1060), (1040, 1000), (1250, 948), (1360, 905), (1470, 850), (1500, 905), (1640, 960), (2048, 1000), (2048, 1367), (0, 1367), (0, 1260), (330, 1262)]
     save("wrenfox-front", tone(full), np.maximum(area(a.shape, line, 2), area(a.shape, BEAM, 1)), (0, 0), (0, 0, w, h))
     save("wrenfox-stick", tone(full), stick, (100, 1064))
@@ -169,7 +171,7 @@ def oak():
     fine = np.asarray(Image.open(kit.SRC / "oak-255.jpg").convert("L"), float)[100 : 100 + (y1 - y0) * 3, 698:2048]
     fine = fine - soft(fine, 9)
     fine = np.pad(fine, ((0, (y1 - y0) * 3 - fine.shape[0]), (0, 0)), mode="reflect")
-    save("wrenfox-fork", tone(big(full)) + 0.38 * fine, np.clip((soft(np.clip((big(area(a.shape, FORK, 1)) - 0.35) / 0.3, 0, 1) * np.clip((soft(big(full), 7) - 62) / 12, 0, 1), 4) - 0.35) / 0.3, 0, 1), ((1500 - x0) * 3, (862 - y0) * 3))
+    save("wrenfox-fork", tone(big(full), big(sun)) + 0.38 * fine, np.clip((soft(np.clip((big(area(a.shape, FORK, 1)) - 0.35) / 0.3, 0, 1) * np.clip((soft(big(full), 7) - 62) / 12, 0, 1), 4) - 0.35) / 0.3, 0, 1), ((1500 - x0) * 3, (862 - y0) * 3))
 
 
 def nest():
@@ -190,19 +192,41 @@ def nest():
     straw = straw * np.clip((2048 - gx) / 260, 0, 1)
     m = np.clip((mouth + 0.45 * straw * np.clip(low, 0, 1) - 0.35) / 0.35, 0, 1)
     door = np.clip((1.12 - far) / 0.2, 0, 1) * np.clip((105 - soft(a, 2)) / 30, 0, 1)
-    g = a * (0.34 + 0.24 * np.clip(low, -0.8, 1)) * (1 - 0.93 * door)  # deep in the shade above, some light on the sill
-    save("wrenfox-nest", np.clip(g + 2, 0, 200), m, (1215, 1165))
+    g = a * (0.52 + 0.40 * np.clip(low, -0.8, 1)) * (1 - 0.93 * door)  # deep in the shade above, some light on the sill
+    save("wrenfox-nest", np.clip(g + 2, 0, 225), m, (1215, 1165))
+    rim = np.clip((np.hypot((gx - 1215) / 500, (gy - 1165) / 335) - 0.93) / 0.12, 0, 1) * np.clip((gy - 1290) / 60, 0, 1)
+    save("wrenfox-nest-rim", np.clip(g + 2, 0, 225), m * rim, (1215, 1165))  # the straws before the bird
 
 
 def tuft():
-    """A tuft of the fox's own chest fur."""
-    a, _ = photo("fox-418")
-    gy, gx = np.mgrid[0 : a.shape[0], 0 : a.shape[1]].astype(float)
-    far = np.hypot((gx - 1190) / 105, (gy - 1000) / 48)
-    hair = np.clip((a - soft(a, 14)) / 26, -1, 1)
-    save("wrenfox-tuft", np.clip(a * 0.95, 0, 238), biggest(np.clip((1.0 - far + 0.20 * hair) / 0.45, 0, 1), 4), (1190, 1040))
+    """A loose tuft of the fox's own fur: the long pale hairs at its cheek, which end in the dark, laid over each other.
+    The second sheet has the loose hairs round it, so that the air can move them."""
+    a, _ = photo("fox-387")
+    cut = a[1040:1290, 1390:1720]
+    h, w = cut.shape
+    gy, gx = np.mgrid[0:h, 0:w].astype(float)
+    hair = np.clip((cut - soft(cut, 16) * 0.72 - 26) / 62, 0, 1) * np.clip(1.25 - np.hypot((gx - 165) / 165, (gy - 120) / 118), 0, 1) ** 0.6
+    pic = Image.fromarray(np.uint8(hair * 255))
+    for name, L in (("tuft", ((0, 0.62, 0, 0), (168, 0.58, 14, 10), (35, 0.52, -26, 14), (-50, 0.5, 30, 6), (100, 0.42, 0, 4))), ("tuft-loose", ((12, 0.86, -22, -14), (150, 0.80, 34, -4), (-75, 0.62, 6, -26)))):
+        out = np.zeros((360, 480))
+        for turn, k, dx, dy in L:
+            q = pic.resize((round(w * k), round(h * k)), Image.Resampling.LANCZOS).rotate(turn, expand=True, resample=Image.Resampling.BICUBIC)
+            page = Image.new("L", (480, 360), 0)
+            page.paste(q, (240 + dx - q.size[0] // 2, 180 + dy - q.size[1] // 2))
+            one = np.asarray(page, float) / 255 * (0.95 if name == "tuft" else 0.62)
+            out = out * (1 - one) + one
+        save(f"wrenfox-{name}", 132 + 100 * out ** 1.5, out ** 0.85, (240, 230), (0, 0, 480, 360))
+
+
+def leaves():
+    """Dead leaves near the eye: the leaves of the library, dark and out of focus."""
+    for i, n in enumerate((1, 3, 4), 1):
+        img = Image.open(next((ROOT / f"assets/bank-leaf-{n}/parts").glob("*.png"))).convert("LA")
+        g, m = (np.pad(np.asarray(v, float), 50) for v in img.split())
+        s = soft(m / 255, 9)
+        save(f"wrenfox-leaf-{i}", soft(g * m / 255, 9) / np.maximum(s, 1e-3) * 0.62, s, (g.shape[1] / 2, g.shape[0] / 2), (0, 0, g.shape[1], g.shape[0]))
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ("foxes", "wrens", "oak", "nest", "tuft"):
+    for n in sys.argv[1:] or ("foxes", "wrens", "oak", "nest", "tuft", "leaves"):
         globals()[n]()
