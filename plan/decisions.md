@@ -36,7 +36,7 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D30 | A zoom of the stage stays sharp: the app draws the stage again at the zoom, down to the pictures' own pixels ("sharp zoom is also a good idea"). | Mikey, 2026-12-19 |
 | D31 | The app turns and flips a whole cast member ("turn and flip would also be a good idea"). Claude's pick, in Cast mode: R and Shift+R turn it 5 degrees, F flips it. | Mikey, 2026-12-19 (the keys: Claude) |
 | D32 | A new background goes into the open scene from the Background panel and replaces the old one. | Mikey, 2026-12-19 (the details: Claude) |
-| D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box under Scene > Open takes a pasted path. | Mikey, 2026-12-19 (the box: Claude) |
+| D33 | The app opens a scene from anywhere. Claude's pick: a box under Scene > Open takes a pasted path. | Mikey, 2026-12-19 (the box: Claude) |
 | D35 | No grain that changes with each drawing ("We don't need film grain"). The paper grain stays the same in every drawing; `paper.boil` (PR 30) is out again. | Mikey, 2026-12-19 |
 | D36 | Each figure and each background says how it can be used: hide the cut edge of a figure that is "only from the waist up", no vehicles "back and forth" on a road that goes away, and puppets come toward the camera only "if they are orientated that way". The kinds are Claude's pick (`assets/uses.txt`). | Mikey, 2026-12-22 (the kinds: Claude) |
 | D37 | A creature moves in the way that fits it, not mostly with a walk cycle. Scenes also use "overhead shots, medium shots, close ups". | Mikey, 2026-12-22 |
