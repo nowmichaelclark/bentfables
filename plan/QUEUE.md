@@ -26,7 +26,7 @@ Mikey watches each ready video and says how it feels. Then `/tune` runs.
 | B-028 | Try the app: Scene > New, add the kurd-man, puppet him, save (B-024 to B-027) | **ready** |
 | B-040 | Look at the 1295 Georgia puppets and fall props, and say which ones feel right | **ready** |
 | B-055 | Say if real adults in photos may move their hands (whittler, peas, washday, grindstone), and if `quiet-knitting`, with a real child, stays | asked |
-| B-055 | Watch the draft `quiet-roof-horse` and say how it feels | **ready** |
+| B-055 | Watch `quiet-roof-horse` and say how it feels | sent to Mikey, no answer yet |
 | B-056 | Say if the quiet scenes get quiet nature sounds | open |
 
 ## Build
@@ -38,5 +38,5 @@ The four avenues of the quiet scenes (D44). Two at once, at most. Only B-056 cha
 | B-053 | Quiet scenes: forest and weather | the default, medium | **in work**: new scenes follow until Mikey says stop |
 | B-056 | New material: calm people, plants for the front, resting animals, the backs of hands | the default, medium | the figures are in, waiting on Mikey for sounds |
 | B-054 | Quiet scenes: water and birds | the default, medium | **in work**, in the same thread as B-053 |
-| B-055 | Quiet scenes: everyday people | the default, medium | wrapped up (2026-12-30): no new story until Mikey asks. The horse on the roof is a draft that Mikey has not seen, with open notes in `rows.md` |
-| B-058 | The scene player in a repo of its own, so Broken Friends does not fetch the pictures | the default, medium | queued (not started) |
+| B-055 | Quiet scenes: everyday people | the default, medium | wrapped up (2026-12-30): no new story until Mikey asks. The horse on the roof is sent to Mikey, no answer yet. Its open notes are in `rows.md` |
+| B-058 | The scene player in a repo of its own, so Broken Friends does not fetch the pictures | the default, medium | built (2026-12-30): `nowmichaelclark/bentplayer`. Open: Mikey makes it public, then both pull requests merge |

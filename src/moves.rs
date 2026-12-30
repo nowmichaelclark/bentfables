@@ -11,7 +11,7 @@
 use crate::format::{self, Ease, Key, Member, Pair};
 use crate::library::rest_box;
 use crate::puppet::next_label;
-use bentfables::anim::Channels;
+use bentplayer::anim::Channels;
 use serde_json::{Map, Value, json};
 use std::f32::consts::TAU;
 use std::path::Path;
@@ -534,7 +534,7 @@ pub fn apply(s: Target, who: &str, d: &Do) -> Result<f32, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use bentfables::stage::Stage;
+    use bentplayer::stage::Stage;
 
     /// The box of the owl in the frame at each time, after `d`.
     fn play(d: &Do, extra: Value) -> (Vec<[f32; 4]>, Vec<Value>, f32) {

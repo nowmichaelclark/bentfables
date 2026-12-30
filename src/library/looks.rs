@@ -11,7 +11,7 @@
 
 use super::{Library, read_uses};
 use crate::format::{self, Member, Pair, Rig};
-use bentfables::camera::Camera;
+use bentplayer::camera::Camera;
 use std::path::Path;
 
 const W: f32 = 2880.0;

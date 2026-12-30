@@ -3,7 +3,7 @@
 //! The formats are in `plan/format.md`, the output in `plan/tech.md`.
 
 // The scene player is the library (src/lib.rs), shared with Broken Friends.
-use bentfables::{anim, camera, format, grain, music, stage};
+use bentplayer::{anim, camera, format, grain, music, stage};
 
 mod app;
 mod backdrop;
