@@ -5,8 +5,8 @@
 //! `tools/puppets.py`.
 
 use super::read_json;
-use bentfables::format::Member;
-use bentfables::stage::{Stage, StageMember};
+use bentplayer::format::Member;
+use bentplayer::stage::{Stage, StageMember};
 use std::path::Path;
 use tiny_skia::Pixmap;
 

@@ -9,7 +9,7 @@
 
 use crate::format::{self, CameraKey};
 use crate::library::rest_box;
-use bentfables::camera::{Camera, MIDDLE};
+use bentplayer::camera::{Camera, MIDDLE};
 use serde_json::{Map, Value, json};
 use std::f32::consts::TAU;
 use std::path::Path;
@@ -603,7 +603,7 @@ pub fn add(s: Target, d: &Do) -> Result<String, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use bentfables::stage::Stage;
+    use bentplayer::stage::Stage;
 
     fn a(word: &str, from: f32) -> Do {
         Do {

@@ -38,4 +38,4 @@ The four avenues of the quiet scenes (D44). Two at once, at most. Only B-056 cha
 | B-056 | New material: calm people, plants for the front, resting animals, the backs of hands | the default, medium | the figures are in, waiting on Mikey for sounds |
 | B-054 | Quiet scenes: water and birds | the default, medium | **in work**, in the same thread as B-053 |
 | B-055 | Quiet scenes: everyday people | the default, medium | **in work**: about 40 scenes are in, new ones follow |
-| B-058 | The scene player in a repo of its own, so Broken Friends does not fetch the pictures | the default, medium | queued (not started) |
+| B-058 | The scene player in a repo of its own, so Broken Friends does not fetch the pictures | the default, medium | built (2026-12-30): `nowmichaelclark/bentplayer`. Open: Mikey makes it public, then both pull requests merge |

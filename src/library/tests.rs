@@ -76,7 +76,7 @@ fn the_box_of_a_rig_does_not_need_the_parent_first() {
     let m = serde_json::from_value(
         serde_json::json!({"name": "cat", "rig": "cat-face-black.rig.json"}),
     );
-    let sm = bentfables::stage::Stage::load_member(&file, &m.unwrap()).unwrap();
+    let sm = bentplayer::stage::Stage::load_member(&file, &m.unwrap()).unwrap();
     let real = sm.bounds(0.0).unwrap();
     assert!(
         (0..4).all(|i| (b[i] - real[i]).abs() < 1.0),

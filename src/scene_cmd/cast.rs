@@ -26,14 +26,14 @@ impl Edit {
         &mut self,
         a: &Args,
         f: impl FnOnce(
-            &bentfables::stage::Stage,
+            &bentplayer::stage::Stage,
             &mut Vec<Value>,
             &mut Vec<Value>,
             f32,
         ) -> Result<String, String>,
     ) -> Result<String, String> {
         let t = a.opt("time").map(|t| self.time(t)).transpose()?;
-        let stage = bentfables::stage::Stage::load(&self.path)?;
+        let stage = bentplayer::stage::Stage::load(&self.path)?;
         let mut keys = std::mem::take(self.list("keys"));
         let note = f(
             &stage,
@@ -48,7 +48,7 @@ impl Edit {
     /// `change`: a figure or a part of it turns into another figure.
     pub(super) fn change(&mut self, from: &str, into: &str, t: &str) -> Result<String, String> {
         let t = self.time(t)?;
-        let stage = bentfables::stage::Stage::load(&self.path)?;
+        let stage = bentplayer::stage::Stage::load(&self.path)?;
         let mut keys = std::mem::take(self.list("keys"));
         let path = self.path.clone();
         let target = crate::together::Target {

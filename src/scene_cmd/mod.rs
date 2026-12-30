@@ -137,7 +137,7 @@ pub fn main(args: Vec<String>) -> Result<(), String> {
         ["cast", "depth", scene, name, d] => edit(scene, &a, |s| s.cast_depth(name, d)),
         ["doctor", scene] => {
             let path = Path::new(scene);
-            let mut stage = bentfables::stage::Stage::load(path)?;
+            let mut stage = bentplayer::stage::Stage::load(path)?;
             let faults = crate::doctor::faults(&mut stage, &format::load_scene(path)?, path)?;
             for f in &faults {
                 println!("{:>6.1} s  {}", f.t, f.text);

@@ -9,8 +9,8 @@
 use super::thumbs::Thumbs;
 use crate::library::{Entry, GROUPS, Library, Want};
 use crate::puppet::Session;
-use bentfables::format;
-use bentfables::stage::Stage;
+use bentplayer::format;
+use bentplayer::stage::Stage;
 use eframe::egui;
 use std::path::Path;
 use tiny_skia::Pixmap;

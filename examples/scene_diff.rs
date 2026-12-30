@@ -3,7 +3,7 @@
 //! that shows, it moves the corners of each part through both scenes and
 //! gives the biggest distance, in pixels of the 2880-wide frame.
 
-use bentfables::stage::Stage;
+use bentplayer::stage::Stage;
 use std::path::Path;
 
 fn main() -> Result<(), String> {
