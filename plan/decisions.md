@@ -5,14 +5,14 @@ Only Mikey makes decisions. Each row has his name and the date.
 | # | Decision | Who, when |
 |---|---|---|
 | D1 | Background removal uses BiRefNet (MIT licence), not BRIA RMBG-2.0 (non-commercial licence). Mikey may sell the work later, so every part must be safe for commercial use. | Mikey, 2026-12-07 |
-| D2 | The music comes from the Ballad Falls core. In Broken Friends the music will change with the place: a deep cave gets a new song that fits it (Ballad Falls roadmap item 18). | Mikey, 2026-12-07 |
+| D2 | The music comes from the Ballad Falls core. In Broken Friends it will change with the place: a deep cave gets a new song (Ballad Falls roadmap item 18). | Mikey, 2026-12-07 |
 | D3 | The animation work has its own repo, Bent Fables, and not a folder in Broken Friends. YouTube videos come first. Broken Friends cutscenes come later, from the same files. | Mikey, 2026-12-07 |
 | D4 | The look: black and white paper cutouts on pins, like the early Monty Python animations ("Sit Up", series 1, episode 1). Splashes of colour may come later. | Mikey, 2026-12-07 |
 | D5 | Pictures come from Pexels, Unsplash (the free photos only, not Unsplash+), Wikimedia Commons and Openverse, or from Mikey. | Mikey, 2026-12-07 |
 | D6 | No AI-generated pictures. | Mikey, 2026-12-07 |
 | D7 | The first videos need no music. Mikey can add music himself when he uploads them to YouTube. The Ballad Falls music (B-002) comes later. | Mikey, 2026-12-07 |
 | D8 | Each video has its own feel. The first video is gentle and looks somewhat natural: a skunk among fallen leaves. | Mikey, 2026-12-07 |
-| D9 | The YouTube videos are 4:3 at 4K, 30 fps, in high quality. The settings are in `tech.md`, "Output", and can change. | Mikey, 2026-12-07 |
+| D9 | The YouTube videos are 4:3 at 4K, 30 fps, in high quality (`tech.md`, "Output"). This can change. | Mikey, 2026-12-07 |
 | D10 | Tools are written in Rust where a good Rust option exists, to keep them fast and light on the laptop. Python stays only where Rust has no good option. | Mikey, 2026-12-08 |
 | D11 | The skunk video uses 30 drawn fps ("Let's stick with 30fps for now"). | Mikey, 2026-12-08 |
 | D12 | Puppet keyframes are pose by pose: Mikey pauses the scene, sets the pose of a part, and sets a key at that time. | Mikey, 2026-12-08 |
@@ -35,9 +35,9 @@ Only Mikey makes decisions. Each row has his name and the date.
 | D29 | The Rust tool owns the skunk scenes: they are changed with the app and `bent scene`, and `scenes/skunk_scene.py` is gone ("make the rust tool the only owner"). | Mikey, 2026-12-19 |
 | D30 | A zoom of the stage stays sharp: the app draws the stage again at the zoom, down to the pictures' own pixels ("sharp zoom is also a good idea"). | Mikey, 2026-12-19 |
 | D31 | The app turns and flips a whole cast member ("turn and flip would also be a good idea"). Claude's pick, in Cast mode: R and Shift+R turn it 5 degrees, F flips it. | Mikey, 2026-12-19 (the keys: Claude) |
-| D32 | A new background goes into the open scene from the Background panel ("background into the open scene sounds good"). It replaces the old one. | Mikey, 2026-12-19 (the details: Claude) |
+| D32 | A new background goes into the open scene from the Background panel and replaces the old one. | Mikey, 2026-12-19 (the details: Claude) |
 | D33 | The app opens a scene from anywhere ("yes, open a scene from anywhere"). Claude's pick: a box under Scene > Open takes a pasted path. | Mikey, 2026-12-19 (the box: Claude) |
-| D35 | No grain that changes with each drawing ("We don't need film grain"). The paper grain stays the same in every drawing; the `paper.boil` option of PR 30 is taken out again. | Mikey, 2026-12-19 |
+| D35 | No grain that changes with each drawing ("We don't need film grain"). The paper grain stays the same in every drawing; `paper.boil` (PR 30) is out again. | Mikey, 2026-12-19 |
 | D36 | Each figure and each background says how it can be used: hide the cut edge of a figure that is "only from the waist up", no vehicles "back and forth" on a road that goes away, and puppets come toward the camera only "if they are orientated that way". The kinds are Claude's pick (`assets/uses.txt`). | Mikey, 2026-12-22 (the kinds: Claude) |
 | D37 | A creature moves in the way that fits it, not mostly with a walk cycle. Scenes also use "overhead shots, medium shots, close ups". | Mikey, 2026-12-22 |
 | D38 | Pictures can come from any site, not only those of D5: "you can use art, pictures, clip art, etc. just have it be free to use stuff". The licence must allow changes and commercial use. D6 stays. | Mikey, 2026-12-22 |
