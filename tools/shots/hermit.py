@@ -90,7 +90,7 @@ def crab():
 W, H = 2880, 2160
 
 
-def sand(a, gone, seed):
+def sand(a, gone, seed, top=None):
     """Fill `gone` (a mask from 0 to 1) in the picture `a` with clean pieces of sand from rows near it. Each piece is laid
     over the last one with a narrow soft edge, and is the one of many that fits best to what lies there."""
     h, w = a.shape
@@ -98,7 +98,7 @@ def sand(a, gone, seed):
     high = a - low
     dirty = np.maximum(blur((gone > 0.002).astype(float), 5) > 0.004, blur((np.abs(high) > 58).astype(float), 4) > 0.10)
     dirty = dirty | (np.abs(low - blur(a, 90)) > 15)
-    dirty[: h // 2 - 40] = True
+    dirty[: h // 2 - 40 if top is None else top] = True
     count = np.pad(dirty.astype(float).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     rng = np.random.default_rng(seed)
     q, step, edge = 84, 62, 18

@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-herd-0",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        236,
+        164
+      ],
+      "at": [
+        236,
+        164
+      ],
+      "z": 1
+    }
+  ]
+}

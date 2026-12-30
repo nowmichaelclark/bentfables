@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-head-8",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        801,
+        1339
+      ],
+      "at": [
+        801,
+        1339
+      ],
+      "z": 1
+    }
+  ]
+}

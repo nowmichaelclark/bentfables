@@ -1,0 +1,75 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-mare",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        630,
+        1080
+      ],
+      "z": 1,
+      "at": [
+        630,
+        1080
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        159,
+        297
+      ],
+      "z": 3,
+      "parent": "body",
+      "at": [
+        864,
+        297
+      ]
+    },
+    {
+      "name": "ear",
+      "file": "parts/ear.png",
+      "pin": [
+        55,
+        220
+      ],
+      "z": 4,
+      "parent": "head",
+      "at": [
+        505,
+        220
+      ]
+    },
+    {
+      "name": "lid_l",
+      "file": "parts/lid_l.png",
+      "pin": [
+        44,
+        -1
+      ],
+      "z": 5,
+      "parent": "head",
+      "at": [
+        231,
+        444
+      ]
+    },
+    {
+      "name": "lid_r",
+      "file": "parts/lid_r.png",
+      "pin": [
+        43,
+        -1
+      ],
+      "z": 5,
+      "parent": "head",
+      "at": [
+        540,
+        423
+      ]
+    }
+  ]
+}

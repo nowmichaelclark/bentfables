@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-wisp",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        541,
+        -19
+      ],
+      "at": [
+        541,
+        -19
+      ],
+      "z": 1
+    }
+  ]
+}

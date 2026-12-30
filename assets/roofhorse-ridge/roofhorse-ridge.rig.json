@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-ridge",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1440,
+        36
+      ],
+      "at": [
+        1440,
+        36
+      ],
+      "z": 1
+    }
+  ]
+}
