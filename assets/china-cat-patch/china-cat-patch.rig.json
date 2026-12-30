@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "china-cat-patch",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -3,
+        -3
+      ],
+      "at": [
+        -3,
+        -3
+      ],
+      "z": 1
+    }
+  ]
+}

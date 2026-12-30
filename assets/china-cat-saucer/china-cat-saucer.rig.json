@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "china-cat-saucer",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        159,
+        103
+      ],
+      "at": [
+        159,
+        103
+      ],
+      "z": 1
+    }
+  ]
+}
