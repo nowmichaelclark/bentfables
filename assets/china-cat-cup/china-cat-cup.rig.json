@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "china-cat-cup",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        114,
+        147
+      ],
+      "at": [
+        114,
+        147
+      ],
+      "z": 1
+    }
+  ]
+}
