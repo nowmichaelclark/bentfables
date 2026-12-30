@@ -2289,6 +2289,13 @@ hedgehog-tug-gone-2 flat
 hedgehog-tug-gone-3 flat
 hedgehog-tug-gone-4 flat
 hedgehog-tug-gone-5 flat
+roofhorse-grass flat
+roofhorse-herd flat
+roofhorse-land place
+roofhorse-meadow place
+roofhorse-ridge flat
+roofhorse-rod flat
+roofhorse-vane flat
 laughing-banker cut front
 laughing-head cut front
 laughing-man ground front

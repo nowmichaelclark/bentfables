@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-grass",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        0,
+        -1247
+      ],
+      "at": [
+        0,
+        -1247
+      ],
+      "z": 1
+    }
+  ]
+}

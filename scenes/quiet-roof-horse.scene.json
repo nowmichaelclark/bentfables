@@ -1,0 +1,45 @@
+{
+ "format": "bentfables-scene 1",
+ "length": 4,
+ "drawn_fps": 30,
+ "seed": 1,
+ "paper": {"grey": 0.8, "grain": 0.05},
+ "music": {"seed": 1, "request": "bpm=50"},
+ "camera": [
+  {"t": 0, "at": [1440, 1080], "zoom": 1, "ease": "step"},
+  {"t": 2, "at": [1440, 1080], "zoom": 1, "ease": "step"}
+ ],
+ "cast": [
+  {"name": "land", "rig": "../assets/roofhorse-land/roofhorse-land.rig.json", "at": [0, 0], "scale": 1, "pin": [0, 0], "z": -20},
+  {"name": "herd", "rig": "../assets/roofhorse-herd/roofhorse-herd.rig.json", "at": [760, 1590], "scale": 0.95, "pin": [328, 162], "z": -5},
+  {"name": "rod", "rig": "../assets/roofhorse-rod/roofhorse-rod.rig.json", "at": [1560, 1020], "scale": [1, 1.0], "pin": [9, 0], "z": 2},
+  {"name": "ridge", "rig": "../assets/roofhorse-ridge/roofhorse-ridge.rig.json", "at": [1440, 1795], "scale": 1, "pin": [1440, 36], "z": 3},
+  {"name": "vane", "rig": "../assets/roofhorse-vane/roofhorse-vane.rig.json", "at": [1560, 1030], "scale": 0.95, "pin": [497, 563], "z": 4},
+  {"name": "meadow", "rig": "../assets/roofhorse-meadow/roofhorse-meadow.rig.json", "at": [0, 0], "scale": 1, "pin": [0, 0], "z": -20},
+  {"name": "rod2", "rig": "../assets/roofhorse-rod/roofhorse-rod.rig.json", "at": [1500, 1085], "scale": 1, "pin": [9, 0], "z": 2},
+  {"name": "vane2", "rig": "../assets/roofhorse-vane/roofhorse-vane.rig.json", "at": [1500, 1095], "scale": 1.15, "pin": [497, 563], "z": 4},
+  {"name": "grass", "rig": "../assets/roofhorse-grass/roofhorse-grass.rig.json", "at": [0, 0], "scale": 1, "pin": [0, -1247], "z": 8}
+ ],
+ "keys": [
+  {"t": 0, "who": "vane2", "turn": -7, "ease": "step"},
+  {"t": 0, "who": "rod2", "turn": -7, "ease": "step"},
+  {"t": 0, "who": "land", "fade": 1, "ease": "step"},
+  {"t": 0, "who": "herd", "fade": 1, "ease": "step"},
+  {"t": 0, "who": "rod", "fade": 1, "ease": "step"},
+  {"t": 0, "who": "ridge", "fade": 1, "ease": "step"},
+  {"t": 0, "who": "vane", "fade": 1, "ease": "step"},
+  {"t": 0, "who": "meadow", "fade": 0, "ease": "step"},
+  {"t": 0, "who": "rod2", "fade": 0, "ease": "step"},
+  {"t": 0, "who": "vane2", "fade": 0, "ease": "step"},
+  {"t": 0, "who": "grass", "fade": 0, "ease": "step"},
+  {"t": 2, "who": "land", "fade": 0, "ease": "step"},
+  {"t": 2, "who": "herd", "fade": 0, "ease": "step"},
+  {"t": 2, "who": "rod", "fade": 0, "ease": "step"},
+  {"t": 2, "who": "ridge", "fade": 0, "ease": "step"},
+  {"t": 2, "who": "vane", "fade": 0, "ease": "step"},
+  {"t": 2, "who": "meadow", "fade": 1, "ease": "step"},
+  {"t": 2, "who": "rod2", "fade": 1, "ease": "step"},
+  {"t": 2, "who": "vane2", "fade": 1, "ease": "step"},
+  {"t": 2, "who": "grass", "fade": 1, "ease": "step"}
+ ]
+}

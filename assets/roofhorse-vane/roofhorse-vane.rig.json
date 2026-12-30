@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "roofhorse-vane",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        497,
+        563
+      ],
+      "at": [
+        497,
+        563
+      ],
+      "z": 1
+    }
+  ]
+}
