@@ -80,6 +80,11 @@ def box():
             gx = np.mgrid[0:h, 0:w][1].astype(float)
             a = a * (1 - bar) + take(a, gy - 46, gx) * bar
         m = np.ones(a.shape) if name.startswith("near") else biggest(m)
+        if name in ("nose", "face"):  # the photo ends at the top of the shell: a round edge in place of the straight one
+            gy, gx = np.mgrid[0:h, 0:w].astype(float)
+            top = np.nonzero(m[3] > 0.5)[0]
+            mid, half = (top.min() + top.max()) / 2, (top.max() - top.min()) / 2 + 60
+            m = m * np.clip((gy - 46 * np.clip(abs(gx - mid) / half, 0, 1) ** 2 - 3) / 4, 0, 1)
         ys, xs = np.nonzero(m > 0.5)
         save(f"stone-box-{name}", np.clip(6 + a * (0.80 if name.startswith("near") else 0.56), 0, 225), m, ((xs.min() + xs.max()) / 2, ys.max()))
 
