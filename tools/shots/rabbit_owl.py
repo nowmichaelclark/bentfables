@@ -12,7 +12,9 @@ A name after the script makes one group only: branch, rabbit, run, clover, owl, 
     clover-perch-empty, -limb, -owl-lean      the same tree without the owl, its branch, the owl
     clover-owl-up, -down, -shade-up, -down    the owl flies, and its shadow
     clover-tall, -head, -stalk                the clover, its flower, what is left of it
-    clover-fern, clover-lawn-*                a dark fern, four lawns
+    clover-fern, clover-tuft-*                a dark fern, tufts of grass
+    clover-wide-*, -high-*, -near-*           meadows of the tufts: the edge at the wood, behind the rabbit, before it
+    clover-dusk, clover-shade                 the evening, the shade under the rabbit
 """
 
 import json
@@ -107,9 +109,8 @@ def area(shape, pts, r):
     return np.asarray(m.filter(ImageFilter.GaussianBlur(r)), float) / 255
 
 
-def biggest(m):
+def biggest(m, k=8):
     """Only the largest piece of a mask: bits of straw beside the animal go."""
-    k = 8
     small = m[::k, ::k] > 0.35
     lab, n, best = np.zeros(small.shape, int), 0, (0, 0)
     for y, x in zip(*np.nonzero(small)):
@@ -233,7 +234,7 @@ def owl():
         m = biggest(m)
         save(new, np.clip((a - 16) * 0.72, 0, 235), np.clip((m - 0.12) / 0.8, 0, 1), pin)
         k = 4  # its shadow on the ground: soft, and small
-        low = soft(np.pad(m, 60), 14)[::k, ::k]
+        low = soft(np.pad(m, 60), 26)[::k, ::k]
         save(new.replace("owl-", "owl-shade-"), low * 0, low, ((pin[0] + 60) / k, (pin[1] + 60) / k))
 
 
@@ -269,47 +270,107 @@ def branch():
         save(new, dusk(a), np.ones(a.shape), (x0, y0), box)
 
 
+# tufts of grass: photo, box, the outline of the tuft in the box (0 to 1), how far down (0 to 1) one can look between the blades, how bright
+TUFTS = {
+    "arch": ("grass-a53", (0, 900, 1536, 2048), [(0, 0.42), (0.10, 0.20), (0.30, 0.10), (0.5, 0.16), (0.72, 0.02), (0.9, 0.14), (1, 0.3), (1, 1), (0, 1)], 0.62, 1.0),
+    "tall": ("grass-a53", (0, 150, 1536, 1400), [(0, 0.35), (0.08, 0.12), (0.22, 0.02), (0.38, 0.0), (0.6, 0.10), (0.75, 0.05), (0.92, 0.2), (1, 0.4), (1, 1), (0, 1)], 0.75, 1.0),
+    "field": ("grass-a47", (0, 150, 2048, 1536), [(0, 0.3), (0.12, 0.12), (0.3, 0.2), (0.5, 0.03), (0.66, 0.16), (0.82, 0.08), (1, 0.3), (1, 1), (0, 1)], 0.6, 1.0),
+    "heads": ("grass-b48", (0, 0, 1024, 768), [(0, 0.45), (0.12, 0.28), (0.3, 0.06), (0.5, 0.02), (0.72, 0.12), (0.9, 0.24), (1, 0.4), (1, 1), (0, 1)], 0.7, 1.0),
+}
+
+
+def tuft(name):
+    """One tuft: its grey and its mask. High up only what is lighter than its surroundings stays: the blades and the heads."""
+    src, (x0, y0, x1, y1), pts, deep, gain = TUFTS[name]
+    a = np.asarray(Image.open(SRC / f"{src}.jpg").convert("L"), float)[y0:y1, x0:x1]
+    h, w = a.shape
+    low = soft(a, 60)
+    dev = soft((a - low) ** 2, 60) ** 0.5
+    v = (a - low) / np.maximum(dev, 6)
+    y = np.arange(h)[:, None] / h
+    need = 0.55 - 3.2 * np.clip((y - 0.25 * deep) / (0.75 * deep), 0, 1)  # how light a blade must be
+    key = np.clip((soft(v, 1) - need) / 0.7, 0, 1)
+    side = np.clip(np.minimum(np.arange(w), np.arange(w)[::-1]) / (0.09 * w), 0, 1)[None, :]
+    side = np.clip((soft(v, 1) + 2.6 * side - 1.1) / 0.6, 0, 1) * np.clip(side * 6, 0, 1)
+    m = key * side * area(a.shape, [(x * w, yy * h) for x, yy in pts], 14)
+    return np.clip(108 + 34 * v * gain, 6, 245), biggest(m, 4)
+
+
+def tufts():
+    for n in TUFTS:
+        g, m = tuft(n)
+        y = np.arange(g.shape[0])[:, None] / g.shape[0]
+        g, m = g * (0.94 - 0.28 * np.clip(y, 0, 0.8)), m * np.clip((1 - y) / 0.4, 0, 1)  # its foot goes over into the meadow
+        save(f"clover-tuft-{n}", g, m, (g.shape[1] / 2, g.shape[0]), (0, 0, g.shape[1], g.shape[0]))
+
+
+# a meadow: its far edge, where the rabbit stands, how large the grass is there, its lower end (all as in the scene, 2880 wide), seed
+MEADOWS = {"wide": (1010, 1990, 0.30, 2200, 3), "high": (560, 1560, 0.17, 2200, 11), "near": (1000, 2070, 0.40, 2260, 8)}
+
+
 def lawn():
-    """The strip of grass of the library as three lawns: many rows, one behind the other, each a little smaller and darker.
-    Only the half of the strip that is no mirror image. Between the blades of an upper edge one can look through."""
-    img = Image.open(ROOT / "assets/grass-photo-long/parts/body.png").convert("LA").crop((0, 0, 2593, 808))
-    g, al = (np.asarray(v, float) for v in img.split())
-    on = np.clip(al / 255, 0, 1)
-    low = soft(g * on, 45) / np.maximum(soft(on, 45), 1e-2)
-    y = np.arange(808)[:, None]
-    flat = 124 + (g - low) * 0.66
-    gap = np.clip((flat - 38 - 120 * np.clip((420 - y) / 400, 0, 1)) / 34, 0, 1)
-    top = on * np.where(y < 420, np.maximum(gap, np.clip((y - 200) / 220, 0, 1) ** 2), 1)
-    # name: width, height, the size of the first and the last row, how dark it is far away
-    for name, w, h, k0, k1, far, seed in (("wide", 2200, 980, 0.09, 0.48, 0.62, 3), ("near", 2200, 860, 0.18, 0.56, 0.66, 8), ("high", 2200, 1240, 0.08, 0.36, 0.70, 11), ("front", 2200, 420, 0.44, 0.60, 1.0, 5)):
+    """Meadows of the tufts, row before row, each blade line a little nearer and larger. One picture ends where the
+    rabbit stands, the other one begins there and covers its feet. A third one is the dark edge before the wood."""
+    all_ = [tuft(n) for n in TUFTS]
+    z = 1.4  # one pixel of the picture is that much of the scene
+    for name, (hor, foot, size, end, seed) in MEADOWS.items():
         rng = np.random.default_rng(seed)
-        tone, seen, k = np.zeros((h + 500, w)), np.zeros((h + 500, w)), k0
-        while True:
-            hh, ww = round(808 * k), round(2593 * k)
-            small = [np.asarray(Image.fromarray(v.astype(np.float32)).resize((ww, hh), Image.Resampling.LANCZOS), float) for v in (flat, top)]
-            base = (h + 40) * (k - k0) / (k1 - k0) + 100 * k
-            j, x = round(ww * 0.16), -int(rng.integers(0, ww))
-            ramp = np.minimum(1, np.minimum(np.arange(ww) + 1, np.arange(ww)[::-1] + 1) / j)[None, :]
-            light = far + (1 - far) * ((k - k0) / (k1 - k0)) ** 0.6
-            while x < w:
-                turned = rng.random() < 0.5
-                gg, aa = (v[:, ::-1] if turned else v for v in small)
-                lift = np.interp(np.arange(ww), np.linspace(0, ww, 9), rng.uniform(-60, 60, 9) * k)
-                yy = np.arange(hh)[:, None] + lift[None, :]
-                pick = lambda v, yy=yy: v[np.clip(yy.round().astype(int), 0, hh - 1), np.arange(ww)[None, :]] * (yy >= 0)  # noqa: E731
-                x0, x1, y0 = max(0, x), min(w, x + ww), round(base)
-                if x1 > x0 and y0 < h + 500 - hh:
-                    s = np.s_[:, x0 - x : x1 - x]
-                    al_ = np.clip(pick(aa) * ramp, 0, 1)[s]
-                    d = np.s_[y0 : y0 + hh, x0:x1]
-                    tone[d] = tone[d] * (1 - al_) + pick(gg)[s] * light * al_
-                    seen[d] = seen[d] * (1 - al_) + al_
-                x += ww - j
-            if base > h:
-                break
-            k *= 1.075
-        patch = np.asarray(Image.fromarray(rng.uniform(0, 1, (7, 11)).astype(np.float32)).resize((w, h + 500), Image.Resampling.BICUBIC), float)
-        save(f"clover-lawn-{name}", tone / np.maximum(seen, 0.02) * (1.02 + 0.30 * patch), seen, (w / 2, 0), (0, 0, w, h))
+        w, y0 = 2200, hor - 330
+        h = round((end - y0) / z)
+        sheets = {s: [np.zeros((h, w)), np.zeros((h, w))] for s in ("edge", "back", "front")}
+
+        def put(sheet, x, top, k, light, rng=rng, h=h, w=w, sheets=sheets):
+            g, m = all_[int(rng.integers(0, len(all_)))]
+            hh, ww = max(4, round(g.shape[0] * k)), max(4, round(g.shape[1] * k * rng.uniform(0.9, 1.25)))
+            g, m = (np.asarray(Image.fromarray(v.astype(np.float32)).resize((ww, hh), Image.Resampling.BOX if k < 0.4 else Image.Resampling.LANCZOS), float) for v in (g, m))
+            if rng.random() < 0.5:
+                g, m = g[:, ::-1], m[:, ::-1]
+            g = g * light * (1.26 - 0.80 * np.clip(np.arange(hh)[:, None] / hh, 0, 0.8))
+            m = m * np.clip((hh - np.arange(hh)[:, None]) / (0.35 * hh), 0, 1)
+            x, top = round(x - ww / 2), round(top)
+            u0, u1, v0, v1 = max(0, x), min(w, x + ww), max(0, top), min(h, top + hh)
+            if u1 <= u0 or v1 <= v0:
+                return
+            c, d = np.s_[v0 - top : v1 - top, u0 - x : u1 - x], np.s_[v0:v1, u0:u1]
+            tone, seen = sheets[sheet]
+            al = np.clip(m[c], 0, 1)
+            new = al + seen[d] * (1 - al)
+            tone[d] = (g[c] * al + tone[d] * seen[d] * (1 - al)) / np.maximum(new, 1e-3)
+            seen[d] = new
+
+        rise = [(rng.uniform(0, 6.3), rng.uniform(0.6, 2.2)) for _ in range(4)]
+        hill = lambda x, y, rise=rise: sum(np.sin(x / w * 6.3 * f + p + y / 160) for p, f in rise) / 4  # noqa: E731
+        for i in range(3):  # tall dark growth before the wood
+            for x in np.arange(-60, w + 60, 46):
+                k = (0.10 + 0.085 * max(0, hill(x * 1.6, 40 * i)) + 0.03 * rng.random()) * (1 + 0.2 * i) * (0.8 if name == "high" else 1.25)
+                put("edge", x + rng.uniform(-30, 30), (hor - y0 + 26 * i) / z - 1000 * k * 0.8, k, 0.40 + 0.07 * i)
+        y = hor + 8.0
+        while y < end + 60:
+            k = max(0.030, size * ((y - hor) / (foot - hor)) ** 0.85) / z
+            tall = 1200 * k  # in the picture
+            deep = (y - hor) / (foot - hor)
+            for x in np.arange(-100, w + 100, 1500 * k * 0.42):
+                x += rng.uniform(-0.3, 0.3) * 1500 * k
+                kk = k * rng.uniform(0.7, 1.15) * (1.35 if rng.random() < 0.07 else 1)
+                top = (y - y0) / z + (hill(x, y) * 0.30 + rng.uniform(-0.12, 0.12)) * tall - (kk - k) * 1000
+                put("back" if y < foot - 40 else "front", x, top, kk, (0.74 + 0.24 * min(1, deep)) * rng.uniform(0.86, 1.1) * (1 + 0.12 * hill(x * 1.7, y * 1.3)))
+            y += max(5, tall * z * 0.17)
+        for s, (tone, seen) in sheets.items():
+            rows = np.nonzero(seen.max(1) > 0.02)[0]
+            r0, r1 = rows[0], rows[-1] + 1
+            save(f"clover-{name}-{s}", tone[r0:r1], seen[r0:r1], (w / 2, h - r0), (0, 0, w, r1 - r0))
+
+
+def dusk():
+    """The evening: a black sheet with a soft hole for the last light, and a soft shade for under the rabbit."""
+    w, h = 960, 720
+    gy, gx = np.mgrid[0:h, 0:w].astype(float)
+    far = np.hypot((gx - w / 2) / 150, (gy - h / 2) / 105)
+    m = 1 - np.exp(-((far / 1.5) ** 1.7))
+    m += np.random.default_rng(1).uniform(-0.004, 0.004, m.shape)
+    save("clover-dusk", m * 0 + 6, np.clip(m, 0, 1), (w / 2, h / 2), (0, 0, w, h))
+    far = np.hypot((gx[:200, :480] - 240) / 240, (gy[:200, :480] - 100) / 100)
+    save("clover-shade", far * 0 + 4, np.clip(1 - far, 0, 1) ** 1.3, (240, 100), (0, 0, 480, 200))
 
 
 def fern():
@@ -325,6 +386,8 @@ def fern():
     dim = Image.merge("LA", (under.getchannel(0).point(lambda v: v * 0.7), under.getchannel(1)))
     page = Image.alpha_composite(dim.convert("RGBA"), page.convert("RGBA")).convert("LA")
     g, a = (np.asarray(v, float) for v in page.split())
+    fill = np.clip((soft(a / 255, 15) - 0.66) / 0.08, 0, 1)  # no light through the middle of it
+    g, a = g * a / np.maximum(np.maximum(a, 255 * fill), 1), np.maximum(a, 255 * fill)
     save("clover-fern", 6 + 84 * (g / 255) ** 1.5, a / 255, (768, 1678))
 
 
@@ -341,4 +404,6 @@ if __name__ == "__main__":
     clover()
     owl()
     fern()
+    tufts()
     lawn()
+    dusk()

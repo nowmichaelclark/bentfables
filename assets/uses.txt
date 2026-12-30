@@ -359,10 +359,6 @@ attic-lit-4 air
 cloud-shade air
 clover-fern plant
 clover-head sprig
-clover-lawn-front flat
-clover-lawn-high flat
-clover-lawn-near flat
-clover-lawn-wide flat
 clover-limb flat
 clover-owl-down air left
 clover-owl-lean perch right
@@ -415,6 +411,21 @@ clover-rabbit-run-2 ground right
 clover-rabbit-run-3 ground right
 clover-stalk plant
 clover-tall plant
+clover-dusk flat
+clover-high-back flat
+clover-high-edge flat
+clover-high-front flat
+clover-near-back flat
+clover-near-edge flat
+clover-near-front flat
+clover-shade flat
+clover-tuft-arch plant
+clover-tuft-field plant
+clover-tuft-heads plant
+clover-tuft-tall plant
+clover-wide-back flat
+clover-wide-edge flat
+clover-wide-front flat
 cottage-far place
 cottage-far-shade-0 flat
 cottage-far-shade-1 flat
