@@ -3522,6 +3522,40 @@ wren-leaf sprig
 wren-place place
 wren-stem plant
 wren-singing ground left
+wrenfox-asleep ground front-right
+wrenfox-blink ground front-right
+wrenfox-deep ground front-right
+wrenfox-eye flat
+wrenfox-front flat
+wrenfox-looks flat
+wrenfox-oak flat
+wrenfox-shake ground front-right
+wrenfox-sits ground front-right
+wrenfox-up ground front-right
+wrenfox-wren-bold perch left
+wrenfox-wren-low perch left
+wrenfox-wren-picks perch left
+wrenfox-wren-stands perch left
+wrenfox-asleep-ear flat
+wrenfox-eye-lid-1 flat
+wrenfox-eye-lid-2 flat
+wrenfox-fork flat
+wrenfox-nest flat
+wrenfox-stick flat
+wrenfox-tuft flat
+wrenfox-wren-bold-lid flat
+wrenfox-wren-bold-tail flat
+wrenfox-wren-low-lid flat
+wrenfox-wren-low-tail flat
+wrenfox-wren-picks-lid flat
+wrenfox-wren-picks-tail flat
+wrenfox-wren-stands-lid flat
+wrenfox-wren-stands-tail flat
+wrenfox-leaf-1 flat
+wrenfox-leaf-2 flat
+wrenfox-leaf-3 flat
+wrenfox-nest-rim flat
+wrenfox-tuft-loose flat
 xylophone-player cut left
 yard-move-awning air
 yard-move-plant-1 plant

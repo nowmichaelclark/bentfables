@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wrenfox-asleep",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        916.0,
+        777.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

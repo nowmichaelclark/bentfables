@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wrenfox-wren-picks-lid",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        402.0,
+        258.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

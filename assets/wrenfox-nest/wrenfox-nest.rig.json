@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wrenfox-nest",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        1215.0,
+        974.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

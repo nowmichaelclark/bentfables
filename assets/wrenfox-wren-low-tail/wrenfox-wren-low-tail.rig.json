@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "wrenfox-wren-low-tail",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        74.0,
+        328.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}
