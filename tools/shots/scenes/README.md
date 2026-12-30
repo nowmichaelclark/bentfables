@@ -24,4 +24,12 @@ It writes a draft to `out/quiet-roof-horse.scene.json`. It never writes to
   `story_sources.json` names the photo behind each source file, because the photos and masks are not in the repo.
   On 2026-12-30 two stories came out exactly the same. `wren-fox` and `the-stone` differ only in a few fades.
   The snow has the same pictures, but other keys than its scene.
+- `b053_*.py` are the older photo scenes of B-053 and B-054, one script for each scene.
+  `parts_b053/` holds what some of them share: shapes and the code that finds them.
+  On 2026-12-30 all 36 ran. The values were compared with the scene every 0.13 seconds.
+  In 31 of them the pictures and the values agree (fades within 0.02, places within one pixel).
+  Their files have more keys, because the kit now writes them in another way.
+  `surf_feather` has one fade that differs a little.
+  `fox_dusk` uses two other leaves. In `twig_in_water` and `wire_swallows` 14 and 15 things move in another way.
+  `snow_story` is older than its scene. Do not copy the results of these four.
 - Other scenes were changed by hand or by a script in `tools/shots/`.
