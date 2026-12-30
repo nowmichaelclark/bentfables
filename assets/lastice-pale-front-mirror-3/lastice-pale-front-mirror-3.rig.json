@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lastice-pale-front-mirror-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        483.0,
+        50.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

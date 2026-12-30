@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "lastice-view-asleep-nose",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        385.0,
+        289.0
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": 1
+    }
+  ]
+}

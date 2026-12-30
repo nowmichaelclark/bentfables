@@ -1,0 +1,237 @@
+{
+ "note": "iNaturalist photos in their original size, saved as NAME.jpg in ~/.cache/bentfables/sources/FOLDER. NAME-mask.png is the mask by BiRefNet-lite (MIT, D1) of the whole picture or of the box in `mask`. `cut` is the box of the photo that the file holds. Licences: THIRD-PARTY-NOTICES.md.",
+ "rabbitowl": [
+  {
+   "observation": 250605751,
+   "photos": {
+    "74.0": 448231078,
+    "74.1": 448231101,
+    "74.2": 448231079,
+    "74.3": 448231054
+   }
+  },
+  {
+   "observation": 281247159,
+   "photos": {
+    "47.1": 505203231,
+    "47.2": 505203237,
+    "47.3": 505203275
+   },
+   "mask": {
+    "47.1": [
+     100,
+     140,
+     1450,
+     1050
+    ],
+    "47.2": [
+     780,
+     250,
+     1960,
+     1050
+    ],
+    "47.3": [
+     420,
+     480,
+     1540,
+     1120
+    ]
+   }
+  },
+  {
+   "observation": 258433425,
+   "photos": {
+    "273.5": 463669589,
+    "273.7": 463669639
+   }
+  },
+  {
+   "observation": 49361645,
+   "photos": {
+    "267.0": 78357973,
+    "267.2": 78357981
+   }
+  },
+  {
+   "observation": 133591809,
+   "photos": {
+    "clover138": 227575913
+   },
+   "mask": {
+    "clover138": [
+     60,
+     150,
+     1536,
+     2048
+    ]
+   }
+  },
+  {
+   "observation": 13690017,
+   "photos": {
+    "grass-a53": 20164527
+   }
+  },
+  {
+   "observation": 124739955,
+   "photos": {
+    "grass-a47": 211449869
+   }
+  },
+  {
+   "observation": 122223621,
+   "photos": {
+    "grass-b48": 587554205
+   }
+  }
+ ],
+ "wrenfox": [
+  {
+   "observation": 333502374,
+   "photos": {
+    "fox-358": 605484358,
+    "fox-374": 605484374,
+    "fox-387": 605484387,
+    "fox-418": 605484418,
+    "fox-451": 605484451,
+    "fox-476": 605484476,
+    "fox-507": 605484507,
+    "fox-531": 605484531,
+    "fox-558": 605484558
+   }
+  },
+  {
+   "observation": 261641577,
+   "photos": {
+    "wren-117": 470091809,
+    "wren-118": 470091835
+   }
+  },
+  {
+   "observation": 333919998,
+   "photos": {
+    "wren-102": 606285998
+   }
+  },
+  {
+   "observation": 109970806,
+   "photos": {
+    "wren-109": 185439864
+   }
+  },
+  {
+   "observation": 121268163,
+   "photos": {
+    "oak-304": 205177304,
+    "oak-255": 205178255
+   }
+  },
+  {
+   "observation": 211818838,
+   "photos": {
+    "nest": 374398546
+   }
+  }
+ ],
+ "stone": [
+  {
+   "observation": 16268707,
+   "photos": {
+    "box-27157": 24427157,
+    "box-27369": 24427369,
+    "box-27221": 24427221,
+    "box-27355": 24427355,
+    "box-27230": 24427230,
+    "box-27243": 24427243,
+    "box-27303": 24427303,
+    "box-27166": 24427166,
+    "box-27193": 24427193
+   }
+  },
+  {
+   "observation": 46288652,
+   "photos": {
+    "chip-11462": 73411462,
+    "chip-12003": 73412003,
+    "chip-12032": 73412032,
+    "chip-12067": 73412067,
+    "chip-12110": 73412110,
+    "chip-12190": 73412190,
+    "chip-12216": 73412216,
+    "chip-12262": 73412262,
+    "chip-12278": 73412278
+   }
+  },
+  {
+   "observation": 40978896,
+   "photos": {
+    "old-77454": 64977454
+   }
+  },
+  {
+   "observation": 199601848,
+   "photos": {
+    "floor": 352025454
+   }
+  },
+  {
+   "observation": 267810371,
+   "photos": {
+    "rock-1": 481319670
+   }
+  },
+  {
+   "observation": 72011852,
+   "photos": {
+    "rock-2": 117338251
+   }
+  }
+ ],
+ "ice": [
+  {
+   "observation": 147639864,
+   "photos": {
+    "ice-83950": 254083950,
+    "ice-83969": 254083969,
+    "ice-83983": 254083983,
+    "ice-84070": 254084070,
+    "ice-84104": 254084104,
+    "ice-84158": 254084158
+   }
+  },
+  {
+   "observation": 391867590,
+   "photos": {
+    "swim-78243": 718078243,
+    "swim-78253": 718078253,
+    "swim-78249": 718078249
+   }
+  },
+  {
+   "observation": 80065044,
+   "photos": {
+    "shore-looks": 131189316
+   },
+   "cut": {
+    "shore-looks": [
+     480,
+     420,
+     1640,
+     800
+    ]
+   }
+  },
+  {
+   "observation": 203019129,
+   "photos": {
+    "floe-1": 358635584
+   }
+  },
+  {
+   "observation": 37600062,
+   "photos": {
+    "floe-2": 59635575
+   }
+  }
+ ]
+}

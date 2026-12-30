@@ -157,6 +157,7 @@ def few(g, step, length):
     n = max(1, round(length / step))
     T = [min(length, i * step) for i in range(n)] + [length]
     V = [max(0, min(1, g(t))) for t in T]
+    V = [v if v > .004 else 0 for v in V]  # nothing is nothing: the renderer skips a member only at exactly 0
     if max(V) - min(V) < .004:
         return [(0, round(V[0], 3))]
     out, i = [0], 0
@@ -164,7 +165,7 @@ def few(g, step, length):
         j, lo, hi = i + 1, -9e9, 9e9  # the slopes that keep every value between within .006
         while j < n:
             lo, hi = max(lo, (V[j] - .006 - V[i]) / (j - i)), min(hi, (V[j] + .006 - V[i]) / (j - i))
-            if not lo < (V[j + 1] - V[i]) / (j + 1 - i) < hi:
+            if not lo < (V[j + 1] - V[i]) / (j + 1 - i) < hi or (V[j] == 0) != (V[j + 1] == 0) or (V[i] == 0) != (V[j] == 0):
                 break
             j += 1
         out.append(j)

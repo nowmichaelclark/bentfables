@@ -125,6 +125,8 @@ What failed:
 - **An eye that walks glides.** No sway, no steps, no pulse: even speed, a soft start and a long soft stop. Mikey sees each shake in the leaves.
 - **A strip that repeats (`run`) goes on as its own mirror.** Near the eye that makes masks in the leaves. Lay plain copies side by side there.
 - **Nothing may vanish in view.** Run `python3 tools/shots/gone.py SCENE CUT ...` with the time of each cut. Look at each thing that it lists.
+- **Off is exactly 0.** The renderer skips a member only when its fade is 0. The kit once left 0.0005 on layers that were off, and 33 layers were drawn in place of 2. With a clean 0, and with the water-line cut (`inside`) only where the ice tips, `quiet-last-ice` went from 328 to 150 seconds in the cloud (2026-12-30). The clean 0 gave the most.
+- **A photo story can be made again** with `story_kit.py` in `tools/shots/scenes/`. `story_sources.json` there names the photos.
 - **What failed:** an opened mouth, a leaf that is half clear, a pale thing behind the subject, and half a photo made whole with a mirror. Many small pieces draw slowly. Bake what stands still into one picture.
 
 ## What the scenes with people taught (B-055)

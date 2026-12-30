@@ -45,11 +45,12 @@ or fog. Each one has another place, light, distance and animal. Do not
 copy the deer sample. This thread also makes the pictures for its own
 scenes, with their notices.
 
-Done, and ready to watch: the newest are the skunk film (`quiet-mephitis`) and
-the first rain. Also the snail, the ratsnake in the leaves and the millipede on the moss.
+Done, and ready to watch: the skunk film (`quiet-mephitis`), and three stories
+after D47: `quiet-rabbit-clover`, `quiet-wren-fox` and `quiet-the-stone`.
 
-Open: Mikey's word on `quiet-mephitis`, made again after his notes. Until then
-its look does not change. Then new subjects, one at a time.
+Open: Mikey's next notes on `quiet-mephitis`. Until they come it does not
+change. No new stories (Mikey, 2026-12-30). Ideas wait in `inbox.md`: the
+raccoon at the hole and the dung beetle.
 
 ## B-054 Quiet scenes: water and birds
 
@@ -59,6 +60,16 @@ B-053 does it, and changes between the two.
 
 Done, and ready to watch: the newest are the busy wren (`quiet-wren-busy`) and the
 thrush that drinks (`quiet-thrush-drinks`).
+
+Draft: `quiet-last-ice`, two seals and one piece of ice, 94 s. Sent to Mikey on
+2026-12-30, no answer yet. A full render took 150 s in the cloud. Open in it:
+
+- We do not see the pale seal climb onto the ice (70.5 to 71 s).
+- The pale seal in the water and the one on the ice are different animals.
+- In the near views of the dark seal the ice has no end.
+- The mountains are equally sharp in all wide views.
+
+Ideas wait in `inbox.md`: the frog and the two reeds, the young grebe.
 
 ## B-055 Quiet scenes: everyday people
 
