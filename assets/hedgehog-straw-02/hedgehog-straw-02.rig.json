@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-straw-02",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        286,
+        744
+      ],
+      "at": [
+        286,
+        744
+      ],
+      "z": 1
+    }
+  ]
+}

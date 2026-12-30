@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-curl",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        528,
+        573
+      ],
+      "at": [
+        528,
+        573
+      ],
+      "z": 1
+    }
+  ]
+}

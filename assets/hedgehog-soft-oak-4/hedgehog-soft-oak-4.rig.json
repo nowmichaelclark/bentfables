@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-soft-oak-4",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        157,
+        200
+      ],
+      "at": [
+        157,
+        200
+      ],
+      "z": 1
+    }
+  ]
+}

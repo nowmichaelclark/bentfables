@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-lie-beech",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        301,
+        161
+      ],
+      "at": [
+        301,
+        161
+      ],
+      "z": 1
+    }
+  ]
+}

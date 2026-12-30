@@ -1,0 +1,75 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-face",
+  "parts": [
+    {
+      "name": "base",
+      "file": "parts/base.png",
+      "pin": [
+        555,
+        912
+      ],
+      "z": 0,
+      "at": [
+        555,
+        912
+      ]
+    },
+    {
+      "name": "body1",
+      "file": "parts/body1.png",
+      "pin": [
+        555,
+        882
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        555,
+        912
+      ]
+    },
+    {
+      "name": "body2",
+      "file": "parts/body2.png",
+      "pin": [
+        555,
+        882
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        555,
+        912
+      ]
+    },
+    {
+      "name": "lid_l",
+      "file": "parts/lid_l.png",
+      "pin": [
+        45,
+        -1
+      ],
+      "z": 4,
+      "parent": "base",
+      "at": [
+        396,
+        840
+      ]
+    },
+    {
+      "name": "lid_r",
+      "file": "parts/lid_r.png",
+      "pin": [
+        45,
+        -1
+      ],
+      "z": 4,
+      "parent": "base",
+      "at": [
+        698,
+        838
+      ]
+    }
+  ]
+}

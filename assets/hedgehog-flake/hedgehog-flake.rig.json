@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-flake",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        14,
+        14
+      ],
+      "at": [
+        14,
+        14
+      ],
+      "z": 1
+    }
+  ]
+}

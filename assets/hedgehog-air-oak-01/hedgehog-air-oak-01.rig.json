@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-air-oak-01",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        219,
+        133
+      ],
+      "at": [
+        219,
+        133
+      ],
+      "z": 1
+    }
+  ]
+}

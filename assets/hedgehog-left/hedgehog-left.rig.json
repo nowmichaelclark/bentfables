@@ -1,0 +1,103 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "hedgehog-left",
+  "parts": [
+    {
+      "name": "base",
+      "file": "parts/base.png",
+      "pin": [
+        336,
+        506
+      ],
+      "z": 0,
+      "at": [
+        336,
+        506
+      ]
+    },
+    {
+      "name": "body0",
+      "file": "parts/body0.png",
+      "pin": [
+        336,
+        506
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        336,
+        506
+      ]
+    },
+    {
+      "name": "body1",
+      "file": "parts/body1.png",
+      "pin": [
+        344,
+        506
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        336,
+        506
+      ]
+    },
+    {
+      "name": "body2",
+      "file": "parts/body2.png",
+      "pin": [
+        344,
+        506
+      ],
+      "z": 3,
+      "parent": "base",
+      "at": [
+        336,
+        506
+      ]
+    },
+    {
+      "name": "leg_front",
+      "file": "parts/leg_front.png",
+      "pin": [
+        47,
+        14
+      ],
+      "z": 1,
+      "parent": "base",
+      "at": [
+        184,
+        586
+      ]
+    },
+    {
+      "name": "leg_back",
+      "file": "parts/leg_back.png",
+      "pin": [
+        57,
+        13
+      ],
+      "z": 1,
+      "parent": "base",
+      "at": [
+        392,
+        586
+      ]
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "pin": [
+        357,
+        277
+      ],
+      "z": 6,
+      "parent": "base",
+      "at": [
+        232,
+        362
+      ]
+    }
+  ]
+}
