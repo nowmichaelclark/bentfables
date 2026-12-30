@@ -1,0 +1,19 @@
+{
+  "format": "bentfables-rig 1",
+  "name": "china-cat-breath-cup-3",
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "pin": [
+        -440,
+        335
+      ],
+      "at": [
+        -440,
+        335
+      ],
+      "z": 1
+    }
+  ]
+}

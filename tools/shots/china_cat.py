@@ -10,6 +10,9 @@ all with the pin at the left end of the cat's box on the shelf:
 - `china-cat-body-00` to `-19`: head, body and tail in one stride. The shoulders and the hip rise in turn.
 - `china-cat-far-00` to `-59`, `china-cat-near-00` to `-59`: the legs behind the body and before it.
 - `china-cat-nose-01` to `-12`: the body where it stops, with the head lower and lower. `-up-1` to `-5`: higher.
+- `china-cat-ear-1` to `-4`: the near ear turns ahead. `china-cat-low-1` to `-10`: after the fall the ears go back and then the head goes down.
+- `china-cat-breath-<where>-1` to `-4`: the flank alone, a little fuller each time, for each place where the cat stands.
+- `china-cat-gather-1` to `-9`: the far legs, when the far forepaw comes up beside the near one.
 - `china-cat-look-1` to `-3`: the cat stands and looks at us (photo 762952503), its head lower each time.
 - `china-cat-cup`, `china-cat-saucer`: the small cup of quiet-china alone, and its saucer without the cup.
 - `china-cat-patch`: a piece of the dark wall for the place that the cup of quiet-china always hid.
@@ -147,6 +150,21 @@ def leg_pose(leg, phase):
     return np.array([root, joint, wrist, toe])
 
 
+def reach(pose, toe):
+    """The far forepaw stands at `toe`; the paw keeps its slope of `pose`, and shoulder and elbow follow."""
+    src = np.array(LEGS["far_fore"][0], float)
+    long = [np.hypot(*(src[i + 1] - src[i])) for i in range(3)]
+    wrist = toe - (pose[3] - pose[2])
+    root = src[0] + np.array([0.26 * (toe[0] - 308), 0])
+    gap = wrist - root
+    d = np.hypot(*gap)
+    if d > (long[0] + long[1]) * 0.995:
+        root, d = wrist - gap / d * (long[0] + long[1]) * 0.995, (long[0] + long[1]) * 0.995
+        gap = wrist - root
+    angle = np.arctan2(gap[1], gap[0]) - np.arccos(np.clip((long[0] ** 2 + d**2 - long[1] ** 2) / (2 * long[0] * d), -1, 1))
+    return np.array([root, root + long[0] * np.array([np.cos(angle), np.sin(angle)]), wrist, toe])
+
+
 NET = 4  # the bending is found on a net of this many pixels
 
 
@@ -258,23 +276,25 @@ class Cat:
         self.pic = pic * (1 - hair) + 225 * hair
         self.body = np.maximum(self.body, hair)
 
-    def legs(self, names, phase):
+    def legs(self, names, phase, other=None):
+        """other: joints for a leg that does not follow the stride."""
+        other = other or {}
         page, cover = np.zeros(self.shape), np.zeros(self.shape)
         if "far_fore" in names:  # the soft shade under all four paws
             h, w = self.shape
             gx, gy = np.arange(w)[None, :], np.arange(h)[:, None]
             for name in LEGS:
-                x, y = leg_pose(name, (phase - FIRST[name]) % 1)[3] + self.pad
+                x, y = other.get(name, leg_pose(name, (phase - FIRST[name]) % 1))[3] + self.pad
                 near = np.clip(1 - (GROUND - 8 + self.pad - y) / 45, 0, 1)
                 cover = np.maximum(cover, 0.6 * near * np.exp(-(((gx - x - 14) / 52) ** 2) - (((gy - GROUND - self.pad - 3) / 7) ** 2)))
         for name in names:
-            dst = leg_pose(name, (phase - FIRST[name]) % 1) + self.pad
+            dst = other.get(name, leg_pose(name, (phase - FIRST[name]) % 1)) + self.pad
             ink, m = bend(self.pic, self.masks[name], np.array(LEGS[name][0], float) + self.pad, dst)
             m = np.clip(m, 0, 1)
             page, cover = page * (1 - m) + ink * {"far_hind": 0.80, "far_fore": 0.86}.get(name, 1.0) * m, cover * (1 - m) + m
         return page / np.maximum(cover, 1e-3), cover
 
-    def trunk(self, phase, down=0.0):
+    def trunk(self, phase, down=0.0, ear=0.0, breath=0.0):
         """Head, body and tail. A shoulder blade stands highest when its paw carries the weight."""
         h, w = self.shape
         gx, gy = np.arange(w)[None, :] * np.ones((h, 1)), np.arange(h)[:, None] * np.ones((1, w))
@@ -285,7 +305,26 @@ class Cat:
         head = 2.5 * np.cos(2 * turn_ - 0.6) * ramp((330 - x) / 200)
         tail = ramp((x - 930) / 240)
         up = blade + hip + head + 13 * tail**1.4 * np.sin(turn_ - 0.8) + 2.0 * np.cos(2 * turn_)
+        if breath:  # the flank gets fuller: down at the belly, a little to both sides
+            g = np.exp(-(((x - 640) / 105) ** 2) - (((y - 235) / 85) ** 2))
+            gx, gy = gx - breath * 0.5 * g * (x - 640) / 105, gy - breath * g * (0.35 + 0.65 * ramp((y - 170) / 120))
         pic, m = take(self.pic, gx, gy + up), take(self.body, gx, gy + up)
+        if ear:  # the near ear turns round its foot, ahead (+) or back (-), and gets narrower
+            fx, fy = 189 + self.pad, 172 + self.pad
+            gx, gy = np.arange(w)[None, :] * np.ones((h, 1)), np.arange(h)[:, None] * np.ones((1, w))
+            sx, sy = gx, gy
+            for _ in range(10):
+                g = ramp((fy - 4 - sy) / 26) * ramp((sx - fx + 38) / 14) * ramp((fx + 38 - sx) / 14)
+                a = np.radians(ear) * g
+                x, y = gx - fx, gy - fy
+                nx, ny = x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a)
+                nx, ny = fx + nx * (1 + 0.010 * abs(ear) * g), fy + ny * (1 + (0.008 * -ear if ear < 0 else 0) * g)
+                sx, sy = 0.5 * sx + 0.5 * nx, 0.5 * sy + 0.5 * ny
+            # Behind the ear the nape stands still.
+            nape = m * ramp((np.arange(w)[None, :] - fx - 20) / 9)
+            ink, n = take(pic, sx, sy), take(m, sx, sy)
+            both = n + nape * (1 - n)
+            pic, m = (ink * n + pic * nape * (1 - n)) / np.maximum(both, 1e-3), both
         if down:
             big = np.s_[self.pad :, self.pad :]
             q, n = pic.copy(), m.copy()
@@ -296,6 +335,7 @@ class Cat:
 
 SCALE = 540 / STRIDE  # stage pixels for one pixel of the photo: 9 px for each of the 60 pictures of a stride
 FRAMES, TRUNKS, NODS, STOP, NOD = 60, 20, 12, 0.5, 19.0
+AFTER = 0.2  # where in the stride the quick step ends
 
 
 def main():
@@ -327,6 +367,23 @@ def main():
         save(f"nose-{i:02d}", *cat.trunk(STOP, NOD * i / NODS))
     for i in range(1, 6):
         save(f"up-{i}", *cat.trunk(STOP, -2.4 * i))
+    for i in range(1, 5):
+        save(f"ear-{i}", *cat.trunk(STOP, 0, 5.5 * i))
+    for i in range(1, 11):  # the ears are back after 3 pictures, then the head goes down
+        save(f"low-{i}", *cat.trunk(AFTER, 13.0 * float(ramp((i - 3) / 7)), -9.0 * min(i, 3)))
+    x, y = np.arange(w)[None, :] - cat.pad, np.arange(h)[:, None] - cat.pad
+    window = ramp((x - 470) / 60) * ramp((790 - x) / 60) * ramp((y - 125) / 50)
+    for where, phase in (("cup", STOP), ("after", AFTER)):
+        for i in range(1, 5):
+            ink, m = cat.trunk(phase, breath=1.5 * i)
+            save(f"breath-{where}-{i}", ink, m * window)
+    foot = leg_pose("far_fore", (AFTER - FIRST["far_fore"]) % 1)
+    for i in range(1, 10):
+        u = i / 9
+        g = u * u * (3 - 2 * u)
+        pose = leg_pose("far_fore", DOWN + (1 - DOWN) * min(u, 0.999) * 0.98 if i < 9 else 0.05)
+        toe = foot[3] * (1 - g) + np.array([172.0, GROUND - 8]) * g - np.array([0, 34 * np.sin(np.pi * u) ** 1.2])
+        save(f"gather-{i}", *cat.legs(("far_hind", "far_fore"), AFTER, {"far_fore": reach(pose, toe)}))
     for i in range(FRAMES):
         save(f"far-{i:02d}", *cat.legs(("far_hind", "far_fore"), i / FRAMES))
         save(f"near-{i:02d}", *cat.legs(("near_hind", "near_fore"), i / FRAMES))
@@ -347,6 +404,19 @@ def main():
         ink, q = (Image.fromarray(v.astype(np.float32)).resize(s, Image.Resampling.LANCZOS) for v in (tone(take(pic, gx, sy)), take(m, gx, sy)))
         ink, q = np.asarray(ink, float) + grain[: s[1], : s[0]], np.clip(np.asarray(q, float), 0, 1)
         one(f"china-cat-look-{i}", np.where(q < 0.03, 0, ink // 5 * 5), q, (70 * k, 608 * k))
+
+    # Its flank in the look, on the last picture of it.
+    go = 34 + 9 * 3
+    sy = gy
+    for _ in range(8):
+        sy = gy - go * (1 - ramp((gx - 230) / 210)) * (1 - ramp((sy - 235) / 210))
+    for i in range(1, 4):
+        g = np.exp(-(((gx - 500) / 100) ** 2) - (((gy - 285) / 85) ** 2))
+        px, py = gx - 0.8 * i * g * (gx - 500) / 100, sy - 1.6 * i * g
+        window = ramp((gx - 340) / 60) * ramp((670 - gx) / 60) * ramp((gy - 175) / 50)
+        ink, q = (Image.fromarray(v.astype(np.float32)).resize(s, Image.Resampling.LANCZOS) for v in (tone(take(pic, px, py)), take(m, px, py) * window))
+        ink, q = np.asarray(ink, float) + grain[: s[1], : s[0]], np.clip(np.asarray(q, float), 0, 1)
+        one(f"china-cat-breath-look-{i}", np.where(q < 0.03, 0, ink // 5 * 5), q, (70 * k, 608 * k))
 
     # The cup alone, and the saucer without it: the far side of the bowl goes on between its two ends.
     rig = {p["name"]: p for p in json.loads((ROOT / "assets/china-pieces/china-pieces.rig.json").read_text())["parts"]}
