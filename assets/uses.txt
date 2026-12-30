@@ -2973,6 +2973,20 @@ wren-leaf sprig
 wren-place place
 wren-stem plant
 wren-singing ground left
+wrenfox-asleep ground front-right
+wrenfox-blink ground front-right
+wrenfox-deep ground front-right
+wrenfox-eye flat
+wrenfox-front flat
+wrenfox-looks flat
+wrenfox-oak flat
+wrenfox-shake ground front-right
+wrenfox-sits ground front-right
+wrenfox-up ground front-right
+wrenfox-wren-bold perch left
+wrenfox-wren-low perch left
+wrenfox-wren-picks perch left
+wrenfox-wren-stands perch left
 xylophone-player cut left
 yard-move-awning air
 yard-move-plant-1 plant
