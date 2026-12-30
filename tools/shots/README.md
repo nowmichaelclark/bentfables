@@ -38,6 +38,12 @@ next scenes feel natural. Look at `scenes/quiet-*` first.
 
 ## A small comic strip (D47)
 
+Mikey, 2026-12-30: "I like seeing more of a story, these are like short cartoons,
+or comic strips. That doesn't mean they need to be funny, they can keep the general
+mood, but there still needs to be things that happen. It's also nice when we can feel a
+bit of a character in whatever it is we are watching whether that be an animal, a
+person or even something simple like a leaf."
+
 Mikey rated 65 quiet scenes. The best mark was 7. Nearly all the sevens are
 living animals that do something. "Nothing happens" is the main fault of the rest.
 
